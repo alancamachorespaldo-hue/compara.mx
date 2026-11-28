@@ -187,6 +187,26 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
 .pl-tit{font-weight:600;font-size:13.5px}
 .pl-acc{display:flex;gap:6px;flex:none}
 @media (max-width:700px){.pl-acc{flex-direction:column}}
+.pl-form{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));align-items:end}
+.pl-form .tit{grid-column:1/-1}
+.pl-objs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.pl-obj{border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}
+.pl-obj .big{font-family:var(--display);font-weight:800;font-size:22px}
+.pl-bar{position:relative;height:8px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.pl-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ac);border-radius:999px}
+.pl-bar i.pl{background:var(--ac-soft);box-shadow:inset 0 0 0 1px var(--ac)}
+.pl-semnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+@media (max-width:700px){
+  #v-plan .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #v-plan .kpi .val{font-size:21px}
+  #v-plan .sech #plTabs{margin-left:0!important;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #v-plan .sech #plTabs>*{flex:none}
+  #v-plan .pl-task{flex-wrap:wrap}
+  #v-plan .pl-acc{flex-direction:row;width:100%;justify-content:flex-end}
+  #v-plan .pl-semnav{margin-left:0;width:100%}
+  #v-plan .split .card .row[style*="flex-end"]>label{flex:1 1 100%}
+  #v-plan .split .card .row[style*="flex-end"]>label input{width:100%!important}
+}
 /* ── Analítica ── */
 .an-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .delta{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -3706,6 +3726,42 @@ function capturaNorm(){
    claude.ai (la copia local del repo) usa un respaldo local marcado como tal. */
 
 var PDB=null, PT=[], POBJ=[], pEstado='cargando', pEscribe=true, pFiltro='semana', pCat='', pLocal=false;
+/* objetivos de la semana por tipo de trabajo (colección `semanas`, un documento por lunes) */
+var PSEM={}, pSem=null, pTipo='', pUltErr='';
+var PTIPOS=[['categoria','Categorías nuevas','categorías'],['guia_amz','Guías de Amazon','guías'],['guia_ml','Guías de Mercado Libre','guías'],
+  ['productos','Productos dados de alta','productos'],['plantilla','Categorías a la plantilla nueva','categorías'],['seo','SEO y contenido','páginas'],
+  ['redes','Redes sociales','publicaciones'],['mantenimiento','Mantenimiento y arreglos','tareas'],['otro','Otro','tareas']];
+function pTipoDe(k){return PTIPOS.filter(function(x){return x[0]===k})[0]||null}
+
+/* ── tareas que no llegaron a la cuenta (28-nov-2026) ──
+   Alan agregó tareas y no se guardaron: la base acepta escrituras, así que lo que falló
+   fue la vista (sin almacenamiento disponible, o una escritura rechazada) y la tarea se
+   perdía con un aviso de dos segundos. Ahora nunca se pierde: si la cuenta no responde,
+   la tarea queda en este dispositivo marcada «sin sincronizar», se ve en la lista, y se
+   sube sola en cuanto el almacenamiento conteste. El aviso de arriba dice el error exacto. */
+var pColaMem={};
+function pCola(){var c=store('planCola');return c&&typeof c==='object'?c:pColaMem}
+function pGuardaCola(c){pColaMem=c;store('planCola',c)}
+function pCuerpo(t){var c={};Object.keys(t).forEach(function(k){if(k!=='id'&&k.charAt(0)!=='_')c[k]=t[k]});return c}
+function pConCola(docs){
+  var c=pCola(), pos={};
+  docs.forEach(function(t,i){pos[t.id]=i});
+  Object.keys(c).forEach(function(id){
+    var t=Object.assign({},c[id],{id:id,_cola:true});
+    if(pos[id]==null)docs.push(t);
+    else if(String(c[id].actualizado||'')>String(docs[pos[id]].actualizado||''))docs[pos[id]]=t;
+  });
+  return docs;
+}
+function pVaciarCola(){
+  if(!PDB)return;
+  var c=pCola();
+  Object.keys(c).forEach(function(id){
+    PDB.collection('tareas').doc(id).set(pCuerpo(c[id])).then(function(){
+      var c2=pCola(); delete c2[id]; pGuardaCola(c2); pUltErr=''; pRefrescar();
+    },function(e){pUltErr=(e&&e.code)||'error'; pRefrescar()});
+  });
+}
 var PRIOS={alta:['bad','Alta'],media:['warn','Media'],baja:['mute','Baja']};
 var PREPITE={'':'No se repite',semanal:'Cada semana',mensual:'Cada mes'};
 
@@ -3753,7 +3809,9 @@ function iniciarPlan(){
         pRefrescar();
       },function(e){pEstado='error'; pErr=e.code; pRefrescar()});
     };
-    engancha('tareas',function(v){PT=v});
+    engancha('tareas',function(v){PT=pConCola(v)});
+    engancha('semanas',function(v){PSEM={};v.forEach(function(o){PSEM[o.id]=o})});
+    setTimeout(pVaciarCola,1500);
     db.collection('especs').onSnapshot(function(s2){
       ESP={}; s2.docs.forEach(function(d2){var o=d2.data()||{};ESP[d2.id]=o});
       if(VIEW==='productos'&&pSel&&!pEditEsp)detalle(pSel);
@@ -3785,19 +3843,61 @@ function iniciarPlan(){
       try{anUsar(JSON.parse(txt),'base')}catch(e){}
     },function(){});
   };
-  if(!(window.claude&&window.claude.use)){ pEstado='ok'; listo(dbLocal(),true); return }
-  window.claude.use('db').then(function(db){
-    if(!db){pEstado='sin-db';pRefrescar();return}
-    listo(db,false);
-  },function(){pEstado='sin-db';pRefrescar()});
-  try{
-    window.claude.use('user').then(function(u){
-      if(!u||!u.can)return;
-      Promise.resolve(u.can('data.write')).then(function(v){if(v===false){pEscribe=false;pRefrescar()}},function(){});
-    },function(){});
-  }catch(e){}
+  /* EL BUG DE «NO SE GUARDAN LAS TAREAS» (28-nov-2026): esto preguntaba por
+     `window.claude` en cuanto arrancaba el script, y el runtime actual de claude.ai lo
+     pone un momento DESPUÉS. Al no verlo, la página creía estar fuera de claude.ai y se
+     iba al respaldo local: tareas, bandeja, ediciones y metas se guardaban solo en ese
+     navegador (las últimas tareas en la cuenta son del 25-nov). Ahora espera hasta 6 s
+     a que aparezca, y solo se va al respaldo local si la página NO está dentro de un
+     marco (la copia local del repo); dentro de claude.ai sin conexión dice que no hay
+     almacenamiento y las tareas quedan en cola para subirse después. */
+  var conectar=function(){
+    window.claude.use('db').then(function(db){
+      if(!db){pEstado='sin-db';PT=pConCola([]);pRefrescar();return}
+      listo(db,false);
+      pMigrarLocal(db);
+    },function(){pEstado='sin-db';PT=pConCola([]);pRefrescar()});
+    try{
+      window.claude.use('user').then(function(u){
+        if(!u||!u.can)return;
+        Promise.resolve(u.can('data.write')).then(function(v){if(v===false){pEscribe=false;pRefrescar()}},function(){});
+      },function(){});
+    }catch(e){}
+  };
+  var enMarco=(function(){try{return window.self!==window.top}catch(e){return true}})();
+  var intentos=0;
+  (function espera(){
+    if(window.claude&&typeof window.claude.use==='function'){conectar();return}
+    if(++intentos<60){setTimeout(espera,100);return}
+    if(enMarco){pEstado='sin-db';PT=pConCola([]);pRefrescar();return}
+    pEstado='ok'; listo(dbLocal(),true);
+  })();
 }
 var pErr='';
+/* Lo que el bug de arriba dejó guardado SOLO en este navegador (el respaldo local) se sube
+   a la cuenta la primera vez que la conexión funciona. Nunca pisa: solo crea lo que en la
+   cuenta no existe. La copia local se conserva aparte por si acaso. */
+function pMigrarLocal(db){
+  var K='cmx-centro-plan-local', d;
+  try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return}
+  var cols=['tareas','objetivos','kpis','semanas','bandeja','productos','especs'], pend=0, n=0;
+  var fin=function(){
+    if(--pend>0)return;
+    if(n)toast(n+(n===1?' cosa guardada':' cosas guardadas')+' solo en este navegador se subieron a tu cuenta');
+    try{localStorage.setItem(K+'-subido',localStorage.getItem(K)||'{}');localStorage.removeItem(K)}catch(e){}
+  };
+  cols.forEach(function(col){
+    var docs=(d&&d[col])||{};
+    Object.keys(docs).forEach(function(id){
+      pend++;
+      var ref; try{ref=db.doc(col+'/'+id)}catch(e){pend--;return}
+      ref.get().then(function(s){
+        if(s&&s.exists)return;
+        return ref.set(docs[id]).then(function(){n++});
+      }).catch(function(){}).then(fin);
+    });
+  });
+}
 
 /* ── lecturas ── */
 function pPendientes(){return PT.filter(function(t){return t.estado!=='hecha'})}
@@ -3812,11 +3912,22 @@ function pAtencion(){return pVencidas().length+pHoy().length}
 /* ── escrituras ── */
 function pNuevoId(){return 't-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1e4).toString(36)}
 function pGuardar(t){
-  if(!PDB)return Promise.resolve();
   t.actualizado=new Date().toISOString();
-  var cuerpo={}; Object.keys(t).forEach(function(k){if(k!=='id')cuerpo[k]=t[k]});
-  return PDB.collection('tareas').doc(t.id).set(cuerpo).catch(function(e){
-    toast(e&&e.code==='invalid_argument'?'No tienes permiso de escribir aquí':'No se pudo guardar: '+(e&&e.code||'error'));
+  var cuerpo=pCuerpo(t);
+  var local=function(code){
+    var c=pCola(); c[t.id]=cuerpo; pGuardaCola(c); pUltErr=code||'';
+    var v=Object.assign({},cuerpo,{id:t.id,_cola:true}), i=-1;
+    PT.forEach(function(x,j){if(x.id===t.id)i=j});
+    if(i>=0)PT[i]=v; else PT.push(v);
+    pRefrescar();
+  };
+  if(!PDB){local('');toast('Guardada en este dispositivo: se sube a tu cuenta cuando el almacenamiento responda');return Promise.resolve()}
+  return PDB.collection('tareas').doc(t.id).set(cuerpo).then(function(){
+    var c=pCola(); if(c[t.id]){delete c[t.id];pGuardaCola(c)} pUltErr='';
+  },function(e){
+    var code=(e&&e.code)||'error';
+    local(code);
+    toast(code==='invalid_argument'?'Tu acceso no permite escribir aquí: la tarea queda en este dispositivo':'No llegó a tu cuenta ('+code+'): queda en este dispositivo y se reintenta');
   });
 }
 function pCrear(datos){
@@ -3838,7 +3949,7 @@ function pMarcar(t){
       var sig=t.repite==='mensual'?masMeses(t.vence,1):masDias(t.vence,7);
       /* si la fecha siguiente ya pasó, la empuja hasta el futuro */
       var guardia=0; while(dias(sig)<0&&guardia++<60)sig=t.repite==='mensual'?masMeses(sig,1):masDias(sig,7);
-      pCrear({titulo:t.titulo,detalle:t.detalle,prioridad:t.prioridad,vence:sig,repite:t.repite,cat:t.cat,objetivo:t.objetivo});
+      pCrear({titulo:t.titulo,detalle:t.detalle,prioridad:t.prioridad,vence:sig,repite:t.repite,cat:t.cat,objetivo:t.objetivo,tipo:t.tipo||'',cantidad:t.cantidad||1});
       toast('Hecha · la siguiente queda para el '+fechaCorta(sig));
     }
   });
@@ -3894,7 +4005,9 @@ function pFilaTarea(t){
         '<span class="chip '+pr[0]+'">'+pr[1]+'</span>'+
         '<span class="chip '+(d!==null&&d<0&&!hecha?'bad':'mute')+'">'+esc(fechaCorta(t.vence))+'</span>'+
         (t.repite?'<span class="chip ac">'+esc(PREPITE[t.repite])+'</span>':'')+
+        (t.tipo&&pTipoDe(t.tipo)?'<span class="chip ac">'+esc(pTipoDe(t.tipo)[1])+(Number(t.cantidad)>1?' · '+Number(t.cantidad)+' '+esc(pTipoDe(t.tipo)[2]):'')+'</span>':'')+
         pChipCat(t.cat)+
+        (t._cola?'<span class="chip warn" title="Todavía no llega a tu cuenta; se sube sola">sin sincronizar</span>':'')+
         (obj?'<span class="chip ok">'+esc(obj.nombre)+'</span>':'')+
       '</div>'+
     '</div>'+
@@ -3909,10 +4022,10 @@ function pGrupo(titulo, lista, tono){
 }
 function pListaHTML(){
   if(pEstado==='cargando')return '<div class="empty">Abriendo tus tareas…</div>';
-  if(pEstado==='sin-db')return '<div class="empty">No pude abrir el almacenamiento de este artifact. Abre la página desde tu cuenta de claude.ai (con sesión iniciada) y vuelve a entrar.</div>';
   if(pEstado==='error')return '<div class="empty">El almacenamiento respondió con un error ('+esc(pErr)+'). Recarga la página.</div>';
   var ls=PT.filter(function(t){
     if(pCat&&t.cat!==pCat)return false;
+    if(pTipo&&t.tipo!==pTipo)return false;
     if(pFiltro==='hechas')return t.estado==='hecha';
     if(t.estado==='hecha')return false;
     var d=t.vence?dias(t.vence):null;
@@ -3973,6 +4086,7 @@ function pRefrescar(){
   l.innerHTML=pListaHTML();
   el('plObj').innerHTML=pObjetivosHTML();
   el('plSug').innerHTML=pSugerenciasHTML();
+  var ps=el('plSemana'); if(ps&&!ps.contains(document.activeElement))ps.innerHTML=pSemanaHTML();
   el('plKpis').innerHTML=[
     kpi({lab:'Vencidas',val:fmt(pVencidas().length),fine:'ya pasó su fecha',tono:pVencidas().length?'bad':'ok'}),
     kpi({lab:'Para hoy',val:fmt(pHoy().length),fine:'con fecha de hoy',tono:pHoy().length?'warn':''}),
@@ -3981,8 +4095,11 @@ function pRefrescar(){
     kpi({lab:'Objetivos',val:fmt(POBJ.length),fine:(function(n){return n+(n===1?' cumplido':' cumplidos')})(POBJ.filter(function(o){return (Number(o.actual)||0)>=(Number(o.meta)||0)&&Number(o.meta)>0}).length)})
   ].join('');
   var av=el('plAviso');
-  av.hidden=!(pLocal||pEstado==='lento'||!pEscribe);
-  av.innerHTML=pLocal?'<div class="alert warn"><div><b>Modo local de prueba</b><p>Esta copia de la página no corre dentro de claude.ai, así que las tareas se guardan solo en este navegador. En el artifact publicado se guardan en tu cuenta.</p></div></div>':
+  var nCola=Object.keys(pCola()).length;
+  av.hidden=!(pLocal||pEstado==='lento'||!pEscribe||pEstado==='sin-db'||nCola||pUltErr);
+  av.innerHTML=pEstado==='sin-db'?'<div class="alert bad"><div><b>Esta vista no abrió el almacenamiento de tu cuenta</b><p>Las tareas que agregues aquí se guardan en este dispositivo y se suben solas la próxima vez que abras el Centro donde sí responda (claude.ai en la computadora, con tu sesión iniciada).'+(nCola?' Pendientes de subir: <b>'+nCola+'</b>.':'')+'</p></div></div>':
+    (nCola||pUltErr)?'<div class="alert warn"><div><b>'+(nCola?nCola+(nCola===1?' tarea todavía no llega':' tareas todavía no llegan')+' a tu cuenta':'Hubo un error al guardar')+'</b><p>'+(pUltErr?'El almacenamiento respondió <code>'+esc(pUltErr)+'</code>. ':'')+'Quedan guardadas en este dispositivo y se reintentan solas. <button class="btn sm" type="button" id="plReintentar">Reintentar ahora</button></p></div></div>':
+    pLocal?'<div class="alert warn"><div><b>Modo local de prueba</b><p>Esta copia de la página no corre dentro de claude.ai, así que las tareas se guardan solo en este navegador. En el artifact publicado se guardan en tu cuenta.</p></div></div>':
     (pEstado==='lento'?'<div class="alert warn"><div><b>El almacenamiento tarda en responder</b><p>Lo que ves puede estar desactualizado. No recargues: en cuanto conteste se actualiza solo.</p></div></div>':
     (!pEscribe?'<div class="alert warn"><div><b>Solo lectura</b><p>Tu nivel de acceso a este artifact no permite escribir datos.</p></div></div>':''));
   pBadge();
@@ -4004,23 +4121,27 @@ function pintarPlan(){
   if(!v.dataset.listo){
     v.dataset.listo='1';
     v.innerHTML=
-    '<div class="sec"><div class="kpis" id="plKpis"></div></div>'+
     '<div class="sec" id="plAviso" hidden></div>'+
-    '<div class="sec"><div class="card"><div class="bd">'+
-      '<div class="row" style="align-items:flex-end">'+
-        '<label class="f" style="flex:2;min-width:220px">Nueva tarea<input class="inp" id="plTit" placeholder="Qué hay que hacer"></label>'+
+    '<div class="sec" id="plSemana"></div>'+
+    '<div class="sec"><div class="kpis" id="plKpis"></div></div>'+
+    '<div class="sec"><div class="card" id="plFormCard"><div class="hd"><h3>Nueva tarea</h3><span class="note">el tipo de trabajo la suma a los objetivos de su semana</span></div><div class="bd">'+
+      '<div class="pl-form">'+
+        '<label class="f tit">Qué hay que hacer<input class="inp" id="plTit" placeholder="p. ej. Crear la categoría de colágeno"></label>'+
+        '<label class="f">Tipo de trabajo<select class="inp" id="plTipo"><option value="">Sin tipo</option>'+PTIPOS.map(function(x){return '<option value="'+x[0]+'">'+esc(x[1])+'</option>'}).join('')+'</select></label>'+
+        '<label class="f">Cantidad<input class="inp" id="plCant" type="number" min="1" step="1" value="1" title="Cuántas guías, categorías o productos cubre esta tarea"></label>'+
         '<label class="f">Para cuándo<input class="inp" id="plFecha" type="date" value="'+hoyISO()+'"></label>'+
         '<label class="f">Prioridad<select class="inp" id="plPrio"><option value="alta">Alta</option><option value="media" selected>Media</option><option value="baja">Baja</option></select></label>'+
-        '<label class="f">Categoría<select class="inp" id="plCatNueva"></select></label>'+
+        '<label class="f">Categoría del sitio<select class="inp" id="plCatNueva"></select></label>'+
         '<label class="f">Se repite<select class="inp" id="plRep"><option value="">No</option><option value="semanal">Cada semana</option><option value="mensual">Cada mes</option></select></label>'+
         '<label class="f">Objetivo<select class="inp" id="plObjSel"></select></label>'+
-        '<button class="btn pri" id="plAdd" type="button">Agregar</button>'+
+        '<button class="btn pri" id="plAdd" type="button">Agregar tarea</button>'+
       '</div>'+
     '</div></div></div>'+
     '<div class="sec"><div class="sech"><h2>Tareas</h2><span class="note" id="plCount"></span>'+
       '<div class="row" id="plTabs" style="margin-left:auto">'+
         ['semana|Esta semana','mes|Este mes','todo|Todas','hechas|Hechas'].map(function(x){var p=x.split('|');
           return '<button class="btn sm" type="button" data-f="'+p[0]+'">'+p[1]+'</button>'}).join('')+
+        '<select class="inp" id="plTipoFil"><option value="">Todos los tipos</option>'+PTIPOS.map(function(x){return '<option value="'+x[0]+'">'+esc(x[1])+'</option>'}).join('')+'</select>'+
         '<select class="inp" id="plCatFil" data-todas></select>'+
       '</div></div>'+
       '<div class="stack" id="plLista"></div>'+
@@ -4065,8 +4186,9 @@ function pEnganchesPlan(){
     if(!tit){toast('Escribe qué hay que hacer');return}
     if(!PDB){toast('El almacenamiento todavía no responde');return}
     pCrear({titulo:tit,vence:el('plFecha').value||'',prioridad:el('plPrio').value,
-      cat:el('plCatNueva').value,repite:el('plRep').value,objetivo:el('plObjSel').value});
-    el('plTit').value=''; el('plRep').value=''; el('plTit').focus(); toast('Tarea agregada');
+      cat:el('plCatNueva').value,repite:el('plRep').value,objetivo:el('plObjSel').value,
+      tipo:el('plTipo').value,cantidad:Math.max(1,Math.round(Number(el('plCant').value)||1))});
+    el('plTit').value=''; el('plRep').value=''; el('plCant').value='1'; el('plTit').focus(); if(PDB)toast('Tarea agregada');
   };
   el('plAdd').addEventListener('click',alta);
   el('plTit').addEventListener('keydown',function(e){if(e.key==='Enter')alta()});
@@ -4074,6 +4196,9 @@ function pEnganchesPlan(){
     var b=e.target.closest('[data-f]'); if(!b)return; pFiltro=b.getAttribute('data-f'); pTabs(); pRefrescar();
   });
   el('plCatFil').addEventListener('change',function(){pCat=this.value;pRefrescar()});
+  el('plTipoFil').addEventListener('change',function(){pTipo=this.value;pRefrescar()});
+  el('plAviso').addEventListener('click',function(e){if(e.target.id==='plReintentar'){pUltErr='';pVaciarCola();toast('Reintentando…')}});
+  pEnganchesSemana();
   el('plLista').addEventListener('click',function(e){
     var m=e.target.closest('[data-marcar]'), b=e.target.closest('[data-borrar]'), ed=e.target.closest('[data-editar]');
     if(m){var t=PT.filter(function(x){return x.id===m.getAttribute('data-marcar')})[0];if(t)pMarcar(t);return}
@@ -4106,6 +4231,94 @@ function pEnganchesPlan(){
     var c=JSON.parse(JSON.stringify(o)); c.actual=Number(i.value)||0; pGuardarObj(c);
   });
 }
+/* ── objetivos de la semana por tipo de trabajo ──
+   «Esta semana: 1 categoría nueva, 3 guías de Amazon, 2 de Mercado Libre». Cada tipo
+   tiene su meta en la semana (lunes a domingo); cuentan las tareas de ese tipo HECHAS
+   en esa semana (con su cantidad) y, aparte, las que están programadas ahí sin hacer. */
+function pLunesDe(iso){var a=iso.split('-'),d=new Date(+a[0],+a[1]-1,+a[2]);return masDias(iso,-((d.getDay()+6)%7))}
+function pEtqSemana(l){
+  var MM=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'], d=masDias(l,6), a=l.split('-'), b=d.split('-');
+  return 'Semana del '+(+a[2])+(a[1]!==b[1]?' de '+MM[+a[1]-1]:'')+' al '+(+b[2])+' de '+MM[+b[1]-1];
+}
+function pSemanaHTML(){
+  var cur=pLunesDe(hoyISO()), l=pSem||(pSem=cur), fin=masDias(l,6);
+  var obj=(PSEM[l]&&PSEM[l].objetivos)||{};
+  var en=function(f){return !!f&&f>=l&&f<=fin};
+  var por={};
+  PT.forEach(function(t){
+    if(!t.tipo)return;
+    var c=Math.max(1,Number(t.cantidad)||1), o=por[t.tipo]||(por[t.tipo]={hecho:0,plan:0});
+    if(t.estado==='hecha'){if(t.hechaEn&&en(hoyISO(new Date(t.hechaEn))))o.hecho+=c}
+    else if(en(t.vence))o.plan+=c;
+  });
+  var tipos=PTIPOS.filter(function(x){return obj[x[0]]||por[x[0]]});
+  var rel=l===cur?' · esta semana':(l===masDias(cur,7)?' · la próxima':(l===masDias(cur,-7)?' · la pasada':''));
+  var cards=tipos.map(function(x){
+    var k=x[0], meta=Number(obj[k])||0, o=por[k]||{hecho:0,plan:0};
+    var pc=meta?Math.min(100,Math.round(o.hecho/meta*100)):0, pp=meta?Math.min(100,Math.round((o.hecho+o.plan)/meta*100)):0;
+    var est=!meta?['mute','sin meta']:(o.hecho>=meta?['ok','Cumplido']:(o.hecho+o.plan>=meta?['ac','Todo planeado']:['warn','Faltan '+(meta-o.hecho-o.plan)+' por planear']));
+    return '<div class="pl-obj">'+
+      '<div class="row" style="gap:6px"><b>'+esc(x[1])+'</b><span class="chip '+est[0]+'" style="margin-left:auto">'+esc(est[1])+'</span></div>'+
+      '<div><span class="big tnum">'+o.hecho+'</span> <span class="sm">'+(meta?'de '+meta+' ':'')+esc(x[2])+' hechas</span></div>'+
+      '<div class="pl-bar" title="Lleno: hecho · claro: planeado"><i class="pl" style="width:'+pp+'%"></i><i style="width:'+pc+'%"></i></div>'+
+      '<div class="sm">'+(o.plan?o.plan+' más programadas esta semana':'nada más programado esta semana')+'</div>'+
+      '<div class="row" style="gap:6px">'+
+        '<label class="sm" style="display:flex;align-items:center;gap:5px">Meta <input class="inp" type="number" min="0" step="1" style="width:68px;padding:4px 7px" data-pmeta="'+k+'" value="'+(meta||'')+'"></label>'+
+        '<button class="btn sm" type="button" data-ptarea="'+k+'">+ Tarea</button>'+
+        (meta?'<button class="btn sm" type="button" data-pquita="'+k+'">Quitar meta</button>':'')+
+      '</div></div>';
+  }).join('');
+  var libres=PTIPOS.filter(function(x){return !obj[x[0]]});
+  return '<div class="card"><div class="hd"><h3>Objetivos de la semana</h3>'+
+      '<div class="pl-semnav"><button class="btn sm" type="button" data-psem="-1" aria-label="Semana anterior">‹</button>'+
+      '<b class="sm" style="color:var(--fg)">'+esc(pEtqSemana(l))+rel+'</b>'+
+      '<button class="btn sm" type="button" data-psem="1" aria-label="Semana siguiente">›</button>'+
+      (l!==cur?'<button class="btn sm" type="button" data-psem="0">Hoy</button>':'')+'</div></div>'+
+    '<div class="bd stack">'+
+      (cards?'<div class="pl-objs">'+cards+'</div>':'<div class="empty" style="padding:10px">Sin objetivos para esta semana. Ponle una meta a cada tipo de trabajo: «1 categoría nueva», «3 guías de Amazon», «2 guías de Mercado Libre».</div>')+
+      '<div class="pl-form" style="grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))">'+
+        '<label class="f">Tipo de trabajo<select class="inp" id="psTipo">'+libres.map(function(x){return '<option value="'+x[0]+'">'+esc(x[1])+'</option>'}).join('')+'</select></label>'+
+        '<label class="f">Meta de la semana<input class="inp" id="psMeta" type="number" min="1" step="1" placeholder="p. ej. 3"></label>'+
+        '<button class="btn" type="button" id="psAdd">Agregar objetivo</button>'+
+      '</div>'+
+      '<p class="sm" style="margin:0">Cuenta cada tarea de ese tipo marcada como hecha en la semana, con su <b>cantidad</b> (una tarea «Escribir 3 guías de celulares» cuenta 3). Las que tienen fecha en la semana y siguen pendientes salen como programadas.</p>'+
+    '</div></div>';
+}
+function pGuardarSemana(l,obj){
+  if(!PDB){toast('Los objetivos de la semana necesitan el almacenamiento de tu cuenta');return}
+  PSEM[l]={id:l,objetivos:obj};
+  PDB.collection('semanas').doc(l).set({objetivos:obj,actualizado:new Date().toISOString()})
+    .then(function(){},function(e){toast('No se pudo guardar el objetivo ('+((e&&e.code)||'error')+')')});
+  pRefrescar();
+}
+function pEnganchesSemana(){
+  var box=el('plSemana');
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('[data-psem],[data-ptarea],[data-pquita],#psAdd'); if(!b)return;
+    var cur=pLunesDe(hoyISO()), l=pSem||cur, obj=Object.assign({},(PSEM[l]&&PSEM[l].objetivos)||{});
+    if(b.hasAttribute('data-psem')){var d=+b.getAttribute('data-psem');pSem=d===0?cur:masDias(l,7*d);box.innerHTML=pSemanaHTML();return}
+    if(b.hasAttribute('data-pquita')){delete obj[b.getAttribute('data-pquita')];pGuardarSemana(l,obj);return}
+    if(b.hasAttribute('data-ptarea')){
+      el('plTipo').value=b.getAttribute('data-ptarea');
+      el('plFecha').value=l===cur?hoyISO():(l>cur?l:masDias(l,6));
+      el('plFormCard').scrollIntoView({behavior:'smooth',block:'start'});
+      setTimeout(function(){el('plTit').focus()},350);
+      return;
+    }
+    if(b.id==='psAdd'){
+      var k=el('psTipo').value, n=Math.round(Number(el('psMeta').value));
+      if(!k){toast('Ya tienen meta todos los tipos');return}
+      if(!(n>0)){toast('Escribe la meta de la semana');return}
+      obj[k]=n; pGuardarSemana(l,obj); toast('Objetivo agregado a la '+pEtqSemana(l).toLowerCase());
+    }
+  });
+  box.addEventListener('change',function(e){
+    var i=e.target.closest('[data-pmeta]'); if(!i)return;
+    var l=pSem||pLunesDe(hoyISO()), obj=Object.assign({},(PSEM[l]&&PSEM[l].objetivos)||{}), n=Math.round(Number(i.value));
+    if(n>0)obj[i.getAttribute('data-pmeta')]=n; else delete obj[i.getAttribute('data-pmeta')];
+    i.blur(); pGuardarSemana(l,obj);
+  });
+}
 /* editor de una tarea: se abre sobre la fila */
 function pEditor(id){
   var t=PT.filter(function(x){return x.id===id})[0]; if(!t)return;
@@ -4125,6 +4338,9 @@ function pEditor(id){
       '<label class="f">Se repite<select class="inp" id="ed_rep">'+['','semanal','mensual'].map(function(r){
         return '<option value="'+r+'"'+(t.repite===r?' selected':'')+'>'+PREPITE[r]+'</option>'}).join('')+'</select></label>'+
       '<label class="f">Objetivo<select class="inp" id="ed_obj">'+objs+'</select></label>'+
+      '<label class="f">Tipo de trabajo<select class="inp" id="ed_tipo"><option value="">Sin tipo</option>'+PTIPOS.map(function(x){
+        return '<option value="'+x[0]+'"'+(t.tipo===x[0]?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')+'</select></label>'+
+      '<label class="f">Cantidad<input class="inp" id="ed_cant" type="number" min="1" step="1" value="'+esc(t.cantidad||1)+'"></label>'+
     '</div>'+
     '<div class="row"><button class="btn pri" id="ed_ok" type="button">Guardar</button>'+
       '<button class="btn" id="ed_no" type="button">Cancelar</button></div>'+
@@ -4134,6 +4350,7 @@ function pEditor(id){
     c.titulo=el('ed_tit').value.trim()||t.titulo; c.detalle=el('ed_det').value.trim();
     c.vence=el('ed_fec').value||''; c.prioridad=el('ed_pri').value; c.cat=el('ed_cat').value;
     c.repite=el('ed_rep').value; c.objetivo=el('ed_obj').value;
+    c.tipo=el('ed_tipo').value; c.cantidad=Math.max(1,Math.round(Number(el('ed_cant').value)||1));
     pGuardar(c).then(function(){toast('Guardado')});
   });
   el('ed_no').addEventListener('click',pRefrescar);

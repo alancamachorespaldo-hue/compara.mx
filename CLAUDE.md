@@ -686,6 +686,20 @@ republicar** (lo exige la herramienta y evita pisar lo que Alan haya guardado de
 Son dos artifacts distintos: republicar el gestor no cambia nada en el Centro, que fue justo la
 confusión del 25-nov-2026.
 
+**El almacenamiento del Centro (bug del 28-nov-2026).** El Centro preguntaba por `window.claude`
+al arrancar, y el runtime de claude.ai lo pone un momento después: la página creía estar fuera de
+claude.ai y guardaba tareas, bandeja, ediciones y metas solo en ese navegador (respaldo local) —las
+últimas tareas en la cuenta eran del 25-nov—. Ahora espera hasta 6 s a `window.claude`; dentro de
+claude.ai nunca usa el respaldo local, y lo que había quedado ahí se sube a la cuenta la primera vez
+que conecta (solo crea, nunca pisa). Una tarea que no llega a la cuenta queda en cola en el
+dispositivo («sin sincronizar») y se reintenta sola. **No vuelvas a preguntar por `window.claude`
+de forma síncrona**: siempre esperar a que aparezca.
+
+**Planificador: objetivos de la semana por tipo de trabajo** (colección `semanas`, un documento por
+lunes `{objetivos:{tipo:meta}}`). Tipos: categorías nuevas, guías de Amazon, guías de ML, productos
+dados de alta, categorías a la plantilla nueva, SEO, redes, mantenimiento, otro. Cada tarea lleva
+`tipo` y `cantidad`; cuentan las HECHAS en la semana (con su cantidad) y aparte las programadas.
+
 **Editar un producto desde el Centro** (pestaña «Editar» del detalle, 25-nov-2026): nombre, marca,
 `precioML`, `precioAmz`, `linkML`, `linkAmz`, `mlId`, `activo`, `pausaML`, `pausaAmz` y
 `_eliminado`. Se guarda en la colección `productos` de su `db` —**solo los campos que cambiaron**,
