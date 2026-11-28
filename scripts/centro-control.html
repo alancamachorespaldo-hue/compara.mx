@@ -3805,7 +3805,10 @@ function iniciarPlan(){
     var engancha=function(col,set){
       db.collection(col).onSnapshot(function(s){
         clearTimeout(reloj); pEstado='ok';
-        set(s.docs.map(function(d){var o=d.data()||{};o.id=d.id;return o}));
+        /* los documentos llegan CONGELADOS (solo lectura) desde el runtime de nov-2026: ponerles
+           el id directamente lanzaba un error en modo estricto y la lista de tareas quedaba vacía.
+           Siempre se trabaja sobre una copia */
+        set(s.docs.map(function(d){var o=pCopia(d.data());o.id=d.id;return o}));
         pRefrescar();
       },function(e){pEstado='error'; pErr=e.code; pRefrescar()});
     };
@@ -3813,30 +3816,30 @@ function iniciarPlan(){
     engancha('semanas',function(v){PSEM={};v.forEach(function(o){PSEM[o.id]=o})});
     setTimeout(pVaciarCola,1500);
     db.collection('especs').onSnapshot(function(s2){
-      ESP={}; s2.docs.forEach(function(d2){var o=d2.data()||{};ESP[d2.id]=o});
+      ESP={}; s2.docs.forEach(function(d2){var o=pCopia(d2.data());ESP[d2.id]=o});
       if(VIEW==='productos'&&pSel&&!pEditEsp)detalle(pSel);
     },function(){});
     db.collection('productos').onSnapshot(function(s2){
-      EDI={}; s2.docs.forEach(function(d2){var o=d2.data()||{};EDI[d2.id]=o});
+      EDI={}; s2.docs.forEach(function(d2){var o=pCopia(d2.data());EDI[d2.id]=o});
       if(VIEW==='productos'&&pSel&&pTab!=='editar')detalle(pSel);
     },function(){});
     // Lo capturado sobre las fichas nuevas de la bandeja: enlace de afiliado, correcciones y la
     // cola de publicación. Vive aquí, nunca en el repo, hasta que se aplique con el script.
     db.collection('bandeja').onSnapshot(function(s2){
-      BEDI={}; s2.docs.forEach(function(d2){var o=d2.data()||{};BEDI[d2.id]=o});
+      BEDI={}; s2.docs.forEach(function(d2){var o=pCopia(d2.data());BEDI[d2.id]=o});
       if(VIEW==='productos'&&modoBandeja())pintarBandeja();
     },function(){});
     engancha('objetivos',function(v){POBJ=v});
     // metas de la sección Analítica (KPI contra objetivo)
     db.collection('kpis').onSnapshot(function(s2){
-      AKPI=s2.docs.map(function(d2){var o=d2.data()||{};o.id=d2.id;return o});
+      AKPI=s2.docs.map(function(d2){var o=pCopia(d2.data());o.id=d2.id;return o});
       if(VIEW==='analitica'&&AP&&AF)anPintarDash();
     },function(){});
     // Analítica al día sin republicar: la tarea programada «Centro · analítica al día» sube cada
     // mañana analitica.json partido en trozos (scripts/analitica-db.js). Se usa si es más nuevo
     // que el analitica.json publicado al lado de la página.
     db.collection('analitica').onSnapshot(function(s2){
-      var por={}; s2.docs.forEach(function(d2){por[d2.id]=d2.data()||{}});
+      var por={}; s2.docs.forEach(function(d2){por[d2.id]=pCopia(d2.data())});
       var m=por.meta; if(!m||!m.partes)return;
       var txt='';
       for(var i=0;i<m.partes;i++){if(!por['p'+i]||typeof por['p'+i].s!=='string')return; txt+=por['p'+i].s}
@@ -3874,6 +3877,8 @@ function iniciarPlan(){
   })();
 }
 var pErr='';
+/* copia profunda y modificable de un documento de la base (llegan congelados) */
+function pCopia(x){try{return x?JSON.parse(JSON.stringify(x)):{}}catch(e){return {}}}
 /* Lo que el bug de arriba dejó guardado SOLO en este navegador (el respaldo local) se sube
    a la cuenta la primera vez que la conexión funciona. Nunca pisa: solo crea lo que en la
    cuenta no existe. La copia local se conserva aparte por si acaso. */

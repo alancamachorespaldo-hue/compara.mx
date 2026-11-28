@@ -693,7 +693,9 @@ claude.ai y guardaba tareas, bandeja, ediciones y metas solo en ese navegador (r
 claude.ai nunca usa el respaldo local, y lo que había quedado ahí se sube a la cuenta la primera vez
 que conecta (solo crea, nunca pisa). Una tarea que no llega a la cuenta queda en cola en el
 dispositivo («sin sincronizar») y se reintenta sola. **No vuelvas a preguntar por `window.claude`
-de forma síncrona**: siempre esperar a que aparezca.
+de forma síncrona**: siempre esperar a que aparezca. **Y los documentos que entrega la base llegan CONGELADOS** (solo
+lectura): ponerles `o.id=…` lanzaba un error en modo estricto y la lista de tareas y de metas quedaba
+vacía aunque la base las tuviera. Siempre trabajar sobre una copia (`pCopia(d.data())`).
 
 **Planificador: objetivos de la semana por tipo de trabajo** (colección `semanas`, un documento por
 lunes `{objetivos:{tipo:meta}}`). Tipos: categorías nuevas, guías de Amazon, guías de ML, productos
