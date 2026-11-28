@@ -466,9 +466,14 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   clic, ventana ▾ tipo Excel, origen legible (ChatGPT, Bing…), categoría y tipo de página sacados de
   la página de entrada, mapa de México por ciudad/estado, explorador con columnas a elegir y
   «Copiar para Excel», y **metas** (colección `kpis` del almacenamiento del artifact: cifra por
-  semana o mes, opcionalmente con los filtros de ese momento, con proyección al cierre). Los
-  usuarios del tablero son **suma por fila** (~15-20% arriba del único de GA4; el exacto se enseña al
-  lado cuando el rango coincide). GA4 no da coordenadas: salen de `scripts/_geo-mx.js` (ciudad+estado
+  semana o mes CONCRETOS —`desde`/`hasta`, p. ej. «100 clics en enlaces de afiliado la semana del 23
+  al 29 de nov», «10 usuarios de Bing»—, con curva acumulada contra el ritmo y proyección al cierre).
+  **Cifras de GA4, no sumas (28-nov-2026):** «Usuarios» es `activeUsers` (lo que enseña GA4), y como
+  los usuarios no se pueden sumar fila por fila (salía ~15-20% arriba), `ga4.exactos` trae la cifra
+  exacta de cada periodo con nombre —7/28 días y sus anteriores, 90 días, cada semana lunes-domingo y
+  cada mes— en total y por canal, fuente, estado y dispositivo. Con ese rango y a lo más un filtro de
+  esas dimensiones el Centro enseña la cifra de GA4 («dato de GA4»); si no, la suma por fila por el
+  cociente exacto/suma del periodo («≈ estimado»). La serie diaria usa el cociente de cada día. GA4 no da coordenadas: salen de `scripts/_geo-mx.js` (ciudad+estado
   → lat/lon; lo que no está cae en el centro de su estado con borde punteado). El tráfico de
   `localhost` se descarta en el Centro.
   **Se actualiza sin republicar (28-nov-2026):** la tarea programada local «Centro · analítica al día»

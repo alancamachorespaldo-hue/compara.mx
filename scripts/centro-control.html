@@ -223,7 +223,38 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
 .an-seg button:last-child{border-right:0}
 .an-seg button[aria-pressed="true"]{background:var(--ac);color:#fff}
 .an-lbl{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
-.an-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.an-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
+.an-g2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.an-mc{width:100%;height:84px;display:block;overflow:visible}
+.an-mc .rt{stroke:var(--faint);stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+.an-mc .mt{stroke:var(--line);stroke-width:1}
+.an-mc .ac{fill:none;stroke:var(--ac);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.an-mc .pr{fill:none;stroke:var(--ac);stroke-width:1.5;stroke-dasharray:2 3;opacity:.6}
+.an-mc circle{fill:var(--ac);stroke:var(--surface);stroke-width:2}
+.an-mc text{fill:var(--faint);font-size:9px}
+.an-meta .per{font-size:11.5px;color:var(--muted);font-weight:600}
+.an-prev{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--muted)}
+.an-prev b{color:var(--fg)}
+@media (max-width:900px){
+  #v-analitica .an-g2{grid-template-columns:minmax(0,1fr)}
+  #v-analitica .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #v-analitica .kpi{padding:10px 11px}
+  #v-analitica .kpi .val{font-size:21px}
+  #v-analitica .an-fbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:3px;-webkit-overflow-scrolling:touch}
+  #v-analitica .an-fbar::-webkit-scrollbar{display:none}
+  #v-analitica .an-fbar>*{flex:none}
+  #v-analitica .an-fbar>[style*="margin-left:auto"]{margin-left:8px!important}
+  /* en celular la barra pasa abajo del nombre: así «Ciudad de México» o una ruta larga se leen enteras */
+  #v-analitica .an-row{grid-template-columns:minmax(0,1fr) auto 34px;column-gap:8px;row-gap:3px;font-size:12.5px;padding:6px 4px}
+  #v-analitica .an-row .bar{grid-column:1/-1;grid-row:2;min-width:0;height:4px}
+  #v-analitica .an-row .v{grid-column:2;grid-row:1}#v-analitica .an-row .pc{grid-column:3;grid-row:1}
+  #v-analitica .card>.hd .an-seg,#v-analitica .card>.hd label.f{margin-left:0!important}
+  body>.an-pop{position:fixed!important;left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-width:none;max-height:78vh}
+  body>.an-pop .lst{max-height:46vh}
+  #v-analitica .an-form{grid-template-columns:minmax(0,1fr)}
+  #v-analitica .an-metas{grid-template-columns:minmax(0,1fr)}
+  #v-analitica .an-head .btn{margin-left:0!important}
+}
 .an-rows{display:flex;flex-direction:column;gap:1px}
 .an-row{display:grid;grid-template-columns:minmax(0,1fr) 64px 52px 38px;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:5px 6px;font:inherit;font-size:12.5px;color:var(--fg);cursor:pointer}
 .an-row:hover{background:var(--surface2)}
@@ -4306,8 +4337,19 @@ function anPrep(){
   /* las visitas desde localhost son las pruebas de la copia local del sitio, no gente */
   var local={}; d.fuente.forEach(function(f,i){if(/localhost|127\.0\.0\.1/.test(f))local[i]=1});
   var real=function(r){return !local[r[2]]};
+  var ses=h.sesiones.filas.filter(real);
+  /* cifras exactas de GA4 por periodo (ver exactosGA4 en analitica.mjs) */
+  var ex={}, p28=null;
+  ((AN.ga4.exactos&&AN.ga4.exactos.periodos)||[]).forEach(function(p){ex[p.desde+'|'+p.hasta]=p;if(p.id==='d28')p28=p});
+  /* por día: la cifra de GA4 entre la suma por fila de ese día. Multiplicar cada fila por
+     el cociente de su día deja la serie sin filtros idéntica a GA4 y la filtrada, cerca */
+  var dia={}, fu={}, fs={}, rdU={}, rdS={};
+  (AN.ga4.serie||[]).forEach(function(x){dia[x.fecha]=x});
+  ses.forEach(function(x){var f=d.fecha[x[0]];fu[f]=(fu[f]||0)+x[8];fs[f]=(fs[f]||0)+x[7]});
+  Object.keys(fu).forEach(function(f){var e=dia[f];rdU[f]=e&&fu[f]?Math.min(1,e.usuarios/fu[f]):1;rdS[f]=e&&fs[f]?Math.min(1,e.sesiones/fs[f]):1});
+  anRatioCache={};
   return {
-    h:h, d:d, ses:h.sesiones.filas.filter(real), ev:h.eventos.filas.filter(real), desde:h.desde, hasta:h.hasta,
+    h:h, d:d, ses:ses, ev:h.eventos.filas.filter(real), desde:h.desde, hasta:h.hasta, ex:ex, p28:p28, rdU:rdU, rdS:rdS,
     origen:d.fuente.map(anOrigen),
     canal:d.canal.map(function(c){return AN_CANAL[c]||c}),
     cat:d.entrada.map(function(r){return r==='(not set)'?'(sin página)':anCatNombre(anCat(r))}),
@@ -4380,8 +4422,68 @@ function anVacio(){return {sesiones:0,usuarios:0,vistas:0,inter:0,nuevos:0,clics
 function anSumaSes(o,r){o.sesiones+=r[7];o.usuarios+=r[8];o.vistas+=r[9];o.inter+=r[10];o.nuevos+=r[11]}
 function anSumaEv(o,r){o.eventos+=r[8];o.evUsuarios+=r[9];var t=AP.evT[r[6]];if(t){o.clics+=r[8];o[t]+=r[8]}}
 function anSuma(ses,ev){var o=anVacio();ses.forEach(function(r){anSumaSes(o,r)});ev.forEach(function(r){anSumaEv(o,r)});return o}
+/* ── cifras de GA4 contra sumas por fila (28-nov-2026) ──
+   Los usuarios no se pueden sumar fila por fila: quien vuelve otro día o entra por dos
+   páginas cuenta dos veces, y el tablero salía ~15-20% arriba de GA4. analitica.mjs trae
+   la cifra exacta de cada periodo con nombre (7/28/90 días, cada semana, cada mes) en
+   total y por canal, fuente, estado y dispositivo. Si el rango y los filtros caben ahí,
+   se enseña esa cifra («dato de GA4»); si no, la suma por fila multiplicada por el
+   cociente exacto/suma de ese periodo («≈ estimado»). Vistas, eventos y clics sí se suman. */
+var AN_EXDIM={canal:1,origen:1,fuente:1,estado:1,dispositivo:1};
+var AN_EXK=['usuarios','nuevos','sesiones','inter','vistas'];
+var AN_LOCAL=/localhost|127\.0\.0\.1/;
+var anRatioCache={};
+function anFilSes(F){return Object.keys(F||{}).filter(function(k){return F[k]&&F[k].length&&AN_DIMS[k]&&AN_DIMS[k].tab!=='ev'})}
+function anPerEx(R){return AP.ex[R.desde+'|'+R.hasta]||null}
+function anDeArr(a){var o={};AN_EXK.forEach(function(k,i){o[k]=(a&&a[i])||0});return o}
+function anSumaArr(o,a){var x=anDeArr(a);AN_EXK.forEach(function(k){o[k]+=x[k]})}
+/* los valores crudos de GA4 que caen en un valor de los que enseña el Centro */
+function anCrudos(dim,val,p){
+  var m=p.d[dim==='origen'?'fuente':dim]||{}, DEV={desktop:'Computadora',mobile:'Celular',tablet:'Tableta'};
+  return Object.keys(m).filter(function(raw){
+    if(dim==='origen')return anOrigen(raw)===val&&!AN_LOCAL.test(raw);
+    if(dim==='fuente')return raw===val&&!AN_LOCAL.test(raw);
+    if(dim==='canal')return (AN_CANAL[raw]||raw)===val;
+    if(dim==='dispositivo')return (DEV[raw]||raw)===val;
+    return raw===val;
+  });
+}
+/* la cifra de GA4 para un rango y unos filtros, o null si GA4 no la dio */
+function anExacto(R,F){
+  var p=anPerEx(R); if(!p||!p.d)return null;
+  var ks=anFilSes(F);
+  if(!ks.length){
+    var t=anDeArr(p.t), loc=anDeArr();
+    Object.keys(p.d.fuente||{}).forEach(function(raw){if(AN_LOCAL.test(raw))anSumaArr(loc,p.d.fuente[raw])});
+    AN_EXK.forEach(function(k){t[k]=Math.max(0,t[k]-loc[k])});
+    t.tipo='ga4'; return t;
+  }
+  if(ks.length>1||!AN_EXDIM[ks[0]])return null;
+  var dim=ks[0], o=anDeArr(), n=0, tabla=p.d[dim==='origen'?'fuente':dim]||{};
+  F[dim].forEach(function(val){anCrudos(dim,val,p).forEach(function(raw){anSumaArr(o,tabla[raw]);n++})});
+  o.tipo=n>1?'suma':'ga4'; return o;
+}
+/* cociente GA4 / suma por fila del periodo (o de los últimos 28 días si no tiene cifra) */
+function anRatio(R){
+  var key=R.desde+'|'+R.hasta; if(anRatioCache[key])return anRatioCache[key];
+  var p=anPerEx(R), Rr=R;
+  if(!p&&AP.p28){p=AP.p28;Rr={desde:p.desde,hasta:p.hasta}}
+  var q={usuarios:1,nuevos:1,sesiones:1,inter:1};
+  if(p){
+    var e=anExacto(Rr,{}), sm=anVacio();
+    anFiltra(AP.ses,false,null,Rr,{}).forEach(function(x){anSumaSes(sm,x)});
+    if(e)['usuarios','nuevos','sesiones','inter'].forEach(function(k){if(sm[k]>0)q[k]=Math.min(1,e[k]/sm[k])});
+  }
+  return anRatioCache[key]=q;
+}
+function anAjusta(o,q){['usuarios','nuevos','sesiones','inter'].forEach(function(k){o[k]=Math.round(o[k]*q[k])});o.evUsuarios=Math.round(o.evUsuarios*q.usuarios);return o}
 function anTotales(rango,filtros){
-  return anSuma(anFiltra(AP.ses,false,null,rango,filtros),anFiltra(AP.ev,true,null,rango,filtros));
+  var F=filtros||AF.f, R=rango||anRangoAct();
+  var o=anSuma(anFiltra(AP.ses,false,null,R,F),anFiltra(AP.ev,true,null,R,F));
+  var e=anExacto(R,F);
+  if(e){AN_EXK.forEach(function(k){o[k]=e[k]});o.tipo=e.tipo}
+  else {anAjusta(o,anRatio(R));o.tipo='estimado'}
+  return o;
 }
 /* agrupa por una dimensión (excluyendo su propio filtro, como un control de Looker) */
 function anAgrupa(dim){
@@ -4389,7 +4491,14 @@ function anAgrupa(dim){
   var get=function(v){return g[v]||(g[v]=Object.assign({k:v},anVacio()))};
   if(t!=='ev')anFiltra(AP.ses,false,dim).forEach(function(r){anSumaSes(get(anVal(dim,r,false)),r)});
   if(t!=='ses')anFiltra(AP.ev,true,dim).forEach(function(r){anSumaEv(get(anVal(dim,r,true)),r)});
-  return Object.keys(g).map(function(k){return g[k]});
+  var R=anRangoAct(), q=anRatio(R);
+  /* con este panel como único filtro posible, cada barra puede llevar la cifra de GA4 */
+  var exOk=AN_EXDIM[dim]&&anPerEx(R)&&!anFilSes(AF.f).filter(function(k){return k!==dim}).length;
+  return Object.keys(g).map(function(k){
+    var o=g[k];
+    if(exOk){var f={};f[dim]=[k];var e=anExacto(R,f);if(e&&(e.usuarios||e.sesiones)){AN_EXK.forEach(function(x){o[x]=e[x]});return o}}
+    return anAjusta(o,q);
+  });
 }
 /* qué se mide en un desglose: la medida elegida, salvo que esa dimensión no la tenga */
 function anMedDe(dim){
@@ -4461,21 +4570,18 @@ function anKpis(R){
   };
   var inter=a.sesiones?a.inter/a.sesiones:null, interB=b&&b.sesiones?b.inter/b.sesiones:null;
   var cps=a.sesiones?a.clics/a.sesiones:null, cpsB=b&&b.sesiones?b.clics/b.sesiones:null;
-  /* el número exacto de usuarios de GA4 cuando el rango y los filtros coinciden con un periodo ya calculado */
-  var exacto='';
-  if(!anActivos().length&&AN.ga4.periodos){
-    ['7d','28d'].forEach(function(p){var x=AN.ga4.periodos[p]&&AN.ga4.periodos[p].actual;if(x&&x.desde===R.desde&&x.hasta===R.hasta)exacto='exacto GA4: '+anNum(x.usuarios)});
-  }
+  var origen=a.tipo==='ga4'?'dato de GA4':(a.tipo==='suma'?'suma de GA4':'≈ estimado');
   return '<div class="kpis">'+
-    k('usuarios','Usuarios',anNum(a.usuarios),a.usuarios,b&&b.usuarios,exacto||'suma por día')+
+    k('usuarios','Usuarios',anNum(a.usuarios),a.usuarios,b&&b.usuarios,origen)+
     k('nuevos','Usuarios nuevos',anNum(a.nuevos),a.nuevos,b&&b.nuevos,anPct(a.nuevos,a.usuarios)+' del total')+
-    k('sesiones','Sesiones',anNum(a.sesiones),a.sesiones,b&&b.sesiones)+
+    k('sesiones','Sesiones',anNum(a.sesiones),a.sesiones,b&&b.sesiones,origen)+
     k('vistas','Páginas vistas',anNum(a.vistas),a.vistas,b&&b.vistas,a.sesiones?(a.vistas/a.sesiones).toFixed(1)+' por sesión':'')+
     k('inter','Sesiones con interacción',inter==null?'—':Math.round(inter*100)+'%',inter,interB,'más de 10 s o 2 páginas')+
     k('clics','Clics a tienda',anNum(a.clics),a.clics,b&&b.clics,'ML '+anNum(a.ml)+' · Amazon '+anNum(a.amz))+
     k('cps','Clics por 100 sesiones',cps==null?'—':(cps*100).toFixed(1),cps,cpsB)+
     k('eventos','Eventos',anNum(a.eventos),a.eventos,b&&b.eventos,'sin session_start ni first_visit')+
-    '</div>';
+    '</div>'+
+    (a.tipo==='estimado'?'<div class="an-nota">Usuarios y sesiones van <b>≈ estimados</b>: GA4 da la cifra exacta por periodo (7 o 28 días, una semana de lunes a domingo, un mes) con un solo filtro de origen, canal, estado o dispositivo. Con este rango o estos filtros se corrige la suma por fila con la proporción de GA4.</div>':'');
 }
 
 /* serie diaria de la medida elegida, partida por una dimensión (top 5 + otros) */
@@ -4486,11 +4592,12 @@ function anSerieDash(R){
   for(var f=R.desde;f<=R.hasta;f=anMas(f,1))fechas.push(f);
   var pos={}; fechas.forEach(function(f,j){pos[f]=j});
   var rows=usaEv?anFiltra(AP.ev,true,null,R):anFiltra(AP.ses,false,null,R);
-  var valor=function(r){if(usaEv)return AP.evT[r[6]]?r[8]:0;return m==='sesiones'?r[7]:(m==='vistas'?r[9]:r[8])};
+  var valor=function(r){if(usaEv)return AP.evT[r[6]]?r[8]:0;var f=AP.d.fecha[r[0]];return m==='sesiones'?r[7]*(AP.rdS[f]||1):(m==='vistas'?r[9]:r[8]*(AP.rdU[f]||1))};
+  var redondea=function(S){S.forEach(function(x){x.v=x.v.map(function(n){return Math.round(n)})});return S};
   if(!dim){
     var v=fechas.map(function(){return 0});
     rows.forEach(function(r){v[pos[AP.d.fecha[r[0]]]]+=valor(r)});
-    return {fechas:fechas,series:[{n:AN_MEDS[m],c:'var(--ac)',v:v}],dim:''};
+    return {fechas:fechas,series:redondea([{n:AN_MEDS[m],c:'var(--ac)',v:v}]),dim:''};
   }
   var tot={}; rows.forEach(function(r){var k=anVal(dim,r,usaEv);tot[k]=(tot[k]||0)+valor(r)});
   var top=Object.keys(tot).filter(function(k){return tot[k]>0}).sort(function(a,b){return tot[b]-tot[a]}).slice(0,5);
@@ -4500,7 +4607,7 @@ function anSerieDash(R){
   var otros={n:'Otros',c:'var(--s0)',v:fechas.map(function(){return 0})}, hayOtros=false;
   rows.forEach(function(r){var k=anVal(dim,r,usaEv),x=valor(r);if(!x)return;var s=S[k];if(!s){s=otros;hayOtros=true}s.v[pos[AP.d.fecha[r[0]]]]+=x});
   var series=top.map(function(k){return S[k]}); if(hayOtros)series.push(otros);
-  return {fechas:fechas,series:series,dim:dim};
+  return {fechas:fechas,series:redondea(series),dim:dim};
 }
 function anLineas(D){
   var F=D.fechas, S=D.series;
@@ -4584,7 +4691,8 @@ function anMapa(){
   };
   anFiltra(AP.ses,false,dim).forEach(function(r){pon(r,false)});
   anFiltra(AP.ev,true,dim).forEach(function(r){pon(r,true)});
-  var pts=Object.keys(g).map(function(k){var o=g[k];if(porEstado&&o.w){o.lat/=o.w;o.lon/=o.w}return o}).filter(function(o){return o[m]>0&&o.w});
+  var qm=anRatio(anRangoAct());
+  var pts=Object.keys(g).map(function(k){var o=g[k];if(porEstado&&o.w){o.lat/=o.w;o.lon/=o.w}anAjusta(o,qm);return o}).filter(function(o){return o[m]>0&&o.w});
   var max=pts.reduce(function(a,o){return Math.max(a,o[m])},1);
   pts.sort(function(a,b){return b[m]-a[m]});
   var sel=AF.f[dim]||[];
@@ -4621,46 +4729,183 @@ function anMapaTip(raiz){
 }
 
 /* metas: una cifra, un periodo y (opcional) los filtros con que se mide */
-function anPeriodoMeta(per,atras){
-  var fin=AP.hasta, ini, p;
-  if(per==='semana'){p=fin.split('-');var dw=(new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()+6)%7;ini=anMas(fin,-dw);
-    if(atras){fin=anMas(ini,-1);ini=anMas(fin,-6)}
-    return {desde:ini,hasta:fin,total:7};}
-  ini=fin.slice(0,8)+'01';
-  if(atras){fin=anMas(ini,-1);ini=fin.slice(0,8)+'01'}
-  var sig=anMas(ini.slice(0,8)+'28',4).slice(0,8)+'01';
-  return {desde:ini,hasta:fin,total:anDiasEntre(ini,anMas(sig,-1))};
+/* ── metas: una cifra en una semana o un mes CONCRETOS (28-nov-2026) ──
+   «La semana del 23 al 29 de noviembre la meta es 100 clics en enlaces de afiliado»,
+   «Usuarios que llegan por Bing, 10 esa semana». Cada meta guarda qué se mide, con qué
+   filtro, el periodo exacto (desde/hasta) y la cifra; aquí se calcula cómo va, día a día. */
+var AN_MET_NOM={usuarios:'usuarios',nuevos:'usuarios nuevos',sesiones:'sesiones',vistas:'páginas vistas',
+  clics:'clics en enlaces de afiliado',ml:'clics a Mercado Libre',amz:'clics a Amazon',eventos:'eventos'};
+var AN_MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var AN_MES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+var AN_META_DIMS=[['origen','Origen (ChatGPT, Bing, Google…)'],['canal','Canal'],['categoria','Categoría'],['tipo','Tipo de página'],
+  ['entrada','Página de entrada'],['estado','Estado'],['ciudad','Ciudad'],['dispositivo','Dispositivo']];
+var anMetaDraft={met:'clics',ev:'',dim:'',val:'',per:'semana',cual:'',num:'',nom:''};
+
+function anLunes(f){var p=f.split('-'),dw=(new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()+6)%7;return anMas(f,-dw)}
+function anFinMes(f){var sig=anMas(f.slice(0,8)+'28',4).slice(0,8)+'01';return anMas(sig,-1)}
+function anEtqPeriodo(per,desde,hasta){
+  var a=desde.split('-'),b=hasta.split('-');
+  if(per==='mes')return AN_MESES[+a[1]-1].replace(/^./,function(c){return c.toUpperCase()})+' '+a[0];
+  return 'Semana del '+(+a[2])+(a[1]!==b[1]?' de '+AN_MES3[+a[1]-1]:'')+' al '+(+b[2])+' de '+AN_MES3[+b[1]-1];
+}
+/* semanas (lunes a domingo) o meses que se pueden elegir: los que tienen datos y los próximos */
+function anOpcionesPeriodo(per){
+  var hoy=AP.hasta, out=[];
+  if(per==='semana'){
+    var cur=anLunes(hoy);
+    for(var l=anMas(cur,28);anMas(l,6)>=AP.desde;l=anMas(l,-7)){
+      var rel=l===cur?' · esta semana':(l===anMas(cur,7)?' · la próxima':(l===anMas(cur,-7)?' · la pasada':''));
+      out.push({desde:l,hasta:anMas(l,6),etq:anEtqPeriodo('semana',l,anMas(l,6))+rel});
+    }
+  } else {
+    var c=hoy.slice(0,8)+'01', n1=anMas(anFinMes(c),1), n2=anMas(anFinMes(n1),1);
+    [n2,n1].forEach(function(m){out.push({desde:m,hasta:anFinMes(m),etq:anEtqPeriodo('mes',m)+(m===n1?' · el próximo':'')})});
+    for(var m=c;anFinMes(m)>=AP.desde;m=anMas(m,-1).slice(0,8)+'01')
+      out.push({desde:m,hasta:anFinMes(m),etq:anEtqPeriodo('mes',m)+(m===c?' · este mes':'')});
+  }
+  return out;
+}
+/* metas viejas (sin fechas): la semana o el mes en curso */
+function anMetaPeriodo(o){
+  if(o.desde&&o.hasta)return {desde:o.desde,hasta:o.hasta};
+  var hoy=AP.hasta;
+  if(o.periodo==='semana'){var l=anLunes(hoy);return {desde:l,hasta:anMas(l,6)}}
+  var i=hoy.slice(0,8)+'01'; return {desde:i,hasta:anFinMes(i)};
+}
+function anMetaQue(o){
+  var F=o.filtros||{};
+  var t=o.metrica==='eventos'&&F.evento&&F.evento.length?'eventos «'+F.evento.join(', ')+'»':(AN_MET_NOM[o.metrica]||o.metrica);
+  var f=Object.keys(F).filter(function(k){return k!=='evento'&&F[k]&&F[k].length&&AN_DIMS[k]})
+    .map(function(k){return AN_DIMS[k].t+': '+F[k].join(', ')}).join(' · ');
+  return t+(f?' · '+f:'');
+}
+function anMetaCalc(o){
+  var P=anMetaPeriodo(o), hoy=AP.hasta, F=o.filtros||{}, total=anDiasEntre(P.desde,P.hasta);
+  var r={P:P,total:total,meta:Number(o.meta)||0,dias:[],actual:0,trans:0};
+  if(P.desde>hoy){r.futuro=true;return r}
+  var fin=P.hasta<hoy?P.hasta:hoy, R={desde:P.desde,hasta:fin};
+  var t=anTotales(R,F);
+  r.actual=t[o.metrica]||0; r.tipo=t.tipo; r.trans=anDiasEntre(P.desde,fin); r.cerrada=P.hasta<hoy;
+  r.incompleta=P.desde<AP.desde;
+  var esEv=['clics','ml','amz','eventos'].indexOf(o.metrica)>=0;
+  /* día por día, escalado para que el acumulado cierre justo en la cifra del periodo */
+  var dias={}; for(var f=P.desde;f<=fin;f=anMas(f,1))dias[f]=0;
+  if(esEv)anFiltra(AP.ev,true,null,R,F).forEach(function(x){var q=anVacio();anSumaEv(q,x);dias[AP.d.fecha[x[0]]]+=q[o.metrica]||0});
+  else anFiltra(AP.ses,false,null,R,F).forEach(function(x){var q=anVacio();anSumaSes(q,x);dias[AP.d.fecha[x[0]]]+=q[o.metrica]||0});
+  var ks=Object.keys(dias).sort(), suma=0; ks.forEach(function(k){suma+=dias[k]});
+  var esc2=suma?r.actual/suma:0, ac=0;
+  r.dias=ks.map(function(k){ac+=dias[k]*esc2;return Math.round(ac)});
+  r.proy=r.trans?Math.round(r.actual/r.trans*total):r.actual;
+  var A=o.periodo==='mes'?{desde:anMas(P.desde,-1).slice(0,8)+'01',hasta:anMas(P.desde,-1)}:{desde:anMas(P.desde,-7),hasta:anMas(P.desde,-1)};
+  if(A.desde>=AP.desde)r.antes=anTotales(A,F)[o.metrica]||0;
+  return r;
+}
+/* la curva: lo acumulado (línea llena), el ritmo para llegar (punteada) y la proyección */
+function anMetaCurva(r){
+  var W=300,H=84,PL=2,PR=2,PT=8,PB=14,n=Math.max(2,r.total);
+  var max=Math.max(r.meta,r.actual,r.proy||0,1)*1.08;
+  var x=function(i){return PL+(W-PL-PR)*(i/(n-1))}, y=function(v){return PT+(H-PT-PB)*(1-v/max)};
+  var h='<line class="mt" x1="'+PL+'" x2="'+(W-PR)+'" y1="'+y(r.meta).toFixed(1)+'" y2="'+y(r.meta).toFixed(1)+'"/>'+
+    '<text x="'+(W-PR)+'" y="'+(y(r.meta)-3).toFixed(1)+'" text-anchor="end">meta '+anNum(r.meta)+'</text>'+
+    '<line class="rt" x1="'+x(0)+'" y1="'+y(0)+'" x2="'+x(n-1)+'" y2="'+y(r.meta).toFixed(1)+'"/>';
+  if(r.dias.length){
+    var pts=r.dias.map(function(v,i){return x(i).toFixed(1)+','+y(v).toFixed(1)}).join(' ');
+    var li=r.dias.length-1;
+    if(!r.cerrada&&li<n-1)h+='<line class="pr" x1="'+x(li).toFixed(1)+'" y1="'+y(r.dias[li]).toFixed(1)+'" x2="'+x(n-1).toFixed(1)+'" y2="'+y(r.proy).toFixed(1)+'"/>';
+    h+='<polyline class="ac" points="'+(r.dias.length===1?x(0)+','+y(0)+' ':'')+pts+'"/>'+
+      '<circle cx="'+x(li).toFixed(1)+'" cy="'+y(r.dias[li]).toFixed(1)+'" r="3.5"/>';
+  }
+  var d0=r.P.desde.split('-'), d1=r.P.hasta.split('-');
+  h+='<text x="'+PL+'" y="'+(H-2)+'">'+(+d0[2])+' '+AN_MES3[+d0[1]-1]+'</text><text x="'+(W-PR)+'" y="'+(H-2)+'" text-anchor="end">'+(+d1[2])+' '+AN_MES3[+d1[1]-1]+'</text>';
+  return '<svg class="an-mc" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Avance acumulado contra el ritmo de la meta">'+h+'</svg>';
+}
+function anMetaTarjeta(o){
+  var r=anMetaCalc(o), meta=r.meta, pct=meta?Math.round(r.actual/meta*100):0;
+  var est=r.futuro?['mute','Por empezar']:(r.cerrada?(r.actual>=meta?['ok','Cumplida']:['bad','No se cumplió · '+pct+'%'])
+    :(r.actual>=meta?['ok','Cumplida']:(r.proy>=meta?['ok','En ritmo']:(r.proy>=meta*0.8?['warn','Cerca']:['bad','Atrasada']))));
+  var antes=r.antes!=null?' · '+(o.periodo==='mes'?'el mes anterior':'la semana anterior')+': '+anNum(r.antes):'';
+  var linea=r.futuro?'Empieza el '+esc(anDia(r.P.desde))+'.'
+    :(r.cerrada?'Cerró en <b>'+anNum(r.actual)+'</b> de '+anNum(meta)+antes
+    :'Al ritmo de hoy cierra en <b>'+anNum(r.proy)+'</b> · día '+r.trans+' de '+r.total+antes);
+  var tipo=['usuarios','nuevos','sesiones'].indexOf(o.metrica)>=0&&r.tipo?(r.tipo==='estimado'?' · ≈ estimado':' · dato de GA4'):'';
+  return '<div class="an-meta">'+
+    '<div class="top"><b>'+esc(o.nombre||(anNum(meta)+' '+anMetaQue(o)))+'</b><span class="chip '+est[0]+'">'+esc(est[1])+'</span></div>'+
+    '<div class="per">'+esc(anEtqPeriodo(o.periodo||'semana',r.P.desde,r.P.hasta))+'</div>'+
+    '<div><span class="big">'+anNum(r.actual)+'</span> <span class="sm">de '+anNum(meta)+' '+esc(anMetaQue(o))+(meta?' · '+pct+'%':'')+'</span></div>'+
+    (r.futuro?'':anMetaCurva(r))+
+    '<div class="sm">'+linea+tipo+'</div>'+
+    (r.incompleta?'<div class="sm">Los datos del tablero empiezan el '+esc(anDia(AP.desde))+': lo de antes no cuenta.</div>':'')+
+    '<div class="row" style="gap:6px"><button type="button" class="btn sm" data-act="metaver" data-id="'+esc(o.id)+'">Ver en el tablero</button>'+
+    '<button type="button" class="btn sm" data-act="metadel" data-id="'+esc(o.id)+'">'+(anBorra===o.id?'¿Seguro? Clic otra vez':'Quitar')+'</button></div></div>';
+}
+/* los valores de una dimensión en los 90 días, de más a menos visitas, para el formulario */
+function anValoresDim(dim){
+  var esEv=AN_DIMS[dim].tab==='ev', c={};
+  (esEv?AP.ev:AP.ses).forEach(function(x){var v=anVal(dim,x,esEv);c[v]=(c[v]||0)+(esEv?x[8]:x[7])});
+  return Object.keys(c).sort(function(a,b){return c[b]-c[a]});
+}
+function anMetaForm(){
+  var D=anMetaDraft, opts=anOpcionesPeriodo(D.per);
+  if(!opts.some(function(x){return x.desde+'|'+x.hasta===D.cual})){
+    var hoy=AP.hasta, cur=opts.filter(function(x){return x.desde<=hoy&&x.hasta>=hoy})[0]||opts[0];
+    D.cual=cur?cur.desde+'|'+cur.hasta:'';
+  }
+  var sel=function(k,html){return '<select data-act="mf" data-k="'+k+'">'+html+'</select>'};
+  var op=function(v,t,cur){return '<option value="'+esc(v)+'"'+(String(cur)===String(v)?' selected':'')+'>'+esc(t)+'</option>'};
+  var activos=anActivos().length;
+  var vals=D.dim&&D.dim!=='_arriba'?anValoresDim(D.dim):[];
+  if(vals.length&&vals.indexOf(D.val)<0)D.val=vals[0];
+  var evs=D.met==='eventos'?anValoresDim('evento'):[];
+  if(evs.length&&evs.indexOf(D.ev)<0)D.ev=evs.indexOf('affiliate_click_ml')>=0?'affiliate_click_ml':evs[0];
+  var prev=anMetaBorrador();
+  return '<div class="an-form">'+
+    '<label class="f">Qué medir'+sel('met',
+      '<optgroup label="Tráfico">'+op('usuarios','Usuarios',D.met)+op('nuevos','Usuarios nuevos',D.met)+op('sesiones','Sesiones',D.met)+op('vistas','Páginas vistas',D.met)+'</optgroup>'+
+      '<optgroup label="Enlaces de afiliado">'+op('clics','Clics en enlaces de afiliado (ML + Amazon)',D.met)+op('ml','Clics a Mercado Libre',D.met)+op('amz','Clics a Amazon',D.met)+'</optgroup>'+
+      '<optgroup label="Eventos">'+op('eventos','Un evento en particular…',D.met)+'</optgroup>')+'</label>'+
+    (D.met==='eventos'?'<label class="f">Evento'+sel('ev',evs.map(function(e){return op(e,e,D.ev)}).join(''))+'</label>':'')+
+    '<label class="f">Filtrar por'+sel('dim',op('','Todo el sitio (México)',D.dim)+(activos?op('_arriba','Los filtros de arriba',D.dim):'')+
+      AN_META_DIMS.map(function(d){return op(d[0],d[1],D.dim)}).join(''))+'</label>'+
+    (vals.length?'<label class="f">'+esc(AN_DIMS[D.dim].t)+sel('val',vals.slice(0,300).map(function(v){return op(v,v,D.val)}).join(''))+'</label>':'')+
+    '<label class="f">Periodo'+sel('per',op('semana','Una semana (lunes a domingo)',D.per)+op('mes','Un mes',D.per))+'</label>'+
+    '<label class="f">¿Cuál?'+sel('cual',opts.map(function(x){return op(x.desde+'|'+x.hasta,x.etq,D.cual)}).join(''))+'</label>'+
+    '<label class="f">Meta<input class="inp" data-act="mf" data-k="num" type="number" min="1" step="1" placeholder="p. ej. 100" value="'+esc(D.num)+'"></label>'+
+    '<label class="f">Nombre (opcional)<input class="inp" data-act="mf" data-k="nom" type="text" placeholder="se arma solo" value="'+esc(D.nom)+'"></label>'+
+    '<button type="button" class="btn pri" data-act="metaadd">Agregar meta</button>'+
+  '</div>'+
+  '<div class="an-prev">Quedaría así: <b>'+esc((D.num||'N')+' '+anMetaQue(prev))+'</b> · '+esc(prev.desde?anEtqPeriodo(prev.periodo,prev.desde,prev.hasta):'')+'</div>';
+}
+/* la meta que saldría del formulario tal como está */
+function anMetaBorrador(){
+  var D=anMetaDraft, F={};
+  if(D.dim==='_arriba')F=JSON.parse(JSON.stringify(AF.f));
+  else if(D.dim&&D.val)F[D.dim]=[D.val];
+  if(D.met==='eventos'&&D.ev)F.evento=[D.ev];
+  var c=String(D.cual||'').split('|');
+  return {metrica:D.met,periodo:D.per,desde:c[0]||'',hasta:c[1]||'',filtros:F};
+}
+function anMetaAgregar(){
+  var D=anMetaDraft, n=Number(D.num), o=anMetaBorrador();
+  if(!(n>0)){toast('Escribe la cifra de la meta');return}
+  if(!o.desde){toast('Elige la semana o el mes');return}
+  if(D.met==='eventos'&&!D.ev){toast('Elige el evento');return}
+  if(!PDB){toast('El almacenamiento todavía no está listo');return}
+  o.meta=Math.round(n); o.nombre=String(D.nom||'').trim(); o.creado=new Date().toISOString();
+  PDB.collection('kpis').doc('k-'+Date.now().toString(36)).set(o).then(function(){
+    D.num='';D.nom='';toast('Meta agregada: '+anEtqPeriodo(o.periodo,o.desde,o.hasta));
+  },function(e){toast(e&&e.code==='invalid_argument'?'No tienes permiso de escribir aquí':'No se pudo guardar la meta')});
 }
 function anMetas(){
   var aviso=pLocal?'<span class="chip warn">respaldo local</span>':'';
-  var tarjetas=AKPI.slice().sort(function(a,b){return String(a.creado||'').localeCompare(String(b.creado||''))}).map(function(o){
-    var P=anPeriodoMeta(o.periodo), A=anPeriodoMeta(o.periodo,true);
-    var actual=anTotales({desde:P.desde,hasta:P.hasta},o.filtros||{})[o.metrica]||0;
-    var antes=A.desde>=AP.desde?(anTotales({desde:A.desde,hasta:A.hasta},o.filtros||{})[o.metrica]||0):null;
-    var trans=anDiasEntre(P.desde,P.hasta), proy=trans?Math.round(actual/trans*P.total):actual;
-    var meta=Number(o.meta)||0, pct=meta?Math.min(100,actual/meta*100):0, pp=meta?Math.min(100,trans/P.total*100):0;
-    var est=actual>=meta?['ok','Cumplida']:(proy>=meta?['ok','En ritmo']:(proy>=meta*0.8?['warn','Cerca']:['bad','Atrasada']));
-    return '<div class="an-meta"><div class="top"><b>'+esc(o.nombre||AN_METAS[o.metrica])+'</b><span class="chip '+est[0]+'">'+est[1]+'</span></div>'+
-      '<div><span class="big">'+anNum(actual)+'</span> <span class="sm">de '+anNum(meta)+' '+esc((AN_METAS[o.metrica]||'').toLowerCase())+' '+(o.periodo==='semana'?'esta semana':'este mes')+'</span></div>'+
-      '<div class="an-prog" title="La rayita es dónde deberías ir hoy"><i style="width:'+pct.toFixed(1)+'%"></i><b style="left:'+pp.toFixed(1)+'%"></b></div>'+
-      '<div class="sm">Al ritmo de hoy cierras en <b>'+anNum(proy)+'</b> · día '+trans+' de '+P.total+(antes!=null?' · '+(o.periodo==='semana'?'la semana pasada':'el mes pasado')+': '+anNum(antes):'')+'</div>'+
-      '<div class="sm">Se mide con: '+esc(anResumenFiltros(o.filtros))+'</div>'+
-      '<div class="row" style="gap:6px"><button type="button" class="btn sm" data-act="metaver" data-id="'+esc(o.id)+'">Ver con sus filtros</button>'+
-      '<button type="button" class="btn sm" data-act="metadel" data-id="'+esc(o.id)+'">'+(anBorra===o.id?'¿Seguro? Clic otra vez':'Quitar')+'</button></div></div>';
-  }).join('');
-  var activos=anActivos().length;
-  return '<div class="card"><div class="hd"><h3>Metas</h3><span class="note">el KPI contra el objetivo, con proyección al cierre</span>'+aviso+'</div><div class="bd stack">'+
-    (tarjetas?'<div class="an-metas">'+tarjetas+'</div>':'<div class="empty" style="padding:10px">Sin metas todavía. Una meta es una cifra por semana o por mes: «150 clics a tienda al mes», «300 usuarios desde ChatGPT al mes».</div>')+
-    '<div class="an-form">'+
-      '<label class="f">Métrica<select id="anMetaMet">'+Object.keys(AN_METAS).map(function(k){return '<option value="'+k+'">'+AN_METAS[k]+'</option>'}).join('')+'</select></label>'+
-      '<label class="f">Meta<input class="inp" id="anMetaNum" type="number" min="1" step="1" placeholder="p. ej. 150"></label>'+
-      '<label class="f">Cada<select id="anMetaPer"><option value="mes">mes</option><option value="semana">semana</option></select></label>'+
-      '<label class="f">Nombre (opcional)<input class="inp" id="anMetaNom" type="text" placeholder="Clics desde ChatGPT"></label>'+
-      '<label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="anMetaFil"'+(activos?' checked':' disabled')+'> con los filtros de ahora</label>'+
-      '<button type="button" class="btn pri" data-act="metaadd">Agregar meta</button>'+
-    '</div>'+
-    '<p class="sm" style="margin:0">'+(activos?'Filtros de ahora: '+esc(anResumenFiltros(AF.f))+'. ':'Sin filtros, la meta se mide sobre todo el sitio (México). Pon filtros arriba para una meta por fuente, categoría o ciudad. ')+
-    'El periodo de fechas de arriba no cuenta: cada meta se mide en su semana o mes en curso.</p>'+
+  /* las que van en curso primero, luego las próximas, luego las ya cerradas */
+  var hoy=AP.hasta;
+  var orden=function(o){var P=anMetaPeriodo(o);return (P.desde<=hoy&&P.hasta>=hoy?'0':(P.desde>hoy?'1':'2'))+(P.desde>hoy?P.desde:'~'+(99999999-Number(P.desde.replace(/-/g,''))))};
+  var tarjetas=AKPI.slice().sort(function(a,b){return orden(a).localeCompare(orden(b))}).map(anMetaTarjeta).join('');
+  return '<div class="card"><div class="hd"><h3>Metas</h3><span class="note">una cifra en una semana o un mes concretos, y cómo va día a día</span>'+aviso+'</div><div class="bd stack">'+
+    (tarjetas?'<div class="an-metas">'+tarjetas+'</div>':'<div class="empty" style="padding:10px">Sin metas todavía. Ejemplos: «100 clics en enlaces de afiliado la semana del 23 al 29 de noviembre», «10 usuarios que llegan por Bing esa misma semana».</div>')+
+    '<div class="sech" style="margin:6px 0 0"><h2 style="font-size:13.5px">Nueva meta</h2></div>'+
+    anMetaForm()+
+    '<p class="sm" style="margin:0">En la gráfica de cada meta, la línea llena es lo acumulado, la punteada el ritmo que lleva a la meta y la tenue la proyección al cierre. Clics y eventos son cifras exactas; usuarios y sesiones salen de GA4 cuando la meta tiene a lo más un filtro de origen, canal, estado o dispositivo, y si no, ≈ estimados.</p>'+
     '</div></div>';
 }
 
@@ -4676,7 +4921,8 @@ function anExplorador(){
   var get=function(vals){var k=vals.join('\u0001');return g[k]||(g[k]=Object.assign({vals:vals},anVacio()))};
   if(!hayEv)anFiltra(AP.ses,false).forEach(function(r){anSumaSes(get(clave(r,false)),r)});
   if(!haySes)anFiltra(AP.ev,true).forEach(function(r){var o=get(clave(r,true));anSumaEv(o,r)});
-  var filas=Object.keys(g).map(function(k){var o=g[k];o.inter=o.sesiones?o.inter/o.sesiones:0;return o});
+  var qx=anRatio(anRangoAct());
+  var filas=Object.keys(g).map(function(k){var o=anAjusta(g[k],qx);o.inter=o.sesiones?o.inter/o.sesiones:0;return o});
   if(!hayEv)filas=filas.filter(function(o){return o.sesiones>0});
   var xs=AF.xs, dir=AF.xd==='asc'?1:-1;
   filas.sort(function(a,b){
@@ -4777,7 +5023,7 @@ function anPintarDash(){
         anPanel('categoria','Por categoría',12,'según la página de entrada')+
         anPanel('tipo','Tipo de página de entrada',8)+
       '</div></div>'+
-    '<div class="sec"><div class="an-grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">'+anMapa()+anPanel('ciudad','Ciudades',14)+'</div></div>'+
+    '<div class="sec"><div class="an-grid an-g2">'+anMapa()+anPanel('ciudad','Ciudades',14)+'</div></div>'+
     '<div class="sec"><div class="an-grid">'+
         anPanel('entrada','Páginas de entrada',12,'donde empezó la visita')+
         anPanel('evento','Eventos',12)+
@@ -4817,9 +5063,12 @@ function anEnlazaDash(v){
     else if(act==='xmas'){AF.xl+=100}
     else if(act==='metaver'){
       var o=AKPI.filter(function(x){return x.id===a.getAttribute('data-id')})[0]; if(!o)return;
-      AF.f=JSON.parse(JSON.stringify(o.filtros||{})); AF.rango=o.periodo==='semana'?'semana':'mes';
+      var PM=anMetaPeriodo(o);
+      if(PM.desde>AP.hasta){toast('Esa meta todavía no empieza');return}
+      AF.f=JSON.parse(JSON.stringify(o.filtros||{}));
+      AF.rango='custom'; AF.desde=PM.desde<AP.desde?AP.desde:PM.desde; AF.hasta=PM.hasta>AP.hasta?AP.hasta:PM.hasta;
       if(['usuarios','sesiones','vistas','clics'].indexOf(o.metrica)>=0)AF.med=o.metrica;
-      toast('Tablero con los filtros de la meta'); window.scrollTo({top:0,behavior:'smooth'});
+      toast('Tablero con el periodo y los filtros de la meta'); window.scrollTo({top:0,behavior:'smooth'});
     }
     else if(act==='metadel'){
       var id=a.getAttribute('data-id');
@@ -4827,25 +5076,27 @@ function anEnlazaDash(v){
       anBorra=''; if(PDB)PDB.collection('kpis').doc(id).delete().then(function(){toast('Meta quitada')},function(){toast('No se pudo quitar')});
       return;
     }
-    else if(act==='metaadd'){
-      var n=Number(el('anMetaNum').value);
-      if(!(n>0)){toast('Escribe la cifra de la meta');return}
-      if(!PDB){toast('El almacenamiento todavía no está listo');return}
-      var met=el('anMetaMet').value, conF=el('anMetaFil').checked;
-      var nueva={metrica:met,meta:Math.round(n),periodo:el('anMetaPer').value,nombre:el('anMetaNom').value.trim(),
-        filtros:conF?JSON.parse(JSON.stringify(AF.f)):{},creado:new Date().toISOString()};
-      PDB.collection('kpis').doc('k-'+Date.now().toString(36)).set(nueva).then(function(){toast('Meta agregada')},function(e){
-        toast(e&&e.code==='invalid_argument'?'No tienes permiso de escribir aquí':'No se pudo guardar la meta')});
-      return;
-    }
+    else if(act==='metaadd'){anMetaAgregar();return}
     else return;
     anGuardaFiltros(); anPintarDash();
+  });
+  /* lo que se escribe en el formulario de metas se guarda al vuelo, sin repintar (perdería el foco) */
+  v.addEventListener('input',function(e){
+    var a=e.target.closest('[data-act="mf"]'); if(!a||a.tagName!=='INPUT')return;
+    anMetaDraft[a.getAttribute('data-k')]=a.value;
+    var pv=v.querySelector('.an-prev b'); if(pv)pv.textContent=(anMetaDraft.num||'N')+' '+anMetaQue(anMetaBorrador());
   });
   v.addEventListener('change',function(e){
     var a=e.target.closest('[data-act]'); if(!a)return;
     var act=a.getAttribute('data-act');
     if(act==='desg'){AF.desg=a.value}
     else if(act==='desde'||act==='hasta'){AF[act]=a.value;AF.rango='custom'}
+    else if(act==='mf'){
+      var mk=a.getAttribute('data-k'); anMetaDraft[mk]=a.value;
+      if(mk==='dim')anMetaDraft.val=''; if(mk==='per')anMetaDraft.cual='';
+      if(a.tagName==='INPUT')return;
+      anPintarDash(); return;
+    }
     else return;
     anGuardaFiltros(); anPintarDash();
   });
@@ -4871,7 +5122,7 @@ function pintarAnalitica(){
     '<span class="chip mute" title="'+(anDeDonde==='base'?'Llegó por la base del Centro (tarea programada diaria)':'El analitica.json publicado con la página')+'">Datos del '+esc(fecha(AN.generado))+(anDeDonde==='base'?' · al día':'')+'</span>'+
     '<span class="chip ac">Solo visitas desde México</span>'+
     (AP?'<span class="sm">Analytics: '+esc(AP.desde)+' → '+esc(AP.hasta)+' (hoy va a medias)</span>':'')+
-    '<button class="btn sm copy" type="button" data-copy="'+esc(JSON.stringify(AN.semana||{},null,2))+'" style="margin-left:auto">Copiar KPI de la semana</button>'+
+    '<button class="btn sm copy" type="button" data-copy="'+esc(JSON.stringify(AN.semana||{},null,2))+'" style="margin-left:auto">Copiar KPI de la semana'+(AN.semana&&AN.semana.desde?' ('+esc(anDia(AN.semana.desde))+' – '+esc(anDia(AN.semana.hasta))+')':'')+'</button>'+
   '</div></div>';
   if(AN.estado==='parcial'){
     h+='<div class="sec"><div class="alert warn"><div><b>Falta una de las dos fuentes</b><p>'+

@@ -207,13 +207,13 @@ async function hechosGA4(tk, prop, hoy) {
   const ses = await reporte(tk, prop, {
     dateRanges: rango,
     dimensions: DIMS.concat(['deviceCategory']).map((name) => ({ name })),
-    metrics: ['sessions', 'totalUsers', 'screenPageViews', 'engagedSessions', 'newUsers'].map((name) => ({ name })),
+    metrics: ['sessions', 'activeUsers', 'screenPageViews', 'engagedSessions', 'newUsers'].map((name) => ({ name })),
     limit: 50000, paginar: true
   });
   const evs = await reporte(tk, prop, {
     dateRanges: rango,
     dimensions: DIMS.concat(['eventName', 'pagePath']).map((name) => ({ name })),
-    metrics: [{ name: 'eventCount' }, { name: 'totalUsers' }],
+    metrics: [{ name: 'eventCount' }, { name: 'activeUsers' }],
     dimensionFilter: { notExpression: { filter: { fieldName: 'eventName', inListFilter: { values: EV_RUIDO } } } },
     limit: 50000, paginar: true
   });
@@ -262,7 +262,7 @@ async function hechosGA4(tk, prop, hoy) {
 async function totalesGA4(tk, prop, desde, hasta) {
   const base = await reporte(tk, prop, {
     dateRanges: [{ startDate: desde, endDate: hasta }],
-    metrics: [{ name: 'totalUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }, { name: 'eventCount' }],
+    metrics: [{ name: 'activeUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }, { name: 'eventCount' }],
     keepEmptyRows: true
   });
   const m = base[0] ? base[0].mets : [0, 0, 0, 0];
@@ -285,6 +285,89 @@ async function totalesGA4(tk, prop, desde, hasta) {
   };
 }
 
+/* EXACTOS (28-nov-2026). Las filas de `hechos` se suman en el navegador, y los
+ * usuarios NO se pueden sumar: quien volvió otro día, o entró por dos páginas,
+ * cuenta dos veces. Por eso el tablero salía ~15-20% arriba de GA4. Aquí se le
+ * pregunta a GA4 el número de verdad para cada periodo que el Centro sabe
+ * nombrar —7 y 28 días (y los anteriores), los 90 días, cada semana lunes-domingo
+ * y cada mes— en total y por canal, fuente, estado y dispositivo. Con un filtro
+ * de una de esas dimensiones (o ninguno) el Centro enseña la cifra de GA4; con
+ * más filtros, la suma por fila corregida por el cociente exacto/suma de ese
+ * periodo. "Usuarios" es `activeUsers`, el que enseña GA4 en sus informes. */
+const MET_EXACTAS = ['activeUsers', 'newUsers', 'sessions', 'engagedSessions', 'screenPageViews'];
+const DIMS_EXACTAS = { canal: 'sessionDefaultChannelGroup', fuente: 'sessionSource', estado: 'region', dispositivo: 'deviceCategory' };
+
+function periodosExactos(hoy, desdeHechos) {
+  const out = [], fin = iso(hoy);
+  const pon = (id, desde, hasta) => { if (desde <= hasta) out.push({ id, desde, hasta }); };
+  for (const n of [7, 28]) {
+    const v = ventanas(hoy, n);
+    pon('d' + n, v.desde, v.hasta);
+    pon('d' + n + 'prev', v.prevDesde, v.prevHasta);
+  }
+  pon('d90', desdeHechos, fin);
+  // semanas de lunes a domingo; la que va en curso termina hoy
+  const d = new Date(fin + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  for (;;) {
+    const lun = iso(d), dom = iso(menos(d, -6));
+    if (lun < desdeHechos) break;
+    pon('s' + lun, lun, dom > fin ? fin : dom);
+    d.setUTCDate(d.getUTCDate() - 7);
+  }
+  // meses; el que va en curso termina hoy
+  let m = new Date(fin.slice(0, 8) + '01T00:00:00Z');
+  for (;;) {
+    const ini = iso(m);
+    if (ini < desdeHechos) break;
+    const sig = new Date(m); sig.setUTCMonth(sig.getUTCMonth() + 1);
+    const ult = iso(menos(sig, 1));
+    pon('m' + ini.slice(0, 7), ini, ult > fin ? fin : ult);
+    m.setUTCMonth(m.getUTCMonth() - 1);
+  }
+  return out;
+}
+
+/** runReport con varios rangos de fechas a la vez (GA4 admite 4): devuelve,
+ *  por índice de rango, un mapa valor-de-dimensión → métricas */
+async function porRangos(tk, prop, rangos, dim) {
+  const cuerpo = {
+    dateRanges: rangos.map((r) => ({ startDate: r.desde, endDate: r.hasta })),
+    metrics: MET_EXACTAS.map((name) => ({ name })),
+    dimensionFilter: FILTRO_MX, limit: 10000
+  };
+  if (dim) cuerpo.dimensions = [{ name: dim }];
+  const j = await api(ga4Url(prop), tk, cuerpo);
+  const hs = (j.dimensionHeaders || []).map((h) => h.name);
+  const iR = hs.indexOf('dateRange'), iD = dim ? hs.indexOf(dim) : -1;
+  const res = rangos.map(() => ({}));
+  (j.rows || []).forEach((f) => {
+    const dv = (f.dimensionValues || []).map((x) => x.value);
+    const ri = iR >= 0 ? Number(String(dv[iR]).replace('date_range_', '')) : 0;
+    const k = iD >= 0 ? dv[iD] : '_';
+    res[ri][k] = (f.metricValues || []).map((m) => Number(m.value) || 0);
+  });
+  return res;
+}
+
+async function exactosGA4(tk, prop, hoy, desdeHechos) {
+  const per = periodosExactos(hoy, desdeHechos);
+  for (let i = 0; i < per.length; i += 4) {
+    const lote = per.slice(i, i + 4);
+    const tot = await porRangos(tk, prop, lote, null);
+    lote.forEach((p, k) => { p.t = tot[k]._ || [0, 0, 0, 0, 0]; p.d = {}; });
+    for (const [clave, dim] of Object.entries(DIMS_EXACTAS)) {
+      const r = await porRangos(tk, prop, lote, dim);
+      lote.forEach((p, k) => {
+        const m = {};
+        Object.entries(r[k]).forEach(([val, mets]) => { m[clave === 'estado' ? nombreEstado(val) : val] = mets; });
+        p.d[clave] = m;
+      });
+    }
+  }
+  return { metricas: ['usuarios', 'nuevos', 'sesiones', 'conInteraccion', 'vistas'], periodos: per };
+}
+
 async function traerGA4(tk, hoy) {
   const prop = await propiedadGA4(tk);
   const out = {
@@ -299,12 +382,13 @@ async function traerGA4(tk, hoy) {
     out.periodos[n + 'd'] = { dias: n, actual: act, previo: ant };
   }
 
-  // serie diaria de 56 días: alcanza para ver 8 semanas en la gráfica
-  const vs = ventanas(hoy, 56);
+  // serie diaria exacta de los 90 días de `hechos`: el Centro la usa para la gráfica sin filtros y
+  // para ajustar las sumas por fila de cada día (ver `exactosGA4`)
+  const vs = ventanas(hoy, DIAS_HECHOS);
   const serie = await reporte(tk, prop.id, {
     dateRanges: [{ startDate: vs.desde, endDate: vs.hasta }],
     dimensions: [{ name: 'date' }],
-    metrics: [{ name: 'totalUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }],
+    metrics: ['activeUsers', 'sessions', 'screenPageViews', 'newUsers', 'engagedSessions'].map((name) => ({ name })),
     orderBys: [{ dimension: { dimensionName: 'date' } }],
     limit: 400
   });
@@ -321,7 +405,8 @@ async function traerGA4(tk, hoy) {
     const d = f.dims[0];
     return {
       fecha: d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8),
-      usuarios: f.mets[0], sesiones: f.mets[1], vistas: f.mets[2], clicsTienda: clicsDia[d] || 0
+      usuarios: f.mets[0], sesiones: f.mets[1], vistas: f.mets[2], nuevos: f.mets[3], conInteraccion: f.mets[4],
+      clicsTienda: clicsDia[d] || 0
     };
   });
 
@@ -329,7 +414,7 @@ async function traerGA4(tk, hoy) {
   const pags = await reporte(tk, prop.id, {
     dateRanges: [{ startDate: v28.desde, endDate: v28.hasta }],
     dimensions: [{ name: 'pagePath' }],
-    metrics: [{ name: 'screenPageViews' }, { name: 'totalUsers' }],
+    metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }],
     orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
     limit: 30
   });
@@ -338,7 +423,7 @@ async function traerGA4(tk, hoy) {
   const fuentes = await reporte(tk, prop.id, {
     dateRanges: [{ startDate: v28.desde, endDate: v28.hasta }],
     dimensions: [{ name: 'sessionDefaultChannelGroup' }],
-    metrics: [{ name: 'sessions' }, { name: 'totalUsers' }],
+    metrics: [{ name: 'sessions' }, { name: 'activeUsers' }],
     orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
     limit: 15
   });
@@ -351,6 +436,7 @@ async function traerGA4(tk, hoy) {
     .sort((x, y) => y.conteo - x.conteo);
 
   out.hechos = await hechosGA4(tk, prop.id, hoy);
+  out.exactos = await exactosGA4(tk, prop.id, hoy, out.hechos.desde);
 
   // el desglose completo ya viajó en `eventos`; no hace falta duplicarlo
   for (const k of Object.keys(out.periodos)) {
