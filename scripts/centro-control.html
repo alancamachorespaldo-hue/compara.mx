@@ -420,6 +420,8 @@ button.kpi.an-k[aria-pressed="true"]{border-color:var(--ac);box-shadow:inset 0 0
               <option value="nuevos-comprobados">Nuevos · comprobados, se venden</option>
               <option value="nuevos-sin-enlace">Nuevos · pendientes de enlace</option>
               <option value="nuevos-con-enlace">Nuevos · con enlace ya pegado</option>
+              <option value="nuevos-afil-enlace">Nuevos · con enlace de afiliado (revisados en ML)</option>
+              <option value="nuevos-afil-problema">Nuevos · con problemas de afiliación</option>
               <option value="nuevos-sin-validar">Nuevos · pendientes de validación</option>
             </select>
             <select class="inp" id="ptienda">
@@ -1063,7 +1065,7 @@ var BAN=null, BSEL=null, BEDI={}, bTab='ficha', bPedida=false;
    artifact corre en un iframe de caja de arena y ahí confirm() no abre nada y devuelve
    false, así que el botón Eliminar parecía no hacer nada. Ahora el primer clic pone el
    botón en «¿Seguro?» y el segundo borra. */
-var BMARCA={}, bPorBorrar=null, bUltima=null, bPegar=false, bSoloVivosPide=false;
+var BMARCA={}, bPorBorrar=null, bUltima=null, bPegar=false, bSoloVivosPide=false, bAfil=false, bAfilLote=[];
 function modoBandeja(){var v=el('pest').value;return v.indexOf('nuevos')===0}
 function banKey(cat,id){return cat+'__'+String(id)}
 function banDe(p){return BEDI[banKey(p.cat,p.id)]||null}
@@ -1075,7 +1077,9 @@ function banVista(p){
     linkAmz:(e.linkAmz!==undefined&&e.linkAmz!==null)?e.linkAmz:(p.linkAmz||''),
     especs:Object.assign({},p.especs||{},e.especs||{}),
     accion:e.accion||null,
-    revisado:e.revisado||null          // 'ok' = Alan vio que sí se vende
+    revisado:e.revisado||null,          // 'ok' = Alan vio que sí se vende
+    afiliadoEstado:e._afiliadoEstado||null,  // 'con_enlace' | 'no_apto', lo que dijo el generador de afiliados
+    afiliadoFecha:e._afiliadoFecha||null     // cuándo se consultó en ML
   };
 }
 /* Comprobar disponibilidad es MANUAL y no hay forma de que no lo sea: la API no dice si un
@@ -1090,9 +1094,30 @@ function banRevisar(p,valor){
     especs:Object.assign({},prev.especs||{}),
     accion:valor==='muerto'?'eliminar':(prev.accion||null),
     revisado:valor==='ok'?'ok':null,
+    _afiliadoEstado:prev._afiliadoEstado||null,_afiliadoFecha:prev._afiliadoFecha||null,
     ts:new Date().toISOString()};
   BEDI[k]=e;
   PDB.collection('bandeja').doc(k).set(e).then(function(){},function(){toast('No se pudo guardar')});
+}
+/* Guarda lo que dijo el generador de afiliados de un producto de la bandeja (29-nov-2026, Alan).
+   Es la comprobación en bloque de «¿se vende?» que el proyecto creía imposible: si el generador
+   devolvió un meli.la, el producto se vende y de paso ya tenemos su enlace; si devolvió «no cumple
+   con los requisitos», no es apto. Se marca con fecha para saber cuándo se consultó. Un «con_enlace»
+   guarda el linkML y lo deja comprobado; un «no_apto» solo marca, no borra. */
+function banAfiliado(p,estado,link,fechaISO){
+  if(!PDB)return false;
+  var k=banKey(p.cat,p.id), prev=BEDI[k]||{};
+  var e={cat:p.cat,id:p.id,nombre:p.nombre,
+    linkML: estado==='con_enlace' ? (link||prev.linkML||null) : (prev.linkML||null),
+    linkAmz:prev.linkAmz||null,
+    especs:Object.assign({},prev.especs||{}),
+    accion:prev.accion||null,
+    revisado: estado==='con_enlace' ? 'ok' : (prev.revisado||null),
+    _afiliadoEstado:estado,_afiliadoFecha:fechaISO||new Date().toISOString(),
+    ts:new Date().toISOString()};
+  BEDI[k]=e;
+  PDB.collection('bandeja').doc(k).set(e).then(function(){},function(){});
+  return true;
 }
 function pedirBandeja(){
   if(bPedida)return; bPedida=true;
@@ -1118,6 +1143,8 @@ function banLista(){
       if(est==='nuevos-se-venden'&&!x.seVende)return;
       if(est==='nuevos-por-comprobar'&&(v.revisado||x.seVende))return;
       if(est==='nuevos-comprobados'&&!(v.revisado||x.seVende))return;
+      if(est==='nuevos-afil-enlace'&&v.afiliadoEstado!=='con_enlace')return;
+      if(est==='nuevos-afil-problema'&&v.afiliadoEstado!=='no_apto')return;
       if(q){
         var h=(x.nombre+' '+x.id+' '+(x.marca||'')+' '+(x.gtin||[]).join(' ')).toLowerCase();
         if(h.indexOf(q)<0)return;
@@ -1213,7 +1240,10 @@ function pintarBandeja(){
         '<span class="sm">'+esc(p.marca||'sin marca')+' · <code>'+esc(p.id)+'</code></span></span></div></td>'+
       '<td class="sm">'+esc(carac||'—')+'</td>'+
       '<td>'+banChip(p)+(p.seVende?' '+banVende(p):'')+
-        (v.linkML?' <span class="chip ok" title="Ya tiene enlace de afiliado">✓ enlace</span>':'')+'</td>'+
+        (v.linkML?' <span class="chip ok" title="Ya tiene enlace de afiliado">✓ enlace</span>':'')+
+        (v.afiliadoEstado?'<div class="sm" style="margin-top:3px" title="Revisado en el generador de afiliados de Mercado Libre">'+
+          (v.afiliadoEstado==='con_enlace'?'<span style="color:var(--ok)">✓ Con enlace de afiliado</span>':'<span style="color:var(--warn)">⚠ Problemas de afiliación</span>')+
+          ' · '+esc(fecha(v.afiliadoFecha))+'</div>':'')+'</td>'+
       '<td><a class="btn sm" href="'+esc(p.urlML)+'" target="_blank" rel="noopener" title="Abrir la ficha en Mercado Libre">↗</a></td></tr>';
   }).join(''):'<tr><td colspan="5"><div class="empty">'+
     (Object.keys(BAN).length?'Nada pendiente con esos filtros.':'La bandeja está vacía. Usa «Buscar catálogo en API de Mercado Libre» para llenarla.')+'</div></td></tr>';
@@ -1241,7 +1271,7 @@ function banBarra(){
   // estado y ahí no se encontraban: un <select> cerrado no se ve, y el buscador del navegador
   // tampoco lo mira (26-nov-2026).
   var est=el('pest').value;
-  var hay={todos:0,venden:0,enlace:0,conEnlace:0,validar:0,porComprobar:0,comprobados:0};
+  var hay={todos:0,venden:0,enlace:0,conEnlace:0,validar:0,porComprobar:0,comprobados:0,afilEnlace:0,afilProblema:0};
   Object.keys(BAN).forEach(function(c){
     if(cat&&c!==cat)return;
     (BAN[c].productos||[]).forEach(function(p){
@@ -1252,6 +1282,8 @@ function banBarra(){
       if(v.revisado||x.seVende)hay.comprobados++; else hay.porComprobar++;
       if(!v.linkML)hay.enlace++; else hay.conEnlace++;
       if(banFaltan(x).length)hay.validar++;
+      if(v.afiliadoEstado==='con_enlace')hay.afilEnlace++;
+      if(v.afiliadoEstado==='no_apto')hay.afilProblema++;
     });
   });
   var tab=function(valor,etq,n,tono){
@@ -1266,11 +1298,18 @@ function banBarra(){
     (hay.comprobados?tab('nuevos-comprobados','✓ Comprobados',hay.comprobados,'ok'):'')+
     tab('nuevos-sin-enlace','Falta enlace',hay.enlace,'warn')+
     (hay.conEnlace?tab('nuevos-con-enlace','✓ Con enlace',hay.conEnlace,'ok'):'')+
+    (hay.afilEnlace?tab('nuevos-afil-enlace','✓ Afiliado',hay.afilEnlace,'ok'):'')+
+    (hay.afilProblema?tab('nuevos-afil-problema','⚠ Problemas afiliación',hay.afilProblema,'warn'):'')+
     (enCola?'<span class="chip ok">'+fmt(selPub)+' a publicar'+(selElim?' · '+fmt(selElim)+' a quitar':'')+' · '+cambiosSel.length+(cambiosSel.length===1?' categoría':' categorías')+'</span> '+
       '<button class="btn sm pri" id="bCopia" type="button">Copiar para publicar</button> '+
       '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/publicar-nuevos.yml" target="_blank" rel="noopener">Publicar en GitHub ↗</a> ':'')+
     (info&&info.actualizado?'<span class="sm">· búsqueda del '+esc(fecha(info.actualizado))+'</span> ':'')+
     '<button class="btn sm" id="bPegarBtn" type="button" title="Pegar de una vez los enlaces de varios productos">Pegar enlaces en bloque</button> '+
+    /* Generar enlaces de afiliado en bloque (29-nov-2026, Alan). El generador de afiliados de ML
+       recibe hasta 30 URLs /p/MLM… y devuelve, por cada una, su enlace meli.la o «no cumple con
+       los requisitos» —que es la señal de «no se vende» que la API no da—. Este botón abre el
+       panel para pegar ese resultado y repartirlo a los IDs que copiaste. */
+    '<button class="btn sm" id="bAfilBtn" type="button" title="Pega lo que devolvió el generador de afiliados de ML para los IDs que copiaste">Enlazar afiliados</button> '+
     /* El camino corto de «ya pegué los enlaces que pude» a «copiar el JSON» (27-nov-2026, Alan).
        De una búsqueda salen cientos de fichas y solo unas pocas acaban con enlace —las demás ni
        se venden—, así que ir marcándolas una por una entre 225 filas es el paso que estorba.
@@ -1284,6 +1323,7 @@ function banBarra(){
       ? '<span class="row" style="gap:6px;margin-left:8px"><b class="sm">'+marcados.length+' marcados</b>'+
         '<button class="btn sm pri" id="bAlta" type="button">Dar de alta</button>'+
         '<button class="btn sm" id="bBorra" type="button">Eliminar</button>'+
+        '<button class="btn sm" id="bCopiaIds" type="button" title="Copia las URLs de los marcados (tope 30) para generar sus enlaces de afiliado en Mercado Libre">Copiar IDs para generar enlaces</button>'+
         '<button class="btn sm" id="bNada" type="button">Quitar marcas</button></span>'
       : '<span class="sm" style="margin-left:8px">Marca las casillas para dar de alta o eliminar varios de una vez.</span>');
 }
@@ -1302,7 +1342,7 @@ function verPanel(foco){
 }
 /* Panel derecho de una ficha de la bandeja: los tres pasos del alta, sin salir de aquí. */
 function banDetalle(p){
-  BSEL=p; pSel=null;
+  BSEL=p; pSel=null; bPegar=false; bAfil=false;   // elegir una ficha cierra los paneles de bloque
   var v=banVista(p), ok=banOk(p), val=banValida(p);
   var ob=(BAN[p.cat]&&BAN[p.cat].obligatorias)||[];
   var rec=(BAN[p.cat]&&BAN[p.cat].recomendadas)||[];
@@ -1396,7 +1436,8 @@ function banGuardar(p,accion){
   var k=banKey(p.cat,p.id), prev=BEDI[k]||{};
   var e={cat:p.cat,id:p.id,nombre:p.nombre,
     linkML:prev.linkML||null,linkAmz:prev.linkAmz||null,
-    especs:Object.assign({},prev.especs||{}),accion:prev.accion||null};
+    especs:Object.assign({},prev.especs||{}),accion:prev.accion||null,
+    _afiliadoEstado:prev._afiliadoEstado||null,_afiliadoFecha:prev._afiliadoFecha||null};
   // Los campos solo se leen si el panel derecho está enseñando ESTA ficha. Sin esta guarda,
   // borrar o dar de alta desde la lista copiaba a este producto el enlace del que estuviera
   // abierto al lado.
@@ -1501,6 +1542,66 @@ function banPegarPanel(){
     '</div>';
   verPanel('pegar_txt');
 }
+/* ───── Enlazar afiliados en bloque (29-nov-2026, Alan) ─────
+   El generador de afiliados de ML recibe URLs /p/MLM… (tope ~30) y devuelve, EN EL MISMO ORDEN,
+   el enlace meli.la de cada producto o «no cumple con los requisitos» —la señal de «no se vende»
+   que la API no da—. Flujo: Copiar IDs → pegar en el generador → pegar el resultado aquí →
+   Enlazar. Candado de conteo: los renglones pegados tienen que ser EXACTAMENTE los IDs copiados;
+   si no, no se escribe nada. El enlace que acabe publicándose lo vuelve a verificar
+   aplicar-nuevos.mjs, que resuelve cada uno y comprueba que abra ese mismo ID. */
+function banAfilCopiarIds(){
+  var marcados=Object.keys(BMARCA).filter(function(k){return BMARCA[k]});
+  if(!marcados.length){toast('Marca primero los productos a generar');return}
+  // Orden estable: el de la lista a la vista; los marcados fuera de ella van al final.
+  var orden=[], vistos={};
+  (bUltima||[]).forEach(function(p){var kk=p.cat+'|'+p.id; if(BMARCA[kk]){orden.push(p);vistos[kk]=1}});
+  marcados.forEach(function(kk){if(!vistos[kk]){var s=kk.split('|'),q=banBuscar(s[0],s[1]); if(q)orden.push(q)}});
+  var tope=30, cortado=orden.length>tope;
+  orden=orden.slice(0,tope);
+  bAfilLote=orden.map(function(p){return {cat:p.cat,id:p.id,nombre:p.nombre}});
+  var urls=bAfilLote.map(function(x){return 'https://www.mercadolibre.com.mx/p/'+x.id}).join('\n');
+  copiar(urls);
+  toast(bAfilLote.length+' IDs copiados'+(cortado?' (tope 30; marcaste más)':'')+' · pégalos en el generador de afiliados y trae el resultado');
+  bAfil=true; BSEL=null; banAfilPanel();
+}
+function banAfilPanel(){
+  var lote=bAfilLote||[];
+  var lista=lote.length
+    ? '<ol class="pre" style="margin:0;padding:10px 12px 10px 30px;max-height:210px;overflow:auto;white-space:normal">'+
+        lote.map(function(x){return '<li><code>'+esc(x.id)+'</code> · '+esc(x.nombre||'')+'</li>'}).join('')+'</ol>'
+    : '<div class="why"><b>Primero copia los IDs</b>Marca los productos y usa «Copiar IDs para generar enlaces». Aquí verás su lista en orden y pegarás lo que te devuelva el generador.</div>';
+  el('pDetail').innerHTML='<div class="hd"><h3>Enlazar afiliados</h3>'+
+      (lote.length?'<span class="note">'+lote.length+' IDs copiados, en este orden</span>':'')+'</div>'+
+    '<div class="bd stack">'+
+    '<div class="why"><b>Cómo funciona</b>Pega abajo TODO lo que devolvió el generador de afiliados de Mercado Libre (los enlaces y los «no cumple con los requisitos»), en el mismo orden en que copiaste los IDs. Cada enlace se guarda en su producto y lo deja comprobado; cada «no cumple» queda marcado como problema de afiliación. Tienen que ser '+(lote.length||'los mismos')+' renglones.</div>'+
+    lista+
+    '<textarea id="afil_txt" rows="10" spellcheck="false" placeholder="Pega aquí lo que devolvió el generador, un renglón por ID…"></textarea>'+
+    '<div class="row"><button class="btn pri" id="afil_ok" type="button">Enlazar enlaces de afiliado</button>'+
+      '<button class="btn" id="afil_no" type="button">Cerrar</button></div>'+
+    '<div class="why"><b>Después</b>Los «con enlace» ya pueden publicarse (márcalos, «Dar de alta», «Copiar para publicar»): al publicar, <code>aplicar-nuevos.mjs</code> resuelve cada enlace y comprueba que abra ese mismo producto. Los «con problemas de afiliación» quedan marcados con su fecha para que decidas si los quitas.</div>'+
+    '</div>';
+  verPanel('afil_txt');
+}
+function banAfilAplicar(){
+  var lote=bAfilLote||[];
+  if(!lote.length){toast('Primero copia los IDs de los marcados');return}
+  var crudo=el('afil_txt').value.split(/[\r\n]+/).map(function(s){return s.trim()}).filter(function(s){return s});
+  if(crudo.length!==lote.length){
+    toast('Pegaste '+crudo.length+', esperaba '+lote.length+' · copia TODO el panel del generador y vuelve a intentar');
+    return;
+  }
+  var hoy=new Date().toISOString(), con=0, prob=0, faltan=0;
+  lote.forEach(function(x,i){
+    var p=banBuscar(x.cat,x.id); if(!p){faltan++;return}
+    var url=(crudo[i].match(/https?:\/\/\S+/)||[])[0];
+    var esEnlace=url&&(/meli\.la\//i.test(url)||/\/social\//i.test(url));
+    if(esEnlace){ url=url.replace(/[),.;]+$/,''); if(banAfiliado(p,'con_enlace',url,hoy))con++; }
+    else { if(banAfiliado(p,'no_apto',null,hoy))prob++; }
+  });
+  bAfil=false;
+  pintarBandeja();
+  toast(con+' con enlace · '+prob+' con problemas de afiliación'+(faltan?' · '+faltan+' ya no están en la bandeja':''));
+}
 /** Guarda el enlace de una ficha sin pasar por el formulario del panel. */
 function banEnlace(p,link){
   if(!PDB)return false;
@@ -1508,7 +1609,9 @@ function banEnlace(p,link){
   var e={cat:p.cat,id:p.id,nombre:p.nombre,
     linkML:link,linkAmz:prev.linkAmz||null,
     especs:Object.assign({},prev.especs||{}),
-    accion:prev.accion||null,revisado:prev.revisado||null,ts:new Date().toISOString()};
+    accion:prev.accion||null,revisado:prev.revisado||null,
+    _afiliadoEstado:prev._afiliadoEstado||null,_afiliadoFecha:prev._afiliadoFecha||null,
+    ts:new Date().toISOString()};
   BEDI[k]=e;
   PDB.collection('bandeja').doc(k).set(e).then(function(){},function(){});
   return true;
@@ -1775,6 +1878,11 @@ function detalle(p){
 }
 el('pDetail').addEventListener('click',function(e){
   // ── bandeja: pestañas y acciones de una ficha nueva ──
+  if(bAfil){
+    if(e.target.id==='afil_no'){ bAfil=false; el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>'; return }
+    if(e.target.id==='afil_ok'){ banAfilAplicar(); return }
+    return;
+  }
   if(bPegar){
     if(e.target.id==='pegar_no'){ bPegar=false; el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>'; return }
     if(e.target.id==='pegar_ok'){
@@ -1928,7 +2036,9 @@ el('pcount').addEventListener('click',function(e){
   }
   var fb=e.target.closest('[data-est]');
   if(fb){ el('pest').value=fb.getAttribute('data-est'); pTope=200; pintarProductos(); return }
-  if(id==='bPegarBtn'){ bPegar=true; BSEL=null; banPegarPanel(); return }
+  if(id==='bPegarBtn'){ bPegar=true; bAfil=false; BSEL=null; banPegarPanel(); return }
+  if(id==='bCopiaIds'){ banAfilCopiarIds(); return }
+  if(id==='bAfilBtn'){ bAfil=true; bPegar=false; BSEL=null; banAfilPanel(); return }
   /* Deja la bandeja con lo único que sabemos vendible: lo que salió del ranking de más vendidos
      y lo que Alan marcó a mano. Todo lo demás sale. Es brusco a propósito: una bandeja con 300
      fichas de las que no sabemos nada cuesta más tiempo del que ahorra. */
