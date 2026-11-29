@@ -528,6 +528,11 @@ async function main() {
       p._dispFecha = HOY;
       delete p._dispFallos;
       delete p._dispDesde;
+      // Calificación y ventas: la API no las da (reviews responde 403), pero la tarjeta del perfil
+      // de afiliado sí, y aquí ya la tenemos abierta. Se refrescan en cada corrida sana del enlace,
+      // cambie o no el precio; no se pisan con nulos si la tarjeta no las trajo (29-nov-2026, Alan).
+      if (r.estrellas != null) p.estrellas = r.estrellas;
+      if (r.vendidos != null) p.vendidos = r.vendidos;
       // Volvió a estar a la venta: se le borra el reloj de gracia, no vaya a arrastrar días
       // viejos y acabe borrado por una pausa de la que ya salió.
       delete p._pausadaDesde;

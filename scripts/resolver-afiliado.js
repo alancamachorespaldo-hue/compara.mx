@@ -83,6 +83,27 @@ export async function resolverAfiliado(url, { timeoutMs = 20000 } = {}) {
   const precio = (/"current_price"\s*:\s*\{\s*"value"\s*:\s*([\d.]+)/.exec(card) || [])[1];
   const urlProd = pick(metaObj, 'url');
 
+  // Calificación, reseñas y ventas: la API no los da (reviews responde 403), pero la tarjeta
+  // destacada del perfil de afiliado SÍ los trae —en el alt_text «Calificación 4.8 de 5 estrellas.
+  // Más de 10mil productos vendidos» y en un bloque review_compacted—. Es la única fuente.
+  const mRating = /Calificaci[oó]n\s+([\d.,]+)\s+de\s+5/i.exec(card)
+    || /"rating(?:_average)?"\s*:\s*"?([\d.,]+)/i.exec(card);
+  let estrellas = mRating ? Number(String(mRating[1]).replace(',', '.')) : null;
+  if (!(Number.isFinite(estrellas) && estrellas >= 0 && estrellas <= 5)) estrellas = null;
+
+  const mVend = /(?:m[aá]s de|\+)\s*([\d.,]+)\s*(mil|k)?\s*(?:productos?\s*)?vendid/i.exec(card)
+    || /([\d.,]+)\s*(mil|k)?\s*(?:productos?\s*)?vendid/i.exec(card);
+  let vendidos = null;
+  if (mVend) {
+    const n = parseFloat(String(mVend[1]).replace(/\./g, '').replace(',', '.'));
+    if (Number.isFinite(n)) vendidos = Math.round(n * (mVend[2] ? 1000 : 1));
+  }
+
+  // reseñas: el review_compacted trae el conteo, normalmente entre paréntesis «(123)».
+  const mRevBlk = /review_compacted[\s\S]{0,500}/.exec(card);
+  const mRevN = mRevBlk && /\((\d[\d.,]*)\)/.exec(mRevBlk[0]);
+  const resenas = mRevN ? parseInt(String(mRevN[1]).replace(/[.,]/g, ''), 10) : null;
+
   return {
     ...base,
     ok: Boolean(itemId || mlId),
@@ -90,6 +111,9 @@ export async function resolverAfiliado(url, { timeoutMs = 20000 } = {}) {
     mlId,
     titulo: titulo ? un(titulo).replace(/\\"/g, '"') : null,
     precio: precio ? Math.round(Number(precio)) : null,
+    estrellas,
+    resenas: Number.isFinite(resenas) ? resenas : null,
+    vendidos,
     pausada: /"type"\s*:\s*"paused"/.test(card),
     urlProducto: urlProd ? (urlProd.startsWith('http') ? urlProd : 'https://' + urlProd) : null,
     motivo: itemId || mlId ? undefined : 'tarjeta sin ids',
@@ -106,5 +130,6 @@ if (import.meta.filename === process.argv[1]) {
     console.log(`  mlId     : ${r.mlId ?? '—'}`);
     console.log(`  título   : ${(r.titulo ?? '—').substring(0, 80)}`);
     console.log(`  precio   : ${r.precio ?? '—'}${r.pausada ? '  ⏸ PAUSADA' : ''}`);
+    console.log(`  estrellas: ${r.estrellas ?? '—'} · reseñas: ${r.resenas ?? '—'} · vendidos: ${r.vendidos ?? '—'}`);
   }
 }
