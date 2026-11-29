@@ -1,15 +1,28 @@
 {
-  "fecha": "2026-11-28",
-  "generado": "2026-11-28T19:38:52.102Z",
+  "fecha": "2026-11-29",
+  "generado": "2026-11-29T20:01:55.918Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 621,
-    "soltadas": 0,
+    "bajadasVigentes": 610,
+    "soltadas": 1,
     "sinSerie": 0,
-    "pocosDatos": 90
+    "pocosDatos": 15
   },
-  "soltadas": []
+  "soltadas": [
+    {
+      "categoria": "televisiones",
+      "id": 38,
+      "nombre": "Smart TV Hisense 32” QLED HD Roku TV 32QD40HR",
+      "mlId": "MLM80075150",
+      "anclaSoltada": 4999,
+      "precioHoy": 2799,
+      "mediana30": 2899,
+      "pctQueAnunciaba": 44,
+      "vecesSobreLaMediana": 1.72,
+      "dias": 10
+    }
+  ]
 }
