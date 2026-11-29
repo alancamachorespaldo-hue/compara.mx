@@ -1292,7 +1292,14 @@ function banBarra(){
     return '<button class="chip '+(act?'ac':(tono||'mute'))+'" type="button" data-est="'+valor+'"'+
       (act?' style="outline:2px solid var(--ac);outline-offset:1px"':'')+'>'+esc(etq)+' '+fmt(n)+'</button> ';
   };
+  // «Ya en publicados»: cuántas fichas de la bandeja pasaron a publicadas (estado:'publicado' en
+  // bandeja-nuevos.json, que generar-centro.js cuenta en D.bandeja). Da la confianza de «esto ya
+  // está en el sitio» para decidir quitar el resto (29-nov-2026, Alan). Se ve en cuanto la tarea
+  // «Centro · datos al día» republica con los datos frescos.
+  var bcats=(D&&D.bandeja&&D.bandeja.categorias)||[], yaPub=0, descubiertos=0;
+  bcats.forEach(function(c){ if(cat&&c.clave!==cat)return; yaPub+=(c.publicados||0); descubiertos+=(c.nuevos||0)+(c.revisar||0)+(c.publicados||0)+(c.eliminados||0); });
   el('pcount').innerHTML='<span class="sm" style="margin-right:4px">Bandeja:</span>'+
+    (yaPub?'<span class="chip ok" title="Estas fichas ya se publicaron y están en el sitio; salieron de la bandeja. El resto lo puedes revisar y quitar.">✓ '+fmt(yaPub)+' ya en publicados'+(cat&&descubiertos?' de '+fmt(descubiertos)+' descubiertos':'')+'</span> ':'')+
     tab('nuevos','Todos',hay.todos)+
     (hay.venden?tab('nuevos-se-venden','↑ Se venden hoy',hay.venden,'ok'):'')+
     tab('nuevos-por-comprobar','Por comprobar en ML',hay.porComprobar,'warn')+
