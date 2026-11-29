@@ -1497,8 +1497,11 @@ function banBorraLote(){
     var kk=k.split('|'), p=banBuscar(kk[0],kk[1]);
     if(p&&banGuardar(p,'eliminar'))n++;
   });
-  BMARCA={}; if(BSEL&&keys.indexOf(BSEL.cat+'|'+BSEL.id)>=0)BSEL=null;
-  pintarBandeja(); toast(n+' quitados de la bandeja');
+  // Las marcas NO se borran: lo quitado sigue marcado para que «Copiar para publicar» lo lleve en
+  // su lista `eliminar` y el workflow lo borre del repo de verdad —si no, solo se ocultaría aquí y
+  // una búsqueda futura podría traerlo de vuelta (29-nov-2026, Alan). Para destildar: «Quitar marcas».
+  if(BSEL&&keys.indexOf(BSEL.cat+'|'+BSEL.id)>=0)BSEL=null;
+  pintarBandeja(); toast(n+' quitados · usa «Copiar para publicar» y corre el workflow para borrarlos del repo');
 }
 /* Pegar enlaces en bloque. Por qué existe: comprobar si un producto se vende NO se puede
    automatizar (la API no lo dice y la ficha pública está tras el muro antibots de ML), pero el
