@@ -324,7 +324,6 @@
 <script>
 // ── DATA (NO TOCAR: lo mantienen ml-update.js y los workflows) ──────────────
 const productos = [
-  
   {
     id: 2,
     nombre: "Refrigerador enfriador de bebidas para 75 latas de 330ml, Puerta de cristal, Estantes removibles, Luz interior, Panel táctil, Ajuste de temperatura 3°C a 18 °C, Capacidad 63L AVERA EBC75",
@@ -449,7 +448,7 @@ const productos = [
     id: 6,
     nombre: "Mini Refrigerador Con Espejo Luzled Mantiene El Frío/ Calor Color Blanco",
     marca: "Iceman",
-    precio: 789,
+    precio: 799,
     precioML: 799,
     precioAmz: null,
     capacidadTotal: "6 L",
@@ -569,7 +568,7 @@ const productos = [
     id: 10,
     nombre: "Frigobar Lake Midea 3.4 Pies Cúbicos Dos Puertas Plata Color Gris",
     marca: "Midea",
-    precio: 3644,
+    precio: 3391,
     precioML: 3391,
     precioAmz: null,
     capacidadTotal: "88 L",
@@ -959,7 +958,7 @@ const productos = [
     id: 23,
     nombre: "Refrigerador Hisense RR63D6WGX color plata con capacidad de 173L",
     marca: "Hisense",
-    precio: 5450,
+    precio: 5250,
     precioML: 5250,
     precioAmz: null,
     capacidadTotal: "173 L",
@@ -1169,7 +1168,7 @@ const productos = [
     id: 30,
     nombre: "Hisense RR16D6ABX1 Frigobar 1.6 pies cúbicos, Congelador independiente, Termostato ajustable, Estantes para botellas de 2 litros, Ancho 45 cm x Largo 47 cm x Alto 50cm, Color Negro",
     marca: "Hisense",
-    precio: 2290,
+    precio: 2048,
     precioML: 2048,
     precioAmz: null,
     capacidadTotal: "42 L",
@@ -1859,7 +1858,7 @@ const productos = [
     id: 53,
     nombre: "Refrigerador Samsung Top Mount con wi-fi y fabrica de hielos 11 pies color negro mate",
     marca: "Samsung",
-    precio: 13124,
+    precio: 10669,
     precioML: 10669,
     precioAmz: null,
     capacidadTotal: "311 L",
@@ -1919,7 +1918,7 @@ const productos = [
     id: 55,
     nombre: "Refrigerador con freezer inverter Samsung RS22T5561 color refined inox con capacidad de 609L",
     marca: "Samsung",
-    precio: 32599,
+    precio: 30592,
     precioML: 30592,
     precioAmz: null,
     capacidadTotal: "608 L",
@@ -2009,7 +2008,7 @@ const productos = [
     id: 58,
     nombre: "Refrigerador Prime RPR70-S de 7 Pies Plateado con Freezer Superior",
     marca: "Prime",
-    precio: 5199,
+    precio: 5190,
     precioML: 5190,
     precioAmz: null,
     capacidadTotal: "198 L",
@@ -2099,7 +2098,7 @@ const productos = [
     id: 61,
     nombre: "Refrigerador con freezer Mabe RMS400IAMRP0 color grafito con capacidad de 400L",
     marca: "Mabe",
-    precio: 12299,
+    precio: 12099,
     precioML: 12099,
     precioAmz: null,
     capacidadTotal: "400 L",
@@ -2358,7 +2357,7 @@ const productos = [
     linkML: "https://meli.la/1HrLKwD",
     linkAmz: null,
     mlId: null,
-    img: "https://http2.mlstatic.com/D_NQ_NP_755525-MLA114431335489_072026-F.jpg",
+    img: "https://http2.mlstatic.com/D_NQ_NP_755525-MLA114431335489_072026-F.jpg"
   },
   {
     id: 70,
@@ -2383,7 +2382,7 @@ const productos = [
     linkML: "https://meli.la/2qBXeqf",
     linkAmz: null,
     mlId: null,
-    img: "https://http2.mlstatic.com/D_NQ_NP_922053-MLA121239743437_112026-F.jpg",
+    img: "https://http2.mlstatic.com/D_NQ_NP_922053-MLA121239743437_112026-F.jpg"
   },
   {
     id: 71,
@@ -2408,7 +2407,7 @@ const productos = [
     linkML: "https://meli.la/1GjowVR",
     linkAmz: null,
     mlId: null,
-    img: "https://http2.mlstatic.com/D_NQ_NP_989946-MLA117067164642_102026-F.jpg",
+    img: "https://http2.mlstatic.com/D_NQ_NP_989946-MLA117067164642_102026-F.jpg"
   },
   {
     id: 72,
@@ -2433,7 +2432,7 @@ const productos = [
     linkML: "https://meli.la/2cGJKfx",
     linkAmz: null,
     mlId: null,
-    img: "https://http2.mlstatic.com/D_NQ_NP_796974-MLA114204153712_082026-F.jpg",
+    img: "https://http2.mlstatic.com/D_NQ_NP_796974-MLA114204153712_082026-F.jpg"
   },
   {
     id: 73,
@@ -2458,8 +2457,8 @@ const productos = [
     linkML: "https://meli.la/2tYv3Mc",
     linkAmz: null,
     mlId: null,
-    img: "https://http2.mlstatic.com/D_NQ_NP_743840-MLA95494115158_102025-F.jpg",
-  },
+    img: "https://http2.mlstatic.com/D_NQ_NP_743840-MLA95494115158_102025-F.jpg"
+  }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
 
