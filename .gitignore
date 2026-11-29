@@ -16,6 +16,10 @@ historico-export/
 # en cada corrida y, como el repo es el sitio, las publicaría en comparalo.mx.
 scripts/centro-imagenes.json
 
+# Marcador local de la tarea «Centro · datos al día»: guarda el `generado` del último
+# centro-datos.json que ya se republicó al Centro, para no republicar cuando no cambió nada.
+scripts/.centro-sync
+
 # Credencial de la cuenta de servicio de Google para la analítica (GA4 + Search Console).
 # Solo para correr scripts/analitica.mjs en la máquina; en GitHub vive como el secret
 # GOOGLE_SERVICE_ACCOUNT_JSON. Como el repo es el sitio, commitearla la publicaría.
