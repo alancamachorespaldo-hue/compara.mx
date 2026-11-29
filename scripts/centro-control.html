@@ -1310,7 +1310,7 @@ function banBarra(){
        recibe hasta 30 URLs /p/MLM… y devuelve, por cada una, su enlace meli.la o «no cumple con
        los requisitos» —que es la señal de «no se vende» que la API no da—. Este botón abre el
        panel para pegar ese resultado y repartirlo a los IDs que copiaste. */
-    '<button class="btn sm pri" id="bCopiaIds" type="button" title="Copia HASTA 30 URLs /p/MLM para generar sus enlaces en el generador de afiliados de Mercado Libre. De 30 en 30: si no marcas nada, toma los 30 pendientes de este filtro; si marcas, usa los marcados (tope 30). Vuelve a darle para los siguientes 30.">Copiar 30 IDs para generar enlaces</button> '+
+    '<button class="btn sm pri" id="bCopiaIds" type="button" title="Copia HASTA 30 URLs /p/MLM para generar sus enlaces en el generador de afiliados de Mercado Libre. De 30 en 30: si no marcas nada, toma los pendientes de este filtro; si marcas, usa los marcados (tope 30). La etiqueta dice qué números copia; vuelve a darle para los siguientes.">'+esc(banAfilEtiqueta())+'</button> '+
     '<button class="btn sm" id="bAfilBtn" type="button" title="Pega lo que devolvió el generador de afiliados de ML para los IDs que copiaste">Enlazar afiliados</button> '+
     /* El camino corto de «ya pegué los enlaces que pude» a «copiar el JSON» (27-nov-2026, Alan).
        De una búsqueda salen cientos de fichas y solo unas pocas acaban con enlace —las demás ni
@@ -1550,17 +1550,13 @@ function banPegarPanel(){
    Enlazar. Candado de conteo: los renglones pegados tienen que ser EXACTAMENTE los IDs copiados;
    si no, no se escribe nada. El enlace que acabe publicándose lo vuelve a verificar
    aplicar-nuevos.mjs, que resuelve cada uno y comprueba que abra ese mismo ID. */
-function banAfilCopiarIds(){
-  var tope=30;
-  // SIEMPRE copia a lo más 30 — «de 30 en 30» (29-nov-2026, Alan). Si marcaste productos, copia
-  // los primeros 30 de esos; si no marcaste nada, toma los primeros 30 PENDIENTES de la lista a
-  // la vista (sin enlace y sin revisar en afiliados), así cada clic avanza al siguiente lote sin
-  // que tengas que marcar: en cuanto enlazas un lote, esos salen de «pendientes» y el próximo clic
-  // trae los siguientes 30.
-  var marcados=Object.keys(BMARCA).filter(function(k){return BMARCA[k]});
+/* El próximo lote de a lo más 30 a copiar: los pendientes (sin enlace y sin revisar en afiliados)
+   en orden de fila, o los marcados; cada uno con su NÚMERO de fila. Lo usan la etiqueta del botón
+   («Copiar del 1 al 30», luego «del 31 al 60») y banAfilCopiarIds, para que etiqueta y acción
+   coincidan siempre (29-nov-2026, Alan). */
+function banAfilProximo(){
+  var tope=30, marcados=Object.keys(BMARCA).filter(function(k){return BMARCA[k]});
   var orden=[], vistos={};
-  // Cada producto lleva su NÚMERO de fila (el # de la bandeja = posición en bUltima), para que el
-  // panel derecho los liste por ese número y sepas con certeza qué lote copias.
   (bUltima||[]).forEach(function(p,idx){
     var kk=p.cat+'|'+p.id, v=banVista(p);
     var tomar=marcados.length?BMARCA[kk]:(!v.linkML&&!v.afiliadoEstado);
@@ -1569,14 +1565,25 @@ function banAfilCopiarIds(){
   if(marcados.length){   // marcados fuera de la lista a la vista: sin número de fila, al final
     marcados.forEach(function(kk){if(!vistos[kk]){var s=kk.split('|'),q=banBuscar(s[0],s[1]); if(q){orden.push({p:q,num:null});vistos[kk]=1}}});
   }
-  if(!orden.length){toast(marcados.length?'Lo marcado ya tiene enlace o ya se revisó':'No quedan productos pendientes en este filtro');return}
-  var total=orden.length, cortado=total>tope;
-  orden=orden.slice(0,tope);
-  bAfilLote=orden.map(function(o){return {cat:o.p.cat,id:o.p.id,nombre:o.p.nombre,num:o.num}});
+  return {items:orden.slice(0,tope), total:orden.length, marcados:marcados.length};
+}
+/** Etiqueta del botón: «Copiar del 1 al 30 para generar enlaces», y así de 30 en 30. */
+function banAfilEtiqueta(){
+  var prox=banAfilProximo();
+  if(!prox.items.length)return 'Sin IDs pendientes para generar';
+  var ns=prox.items.map(function(x){return x.num}).filter(function(n){return n});
+  return ns.length?('Copiar del '+ns[0]+' al '+ns[ns.length-1]+' para generar enlaces')
+                  :('Copiar '+prox.items.length+' IDs para generar enlaces');
+}
+function banAfilCopiarIds(){
+  var prox=banAfilProximo();
+  if(!prox.items.length){toast(prox.marcados?'Lo marcado ya tiene enlace o ya se revisó':'No quedan productos pendientes en este filtro');return}
+  var cortado=prox.total>prox.items.length;
+  bAfilLote=prox.items.map(function(o){return {cat:o.p.cat,id:o.p.id,nombre:o.p.nombre,num:o.num}});
   var urls=bAfilLote.map(function(x){return 'https://www.mercadolibre.com.mx/p/'+x.id}).join('\n');
   copiar(urls);
   var nums=bAfilLote.map(function(x){return x.num}).filter(function(n){return n});
-  toast(bAfilLote.length+' IDs copiados'+(nums.length?' · desde el #'+nums[0]:'')+(cortado?' (de '+total+' pendientes)':'')+' · pégalos en el generador');
+  toast(bAfilLote.length+' IDs copiados'+(nums.length?' · del #'+nums[0]+' al #'+nums[nums.length-1]:'')+(cortado?' (de '+prox.total+' pendientes)':'')+' · pégalos en el generador');
   bAfil=true; BSEL=null; banAfilPanel();
 }
 function banAfilPanel(){
