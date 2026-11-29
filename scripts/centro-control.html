@@ -1230,7 +1230,13 @@ function banBarra(){
   var lista=bUltima||[];
   var cat=el('pcat').value, info=cat&&BAN[cat]?BAN[cat]:null;
   var marcados=Object.keys(BMARCA).filter(function(k){return BMARCA[k]});
-  var enCola=Object.keys(BEDI).filter(function(k){return BEDI[k].accion==='publicar'&&banVigente(BEDI[k])}).length;
+  // La cola de publicación es AHORA lo que esté marcado, no todo lo acumulado en la base: el
+  // botón «Copiar para publicar» copia exactamente las casillas seleccionadas, agrupadas por
+  // categoría. banCambios() ya lee BMARCA; aquí solo se cuenta para enseñarlo y decidir si el
+  // botón aparece (29-nov-2026, Alan).
+  var cambiosSel=banCambios(), selPub=0, selElim=0;
+  cambiosSel.forEach(function(c){selPub+=c.publicar.length;selElim+=c.eliminar.length});
+  var enCola=selPub+selElim;
   // Los filtros de la bandeja, a la vista y con su cuenta. Vivían solo dentro del desplegable de
   // estado y ahí no se encontraban: un <select> cerrado no se ve, y el buscador del navegador
   // tampoco lo mira (26-nov-2026).
@@ -1260,7 +1266,7 @@ function banBarra(){
     (hay.comprobados?tab('nuevos-comprobados','✓ Comprobados',hay.comprobados,'ok'):'')+
     tab('nuevos-sin-enlace','Falta enlace',hay.enlace,'warn')+
     (hay.conEnlace?tab('nuevos-con-enlace','✓ Con enlace',hay.conEnlace,'ok'):'')+
-    (enCola?'<span class="chip ok">'+fmt(enCola)+' dados de alta, listos para publicar</span> '+
+    (enCola?'<span class="chip ok">'+fmt(selPub)+' a publicar'+(selElim?' · '+fmt(selElim)+' a quitar':'')+' · '+cambiosSel.length+(cambiosSel.length===1?' categoría':' categorías')+'</span> '+
       '<button class="btn sm pri" id="bCopia" type="button">Copiar para publicar</button> '+
       '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/publicar-nuevos.yml" target="_blank" rel="noopener">Publicar en GitHub ↗</a> ':'')+
     (info&&info.actualizado?'<span class="sm">· búsqueda del '+esc(fecha(info.actualizado))+'</span> ':'')+
@@ -1437,8 +1443,10 @@ function banAltaLote(){
     if(banFaltan(p).length){incompletos++;return}
     if(banGuardar(p,'publicar'))alta++;
   });
-  BMARCA={}; pintarBandeja(); if(BSEL)banDetalle(BSEL);
-  toast(alta+' dados de alta'+(sinLink?' · '+sinLink+' sin enlace':'')+(incompletos?' · '+incompletos+' sin características obligatorias':''));
+  // Las marcas NO se borran: siguen seleccionadas para que «Copiar para publicar» copie
+  // exactamente estas (29-nov-2026, Alan). Para destildar están «Quitar marcas» y el publicado.
+  pintarBandeja(); if(BSEL)banDetalle(BSEL);
+  toast(alta+' dados de alta'+(sinLink?' · '+sinLink+' sin enlace':'')+(incompletos?' · '+incompletos+' sin características obligatorias':'')+' · siguen marcados para «Copiar para publicar»');
 }
 /** Quita de la bandeja lo marcado. No toca la base ni ningún producto publicado. */
 function banBorraLote(){
@@ -1524,19 +1532,27 @@ function banOlvidarPublicados(){
     try{PDB.collection('bandeja').doc(k).delete()}catch(_){}
   });
 }
-/** El JSON que entiende aplicar-nuevos.mjs, agrupado por categoría. */
+/** El JSON que entiende aplicar-nuevos.mjs, agrupado por categoría.
+   Copia SOLO lo que esté marcado ahora (BMARCA), no todo lo acumulado en la base: así «Copiar
+   para publicar» respeta tu selección del momento en vez de arrastrar colas de otras categorías
+   o de sesiones pasadas (29-nov-2026, Alan). Cada objeto lleva su `categoria`, para que el
+   workflow sepa en qué página va cada ID con su enlace. Una casilla marcada va a `publicar` si
+   está dada de alta y con enlace, o a `eliminar` si la marcaste como muerta; lo demás se ignora. */
 function banCambios(){
   var porCat={};
-  Object.keys(BEDI).forEach(function(k){
-    var e=BEDI[k];
-    if(!banVigente(e))return;   // ya se publicó o ya no está en la bandeja: no se vuelve a mandar
-    var c=porCat[e.cat]||(porCat[e.cat]={categoria:e.cat,publicar:[],eliminar:[]});
-    if(e.accion==='eliminar'){c.eliminar.push(e.id);return}
-    if(e.accion!=='publicar')return;
+  Object.keys(BMARCA).forEach(function(mk){
+    if(!BMARCA[mk])return;
+    var i=mk.indexOf('|'); if(i<0)return;       // BMARCA usa 'cat|id'; BEDI usa banKey (cat__id)
+    var cat=mk.slice(0,i), id=mk.slice(i+1);
+    var e=BEDI[banKey(cat,id)];
+    if(!e||!banVigente(e))return;               // sin captura, o ya salió de la bandeja
+    if(e.accion!=='publicar'&&e.accion!=='eliminar')return;   // marcada pero sin dar de alta
+    var c=porCat[cat]||(porCat[cat]={categoria:cat,publicar:[],eliminar:[]});
+    if(e.accion==='eliminar'){c.eliminar.push(id);return}
+    if(!e.linkML)return;                        // dada de alta pero sin enlace: no se puede publicar
     // Sin el nombre: lo saca el script de la propia bandeja, y aquí el JSON se pega a mano en
     // un campo de GitHub, donde cada carácter de más es un problema.
-    var item={id:e.id};
-    if(e.linkML)item.linkML=e.linkML;
+    var item={id:id,linkML:e.linkML};
     if(e.linkAmz)item.linkAmz=e.linkAmz;
     if(e.especs&&Object.keys(e.especs).length)item.especs=e.especs;
     c.publicar.push(item);
