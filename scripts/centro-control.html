@@ -1309,6 +1309,7 @@ function banBarra(){
        recibe hasta 30 URLs /p/MLM… y devuelve, por cada una, su enlace meli.la o «no cumple con
        los requisitos» —que es la señal de «no se vende» que la API no da—. Este botón abre el
        panel para pegar ese resultado y repartirlo a los IDs que copiaste. */
+    '<button class="btn sm pri" id="bCopiaIds" type="button" title="Copia HASTA 30 URLs /p/MLM para generar sus enlaces en el generador de afiliados de Mercado Libre. De 30 en 30: si no marcas nada, toma los 30 pendientes de este filtro; si marcas, usa los marcados (tope 30). Vuelve a darle para los siguientes 30.">Copiar 30 IDs para generar enlaces</button> '+
     '<button class="btn sm" id="bAfilBtn" type="button" title="Pega lo que devolvió el generador de afiliados de ML para los IDs que copiaste">Enlazar afiliados</button> '+
     /* El camino corto de «ya pegué los enlaces que pude» a «copiar el JSON» (27-nov-2026, Alan).
        De una búsqueda salen cientos de fichas y solo unas pocas acaban con enlace —las demás ni
@@ -1323,7 +1324,6 @@ function banBarra(){
       ? '<span class="row" style="gap:6px;margin-left:8px"><b class="sm">'+marcados.length+' marcados</b>'+
         '<button class="btn sm pri" id="bAlta" type="button">Dar de alta</button>'+
         '<button class="btn sm" id="bBorra" type="button">Eliminar</button>'+
-        '<button class="btn sm" id="bCopiaIds" type="button" title="Copia las URLs de los marcados (tope 30) para generar sus enlaces de afiliado en Mercado Libre">Copiar IDs para generar enlaces</button>'+
         '<button class="btn sm" id="bNada" type="button">Quitar marcas</button></span>'
       : '<span class="sm" style="margin-left:8px">Marca las casillas para dar de alta o eliminar varios de una vez.</span>');
 }
@@ -1550,18 +1550,27 @@ function banPegarPanel(){
    si no, no se escribe nada. El enlace que acabe publicándose lo vuelve a verificar
    aplicar-nuevos.mjs, que resuelve cada uno y comprueba que abra ese mismo ID. */
 function banAfilCopiarIds(){
+  var tope=30;
+  // SIEMPRE copia a lo más 30 — «de 30 en 30» (29-nov-2026, Alan). Si marcaste productos, copia
+  // los primeros 30 de esos; si no marcaste nada, toma los primeros 30 PENDIENTES de la lista a
+  // la vista (sin enlace y sin revisar en afiliados), así cada clic avanza al siguiente lote sin
+  // que tengas que marcar: en cuanto enlazas un lote, esos salen de «pendientes» y el próximo clic
+  // trae los siguientes 30.
   var marcados=Object.keys(BMARCA).filter(function(k){return BMARCA[k]});
-  if(!marcados.length){toast('Marca primero los productos a generar');return}
-  // Orden estable: el de la lista a la vista; los marcados fuera de ella van al final.
   var orden=[], vistos={};
-  (bUltima||[]).forEach(function(p){var kk=p.cat+'|'+p.id; if(BMARCA[kk]){orden.push(p);vistos[kk]=1}});
-  marcados.forEach(function(kk){if(!vistos[kk]){var s=kk.split('|'),q=banBuscar(s[0],s[1]); if(q)orden.push(q)}});
-  var tope=30, cortado=orden.length>tope;
+  if(marcados.length){
+    (bUltima||[]).forEach(function(p){var kk=p.cat+'|'+p.id; if(BMARCA[kk]&&!vistos[kk]){orden.push(p);vistos[kk]=1}});
+    marcados.forEach(function(kk){if(!vistos[kk]){var s=kk.split('|'),q=banBuscar(s[0],s[1]); if(q){orden.push(q);vistos[kk]=1}}});
+  }else{
+    (bUltima||[]).forEach(function(p){var v=banVista(p); if(!v.linkML&&!v.afiliadoEstado)orden.push(p)});
+  }
+  if(!orden.length){toast(marcados.length?'Lo marcado ya tiene enlace o ya se revisó':'No quedan productos pendientes en este filtro');return}
+  var total=orden.length, cortado=total>tope;
   orden=orden.slice(0,tope);
   bAfilLote=orden.map(function(p){return {cat:p.cat,id:p.id,nombre:p.nombre}});
   var urls=bAfilLote.map(function(x){return 'https://www.mercadolibre.com.mx/p/'+x.id}).join('\n');
   copiar(urls);
-  toast(bAfilLote.length+' IDs copiados'+(cortado?' (tope 30; marcaste más)':'')+' · pégalos en el generador de afiliados y trae el resultado');
+  toast(bAfilLote.length+' IDs copiados'+(cortado?' de '+total+' · procesa estos y vuelve a darle para los siguientes 30':'')+' · pégalos en el generador de afiliados');
   bAfil=true; BSEL=null; banAfilPanel();
 }
 function banAfilPanel(){
