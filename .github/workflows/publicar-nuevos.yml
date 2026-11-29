@@ -77,6 +77,27 @@ jobs:
             node scripts/aplicar-nuevos.mjs "$f" $APLICAR
           done
 
+      # Un producto recién publicado traía solo enlace, imagen y precio: sus características salían
+      # "no disponibles" porque la bandeja no siempre las mapea. Aquí se completan de una: la API
+      # (/products/{id}) las mete en la base y sync-especs.mjs las lleva a la tarjeta de la página,
+      # solo para las categorías que se acaban de publicar. especs-por-id NUNCA pisa lo puesto a
+      # mano y si la API falla no detiene la publicación.
+      - name: Completar características de lo publicado (API → base → página)
+        if: ${{ inputs.aplicar }}
+        env:
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
+        run: |
+          CATS=$(node -e "const fs=require('fs');const s=new Set();for(const f of fs.readdirSync('.').filter(f=>/^cambios-[0-9]+\.json$/.test(f))){try{const c=JSON.parse(fs.readFileSync(f,'utf8'));if(c.categoria)s.add(c.categoria)}catch(e){}}process.stdout.write([...s].join(','))")
+          if [ -n "$CATS" ]; then
+            echo "Categorías publicadas: $CATS"
+            node scripts/especs-por-id.mjs --categoria="$CATS" --aplicar || echo "::warning::especs-por-id no completó (sigo con lo que haya en la base)"
+            node scripts/sync-especs.mjs --categoria="$CATS" --aplicar
+          else
+            echo "Sin categorías que completar."
+          fi
+
       - name: Aplicar pausas a las páginas
         if: ${{ inputs.aplicar }}
         run: node scripts/sync-pausas.js
