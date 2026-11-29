@@ -197,10 +197,28 @@
       document.body.style.overflow = open ? 'hidden' : '';
     }
 
+    /* Calificación y ventas: se pintan solo si el producto trae el dato (estrellas 0-5 y vendidos,
+       que salen de la tarjeta del enlace de afiliado vía precios-por-link). El nº de ventas viene
+       ya como umbral de ML (10000 = «+10 mil»), así que solo se le da formato. */
+    function social(p) {
+      var e = typeof p.estrellas === 'number' && p.estrellas > 0 ? p.estrellas : null;
+      var r = typeof p.resenas === 'number' && p.resenas > 0 ? p.resenas : null;
+      var n = typeof p.vendidos === 'number' && p.vendidos > 0 ? p.vendidos : null;
+      if (e == null && n == null) return '';
+      var out = '<div class="cl-social">';
+      if (e != null) out += '<span class="cl-stars">' + svg(IC.star, 14) + '<b>' + (Math.round(e * 10) / 10) + '</b>'
+        + (r != null ? ' <span class="cl-nres">(' + r.toLocaleString('es-MX') + ')</span>' : '') + '</span>';
+      if (n != null) { var s = n >= 1000 ? ('+' + Math.round(n / 1000) + ' mil') : ('+' + n); out += '<span class="cl-sold">' + s + ' vendidos</span>'; }
+      return out + '</div>';
+    }
     /* ── Tarjeta ── */
     function card(p) {
       var on = st.picked.indexOf(String(p.id)) >= 0, fav = favs.has(String(p.id)), vv = V(p), d = vv !== undefined ? dropOf(p, vv) : getDrop(p), v = price(p, vv);
-      var specs = cfg.specs.map(function (s) { var val = s.get(p, vv); return val == null || val === '' ? '' : '<li>' + svg(IC[s.icon] || IC.tag, 15) + '<span><b>' + esc(s.label) + ':</b> ' + esc(val) + '</span></li>'; }).join('');
+      var specs = cfg.specs.map(function (s) {
+        // La calificación/opiniones se pinta arriba (social), así que no se repite como spec.
+        if (/calificaci|opinion|estrella|rese/i.test(s.label)) return '';
+        var val = s.get(p, vv); return val == null || val === '' ? '' : '<li>' + svg(IC[s.icon] || IC.tag, 15) + '<span><b>' + esc(s.label) + ':</b> ' + esc(val) + '</span></li>';
+      }).join('');
       if (!specs) specs = '<li class="is-none">Especificaciones no disponibles</li>';
       var name = esc(cfg.name(p));
       var vopt = vmap ? vopts(p) : [];
@@ -210,7 +228,7 @@
         + '<button type="button" class="cl-fav" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Quitar de favoritos' : 'Guardar en favoritos') + '">' + svg(IC.heart, 22, 2.2) + '</button></div>'
         + (d ? '<span class="cl-drop">&#8722;' + d.pct + '% · Bajó ' + money(d.ahorro).replace(' MXN', '') + '</span>' : '')
         + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
-        + '<h3 class="cl-card-name">' + name + '</h3>' + chips
+        + '<h3 class="cl-card-name">' + name + '</h3>' + social(p) + chips
         + '<ul class="cl-specs">' + specs + '</ul>'
         + '<div class="cl-price"><div class="cl-price-store">' + ML_IC + '<span>Mercado<br>Libre</span></div>'
         + '<div class="cl-price-row">' + (typeof v === 'number' ? '<strong>' + money(v) + '</strong>' : '<strong>Consulta el precio</strong>') + (d ? '<s>' + money(d.antes) + '</s>' : '') + '</div>'

@@ -122,6 +122,12 @@
 .cl-card-img { height: 150px; display: flex; align-items: center; justify-content: center; padding: 2px 0 6px; overflow: hidden; }
 .cl-card-img img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .25s; }
 .cl-card-name { font-size: 15.5px; font-weight: 800; letter-spacing: -.4px; line-height: 1.22; margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* Calificación y ventas de la tarjeta del enlace de afiliado: fila discreta bajo el nombre. */
+.cl-social { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 7px; font-size: 12.5px; }
+.cl-stars { display: inline-flex; align-items: center; gap: 3px; font-weight: 800; color: var(--cl-text); }
+.cl-stars svg { flex-shrink: 0; }
+.cl-sold { color: var(--cl-text2); font-weight: 600; }
+.cl-nres { color: var(--cl-text2); font-weight: 600; }
 .cl-specs { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 3px; font-size: 13px; line-height: 1.3; color: var(--cl-text); }
 .cl-specs li { display: flex; align-items: flex-start; gap: 7px; }
 .cl-specs svg { flex-shrink: 0; margin-top: 1px; color: var(--cl-text); }
