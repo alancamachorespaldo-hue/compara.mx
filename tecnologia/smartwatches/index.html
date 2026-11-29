@@ -2270,7 +2270,19 @@ const productos = [
       "gps": "Sí",
       "nfc": "No"
     },
-  }
+  },
+  {
+    id: 122,
+    nombre: "Smartwatch Huawei Band 11 Caja de Polímeros Durables, Gran Pantalla de 1.62\", Monitoreo de Sueño, Bienestar Emocional, Morado",
+    marca: "Huawei",
+    mlId: null,
+    linkML: "https://meli.la/2bv4ayB",
+    precioML: 665,
+    linkAmz: null,
+    precioAmz: null,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_692693-MLA109594671564_042026-F.jpg",
+    especs: null,
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
 
