@@ -258,6 +258,29 @@ async function main() {
     }
   }
 
+  // Esquema canónico por categoría: la UNIÓN de claves de especs que ya usan sus productos. Al
+  // sembrarlo en cada ficha ANTES de llenar, un producto nuevo recibe TODAS las características de
+  // la categoría (tipo, presión, potencia…), no solo las que la API trajo para él; las que ML no
+  // tenga quedan vacías pero presentes, para que la comparativa sea consistente y las fichas no
+  // salgan a medias (29-nov-2026, Alan). No añade claves nuevas al esquema: solo las que la
+  // categoría ya tiene, así que una categoría bien curada no cambia.
+  const esquemaPorCat = {};
+  for (const cat of claves) {
+    const s = new Set();
+    for (const p of db[cat] ?? []) {
+      if (p.especs && typeof p.especs === 'object') for (const k of Object.keys(p.especs)) s.add(k);
+    }
+    esquemaPorCat[cat] = [...s];
+  }
+  const sembrarEsquema = (obj, cat) => {
+    const ks = esquemaPorCat[cat] || [];
+    const anadidas = [];
+    if (!ks.length) return anadidas;
+    obj.especs ??= {};
+    for (const k of ks) if (!(k in obj.especs)) { obj.especs[k] = ''; anadidas.push(k); }
+    return anadidas;
+  };
+
   console.log('\n📋 comparalo.mx — Características e imagen desde la API de Mercado Libre');
   console.log(`   Modo: ${APLICAR ? 'APLICAR a la base' : 'solo reporte'} · ${tareas.length} producto(s) con ID de catálogo\n`);
   if (!tareas.length) { console.log('   Nada que hacer.\n'); return; }
@@ -278,11 +301,19 @@ async function main() {
       fila.noExiste = f.status === 404;
       return fila;
     }
-    if (APLICAR) aplicarFicha(p, f.data, fila);
-    else {
+    // Se siembra el esquema para que la API pueda llenar claves que el producto no tenía, y luego
+    // se QUITAN las que quedaron vacías: la base no se llena de claves vacías; el producto solo
+    // gana las características que la API sí trae.
+    if (APLICAR) {
+      const nuevas = sembrarEsquema(p, cat);
+      aplicarFicha(p, f.data, fila);
+      for (const k of nuevas) if (vacio(p.especs[k])) delete p.especs[k];
+    } else {
       // En modo reporte se calcula lo mismo sobre una copia, para enseñar qué pasaría.
       const copia = { ...p, especs: { ...(p.especs ?? {}) } };
+      const nuevas = sembrarEsquema(copia, cat);
       aplicarFicha(copia, f.data, fila);
+      for (const k of nuevas) if (vacio(copia.especs[k])) delete copia.especs[k];
     }
     return fila;
   });
