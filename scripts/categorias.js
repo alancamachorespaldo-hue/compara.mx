@@ -897,16 +897,23 @@ export const CATEGORIAS = {
         resolucion: {
           '4k': '4K', '4k uhd': '4K', uhd: '4K', 'smart 4k': '4K',
           'full hd': 'Full HD', hd: 'HD', '8k': '8K',
+          // Medido el 30-nov-2026 sobre la API, la base y la bandeja: formas que se perdían.
+          '4k ultra hd': '4K', fhd: 'Full HD', '1366x768': 'HD',
         },
         panel: {
           led: 'LED', dled: 'DLED', qled: 'QLED', oled: 'OLED', lcd: 'LCD', uled: 'ULED',
           qned: 'QNED', 'mini led': 'Mini-LED', 'neo qled 4k': 'QLED', 'lcd led': 'LED',
+          'qd mini led': 'Mini-LED', 'oled evo': 'OLED', '4k nanocell': 'NanoCell',
+          // «UHD», «4K» y «Crystal UHD» son resoluciones o nombres comerciales, no paneles: fuera.
         },
         so: {
           'google tv': 'Google TV', google: 'Google TV', tizen: 'Tizen',
           'android tv': 'Android TV', android: 'Android TV', vidaa: 'Vidaa',
           'roku tv': 'Roku TV', 'roku os': 'Roku OS', roku: 'Roku TV',
           'fire tv': 'Fire TV', webos: 'webOS',
+          'webos 25': 'webOS', 'webos 26': 'webOS', 'android nougat': 'Android TV',
+          'android pie': 'Android TV', '1 ui tizentm': 'Tizen', 'titan os': 'Titan OS',
+          // «SMART» no es un sistema operativo: fuera.
         },
       },
       obligatorias: ['pulgadas'],
