@@ -31,6 +31,7 @@ import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve } from 'path';
 import { entradas } from './categorias.js';
 import { locateArray, topBlocks } from './_html-precios.js';
+import { enRango } from './descubrir-catalogo.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const ADMIN = resolve(ROOT, 'scripts/merged-admin.json');
@@ -124,7 +125,8 @@ for (const [clave, cat] of objetivo) {
     let toco = false;
     for (const k of Object.keys(baseEsp)) {
       if (vacio(baseEsp[k])) continue;
-      if (vacio(merged[k])) { merged[k] = baseEsp[k]; toco = true; }   // la tarjeta gana si ya tiene valor
+      // Lo que la categoría declara fuera de rango (una cafetera de «50 W») no pasa a la tarjeta.
+      if (vacio(merged[k]) && enRango(baseEsp[k], cat.descubrir?.rangos?.[k])) { merged[k] = baseEsp[k]; toco = true; }   // la tarjeta gana si ya tiene valor
     }
     if (!toco) continue;
     const nuevoBloque = bloque.slice(0, he.ini) + serializaEspecs(merged) + bloque.slice(he.fin);

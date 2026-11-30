@@ -180,7 +180,7 @@ const aSlug = txt => String(txt ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
  *                'numero1' (número con un decimal: «4.732 L», un galón convertido, → 4.7) |
  *                'lista' (texto con comas → array, cada elemento filtrado por `valores`) |
  *                'presente' (existe → 'Sí') | 'horasTexto' ("10 h") | 'pixeles' ("1920×1080") |
- *                'rodada' ('26"', '700c'). Los de unidad normalizan: la API mezcla «2.27 kg» con
+ *                'rodada' ('26"', '700c') | 'contiene' (la lista responde sí/no, ver `cfg.contiene`). Los de unidad normalizan: la API mezcla «2.27 kg» con
  *                «450 g» y «1.4 kW» con «1400 W» en el mismo atributo.
  *                Hace falta porque la MISMA clave se guarda distinto según la categoría: en
  *                celulares `pantalla` es el número 6.3 y en laptops y smartwatches es el texto
@@ -246,6 +246,14 @@ export function mapearEspecs(attrs, cfg = {}) {
         const items = String(v).split(/\s*[,;/]\s*|\s+y\s+/).map(norm).filter(Boolean);
         const out1 = [...new Set(items.map(x => (tabla ? tabla[x] : x)).filter(Boolean))];
         if (out1.length) out[clave] = out1;
+        continue;
+      }
+      /* `contiene`: una lista de ML responde una pregunta de la tarjeta. `cfg.contiene[clave]` =
+         { patron, si, no }: si el texto normalizado casa con `patron` se escribe `si`, si no, `no`
+         (consolas: «Digital, Blu-ray, DVD» → lector de discos «Sí»; «Digital» a secas → «No»). */
+      if (tipo === 'contiene') {
+        const c = cfg.contiene?.[clave];
+        if (c) out[clave] = new RegExp(c.patron).test(norm(v)) ? c.si : c.no;
         continue;
       }
       if (tabla) val = Object.prototype.hasOwnProperty.call(tabla, norm(v)) ? tabla[norm(v)] : null;
