@@ -155,6 +155,119 @@ export function escribirPrecios(abs, varName, tipo, precios, opts = {}) {
   return { ok: true, cambios, sinEncontrar, pedidos: precios.length };
 }
 
+// ── CARACTERÍSTICAS: base → página, solo donde la tarjeta las tiene vacías ────────
+
+const _vacioValor = v => v == null || v === '' || (Array.isArray(v) && !v.length)
+  || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
+
+// Serializa un valor como ya lo escriben las tarjetas (claves sin comillas en los objetos).
+const _lit = v => {
+  if (v === undefined || v === null) return 'null';
+  if (typeof v === 'number') return Number.isFinite(v) ? String(+v.toFixed(2)) : 'null';
+  if (typeof v === 'boolean') return String(v);
+  if (Array.isArray(v)) return '[' + v.map(_lit).join(', ') + ']';
+  if (typeof v === 'object') return '{ ' + Object.entries(v).map(([k, x]) => `${k}: ${_lit(x)}`).join(', ') + ' }';
+  return JSON.stringify(String(v));
+};
+
+// Delimita el valor crudo de un campo desde `from`: null | número | 'cadena' | [..] | {..}.
+function _leerValor(s, from) {
+  let i = from;
+  const c = s[i];
+  if (c === '[' || c === '{') {
+    const open = c, close = c === '[' ? ']' : '}';
+    let d = 0;
+    for (; i < s.length; i++) { if (s[i] === open) d++; else if (s[i] === close && --d === 0) { i++; break; } }
+    return { raw: s.slice(from, i), end: i };
+  }
+  if (c === '"' || c === "'" || c === '`') {
+    const q = c; i++;
+    for (; i < s.length; i++) { if (s[i] === '\\') { i++; continue; } if (s[i] === q) { i++; break; } }
+    return { raw: s.slice(from, i), end: i };
+  }
+  for (; i < s.length; i++) { if (/[,}\n\r]/.test(s[i])) break; }
+  return { raw: s.slice(from, i), end: i };
+}
+
+const _esVacioCrudo = raw => {
+  const t = String(raw).trim();
+  return t === 'null' || t === 'undefined' || t === '' || t === "''" || t === '""' || t === '``'
+    || /^\[\s*\]$/.test(t) || /^\{\s*\}$/.test(t);
+};
+
+// Si el campo YA EXISTE en el bloque y su valor está vacío, lo reemplaza. Nunca lo crea (la
+// tarjeta solo pinta las claves que tiene) ni pisa un valor puesto.
+function _fijarCampoVacio(block, campo, valor) {
+  const rx = new RegExp(`([{,\\s]["'\`]?)${campo}(["'\`]?)\\s*:\\s*`);
+  const m = rx.exec(block);
+  if (!m) return { block, changed: false };
+  const vs = m.index + m[0].length;
+  const { raw, end } = _leerValor(block, vs);
+  if (!_esVacioCrudo(raw)) return { block, changed: false };
+  return { block: block.slice(0, vs) + _lit(valor) + block.slice(end), changed: true };
+}
+
+/**
+ * Lleva CARACTERÍSTICAS de la base al array JS de una página, SOLO donde la tarjeta las tiene
+ * vacías (null, [], {}, ''), sin pisar lo que ya esté puesto a mano. Hermano de `escribirPrecios`:
+ * misma cirugía por bloque (empareja por id y, si no, por linkML) y la misma red de seguridad —el
+ * array resultante se re-parsea y, si quedara roto, no se escribe nada—.
+ *
+ * Cada producto viaja como { id, linkML, campos: { clave: valor } }. Solo se escribe una clave que
+ * YA EXISTA en el bloque: no se inventan campos que la tarjeta no pinta, porque un campo de más no
+ * lo lee nadie y ensucia el array. Pensado para páginas `especsPlanas` (microondas, refrigeradores,
+ * lavadoras, ollas, televisiones), donde base y página divergen porque `sync-html` no lleva specs.
+ *
+ * @returns {{ok:boolean, motivo?:string, cambios:number, campos:number, sinEncontrar:number, pedidos:number}}
+ */
+export function escribirEspecs(abs, varName, tipo, productos, opts = {}) {
+  const vacio = { cambios: 0, campos: 0, sinEncontrar: 0, pedidos: productos.length };
+  if (tipo === 'familias') return { ok: false, motivo: 'página de familias: a mano', ...vacio };
+  if (!existsSync(abs)) return { ok: false, motivo: 'no existe el archivo', ...vacio };
+  const html = readFileSync(abs, 'utf8');
+  const loc = locateArray(html, varName);
+  if (!loc) return { ok: false, motivo: `sin array ${varName}`, ...vacio };
+
+  const arrayText = html.slice(loc.start, loc.end);
+  const porId = new Map(), porLink = new Map();
+  for (const p of productos) { porId.set(String(p.id), p); if (p.linkML) porLink.set(p.linkML, p); }
+
+  // De atrás hacia adelante: cada parche cambia la longitud y movería los índices siguientes.
+  const bloquesOrig = topBlocks(arrayText);
+  const blocks = [...bloquesOrig].sort((a, b) => b.s - a.s);
+  let text = arrayText;
+  let cambios = 0, camposEsc = 0;
+  const hallados = new Set();
+  for (const b of blocks) {
+    const p = (b.id != null ? porId.get(String(b.id)) : undefined) ?? (b.linkML ? porLink.get(b.linkML) : undefined);
+    if (!p) continue;
+    hallados.add(p);
+    let block = text.slice(b.s, b.e);
+    let tocado = false;
+    for (const [campo, valor] of Object.entries(p.campos || {})) {
+      if (_vacioValor(valor)) continue;
+      const r = _fijarCampoVacio(block, campo, valor);
+      if (r.changed) { block = r.block; camposEsc++; tocado = true; }
+    }
+    if (!tocado) continue;
+    text = text.slice(0, b.s) + block + text.slice(b.e);
+    cambios++;
+  }
+
+  const sinEncontrar = productos.length - hallados.size;
+  if (!cambios || opts.dryRun) return { ok: true, cambios, campos: camposEsc, sinEncontrar, pedidos: productos.length };
+
+  // Red de seguridad: el array completo debe seguir parseando y con la misma cuenta de productos.
+  try {
+    const arr = new Function('return ' + text)();
+    if (!Array.isArray(arr) || arr.length !== bloquesOrig.length) throw new Error('cambió la cuenta de productos');
+  } catch (e) {
+    return { ok: false, motivo: `el array quedaría roto (${e.message}): no se tocó la página`, ...vacio };
+  }
+  writeFileSync(abs, html.slice(0, loc.start) + text + html.slice(loc.end), 'utf8');
+  return { ok: true, cambios, campos: camposEsc, sinEncontrar, pedidos: productos.length };
+}
+
 /**
  * Saca productos del array JS de una página, de verdad (no los oculta: los quita).
  *
