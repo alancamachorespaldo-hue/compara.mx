@@ -25,8 +25,9 @@
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { pathToFileURL } from 'url';
-import { leerArray, escribirEspecs, repararTipos } from './_html-precios.js';
+import { leerArray, escribirEspecs, repararTipos, tiposDePagina, aTipoDePagina } from './_html-precios.js';
 import { CATEGORIAS } from './categorias.js';
+import { enRango } from './descubrir-catalogo.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const APLICAR = process.argv.includes('--aplicar');
@@ -95,21 +96,11 @@ function sincronizar(clave) {
 
   /* El valor se escribe con el TIPO que ya usa la página para esa clave: la base de proteína
      guarda `porciones: "14"` y la página `porciones: 14`, y un texto ahí rompe el costo por
-     porción. Número ↔ texto numérico se convierte; cualquier otro choque de tipo no se escribe. */
-  const tipoPag = {};
-  for (const pg of t.page.datos) for (const [k, v] of Object.entries(pg)) {
-    if (vacio(v)) continue;
-    const ti = Array.isArray(v) ? 'array' : typeof v;
-    tipoPag[k] = tipoPag[k] == null || tipoPag[k] === ti ? ti : 'mixto';
-  }
-  const conTipo = (k, v) => {
-    const ti = tipoPag[k], tv = Array.isArray(v) ? 'array' : typeof v;
-    if (!ti || ti === 'mixto' || ti === tv) return v;
-    if (ti === 'number' && tv === 'string' && /^\s*-?\d+(\.\d+)?\s*$/.test(v)) return Number(v);
-    if (ti === 'string' && tv === 'number') return String(v);
-    return undefined;
-  };
-  let choques = 0;
+     porción. La conversión es la misma del alta (`aTipoDePagina`: «300 g» → 300, «Sí» → true);
+     lo que no se convierte sin adivinar no se escribe. */
+  const tipoPag = tiposDePagina(t.page.datos);
+  const conTipo = (k, v) => aTipoDePagina(v, tipoPag[k], k);
+  let choques = 0, fueraDeRango = 0;
 
   const productos = [];
   let huecosTotales = 0, sinPareja = 0;
@@ -123,6 +114,7 @@ function sincronizar(clave) {
       if (EXCLUIR.has(k) && !propias.has(k)) continue;
       const bv = valor(b, k);
       if (!vacio(v) || vacio(bv)) continue;
+      if (!enRango(bv, cat.descubrir?.rangos?.[k])) { fueraDeRango++; continue; }
       const tv = conTipo(k, bv);
       if (tv === undefined) { choques++; continue; }
       campos[k] = tv;
@@ -135,7 +127,8 @@ function sincronizar(clave) {
   const estado = r.ok ? `${r.campos} campos ${APLICAR ? 'escritos' : 'por escribir'} en ${r.cambios} tarjetas` : `ERROR: ${r.motivo}`;
   console.log(`· ${clave}: ${productos.length} tarjetas con huecos (${huecosTotales} campos) → ${estado}`
     + (sinPareja ? ` · ${sinPareja} tarjetas sin pareja en la base` : '')
-    + (choques ? ` · ${choques} valores con otro tipo que el de la página (no se escriben)` : ''));
+    + (choques ? ` · ${choques} valores con otro tipo que el de la página (no se escriben)` : '')
+    + (fueraDeRango ? ` · ${fueraDeRango} valores fuera de rango (no se escriben)` : ''));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

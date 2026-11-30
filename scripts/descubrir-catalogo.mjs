@@ -192,6 +192,20 @@ const aSlug = txt => String(txt ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
  *                «formato» de audífonos conoce In-ear/On-ear/Over-ear, así que meterle el
  *                "Diadema" de ML no llena el dato, esconde el producto de su propio filtro.
  */
+/**
+ * `rangos` de la categoría: { clave: [mín, máx] }. Un valor numérico (o un texto que empieza por
+ * un número, «450 g») fuera de rango no se escribe. Existe porque hay fichas con el peso NETO en
+ * el peso de la porción (proteína: 1,250 g por porción) o con «6 g» de contenido: dato de
+ * vendedor que rompe el costo por porción. Mejor vacío, en rojo en el Centro, que una cifra
+ * imposible. También lo usa sync-especs-plana.mjs.
+ */
+export function enRango(val, rango) {
+  if (!rango) return true;
+  const n = typeof val === 'number' ? val : parseFloat(String(val).replace(',', '.'));
+  if (!Number.isFinite(n)) return true;
+  return n >= rango[0] && n <= rango[1];
+}
+
 export function mapearEspecs(attrs, cfg = {}) {
   const { mapa, tipos = {}, valores = {} } = cfg;
   const out = {};
@@ -233,6 +247,7 @@ export function mapearEspecs(attrs, cfg = {}) {
       }
       if (tabla) val = Object.prototype.hasOwnProperty.call(tabla, norm(v)) ? tabla[norm(v)] : null;
       if (val == null || val === '') continue;
+      if (!enRango(val, cfg.rangos?.[clave])) continue;
       out[clave] = val;
     }
   }
