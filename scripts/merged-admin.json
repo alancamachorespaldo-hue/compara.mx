@@ -8580,7 +8580,22 @@
         "Con descongelamiento por tiempo": "Sí"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "SHT20L01",
+      "capacidad": 20,
+      "potencia": 700,
+      "voltaje": "127V",
+      "dimensiones": {
+        "ancho": 44,
+        "alto": 25,
+        "profundidad": 28
+      },
+      "funciones": [
+        "descongelar-tiempo"
+      ],
+      "acabado": "espejo",
+      "panel": "mixto",
+      "color": "plateado"
     },
     {
       "id": 2,
@@ -8684,7 +8699,24 @@
         "Altura": "25.9 cm"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "MWKM07IRA-PLA",
+      "capacidad": 20,
+      "potencia": 1050,
+      "voltaje": "127V / 60Hz",
+      "peso": 9.5,
+      "dimensiones": {
+        "ancho": 44,
+        "alto": 25.9,
+        "profundidad": 32.9
+      },
+      "funciones": [
+        "descongelar-tiempo"
+      ],
+      "programas": 12,
+      "acabado": "espejo",
+      "panel": "mixto",
+      "color": "plata"
     },
     {
       "id": 3,
@@ -8782,7 +8814,28 @@
         "Con función autolimpiante": "Sí"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "HMM70SEJ",
+      "capacidad": 20,
+      "potencia": 700,
+      "nivelPotencia": 10,
+      "voltaje": "127V / 60Hz",
+      "peso": 10.2,
+      "dimensiones": {
+        "ancho": 44,
+        "alto": 25.8,
+        "profundidad": 32.4
+      },
+      "platoDiametro": 25.5,
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo",
+        "seguridad-ninos"
+      ],
+      "programas": 6,
+      "acabado": "espejo",
+      "panel": "mixto",
+      "color": "silver"
     },
     {
       "id": 4,
@@ -8900,7 +8953,28 @@
         "Con función autolimpiante": "No"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "MMDF07S2MG",
+      "capacidad": 20,
+      "potencia": 1050,
+      "nivelPotencia": 10,
+      "voltaje": "127V / 60Hz",
+      "peso": 9.56,
+      "dimensiones": {
+        "ancho": 43.5,
+        "alto": 25.5,
+        "profundidad": 30.5
+      },
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-rapido",
+        "descongelar-tiempo",
+        "seguridad-ninos"
+      ],
+      "programas": 6,
+      "acabado": "espejo",
+      "panel": "mixto",
+      "color": "silver"
     },
     {
       "id": 5,
@@ -8964,7 +9038,16 @@
         "Con traba de seguridad para niños": "Sí"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "WKMWW2008",
+      "capacidad": 20,
+      "potencia": 700,
+      "funciones": [
+        "seguridad-ninos"
+      ],
+      "acabado": "liso",
+      "panel": "mixto",
+      "color": "negro"
     },
     {
       "id": 6,
@@ -9030,13 +9113,20 @@
         "Con plato giratorio": "Sí"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "WWCMV0720WES",
+      "capacidad": 20,
+      "potencia": 700,
+      "voltaje": "127V",
+      "acabado": "acero-inoxidable",
+      "panel": "mixto",
+      "color": "silver"
     },
     {
       "id": 7,
       "nombre": "Hisense HMMS2509BP 25L Negro Espejo",
       "marca": "Hisense",
-      "linkML": null,
+      "linkML": "https://meli.la/1wGVzj2",
       "linkAmz": null,
       "mlId": "MLM47692410",
       "precioML": 1899,
@@ -9107,7 +9197,27 @@
         "Con Wi-Fi": "No"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "HMMS2509BP",
+      "capacidad": 25,
+      "potencia": 1440,
+      "nivelPotencia": 10,
+      "voltaje": "127V",
+      "dimensionesInternas": {
+        "ancho": 31.65,
+        "alto": 23.51,
+        "profundidad": 33.15
+      },
+      "platoDiametro": 28.5,
+      "funciones": [
+        "descongelar-tiempo",
+        "silencio"
+      ],
+      "programas": 26,
+      "acabado": "espejo",
+      "interior": "cerámica",
+      "panel": "tactil",
+      "color": "negro"
     },
     {
       "id": 8,
@@ -9159,7 +9269,16 @@
         "Con display digital": "Sí"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "MMDT07S2WB",
+      "capacidad": 20,
+      "nivelPotencia": 11,
+      "funciones": [
+        "mantener-caliente"
+      ],
+      "acabado": "espejo",
+      "panel": "tactil",
+      "color": "blanco"
     },
     {
       "id": 9,
@@ -9275,7 +9394,29 @@
         "Con función autolimpiante": "No"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "MGE11SEJ",
+      "capacidad": 31.15,
+      "potencia": 1000,
+      "nivelPotencia": 10,
+      "voltaje": "127V / 60Hz",
+      "peso": 16,
+      "dimensiones": {
+        "ancho": 53.9,
+        "alto": 30,
+        "profundidad": 44.5
+      },
+      "platoDiametro": 28.5,
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-rapido",
+        "descongelar-tiempo",
+        "seguridad-ninos"
+      ],
+      "programas": 9,
+      "acabado": "espejo",
+      "panel": "mixto",
+      "color": "plateado"
     },
     {
       "id": 11,
@@ -9381,13 +9522,36 @@
         "MPN": "248"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "AM1807W",
+      "capacidad": 19.82,
+      "potencia": 700,
+      "nivelPotencia": 10,
+      "voltaje": "127V / 60Hz",
+      "peso": 12,
+      "dimensiones": {
+        "ancho": 45.2,
+        "alto": 26.2,
+        "profundidad": 34
+      },
+      "platoDiametro": 25,
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-rapido",
+        "descongelar-tiempo",
+        "mantener-caliente",
+        "seguridad-ninos"
+      ],
+      "programas": 6,
+      "acabado": "liso",
+      "panel": "mixto",
+      "color": "blanco"
     },
     {
       "id": 12,
       "nombre": "Mirage MWD020E 20L Plata Espejo",
       "marca": "Mirage",
-      "linkML": null,
+      "linkML": "https://meli.la/2FdAvNM",
       "linkAmz": null,
       "mlId": "MLM18439163",
       "precioML": 1699,
@@ -9492,7 +9656,28 @@
         "Con función autolimpiante": "No"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "MWD020E",
+      "capacidad": 19.82,
+      "potencia": 700,
+      "nivelPotencia": 10,
+      "voltaje": "127V / 60Hz",
+      "peso": 10.5,
+      "dimensiones": {
+        "ancho": 45.2,
+        "alto": 26.1,
+        "profundidad": 38.7
+      },
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-rapido",
+        "descongelar-tiempo",
+        "seguridad-ninos"
+      ],
+      "programas": 6,
+      "acabado": "espejo",
+      "panel": "mixto",
+      "color": "plata"
     },
     {
       "id": 13,
@@ -9610,7 +9795,30 @@
         "Con función autolimpiante": "Sí"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "WM1811D",
+      "capacidad": 31.15,
+      "potencia": 900,
+      "nivelPotencia": 7,
+      "voltaje": "127V / 60Hz",
+      "peso": 16,
+      "dimensiones": {
+        "ancho": 53.9,
+        "alto": 30,
+        "profundidad": 39.8
+      },
+      "platoDiametro": 31.5,
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-rapido",
+        "descongelar-tiempo",
+        "mantener-caliente",
+        "silencio"
+      ],
+      "programas": 25,
+      "acabado": "espejo",
+      "panel": "mixto",
+      "color": "silver"
     },
     {
       "id": 14,
@@ -9718,13 +9926,31 @@
         "Con función autolimpiante": "No"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "HMM07BBW",
+      "capacidad": 19.8,
+      "nivelPotencia": 10,
+      "voltaje": "127V",
+      "dimensiones": {
+        "ancho": 45.6,
+        "alto": 26.3,
+        "profundidad": 32.6
+      },
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-rapido",
+        "descongelar-tiempo"
+      ],
+      "programas": 9,
+      "acabado": "liso",
+      "panel": "mecanico",
+      "color": "negro"
     },
     {
       "id": 15,
       "nombre": "Acros AM1807D 20L Silver Espejo",
       "marca": "Acros",
-      "linkML": null,
+      "linkML": "https://meli.la/23E2yvA",
       "linkAmz": null,
       "mlId": "MLM18568393",
       "precioML": 3469,
@@ -9825,7 +10051,30 @@
         "MPN": "249"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "AM1807D",
+      "capacidad": 19.82,
+      "potencia": 700,
+      "nivelPotencia": 10,
+      "voltaje": "127V / 60Hz",
+      "peso": 12,
+      "dimensiones": {
+        "ancho": 45.2,
+        "alto": 26.2,
+        "profundidad": 34
+      },
+      "platoDiametro": 25,
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-rapido",
+        "descongelar-tiempo",
+        "mantener-caliente",
+        "seguridad-ninos"
+      ],
+      "programas": 6,
+      "acabado": "espejo",
+      "panel": "mixto",
+      "color": "silver"
     },
     {
       "id": 17,
@@ -9917,7 +10166,27 @@
         "MPN": "NN-SU64MBRUH, 1034743351"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "NN-SU64MBRUH",
+      "capacidad": 36,
+      "potencia": 1100,
+      "nivelPotencia": 10,
+      "voltaje": "127V",
+      "dimensiones": {
+        "ancho": 51.9,
+        "alto": 31.5,
+        "profundidad": 41
+      },
+      "platoDiametro": 36.8,
+      "funciones": [
+        "descongelar-peso",
+        "mantener-caliente",
+        "seguridad-ninos"
+      ],
+      "programas": 7,
+      "acabado": "liso",
+      "panel": "mixto",
+      "color": "negro"
     },
     {
       "id": 18,
@@ -10011,13 +10280,25 @@
         "Con función autolimpiante": "No"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "MWKM-07BHA",
+      "capacidad": 20,
+      "potencia": 1050,
+      "peso": 9.5,
+      "dimensiones": {
+        "ancho": 44,
+        "alto": 25.9,
+        "profundidad": 32.9
+      },
+      "acabado": "liso",
+      "panel": "mixto",
+      "color": "blanco"
     },
     {
       "id": 19,
       "nombre": "Midea MMDR07S2MG 20L Gris Espejo",
       "marca": "Midea",
-      "linkML": null,
+      "linkML": "https://meli.la/2H1XidR",
       "linkAmz": null,
       "mlId": "MLM18502711",
       "precioML": 1469,
@@ -10116,7 +10397,27 @@
         "MPN": "MMDR07S2MG"
       },
       "_especsFecha": "2026-11-30",
-      "_especsFuente": "api"
+      "_especsFuente": "api",
+      "modelo": "MMDR07S2MG",
+      "capacidad": 19.82,
+      "dimensiones": {
+        "ancho": 44,
+        "alto": 25.9,
+        "profundidad": 32.5
+      },
+      "acabado": "espejo",
+      "color": "gris",
+      "potencia": 1050,
+      "nivelPotencia": 10,
+      "voltaje": "127V",
+      "peso": 10.5,
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo",
+        "descongelar-rapido",
+        "seguridad-ninos"
+      ],
+      "programas": 6
     },
     {
       "id": 20,
@@ -10219,7 +10520,20 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "HMM07SJW",
+      "dimensiones": {
+        "ancho": 46.5,
+        "alto": 26.3,
+        "profundidad": 32.6
+      },
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo",
+        "descongelar-rapido"
+      ],
+      "programas": 9,
+      "acabado": "espejo"
     },
     {
       "id": 21,
@@ -10325,7 +10639,20 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "HMM07SBW",
+      "dimensiones": {
+        "ancho": 45.6,
+        "alto": 26.3,
+        "profundidad": 32.6
+      },
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo",
+        "descongelar-rapido"
+      ],
+      "programas": 9,
+      "acabado": "espejo"
     },
     {
       "id": 22,
@@ -10367,7 +10694,8 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "MMDX211S2MB"
     },
     {
       "id": 23,
@@ -10424,7 +10752,13 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "MMDK14S2MB",
+      "dimensiones": {
+        "ancho": 51,
+        "alto": 31,
+        "profundidad": 40
+      }
     },
     {
       "id": 24,
@@ -10488,7 +10822,13 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "MMDT07S2WB",
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo"
+      ],
+      "acabado": "espejo"
     },
     {
       "id": 25,
@@ -10575,7 +10915,22 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "HMM111BS",
+      "peso": 16,
+      "dimensiones": {
+        "ancho": 53.9,
+        "alto": 30,
+        "profundidad": 39.8
+      },
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo",
+        "descongelar-rapido",
+        "seguridad-ninos"
+      ],
+      "programas": 6,
+      "acabado": "espejo"
     },
     {
       "id": 26,
@@ -10689,7 +11044,19 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "peso": 10.5,
+      "dimensiones": {
+        "ancho": 45.2,
+        "alto": 26.2,
+        "profundidad": 36
+      },
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo"
+      ],
+      "programas": 6,
+      "acabado": "espejo"
     },
     {
       "id": 27,
@@ -10780,7 +11147,22 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "NN-SB656",
+      "peso": 16.012,
+      "dimensiones": {
+        "ancho": 51.9,
+        "alto": 31.5,
+        "profundidad": 410
+      },
+      "platoDiametro": 31.5,
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo",
+        "seguridad-ninos"
+      ],
+      "programas": 7,
+      "acabado": "espejo"
     },
     {
       "id": 28,
@@ -10870,7 +11252,9 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "HMMS3411BMV",
+      "acabado": "espejo"
     },
     {
       "id": 29,
@@ -10953,7 +11337,17 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "MMDK14S2MG",
+      "dimensiones": {
+        "ancho": 49,
+        "alto": 58
+      },
+      "funciones": [
+        "descongelar-rapido",
+        "seguridad-ninos"
+      ],
+      "acabado": "espejo"
     },
     {
       "id": 30,
@@ -11054,7 +11448,22 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "MMDR07S2MG",
+      "peso": 10.5,
+      "dimensiones": {
+        "ancho": 25,
+        "alto": 32,
+        "profundidad": 44
+      },
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo",
+        "descongelar-rapido",
+        "seguridad-ninos"
+      ],
+      "programas": 6,
+      "acabado": "espejo"
     },
     {
       "id": 31,
@@ -11155,7 +11564,22 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "WM2811D",
+      "peso": 16,
+      "dimensiones": {
+        "ancho": 53.9,
+        "alto": 30,
+        "profundidad": 40
+      },
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo",
+        "seguridad-ninos",
+        "mantener-caliente"
+      ],
+      "programas": 25,
+      "acabado": "espejo"
     },
     {
       "id": 32,
@@ -11258,7 +11682,21 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "NN-ST965",
+      "peso": 16.7,
+      "dimensiones": {
+        "ancho": 60.6,
+        "alto": 35.6,
+        "profundidad": 49.3
+      },
+      "platoDiametro": 42,
+      "funciones": [
+        "descongelar-tiempo",
+        "descongelar-rapido",
+        "seguridad-ninos"
+      ],
+      "programas": 20
     },
     {
       "id": 33,
@@ -11378,7 +11816,22 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "peso": 15.5,
+      "dimensiones": {
+        "ancho": 52,
+        "alto": 30,
+        "profundidad": 42
+      },
+      "platoDiametro": 31.8,
+      "funciones": [
+        "descongelar-tiempo",
+        "descongelar-rapido",
+        "seguridad-ninos",
+        "mantener-caliente"
+      ],
+      "programas": 7,
+      "acabado": "espejo"
     },
     {
       "id": 34,
@@ -11457,7 +11910,14 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "SHT25L",
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-rapido",
+        "seguridad-ninos"
+      ],
+      "acabado": "espejo"
     },
     {
       "id": 35,
@@ -11572,7 +12032,22 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "peso": 19,
+      "dimensiones": {
+        "ancho": 55.5,
+        "alto": 31.3,
+        "profundidad": 46.9
+      },
+      "platoDiametro": 36,
+      "funciones": [
+        "descongelar-tiempo",
+        "descongelar-rapido",
+        "seguridad-ninos",
+        "mantener-caliente"
+      ],
+      "programas": 6,
+      "acabado": "espejo"
     },
     {
       "id": 36,
@@ -11683,7 +12158,22 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "peso": 19,
+      "dimensiones": {
+        "ancho": 55.5,
+        "alto": 31.3,
+        "profundidad": 46.9
+      },
+      "platoDiametro": 36,
+      "funciones": [
+        "descongelar-tiempo",
+        "descongelar-rapido",
+        "seguridad-ninos",
+        "mantener-caliente"
+      ],
+      "programas": 6,
+      "acabado": "espejo"
     },
     {
       "id": 37,
@@ -11786,7 +12276,21 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "MWG 11X",
+      "peso": 15.9,
+      "dimensiones": {
+        "ancho": 51.3,
+        "alto": 30.56,
+        "profundidad": 43
+      },
+      "platoDiametro": 31.5,
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo",
+        "seguridad-ninos"
+      ],
+      "programas": 6
     },
     {
       "id": 38,
@@ -11835,7 +12339,9 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "HMM15XPO",
+      "acabado": "espejo"
     },
     {
       "id": 39,
@@ -11895,7 +12401,9 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "OGGMEX2702",
+      "acabado": "espejo"
     },
     {
       "id": 40,
@@ -11950,7 +12458,9 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "HMM11XPO",
+      "acabado": "espejo"
     },
     {
       "id": 41,
@@ -12058,7 +12568,20 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "peso": 13,
+      "dimensiones": {
+        "ancho": 76.2,
+        "alto": 50.8,
+        "profundidad": 76.2
+      },
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo",
+        "seguridad-ninos"
+      ],
+      "programas": 6,
+      "acabado": "espejo"
     },
     {
       "id": 42,
@@ -12112,7 +12635,8 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "FM11WHA"
     },
     {
       "id": 43,
@@ -12166,7 +12690,8 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "BIM30INOX"
     },
     {
       "id": 44,
@@ -12238,7 +12763,20 @@
       },
       "_especsFecha": "2026-11-30",
       "_especsFuente": "api",
-      "_enWeb": true
+      "_enWeb": true,
+      "modelo": "EM720CPL-PMB",
+      "peso": 10.433,
+      "dimensiones": {
+        "ancho": 39.9,
+        "alto": 32.8
+      },
+      "platoDiametro": 31.5,
+      "funciones": [
+        "descongelar-peso",
+        "descongelar-tiempo",
+        "seguridad-ninos",
+        "silencio"
+      ]
     }
   ],
   "proteina": [
