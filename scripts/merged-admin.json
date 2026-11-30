@@ -4336,7 +4336,8 @@
         "peso": "21 kg",
         "voltaje": "36 V",
         "plegable": "Sí",
-        "luces": "Sí"
+        "luces": "Sí",
+        "batAh": 7.8
       },
       "precio": 12602,
       "_mlCheckedAt": "2026-11-23T23:32:03.749Z",
@@ -4379,7 +4380,8 @@
         "peso": "25.5 kg",
         "voltaje": "48 V",
         "plegable": "Sí",
-        "luces": "Sí"
+        "luces": "Sí",
+        "batAh": 8
       },
       "precio": 6599,
       "_mlCheckedAt": "2026-11-23T23:32:03.749Z",
@@ -4416,7 +4418,8 @@
         "cargaMax": "100 kg",
         "peso": "34 kg",
         "voltaje": "48 V",
-        "plegable": "No"
+        "plegable": "No",
+        "batAh": 13
       },
       "precio": 7499,
       "mlId": "MLM61776907",
@@ -4456,7 +4459,8 @@
         "peso": "52 kg",
         "voltaje": "48 V",
         "plegable": "No",
-        "luces": "Sí"
+        "luces": "Sí",
+        "batAh": 12
       },
       "precio": 7999,
       "_mlCheckedAt": "2026-11-23T23:32:03.749Z",
@@ -4501,7 +4505,8 @@
         "peso": "25.5 kg",
         "plegable": "Sí",
         "luces": "No",
-        "voltaje": "48 V"
+        "voltaje": "48 V",
+        "batAh": 15
       },
       "precio": 8554.42,
       "mlId": "MLM26917327",
@@ -4543,7 +4548,8 @@
         "peso": "58 kg",
         "voltaje": "48 V",
         "plegable": "No",
-        "luces": "Sí"
+        "luces": "Sí",
+        "batAh": 20
       },
       "precio": 9299,
       "mlId": "MLM46957968",
@@ -4586,7 +4592,8 @@
         "peso": "30 kg",
         "voltaje": "48 V",
         "plegable": "Sí",
-        "luces": "Sí"
+        "luces": "Sí",
+        "batAh": 10.4
       },
       "precio": 12999,
       "_mlCheckedAt": "2026-11-23T23:32:03.749Z",
@@ -4626,7 +4633,8 @@
         "peso": "32 kg",
         "voltaje": "48 V",
         "plegable": "Sí",
-        "luces": "Sí"
+        "luces": "Sí",
+        "batAh": 10.4
       },
       "precio": 12799,
       "_mlCheckedAt": "2026-11-23T23:32:03.749Z",
@@ -4666,7 +4674,8 @@
         "peso": "52 kg",
         "voltaje": "48 V",
         "plegable": "No",
-        "luces": "Sí"
+        "luces": "Sí",
+        "batAh": 12
       },
       "precio": 8535,
       "mlId": "MLM62104962",
@@ -4701,7 +4710,12 @@
         "peso": "34 kg",
         "cargaMax": "100 kg",
         "motor": "350 W",
-        "bateria": "624 Wh"
+        "bateria": "624 Wh",
+        "velocidad": "25 km/h",
+        "batAh": 13,
+        "voltaje": "48V",
+        "batTipo": "Plomo-ácido",
+        "plegable": "No"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -4738,7 +4752,8 @@
         "peso": "38 kg",
         "plegable": "No",
         "luces": "Sí",
-        "tipo": "urbana"
+        "tipo": "urbana",
+        "batAh": 15
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -4787,7 +4802,8 @@
         "peso": "33 kg",
         "plegable": "No",
         "luces": "Sí",
-        "tipo": "urbana"
+        "tipo": "urbana",
+        "batAh": 15.6
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -4834,7 +4850,8 @@
         "peso": "25 kg",
         "plegable": "No",
         "luces": "Sí",
-        "tipo": "urbana"
+        "tipo": "urbana",
+        "batAh": 15
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -55403,7 +55420,10 @@
         "rueda": "26\"",
         "velocidades": "21",
         "peso": "18 kg",
-        "cargaMax": "120 kg"
+        "cargaMax": "120 kg",
+        "rodada": "26\"",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55435,7 +55455,10 @@
         "rueda": "26\"",
         "velocidades": "21",
         "peso": "14 kg",
-        "cargaMax": "120 kg"
+        "cargaMax": "120 kg",
+        "rodada": "26\"",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55469,7 +55492,10 @@
         "rueda": "29\"",
         "velocidades": "9",
         "peso": "17 kg",
-        "cargaMax": "120 kg"
+        "cargaMax": "120 kg",
+        "rodada": "29\"",
+        "suspension": "Delantera",
+        "frenos": "Disco hidráulico"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55501,7 +55527,12 @@
       "especs": {
         "tipo": "montana",
         "rueda": "29\"",
-        "velocidades": "9"
+        "velocidades": "9",
+        "rodada": "29\"",
+        "suspension": "Delantera",
+        "frenos": "Disco hidráulico",
+        "peso": "18 kg",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55533,7 +55564,12 @@
       "especs": {
         "tipo": "montana",
         "rueda": "27\"",
-        "velocidades": "9"
+        "velocidades": "9",
+        "rodada": "27.5\"",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "18 kg",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55565,7 +55601,11 @@
         "tipo": "montana",
         "rueda": "29\"",
         "velocidades": "9",
-        "cargaMax": "120 kg"
+        "cargaMax": "120 kg",
+        "rodada": "29\"",
+        "suspension": "Delantera",
+        "frenos": "Disco hidráulico",
+        "peso": "17 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55597,7 +55637,11 @@
         "tipo": "montana",
         "rueda": "26\"",
         "velocidades": "21",
-        "cargaMax": "120 kg"
+        "cargaMax": "120 kg",
+        "rodada": "26\"",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "18 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55628,10 +55672,10 @@
         "tipo": "montana",
         "rodada": "29\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "18 kg",
+        "cargaMax": "120 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55665,10 +55709,10 @@
         "tipo": "montana",
         "rodada": "29\"",
         "velocidades": "21",
-        "suspension": null,
+        "suspension": "Delantera",
         "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "peso": "19 kg",
+        "cargaMax": "150 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55702,9 +55746,9 @@
         "rodada": "29\"",
         "velocidades": "21",
         "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "frenos": "Disco mecánico",
+        "peso": "15 kg",
+        "cargaMax": "130 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55738,10 +55782,10 @@
         "tipo": "montana",
         "rodada": "29\"",
         "velocidades": "21",
-        "suspension": null,
+        "suspension": "Delantera",
         "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "peso": "14 kg",
+        "cargaMax": "120 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55773,10 +55817,10 @@
         "tipo": "montana",
         "rodada": "27.5\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "V-brake",
+        "peso": "17.3 kg",
+        "cargaMax": "120 kg",
         "rueda": "27.5\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55810,9 +55854,9 @@
         "rodada": "29\"",
         "velocidades": "21",
         "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "frenos": "Disco mecánico",
+        "peso": "15 kg",
+        "cargaMax": "120 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55846,10 +55890,10 @@
         "tipo": "montana",
         "rodada": "29\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "18 kg",
+        "cargaMax": "120 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55881,10 +55925,10 @@
         "tipo": "montana",
         "rodada": "26\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "18 kg",
+        "cargaMax": "100 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55916,10 +55960,10 @@
         "tipo": "montana",
         "rodada": "26\"",
         "velocidades": "21",
-        "suspension": null,
+        "suspension": "Delantera",
         "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "peso": "18 kg",
+        "cargaMax": "150 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55951,10 +55995,10 @@
         "tipo": "montana",
         "rodada": "29\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "17 kg",
+        "cargaMax": "120 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -55986,10 +56030,10 @@
         "tipo": "montana",
         "rodada": "26\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
         "peso": null,
-        "cargaMax": null,
+        "cargaMax": "120 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56022,10 +56066,10 @@
         "tipo": "montana",
         "rodada": "29\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Doble",
+        "frenos": "Disco mecánico",
+        "peso": "18 kg",
+        "cargaMax": "120 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56060,8 +56104,8 @@
         "rodada": "26\"",
         "velocidades": "1",
         "suspension": null,
-        "frenos": null,
-        "peso": null,
+        "frenos": "V-brake",
+        "peso": "15 kg",
         "cargaMax": null,
         "rueda": "26\""
       },
@@ -56095,9 +56139,9 @@
         "rodada": "29\"",
         "velocidades": "24",
         "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "frenos": "Disco mecánico",
+        "peso": "19 kg",
+        "cargaMax": "136 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56135,10 +56179,10 @@
         "tipo": "montana",
         "rodada": "26\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "16 kg",
+        "cargaMax": "120 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56172,10 +56216,10 @@
         "tipo": "montana",
         "rodada": "26\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "18 kg",
+        "cargaMax": "120 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56209,10 +56253,10 @@
         "tipo": "montana",
         "rodada": "26\"",
         "velocidades": "24",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Doble",
+        "frenos": "Disco mecánico",
+        "peso": "17 kg",
+        "cargaMax": "110 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56249,10 +56293,10 @@
         "tipo": "montana",
         "rodada": "26\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "V-brake",
+        "peso": "15 kg",
+        "cargaMax": "120 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56287,9 +56331,9 @@
         "rodada": "26\"",
         "velocidades": "1",
         "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "frenos": "V-brake",
+        "peso": "15 kg",
+        "cargaMax": "120 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56322,9 +56366,9 @@
         "rodada": "26\"",
         "velocidades": "21",
         "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "frenos": "Disco mecánico",
+        "peso": "18 kg",
+        "cargaMax": "100 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56358,10 +56402,10 @@
         "tipo": "montana",
         "rodada": "27.5\"",
         "velocidades": "24",
-        "suspension": null,
+        "suspension": "Doble",
         "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "peso": "17 kg",
+        "cargaMax": "120 kg",
         "rueda": "27.5\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56395,10 +56439,10 @@
         "tipo": "montana",
         "rodada": "24\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "V-brake",
+        "peso": "16 kg",
+        "cargaMax": "120 kg",
         "rueda": "24\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56433,10 +56477,10 @@
         "tipo": "montana",
         "rodada": "29\"",
         "velocidades": "24",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "15 kg",
+        "cargaMax": "100 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56468,10 +56512,10 @@
         "tipo": "montana",
         "rodada": "26\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "14 kg",
+        "cargaMax": "120 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56505,10 +56549,10 @@
         "tipo": "montana",
         "rodada": "26\"",
         "velocidades": "24",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Doble",
+        "frenos": "Disco mecánico",
+        "peso": "17 kg",
+        "cargaMax": "110 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56546,10 +56590,10 @@
         "tipo": "montana",
         "rodada": "29\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "15 kg",
+        "cargaMax": "115 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56583,10 +56627,10 @@
         "tipo": "montana",
         "rodada": "29\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "15 kg",
+        "cargaMax": "120 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56620,10 +56664,10 @@
         "tipo": "montana",
         "rodada": "26\"",
         "velocidades": "24",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "17.5 kg",
+        "cargaMax": "120 kg",
         "rueda": "26\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56657,10 +56701,10 @@
         "tipo": "montana",
         "rodada": "29\"",
         "velocidades": "21",
-        "suspension": null,
+        "suspension": "Delantera",
         "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "peso": "14 kg",
+        "cargaMax": "120 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56692,10 +56736,10 @@
         "tipo": "montana",
         "rodada": "29\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "15 kg",
+        "cargaMax": "110 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56729,7 +56773,12 @@
       "especs": {
         "tipo": "montana",
         "rueda": "700c",
-        "peso": "14 kg"
+        "peso": "14 kg",
+        "rodada": "29\"",
+        "velocidades": "21",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56761,7 +56810,11 @@
       "especs": {
         "tipo": "montana",
         "rueda": "700c",
-        "peso": "17.3 kg"
+        "peso": "17.3 kg",
+        "rodada": "29\"",
+        "velocidades": "21",
+        "suspension": "Delantera",
+        "cargaMax": "115 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -56793,7 +56846,11 @@
       "especs": {
         "tipo": "montana",
         "rueda": "700c",
-        "peso": "16.5 kg"
+        "peso": "16.5 kg",
+        "rodada": "29\"",
+        "velocidades": "10",
+        "suspension": "Doble",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -73992,10 +74049,10 @@
         "tipo": "gravel",
         "rodada": "29\"",
         "velocidades": "21",
-        "suspension": null,
-        "frenos": null,
-        "peso": null,
-        "cargaMax": null,
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "peso": "15 kg",
+        "cargaMax": "100 kg",
         "rueda": "29\""
       },
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74026,7 +74083,12 @@
       "especs": {
         "tipo": "ruta",
         "rueda": "700c",
-        "peso": "13.8 kg"
+        "peso": "13.8 kg",
+        "rodada": "29\"",
+        "velocidades": "13",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74059,7 +74121,11 @@
       "especs": {
         "tipo": "gravel",
         "rueda": "700c",
-        "peso": "11.84 kg"
+        "peso": "11.84 kg",
+        "rodada": "700c",
+        "velocidades": "18",
+        "frenos": "Disco mecánico",
+        "cargaMax": "60 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74089,7 +74155,11 @@
       "especs": {
         "tipo": "ruta",
         "rueda": "700c",
-        "peso": "11.84 kg"
+        "peso": "11.84 kg",
+        "rodada": "29\"",
+        "velocidades": "18",
+        "frenos": "Disco mecánico",
+        "cargaMax": "60 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74119,7 +74189,11 @@
       "especs": {
         "tipo": "gravel",
         "rueda": "700c",
-        "peso": "12 kg"
+        "peso": "12 kg",
+        "rodada": "700c",
+        "velocidades": "14",
+        "frenos": "Disco mecánico",
+        "cargaMax": "110 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74148,7 +74222,11 @@
       "especs": {
         "tipo": "gravel",
         "rueda": "700c",
-        "peso": "12 kg"
+        "peso": "12 kg",
+        "rodada": "700c",
+        "velocidades": "14",
+        "frenos": "Disco mecánico",
+        "cargaMax": "110 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74177,7 +74255,11 @@
       "especs": {
         "tipo": "ruta",
         "rueda": "700c",
-        "peso": "10.1 kg"
+        "peso": "10.1 kg",
+        "rodada": "700c",
+        "velocidades": "18",
+        "suspension": "Delantera",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74206,7 +74288,11 @@
       "especs": {
         "tipo": "ruta",
         "rueda": "700c",
-        "peso": "8.4 kg"
+        "peso": "8.4 kg",
+        "rodada": "700c",
+        "velocidades": "24",
+        "frenos": "Disco hidráulico",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74236,7 +74322,11 @@
       "especs": {
         "tipo": "gravel",
         "rueda": "700c",
-        "peso": "9.5 kg"
+        "peso": "9.5 kg",
+        "rodada": "700c",
+        "velocidades": "12",
+        "frenos": "Disco hidráulico",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74266,7 +74356,11 @@
       "especs": {
         "tipo": "ruta",
         "rueda": "700c",
-        "peso": "10.2 kg"
+        "peso": "10.2 kg",
+        "rodada": "700c",
+        "velocidades": "20",
+        "frenos": "Disco hidráulico",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74296,7 +74390,11 @@
       "especs": {
         "tipo": "ruta",
         "rueda": "700c",
-        "peso": "10.2 kg"
+        "peso": "10.2 kg",
+        "rodada": "700c",
+        "velocidades": "20",
+        "frenos": "Disco hidráulico",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74326,7 +74424,11 @@
       "especs": {
         "tipo": "ruta",
         "rueda": "700c",
-        "peso": "21 kg"
+        "peso": "21 kg",
+        "rodada": "700c",
+        "velocidades": "18",
+        "frenos": "Disco hidráulico",
+        "cargaMax": "110 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74356,7 +74458,10 @@
       "especs": {
         "tipo": "ruta",
         "rueda": "700c",
-        "peso": "11 kg"
+        "peso": "11 kg",
+        "rodada": "700c",
+        "velocidades": "20",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74385,7 +74490,11 @@
       "especs": {
         "tipo": "ruta",
         "rueda": "700c",
-        "peso": "20 kg"
+        "peso": "20 kg",
+        "rodada": "700c",
+        "velocidades": "14",
+        "frenos": "Disco mecánico",
+        "cargaMax": "110 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74414,7 +74523,11 @@
       "especs": {
         "tipo": "gravel",
         "rueda": "700c",
-        "peso": "12 kg"
+        "peso": "12 kg",
+        "rodada": "700c",
+        "velocidades": "14",
+        "frenos": "Disco mecánico",
+        "cargaMax": "150 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74457,7 +74570,11 @@
         "cargaMax": "120 kg",
         "peso": "15 kg",
         "plegable": "No",
-        "luces": "Sí"
+        "luces": "Sí",
+        "rodada": "29\"",
+        "velocidades": "12",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico"
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -74501,7 +74618,10 @@
         "cargaMax": "150 kg",
         "peso": "12 kg",
         "plegable": "No",
-        "luces": "Sí"
+        "luces": "Sí",
+        "rodada": "700c",
+        "velocidades": "14",
+        "frenos": "Disco mecánico"
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -74544,7 +74664,11 @@
         "cargaMax": "120 kg",
         "peso": "12 kg",
         "plegable": "No",
-        "luces": "Sí"
+        "luces": "Sí",
+        "rodada": "24\"",
+        "velocidades": "8",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico"
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -74585,7 +74709,11 @@
         "batTipo": "Li-ion",
         "cargaMax": "100 kg",
         "peso": "15 kg",
-        "plegable": "No"
+        "plegable": "No",
+        "rodada": "29\"",
+        "velocidades": "21",
+        "suspension": "Doble",
+        "frenos": "Disco mecánico"
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -74627,7 +74755,10 @@
         "cargaMax": "120 kg",
         "peso": "12 kg",
         "plegable": "No",
-        "luces": "Sí"
+        "luces": "Sí",
+        "rodada": "28\"",
+        "velocidades": "16",
+        "suspension": "Delantera"
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -74669,7 +74800,10 @@
         "cargaMax": "120 kg",
         "peso": "12 kg",
         "plegable": "No",
-        "luces": "Sí"
+        "luces": "Sí",
+        "rodada": "700c",
+        "velocidades": "14",
+        "frenos": "Disco mecánico"
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -74711,7 +74845,9 @@
         "cargaMax": "150 kg",
         "peso": "12 kg",
         "plegable": "No",
-        "luces": "Sí"
+        "luces": "Sí",
+        "rodada": "700c",
+        "velocidades": "1"
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -74745,7 +74881,7 @@
         "motorWatts": null,
         "velocidad": "25 km/h",
         "autonomia": null,
-        "rodada": null,
+        "rodada": "29\"",
         "pesoMaximo": null,
         "batAh": "13 Ah",
         "motor": "350 W",
@@ -74755,7 +74891,10 @@
         "cargaMax": "100 kg",
         "peso": "15 kg",
         "plegable": "No",
-        "rueda": "700c"
+        "rueda": "700c",
+        "velocidades": "21",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico"
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -74798,7 +74937,11 @@
         "cargaMax": "150 kg",
         "peso": "15 kg",
         "plegable": "Sí",
-        "luces": "Sí"
+        "luces": "Sí",
+        "rodada": "29\"",
+        "velocidades": "12",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico"
       },
       "activo": true,
       "estadoML": "sin_precio",
@@ -74831,7 +74974,11 @@
       "activo": true,
       "especs": {
         "tipo": "gravel",
-        "rueda": "700c"
+        "rueda": "700c",
+        "rodada": "29\"",
+        "velocidades": "11",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74860,7 +75007,12 @@
       "especs": {
         "tipo": "gravel",
         "rueda": "700c",
-        "peso": "16.5 kg"
+        "peso": "16.5 kg",
+        "rodada": "29\"",
+        "velocidades": "24",
+        "suspension": "Doble",
+        "frenos": "Disco hidráulico",
+        "cargaMax": "120 kg"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74891,7 +75043,11 @@
       "activo": true,
       "especs": {
         "tipo": "gravel",
-        "rueda": "700c"
+        "rueda": "700c",
+        "rodada": "29\"",
+        "velocidades": "11",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74920,7 +75076,11 @@
       "especs": {
         "tipo": "gravel",
         "rueda": "700c",
-        "peso": "15 kg"
+        "peso": "15 kg",
+        "rodada": "29\"",
+        "velocidades": "12",
+        "suspension": "Delantera",
+        "frenos": "Disco hidráulico"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
@@ -74949,7 +75109,11 @@
       "especs": {
         "tipo": "gravel",
         "rueda": "700c",
-        "peso": "15 kg"
+        "peso": "15 kg",
+        "rodada": "29\"",
+        "velocidades": "12",
+        "suspension": "Delantera",
+        "frenos": "Disco mecánico"
       },
       "estadoML": "sin_precio",
       "_updatedAt": "2026-11-16T18:57:05.726Z",
