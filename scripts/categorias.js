@@ -461,11 +461,26 @@ export const CATEGORIAS = {
         NET_WEIGHT: 'contenidoGramos',
         SERVING_WEIGHT: 'gramosPorPorcion',
         SERVINGS_NUMBER: 'porciones',
-        SUPPLEMENT_CLASS: 'tipoProteina',
+        /* Antes era SUPPLEMENT_CLASS, que solo dice «Proteínas» o «Creatina»: no es un tipo de
+           proteína y dejó 37 fichas de la base con `tipoProteina:"Proteínas"`. MAIN_SUPPLEMENT
+           (14/18, medido el 30-nov-2026) a veces sí lo dice; solo entra lo que está en `valores`. */
+        MAIN_SUPPLEMENT: 'tipoProteina',
         IS_VEGAN: 'vegana',
         IS_GLUTEN_FREE: 'glutenFree',
         SUPPLEMENT_FORMAT: 'presentacion',
+        // «Contiene lactosa: No» → sinLactosa:true (16/18).
+        CONTAINS_LACTOSE: 'sinLactosa',
       },
+      valores: {
+        tipoProteina: {
+          'whey protein': 'Whey', whey: 'Whey', 'proteina de suero': 'Whey',
+          'proteina vegetal': 'Proteína vegetal', 'proteina vegana': 'Proteína vegetal',
+        },
+        sinLactosa: { no: true, si: false },
+      },
+      // Lo creíble para un bote de proteína; fuera de aquí es el peso neto puesto en la porción
+      // (1,250 g por porción) o un contenido de «6 g» (ver `enRango`).
+      rangos: { contenidoGramos: [100, 10000], gramosPorPorcion: [5, 120], porciones: [1, 400] },
       // `obligatorias` BLOQUEA la publicación; `recomendadas` solo avisa. La diferencia la
       // decidió el uso: proteinaPorPorcion no la da la API en NINGÚN producto (0% medido, porque
       // NUTRITIONAL_VALUES_PER_SERVING es texto libre), así que exigirla convertía dar de alta
@@ -527,8 +542,18 @@ export const CATEGORIAS = {
         atributos: ['MAIN_SUPPLEMENT', 'SUPPLEMENT_CLASS', 'TRADE_NAME', 'LINE'],
         rx: /magnesio|magnesium/i,
       },
-      mapa: { SERVINGS_NUMBER: 'porciones', IS_VEGAN: 'vegano' },
+      /* MAIN_SUPPLEMENT (12/13, medido el 30-nov-2026) dice la forma cuando es exactamente
+         «Glicinato de magnesio», «Citrato de magnesio»…; «Citrato de magnesio Plus» o «Magnesio»
+         a secas no entran. */
+      mapa: { SERVINGS_NUMBER: 'porciones', IS_VEGAN: 'vegano', MAIN_SUPPLEMENT: 'formaMagnesio' },
       tipos: { porciones: 'numero', vegano: 'texto' },
+      valores: {
+        formaMagnesio: {
+          'glicinato de magnesio': 'glicinato', 'citrato de magnesio': 'citrato',
+          'bisglicinato de magnesio': 'bisglicinato', 'treonato de magnesio': 'treonato',
+          'l treonato de magnesio': 'treonato',
+        },
+      },
       obligatorias: ['porciones'],
       recomendadas: ['formaMagnesio', 'compuesto', 'mgMagnesio', 'porPorcion', 'absorcion'],
     },
@@ -557,13 +582,29 @@ export const CATEGORIAS = {
         SERVING_WEIGHT: 'grPorPorcion',
         SERVINGS_NUMBER: 'porciones',
         SUPPLEMENT_FORMAT: 'presentacion',
+        /* Medido el 30-nov-2026 (14 creatinas): MAIN_SUPPLEMENT 14/14 e INGREDIENTS 12/14 dicen el
+           tipo cuando son exactamente «Creatina monohidratada (micronizada)». Si los ingredientes
+           son SOLO eso, además es pura; con maltodextrina u otra cosa no entra nada. */
+        MAIN_SUPPLEMENT: 'tipoCreatina',
+        INGREDIENTS: ['tipoCreatina', 'creatinaPura'],
       },
       /* Aquí `contenidoGramos` es TEXTO ("450 g") y en proteína es el número 450: la misma clave
          con dos formatos en dos páginas, que es justo para lo que existe `tipos`. Va por
          `gramosTexto` y no por `texto` porque la API da «2.27 kg» igual que «300 g», y un bote
          de "2.27 kg" junto a otro de "450 g" no se compara de un vistazo. */
       tipos: { contenidoGramos: 'gramosTexto', grPorPorcion: 'texto', porciones: 'numero', presentacion: 'slug' },
-      valores: { presentacion: { polvo: 'polvo', capsula: 'capsulas', capsulas: 'capsulas' } },
+      valores: {
+        presentacion: { polvo: 'polvo', capsula: 'capsulas', capsulas: 'capsulas' },
+        tipoCreatina: {
+          'creatina monohidratada': 'Creatina monohidratada',
+          'creatina monohidratada micronizada': 'Creatina monohidratada micronizada',
+          'creatina monohidratada y micronizada': 'Creatina monohidratada micronizada',
+        },
+        creatinaPura: {
+          'creatina monohidratada': true, 'creatina monohidratada micronizada': true,
+          'creatina monohidratada y micronizada': true,
+        },
+      },
       // Sin contenido no hay costo por 5 g, que es la columna con la que se compara en esta página.
       obligatorias: ['contenidoGramos'],
       recomendadas: ['tipoCreatina', 'presentacion', 'grPorPorcion', 'porciones', 'pura'],
