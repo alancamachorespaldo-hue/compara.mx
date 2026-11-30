@@ -178,7 +178,8 @@ const aSlug = txt => String(txt ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
  *                'wattsTexto' ("1400 W") | 'litros' (entero, null < 3 L) | 'litrosTexto'
  *                ("510 L") | 'cm' (número en cm; la API mezcla «68.4 cm» con «1.01 m») |
  *                'numero1' (número con un decimal: «4.732 L», un galón convertido, → 4.7) |
- *                'lista' (texto con comas → array, cada elemento filtrado por `valores`). Los de unidad normalizan: la API mezcla «2.27 kg» con
+ *                'lista' (texto con comas → array, cada elemento filtrado por `valores`) |
+ *                'presente' (existe → 'Sí') | 'horasTexto' ("10 h") | 'pixeles' ("1920×1080"). Los de unidad normalizan: la API mezcla «2.27 kg» con
  *                «450 g» y «1.4 kW» con «1400 W» en el mismo atributo.
  *                Hace falta porque la MISMA clave se guarda distinto según la categoría: en
  *                celulares `pantalla` es el número 6.3 y en laptops y smartwatches es el texto
@@ -209,6 +210,13 @@ export function mapearEspecs(attrs, cfg = {}) {
         : tipo === 'watts' ? aWatts(v)
         : tipo === 'wattsTexto' ? (aWatts(v) == null ? null : `${aWatts(v)} W`)
         : tipo === 'cm' ? aCm(v)
+        // 'presente': el atributo existe → 'Sí' (p. ej. trae capacidad de SSD → tiene SSD). Que
+        // falte NO dice «No», así que en ese caso no se escribe nada.
+        : tipo === 'presente' ? 'Sí'
+        // 'horasTexto': «10 h» → "10 h"; otra unidad («8 s», que existe) no es una duración de batería.
+        : tipo === 'horasTexto' ? (/^\s*[\d.,]+\s*(h|hr|hrs|horas?)\b/i.test(v) ? `${aNumero(v)} h` : null)
+        // 'pixeles': «1920 px x 1080 px» → "1920×1080", como ya escribe la página.
+        : tipo === 'pixeles' ? ((m => (m ? `${m[1]}×${m[2]}` : null))(String(v).match(/(\d{3,5})\D+(\d{3,5})/)))
         : tipo === 'numero1' ? (aNumero(v) == null ? null : Math.round(aNumero(v) * 10) / 10)
         : tipo === 'litros' ? aLitros(v)
         : tipo === 'litrosTexto' ? (aLitros(v) == null ? null : `${aLitros(v)} L`)
@@ -238,7 +246,11 @@ export function mapearEspecs(attrs, cfg = {}) {
     // es el TEXTO que ya guarda la página (refrigeradores: «60 × 70 × 170 cm», en el orden de las
     // claves, con `sep` y `sufijo`), y si falta una sola medida no se escribe: un texto con dos de
     // tres medidas no lo entiende la página y además diría otra cosa.
-    const { tipo = 'numero', formato = 'objeto', sep = ' × ', sufijo = '', ...claves } = campos;
+    // `requeridas` (solo con formato texto): las partes sin las que no se escribe; las demás, si
+    // faltan, se saltan. `sinRepetir`: una palabra que ya salió no se vuelve a poner («Core i7» +
+    // «i7 13620H» → «Core i7 13620H»).
+    const { tipo = 'numero', formato = 'objeto', sep = ' × ', sufijo = '', requeridas, sinRepetir,
+      ...claves } = campos;
     const obj = {};
     for (const [sub, idAttr] of Object.entries(claves)) {
       const v = attrs[idAttr];
@@ -249,7 +261,17 @@ export function mapearEspecs(attrs, cfg = {}) {
     }
     if (formato === 'texto') {
       const subs = Object.keys(claves);
-      if (subs.every(s => obj[s] != null)) out[destino] = subs.map(s => obj[s]).join(sep) + sufijo;
+      const obligatorias = requeridas ?? subs;
+      if (obligatorias.every(s => obj[s] != null)) {
+        let partes = subs.filter(s => obj[s] != null).map(s => String(obj[s]));
+        if (sinRepetir) {
+          const vistas = new Set();
+          partes = partes.map(p => p.split(/\s+/).filter(w => {
+            const k = w.toLowerCase(); if (vistas.has(k)) return false; vistas.add(k); return true;
+          }).join(' ')).filter(Boolean);
+        }
+        out[destino] = partes.join(sep) + sufijo;
+      }
     } else if (Object.keys(obj).length) out[destino] = obj;
   }
 

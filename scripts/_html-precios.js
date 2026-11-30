@@ -224,6 +224,7 @@ export function tiposDePagina(productos) {
 /**
  * Convierte `valor` al tipo que la página usa para `campo`. undefined si no se puede sin adivinar.
  *   número  ← "6 L" → 6 · "1700 W" → 1700 · "1.7 kW" → 1700 · "200 °C" → 200 · "4,5 kg" → 4.5
+ *             · "1 TB" → 1000 (las páginas cuentan el almacenamiento en GB)
  *             (y "3800 g" → 3.8 solo en un campo de peso, que las páginas guardan en kg).
  *   booleano ← "Sí"/"No".
  *   texto   ← número.
@@ -240,6 +241,7 @@ export function aTipoDePagina(valor, tipo, campo = '') {
     let n = parseFloat(m[1]);
     const u = m[2].toLowerCase();
     if (u === 'kw') n *= 1000;
+    else if (u === 'tb') n *= 1000;          // almacenamiento: la página cuenta en GB (1 TB → 1000)
     else if ((u === 'g' || u === 'gr') && /peso/i.test(campo)) n /= 1000;
     return Number.isFinite(n) ? Math.round(n * 1000) / 1000 : undefined;
   }

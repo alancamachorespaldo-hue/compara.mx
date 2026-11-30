@@ -248,7 +248,16 @@ for (const item of cambios.publicar ?? []) {
       saboresDisponibles: especs.sabor ? [especs.sabor] : [],
       estrellas: r.estrellas ?? null, resenas: r.resenas ?? null, vendidos: r.vendidos ?? null,
       ...especs,
+      /* Las páginas cuya tarjeta guarda un objeto `especs` (cafeteras, audífonos, consolas…) lo
+         reciben entero; antes entraban con `especs: null` hasta que corría sync-especs.mjs. En una
+         tarjeta plana la clave no está en el esquema y se ignora. */
+      especs,
     };
+    /* Claves que se llaman distinto en la tarjeta y en la base (laptops: `os` ← `so`,
+       `duracionBateria` ← `bateria`), declaradas por la categoría en `descubrir.enPagina`. */
+    for (const [enTarjeta, enBase] of Object.entries(cat.descubrir?.enPagina ?? {})) {
+      if (pagina[enTarjeta] == null && especs[enBase] != null) pagina[enTarjeta] = especs[enBase];
+    }
     Object.assign(pagina, derivar({ ...especs, precioML: r.precio }));
     paraPagina.push(pagina);
   }

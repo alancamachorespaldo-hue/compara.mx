@@ -80,7 +80,10 @@ function sincronizar(clave) {
 
   const base = JSON.parse(readFileSync(resolve(ROOT, 'scripts/merged-admin.json'), 'utf8'))[cat.datos || clave] || [];
   const propias = clavesDeLaCategoria(cat.descubrir);
-  const valor = (b, k) => (!vacio(b[k]) ? b[k] : b.especs?.[k]);
+  // `enPagina`: claves que se llaman distinto en la tarjeta y en la base (laptops: os ← so).
+  const alias = cat.descubrir?.enPagina ?? {};
+  const valor = (b, k) => [k, alias[k]].filter(Boolean)
+    .map(c => (!vacio(b[c]) ? b[c] : b.especs?.[c])).find(x => !vacio(x));
 
   const byLink = new Map(), byMl = new Map(), byNom = new Map(), byId = new Map();
   for (const b of base) {
