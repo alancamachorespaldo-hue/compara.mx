@@ -925,13 +925,20 @@ export const CATEGORIAS = {
         DEVICE_FORMAT: 'formato',
         MAX_VIDEO_RESOLUTION: 'resolucion',
         INTEGRATED_VOICE_ASSISTANTS: 'asistente',
+        // INTERNAL_STORAGE_CAPACITY no existe en este dominio, pero STORAGE_CAPACITY sí (9/13,
+        // medido el 30-nov-2026), en el mismo formato que la página («16 GB»).
+        STORAGE_CAPACITY: 'almacenamiento',
       },
       valores: {
         formato: { stick: 'Stick', 'tv box': 'TV Box', 'pendant box': 'Pendant Box' },
-        resolucion: { '4k': '4K', 'full hd': 'Full HD', hd: 'HD', '8k': '8K', 'hd 720p': 'HD' },
+        resolucion: {
+          '4k': '4K', 'full hd': 'Full HD', hd: 'HD', '8k': '8K', 'hd 720p': 'HD',
+          'full hd 1080p': 'Full HD', '4k ultra hd': '4K',
+        },
+        // El filtro de la página conoce Roku, Google, Alexa y Multi; la API dice «Google Assistant».
+        asistente: { 'google assistant': 'Google', google: 'Google', alexa: 'Alexa', roku: 'Roku' },
       },
       obligatorias: ['formato'],
-      // INTERNAL_STORAGE_CAPACITY no existe en este dominio (medido): `almacenamiento` a mano.
       recomendadas: ['resolucion', 'almacenamiento', 'asistente'],
     },
   },
@@ -1035,8 +1042,16 @@ export const CATEGORIAS = {
       },
       tipos: {
         motor: 'wattsTexto', velocidad: 'texto', batAh: 'numero', voltaje: 'texto',
-        plegable: 'texto', rueda: 'texto', peso: 'texto', cargaMax: 'texto',
+        plegable: 'texto', rueda: 'rodada', peso: 'texto', cargaMax: 'texto',
         luces: 'texto', removible: 'texto',
+      },
+      /* La tarjeta llama distinto a tres datos de la base: { clave de la tarjeta: de la base }. */
+      enPagina: { motorStr: 'motor', batV: 'voltaje', batRemovible: 'removible' },
+      /* Medido el 30-nov-2026 (13 eléctricas): hay «1 W», «1 km/h», «127V» y «907 g» de vendedor.
+         Fuera de rango no se escribe (las claves de la tarjeta también, para el sync). */
+      rangos: {
+        motor: [100, 3000], motorStr: [100, 3000], velocidad: [10, 80], voltaje: [12, 96],
+        batV: [12, 96], batAh: [2, 60], peso: [8, 80], cargaMax: [50, 250],
       },
       valores: {
         batTipo: { 'ion de litio': 'Li-ion', litio: 'Li-ion', 'plomo acido': 'Plomo-ácido' },
@@ -1077,8 +1092,12 @@ export const CATEGORIAS = {
         MAX_WEIGHT_SUPPORTED: 'cargaMax',
       },
       tipos: {
-        rodada: 'texto', rueda: 'texto', velocidades: 'texto', peso: 'texto', cargaMax: 'texto',
+        // «26» de la API → '26"' de la página (y «700» → '700c').
+        rodada: 'rodada', rueda: 'rodada', velocidades: 'texto', peso: 'texto', cargaMax: 'texto',
       },
+      /* Las tarjetas traen `peso: 0` y `cargaMax: 0` como «sin dato»: con el rango, el sync los
+         trata como hueco y un valor imposible de la API no entra. */
+      rangos: { peso: [5, 40], cargaMax: [50, 250] },
       valores: {
         suspension: { delantera: 'Delantera', 'delantera trasera': 'Doble' },
         frenos: {
@@ -1117,8 +1136,12 @@ export const CATEGORIAS = {
         MAX_WEIGHT_SUPPORTED: 'cargaMax',
       },
       tipos: {
-        rodada: 'texto', rueda: 'texto', velocidades: 'texto', peso: 'texto', cargaMax: 'texto',
+        // «26» de la API → '26"' de la página (y «700» → '700c').
+        rodada: 'rodada', rueda: 'rodada', velocidades: 'texto', peso: 'texto', cargaMax: 'texto',
       },
+      /* Las tarjetas traen `peso: 0` y `cargaMax: 0` como «sin dato»: con el rango, el sync los
+         trata como hueco y un valor imposible de la API no entra. */
+      rangos: { peso: [5, 40], cargaMax: [50, 250] },
       valores: {
         suspension: { delantera: 'Delantera', 'delantera trasera': 'Doble' },
         frenos: {
