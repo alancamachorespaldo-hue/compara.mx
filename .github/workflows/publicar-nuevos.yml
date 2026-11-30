@@ -94,6 +94,10 @@ jobs:
             echo "Categorías publicadas: $CATS"
             node scripts/especs-por-id.mjs --categoria="$CATS" --aplicar || echo "::warning::especs-por-id no completó (sigo con lo que haya en la base)"
             node scripts/sync-especs.mjs --categoria="$CATS" --aplicar
+            # sync-especs.mjs solo sabe llenar el objeto `especs`; las categorías especsPlanas
+            # (microondas, refrigeradores, lavadoras, ollas, televisiones) guardan las
+            # características como CAMPOS y las lleva este. Las demás las salta solo.
+            node scripts/sync-especs-plana.mjs --categoria="$CATS" --aplicar
           else
             echo "Sin categorías que completar."
           fi

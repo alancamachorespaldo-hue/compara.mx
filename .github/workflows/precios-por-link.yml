@@ -127,6 +127,12 @@ jobs:
       - name: Pintar calificación y ventas en las tarjetas
         run: node scripts/sync-social.mjs --todas --aplicar
 
+      # Red contra desfases en las categorías especsPlanas: lo que la base ya tiene y la tarjeta
+      # trae vacío (null/[]/{}) pasa a la página. Nunca pisa un valor puesto a mano y re-parsea
+      # el array antes de escribir, así que una página no puede quedar con el JS roto.
+      - name: Completar características vacías de las tarjetas (categorías de campos planos)
+        run: node scripts/sync-especs-plana.mjs --todas --aplicar
+
       - name: Aplicar precios y pausas a subpáginas de suplementos
         run: node scripts/sync-suplementos-precios.js --aplicar
 
