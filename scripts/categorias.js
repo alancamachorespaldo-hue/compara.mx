@@ -167,21 +167,49 @@ export const CATEGORIAS = {
       dominios: ['MLM-MICROWAVES'],
       // Esta categoría guarda las características como CAMPOS del producto, no en `especs`.
       especsPlanas: true,
+      /* Mapeo medido sobre la API el 29-nov-2026 (13 microondas, incl. MLM64956766): la ficha
+         `/products/{id}` trae toda la tabla de la página. MODEL viene 13/13; ALPHANUMERIC_MODEL
+         solo 1/13, por eso `modelo` sale de MODEL. */
       mapa: {
         VOLUME_CAPACITY: 'capacidad',
         POWER: 'potencia',
         POWER_LEVELS: 'nivelPotencia',
         VOLTAGE: 'voltaje',
         COLOR: 'color',
-        ALPHANUMERIC_MODEL: 'modelo',
+        MODEL: 'modelo',
+        PROGRAMS_NUMBER: 'programas',
+        WEIGHT: 'peso',
+        TURNTABLE_DIAMETER: 'platoDiametro',
+        // «Con puerta espejada: Sí» → acabado 'espejo'. Un «No» no distingue liso de acero
+        // inoxidable, así que no se escribe y el acabado se pone a mano (ver `valores`).
+        WITH_MIRRORED_DOOR: 'acabado',
       },
       tipos: {
         capacidad: 'numero', potencia: 'watts', nivelPotencia: 'numero',
         voltaje: 'texto', color: 'slug',
+        programas: 'numero', peso: 'numero', platoDiametro: 'numero',
+      },
+      valores: {
+        acabado: { si: 'espejo' },
+      },
+      // WIDTH/HEIGHT/DEPTH → dimensiones{ancho,alto,profundidad} (el objeto que ya usa la página).
+      grupos: {
+        dimensiones: { ancho: 'WIDTH', alto: 'HEIGHT', profundidad: 'DEPTH', tipo: 'numero' },
+      },
+      // Los «Sí/No» de ML → el array funciones[] con los slugs del vocabulario de la página.
+      banderas: {
+        funciones: {
+          'descongelar-peso': 'WITH_AUTO_WEIGHT_DEFROST',
+          'descongelar-tiempo': 'WITH_TIME_DEFROST',
+          'descongelar-rapido': 'WITH_FAST_DEFROST',
+          'seguridad-ninos': 'WITH_CHILD_SAFETY_LOCK',
+          'mantener-caliente': 'WITH_KEEP_WARM_FUNCTION',
+          'silencio': 'WITH_SILENT_FUNCTION',
+        },
       },
       obligatorias: ['capacidad'],
-      // `panel` y `acabado` son vocabulario de la página ('mixto', 'espejo'): a mano.
-      recomendadas: ['potencia', 'nivelPotencia', 'panel', 'acabado', 'color', 'modelo'],
+      // `panel` ('táctil'/'mecánico'/'mixto') no lo da la API en ese idioma: a mano.
+      recomendadas: ['potencia', 'nivelPotencia', 'panel', 'acabado', 'color', 'modelo', 'programas', 'funciones'],
       firma: ['capacidad', 'potencia'],
     },
   },

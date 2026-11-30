@@ -64,6 +64,7 @@
 import 'dotenv/config';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve } from 'path';
+import { pathToFileURL } from 'url';
 import { entradas, conDescubrir } from './categorias.js';
 import { leerArray } from './_html-precios.js';
 import { resolverFamilia, gbDeTexto } from './_familias-alta.js';
@@ -158,7 +159,7 @@ const aSlug = txt => String(txt ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
  *                «formato» de audífonos conoce In-ear/On-ear/Over-ear, así que meterle el
  *                "Diadema" de ML no llena el dato, esconde el producto de su propio filtro.
  */
-function mapearEspecs(attrs, cfg = {}) {
+export function mapearEspecs(attrs, cfg = {}) {
   const { mapa, tipos = {}, valores = {} } = cfg;
   const out = {};
   for (const [idAttr, destino] of Object.entries(mapa ?? {})) {
@@ -182,6 +183,35 @@ function mapearEspecs(attrs, cfg = {}) {
       out[clave] = val;
     }
   }
+
+  /* Grupos: varios atributos de ML → UN objeto del esquema (p. ej. WIDTH/HEIGHT/DEPTH →
+     dimensiones{ancho,alto,profundidad}). Lo que no traiga la API se deja fuera del objeto, y
+     si no hay ni uno el campo no se escribe. El `tipo` del grupo decide cómo se lee cada valor
+     («46.5 cm» → 46.5). */
+  for (const [destino, campos] of Object.entries(cfg.grupos ?? {})) {
+    const { tipo = 'numero', ...claves } = campos;
+    const obj = {};
+    for (const [sub, idAttr] of Object.entries(claves)) {
+      const v = attrs[idAttr];
+      if (v == null || v === '' || v === '-') continue;
+      const val = tipo === 'numero' ? aNumero(v) : tipo === 'watts' ? aWatts(v) : String(v).trim();
+      if (val != null && val !== '') obj[sub] = val;
+    }
+    if (Object.keys(obj).length) out[destino] = obj;
+  }
+
+  /* Banderas: booleanos «Sí/No» de ML → el array de slugs que pinta la página (p. ej. los
+     WITH_*_DEFROST → funciones:['descongelar-peso', …]). Solo entra el slug cuyo atributo diga
+     «Sí»; un «No» o un atributo ausente no agrega nada. Un slug que la página no conozca sería
+     invisible, así que aquí solo se listan los que su vocabulario reconoce. */
+  for (const [destino, mapaBand] of Object.entries(cfg.banderas ?? {})) {
+    const arr = [];
+    for (const [slug, idAttr] of Object.entries(mapaBand)) {
+      if (aBool(attrs[idAttr]) === true) arr.push(slug);
+    }
+    if (arr.length) out[destino] = arr;
+  }
+
   return out;
 }
 
@@ -505,6 +535,11 @@ function fundir(previos, frescos) {
 }
 
 // ── main ─────────────────────────────────────────────────────────────────────
+// El CLI solo corre cuando el archivo se ejecuta directamente. Al importarse (p. ej. para
+// reutilizar `mapearEspecs` desde una prueba o un backfill) no dispara ninguna llamada.
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main();
+
+async function main() {
 const registro = Object.fromEntries(entradas());
 const cats = TODAS
   ? conDescubrir()
@@ -577,4 +612,5 @@ if (APLICAR) {
   console.log('  Siguiente: node scripts/generar-centro.js y republicar el Centro de Control.');
 } else {
   console.log('\n(simulación — nada escrito; agrega --aplicar)');
+}
 }

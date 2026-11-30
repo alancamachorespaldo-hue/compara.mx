@@ -214,6 +214,11 @@ for (const item of cambios.publicar ?? []) {
       precioAmz: null,
       precio: r.precio,
       imagen: item.imagen ?? enB.imagen ?? null,
+      // Calificación, opiniones y ventas: la API no las da (reviews responde 403), pero la tarjeta
+      // del enlace de afiliado SÍ —es la misma fuente que usa la corrida diaria de precios—.
+      estrellas: r.estrellas ?? null,
+      resenas: r.resenas ?? null,
+      vendidos: r.vendidos ?? null,
       activo: true,
       estadoML: 'ok',
       /* Dónde van las características en la BASE. Casi todas las categorías las guardan en un
@@ -241,7 +246,7 @@ for (const item of cambios.publicar ?? []) {
       img: nuevo.imagen, imagen: nuevo.imagen,
       sabor: especs.sabor ?? null,
       saboresDisponibles: especs.sabor ? [especs.sabor] : [],
-      estrellas: null, resenas: null,
+      estrellas: r.estrellas ?? null, resenas: r.resenas ?? null, vendidos: r.vendidos ?? null,
       ...especs,
     };
     Object.assign(pagina, derivar({ ...especs, precioML: r.precio }));
