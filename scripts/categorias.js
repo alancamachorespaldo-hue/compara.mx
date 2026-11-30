@@ -276,19 +276,38 @@ export const CATEGORIAS = {
       // Los congeladores son MLM-FREEZERS: otra cosa, fuera.
       dominios: ['MLM-REFRIGERATORS'],
       especsPlanas: true,
+      /* Mapeo medido sobre la API el 29-nov-2026 (16 refrigeradores: 9 de /products/search y 7
+         de la página). Cobertura: TOTAL_CAPACITY 16/16, WITH_FREEZER 16/16, DOORS_NUMBER 15/16,
+         WITH_ICE_DISPENSER 15/16, WIDTH 14/16, HEIGHT 14/16, DEPTH 13/16. La tarjeta pinta
+         capacidad, tipo, puertas, congelador, dispensador de hielo y medidas; todo sale de aquí
+         menos el TIPO, que la página deduce del nombre en su propio JS (no lee ningún campo).
+         La API sí trae pistas (FREEZER_LOCATION 14/16, IS_MINIBAR 16/16, LINE 9/16), pero
+         «Inferior» no separa French door de bottom freeze, así que no se guarda nada. */
       mapa: {
         // El mismo dato en los dos formatos que ya usa esta base: texto y número.
         TOTAL_CAPACITY: ['capacidadTotal', 'capacidadL'],
         DOORS_NUMBER: 'puertas',
+        // «Con freezer», no WITH_FREEZE_BOX («Con congelador», 9/16): el filtro «Congelador» de
+        // la página siempre se ha llenado con este.
         WITH_FREEZER: 'conFreezer',
         WITH_ICE_DISPENSER: 'dispensadorHielo',
       },
       tipos: {
-        capacidadTotal: 'texto', capacidadL: 'numero', puertas: 'numero',
+        // Litros enteros y vacío por debajo de 3 L: ML convierte pies cúbicos («509.703 L») y
+        // hay fichas de 2 puertas con «1 L». Lo vacío sale en rojo en el Centro, a mano.
+        capacidadTotal: 'litrosTexto', capacidadL: 'litros', puertas: 'numero',
         conFreezer: 'bool', dispensadorHielo: 'bool',
       },
+      /* `dimensiones` es el texto que ya guarda la página, en SU orden: ancho × profundidad ×
+         alto. La API da el alto en metros («1.776 m») y el resto en cm, de ahí `tipo:'cm'`; si
+         falta una de las tres no se escribe. */
+      grupos: {
+        dimensiones: {
+          ancho: 'WIDTH', profundidad: 'DEPTH', alto: 'HEIGHT',
+          tipo: 'cm', formato: 'texto', sep: ' × ', sufijo: ' cm',
+        },
+      },
       obligatorias: ['capacidadTotal'],
-      // `dimensiones` es un texto armado («60 × 70 × 170 cm») y la API da los tres por separado.
       recomendadas: ['puertas', 'conFreezer', 'dispensadorHielo', 'dimensiones'],
       firma: ['capacidadTotal', 'puertas'],
     },

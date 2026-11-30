@@ -126,6 +126,35 @@ function aWatts(txt) {
   return Math.round(m[2].toLowerCase() === 'kw' ? n * 1000 : n);
 }
 
+/**
+ * "84.6 cm" | "1.906 m" | "560 mm" → 84.6 / 190.6 / 56. En centímetros, SIEMPRE, con un decimal.
+ * Existe porque la API da el ancho y el fondo de un refrigerador en cm y el alto en METROS
+ * («1.776 m»): leer el número a secas dejaba un refrigerador de 1.8 cm de alto. Sin unidad
+ * reconocible no se adivina: null.
+ */
+function aCm(txt) {
+  const m = String(txt ?? '').replace(',', '.').match(/([\d.]+)\s*(mm|cm|m)\b/i);
+  if (!m) return null;
+  const n = parseFloat(m[1]);
+  if (!isFinite(n) || n <= 0) return null;
+  const u = m[2].toLowerCase();
+  const cm = u === 'm' ? n * 100 : u === 'mm' ? n / 10 : n;
+  return Math.round(cm * 10) / 10;
+}
+
+/**
+ * "509.703 L" → 510. Litros ENTEROS, y null por debajo de 3 L.
+ * Existe porque ML guarda la capacidad de un refrigerador convirtiendo pies cúbicos (18 ft³ →
+ * «509.703 L», 3.5 ft³ → «99.109 L») y la página la pintaba con sus tres decimales; y porque en
+ * la bandeja hay fichas de 2 y 3 puertas con «1 L» o «0 L». Un refrigerador de 1 L no existe —la
+ * página ya no publica nada por debajo de 3 L—, así que ese dato se deja vacío para llenarlo a
+ * mano en vez de escribir basura.
+ */
+function aLitros(txt) {
+  const n = aNumero(txt);
+  return n == null || n < 3 ? null : Math.round(n);
+}
+
 const CLAVES_GRAMOS = new Set(['contenidoGramos', 'gramosPorPorcion', 'pesoNeto']);
 const CLAVES_NUMERO = new Set(['porciones', 'potencia', 'capacidad',
   // Celulares: la página pinta estos tres como números (6.3 pulgadas, 48 MP, 120 Hz) y la
@@ -146,7 +175,8 @@ const aSlug = txt => String(txt ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
  *                como ya está en refrigeradores).
  *   · `tipos`    cómo se guarda cada clave: 'texto' | 'numero' | 'gramos' (número en g) |
  *                'gramosTexto' ("2270 g") | 'bool' | 'slug' | 'watts' (número en W) |
- *                'wattsTexto' ("1400 W"). Los de unidad normalizan: la API mezcla «2.27 kg» con
+ *                'wattsTexto' ("1400 W") | 'litros' (entero, null < 3 L) | 'litrosTexto'
+ *                ("510 L"). Los de unidad normalizan: la API mezcla «2.27 kg» con
  *                «450 g» y «1.4 kW» con «1400 W» en el mismo atributo.
  *                Hace falta porque la MISMA clave se guarda distinto según la categoría: en
  *                celulares `pantalla` es el número 6.3 y en laptops y smartwatches es el texto
@@ -176,6 +206,8 @@ export function mapearEspecs(attrs, cfg = {}) {
         : tipo === 'gramosTexto' ? (aGramos(v) == null ? null : `${aGramos(v)} g`)
         : tipo === 'watts' ? aWatts(v)
         : tipo === 'wattsTexto' ? (aWatts(v) == null ? null : `${aWatts(v)} W`)
+        : tipo === 'litros' ? aLitros(v)
+        : tipo === 'litrosTexto' ? (aLitros(v) == null ? null : `${aLitros(v)} L`)
         : String(v);
       const tabla = valores[clave];
       if (tabla) val = Object.prototype.hasOwnProperty.call(tabla, norm(v)) ? tabla[norm(v)] : null;
@@ -189,15 +221,23 @@ export function mapearEspecs(attrs, cfg = {}) {
      si no hay ni uno el campo no se escribe. El `tipo` del grupo decide cómo se lee cada valor
      («46.5 cm» → 46.5). */
   for (const [destino, campos] of Object.entries(cfg.grupos ?? {})) {
-    const { tipo = 'numero', ...claves } = campos;
+    // `tipo:'cm'` lee la unidad y pasa a cm («1.906 m» → 190.6). Con `formato:'texto'` el grupo
+    // es el TEXTO que ya guarda la página (refrigeradores: «60 × 70 × 170 cm», en el orden de las
+    // claves, con `sep` y `sufijo`), y si falta una sola medida no se escribe: un texto con dos de
+    // tres medidas no lo entiende la página y además diría otra cosa.
+    const { tipo = 'numero', formato = 'objeto', sep = ' × ', sufijo = '', ...claves } = campos;
     const obj = {};
     for (const [sub, idAttr] of Object.entries(claves)) {
       const v = attrs[idAttr];
       if (v == null || v === '' || v === '-') continue;
-      const val = tipo === 'numero' ? aNumero(v) : tipo === 'watts' ? aWatts(v) : String(v).trim();
+      const val = tipo === 'numero' ? aNumero(v) : tipo === 'watts' ? aWatts(v)
+        : tipo === 'cm' ? aCm(v) : String(v).trim();
       if (val != null && val !== '') obj[sub] = val;
     }
-    if (Object.keys(obj).length) out[destino] = obj;
+    if (formato === 'texto') {
+      const subs = Object.keys(claves);
+      if (subs.every(s => obj[s] != null)) out[destino] = subs.map(s => obj[s]).join(sep) + sufijo;
+    } else if (Object.keys(obj).length) out[destino] = obj;
   }
 
   /* Banderas: booleanos «Sí/No» de ML → el array de slugs que pinta la página (p. ej. los
