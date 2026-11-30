@@ -361,6 +361,11 @@ export const CATEGORIAS = {
       // Solo las ELÉCTRICAS: las de cocina (MLM-KITCHEN_POTS) no son de esta página.
       dominios: ['MLM-ELECTRIC_POTS_SKILLETS_AND_RICE_COOKERS'],
       especsPlanas: true,
+      /* Medido sobre la API el 30-nov-2026 (12 ollas de cocción lenta: 8 de /products/search y
+         4 de la base). La tarjeta pinta capacidad, potencia, material, tapa, programable,
+         mantiene caliente, panel digital y color, y todo sale de aquí. Cobertura:
+         WITH_KEEP_WARM_FUNCTION 12/12, COLOR 12/12, LID_MATERIAL 11/12, POWER 10/12,
+         VOLUME_CAPACITY 10/12, WITH_DIGITAL_DISPLAY 10/12, IS_PROGRAMMABLE 9/12, MATERIALS 9/12. */
       mapa: {
         VOLUME_CAPACITY: 'capacidadL',
         POWER: 'potenciaW',
@@ -369,13 +374,20 @@ export const CATEGORIAS = {
         WITH_DIGITAL_DISPLAY: 'displayDigital',
         IS_PROGRAMMABLE: 'programable',
         WITH_KEEP_WARM_FUNCTION: 'mantenerCaliente',
+        // POT_MATERIAL no existe en este dominio, pero MATERIALS sí (9/12).
+        MATERIALS: 'material',
       },
       tipos: {
-        capacidadL: 'numero', potenciaW: 'watts',
+        // Un decimal: ML convierte galones y deja «4.732 L» o «5.678 L».
+        capacidadL: 'numero1', potenciaW: 'watts',
         displayDigital: 'bool', programable: 'bool', mantenerCaliente: 'bool',
       },
+      /* El filtro «Material» de la página agrupa por el valor tal cual: solo los dos que ya usa.
+         Una lista («Acero inoxidable, Aluminio») no dice de qué es el recipiente: vacío, a mano. */
+      valores: {
+        material: { ceramica: 'Cerámica', 'acero inoxidable': 'Acero inoxidable' },
+      },
       obligatorias: ['capacidadL'],
-      // POT_MATERIAL no existe en este dominio de ML (medido): `material` se llena a mano.
       recomendadas: ['potenciaW', 'material', 'programable', 'mantenerCaliente', 'tapaMaterial'],
       firma: ['capacidadL', 'potenciaW'],
     },
