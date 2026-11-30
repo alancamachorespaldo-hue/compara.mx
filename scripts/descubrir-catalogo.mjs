@@ -179,7 +179,8 @@ const aSlug = txt => String(txt ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
  *                ("510 L") | 'cm' (número en cm; la API mezcla «68.4 cm» con «1.01 m») |
  *                'numero1' (número con un decimal: «4.732 L», un galón convertido, → 4.7) |
  *                'lista' (texto con comas → array, cada elemento filtrado por `valores`) |
- *                'presente' (existe → 'Sí') | 'horasTexto' ("10 h") | 'pixeles' ("1920×1080"). Los de unidad normalizan: la API mezcla «2.27 kg» con
+ *                'presente' (existe → 'Sí') | 'horasTexto' ("10 h") | 'pixeles' ("1920×1080") |
+ *                'rodada' ('26"', '700c'). Los de unidad normalizan: la API mezcla «2.27 kg» con
  *                «450 g» y «1.4 kW» con «1400 W» en el mismo atributo.
  *                Hace falta porque la MISMA clave se guarda distinto según la categoría: en
  *                celulares `pantalla` es el número 6.3 y en laptops y smartwatches es el texto
@@ -231,6 +232,8 @@ export function mapearEspecs(attrs, cfg = {}) {
         : tipo === 'horasTexto' ? (/^\s*[\d.,]+\s*(h|hr|hrs|horas?)\b/i.test(v) ? `${aNumero(v)} h` : null)
         // 'pixeles': «1920 px x 1080 px» → "1920×1080", como ya escribe la página.
         : tipo === 'pixeles' ? ((m => (m ? `${m[1]}×${m[2]}` : null))(String(v).match(/(\d{3,5})\D+(\d{3,5})/)))
+        // 'rodada': «26» → '26"', «27.5» → '27.5"', «700» → '700c' (como ya escribe la página).
+        : tipo === 'rodada' ? ((n => (n == null ? null : n === 700 ? '700c' : `${n}"`))(aNumero(v)))
         : tipo === 'numero1' ? (aNumero(v) == null ? null : Math.round(aNumero(v) * 10) / 10)
         : tipo === 'litros' ? aLitros(v)
         : tipo === 'litrosTexto' ? (aLitros(v) == null ? null : `${aLitros(v)} L`)

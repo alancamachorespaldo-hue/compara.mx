@@ -80,9 +80,11 @@ function sincronizar(clave) {
   if (rep.ok && rep.campos && APLICAR) t.page = leerArray(resolve(ROOT, cat.file), cat.varName);
 
   const base = JSON.parse(readFileSync(resolve(ROOT, 'scripts/merged-admin.json'), 'utf8'))[cat.datos || clave] || [];
-  const propias = clavesDeLaCategoria(cat.descubrir);
+  // Una página espejo (principal:false, sin bloque propio) usa las reglas de su categoría de datos.
+  const cfg = cat.descubrir ?? CATEGORIAS[cat.datos]?.descubrir ?? {};
+  const propias = clavesDeLaCategoria(cfg);
   // `enPagina`: claves que se llaman distinto en la tarjeta y en la base (laptops: os ← so).
-  const alias = cat.descubrir?.enPagina ?? {};
+  const alias = cfg.enPagina ?? {};
   const valor = (b, k) => [k, alias[k]].filter(Boolean)
     .map(c => (!vacio(b[c]) ? b[c] : b.especs?.[c])).find(x => !vacio(x));
 
@@ -109,18 +111,24 @@ function sincronizar(clave) {
     const b = (pg.linkML && byLink.get(pg.linkML)) || (pg.mlId && byMl.get(pg.mlId))
       || byNom.get(norm(pg.nombre)) || (porId && norm(porId.nombre) === norm(pg.nombre) ? porId : null);
     if (!b) { sinPareja++; continue; }
-    const campos = {};
+    const campos = {}, relleno = {};
     for (const [k, v] of Object.entries(pg)) {
       if (EXCLUIR.has(k) && !propias.has(k)) continue;
+      const rango = cfg.rangos?.[k];
+      /* Un 0 en un campo con rango que empieza arriba de 0 es RELLENO, no un dato: las bicis de
+         montaña traen `peso: 0` y `cargaMax: 0` para decir «sin dato». Cuenta como hueco. */
+      const esRelleno = v === 0 && rango && rango[0] > 0;
       const bv = valor(b, k);
-      if (!vacio(v) || vacio(bv)) continue;
-      if (!enRango(bv, cat.descubrir?.rangos?.[k])) { fueraDeRango++; continue; }
+      if ((!vacio(v) && !esRelleno) || vacio(bv)) continue;
+      if (!enRango(bv, rango)) { fueraDeRango++; continue; }
       const tv = conTipo(k, bv);
       if (tv === undefined) { choques++; continue; }
+      if (!enRango(tv, rango)) { fueraDeRango++; continue; }     // «907 g» → 0.9 kg, también fuera
       campos[k] = tv;
+      if (esRelleno) relleno[k] = ['0'];
     }
     const n = Object.keys(campos).length;
-    if (n) { productos.push({ id: pg.id, linkML: pg.linkML, campos }); huecosTotales += n; }
+    if (n) { productos.push({ id: pg.id, linkML: pg.linkML, campos, relleno }); huecosTotales += n; }
   }
 
   const r = escribirEspecs(resolve(ROOT, cat.file), cat.varName, cat.tipo ?? 'plano', productos, { dryRun: !APLICAR });

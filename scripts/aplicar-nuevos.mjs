@@ -401,6 +401,26 @@ if (paraPagina.length) {
   }
   const n = ES_FAMILIAS ? res.agregadas : res.agregados;
   console.log(`\n✓ ${cat.file}: ${n} ${ES_FAMILIAS ? 'variante(s) metida(s) en su familia' : 'producto(s) agregados'} en el array ${cat.varName}`);
+
+  /* Páginas ESPEJO (`principal:false`, mismos datos en otra URL: /bicicletas/bici-montana/ repite
+     la lista MONTANA de /bicis/). Antes el alta solo escribía la principal y el espejo se quedaba
+     sin el producto. Si todas las tarjetas del espejo comparten un `tipo` (bici-gravel solo trae
+     gravel, mientras la principal mezcla gravel y ruta), solo entra lo de ese tipo. Un espejo que
+     falle no deshace nada: la base ya está pareja con la principal, y se avisa. */
+  if (!ES_FAMILIAS) {
+    const clave = cat.datos ?? cambios.categoria;
+    for (const [k, esp] of entradas()) {
+      if (esp.principal !== false || (esp.datos ?? k) !== clave) continue;
+      const absEsp = resolve(ROOT, esp.file);
+      const actual = leerArray(absEsp, esp.varName);
+      if (!actual.ok) { console.warn(`  ⚠ espejo ${esp.file}: ${actual.motivo}`); continue; }
+      const tipos = new Set(actual.datos.map(p => p.tipo).filter(Boolean));
+      const paraEspejo = tipos.size === 1 ? paraPagina.filter(p => tipos.has(p.tipo)) : paraPagina;
+      if (!paraEspejo.length) continue;
+      const r2 = agregarProductos(absEsp, esp.varName, esp.tipo ?? 'plano', paraEspejo);
+      console.log(r2.ok ? `✓ espejo ${esp.file}: ${r2.agregados} producto(s)` : `  ⚠ espejo ${esp.file}: ${r2.motivo}`);
+    }
+  }
 }
 
 writeFileSync(ADMIN_PATH, JSON.stringify(base, null, 2), 'utf8');

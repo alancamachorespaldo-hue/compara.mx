@@ -305,13 +305,15 @@ export function repararTipos(abs, varName, opts = {}) {
 
 // Si el campo YA EXISTE en el bloque y su valor está vacío, lo reemplaza. Nunca lo crea (la
 // tarjeta solo pinta las claves que tiene) ni pisa un valor puesto.
-function _fijarCampoVacio(block, campo, valor) {
+// `opts.relleno`: valores crudos que cuentan como vacío para ESTE campo (p. ej. ['0'] en el peso de
+// una bici, que la página usa de relleno: un peso de 0 kg no es un dato puesto a mano).
+function _fijarCampoVacio(block, campo, valor, opts = {}) {
   const rx = new RegExp(`([{,\\s]["'\`]?)${campo}(["'\`]?)\\s*:\\s*`);
   const m = rx.exec(block);
   if (!m) return { block, changed: false };
   const vs = m.index + m[0].length;
   const { raw, end } = _leerValor(block, vs);
-  if (!_esVacioCrudo(raw)) return { block, changed: false };
+  if (!_esVacioCrudo(raw) && !(opts.relleno ?? []).includes(raw.trim())) return { block, changed: false };
   return { block: block.slice(0, vs) + _lit(valor) + block.slice(end), changed: true };
 }
 
@@ -354,7 +356,7 @@ export function escribirEspecs(abs, varName, tipo, productos, opts = {}) {
     let tocado = false;
     for (const [campo, valor] of Object.entries(p.campos || {})) {
       if (_vacioValor(valor)) continue;
-      const r = _fijarCampoVacio(block, campo, valor);
+      const r = _fijarCampoVacio(block, campo, valor, { relleno: (p.relleno ?? {})[campo] });
       if (r.changed) { block = r.block; camposEsc++; tocado = true; }
     }
     if (!tocado) continue;
