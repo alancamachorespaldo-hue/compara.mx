@@ -281,10 +281,17 @@ export const CATEGORIAS = {
         RECOMMENDED_DRINKS: 'bebidas',
         COMPATIBLE_CAPSULES: 'compatible',
         INCLUDES_TIMER: 'programable',
+        // Medido el 30-nov-2026 (14 cafeteras): CUPS_CAPACITY 5/14, FILTER_TYPES 7/14. Vaporizador
+        // y molinillo no tienen atributo: a mano.
+        CUPS_CAPACITY: 'tazas',
+        FILTER_TYPES: 'filtro',
       },
       tipos: {
         capacidad: 'texto', presion: 'texto', potencia: 'wattsTexto', programable: 'texto',
+        tazas: 'texto',
       },
+      // Una cafetera de «50 W» o de 150 tazas es dato de vendedor.
+      rangos: { potencia: [300, 3500], tazas: [1, 60] },
       /* `tipo` es el filtro de la página y su vocabulario es el de la casa (Espresso, Goteo,
          Cápsulas, Percoladora); la API dice «Expreso», «Cápsulas monodosis», «De goteo». */
       valores: {
@@ -299,6 +306,11 @@ export const CATEGORIAS = {
         tecnologia: {
           'automatica': 'Automática', 'semi automatica': 'Semi automática',
           'super automatica': 'Superautomática',
+        },
+        filtro: {
+          permanente: 'Permanente', descartable: 'Descartable',
+          'descartable permanente': 'Descartable, Permanente',
+          'permanente descartable': 'Descartable, Permanente',
         },
       },
       obligatorias: ['capacidad'],
@@ -686,14 +698,21 @@ export const CATEGORIAS = {
         CAPACITY: 'almacenamiento',
         CONSOLE_TYPE: 'tipoConsola',
         ACCESSORIES_INCLUDED: 'accesorios',
+        /* GAME_FORMATS (5/11, medido el 30-nov-2026) responde dos preguntas de la tarjeta: si
+           trae Blu-ray/DVD tiene lector y juega físico y digital; «Digital» a secas, no. */
+        GAME_FORMATS: ['lectorDiscos', 'formatoJuegos'],
       },
-      tipos: { almacenamiento: 'texto' },
+      tipos: { almacenamiento: 'texto', lectorDiscos: 'contiene', formatoJuegos: 'contiene' },
+      contiene: {
+        lectorDiscos: { patron: 'blu ray|dvd|fisico|disco', si: 'Sí', no: 'No' },
+        formatoJuegos: { patron: 'blu ray|dvd|fisico|disco', si: 'Físico y digital', no: 'Solo digital' },
+      },
       valores: {
         tipoConsola: { 'de sobremesa': 'Sobremesa', hibrida: 'Híbrida', portatil: 'Portátil' },
       },
       obligatorias: ['almacenamiento'],
-      // `generacion`, `formatoJuegos` y `condicion` son editoriales de esta página («9na
-      // generación», «Físico y digital», «Reacondicionado»): la API no los da así.
+      // `generacion` y `condicion` son editoriales de esta página («9na generación»,
+      // «Reacondicionado»): la API no los da así.
       recomendadas: ['tipoConsola', 'generacion', 'lectorDiscos', 'formatoJuegos', 'condicion', 'accesorios'],
       firma: ['almacenamiento', 'tipoConsola'],
     },
@@ -889,6 +908,8 @@ export const CATEGORIAS = {
         COMPATIBLE_OPERATING_SYSTEM: 'compatibilidad',
         WITH_INTERCHANGEABLE_LENSES: 'intercambiables',
         FRAME_MATERIAL: 'armazon',
+        // LENS_TREATMENT (3/11, medido el 30-nov-2026): «Clásica», «Degradé», «Transitions®».
+        LENS_TREATMENT: 'micas',
       },
       tipos: { intercambiables: 'texto' },
       valores: {
@@ -897,6 +918,16 @@ export const CATEGORIAS = {
         },
         compatibilidad: {
           'android ios': 'Android e iOS', android: 'Solo Android', ios: 'Solo iOS',
+        },
+        // El vocabulario que ya enseña la página; la API mezcla español e inglés («Plastic»).
+        armazon: {
+          plastico: 'Plástico', plastic: 'Plástico', inyectado: 'Inyectado', tr90: 'TR90', abs: 'ABS',
+          'propionato inyectado': 'Propionato (Inyectado)', propionato: 'Propionato (Inyectado)',
+        },
+        micas: {
+          clasica: 'Clásicas', clasicas: 'Clásicas', degrade: 'Degradadas', degradadas: 'Degradadas',
+          transitions: 'Transitions (fotocromáticas)', fotocromaticas: 'Transitions (fotocromáticas)',
+          espejadas: 'Espejadas', 'filtro de luz azul': 'Filtro de luz azul',
         },
       },
       // Nada bloquea: lo que define a estos lentes en la página (familia, generación, micas) es
