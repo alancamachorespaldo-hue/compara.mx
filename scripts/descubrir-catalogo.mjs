@@ -177,7 +177,8 @@ const aSlug = txt => String(txt ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
  *                'gramosTexto' ("2270 g") | 'bool' | 'slug' | 'watts' (número en W) |
  *                'wattsTexto' ("1400 W") | 'litros' (entero, null < 3 L) | 'litrosTexto'
  *                ("510 L") | 'cm' (número en cm; la API mezcla «68.4 cm» con «1.01 m») |
- *                'numero1' (número con un decimal: «4.732 L», un galón convertido, → 4.7). Los de unidad normalizan: la API mezcla «2.27 kg» con
+ *                'numero1' (número con un decimal: «4.732 L», un galón convertido, → 4.7) |
+ *                'lista' (texto con comas → array, cada elemento filtrado por `valores`). Los de unidad normalizan: la API mezcla «2.27 kg» con
  *                «450 g» y «1.4 kW» con «1400 W» en el mismo atributo.
  *                Hace falta porque la MISMA clave se guarda distinto según la categoría: en
  *                celulares `pantalla` es el número 6.3 y en laptops y smartwatches es el texto
@@ -213,6 +214,15 @@ export function mapearEspecs(attrs, cfg = {}) {
         : tipo === 'litrosTexto' ? (aLitros(v) == null ? null : `${aLitros(v)} L`)
         : String(v);
       const tabla = valores[clave];
+      /* `lista`: «Freír, Asar, Recalentar» → ['freir', 'asar', 'recalentar']. Cada elemento pasa
+         por la tabla de `valores` (vocabulario cerrado de la página); lo que no está se descarta,
+         y si no queda ninguno el campo no se escribe. */
+      if (tipo === 'lista') {
+        const items = String(v).split(/\s*[,;/]\s*|\s+y\s+/).map(norm).filter(Boolean);
+        const out1 = [...new Set(items.map(x => (tabla ? tabla[x] : x)).filter(Boolean))];
+        if (out1.length) out[clave] = out1;
+        continue;
+      }
       if (tabla) val = Object.prototype.hasOwnProperty.call(tabla, norm(v)) ? tabla[norm(v)] : null;
       if (val == null || val === '') continue;
       out[clave] = val;

@@ -139,17 +139,34 @@ export const CATEGORIAS = {
         WITH_SEE_THROUGH_WINDOW: 'ventana',
         WITH_NON_STICK_SURFACE: 'antiadherente',
         WEIGHT: 'peso',
+        // Medido el 30-nov-2026 (15 freidoras): WITH_TOUCHSCREEN 13/15, FUNCTIONS 11/15.
+        WITH_TOUCHSCREEN: 'panel',
+        FUNCTIONS: 'funciones',
       },
       /* Todo texto con su unidad, como ya está en esta base ("4 L", "1300 W", "200 °C", "Sí").
-         `potencia` pasa por wattsTexto porque la API da «1.4 kW» tanto como «1400 W». */
+         `potencia` pasa por wattsTexto porque la API da «1.4 kW» tanto como «1400 W». La PÁGINA
+         guarda números y sí/no (6, 1700, true): la conversión la hace el alta al escribir la
+         tarjeta (`aTipoDePagina` de _html-precios.js), no aquí, para no mezclar dos formatos en
+         la base. */
       tipos: {
         capacidad: 'texto', potencia: 'wattsTexto', canastos: 'texto', tempMax: 'texto',
-        ventana: 'texto', antiadherente: 'texto', peso: 'texto',
+        ventana: 'texto', antiadherente: 'texto', peso: 'texto', funciones: 'lista',
+      },
+      valores: {
+        // «Con pantalla táctil: Sí» → 'tactil'. Un «No» no separa perillas de mecánico: vacío.
+        panel: { si: 'tactil' },
+        // El vocabulario que ya pinta la página (sus funciones se muestran tal cual, en minúsculas).
+        funciones: {
+          freir: 'freir', recalentar: 'recalentar', deshidratar: 'deshidratar', asar: 'asar',
+          hornear: 'hornear', descongelar: 'descongelar', vapor: 'vapor', tostar: 'tostar',
+          rostizar: 'asar', gratinar: 'tostar', 'asar a la parrilla': 'asar a la parrilla',
+          'freir con aire': 'freir', calentar: 'recalentar',
+        },
       },
       obligatorias: ['capacidad'],
-      /* `tipo` y `panel` NO se mapean: son vocabulario de la página ('freidora-aire',
-         'horno-freidora', 'tactil', 'mecanico') y la API habla otro idioma ("Digital",
-         "Botones"). Van como recomendadas, en rojo en el Centro, para llenarlas al publicar. */
+      /* `tipo` NO se mapea: es vocabulario de la página ('freidora-aire', 'horno-freidora',
+         'freidora-aire-dual') y la API no lo da (LINE y MODEL traen texto de vendedor). Tampoco
+         `programas` (no hay atributo). Van en rojo en el Centro, para llenarlas al publicar. */
       recomendadas: ['tipo', 'panel', 'potencia', 'canastos', 'tempMax', 'ventana', 'antiadherente', 'peso'],
       firma: ['capacidad', 'potencia'],
     },
