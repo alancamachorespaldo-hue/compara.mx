@@ -101,7 +101,8 @@ export const CATEGORIAS = {
       mapa: {
         PROCESSOR_MODEL: 'procesador',
         RAM_MEMORY_MODULE_TOTAL_CAPACITY: 'ram',
-        SSD_DATA_STORAGE_CAPACITY: 'almacenamiento',
+        // El mismo atributo da dos datos: la capacidad y que el disco es SSD (`ssd` es 'presente').
+        SSD_DATA_STORAGE_CAPACITY: ['almacenamiento', 'ssd'],
         DISPLAY_SIZE: 'pantalla',
         DISPLAY_RESOLUTION: 'resolucion',
         DEDICATED_GRAPHIC_CARD_MODEL: 'gpu',
@@ -109,10 +110,35 @@ export const CATEGORIAS = {
         WEIGHT: 'peso',
         WITH_TOUCH_SCREEN: 'touch',
         COLOR: 'color',
+        /* Medido el 30-nov-2026 (17 laptops): PROCESSOR_BRAND 10/17, SSD_DATA_STORAGE_CAPACITY
+           10/17, MAX_BATTERY_LIFE 6/17, DEDICATED_GRAPHIC_CARD_BRAND 4/17. */
+        PROCESSOR_BRAND: 'marcaProcesador',
+        MAX_BATTERY_LIFE: 'bateria',
+        // Marca de gráfica dedicada NVIDIA o AMD → la tiene (ver `valores`). Hay fichas que ponen
+        // «Intel» ahí para una integrada, y que falte no dice que no: en los dos casos, vacío.
+        DEDICATED_GRAPHIC_CARD_BRAND: 'gpuDedicada',
       },
       /* `pantalla` va como TEXTO ('15.6 "') porque así está en esta base; en celulares la misma
-         clave es el número 6.3. Por eso los tipos los declara la categoría. */
-      tipos: { pantalla: 'texto', touch: 'texto' },
+         clave es el número 6.3. Por eso los tipos los declara la categoría. La página guarda
+         números y sí/no (16, 512, true): eso lo convierte el alta al escribir la tarjeta. */
+      tipos: {
+        pantalla: 'texto', touch: 'texto', ssd: 'presente', bateria: 'horasTexto',
+        resolucion: 'pixeles',
+      },
+      valores: { gpuDedicada: { nvidia: 'Sí', amd: 'Sí' } },
+      /* Dos claves se llaman distinto en la base y en la tarjeta: { clave de la tarjeta: clave de
+         la base }. Lo leen el alta (aplicar-nuevos.mjs) y sync-especs-plana.mjs. */
+      enPagina: { os: 'so', duracionBateria: 'bateria' },
+      /* PROCESSOR_MODEL a secas es «i7 13620H», «355» o «A18 Pro», y la página saca la LÍNEA del
+         procesador («Core i7», «Apple A») de ese texto para su filtro. Marca + línea + modelo, sin
+         repetir palabras: «Intel Core i7 13620H», «Apple A18 Pro», «AMD Ryzen 9 9955HX3D». Sin
+         modelo no se escribe. */
+      grupos: {
+        procesador: {
+          marca: 'PROCESSOR_BRAND', linea: 'PROCESSOR_LINE', modelo: 'PROCESSOR_MODEL',
+          tipo: 'texto', formato: 'texto', sep: ' ', requeridas: ['modelo'], sinRepetir: true,
+        },
+      },
       obligatorias: ['ram', 'almacenamiento'],
       recomendadas: ['procesador', 'pantalla', 'resolucion', 'gpu', 'so', 'peso', 'touch'],
       firma: ['procesador', 'ram', 'almacenamiento'],
