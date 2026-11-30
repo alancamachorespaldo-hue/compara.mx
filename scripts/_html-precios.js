@@ -195,6 +195,112 @@ const _esVacioCrudo = raw => {
     || /^\[\s*\]$/.test(t) || /^\{\s*\}$/.test(t);
 };
 
+/**
+ * El TIPO que la página usa para cada clave (el de la mayoría de sus tarjetas con valor):
+ * { capacidad: 'number', ventana: 'boolean', funciones: 'array', … }.
+ *
+ * POR QUÉ. La base y la página no siempre guardan lo mismo con la misma forma: en freidoras la base
+ * dice `capacidad: "6 L"`, `ventana: "Sí"` y la página pinta `capacidad: 6`, `ventana: true` (y
+ * sus funciones exigen `typeof === 'number'`). Un alta que copiaba el texto dejaba la tarjeta con
+ * el dato escrito y la característica invisible (30-nov-2026: 10 freidoras así).
+ */
+/* Identidad, precios, enlaces e imagen nunca se convierten: el `id` de freidoras es a veces un
+   número y a veces 'ml_MLM…', y convertirlo dejaría la tarjeta sin id. */
+const NO_CONVERTIR = new Set(['id', 'mlId', 'nombre', 'marca', 'modelo', 'precio', 'precioML',
+  'precioAmz', 'linkML', 'linkAmz', 'img', 'imagen', 'badges']);
+
+export function tiposDePagina(productos) {
+  const cuenta = {};
+  for (const p of productos) for (const [k, v] of Object.entries(p)) {
+    if (v == null || v === '') continue;
+    const t = Array.isArray(v) ? 'array' : typeof v;
+    (cuenta[k] ??= {})[t] = (cuenta[k][t] || 0) + 1;
+  }
+  const out = {};
+  for (const [k, c] of Object.entries(cuenta)) out[k] = Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
+  return out;
+}
+
+/**
+ * Convierte `valor` al tipo que la página usa para `campo`. undefined si no se puede sin adivinar.
+ *   número  ← "6 L" → 6 · "1700 W" → 1700 · "1.7 kW" → 1700 · "200 °C" → 200 · "4,5 kg" → 4.5
+ *             (y "3800 g" → 3.8 solo en un campo de peso, que las páginas guardan en kg).
+ *   booleano ← "Sí"/"No".
+ *   texto   ← número.
+ * Un texto que no empieza por un número («Mediana», «N/D») no se convierte: se deja vacío antes
+ * que inventar una cifra.
+ */
+export function aTipoDePagina(valor, tipo, campo = '') {
+  if (valor == null || valor === '') return undefined;
+  const tv = Array.isArray(valor) ? 'array' : typeof valor;
+  if (!tipo || tipo === tv || NO_CONVERTIR.has(campo)) return valor;
+  if (tipo === 'number' && tv === 'string') {
+    const m = valor.trim().replace(',', '.').match(/^(-?\d+(?:\.\d+)?)\s*([a-zA-Z°]*)/);
+    if (!m) return undefined;
+    let n = parseFloat(m[1]);
+    const u = m[2].toLowerCase();
+    if (u === 'kw') n *= 1000;
+    else if ((u === 'g' || u === 'gr') && /peso/i.test(campo)) n /= 1000;
+    return Number.isFinite(n) ? Math.round(n * 1000) / 1000 : undefined;
+  }
+  if (tipo === 'boolean' && tv === 'string') {
+    const t = valor.trim().toLowerCase();
+    return /^(s[ií]|true)$/.test(t) ? true : /^(no|false)$/.test(t) ? false : undefined;
+  }
+  if (tipo === 'string' && tv === 'number') return String(valor);
+  return undefined;
+}
+
+/**
+ * Repara las tarjetas cuyo valor es TEXTO donde la página usa número o sí/no (lo que dejaba un alta
+ * antes de `aTipoDePagina`). Solo convierte lo que se lee sin adivinar («6 L» → 6, «Sí» → true);
+ * lo demás se queda como está y se reporta. Misma red de seguridad: re-parsea antes de escribir.
+ */
+export function repararTipos(abs, varName, opts = {}) {
+  const nada = { ok: true, cambios: 0, campos: 0, sinConvertir: [] };
+  if (!existsSync(abs)) return { ...nada, ok: false, motivo: 'no existe el archivo' };
+  const html = readFileSync(abs, 'utf8');
+  const loc = locateArray(html, varName);
+  if (!loc) return { ...nada, ok: false, motivo: `sin array ${varName}` };
+  const arrayText = html.slice(loc.start, loc.end);
+  let actuales;
+  try { actuales = new Function('return ' + arrayText)(); } catch (e) { return { ...nada, ok: false, motivo: e.message }; }
+  const tipos = tiposDePagina(actuales);
+  const bloquesOrig = topBlocks(arrayText);
+  const blocks = [...bloquesOrig].sort((a, b) => b.s - a.s);
+  let text = arrayText, cambios = 0, campos = 0;
+  const sinConvertir = [];
+  for (const b of blocks) {
+    let block = text.slice(b.s, b.e);
+    let obj; try { obj = new Function('return (' + block.trim().replace(/,\s*$/, '') + ')')(); } catch (_) { continue; }
+    let tocado = false;
+    for (const [k, v] of Object.entries(obj ?? {})) {
+      const t = tipos[k];
+      if (NO_CONVERTIR.has(k) || typeof v !== 'string' || v === '' || (t !== 'number' && t !== 'boolean')) continue;
+      const nv = aTipoDePagina(v, t, k);
+      if (nv === undefined) { sinConvertir.push({ id: obj.id, campo: k, valor: v }); continue; }
+      const rx = new RegExp(`([{,\\s]["'\`]?)${k}(["'\`]?)\\s*:\\s*`);
+      const m = rx.exec(block); if (!m) continue;
+      const vs = m.index + m[0].length;
+      const { end } = _leerValor(block, vs);
+      block = block.slice(0, vs) + _lit(nv) + block.slice(end);
+      campos++; tocado = true;
+    }
+    if (!tocado) continue;
+    text = text.slice(0, b.s) + block + text.slice(b.e);
+    cambios++;
+  }
+  if (!cambios || opts.dryRun) return { ok: true, cambios, campos, sinConvertir };
+  try {
+    const arr = new Function('return ' + text)();
+    if (!Array.isArray(arr) || arr.length !== bloquesOrig.length) throw new Error('cambió la cuenta de productos');
+  } catch (e) {
+    return { ...nada, ok: false, motivo: `el array quedaría roto (${e.message}): no se tocó la página` };
+  }
+  writeFileSync(abs, html.slice(0, loc.start) + text + html.slice(loc.end), 'utf8');
+  return { ok: true, cambios, campos, sinConvertir };
+}
+
 // Si el campo YA EXISTE en el bloque y su valor está vacío, lo reemplaza. Nunca lo crea (la
 // tarjeta solo pinta las claves que tiene) ni pisa un valor puesto.
 function _fijarCampoVacio(block, campo, valor) {
@@ -391,8 +497,13 @@ export function agregarProductos(abs, varName, tipo, productos, opts = {}) {
     if (typeof v === 'object') return '{ ' + Object.entries(v).map(([k, x]) => `${k}: ${lit(x)}`).join(', ') + ' }';
     return JSON.stringify(String(v));
   };
+  /* Cada valor con el TIPO que ya usa la página para esa clave: la base de freidoras guarda
+     «6 L» y «Sí», y la página pinta 6 y true. Lo que no se convierte sin adivinar entra vacío
+     (null), que la tarjeta ya sabe esconder, en vez de un texto que la escondería igual. */
+  const tipos = tiposDePagina(actuales);
+  const comoPagina = (k, v) => { const r = aTipoDePagina(v, tipos[k], k); return r === undefined ? null : r; };
   const bloques = nuevos.map(p => '  {\n' +
-    esquema.map(k => `    ${k}: ${lit(p[k])},`).join('\n') +
+    esquema.map(k => `    ${k}: ${lit(comoPagina(k, p[k]))},`).join('\n') +
     '\n  }');
 
   const cierre = arrayText.lastIndexOf(']');
