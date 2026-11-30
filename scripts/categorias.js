@@ -324,12 +324,23 @@ export const CATEGORIAS = {
       categoriasML: ['MLM27576'],
       dominios: ['MLM-WASHING_MACHINES'],
       especsPlanas: true,
+      /* Mapeo medido sobre la API el 30-nov-2026 (18 lavadoras: 10 de /products/search y 8 de
+         la base). La tarjeta pinta capacidad, tipo de carga, centrifugado, tinas y profundidad,
+         y los cinco salen de aquí. Cobertura: LOADING_TYPE 18/18, WASHING_MACHINE_CAPACITY
+         16/18, DEPTH 12/18, DRUMS_NUMBER 9/18 y SPIN_SPEED solo 4/18: las RPM casi nunca vienen
+         en la ficha y se quedan a mano. */
       mapa: {
         WASHING_MACHINE_CAPACITY: 'capacidadKg',
         LOADING_TYPE: 'tipo',
         DEPTH: 'profundidad',
+        DRUMS_NUMBER: 'tinas',
+        SPIN_SPEED: 'rpm',
       },
-      tipos: { capacidadKg: 'numero', tipo: 'slug', profundidad: 'numero' },
+      // `profundidad` en cm leyendo la unidad: la API mezcla «68.4 cm» con «1.01 m», y leer el
+      // número a secas dejó en la base lavadoras de 1.01 y 5.49 cm que la página esconde.
+      tipos: {
+        capacidadKg: 'numero', tipo: 'slug', profundidad: 'cm', tinas: 'numero', rpm: 'numero',
+      },
       // El filtro de la página conoce exactamente estos dos valores.
       valores: { tipo: { superior: 'superior', frontal: 'frontal' } },
       obligatorias: ['capacidadKg'],

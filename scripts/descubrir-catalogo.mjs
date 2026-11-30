@@ -176,7 +176,7 @@ const aSlug = txt => String(txt ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
  *   · `tipos`    cómo se guarda cada clave: 'texto' | 'numero' | 'gramos' (número en g) |
  *                'gramosTexto' ("2270 g") | 'bool' | 'slug' | 'watts' (número en W) |
  *                'wattsTexto' ("1400 W") | 'litros' (entero, null < 3 L) | 'litrosTexto'
- *                ("510 L"). Los de unidad normalizan: la API mezcla «2.27 kg» con
+ *                ("510 L") | 'cm' (número en cm; la API mezcla «68.4 cm» con «1.01 m»). Los de unidad normalizan: la API mezcla «2.27 kg» con
  *                «450 g» y «1.4 kW» con «1400 W» en el mismo atributo.
  *                Hace falta porque la MISMA clave se guarda distinto según la categoría: en
  *                celulares `pantalla` es el número 6.3 y en laptops y smartwatches es el texto
@@ -206,6 +206,7 @@ export function mapearEspecs(attrs, cfg = {}) {
         : tipo === 'gramosTexto' ? (aGramos(v) == null ? null : `${aGramos(v)} g`)
         : tipo === 'watts' ? aWatts(v)
         : tipo === 'wattsTexto' ? (aWatts(v) == null ? null : `${aWatts(v)} W`)
+        : tipo === 'cm' ? aCm(v)
         : tipo === 'litros' ? aLitros(v)
         : tipo === 'litrosTexto' ? (aLitros(v) == null ? null : `${aLitros(v)} L`)
         : String(v);
