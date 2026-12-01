@@ -17,6 +17,8 @@ window.CMX_CATS = [
   { name: 'Lentes inteligentes', sub: 'Ray-Ban Meta, Oakley Meta y más',                   icon: '🕶️', url: '/tecnologia/lentes-inteligentes/', tags: ['lentes','gafas','smart glasses','ray-ban','rayban','meta','oakley','anteojos','camara'] },
   { name: 'Entretenimiento',      sub: 'Streaming y Smart TV',                              icon: '📺', url: '/entretenimiento/',              tags: ['streaming','chromecast','roku','fire tv','apple tv','google tv','smart tv','television'] },
   { name: 'Dispositivos Streaming', sub: 'Roku, Fire TV, Chromecast, Google TV, Xiaomi',   icon: '📺', url: '/entretenimiento/streaming/',    tags: ['streaming','chromecast','roku','fire tv','amazon fire','xiaomi stick','onn','google tv','apple tv'] },
+  { name: 'Hogar',                sub: 'Salas, sofás y muebles',                            icon: '🛋️', url: '/hogar/',                        tags: ['hogar','casa','muebles','mueble','decoracion'] },
+  { name: 'Salas y sofás',        sub: 'En L, sofá cama, modulares, reclinables',           icon: '🛋️', url: '/hogar/salas/',                  tags: ['sala','salas','sofa','sofas','sillon','sillones','sofa cama','esquinera','love seat','loveseat','futon','reclinable'] },
   { name: 'Guías de compra',        sub: 'Guías de compra en Amazon México',               icon: '📦', url: '/guias-compra/',                 tags: ['guia','guias','comprar','compra','ofertas','recomendaciones','amazon'] }
 ];
 

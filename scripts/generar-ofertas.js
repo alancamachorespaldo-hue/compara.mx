@@ -49,6 +49,7 @@ const GRUPOS = [
   { id: 'suplementos', titulo: 'Suplementos', icono: '💪', cats: ['proteina', 'creatina', 'omega3', 'magnesio', 'complejo_b', 'vitamina_d'] },
   { id: 'videojuegos', titulo: 'Videojuegos', icono: '🎮', cats: ['videojuegos_consolas', 'videojuegos_controles', 'videojuegos_juegos'] },
   { id: 'bicis', titulo: 'Bicicletas', icono: '🚲', cats: ['bicis', 'bicisMontana', 'bicisGravelRuta'] },
+  { id: 'hogar', titulo: 'Hogar', icono: '🛋️', cats: ['hogar_salas'] },
   { id: 'otras', titulo: 'Más categorías', icono: '🏷️', cats: [] },
 ];
 

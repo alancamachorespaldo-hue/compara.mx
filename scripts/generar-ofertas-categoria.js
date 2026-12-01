@@ -36,6 +36,7 @@ const CATEGORIAS = {
   televisiones:           'entretenimiento/televisiones/descuentos.json',
   refrigeradores:         'electrodomesticos/refrigeradores/descuentos.json',
   lavadoras:              'electrodomesticos/lavadoras/descuentos.json',
+  hogar_salas:            'hogar/salas/descuentos.json',
 };
 
 function generar(categoria, destino) {

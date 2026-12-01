@@ -28,6 +28,7 @@ export const NOMBRES = {
   tecnologia_audifonos: ['audífono', 'audífonos'],
   tecnologia_smartwatches: ['smartwatch', 'smartwatches'],
   tecnologia_lentes: ['lentes inteligentes', 'lentes inteligentes'],
+  hogar_salas: ['sala o sofá', 'salas y sofás'],
   streaming: ['dispositivo de streaming', 'dispositivos de streaming'],
   televisiones: ['televisión', 'televisiones'],
   bicis: ['bici eléctrica', 'bicis eléctricas'],

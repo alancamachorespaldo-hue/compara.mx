@@ -1193,6 +1193,89 @@ export const CATEGORIAS = {
     file: 'bicicletas/bici-gravel/index.html', varName: 'GRAVEL',
   },
 
+  // ── Hogar ──────────────────────────────────────────────────────────────────
+  /* Sección nueva (30-nov-2026): muebles y equipo de casa. Salas es la primera; detrás vendrán
+     comedores, recámara, baño y cocina, cada una con su clave `hogar_<sub>` y su página
+     `hogar/<sub>/`. */
+  hogar_salas: {
+    titulo: 'Salas y sofás', file: 'hogar/salas/index.html', varName: 'productos',
+    descuentos: 'hogar/salas/descuentos.json',
+    /* Medido el 30-nov-2026 con los 59 catálogos del alta: la API los reparte en DOS dominios,
+       el sofá suelto (MLM-SOFAS_FUTONS_AND_ARMCHAIRS) y la sala completa de varias piezas
+       (MLM-LIVING_ROOM_KITS), con atributos distintos para lo mismo: el sofá dice
+       SEATERS_NUMBER/SOFA_FORMAT y la sala TOTAL_SEATERS_NUMBER/SOFA_TYPES. Por eso esos pares
+       van a la misma clave (el segundo del par gana si están los dos). Cobertura de los 53 con
+       precio: marca, color, estilo y armado 100 %, tapizado 91 %, formato ~60 %, medidas,
+       cuerpos y reclinable ~57 %. */
+    descubrir: {
+      terminos: [
+        'sala esquinera', 'sala en l', 'sofa cama', 'sala modular', 'sofa reclinable',
+        'sillon reclinable', 'sofa 3 plazas', 'love seat', 'sala moderna', 'futon',
+      ],
+      categoriasML: ['MLM429729'],
+      dominios: ['MLM-SOFAS_FUTONS_AND_ARMCHAIRS', 'MLM-LIVING_ROOM_KITS'],
+      mapa: {
+        SOFA_TYPES: 'formato',
+        SOFA_FORMAT: 'formato',
+        SEATERS_NUMBER: 'cuerpos',
+        TOTAL_SEATERS_NUMBER: 'cuerpos',
+        UPHOLSTERY_MATERIAL: 'tapizado',
+        SOFAS_STRUCTURE_MATERIAL: 'estructura',
+        STRUCTURE_MATERIALS: 'estructura',
+        IS_RECLINABLE: 'reclinable',
+        REQUIRES_ASSEMBLY: 'armado',
+        IS_SOFA_IN_A_BOX: 'enCaja',
+        STYLE: 'estilo',
+        COLOR: 'color',
+        MAIN_COLOR: 'color',
+        WIDTH: 'ancho',
+        DEPTH: 'profundidad',
+        HEIGHT: 'alto',
+        MAX_WEIGHT_SUPPORTED: 'pesoMax',
+        ACCESSORIES_INCLUDED: 'incluye',
+      },
+      tipos: {
+        formato: 'lista', cuerpos: 'numero', ancho: 'cm', profundidad: 'cm', alto: 'cm', pesoMax: 'numero',
+      },
+      // Fichas con «8800 cm» de profundidad o «4800 cm» de alto: dato de vendedor, se deja vacío.
+      rangos: { cuerpos: [1, 12], ancho: [30, 450], profundidad: [30, 300], alto: [30, 200], pesoMax: [60, 1500] },
+      valores: {
+        // Vocabulario del filtro «Formato» de la página. «Reclinable» también sale de IS_RECLINABLE.
+        formato: {
+          'sofa cama': 'Sofá cama', futon: 'Sofá cama',
+          'sofa esquinero': 'Esquinera / en L', esquinero: 'Esquinera / en L', 'sala esquinera': 'Esquinera / en L',
+          'en l': 'Esquinera / en L', 'esquinero modular': 'Esquinera / en L',
+          modular: 'Modular', 'sala modular': 'Modular',
+          reclinable: 'Reclinable',
+          rectangular: 'Recto', recto: 'Recto',
+        },
+        /* El tapizado viene en texto libre de vendedor («Oslo», «Dalton», «Premium», «Ljno»):
+           solo entra lo que se reconoce como material. Linato es una tela sintética con aspecto
+           de lino, no lino, así que va aparte. */
+        tapizado: {
+          lino: 'Lino', ljno: 'Lino', linato: 'Linato', boucle: 'Bouclé', chenille: 'Chenille',
+          chenilla: 'Chenille', terciopelo: 'Terciopelo', 'tela de pana': 'Pana', pana: 'Pana',
+          poliester: 'Poliéster', tela: 'Tela', suede: 'Gamuza', gamuza: 'Gamuza',
+          'piel sintetica': 'Piel sintética', vinipiel: 'Piel sintética', 'tacto piel': 'Piel sintética',
+          piel: 'Piel',
+        },
+        // Colores de vendedor («Personalizado - Izquierda», «A elegir», «Late») se quedan fuera.
+        color: {
+          gris: 'Gris', 'gris oscuro': 'Gris', 'gris claro': 'Gris', plateado: 'Gris', oxford: 'Gris',
+          negro: 'Negro', beige: 'Beige', marfil: 'Beige', crema: 'Beige', blanco: 'Blanco',
+          chocolate: 'Café', marron: 'Café', cafe: 'Café', azul: 'Azul', 'azul marino': 'Azul',
+          'azul oscuro': 'Azul', verde: 'Verde', esmeralda: 'Verde',
+        },
+        reclinable: { si: 'Sí', no: 'No' },
+        armado: { si: 'Sí', no: 'No' },
+        enCaja: { si: 'Sí', no: 'No' },
+      },
+      obligatorias: [],
+      recomendadas: ['formato', 'tapizado', 'cuerpos', 'ancho', 'profundidad', 'alto', 'reclinable'],
+      firma: ['formato', 'tapizado', 'color'],
+    },
+  },
+
   // ── Celulares (familias + variantes) ───────────────────────────────────────
   /* ANDROID NO TIENE `descubrir`, Y NO ES UN OLVIDO (27-nov-2026). En esta página la variante no
      es la capacidad sola, es (capacidad, RAM) —`{id:'android-samsung-a16-5g-128gb-4gb',
