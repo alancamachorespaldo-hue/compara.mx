@@ -526,6 +526,10 @@ en el JSON; `aplicar-nuevos.mjs` publica esos con la característica vacía —l
 hacen con las fichas incompletas— y lo dice en el resumen. `forzar` **solo** se salta las
 obligatorias: sin enlace, sin ID, sin familia o sin precio no se publica nunca.
 
+**Ver y arreglar lo que le falta una característica (30-nov-2026).** La columna «Características» de la bandeja llevaba escritas a mano cuatro claves de suplementos, así que en laptops o televisiones decía «—» aunque la ficha viniera llena, y nunca decía qué falta. Ahora sale de las `especs` de la propia categoría y pinta en rojo **«⚠ falta porciones»**, y la barra tiene el chip **«⚠ Falta característica N»** (el filtro existía solo dentro del desplegable, que es donde no se ve). En la pestaña Características, debajo de cada obligatoria vacía, `banPistas()` cita las frases de la ficha de ML donde aparece esa palabra —atributos crudos, bullets y descripción— para no tener que abrir la publicación: el Kion de omega 3 no trae el atributo «Cantidad de porciones», pero su descripción dice «SOFTGELS … MINI: 30 porciones». Cubre el 46% de los huecos. **Solo cita, no rellena**: se probó extraer el número pegado a la palabra y acertaba a medias («Peso de la porción: 1.2 g» → 1.2), y un botón que mete el dato equivocado de un clic es peor que teclearlo. Lo que se escribe a mano ahí vale como válido y desbloquea la publicación sin forzar nada.
+
+**Un producto no publicado no se va de la bandeja.** `aplicar-nuevos.mjs` pone `estado:'publicado'` solo en el que publicó, y `generar-centro.js` manda al Centro únicamente los pendientes (los publicados pasan a contarse en el chip «✓ N ya en publicados»). Así que lo que se quedó fuera por una característica sigue ahí, en «Nuevos sin publicar», hasta que se complete o se elimine a mano.
+
 **Eliminar es en dos pasos, sin `confirm()`**: el artifact corre en un iframe de caja de arena,
 donde `confirm()` no abre nada y devuelve `false` — por eso el botón Eliminar no hacía nada
 (26-nov-2026). Ahora el primer clic lo pone en «¿Seguro?» y el segundo lo quita de la bandeja.

@@ -1172,6 +1172,39 @@ function banFaltan(p){
   var ob=(BAN&&BAN[p.cat]&&BAN[p.cat].obligatorias)||[], v=banVista(p).especs;
   return ob.filter(function(k){return v[k]===undefined||v[k]===null||String(v[k]).trim()===''});
 }
+/* Dónde buscar una característica obligatoria que la API no mapeó. NO la rellena sola: deducir
+   un dato del texto del vendedor es justo lo que este sitio no hace. Lo que hace es enseñar las
+   frases de la ficha de ML donde aparece esa palabra —en los atributos crudos y en la
+   descripción— y ofrecer el número con un clic, para no tener que abrir la publicación y leerla
+   entera (30-nov-2026, Alan). Casi siempre está: el Kion de omega 3 no trae «Cantidad de
+   porciones» como atributo, pero su descripción dice «SOFTGELS … MINI: 30 porciones». */
+function banPistas(p,clave){
+  var sinAc=function(t){return String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()};
+  // De `capacidadTotal` salen «capacidad» y «total»; el plural se recorta para que
+  // «porciones» encuentre «porción» y «porcion».
+  var pal=sinAc(String(clave).replace(/([a-z0-9])([A-Z])/g,'$1 $2')).split(/[^a-z0-9]+/)
+    .filter(function(w){return w.length>=3}).map(function(w){return w.replace(/e?s$/,'')});
+  if(!pal.length)return [];
+  var casa=function(t){var n=sinAc(t);return pal.some(function(w){return n.indexOf(w)>=0})};
+  /* Solo la CITA, nunca el valor ya extraído. Se probó sacar el número pegado a la palabra y
+     acertaba a medias: en «30 porciones» sí, pero en «Peso de la porción: 1.2 g» daba 1.2 y en
+     «por cada porción de 3 cápsulas» daba 3. Un botón que mete el dato equivocado de un clic es
+     peor que teclearlo, y el sitio no deduce características del texto del vendedor. */
+  var out=[], visto={};
+  var mete=function(de,txt){
+    var t=String(txt).trim(); if(!t||t.length>220||visto[t])return;
+    visto[t]=true; out.push({de:de,txt:t});
+  };
+  Object.keys(p.atributos||{}).forEach(function(k){
+    if(casa(k))mete('atributo de ML',k+': '+p.atributos[k]);
+  });
+  (p.caracteristicas||[]).forEach(function(t){ if(casa(t))mete('ficha',t) });
+  // La descripción se parte en frases; ahí es donde suele estar lo que el atributo no trae.
+  String(p.descripcion||'').split(/[\r\n]+|(?:\.\s+)/).forEach(function(t){
+    if(casa(t))mete('descripción',t);
+  });
+  return out.slice(0,4);
+}
 /** Las comprobaciones del paso «Completar y validar», las mismas que repite aplicar-nuevos.mjs. */
 function banValida(p){
   var v=banVista(p), falta=banFaltan(p), r=[];
@@ -1236,8 +1269,19 @@ function pintarBandeja(){
   var vis=lista.slice(0,pTope);
   el('pRows').innerHTML=vis.length?vis.map(function(p,idx){
     var v=banVista(p), e=v.especs;
-    var carac=[e.contenidoGramos?e.contenidoGramos+' g':'',e.sabor||'',e.porciones?e.porciones+' porciones':'',e.tipoProteina||'']
-      .filter(function(x){return x}).slice(0,3).join(' · ');
+    /* La columna llevaba escritas a mano cuatro claves de suplementos (`contenidoGramos`,
+       `sabor`, `porciones`, `tipoProteina`), así que en laptops, freidoras o televisiones
+       decía «—» aunque la ficha viniera llena, y NUNCA decía qué falta. Ahora sale de la
+       propia categoría: primero lo que tiene, y en rojo lo obligatorio que no tiene —que es
+       lo único que impide publicarlo— (30-nov-2026, Alan). */
+    var falta=banFaltan(p);
+    var tiene=Object.keys(e).filter(function(k){
+      return e[k]!==undefined&&e[k]!==null&&String(e[k]).trim()!==''});
+    var carac=tiene.slice(0,3).map(function(k){
+      return esc(String(e[k]))+' <span style="color:var(--faint)">'+esc(k.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase())+'</span>'}).join(' · ');
+    if(tiene.length>3)carac+=' <span class="sm">+'+(tiene.length-3)+'</span>';
+    if(falta.length)carac=(carac?carac+'<br>':'')+
+      '<span style="color:var(--bad);font-weight:600">⚠ falta '+esc(falta.join(', '))+'</span>';
     var kk=p.cat+'|'+p.id;
     return '<tr data-b="'+esc(kk)+'"'+(BSEL&&BSEL.id===p.id?' class="sel"':'')+'>'+
       '<td class="sm" style="text-align:right;color:var(--faint);font-variant-numeric:tabular-nums">'+(idx+1)+'</td>'+
@@ -1245,7 +1289,7 @@ function pintarBandeja(){
       '<td><div class="cel">'+(banImg(p)?'<img class="thumb" src="'+esc(banImg(p))+'" alt="" loading="lazy">':'<span class="thumb ph">▢</span>')+
         '<span><span class="nm" style="max-width:none">'+esc(p.nombre)+'</span>'+
         '<span class="sm">'+esc(p.marca||'sin marca')+' · <code>'+esc(p.id)+'</code></span></span></div></td>'+
-      '<td class="sm">'+esc(carac||'—')+'</td>'+
+      '<td class="sm">'+(carac||'—')+'</td>'+
       '<td>'+banChip(p)+(p.seVende?' '+banVende(p):'')+
         (v.linkML?' <span class="chip ok" title="Ya tiene enlace de afiliado">✓ enlace</span>':'')+
         (v.afiliadoEstado?'<div class="sm" style="margin-top:3px" title="Revisado en el generador de afiliados de Mercado Libre">'+
@@ -1312,6 +1356,9 @@ function banBarra(){
     (hay.comprobados?tab('nuevos-comprobados','✓ Comprobados',hay.comprobados,'ok'):'')+
     tab('nuevos-sin-enlace','Falta enlace',hay.enlace,'warn')+
     (hay.conEnlace?tab('nuevos-con-enlace','✓ Con enlace',hay.conEnlace,'ok'):'')+
+    /* El filtro existía en el desplegable y en ningún chip, así que la cola que de verdad
+       frena la publicación era la única invisible (30-nov-2026, Alan). */
+    (hay.validar?tab('nuevos-sin-validar','⚠ Falta característica',hay.validar,'warn'):'')+
     (hay.afilEnlace?tab('nuevos-afil-enlace','✓ Afiliado',hay.afilEnlace,'ok'):'')+
     (hay.afilProblema?tab('nuevos-afil-problema','⚠ Problemas afiliación',hay.afilProblema,'warn'):'')+
     (enCola?'<span class="chip ok">'+fmt(selPub)+' a publicar'+(selElim?' · '+fmt(selElim)+' a quitar':'')+' · '+cambiosSel.length+(cambiosSel.length===1?' categoría':' categorías')+'</span> '+
@@ -1434,9 +1481,22 @@ function banDetalle(p){
     '<div class="why"><b>De dónde sale cada dato</b>Lo que tiene valor lo trajo la API de Mercado Libre. Las <b>obligatorias</b> vacías impiden publicar. Las que dicen <b>la API no la da</b> —la proteína por porción, sobre todo: Mercado Libre la manda en texto libre— no bloquean nada: se pueden llenar aquí o dejar vacías, y entonces el producto se publica con ese dato en blanco. Lo que no se hace nunca es deducirlas del nombre comercial.</div>'+
     '<div class="grid2">'+claves.map(function(k){
       var valor=v.especs[k], vacio=(valor===undefined||valor===null||String(valor).trim()==='');
+      var pistas=(vacio?banPistas(p,k):[]);
       return '<label class="f">'+esc(k.replace(/_/g,' '))+
         (vacio?(ob.indexOf(k)>=0?' <span class="chip bad">obligatoria</span>':' <span class="chip warn">la API no la da</span>'):' <span class="chip ok">API</span>')+
-        '<input class="inp" data-bes="'+esc(k)+'" value="'+esc(vacio?'':String(valor))+'"></label>';
+        '<input class="inp" data-bes="'+esc(k)+'" value="'+esc(vacio?'':String(valor))+'">'+
+        (vacio&&ob.indexOf(k)>=0
+          ? '<span class="sm" style="font-weight:400;display:block;margin-top:3px">'+
+            (pistas.length
+              ? '<b style="font-weight:600">Dónde lo dice la ficha de ML:</b><br>'+
+                pistas.map(function(z){
+                  return '«'+esc(z.txt)+'» <i style="color:var(--faint);font-style:normal">('+esc(z.de)+')</i>'
+                }).join('<br>')+
+                '<br><i style="color:var(--faint);font-style:normal">Escríbelo arriba: el número no se copia solo a propósito, en estas frases acierta a medias.</i>'
+              : 'La ficha de ML no lo menciona por ninguna parte. Ábrela con <b>Ficha de catálogo ↗</b> y búscalo en las fotos de la etiqueta.')+
+            '</span>'
+          : '')+
+        '</label>';
     }).join('')+'</div>'+
     '<div class="row"><button class="btn pri" id="ban_ok" type="button">Guardar cambios</button></div>'+
     ((p.caracteristicas||[]).length?'<div class="why"><b>Lo que presume la ficha (por verificar)</b>'+
