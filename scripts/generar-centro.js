@@ -30,6 +30,7 @@ const disp = leer('scripts/disponibilidad-report.json', {});
 const sug = leer('scripts/ml-sugerencias.json', {});
 const linkRep = leer('scripts/precios-link-report.json', {});
 const especsRep = leer('scripts/especs-report.json', {});
+const redesRep = leer('scripts/redes-report.json', null);
 const bandejaRaw = leer('scripts/bandeja-nuevos.json', { categorias: {} });
 const historialRaw = leer('scripts/busquedas-catalogo.json', { busquedas: [] });
 
@@ -428,6 +429,17 @@ const salida = {
     seVenden: bandejaCats.reduce((n, c) => n + c.seVenden, 0),
     historial: (historialRaw.busquedas || []).slice(0, 20),
   },
+  // Lo que salió en redes la última vez que corrió publicar-redes.yml. El Centro lo
+  // usa para marcar como publicadas las fichas que el workflow sacó: el workflow no
+  // puede escribir en la base del artifact, así que el reporte es el acuse de recibo.
+  redes: redesRep ? {
+    generado: redesRep.generado || null,
+    aplicado: !!redesRep.aplicado,
+    publicadas: (redesRep.publicadas || []).slice(0, 300),
+    fallidas: (redesRep.fallidas || []).slice(0, 100),
+    rechazadas: (redesRep.rechazadas || []).slice(0, 100),
+    ids: redesRep.ids || [],
+  } : null,
   categoriasSinRegistrar: sinRegistrar,
   categorias,
   colas,

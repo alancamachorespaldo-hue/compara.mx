@@ -1,0 +1,108 @@
+name: 📣 Publicar en redes (Facebook e Instagram)
+
+# Recibe en `publicaciones` el JSON del botón «Copiar para publicar» de la
+# sección Redes sociales del Centro de Control y publica en la página de
+# Facebook y en la cuenta de Instagram.
+#
+# Corre aquí y no en el Centro porque el token de la página no puede vivir en
+# un artifact: cualquiera que abriera la página lo tendría. Ver la cabecera de
+# scripts/publicar-redes.mjs.
+#
+# Secrets: META_ACCESS_TOKEN (token de página, larga duración), META_PAGE_ID y
+# META_IG_USER_ID (la cuenta de Instagram profesional ligada a esa página).
+
+on:
+  workflow_dispatch:
+    inputs:
+      publicaciones:
+        description: 'JSON del botón «Copiar para publicar» del Centro'
+        required: true
+      aplicar:
+        description: 'Publicar de verdad (sin esto solo valida y enseña lo que saldría)'
+        type: boolean
+        default: false
+      red:
+        description: 'Limitar a una red (vacío = las que diga cada publicación)'
+        type: choice
+        options: ['', 'facebook', 'instagram']
+        default: ''
+
+concurrency: datos-comparalo
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Lo pegado viaja por variable de entorno, nunca interpolado en el shell.
+      - name: Guardar el JSON
+        env:
+          PUBS: ${{ inputs.publicaciones }}
+        run: |
+          printf '%s' "$PUBS" > /tmp/publicaciones.json
+          node -e "const j=require('/tmp/publicaciones.json');const l=Array.isArray(j)?j:(j.publicaciones||[]);console.log('Publicaciones en el JSON: '+l.length)"
+
+      - name: Publicar
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          GUARDAR_REPORTE: '1'
+        run: |
+          node scripts/publicar-redes.mjs /tmp/publicaciones.json \
+            ${{ inputs.aplicar && '--aplicar' || '' }} \
+            ${{ inputs.red != '' && format('--red={0}', inputs.red) || '' }}
+
+      - name: Resumen
+        if: always()
+        run: |
+          node -e "
+          const fs=require('fs');
+          if(!fs.existsSync('scripts/redes-report.json')){console.log('Sin reporte.');process.exit(0)}
+          const r=JSON.parse(fs.readFileSync('scripts/redes-report.json','utf8'));
+          const L=[];
+          L.push('## Redes sociales');
+          L.push('');
+          L.push(r.aplicado?'Publicación real.':'Solo revisión: **nada se publicó**.');
+          L.push('');
+          L.push('| | Cuántas |');
+          L.push('|---|---|');
+          L.push('| Publicadas | '+r.publicadas.length+' |');
+          L.push('| Rechazadas antes de mandar | '+r.rechazadas.length+' |');
+          L.push('| Con error de Meta | '+r.fallidas.length+' |');
+          if(r.publicadas.length){L.push('');L.push('### Salieron');r.publicadas.forEach(p=>L.push('- '+p.red+' · '+(p.url||p.postId||'ok')))}
+          if(r.rechazadas.length){L.push('');L.push('### No pasaron la revisión');r.rechazadas.forEach(p=>L.push('- '+(p.id||'(sin id)')+': '+p.motivos.join(' · ')))}
+          if(r.fallidas.length){L.push('');L.push('### Error de Meta');r.fallidas.forEach(p=>L.push('- '+(p.id||'(sin id)')+' → '+p.red+': '+p.motivo))}
+          console.log(L.join('\n'));
+          " >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Regenerar el Centro
+        if: always()
+        run: node scripts/generar-centro.js
+
+      - name: Validar los datos antes de commitear
+        if: always()
+        run: node scripts/validar-datos.js
+
+      - name: Commitear el reporte
+        if: always()
+        run: |
+          if git diff --quiet -- scripts/redes-report.json scripts/centro-datos.json; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add scripts/redes-report.json scripts/centro-datos.json
+          git commit -m "chore(redes): reporte de publicación $(date -u +%Y-%m-%d)"
+          git fetch origin main
+          git rebase origin/main || { git rebase --abort; exit 1; }
+          git push origin HEAD:main

@@ -338,6 +338,26 @@ button.kpi.an-k[aria-pressed="true"]{border-color:var(--ac);box-shadow:inset 0 0
   .top{top:calc(env(safe-area-inset-top,0px) + 50px)}
   .nm{max-width:200px}
 }
+/* captura rápida de tareas y KPIs de la semana */
+.pl-rapido{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.pl-rapido .inp{flex:1;min-width:0;font-size:14.5px;padding:10px 12px}
+#plRapPrev{min-height:18px;margin:-4px 0 10px}
+/* redes sociales */
+.r-form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+.r-txts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.r-txts textarea{font:inherit;line-height:1.45;resize:vertical}
+.r-prods{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));max-height:230px;overflow:auto;padding:2px}
+.r-prod{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;gap:2px 9px;align-items:center;
+  text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 9px;cursor:pointer;font:inherit;color:var(--fg)}
+.r-prod:hover{border-color:var(--ac)}
+.r-prod.on{border-color:var(--ac);background:var(--ac-soft)}
+.r-prod img,.r-prod .r-ph{grid-row:1/3;width:40px;height:40px;border-radius:8px;object-fit:contain;background:var(--surface2);display:block}
+.r-prod .r-pn{font-weight:600;font-size:12.5px;line-height:1.3}
+.r-prod .sm{font-size:11.5px}
+.r-prev img{max-width:150px;max-height:150px;border-radius:10px;border:1px solid var(--line);background:var(--surface2)}
+.r-fila{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px}
+.r-pick{border:1px dashed var(--line);border-radius:12px;padding:10px}
+@media(max-width:640px){.r-prods{max-height:260px}}
 </style>
 
 <div class="app">
@@ -697,15 +717,12 @@ var MODULOS=[
   {id:'guias',ico:'▸',nombre:'Guías Amazon',titulo:'Guías Amazon',sub:'Centro de Productos Amazon: inventario, ASIN, enlaces y paquetes de guía',grupo:'Crecimiento'},
   {id:'analitica',ico:'∿',nombre:'Analítica',titulo:'Analítica',sub:'Visitas, clics a tienda e impresiones en Google',grupo:'Crecimiento'},
   {id:'plan',ico:'◎',nombre:'Planificador',titulo:'Planificador',sub:'Tareas de la semana, objetivos y avances, guardados en tu cuenta',grupo:'Crecimiento'},
-  {id:'redes',ico:'◉',nombre:'Redes sociales',titulo:'Redes sociales',sub:'Preparar publicaciones con UTM',grupo:'Crecimiento',pendiente:true}
+  {id:'redes',ico:'◉',nombre:'Redes sociales',titulo:'Redes sociales',sub:'Arma la publicación, guárdala y publícala en Facebook e Instagram',grupo:'Crecimiento'}
 ];
-var PENDIENTES={
-  redes:{
-    que:'Elegir productos, traer su información y preparar el texto, el link y los parámetros UTM para Facebook, Instagram, TikTok, Reddit y YouTube Shorts. Sin publicar automáticamente.',
-    hoy:'Los datos que necesita ya están aquí: nombre, precio, imagen y link de afiliado de los 1,524 productos.',
-    falta:['Definir la plantilla de texto por red: qué largo, qué tono, si lleva precio (ojo: el precio cambia y el de Amazon no se puede escribir a mano por política de afiliados).','Definir el esquema de UTM: <code>utm_source</code> por red, <code>utm_medium=social</code>, y qué va en <code>utm_campaign</code>.','Nada más. Es el segundo módulo más barato de construir después del planificador.']
-  }
-};
+/* Nada pendiente por ahora: Redes sociales se construyó el 1-dic-2026. Se queda la
+   maquinaria porque es la forma de anunciar un módulo a medias sin fingir que existe. */
+var PENDIENTES={};
+
 
 function pintarNav(){
   var html='',grupo='';
@@ -736,6 +753,7 @@ function ir(id){
   if(id==='nueva')pintarNueva();
   if(id==='captura')pintarCaptura();
   if(id==='plan')pintarPlan();
+  if(id==='redes')pintarRedes();
   if(id==='guias')pintarGuias();
   if(id==='analitica')pintarAnalitica();
   if(PENDIENTES[id])pintarPendiente(id);
@@ -4232,6 +4250,14 @@ function iniciarPlan(){
     db.collection('kpis').onSnapshot(function(s2){
       AKPI=s2.docs.map(function(d2){var o=pCopia(d2.data());o.id=d2.id;return o});
       if(VIEW==='analitica'&&AP&&AF)anPintarDash();
+      if(VIEW==='plan')pRefrescar();   // los KPI de la semana llevan su meta al lado
+    },function(){});
+    // Lo preparado para Facebook e Instagram. Publicar es cosa del workflow; esto es el borrador.
+    db.collection('publicaciones').onSnapshot(function(s2){
+      RPUB=s2.docs.map(function(d2){var o=pCopia(d2.data());o.id=d2.id;return o});
+      rMarcarPublicadas();
+      if(VIEW==='redes')rRefrescar(); else rBadge();
+      if(VIEW==='plan')pRefrescar();
     },function(){});
     // Analítica al día sin republicar: la tarea programada «Centro · analítica al día» sube cada
     // mañana analitica.json partido en trozos (scripts/analitica-db.js). Se usa si es más nuevo
@@ -4490,6 +4516,7 @@ function pRefrescar(){
   el('plObj').innerHTML=pObjetivosHTML();
   el('plSug').innerHTML=pSugerenciasHTML();
   var ps=el('plSemana'); if(ps&&!ps.contains(document.activeElement))ps.innerHTML=pSemanaHTML();
+  var pk=el('plKpiSem'); if(pk&&!pk.contains(document.activeElement))pk.innerHTML=pKpiSemHTML();
   el('plKpis').innerHTML=[
     kpi({lab:'Vencidas',val:fmt(pVencidas().length),fine:'ya pasó su fecha',tono:pVencidas().length?'bad':'ok'}),
     kpi({lab:'Para hoy',val:fmt(pHoy().length),fine:'con fecha de hoy',tono:pHoy().length?'warn':''}),
@@ -4526,8 +4553,14 @@ function pintarPlan(){
     v.innerHTML=
     '<div class="sec" id="plAviso" hidden></div>'+
     '<div class="sec" id="plSemana"></div>'+
+    '<div class="sec" id="plKpiSem"></div>'+
     '<div class="sec"><div class="kpis" id="plKpis"></div></div>'+
-    '<div class="sec"><div class="card" id="plFormCard"><div class="hd"><h3>Nueva tarea</h3><span class="note">el tipo de trabajo la suma a los objetivos de su semana</span></div><div class="bd">'+
+    '<div class="sec"><div class="card" id="plFormCard"><div class="hd"><h3>Nueva tarea</h3><span class="note">escríbela de corrido arriba, o llena los campos</span></div><div class="bd">'+
+      '<div class="pl-rapido">'+
+        '<input class="inp" id="plRapido" placeholder="Escríbelo como lo dirías: «hoy subir la categoría de comedores», «3 guías de Amazon el viernes»" autocomplete="off">'+
+        '<button class="btn pri" id="plRapAdd" type="button">Agregar</button>'+
+      '</div>'+
+      '<div class="sm" id="plRapPrev"></div>'+
       '<div class="pl-form">'+
         '<label class="f tit">Qué hay que hacer<input class="inp" id="plTit" placeholder="p. ej. Crear la categoría de colágeno"></label>'+
         '<label class="f">Tipo de trabajo<select class="inp" id="plTipo"><option value="">Sin tipo</option>'+PTIPOS.map(function(x){return '<option value="'+x[0]+'">'+esc(x[1])+'</option>'}).join('')+'</select></label>'+
@@ -4595,6 +4628,26 @@ function pEnganchesPlan(){
   };
   el('plAdd').addEventListener('click',alta);
   el('plTit').addEventListener('keydown',function(e){if(e.key==='Enter')alta()});
+  /* la captura de corrido: lo escrito rellena el formulario y Enter la agrega */
+  var rap=el('plRapido');
+  rap.addEventListener('input',pRapidoAplicar);
+  rap.addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;
+    if(!pRapidoAplicar())return;
+    alta(); rap.value=''; el('plRapPrev').innerHTML=''; rap.focus();
+  });
+  el('plRapAdd').addEventListener('click',function(){
+    if(!rap.value.trim()){toast('Escribe la tarea');return}
+    pRapidoAplicar(); alta(); rap.value=''; el('plRapPrev').innerHTML=''; rap.focus();
+  });
+  /* metas de los KPIs de la semana, en la misma colección que usa Analítica */
+  var kb=el('plKpiSem');
+  kb.addEventListener('change',function(e){
+    var i=e.target.closest('[data-pkpi]'); if(!i)return;
+    var cur=pLunesDe(hoyISO()), l=pSem||cur;
+    i.blur(); pGuardarMetaKpi(i.getAttribute('data-pkpi'),l,masDias(l,6),Math.round(Number(i.value)));
+  });
+  kb.addEventListener('click',function(e){ if(e.target.closest('[data-pkir]'))ir('analitica') });
   el('plTabs').addEventListener('click',function(e){
     var b=e.target.closest('[data-f]'); if(!b)return; pFiltro=b.getAttribute('data-f'); pTabs(); pRefrescar();
   });
@@ -4759,6 +4812,717 @@ function pEditor(id){
   el('ed_no').addEventListener('click',pRefrescar);
 }
 
+/* ── KPIs de la semana ──────────────────────────────────────────────────────
+   Los objetivos de arriba miden lo que HAGO esta semana (categorías, guías,
+   altas). Esto, debajo, mide lo que PASA: usuarios, clics a tienda, Google y
+   publicaciones en redes, de la MISMA semana que esté elegida arriba, para que
+   el trabajo y el resultado se lean de un tirón y no en dos secciones distintas.
+
+   De dónde salen: del mismo `analitica.json` que lee la sección Analítica (GA4 y
+   Search Console, una corrida cada 6 horas). Aquí no se pide nada a ninguna API.
+   Las cifras de usuarios son las exactas de GA4 cuando el periodo tiene cifra
+   propia, y eso lo decide `anTotales`, no este bloque.
+
+   El cambio contra la semana pasada compara los MISMOS DÍAS TRANSCURRIDOS: el
+   miércoles, tres días contra tres días. Comparar media semana contra una
+   completa diría «caímos 60%» cada lunes. */
+var P_KPIS=[
+  ['usuarios','Usuarios','ga4',true],
+  ['clics','Clics a tienda','ga4',true],
+  ['vistas','Páginas vistas','ga4',true],
+  ['impresiones','Impresiones en Google','gsc',false],
+  ['clicsBusqueda','Clics desde Google','gsc',false],
+  ['publicaciones','Publicaciones en redes','redes',false]
+];
+/* la meta guardada en la colección `kpis` para esta semana y esta métrica, sin filtros
+   (es la misma colección de la sección Analítica: una meta puesta aquí se ve allá) */
+function pMetaDe(k,l){
+  return AKPI.filter(function(o){
+    return o.metrica===k&&(o.periodo||'semana')==='semana'&&o.desde===l&&
+      !Object.keys(o.filtros||{}).filter(function(x){return (o.filtros[x]||[]).length}).length;
+  })[0]||null;
+}
+function pGuardarMetaKpi(k,l,fin,n){
+  if(!PDB){toast('Las metas necesitan el almacenamiento de tu cuenta');return}
+  var ya=pMetaDe(k,l);
+  if(!(n>0)){
+    if(ya)PDB.collection('kpis').doc(ya.id).delete().then(function(){toast('Meta quitada')},function(){});
+    return;
+  }
+  var id=ya?ya.id:'k-'+Date.now().toString(36);
+  PDB.collection('kpis').doc(id).set({metrica:k,periodo:'semana',desde:l,hasta:fin,filtros:{},
+    meta:Math.round(n),nombre:'',creado:(ya&&ya.creado)||new Date().toISOString()})
+    .then(function(){toast('Meta de la semana: '+Math.round(n)+' '+(AN_MET_NOM[k]||k))},function(){toast('No se pudo guardar la meta')});
+}
+function pKpiSemHTML(){
+  var cur=pLunesDe(hoyISO()), l=pSem||cur, fin=masDias(l,6);
+  var pubs=rSemana(l,fin).length;
+  var cab=function(cuerpo,nota){
+    return '<div class="card"><div class="hd"><h3>KPIs de la semana</h3>'+
+      '<span class="note">'+(nota||'lo que pasó en el sitio, de la misma semana de arriba')+'</span>'+
+      '<button class="btn sm" type="button" data-pkir="1" style="margin-left:auto">Ver en Analítica</button></div>'+
+      '<div class="bd stack">'+cuerpo+'</div></div>';
+  };
+  if(!AN)return cab('<div class="empty" style="padding:10px">Los números de GA4 y de Google todavía no han cargado. Si nunca cargan, el <code>analitica.json</code> no está publicado al lado del Centro.</div>');
+  if(!AP)AP=anPrep();
+  var G=AP&&l<=AP.hasta, t=null, tp=null, trans=0;
+  if(G){
+    var fin2=fin<AP.hasta?fin:AP.hasta;
+    trans=anDiasEntre(l,fin2);
+    t=anTotales({desde:l,hasta:fin2},{});
+    var pl=masDias(l,-7);
+    if(pl>=AP.desde)tp=anTotales({desde:pl,hasta:masDias(pl,trans-1)},{});
+  }
+  var sem=function(f){return (AN.gsc&&AN.gsc.semanas||[]).filter(function(s){return s.semana===f})[0]||null};
+  var gs=sem(l), gp=sem(masDias(l,-7));
+  var val=function(k){
+    if(k==='publicaciones')return pubs;
+    if(k==='impresiones')return gs?gs.impresiones:null;
+    if(k==='clicsBusqueda')return gs?gs.clics:null;
+    return t?t[k]:null;
+  };
+  var prev=function(k){
+    if(k==='publicaciones')return rSemana(masDias(l,-7),masDias(l,-1)).length;
+    if(k==='impresiones')return gp?gp.impresiones:null;
+    if(k==='clicsBusqueda')return gp?gp.clics:null;
+    return tp?tp[k]:null;
+  };
+  var futuro=l>hoyISO();
+  var cards=P_KPIS.map(function(x){
+    var k=x[0], v=val(k), p=prev(k), m=x[3]?pMetaDe(k,l):null;
+    var meta=m?Number(m.meta)||0:0, pc=meta&&typeof v==='number'?Math.min(100,Math.round(v/meta*100)):0;
+    var proy=(meta&&trans&&typeof v==='number'&&l<=hoyISO()&&fin>=hoyISO())?Math.round(v/trans*7):null;
+    var est=!meta?null:(v>=meta?['ok','Cumplida']:(fin<hoyISO()?['bad','No se cumplió · '+pc+'%']
+      :(proy>=meta?['ok','En ritmo']:(proy>=meta*0.8?['warn','Cerca']:['bad','Atrasada']))));
+    /* Search Console entrega la semana entera, no día contra día: mientras la semana
+       va en curso su cifra es parcial y compararla con una semana cerrada diría
+       siempre que caemos. Ahí se enseña la referencia sin flecha. */
+    var abierta=fin>=hoyISO(), gscAbierta=abierta&&x[2]!=='ga4';   // GSC y redes se cuentan por semana entera, no por dia
+    var pie=futuro?'Semana por empezar.'
+      :(x[2]==='gsc'&&typeof v!=='number'?'Search Console cierra con unos 3 días de retraso: esta semana aparece después.'+(typeof p==='number'?' La semana pasada: '+anNum(p)+'.':'')
+      :(typeof p!=='number'?'Sin semana anterior con la que comparar.'
+      :(gscAbierta?'La semana pasada, completa: '+anNum(p)+'.'
+      :'Los mismos '+trans+(trans===1?' día':' días')+' de la semana pasada: '+anNum(p))));
+    return '<div class="pl-obj">'+
+      '<div class="row" style="gap:6px"><b>'+esc(x[1])+'</b>'+
+        (est?'<span class="chip '+est[0]+'" style="margin-left:auto">'+esc(est[1])+'</span>':
+          (x[2]==='gsc'?'<span class="chip mute" style="margin-left:auto" title="Search Console cierra con unos 3 días de retraso">Google</span>':''))+'</div>'+
+      '<div><span class="big tnum">'+(futuro?'—':anNum(v))+'</span> '+
+        '<span class="sm">'+(meta?'de '+anNum(meta)+' · '+pc+'%':(x[2]==='redes'?'publicadas':'esta semana'))+'</span> '+
+        (futuro||gscAbierta?'':anDelta(typeof v==='number'?v:null,typeof p==='number'?p:null))+'</div>'+
+      (meta?'<div class="pl-bar"><i style="width:'+pc+'%"></i></div>':'')+
+      '<div class="sm">'+pie+'</div>'+
+      (x[3]?'<div class="row" style="gap:6px"><label class="sm" style="display:flex;align-items:center;gap:5px">Meta '+
+        '<input class="inp" type="number" min="0" step="1" style="width:84px;padding:4px 7px" data-pkpi="'+k+'" value="'+(meta||'')+'"></label>'+
+        (meta?'<span class="sm">al ritmo de hoy: '+anNum(proy!=null?proy:v)+'</span>':'')+'</div>':'')+
+    '</div>';
+  }).join('');
+  var sello=AN.generado?(function(){try{return new Date(AN.generado).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return fecha(AN.generado)}})():'—';
+  return cab('<div class="pl-objs">'+cards+'</div>'+
+    '<p class="sm" style="margin:0">Números al <b>'+esc(sello)+'</b>'+(anDeDonde==='base'?' (de tu cuenta)':'')+
+    '. GA4 y Search Console se consultan cada 6 horas en GitHub; Search Console cierra con unos 3 días de retraso, así que sus cifras de los últimos días suben después. '+
+    'Una meta que pongas aquí es la misma que ves en Analítica, con su curva de avance.</p>',
+    (G?'':'la semana elegida está fuera de los 90 días del tablero'));
+}
+
+/* ── escribir la tarea como se dice ───────────────────────────────────────────
+   «hoy subir nueva categoría de comedores» tiene dentro todo lo que el formulario
+   pide en seis campos: la fecha, el tipo de trabajo, la cantidad y la categoría.
+   Esto lo lee del texto y RELLENA EL FORMULARIO de abajo en vez de guardar a
+   ciegas: así se ve qué entendió y se corrige antes de agregar. Lo que no
+   reconoce lo deja en blanco; nunca adivina un tipo que no esté en el texto. */
+var P_DIAS=['lunes','martes','miercoles','jueves','viernes','sabado','domingo'];
+var P_MESES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function pSinAcentos(s){return String(s||'').toLowerCase()
+  .replace(/[áà]/g,'a').replace(/[éè]/g,'e').replace(/[íì]/g,'i').replace(/[óò]/g,'o').replace(/[úù]/g,'u').replace(/ñ/g,'n')}
+function pEntender(txt){
+  /* El texto se lee SOBRE UNA COPIA SIN ACENTOS DE LA MISMA LARGURA, y lo que se
+     reconoce como fecha se tacha POR POSICIÓN, no borrando trozos a ojo: así el
+     título sale del original tal como se escribió (con sus acentos y mayúsculas)
+     y nunca se queda vacío porque una expresión se comió de más. */
+  var orig=String(txt||''); try{orig=orig.normalize('NFC')}catch(e){}
+  var t=pSinAcentos(orig), tachado=[], hoy=hoyISO();
+  var r={titulo:'',vence:'',tipo:'',cantidad:1,prioridad:'media',cat:''};
+  var quita=function(re){
+    var m=re.exec(t); if(!m)return null;
+    tachado.push([m.index,m.index+m[0].length]);
+    /* se tacha con espacios para que la siguiente búsqueda no lo vuelva a ver */
+    t=t.slice(0,m.index)+m[0].replace(/[\s\S]/g,' ')+t.slice(m.index+m[0].length);
+    return m;
+  };
+  var m;
+  if(quita(/\bpasado manana\b/)) r.vence=masDias(hoy,2);
+  else if(quita(/\bmanana\b/)) r.vence=masDias(hoy,1);
+  else if(quita(/\bhoy\b/)) r.vence=hoy;
+  else if((m=quita(/\ben (\d{1,2}) (dias|semanas)\b/))) r.vence=masDias(hoy,Number(m[1])*(m[2]==='semanas'?7:1));
+  else if(quita(/\b(la )?(proxima|siguiente) semana\b/)) r.vence=masDias(pLunesDe(hoy),7);
+  else if(quita(/\b(este |el )?fin de semana\b/)) r.vence=masDias(pLunesDe(hoy),5);
+  else if((m=quita(/\b(este |el |el proximo |proximo )?(lunes|martes|miercoles|jueves|viernes|sabado|domingo)\b/))){
+    var q=P_DIAS.indexOf(m[2]), a=hoy.split('-');
+    var dw=(new Date(+a[0],+a[1]-1,+a[2]).getDay()+6)%7, d=(q-dw+7)%7;
+    if(d===0&&/proximo/.test(m[0]))d=7;
+    r.vence=masDias(hoy,d);
+  }
+  else if((m=quita(/\b(\d{1,2}) de (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\w*\b/))){
+    var mes=P_MESES3.indexOf(m[2])+1, y=Number(hoy.slice(0,4));
+    var iso=y+'-'+String(mes).padStart(2,'0')+'-'+String(Number(m[1])).padStart(2,'0');
+    r.vence=iso<hoy?(y+1)+iso.slice(4):iso;
+  }
+  else if((m=quita(/\b(\d{1,2})\/(\d{1,2})\b/))){
+    var iso2=hoy.slice(0,4)+'-'+String(Number(m[2])).padStart(2,'0')+'-'+String(Number(m[1])).padStart(2,'0');
+    r.vence=iso2<hoy?(Number(hoy.slice(0,4))+1)+iso2.slice(4):iso2;
+  }
+  else r.vence=hoy;   // sin fecha escrita es para hoy: esto es una lista de pendientes, no un archivo
+  /* lo demás se LEE del texto pero no se tacha: son palabras del título */
+  if(/\burgente\b|\bya mismo\b|\bcuanto antes\b/.test(t))r.prioridad='alta';
+  else if(/\bcuando pueda\b|\balgun dia\b|\bsin prisa\b/.test(t))r.prioridad='baja';
+  if((m=t.match(/\b(\d{1,3}) (guias?|categorias?|productos?|publicaciones?|posts?|paginas?|articulos?)\b/)))r.cantidad=Math.max(1,Number(m[1]));
+  var tiene=function(re){return re.test(t)};
+  if(tiene(/plantilla|diseno nuevo|cmx-list|listado nuevo/))r.tipo='plantilla';
+  else if(tiene(/guia/)&&tiene(/amazon/))r.tipo='guia_amz';
+  else if(tiene(/guia/)&&tiene(/mercado libre|\bml\b/))r.tipo='guia_ml';
+  else if(tiene(/categoria|apartado|seccion nueva/))r.tipo='categoria';
+  else if(tiene(/\balta\b|dar de alta|bandeja|\bproductos?\b/))r.tipo='productos';
+  else if(tiene(/\bseo\b|meta description|posicionar|texto editorial/))r.tipo='seo';
+  else if(tiene(/facebook|instagram|\bredes\b|\breel\b|tiktok|publicacion|\bpost\b/))r.tipo='redes';
+  else if(tiene(/arreglar|corregir|revisar|limpiar|\bbug\b|mantenimiento|actualizar/))r.tipo='mantenimiento';
+  else if(tiene(/guia/))r.tipo='guia_ml';
+  (D&&D.categorias||[]).forEach(function(c){
+    if(r.cat)return;
+    var n=pSinAcentos(c.titulo), k=pSinAcentos(c.clave).replace(/-/g,' ');
+    if(n.length>3&&t.indexOf(n)>=0)r.cat=c.clave;
+    else if(k.length>3&&t.indexOf(k)>=0)r.cat=c.clave;
+  });
+  /* el título: el original menos lo tachado, sin muletillas ni preposición colgando */
+  var tit='';
+  for(var i=0;i<orig.length;i++){
+    var dentro=false;
+    for(var j=0;j<tachado.length;j++)if(i>=tachado[j][0]&&i<tachado[j][1]){dentro=true;break}
+    if(!dentro)tit+=orig.charAt(i);
+  }
+  tit=tit.replace(/\s+/g,' ').trim()
+    .replace(/^(hay que|tengo que|debo|necesito|quiero|voy a|me toca)\s+/i,'')
+    .replace(/\s+(el|la|los|las|de|para|en)$/i,'')
+    .replace(/\s+/g,' ').trim();
+  if(!tit)tit=String(orig).replace(/\s+/g,' ').trim();
+  r.titulo=tit.charAt(0).toUpperCase()+tit.slice(1);
+  return r;
+}
+/* lo entendido va al formulario de abajo, que es el que manda */
+function pRapidoAplicar(){
+  var txt=el('plRapido').value;
+  var prev=el('plRapPrev');
+  if(!txt.trim()){prev.innerHTML='';return null}
+  var r=pEntender(txt);
+  el('plTit').value=r.titulo;
+  el('plFecha').value=r.vence;
+  el('plTipo').value=r.tipo;
+  el('plCant').value=r.cantidad;
+  el('plPrio').value=r.prioridad;
+  el('plCatNueva').value=r.cat||'';   // si el texto nuevo no nombra categoria, no se queda la de antes
+  var tp=r.tipo&&pTipoDe(r.tipo), c=r.cat&&(D&&D.categorias||[]).filter(function(x){return x.clave===r.cat})[0];
+  prev.innerHTML='Entendí: <b>'+esc(r.titulo)+'</b> · '+
+    '<span class="chip ac">'+esc(fechaCorta(r.vence))+'</span> '+
+    (tp?'<span class="chip ac">'+esc(tp[1])+(r.cantidad>1?' · '+r.cantidad+' '+esc(tp[2]):'')+'</span> ':'<span class="chip mute">sin tipo de trabajo</span> ')+
+    (c?'<span class="chip mute">'+esc(c.titulo)+'</span> ':'')+
+    (r.prioridad!=='media'?'<span class="chip '+PRIOS[r.prioridad][0]+'">'+PRIOS[r.prioridad][1]+'</span>':'')+
+    ' <span class="sm">· corrígelo abajo si hace falta</span>';
+  return r;
+}
+
+/* ───────── Redes sociales ─────────
+   Preparar, guardar y publicar en Facebook e Instagram desde aquí.
+
+   EL REPARTO, y por qué es así. Esta página no puede llamar a Meta: corre en un
+   iframe de caja de arena cuya CSP no deja salir a `graph.facebook.com`, y sobre
+   todo no puede guardar el token de la página sin regalárselo a cualquiera que
+   abra el Centro. Así que aquí se ARMA la publicación (producto, texto por red,
+   imagen, enlace con UTM, fecha) y se guarda en la colección `publicaciones` de
+   la base del artifact; el botón «Copiar para publicar» da el JSON que recibe el
+   workflow `publicar-redes.yml`, y la llamada a Meta la hace allá
+   `publicar-redes.mjs` con los secrets del repo. Mismo reparto que el alta de
+   productos: el panel decide, el workflow ejecuta.
+
+   Las dos redes NO son la misma cosa, y el módulo lo trata como tal:
+   · Facebook lleva enlace que se puede tocar. El texto va con la URL.
+   · Instagram no: su pie no hace clic en nada, exige imagen JPEG por URL
+     pública y tope de 2,200 caracteres y 30 hashtags. Por eso cada ficha tiene
+     DOS textos, no uno que se recorta.
+   · La UTM va en la página de comparalo.mx, NUNCA en el enlace de afiliado:
+     pegarle parámetros a un `meli.la` lo rompe y el clic se pierde. El visitante
+     llega a la categoría y de ahí sale a la tienda con nuestro enlace.
+
+   Lo que se marca como publicado NO lo decide esta página: lo dice el reporte
+   del workflow (`redes-report.json` → `datos.json`), que es el acuse de recibo.
+   El workflow no puede escribir en la base del artifact, así que al llegar el
+   reporte el Centro marca solas las fichas que salieron. */
+var RPUB=[], RCFG={}, rFil='pendientes', rBorra='', rEd=null, rBusca='', rGen=false, rCopiaAviso='';
+var R_SITIO='https://comparalo.mx';
+var R_REDES=[['facebook','Facebook'],['instagram','Instagram']];
+var R_ESTADOS={borrador:['mute','Borrador'],lista:['ac','Lista para publicar'],publicada:['ok','Publicada'],error:['bad','Falló']};
+var R_PLANTILLAS=[
+  ['oferta','Bajó de precio','la tarjeta que mejor funciona: precio de hoy, precio de antes y a qué se compara'],
+  ['comparativa','Comparativa de la categoría','sin producto en particular: cuántos modelos hay y qué se compara'],
+  ['categoria','Categoría nueva','para anunciar un apartado que acaba de salir'],
+  ['guia','Guía de compra','manda a una guía, no a un listado'],
+  ['tip','Consejo de compra','contenido que no vende nada: qué mirar antes de comprar'],
+  ['libre','Libre','lo escribes tú desde cero']
+];
+var R_HASH={laptops:['#laptops','#computadoras'],celulares:['#celulares','#smartphone'],iphone:['#iPhone','#Apple'],
+  android:['#Android','#smartphone'],proteina:['#proteina','#gym','#suplementos'],creatina:['#creatina','#gym'],
+  omega3:['#omega3','#salud'],magnesio:['#magnesio','#salud'],'complejo-b':['#vitaminas','#salud'],'vitamina-d':['#vitaminaD','#salud'],
+  freidoras:['#freidoraDeAire','#cocina'],microondas:['#microondas','#cocina'],cafeteras:['#cafe','#cafetera'],
+  lavadoras:['#lavadora','#hogar'],refrigeradores:['#refrigerador','#hogar'],ollas:['#cocina','#ollaExpress'],
+  televisiones:['#smartTV','#television'],streaming:['#streaming','#smartTV'],audifonos:['#audifonos','#audio'],
+  bocinas:['#bocinas','#audio'],smartwatches:['#smartwatch','#wearables'],consolas:['#gaming','#consolas'],
+  juegos:['#gaming','#videojuegos'],controles:['#gaming','#controles'],bicis:['#bicicletas','#ciclismo'],
+  salas:['#muebles','#hogar'],'lentes-inteligentes':['#tecnologia','#gadgets']};
+
+function rCat(clave){return (D&&D.categorias||[]).filter(function(c){return c.clave===clave})[0]||null}
+function rProd(key){
+  if(!key||!D)return null;
+  var p=key.split('|');
+  return D.productos.filter(function(x){return x.cat===p[0]&&String(x.id)===p[1]})[0]||null;
+}
+/* Instagram SOLO acepta JPEG, y la base guarda la foto de Mercado Libre en .webp
+   (lo que pide el sitio, que pesa menos). ML sirve la MISMA imagen cambiando la
+   extensión —comprobado el 1-dic-2026: el mismo `-F.jpg` responde 200 image/jpeg—
+   así que al traer la imagen de un producto se pide el jpg y la publicación deja
+   de rebotar. Lo que no sea de mlstatic se deja tal cual y el aviso lo señala. */
+function rJpeg(u){
+  if(!u)return '';
+  if(/mlstatic\.com/i.test(u))return String(u).replace(/\.(webp|avif)(\?|$)/i,'.jpg$2');
+  return u;
+}
+function rPrecio(n){return typeof n==='number'&&n>0?'$'+n.toLocaleString('es-MX',{maximumFractionDigits:0}):''}
+function rHash(clave){
+  var h=(R_HASH[clave]||[]).slice(0);
+  return h.concat(['#comparalomx','#ofertasMexico','#mercadolibre']).join(' ');
+}
+/* El enlace que se publica es la PÁGINA del sitio con UTM, no el de afiliado */
+function rLink(clave,plantilla){
+  var c=rCat(clave);
+  var base=R_SITIO+(c?c.url:'/');
+  var mes=hoyISO().slice(0,7);
+  return base+'?utm_source=facebook&utm_medium=social&utm_campaign='+(plantilla||'post')+'-'+mes;
+}
+
+/* ── el texto de arranque: una plantilla con los datos de verdad, nunca inventados ── */
+function rTexto(d,paraIg){
+  var p=d.prod?rProd(d.prod):null, c=rCat(d.cat||(p&&p.cat)||''), link=paraIg?'':d.link;
+  var nom=p?p.nombre:'', cn=c?c.titulo:'', vis=c?c.visibles:0;
+  var pie=paraIg?'\n\n🔗 Todas las comparativas en comparalo.mx (link en la bio)':(link?'\n\n'+link:'');
+  var tags=paraIg?'\n\n'+rHash(d.cat||(p&&p.cat)||''):'';
+  var ahora=p?rPrecio(p.precioML):'', antes=p&&p.precioMLAntes>p.precioML?rPrecio(p.precioMLAntes):'';
+  switch(d.plantilla){
+    case 'oferta':
+      if(!p)return 'Elige un producto para esta plantilla.';
+      return (antes?'📉 Bajó de precio\n\n':'💰 Precio de hoy\n\n')+nom+
+        (ahora?'\n'+ahora+' en Mercado Libre'+(antes?' · antes '+antes:''):'')+
+        (cn?'\n\nLo tenemos comparado contra los demás modelos de '+cn.toLowerCase()+': características, precio y si bajó o subió.':'')+
+        pie+tags;
+    case 'comparativa':
+      return (cn?'¿'+cn+' y no sabes cuál?\n\n':'¿No sabes cuál comprar?\n\n')+
+        (vis?'Tenemos '+vis+' modelos comparados lado a lado':'Los tenemos comparados lado a lado')+
+        ': precio de hoy, características y cuáles bajaron de precio esta semana.\n\nSin opiniones de relleno: los datos tal como están.'+pie+tags;
+    case 'categoria':
+      return '🆕 Nueva sección en comparalo.mx: '+(cn||'…')+
+        (vis?'\n\n'+vis+' modelos comparados':'')+', con el precio de hoy y el historial para saber si de verdad está barato.'+pie+tags;
+    case 'guia':
+      return (cn?'Guía: cómo elegir '+cn.toLowerCase():'Guía de compra')+
+        '\n\nQué mirar, qué ignorar y qué modelos valen lo que cuestan hoy.'+pie+tags;
+    case 'tip':
+      return '💡 Antes de comprar '+(cn?cn.toLowerCase():'cualquier cosa')+' en línea:\n\n'+
+        '1. Mira el historial de precio, no el descuento que anuncia la tienda.\n'+
+        '2. Compara la misma versión: el modelo de al lado casi nunca es el mismo.\n'+
+        '3. Revisa quién vende, no solo el precio.'+pie+tags;
+    default:
+      return d[paraIg?'textoIg':'texto']||'';
+  }
+}
+
+function rDraftNuevo(){
+  return {id:'pb-'+Date.now().toString(36),redes:['facebook','instagram'],plantilla:'oferta',
+    prod:'',cat:'',texto:'',textoIg:'',imagen:'',link:'',programada:hoyISO(),estado:'borrador',creado:new Date().toISOString()};
+}
+function rD(){ if(!rEd)rEd=rDraftNuevo(); return rEd }
+/* rellena lo que el usuario no ha tocado a mano */
+function rRegenerar(){
+  var d=rD();
+  var p=d.prod?rProd(d.prod):null;
+  if(p&&!d.cat)d.cat=p.cat;
+  if(p&&!d._imgMano)d.imagen=rJpeg(p.imagen||'');
+  if(!d._linkMano)d.link=rLink(d.cat||(p&&p.cat)||'',d.plantilla);
+  if(!d._txtMano)d.texto=rTexto(d,false);
+  if(!d._igMano)d.textoIg=rTexto(d,true);
+}
+
+function rGuardar(d,aviso){
+  if(!PDB){toast('El almacenamiento todavía no responde');return Promise.resolve()}
+  var cuerpo={}; Object.keys(d).forEach(function(k){if(k!=='id'&&k.charAt(0)!=='_')cuerpo[k]=d[k]});
+  cuerpo.actualizado=new Date().toISOString();
+  return PDB.collection('publicaciones').doc(d.id).set(cuerpo).then(function(){
+    if(aviso)toast(aviso);
+  },function(e){toast('No se pudo guardar ('+((e&&e.code)||'error')+')')});
+}
+/* El acuse de recibo del workflow: lo que salió de verdad se marca aquí, no al copiar */
+function rMarcarPublicadas(){
+  var r=D&&D.redes; if(!r||!PDB||!r.ids||!r.ids.length)return;
+  var porId={}; (r.publicadas||[]).forEach(function(x){if(x.id)porId[x.id]=x});
+  r.ids.forEach(function(id){
+    var d=RPUB.filter(function(x){return x.id===id})[0];
+    if(!d||d.estado==='publicada')return;
+    var c=pCopia(d); c.id=id; c.estado='publicada';
+    c.publicadaEn=(porId[id]&&porId[id].cuando)||r.generado||new Date().toISOString();
+    c.publicadaUrl=(porId[id]&&porId[id].url)||'';
+    rGuardar(c);
+  });
+}
+
+function rListas(){return RPUB.filter(function(x){return x.estado==='lista'})}
+function rSemana(l,fin){
+  return RPUB.filter(function(x){
+    if(x.estado!=='publicada')return false;
+    var f=String(x.publicadaEn||'').slice(0,10)||x.programada;
+    return f>=l&&f<=fin;
+  });
+}
+function rBadge(){
+  var b=document.querySelector('[data-badge="redes"]'); if(!b)return;
+  var n=rListas().length;
+  if(n>0){b.textContent=n;b.hidden=false}else b.hidden=true;
+}
+
+/* ── buscador de productos: lo que ya está en la base, con su precio de hoy ── */
+function rBuscados(){
+  if(!D)return [];
+  var q=rBusca.trim().toLowerCase();
+  var ls=D.productos.filter(function(p){
+    if(!p.publicado||!p.activo||p.pausaML)return false;
+    if(!p.precioML)return false;
+    if(!q)return p.bajada;
+    return (p.nombre||'').toLowerCase().indexOf(q)>=0||(p.catTitulo||'').toLowerCase().indexOf(q)>=0;
+  });
+  ls.sort(function(a,b){return (b.bajada?1:0)-(a.bajada?1:0)});
+  return ls.slice(0,10);
+}
+function rProdHTML(){
+  var d=rD(), sel=d.prod?rProd(d.prod):null;
+  var fila=function(p){
+    var k=p.cat+'|'+p.id, on=d.prod===k;
+    return '<button type="button" class="r-prod'+(on?' on':'')+'" data-rprod="'+esc(k)+'">'+
+      (p.imagen?'<img src="'+esc(imgSrc(p))+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<i class="r-ph"></i>')+
+      '<span class="r-pn">'+esc(p.nombre||'(sin nombre)')+'</span>'+
+      '<span class="sm">'+esc(p.catTitulo||p.cat)+' · '+esc(rPrecio(p.precioML))+
+      (p.bajada&&p.precioMLAntes?' <span class="chip ok">↓ antes '+esc(rPrecio(p.precioMLAntes))+'</span>':'')+'</span></button>';
+  };
+  return '<label class="f">Producto<input class="inp" id="rBusca" placeholder="Busca por nombre; vacío = los que bajaron de precio" value="'+esc(rBusca)+'"></label>'+
+    '<div class="r-prods">'+(sel&&rBusca===''?fila(sel):'')+rBuscados().filter(function(p){return !(sel&&rBusca===''&&p.cat+'|'+p.id===d.prod)}).map(fila).join('')+
+      (rBuscados().length?'':'<div class="empty" style="padding:8px">Nada con ese texto.</div>')+'</div>'+
+    (d.prod?'<div class="row" style="gap:6px"><span class="chip ac">Producto elegido</span><button type="button" class="btn sm" data-rprod="">Quitar</button></div>':'');
+}
+
+function rCuenta(t,tope){
+  var n=String(t||'').length;
+  return '<span class="chip '+(n>tope?'bad':(n>tope*0.9?'warn':'mute'))+'">'+n+' / '+tope+'</span>';
+}
+function rAvisosIg(d){
+  var a=[];
+  if(d.redes.indexOf('instagram')<0)return a;
+  if(!d.imagen)a.push('Instagram exige una imagen: sin ella no se publica.');
+  else if(!/\.(jpe?g)(\?|$)/i.test(d.imagen))a.push('Instagram solo acepta JPEG y esta imagen no lo es. La de Mercado Libre termina en <code>-F.jpg</code>; la de Amazon casi siempre también sirve.');
+  if(/https?:\/\//.test(d.textoIg))a.push('El pie de Instagram no hace clic en los enlaces: esa URL se verá como texto y nadie la va a teclear.');
+  if((String(d.textoIg).match(/#/g)||[]).length>30)a.push('Más de 30 hashtags: Instagram rechaza el pie.');
+  return a;
+}
+
+function rEditorHTML(){
+  var d=rD(); rRegenerar();
+  var av=rAvisosIg(d);
+  return '<div class="card"><div class="hd"><h3>'+(RPUB.filter(function(x){return x.id===d.id}).length?'Editar publicación':'Nueva publicación')+'</h3>'+
+      '<span class="note">se guarda en tu cuenta; publicar es otro paso</span>'+
+      (RPUB.filter(function(x){return x.id===d.id}).length?'<button type="button" class="btn sm" data-ract="nuevo" style="margin-left:auto">Nueva</button>':'')+'</div>'+
+    '<div class="bd stack">'+
+      '<div class="r-form">'+
+        '<label class="f">Plantilla<select class="inp" data-rk="plantilla">'+R_PLANTILLAS.map(function(x){
+          return '<option value="'+x[0]+'"'+(d.plantilla===x[0]?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')+'</select></label>'+
+        '<label class="f">Categoría del sitio<select class="inp" data-rk="cat"><option value="">Sin categoría</option>'+
+          (D&&D.categorias||[]).map(function(c){return '<option value="'+esc(c.clave)+'"'+(d.cat===c.clave?' selected':'')+'>'+esc(c.titulo)+'</option>'}).join('')+'</select></label>'+
+        '<label class="f">Cuándo<input class="inp" type="date" data-rk="programada" value="'+esc(d.programada||'')+'"></label>'+
+        '<div class="f"><span class="sm">Dónde</span><div class="row" style="gap:10px;padding-top:4px">'+R_REDES.map(function(r){
+          return '<label class="sm" style="display:flex;align-items:center;gap:5px"><input type="checkbox" data-rred="'+r[0]+'"'+(d.redes.indexOf(r[0])>=0?' checked':'')+'> '+r[1]+'</label>'}).join('')+'</div></div>'+
+      '</div>'+
+      '<div class="r-pick">'+rProdHTML()+'</div>'+
+      '<div class="r-txts">'+
+        '<label class="f">Texto de Facebook '+rCuenta(d.texto,5000)+
+          '<textarea class="inp" rows="7" data-rk="texto">'+esc(d.texto||'')+'</textarea></label>'+
+        '<label class="f">Pie de Instagram '+rCuenta(d.textoIg,2200)+
+          '<textarea class="inp" rows="7" data-rk="textoIg">'+esc(d.textoIg||'')+'</textarea></label>'+
+      '</div>'+
+      '<div class="r-form">'+
+        '<label class="f">Imagen (URL pública)<input class="inp" data-rk="imagen" value="'+esc(d.imagen||'')+'" placeholder="https://http2.mlstatic.com/…-F.jpg"></label>'+
+        '<label class="f">Enlace (va solo en Facebook)<input class="inp" data-rk="link" value="'+esc(d.link||'')+'"></label>'+
+      '</div>'+
+      (d.imagen?'<div class="r-prev"><img src="'+esc(d.imagen)+'" alt="Vista previa de la imagen" onerror="this.closest(\'.r-prev\').innerHTML=\'<span class=sm>Esa imagen no carga aquí (la CSP del Centro bloquea las externas), pero Meta la baja desde sus servidores: lo que importa es que sea una URL pública.</span>\'"></div>':'')+
+      (av.length?'<div class="alert warn"><div><b>Instagram</b><p>'+av.join('<br>')+'</p></div></div>':'')+
+      '<div class="row" style="gap:7px">'+
+        '<button type="button" class="btn" data-ract="regen">Rehacer el texto con la plantilla</button>'+
+        '<button type="button" class="btn" data-ract="claude"'+(rGen?' disabled':'')+'>'+(rGen?'Escribiendo…':'✦ Escribir con Claude')+'</button>'+
+        '<button type="button" class="btn" data-ract="guardar">Guardar como borrador</button>'+
+        '<button type="button" class="btn pri" data-ract="lista">Guardar y marcar lista</button>'+
+      '</div>'+
+      '<p class="sm" style="margin:0">La UTM va en la página de comparalo.mx, nunca en el enlace de afiliado: pegarle parámetros a un <code>meli.la</code> lo rompe. El visitante llega a la categoría y de ahí sale a la tienda con nuestro enlace.</p>'+
+    '</div></div>';
+}
+
+function rFilaHTML(d){
+  var e=R_ESTADOS[d.estado]||R_ESTADOS.borrador;
+  var t=(d.texto||d.textoIg||'').replace(/\s+/g,' ').slice(0,150);
+  return '<div class="r-fila"><div class="stack" style="gap:5px">'+
+    '<div class="row" style="gap:6px">'+
+      d.redes.map(function(r){return '<span class="chip '+(r==='facebook'?'ac':'warn')+'">'+(r==='facebook'?'Facebook':'Instagram')+'</span>'}).join('')+
+      '<span class="chip '+e[0]+'">'+e[1]+'</span>'+
+      '<span class="chip mute">'+esc(fechaCorta(d.estado==='publicada'?(String(d.publicadaEn||'').slice(0,10)||d.programada):d.programada))+'</span>'+
+      (d.cat&&rCat(d.cat)?'<span class="chip mute">'+esc(rCat(d.cat).titulo)+'</span>':'')+
+      (d.publicadaUrl?'<a class="chip ok" href="'+esc(d.publicadaUrl)+'" target="_blank" rel="noopener">Ver el post ↗</a>':'')+
+    '</div>'+
+    '<div class="sm">'+esc(t)+(t.length>=150?'…':'')+'</div>'+
+    '<div class="row" style="gap:6px">'+
+      '<button class="btn sm" type="button" data-red="'+esc(d.id)+'">Editar</button>'+
+      '<button class="btn sm copy" type="button" data-copy="'+esc(d.texto||d.textoIg||'')+'">Copiar texto</button>'+
+      (d.estado!=='publicada'?'<button class="btn sm" type="button" data-rlista="'+esc(d.id)+'">'+(d.estado==='lista'?'Volver a borrador':'Marcar lista')+'</button>':'')+
+      (d.estado==='lista'?'<button class="btn sm" type="button" data-rpub="'+esc(d.id)+'">Marcar publicada a mano</button>':'')+
+      '<button class="btn sm" type="button" data-rdup="'+esc(d.id)+'">Duplicar</button>'+
+      '<button class="btn sm" type="button" data-rdel="'+esc(d.id)+'">'+(rBorra===d.id?'¿Seguro? Clic otra vez':'Borrar')+'</button>'+
+    '</div>'+
+  '</div></div>';
+}
+function rListaHTML(){
+  if(pEstado==='cargando')return '<div class="empty">Abriendo tus publicaciones…</div>';
+  var ls=RPUB.filter(function(d){
+    if(rFil==='pendientes')return d.estado!=='publicada';
+    if(rFil==='listas')return d.estado==='lista';
+    if(rFil==='publicadas')return d.estado==='publicada';
+    return true;
+  });
+  if(!ls.length)return '<div class="empty">'+(RPUB.length?'Nada en este corte.':'Todavía no hay publicaciones. Arma la primera arriba: con un producto que bajó de precio sale sola.')+'</div>';
+  ls.sort(function(a,b){
+    var fa=a.estado==='publicada'?String(a.publicadaEn||a.programada):a.programada;
+    var fb=b.estado==='publicada'?String(b.publicadaEn||b.programada):b.programada;
+    return String(fb).localeCompare(String(fa));
+  });
+  return ls.map(rFilaHTML).join('');
+}
+/* el JSON que recibe publicar-redes.yml */
+function rJSON(){
+  return JSON.stringify({generado:new Date().toISOString(),publicaciones:rListas().map(function(d){
+    return {id:d.id,redes:d.redes,texto:d.texto,textoIg:d.textoIg,link:d.link,imagen:d.imagen,
+      cat:d.cat||null,programada:d.programada||null};
+  })},null,2);
+}
+function rConexionHTML(){
+  var r=D&&D.redes;
+  var ult=r?'<div class="row" style="gap:6px"><span class="chip '+(r.fallidas&&r.fallidas.length?'bad':'ok')+'">Última corrida: '+
+    (r.publicadas||[]).length+' publicadas'+(r.fallidas&&r.fallidas.length?' · '+r.fallidas.length+' con error':'')+'</span>'+
+    '<span class="sm">'+esc(fecha(r.generado))+(r.aplicado?'':' · fue solo una revisión')+'</span></div>'+
+    ((r.fallidas||[]).length?'<div class="sm">'+r.fallidas.map(function(x){return esc(x.red+': '+x.motivo)}).join('<br>')+'</div>':''):
+    '<div class="sm">Todavía no ha corrido el workflow de publicación.</div>';
+  return '<div class="card"><div class="hd"><h3>Publicar de verdad</h3><span class="note">el token no puede vivir en esta página</span></div><div class="bd stack">'+
+    ult+
+    '<div class="row" style="gap:7px">'+
+      '<button type="button" class="btn pri copy" id="rCopiar" data-copy="">Copiar para publicar ('+rListas().length+')</button>'+
+      '<a class="btn" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/publicar-redes.yml" target="_blank" rel="noopener">Abrir el workflow ↗</a>'+
+      '<a class="btn" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook ↗</a>'+
+      '<a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>'+
+    '</div>'+
+    (rCopiaAviso?'<div class="alert ok"><div><b>Copiado</b><p>'+esc(rCopiaAviso)+'</p></div></div>':'')+
+    '<details><summary class="sm">Cómo se conecta Facebook e Instagram (una sola vez)</summary><div class="stack" style="gap:6px;padding-top:8px">'+
+      '<p class="sm" style="margin:0">Hay que crear tres secrets en el repo. El Centro no los pide ni los guarda: una página publicada es pública para quien tenga el enlace, así que un token aquí sería un token regalado.</p>'+
+      '<ol class="sm" style="margin:0;padding-left:18px">'+
+        '<li>La cuenta de Instagram tiene que ser <b>profesional</b> (de empresa o creador) y estar ligada a la <b>página</b> de Facebook, no a tu perfil.</li>'+
+        '<li>En <code>developers.facebook.com</code>: una app, producto «Facebook Login», y en el Explorador de la API de Graph pide los permisos <code>pages_manage_posts</code>, <code>pages_read_engagement</code>, <code>instagram_basic</code> e <code>instagram_content_publish</code>.</li>'+
+        '<li>Cambia el token de usuario por el <b>token de la página</b> y conviértelo en uno de larga duración (el de corta dura una hora).</li>'+
+        '<li>Guarda en los secrets del repo: <code>META_ACCESS_TOKEN</code> (el de la página), <code>META_PAGE_ID</code> y <code>META_IG_USER_ID</code>.</li>'+
+        '<li>Corre el workflow SIN marcar «aplicar»: valida y enseña lo que saldría sin publicar nada.</li>'+
+      '</ol>'+
+      '<p class="sm" style="margin:0">Mientras no estén los secrets, esto sigue sirviendo: «Copiar texto» en cada ficha y pegas en Facebook o Instagram a mano. Lo que cambia con los secrets es que ya no tengas que pegar.</p>'+
+    '</div></details>'+
+  '</div></div>';
+}
+
+function pintarRedes(){
+  var v=el('v-redes'); if(!v)return;
+  pedirImgs();   // las miniaturas del buscador de productos (la CSP bloquea las externas)
+  if(!v.dataset.listo){
+    v.dataset.listo='1';
+    v.innerHTML='<div class="sec"><div class="kpis" id="rKpis"></div></div>'+
+      '<div class="sec" id="rEditor"></div>'+
+      '<div class="sec" id="rConex"></div>'+
+      '<div class="sec"><div class="sech"><h2>Publicaciones</h2><span class="note" id="rCount"></span>'+
+        '<div class="row" id="rTabs" style="margin-left:auto">'+
+        ['pendientes|Pendientes','listas|Listas','publicadas|Publicadas','todo|Todas'].map(function(x){var p=x.split('|');
+          return '<button class="btn sm" type="button" data-rf="'+p[0]+'">'+p[1]+'</button>'}).join('')+'</div></div>'+
+        '<div class="stack" id="rLista"></div></div>';
+    rEnganches();
+  }
+  rRefrescar();
+}
+function rRefrescar(){
+  if(VIEW!=='redes'){rBadge();return}
+  var ed=el('rEditor'); if(!ed)return;
+  var ae=document.activeElement;
+  var tecleando=ae&&ed.contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.type!=='checkbox';
+  if(!tecleando)ed.innerHTML=rEditorHTML();
+  el('rConex').innerHTML=rConexionHTML();
+  var c=el('rCopiar'); if(c)c.setAttribute('data-copy',rJSON());
+  el('rLista').innerHTML=rListaHTML();
+  el('rCount').textContent=RPUB.length?RPUB.length+(RPUB.length===1?' publicación':' publicaciones'):'';
+  var l=pLunesDe(hoyISO());
+  el('rKpis').innerHTML=[
+    kpi({lab:'Publicadas esta semana',val:fmt(rSemana(l,masDias(l,6)).length),fine:'lunes a domingo',tono:'ok'}),
+    kpi({lab:'Listas para publicar',val:fmt(rListas().length),fine:'esperando el workflow',tono:rListas().length?'ac':''}),
+    kpi({lab:'Borradores',val:fmt(RPUB.filter(function(x){return x.estado==='borrador'}).length),fine:'sin terminar'}),
+    kpi({lab:'Publicadas en total',val:fmt(RPUB.filter(function(x){return x.estado==='publicada'}).length),fine:'desde que existe el módulo'})
+  ].join('');
+  [].forEach.call(el('rTabs').querySelectorAll('[data-rf]'),function(b){
+    var on=b.getAttribute('data-rf')===rFil;
+    b.style.borderColor=on?'var(--ac)':''; b.style.color=on?'var(--ac)':'';
+  });
+  rBadge();
+}
+function rEnganches(){
+  var v=el('v-redes');
+  v.addEventListener('input',function(e){
+    var k=e.target.getAttribute&&e.target.getAttribute('data-rk');
+    if(k){
+      var d=rD(); d[k]=e.target.value;
+      if(k==='texto')d._txtMano=true; if(k==='textoIg')d._igMano=true;
+      if(k==='imagen')d._imgMano=true; if(k==='link')d._linkMano=true;
+      if(k==='plantilla'||k==='cat'){d._txtMano=false;d._igMano=false;d._linkMano=false;rRefrescar()}
+      return;
+    }
+    if(e.target.id==='rBusca'){rBusca=e.target.value;el('rEditor').querySelector('.r-prods').innerHTML=
+      rBuscados().map(function(p){
+        var kk=p.cat+'|'+p.id;
+        return '<button type="button" class="r-prod'+(rD().prod===kk?' on':'')+'" data-rprod="'+esc(kk)+'">'+
+          (p.imagen?'<img src="'+esc(imgSrc(p))+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<i class="r-ph"></i>')+
+          '<span class="r-pn">'+esc(p.nombre||'(sin nombre)')+'</span><span class="sm">'+esc(p.catTitulo||p.cat)+' · '+esc(rPrecio(p.precioML))+'</span></button>';
+      }).join('')||'<div class="empty" style="padding:8px">Nada con ese texto.</div>';
+    }
+  });
+  v.addEventListener('change',function(e){
+    var k=e.target.getAttribute&&e.target.getAttribute('data-rk');
+    if(k==='plantilla'||k==='cat'||k==='programada'){var d=rD();d[k]=e.target.value;
+      if(k!=='programada'){d._txtMano=false;d._igMano=false;d._linkMano=false}
+      e.target.blur(); rRefrescar(); return}
+    var r=e.target.getAttribute&&e.target.getAttribute('data-rred');
+    if(r){
+      var d2=rD(), i=d2.redes.indexOf(r);
+      if(e.target.checked&&i<0)d2.redes.push(r); if(!e.target.checked&&i>=0)d2.redes.splice(i,1);
+      e.target.blur(); rRefrescar();
+    }
+  });
+  v.addEventListener('click',function(e){
+    var b=e.target.closest('[data-rprod],[data-ract],[data-rf],[data-red],[data-rlista],[data-rpub],[data-rdup],[data-rdel]');
+    if(!b)return;
+    if(b.hasAttribute('data-rprod')){
+      var k=b.getAttribute('data-rprod'), d=rD();
+      d.prod=k; if(k){var p=rProd(k); if(p)d.cat=p.cat; d._imgMano=false}
+      d._txtMano=false; d._igMano=false; d._linkMano=false; rBusca='';
+      b.blur(); rRefrescar(); return;
+    }
+    if(b.hasAttribute('data-rf')){rFil=b.getAttribute('data-rf');rRefrescar();return}
+    if(b.hasAttribute('data-red')){
+      var o=RPUB.filter(function(x){return x.id===b.getAttribute('data-red')})[0];
+      if(o){rEd=pCopia(o);rEd.id=o.id;rBusca='';rEd._txtMano=true;rEd._igMano=true;rEd._imgMano=true;rEd._linkMano=true;
+        rRefrescar();el('rEditor').scrollIntoView({behavior:'smooth',block:'start'})}
+      return;
+    }
+    if(b.hasAttribute('data-rlista')){
+      var o2=RPUB.filter(function(x){return x.id===b.getAttribute('data-rlista')})[0];
+      if(o2){var c=pCopia(o2);c.id=o2.id;c.estado=o2.estado==='lista'?'borrador':'lista';rGuardar(c,c.estado==='lista'?'Lista para publicar':'De vuelta a borrador')}
+      return;
+    }
+    if(b.hasAttribute('data-rpub')){
+      var o3=RPUB.filter(function(x){return x.id===b.getAttribute('data-rpub')})[0];
+      if(o3){var c3=pCopia(o3);c3.id=o3.id;c3.estado='publicada';c3.publicadaEn=new Date().toISOString();c3.aMano=true;
+        rGuardar(c3,'Marcada como publicada')}
+      return;
+    }
+    if(b.hasAttribute('data-rdup')){
+      var o4=RPUB.filter(function(x){return x.id===b.getAttribute('data-rdup')})[0];
+      if(o4){var c4=pCopia(o4);c4.id='pb-'+Date.now().toString(36);c4.estado='borrador';
+        delete c4.publicadaEn;delete c4.publicadaUrl;c4.creado=new Date().toISOString();rGuardar(c4,'Duplicada')}
+      return;
+    }
+    if(b.hasAttribute('data-rdel')){
+      var id=b.getAttribute('data-rdel');
+      /* dos pasos y sin confirm(): en el iframe del artifact confirm() no abre nada */
+      if(rBorra!==id){rBorra=id;rRefrescar();return}
+      rBorra=''; if(PDB)PDB.collection('publicaciones').doc(id).delete().then(function(){toast('Borrada')},function(){toast('No se pudo borrar')});
+      if(rEd&&rEd.id===id)rEd=null;
+      return;
+    }
+    var a=b.getAttribute('data-ract');
+    if(a==='nuevo'){rEd=null;rBusca='';rRefrescar();return}
+    if(a==='regen'){var d5=rD();d5._txtMano=false;d5._igMano=false;d5._linkMano=false;rRefrescar();toast('Texto rehecho');return}
+    if(a==='claude'){rConClaude();return}
+    if(a==='guardar'||a==='lista'){
+      var d6=rD();
+      if(!String(d6.texto||'').trim()&&!String(d6.textoIg||'').trim()){toast('Escribe el texto');return}
+      if(!d6.redes.length){toast('Elige al menos una red');return}
+      if(a==='lista'){
+        var mal=rAvisosIg(d6).filter(function(x){return /exige una imagen|solo acepta JPEG|rechaza el pie/.test(x)});
+        if(mal.length){toast('Instagram no lo aceptaría: '+mal[0].replace(/<[^>]+>/g,''));return}
+      }
+      d6.estado=a==='lista'?'lista':'borrador';
+      rGuardar(d6,a==='lista'?'Guardada y lista para publicar':'Guardada como borrador').then(function(){rEd=null;rBusca='';rRefrescar()});
+    }
+  });
+  /* el botón de copiar pasa por el manejador global .copy; aquí solo el aviso */
+  el('v-redes').addEventListener('click',function(e){
+    if(e.target.closest('#rCopiar')){
+      var n=rListas().length;
+      rCopiaAviso=n?('Copiadas '+n+(n===1?' publicación lista':' publicaciones listas')+'. Pégalo en el campo «publicaciones» del workflow. Mientras no marques «aplicar», solo valida.')
+        :'No hay ninguna publicación marcada como lista, así que el JSON va vacío.';
+      setTimeout(rRefrescar,10);
+    }
+  });
+}
+
+/* ── «Escribir con Claude»: la página le pide el texto, con los datos de verdad ──
+   Memoriosa no es: en cada llamada van los datos del producto y las reglas de cada
+   red. Si la capacidad no está (o el visitante dijo no), el botón solo avisa. */
+function rConClaude(){
+  var d=rD(), p=d.prod?rProd(d.prod):null, c=rCat(d.cat||(p&&p.cat)||'');
+  if(!window.claude||!window.claude.use){toast('Esto solo funciona dentro de claude.ai');return}
+  rGen=true; rRefrescar();
+  var ctx=['Escribe una publicación para redes sociales de comparalo.mx, un sitio mexicano que compara el mismo producto en Mercado Libre y Amazon.',
+    'Tono: directo, útil, sin exageraciones de vendedor ni promesas. Español de México. Nada de «¡No te lo pierdas!».',
+    'No inventes precios, características ni descuentos: usa solo los datos de abajo.',
+    p?('Producto: '+p.nombre+(p.precioML?' · precio hoy '+rPrecio(p.precioML):'')+(p.precioMLAntes>p.precioML?' · antes '+rPrecio(p.precioMLAntes):'')):'Sin producto en particular.',
+    c?('Categoría: '+c.titulo+' · '+c.visibles+' modelos comparados en el sitio.'):'',
+    'Plantilla pedida: '+(R_PLANTILLAS.filter(function(x){return x[0]===d.plantilla})[0]||['','libre'])[1]+'.',
+    'Devuelve EXACTAMENTE un JSON con dos claves y nada más: {"facebook":"…","instagram":"…"}.',
+    'facebook: hasta 600 caracteres, termina con este enlace tal cual: '+(d.link||R_SITIO)+'',
+    'instagram: hasta 1,500 caracteres, SIN ninguna URL (en Instagram no se puede hacer clic), cierra con «🔗 link en la bio» y hasta 8 hashtags al final: '+rHash(d.cat||'')
+  ].filter(Boolean).join('\n');
+  window.claude.use('sample').then(function(sample){
+    if(!sample){rGen=false;rRefrescar();toast('«Escribir con Claude» no está disponible en esta vista');return}
+    sample.json(ctx,{modelTier:'default'}).then(function(j){
+      rGen=false;
+      var o=j&&(j.value!==undefined?j.value:j);
+      if(o&&typeof o==='object'&&(o.facebook||o.instagram)){
+        if(o.facebook){d.texto=String(o.facebook);d._txtMano=true}
+        if(o.instagram){d.textoIg=String(o.instagram);d._igMano=true}
+        toast('Texto escrito; revísalo antes de publicar');
+      } else toast('No se entendió la respuesta; prueba otra vez');
+      rRefrescar();
+    },function(e){rGen=false;rRefrescar();
+      toast(e&&e.code==='not_granted'?'No diste permiso para preguntarle a Claude':'No se pudo escribir el texto ahora');});
+  },function(){rGen=false;rRefrescar();toast('No se pudo abrir «Escribir con Claude»')});
+}
+
 /* ───────── Analítica ─────────
    Los números NO se piden desde aquí: las APIs de GA4 Data y de Search Console
    piden credencial de servidor y una página del artifact no puede guardarla sin
@@ -4775,6 +5539,7 @@ function anUsar(j,origen){
   if(AN&&AN.generado&&AN.generado>=j.generado)return;
   AN=j; AP=null; anDeDonde=origen;
   if(VIEW==='analitica')pintarAnalitica();
+  if(VIEW==='plan')pRefrescar();   // los KPI de la semana salen de aquí
 }
 
 function anNum(v){return typeof v==='number'?v.toLocaleString('es-MX'):'—'}

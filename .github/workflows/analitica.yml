@@ -12,7 +12,13 @@ name: 📈 Analítica (GA4 y Search Console)
 
 on:
   schedule:
-    - cron: '30 13 * * *'   # 7:30 CDMX, media hora después de la corrida de precios
+    # Cada 6 horas (1:30, 7:30, 13:30 y 19:30 CDMX). La de las 7:30 sigue siendo
+    # la de siempre, media hora después de la corrida de precios; las otras tres
+    # existen para que los KPI de la semana del Planificador no se queden con la
+    # foto de la mañana. GA4 responde al momento (el día en curso va parcial);
+    # Search Console cierra con ~3 días de retraso, así que sus cifras no cambian
+    # entre corridas del mismo día y eso no es un error.
+    - cron: '30 1,7,13,19 * * *'
   workflow_dispatch:
 
 # Todos los workflows de datos escriben en el repo: que no se traslapen.

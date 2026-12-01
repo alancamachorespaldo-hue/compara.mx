@@ -440,8 +440,8 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   no familias. Corre después de `sync-pausas.js` en los dos workflows de datos.
 - **Analítica (GA4 + Search Console, nov-2026).** `analitica.mjs [--dry-run] [--solo=ga4|gsc]` pregunta
   a la **GA4 Data API** y a la de **Search Console** y escribe `scripts/analitica.json`, que es lo que lee
-  la sección Analítica del Centro. Corre en `analitica.yml` (diario 7:30 CDMX, media hora después de los
-  precios) y **no en el navegador**: las dos APIs piden credencial de servidor y una página del artifact
+  la sección Analítica del Centro. Corre en `analitica.yml` (**cada 6 horas**: 1:30, 7:30, 13:30 y 19:30 CDMX; la de
+  las 7:30 sigue siendo media hora después de los precios) y **no en el navegador**: las dos APIs piden credencial de servidor y una página del artifact
   no puede guardarla sin exponerla. La credencial es una **cuenta de servicio de Google** en el secret
   `GOOGLE_SERVICE_ACCOUNT_JSON` (JSON tal cual o en base64; en la máquina, `scripts/.google-sa.json`,
   que está en `.gitignore`), con lectura en la propiedad de GA4 y en la de Search Console. **Sin
@@ -476,13 +476,23 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   cociente exacto/suma del periodo («≈ estimado»). La serie diaria usa el cociente de cada día. GA4 no da coordenadas: salen de `scripts/_geo-mx.js` (ciudad+estado
   → lat/lon; lo que no está cae en el centro de su estado con borde punteado). El tráfico de
   `localhost` se descarta en el Centro.
-  **Se actualiza sin republicar (28-nov-2026):** la tarea programada local «Centro · analítica al día»
-  (7:20 hora de la máquina, después de `analitica.yml`) hace `git pull`, corre
+  **Se actualiza sin republicar (28-nov-2026; cada 6 horas desde el 1-dic-2026):** la tarea
+  programada local «Centro · analítica al día» (1:15, 7:15, 13:15 y 19:15 hora de la máquina,
+  45 minutos después de cada corrida de `analitica.yml`) hace `git pull`, corre
   `node scripts/analitica-db.js <tmp>` —que parte el JSON en trozos de <256 KiB, el límite por
   documento de la base— y los sube con ArtifactData (`file_path`) a la colección `analitica` del
   Centro (`meta` + `p0…pN`). El Centro usa lo más nuevo por `generado` entre esa base y el
   `analitica.json` publicado a su lado (que sigue yendo en cada republicación, como respaldo).
   Corre solo con la app de Claude abierta; si estaba cerrada, corre al abrirla.
+  **Por qué hace falta esa tarea, que es la pregunta que vuelve:** GitHub Actions puede
+  escribir el repo, pero NO puede escribir dentro del artifact. La base del Centro y los
+  archivos publicados a su lado solo se tocan con las herramientas Artifact/ArtifactData,
+  que corren donde corre Claude, no en Actions. Así que el camino completo es: el workflow
+  deja `analitica.json` en el repo cada 6 horas → la tarea local lo sube a la base del
+  Centro → el Centro enseña lo más nuevo. Sin la app abierta, el repo sí se actualiza y el
+  Centro se queda con la última cifra que recibió (lo dice en «Números al …» bajo los KPIs
+  de la semana). El Centro nunca pide los datos a GitHub por su cuenta: la CSP del artifact
+  bloquea las llamadas a dominios de fuera, que es lo mismo que obliga a `generar-miniaturas.mjs`.
 - `check-site.js` — validaciones del sitio (ver abajo).
 
 ## La bandeja de productos nuevos (el alta por API, nov-2026)
@@ -717,10 +727,60 @@ de forma síncrona**: siempre esperar a que aparezca. **Y los documentos que ent
 lectura): ponerles `o.id=…` lanzaba un error en modo estricto y la lista de tareas y de metas quedaba
 vacía aunque la base las tuviera. Siempre trabajar sobre una copia (`pCopia(d.data())`).
 
+**KPIs de la semana, junto a los objetivos (1-dic-2026).** Debajo de «Objetivos de la semana»
+el Planificador enseña, de la MISMA semana elegida arriba, lo que pasó en el sitio: usuarios,
+clics a tienda, páginas vistas (de GA4), impresiones y clics desde Google (de Search Console) y
+publicaciones en redes. Así el trabajo y el resultado se leen de un tirón. Tres reglas que no
+son capricho: el cambio contra la semana pasada compara los **mismos días transcurridos** (el
+miércoles, tres contra tres; si no, cada lunes diría «caímos 70%»); **Search Console no se
+compara mientras la semana va en curso** porque entrega la semana entera y cierra con ~3 días de
+retraso, así que ahí solo se da la cifra de la semana pasada como referencia; y las cifras de
+usuarios salen de `anTotales`, o sea la cifra exacta de GA4 cuando el periodo tiene una, nunca
+una suma por fila. La **meta** de cada KPI se escribe en la misma tarjeta y se guarda en la
+colección `kpis`, la misma de la sección Analítica: una meta puesta aquí se ve allá con su curva.
+
+**Escribir la tarea como se dice (1-dic-2026).** Arriba de «Nueva tarea» hay un campo donde se
+escribe de corrido —«hoy subir la categoría de comedores», «3 guías de Amazon de laptops el
+viernes»— y `pEntender()` saca de ahí la fecha, el tipo de trabajo, la cantidad, la prioridad y
+la categoría del sitio, y **rellena el formulario de abajo** en vez de guardar a ciegas: se ve
+qué entendió y se corrige antes de agregar (Enter agrega). Lo que no reconoce lo deja en blanco;
+nunca inventa un tipo que el texto no diga. Sin fecha escrita, es para hoy: esto es una lista de
+pendientes, no un archivo. El texto se lee sobre una copia sin acentos de la MISMA largura y lo
+reconocido se tacha por posición, no borrando trozos con expresiones regulares: así el título
+sale del original tal como se escribió y nunca se queda vacío.
+
 **Planificador: objetivos de la semana por tipo de trabajo** (colección `semanas`, un documento por
 lunes `{objetivos:{tipo:meta}}`). Tipos: categorías nuevas, guías de Amazon, guías de ML, productos
 dados de alta, categorías a la plantilla nueva, SEO, redes, mantenimiento, otro. Cada tarea lleva
 `tipo` y `cantidad`; cuentan las HECHAS en la semana (con su cantidad) y aparte las programadas.
+
+**Redes sociales: armar aquí, publicar desde el workflow (1-dic-2026).** El módulo «Redes
+sociales» dejó de estar «por conectar». Arma la publicación (plantilla, producto de la base,
+texto de Facebook, pie de Instagram, imagen, enlace con UTM y fecha), la guarda en la colección
+`publicaciones` del Centro, y el botón «Copiar para publicar» da el JSON que recibe el workflow
+**`publicar-redes.yml`**, donde `scripts/publicar-redes.mjs` llama a la API de Meta con los
+secrets `META_ACCESS_TOKEN` (token de PÁGINA, de larga duración), `META_PAGE_ID` y
+`META_IG_USER_ID`. **El token no puede vivir en el Centro**: un artifact publicado es público
+para quien tenga el enlace, y además su CSP no deja llamar a `graph.facebook.com`. Es el mismo
+reparto que el alta de productos: el panel decide, el workflow ejecuta.
+
+Lo que el módulo trata distinto en cada red, porque no son lo mismo:
+· Facebook lleva enlace que se puede tocar; Instagram **no** (su pie no hace clic en nada), así
+  que cada ficha tiene DOS textos y el de Instagram cierra en «link en la bio», no en una URL.
+· Instagram EXIGE imagen por URL pública y en **JPEG**. La base guarda la foto de ML en `.webp`,
+  y ML sirve la misma imagen cambiando la extensión (comprobado: el mismo `-F.jpg` responde 200
+  `image/jpeg`), así que `rJpeg()` la convierte al traerla. Lo que no sea de mlstatic se deja y
+  el aviso lo señala.
+· Topes que el Centro cuenta y el script vuelve a comprobar: 2,200 caracteres y 30 hashtags en
+  Instagram.
+· **La UTM va en la página de comparalo.mx, NUNCA en el enlace de afiliado**: pegarle parámetros
+  a un `meli.la` lo rompe y el clic se pierde. El script rechaza una publicación cuyo enlace
+  apunte a la tienda. El visitante llega a la categoría y de ahí sale con nuestro enlace.
+· Publicar es irreversible, así que el workflow sin «aplicar» solo valida y enseña lo que
+  saldría. Lo que se publicó NO lo marca la página: lo dice `redes-report.json` → `datos.json`,
+  y el Centro marca solas esas fichas (el workflow no puede escribir en la base del artifact).
+· «✦ Escribir con Claude» usa la capacidad `sample`: la página le pide el texto con los datos
+  reales del producto. Por eso el Centro ahora se publica con `capabilities: {db, user, sample}`.
 
 **Editar un producto desde el Centro** (pestaña «Editar» del detalle, 25-nov-2026): nombre, marca,
 `precioML`, `precioAmz`, `linkML`, `linkAmz`, `mlId`, `activo`, `pausaML`, `pausaAmz` y
@@ -763,6 +823,12 @@ republicar.
   `generar-centro.js`, `check-site.js` y `validar-datos.js`, y hace commit. Es el camino por el
   que un producto de la bandeja llega al sitio sin tocar la máquina. Lo pegado viaja por variable
   de entorno, no interpolado en el shell.
+- `publicar-redes.yml` ("Publicar en redes (Facebook e Instagram)") — **manual**: recibe en
+  `publicaciones` el JSON del botón «Copiar para publicar» del Centro y corre
+  `publicar-redes.mjs`. Sin marcar «aplicar» solo valida (publicar es irreversible). Al final
+  regenera el Centro y commitea `redes-report.json`, que es el acuse de recibo con el que el
+  Centro marca las fichas que salieron. Secrets: `META_ACCESS_TOKEN`, `META_PAGE_ID`,
+  `META_IG_USER_ID`. Lo pegado viaja por variable de entorno, no interpolado en el shell.
 - `revisar-disponibilidad.yml` ("Revisar disponibilidad en ML (DORMIDO…)") — **dormido**: su
   capa 1 es la API de precios. Desde el 26-nov-2026 lo dice su propio nombre y además **sondea la
   API en el primer paso**: si sigue cerrada, falla en 5 segundos y el resumen de la corrida
