@@ -1066,6 +1066,11 @@ var BAN=null, BSEL=null, BEDI={}, bTab='ficha', bPedida=false;
    false, así que el botón Eliminar parecía no hacer nada. Ahora el primer clic pone el
    botón en «¿Seguro?» y el segundo borra. */
 var BMARCA={}, bPorBorrar=null, bUltima=null, bPegar=false, bSoloVivosPide=false, bAfil=false, bAfilLote=[];
+/* El resultado del último «Dar de alta»: qué entró a la cola y qué se quedó fuera, con su
+   motivo. Vive aquí y no en un toast porque el toast se va solo y la pérdida es silenciosa:
+   el 30-nov-2026 Alan marcó 19 omega 3, dio de alta y copió 13 sin enterarse de que a 6 les
+   faltaba `porciones`. Lo que no se ve, no se arregla. */
+var BALTA=null;
 function modoBandeja(){var v=el('pest').value;return v.indexOf('nuevos')===0}
 function banKey(cat,id){return cat+'__'+String(id)}
 function banDe(p){return BEDI[banKey(p.cat,p.id)]||null}
@@ -1078,6 +1083,7 @@ function banVista(p){
     especs:Object.assign({},p.especs||{},e.especs||{}),
     accion:e.accion||null,
     revisado:e.revisado||null,          // 'ok' = Alan vio que sí se vende
+    forzar:!!e.forzar,                  // dado de alta aunque le falte una característica obligatoria
     afiliadoEstado:e._afiliadoEstado||null,  // 'con_enlace' | 'no_apto', lo que dijo el generador de afiliados
     afiliadoFecha:e._afiliadoFecha||null     // cuándo se consultó en ML
   };
@@ -1333,7 +1339,34 @@ function banBarra(){
         '<button class="btn sm pri" id="bAlta" type="button">Dar de alta</button>'+
         '<button class="btn sm" id="bBorra" type="button">Eliminar</button>'+
         '<button class="btn sm" id="bNada" type="button">Quitar marcas</button></span>'
-      : '<span class="sm" style="margin-left:8px">Marca las casillas para dar de alta o eliminar varios de una vez.</span>');
+      : '<span class="sm" style="margin-left:8px">Marca las casillas para dar de alta o eliminar varios de una vez.</span>')+
+    /* El aviso que faltaba: cuántos de los marcados NO viajan en «Copiar para publicar». Antes
+       solo estaba el chip verde «N a publicar», y nadie compara 13 contra 19 de memoria. */
+    (marcados.length>enCola
+      ? ' <span class="chip bad" title="Estos están marcados pero no entrarían al workflow: o no les has dado de alta, o no pasan las validaciones.">⚠ '+fmt(marcados.length-enCola)+' marcados que NO van</span>'
+      : '')+
+    banAvisoAlta();
+}
+/* El resultado del último «Dar de alta», a la vista y hasta que se dé otro. Dice cuántos
+   entraron, cuáles no y por qué, con un botón para dejar marcados solo esos y otro para darlos
+   de alta igual cuando lo único que les falta es una característica que la API no da. */
+function banAvisoAlta(){
+  if(!BALTA)return '';
+  if(!BALTA.fuera.length)
+    return '<div class="why" style="margin-top:8px"><b>Dar de alta</b>Entraron los '+fmt(BALTA.alta)+
+      ' a la cola. Ya puedes «Copiar para publicar».</div>';
+  var muestra=BALTA.fuera.slice(0,8).map(function(f){
+    return '<li><code>'+esc(f.id)+'</code> '+esc(f.nombre||'')+' — '+esc(f.por)+'</li>'}).join('');
+  return '<div class="why" style="margin-top:8px;border-color:var(--bad)">'+
+    '<b>'+fmt(BALTA.alta)+' dados de alta · '+fmt(BALTA.fuera.length)+' se quedaron fuera</b>'+
+    'Estos NO viajan en «Copiar para publicar», así que la página recibiría menos productos de los que marcaste:'+
+    '<ul style="margin:6px 0 0;padding-left:18px">'+muestra+
+    (BALTA.fuera.length>8?'<li>…y '+fmt(BALTA.fuera.length-8)+' más</li>':'')+'</ul>'+
+    '<div class="row" style="gap:6px;margin-top:8px">'+
+      '<button class="btn sm" id="bAltaFuera" type="button">Marcar solo estos</button>'+
+      (BALTA.soloCarac?'<button class="btn sm pri" id="bAltaForzar" type="button" title="Los publica sin esa característica: entra como vacía, igual que las fichas incompletas que ya tiene esa página.">Dar de alta de todos modos ('+fmt(BALTA.fuera.length)+')</button>':'')+
+      '<button class="btn sm" id="bAltaCerrar" type="button">Cerrar aviso</button>'+
+    '</div></div>';
 }
 /* En la bandeja la lista ocupa el ancho entero (clase `solo`), así que el panel de detalle deja
    de estar al lado y pasa a dibujarse DEBAJO de una tabla tan alta como la pantalla. El botón
@@ -1439,13 +1472,17 @@ function banDetalle(p){
   verPanel();
 }
 /** Guarda en el almacenamiento del Centro lo editado de una ficha. `accion` es opcional. */
-function banGuardar(p,accion){
+function banGuardar(p,accion,extra){
   if(!PDB){toast('El almacenamiento todavía no responde');return false}
   var k=banKey(p.cat,p.id), prev=BEDI[k]||{};
   var e={cat:p.cat,id:p.id,nombre:p.nombre,
     linkML:prev.linkML||null,linkAmz:prev.linkAmz||null,
     especs:Object.assign({},prev.especs||{}),accion:prev.accion||null,
+    // `revisado` y `forzar` no los pinta ningún campo del panel, así que si no se copian aquí
+    // se borran solos en cuanto se vuelve a guardar la ficha desde la lista (30-nov-2026).
+    revisado:prev.revisado||null,forzar:!!prev.forzar,
     _afiliadoEstado:prev._afiliadoEstado||null,_afiliadoFecha:prev._afiliadoFecha||null};
+  if(extra)Object.keys(extra).forEach(function(c){e[c]=extra[c]});
   // Los campos solo se leen si el panel derecho está enseñando ESTA ficha. Sin esta guarda,
   // borrar o dar de alta desde la lista copiaba a este producto el enlace del que estuviera
   // abierto al lado.
@@ -1481,21 +1518,46 @@ function banGuardar(p,accion){
   PDB.collection('bandeja').doc(k).set(e).then(function(){toast('Guardado · falta aplicarlo al repo')},function(){toast('No se pudo guardar')});
   return true;
 }
-/** Da de alta lo marcado: lo que pase las validaciones entra en la cola de publicación. */
-function banAltaLote(){
+/** Da de alta lo marcado: lo que pase las validaciones entra en la cola de publicación.
+   Con `forzar`, los que solo fallan por una característica obligatoria entran igual y viajan
+   al workflow con `forzar:true`; lo demás (sin enlace, sin ID, sin familia) nunca se salta,
+   porque eso sí hace imposible escribir la tarjeta. */
+function banAltaLote(forzar){
   var keys=Object.keys(BMARCA).filter(function(k){return BMARCA[k]});
-  var alta=0, sinLink=0, incompletos=0;
+  var alta=0, fuera=[];
   keys.forEach(function(k){
     var kk=k.split('|'), p=banBuscar(kk[0],kk[1]);
     if(!p)return;
-    if(!banVista(p).linkML){sinLink++;return}
-    if(banFaltan(p).length){incompletos++;return}
-    if(banGuardar(p,'publicar'))alta++;
+    var falla=banAltaMotivo(p);
+    if(falla&&!(forzar&&falla.carac)){
+      fuera.push({cat:p.cat,id:p.id,nombre:p.nombre,por:falla.texto,carac:!!falla.carac});return}
+    if(banGuardar(p,'publicar',{forzar:!!(falla&&falla.carac)}))alta++;
   });
+  // «Dar de alta de todos modos» solo se ofrece si TODO lo que quedó fuera fue por una
+  // característica: un producto sin enlace no se puede publicar de ninguna manera.
+  BALTA={alta:alta,fuera:fuera,forzado:!!forzar,
+    soloCarac:fuera.length>0&&fuera.every(function(f){return f.carac})};
   // Las marcas NO se borran: siguen seleccionadas para que «Copiar para publicar» copie
   // exactamente estas (29-nov-2026, Alan). Para destildar están «Quitar marcas» y el publicado.
   pintarBandeja(); if(BSEL)banDetalle(BSEL);
-  toast(alta+' dados de alta'+(sinLink?' · '+sinLink+' sin enlace':'')+(incompletos?' · '+incompletos+' sin características obligatorias':'')+' · siguen marcados para «Copiar para publicar»');
+  toast(alta+' dados de alta'+(fuera.length?' · '+fuera.length+' fuera, mira el aviso de arriba':''));
+}
+/** Por qué un producto marcado NO puede entrar a la cola. `null` si puede. */
+function banAltaMotivo(p){
+  if(!banVista(p).linkML)return {carac:false,texto:'sin enlace de afiliado'};
+  if(!/^MLM\d{6,12}$/.test(p.id))return {carac:false,texto:'ID de catálogo inválido'};
+  if(BAN&&BAN[p.cat]&&BAN[p.cat].familias&&!p.familia)
+    return {carac:false,texto:'su modelo todavía no tiene familia en la página'};
+  var falta=banFaltan(p);
+  if(falta.length)return {carac:true,texto:'falta '+falta.join(', ')};
+  return null;
+}
+/** Deja marcados SOLO los que el último «Dar de alta» dejó fuera, para verlos y arreglarlos. */
+function banMarcarFuera(){
+  if(!BALTA||!BALTA.fuera.length)return;
+  BMARCA={}; BALTA.fuera.forEach(function(f){BMARCA[f.cat+'|'+f.id]=true});
+  el('pest').value=''; el('pq').value=''; pTope=200; pintarBandeja();
+  toast('Marcados los '+BALTA.fuera.length+' que quedaron fuera');
 }
 /** Quita de la bandeja lo marcado. No toca la base ni ningún producto publicado. */
 function banBorraLote(){
@@ -1690,6 +1752,9 @@ function banCambios(){
     // Sin el nombre: lo saca el script de la propia bandeja, y aquí el JSON se pega a mano en
     // un campo de GitHub, donde cada carácter de más es un problema.
     var item={id:id,linkML:e.linkML};
+    // `forzar` = «publícalo aunque le falte una característica obligatoria», decidido aquí con
+    // el botón «Dar de alta de todos modos». Sin esto, aplicar-nuevos.mjs lo volvería a frenar.
+    if(e.forzar)item.forzar=true;
     if(e.linkAmz)item.linkAmz=e.linkAmz;
     if(e.especs&&Object.keys(e.especs).length)item.especs=e.especs;
     c.publicar.push(item);
@@ -2055,6 +2120,9 @@ el('pHead').addEventListener('click',function(e){
 el('pcount').addEventListener('click',function(e){
   var id=e.target.id;
   if(id==='bAlta'){banAltaLote();return}
+  if(id==='bAltaFuera'){banMarcarFuera();return}
+  if(id==='bAltaForzar'){banAltaLote(true);return}
+  if(id==='bAltaCerrar'){BALTA=null;banBarra();return}
   if(id==='bBorra'){banBorraLote();return}
   if(id==='bNada'){BMARCA={};pintarBandeja();return}   // aquí sí: hay que destildar las casillas
   /* Filtrar y marcar en un solo clic: deja la tabla con los que ya tienen enlace y los marca
@@ -2096,7 +2164,12 @@ el('pcount').addEventListener('click',function(e){
     var cs=banCambios(), n=0;
     cs.forEach(function(c){n+=c.publicar.length+c.eliminar.length});
     copiar(JSON.stringify(cs.length===1?cs[0]:cs));
-    toast('Copiado: pégalo en el workflow «Publicar productos nuevos» ('+n+')');
+    /* Copiar menos de lo marcado era la pérdida silenciosa: el portapapeles no se ve y el
+       workflow publica lo que le llega sin saber qué faltó (30-nov-2026, Alan). */
+    var marc=Object.keys(BMARCA).filter(function(k){return BMARCA[k]}).length;
+    toast(marc>n
+      ? 'Copiados '+n+' de '+marc+' marcados · faltan '+(marc-n)+': dales «Dar de alta» o mira el aviso'
+      : 'Copiado: pégalo en el workflow «Publicar productos nuevos» ('+n+')');
     return;
   }
 });

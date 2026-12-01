@@ -143,7 +143,14 @@ for (const item of cambios.publicar ?? []) {
 
   const especs = { ...(enB.especs ?? {}), ...(item.especs ?? {}) };
   const faltan = obligatorias.filter(k => especs[k] == null || especs[k] === '');
-  if (faltan.length) { nota(`faltan características obligatorias: ${faltan.join(', ')}`); continue; }
+  /* `forzar` viene del botón «Dar de alta de todos modos» del Centro: la API no da ese dato en
+     muchas fichas (en omega 3, magnesio o vitamina D falla en la mitad), y frenar ahí dejaba
+     fuera productos buenos sin que se notara — el 30-nov-2026 se copiaron 13 de 19 omega 3 por
+     esto. Con `forzar` la característica entra vacía, que es lo que esas páginas ya hacen con
+     las fichas incompletas, y queda el aviso en el resumen. Lo demás (enlace, ID, familia,
+     precio) nunca se salta. */
+  if (faltan.length && !item.forzar) { nota(`faltan características obligatorias: ${faltan.join(', ')}`); continue; }
+  if (faltan.length) avisos.push({ id: item.id, aviso: `publicado sin ${faltan.join(', ')} (forzado desde el Centro)` });
 
   const r = await resolverAfiliado(linkML).catch(e => ({ ok: false, motivo: 'red: ' + e.message }));
   if (!r.ok) { nota(`el enlace no se pudo leer (${r.motivo})`); continue; }

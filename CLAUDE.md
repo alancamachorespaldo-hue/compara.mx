@@ -514,6 +514,18 @@ El flujo completo, de la API al sitio:
    producto en la base y su tarjeta en la página, y hace commit. En la máquina es lo mismo con
    `node scripts/aplicar-nuevos.mjs cambios.json --aplicar`. Nada se publica solo al pegar el enlace.
 
+**Nada se queda fuera en silencio (30-nov-2026).** Alan marcó 19 omega 3 con enlace, dio
+«Dar de alta», copió y solo se publicaron 13: a 6 les faltaba `porciones` (la obligatoria de la
+categoría), y el único aviso era un toast que se va solo. La API da `porciones` en ~55% de omega 3,
+47% de vitamina D y 51% de complejo B, así que la pérdida era de todos los días y en todas las
+categorías. Ahora: «Dar de alta» deja un **aviso fijo** con la lista de los que no entraron y por
+qué (con «Marcar solo estos»), la barra pinta un chip rojo **«N marcados que NO van»**, y «Copiar
+para publicar» dice «Copiados 13 de 19 marcados» cuando copia de menos. Y cuando lo único que
+falta es una característica, el botón **«Dar de alta de todos modos»** los manda con `forzar:true`
+en el JSON; `aplicar-nuevos.mjs` publica esos con la característica vacía —lo que esas páginas ya
+hacen con las fichas incompletas— y lo dice en el resumen. `forzar` **solo** se salta las
+obligatorias: sin enlace, sin ID, sin familia o sin precio no se publica nunca.
+
 **Eliminar es en dos pasos, sin `confirm()`**: el artifact corre en un iframe de caja de arena,
 donde `confirm()` no abre nada y devuelve `false` — por eso el botón Eliminar no hacía nada
 (26-nov-2026). Ahora el primer clic lo pone en «¿Seguro?» y el segundo lo quita de la bandeja.
