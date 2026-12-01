@@ -913,22 +913,53 @@ export const CATEGORIAS = {
         LENS_TREATMENT: 'micas',
       },
       tipos: { intercambiables: 'texto' },
+      /* Medido sobre los 53 catálogos publicados (30-nov-2026): la API habla el idioma de cada
+         vendedor, así que el mismo dato llega en diez redacciones. Con el vocabulario corto de
+         antes se descartaban 35 valores que SÍ teníamos —«iOS/Android» no casaba con
+         'android ios', «Cuadrado» no casaba con 'cuadrada', «Transiciones» no casaba con
+         'transitions'— y las tarjetas salían en «Sin dato» teniendo el dato en la mano.
+         Lo ambiguo se sigue dejando fuera: «Cuadrado/Rectangular» no se decide por el sitio. */
       valores: {
         forma: {
-          rectangular: 'Rectangular', cuadrada: 'Cuadrada', redonda: 'Redonda', ovalada: 'Ovalada',
+          rectangular: 'Rectangular', 'rectangular wayfarer': 'Rectangular',
+          cuadrada: 'Cuadrada', cuadrado: 'Cuadrada',
+          redonda: 'Redonda', redondo: 'Redonda',
+          ovalada: 'Ovalada', ovalado: 'Ovalada',
+          // Envolventes: las de realidad aumentada (VITURE Luma) y las deportivas (Oakley Vanguard).
+          wraparound: 'Envolvente', envolvente: 'Envolvente', deportivo: 'Envolvente', deportiva: 'Envolvente',
         },
+        /* Casi todas son compatibles con los dos sistemas y cada ficha lo escribe distinto.
+           «Bluetooth» y «Genérica» no dicen el sistema operativo: se quedan fuera a propósito. */
         compatibilidad: {
-          'android ios': 'Android e iOS', android: 'Solo Android', ios: 'Solo iOS',
+          'android ios': 'Android e iOS', 'ios android': 'Android e iOS',
+          'apple android ios': 'Android e iOS', 'android y apple': 'Android e iOS',
+          'android e ios': 'Android e iOS', 'ios y android': 'Android e iOS',
+          'compatible con los sistemas android y apple': 'Android e iOS',
+          'bluetooth compatible ios y android': 'Android e iOS',
+          'ios 14 4 o superior y android 10 0 o superior': 'Android e iOS',
+          android: 'Solo Android', ios: 'Solo iOS',
         },
         // El vocabulario que ya enseña la página; la API mezcla español e inglés («Plastic»).
         armazon: {
           plastico: 'Plástico', plastic: 'Plástico', inyectado: 'Inyectado', tr90: 'TR90', abs: 'ABS',
           'propionato inyectado': 'Propionato (Inyectado)', propionato: 'Propionato (Inyectado)',
+          policarbonato: 'Policarbonato', polycarbonate: 'Policarbonato', pc: 'Policarbonato',
+          'pc abs': 'PC+ABS', 'tr90 abs': 'TR90+ABS',
+          // O Matter es el nylon propio de Oakley; se nombra así en sus fichas.
+          'o matter': 'O Matter (Oakley)',
         },
+        /* «Protector UV» lo cumple cualquier lente de sol y no distingue nada; «G15 VERDE» es un
+           color, no un tratamiento; «Prizm» es el tinte de Oakley y va por su cuenta. Fuera los tres. */
         micas: {
           clasica: 'Clásicas', clasicas: 'Clásicas', degrade: 'Degradadas', degradadas: 'Degradadas',
           transitions: 'Transitions (fotocromáticas)', fotocromaticas: 'Transitions (fotocromáticas)',
-          espejadas: 'Espejadas', 'filtro de luz azul': 'Filtro de luz azul',
+          transiciones: 'Transitions (fotocromáticas)', 'cambio de color': 'Transitions (fotocromáticas)',
+          'color solido transitions': 'Transitions (fotocromáticas)',
+          espejadas: 'Espejadas', espejada: 'Espejadas', 'espejada degradada': 'Espejadas',
+          'filtro de luz azul': 'Filtro de luz azul', 'filtro de luz azul violeta': 'Filtro de luz azul',
+          'proteccion luz azul': 'Filtro de luz azul',
+          'polarizado lineal': 'Polarizadas', 'polarizado uv400': 'Polarizadas',
+          polarizado: 'Polarizadas', polarizada: 'Polarizadas', polarizadas: 'Polarizadas',
         },
       },
       // Nada bloquea: lo que define a estos lentes en la página (familia, generación, micas) es
