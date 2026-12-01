@@ -1184,6 +1184,19 @@ function banPistas(p,clave){
   // «porciones» encuentre «porción» y «porcion».
   var pal=sinAc(String(clave).replace(/([a-z0-9])([A-Z])/g,'$1 $2')).split(/[^a-z0-9]+/)
     .filter(function(w){return w.length>=3}).map(function(w){return w.replace(/e?s$/,'')});
+  /* Mercado Libre guarda el mismo hecho con otro nombre según el vendedor: el GNC Fish Oil no
+     trae «Cantidad de porciones» pero sí «Unidades por envase: 360» (27-nov-2026, Alan). Estas
+     palabras amplían la BÚSQUEDA de citas, nunca el mapeo: medido en los 4 suplementos, de 42
+     fichas que traen los dos atributos 11 NO coinciden —una porción puede ser 2 o 3 cápsulas,
+     así que 120 unidades son 60 porciones—, o sea que copiar unidades a porciones se equivocaría
+     en 1 de cada 4. Por eso se enseña y lo decides tú. */
+  var SIN={porciones:['unidad','capsula','tableta','comprimido','gomita','contenido','cantidad','servicio'],
+    contenidoGramos:['contenido','peso','gramo','tamano'],
+    capacidad:['litro','capacidad','volumen'],capacidadL:['litro','capacidad','volumen'],
+    capacidadKg:['kilo','carga','capacidad'],capacidadTotal:['litro','capacidad','volumen'],
+    almacenamiento:['disco','ssd','memoria interna'],ram:['memoria'],
+    pantalla:['pulgada','display','tamano de pantalla'],pulgadas:['pulgada','tamano de pantalla']};
+  (SIN[clave]||[]).forEach(function(w){if(pal.indexOf(w)<0)pal.push(w)});
   if(!pal.length)return [];
   var casa=function(t){var n=sinAc(t);return pal.some(function(w){return n.indexOf(w)>=0})};
   /* Solo la CITA, nunca el valor ya extraído. Se probó sacar el número pegado a la palabra y
@@ -1501,7 +1514,9 @@ function banDetalle(p){
     '<div class="row"><button class="btn pri" id="ban_ok" type="button">Guardar cambios</button></div>'+
     ((p.caracteristicas||[]).length?'<div class="why"><b>Lo que presume la ficha (por verificar)</b>'+
       p.caracteristicas.map(function(t){return esc(t)}).join(' · ')+'</div>':'')+
-    '<details><summary class="sm">Todos los atributos que devolvió la API ('+Object.keys(p.atributos||{}).length+')</summary>'+
+    /* Abierto cuando falta una obligatoria: el dato suele estar aquí con otro nombre y un
+       <details> cerrado no se abre nunca. Con la ficha completa vuelve a plegarse. */
+    '<details'+(banFaltan(p).length?' open':'')+'><summary class="sm">Todos los atributos que devolvió la API ('+Object.keys(p.atributos||{}).length+')</summary>'+
       '<dl class="kv">'+Object.keys(p.atributos||{}).map(function(k){
         return '<dt>'+esc(k)+'</dt><dd>'+esc(p.atributos[k])+'</dd>'}).join('')+'</dl></details>';
   var cuerpoEnlace =
