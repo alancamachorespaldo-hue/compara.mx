@@ -762,7 +762,7 @@ footer{background:var(--tx);padding:34px 0 24px;color:#fff}
     var imgH=d.imagen?'<img src="'+d.imagen+'" alt="'+nm+'" loading="lazy" referrerpolicy="no-referrer">':'';
     var pctH=d.pct?'<span class="deal-pct">&#8722;'+d.pct+'%</span>':'';
     var wasH=d.precioAntes?'<span class="deal-was">'+fmt(d.precioAntes)+'</span>':'';
-    var safeId=(d.id||'').replace(/'/g,"\\'");
+    var safeId=String(d.id==null?'':d.id).replace(/'/g,"\\'");
     var safeLbl=s.label.replace(/'/g,"\\'");
     var esAmz=d.plataforma==='amazon',precio=d.precioOferta||d.precioML,href=esAmz?d.linkAmz:d.linkML;
     var selBtn='<span class="deal-sel" role="checkbox" aria-checked="false" aria-label="Seleccionar para comparar" onclick="dealToggleSel(\''+safeLbl+'\',\''+safeId+'\',this,event)">○</span>';

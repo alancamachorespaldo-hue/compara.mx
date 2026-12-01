@@ -15,7 +15,7 @@ const drops = productos
   .map(p => ({ p, b: mejorBajada(p) }))
   .filter(x => x.b)
   .map(({ p, b }) => ({
-    id:          p.id,
+    id:          String(p.id), // la base trae ids numéricos en algunas cafeteras; los consumidores esperan texto
     nombre:      p.nombre,
     imagen:      p.imagen,
     precioML:    p.precioML || null,
