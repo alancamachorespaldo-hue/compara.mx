@@ -1,15 +1,28 @@
 {
-  "fecha": "2026-11-30",
-  "generado": "2026-11-30T15:37:08.472Z",
+  "fecha": "2026-12-01",
+  "generado": "2026-12-01T01:14:04.717Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 613,
-    "soltadas": 0,
+    "bajadasVigentes": 638,
+    "soltadas": 1,
     "sinSerie": 0,
-    "pocosDatos": 23
+    "pocosDatos": 38
   },
-  "soltadas": []
+  "soltadas": [
+    {
+      "categoria": "cafeteras",
+      "id": "cafetera-mlm6076298-36",
+      "nombre": "Cafetera Oster Cafeteras para uso doméstico BVSTDC4411 automática plateada de goteo",
+      "mlId": "MLM6076298",
+      "anclaSoltada": 2899,
+      "precioHoy": 1599,
+      "mediana30": 1599,
+      "pctQueAnunciaba": 45,
+      "vecesSobreLaMediana": 1.81,
+      "dias": 30
+    }
+  ]
 }
