@@ -892,6 +892,7 @@ export const CATEGORIAS = {
   },
   tecnologia_lentes: {
     titulo: 'Lentes inteligentes', file: 'tecnologia/lentes-inteligentes/index.html', varName: 'productos',
+    descuentos: 'tecnologia/lentes-inteligentes/descuentos.json',
     /* La categoría donde la API da menos: MLM459592 «Lentes Inteligentes» NO tiene ranking
        (404), así que aquí solo hay búsqueda, y de 150 resultados salen ~17 activos, casi todos
        genéricos. Los Ray-Ban Meta y Oakley Meta que esta página cura se siguen dando de alta a

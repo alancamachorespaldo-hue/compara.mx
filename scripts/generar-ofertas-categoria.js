@@ -32,6 +32,7 @@ const CATEGORIAS = {
   tecnologia_bocinas:     'tecnologia/bocinas/descuentos.json',
   tecnologia_audifonos:   'tecnologia/audifonos/descuentos.json',
   tecnologia_smartwatches:'tecnologia/smartwatches/descuentos.json',
+  tecnologia_lentes:      'tecnologia/lentes-inteligentes/descuentos.json',
   streaming:              'entretenimiento/streaming/descuentos.json',
   televisiones:           'entretenimiento/televisiones/descuentos.json',
   refrigeradores:         'electrodomesticos/refrigeradores/descuentos.json',
