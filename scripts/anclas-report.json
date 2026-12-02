@@ -1,27 +1,51 @@
 {
-  "fecha": "2026-12-01",
-  "generado": "2026-12-01T01:14:04.717Z",
+  "fecha": "2026-12-02",
+  "generado": "2026-12-02T06:19:34.465Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 638,
-    "soltadas": 1,
+    "bajadasVigentes": 615,
+    "soltadas": 3,
     "sinSerie": 0,
-    "pocosDatos": 38
+    "pocosDatos": 68
   },
   "soltadas": [
     {
+      "categoria": "videojuegos_consolas",
+      "id": "CON-XBOSW-001",
+      "nombre": "Consola Xbox One S 1TB Blanca",
+      "mlId": "MLM14114827",
+      "anclaSoltada": 14990,
+      "precioHoy": 5700,
+      "mediana30": 5700,
+      "pctQueAnunciaba": 62,
+      "vecesSobreLaMediana": 2.63,
+      "dias": 30
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "id": "JUE-062",
+      "nombre": "Videojuego FIFA 21 Legacy Edition para Nintendo Switch Físico",
+      "mlId": "MLM16142550",
+      "anclaSoltada": 3113,
+      "precioHoy": 1249,
+      "mediana30": 1249,
+      "pctQueAnunciaba": 60,
+      "vecesSobreLaMediana": 2.49,
+      "dias": 30
+    },
+    {
       "categoria": "cafeteras",
-      "id": "cafetera-mlm6076298-36",
-      "nombre": "Cafetera Oster Cafeteras para uso doméstico BVSTDC4411 automática plateada de goteo",
-      "mlId": "MLM6076298",
-      "anclaSoltada": 2899,
-      "precioHoy": 1599,
-      "mediana30": 1599,
-      "pctQueAnunciaba": 45,
-      "vecesSobreLaMediana": 1.81,
+      "id": "cafetera-mlm20789463-57",
+      "nombre": "Ninja CE251 Negro / Acero Inoxidable",
+      "mlId": "MLM20789463",
+      "anclaSoltada": 3999,
+      "precioHoy": 2576,
+      "mediana30": 2576,
+      "pctQueAnunciaba": 36,
+      "vecesSobreLaMediana": 1.55,
       "dias": 30
     }
   ]
