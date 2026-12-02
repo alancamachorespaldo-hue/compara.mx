@@ -187,6 +187,9 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Punto de partida para IndexNow: lo que había antes de este commit. Si no hay nada
+          # que confirmar se queda igual a HEAD, el diff sale vacío y no se avisa de nada.
+          echo "INDEXNOW_DESDE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           # -u y no -A: nunca confirma archivos sueltos sin versionar, y antes de llegar aquí ya
           # corrieron check-site.js y validar-datos.js.
           git add -u
@@ -210,3 +213,16 @@ jobs:
           done
           echo "::error::No se pudo publicar después de 3 intentos."
           exit 1
+
+      # Va DESPUÉS del push a propósito: IndexNow le dice al buscador "ven a ver esto ahora",
+      # y si todavía no está publicado se encontraría la página vieja y no volvería en días.
+      # Nunca tumba la corrida: el aviso perdido se manda solo mañana.
+      - name: Avisar a IndexNow qué páginas cambiaron
+        if: success()
+        continue-on-error: true
+        run: |
+          # GitHub Pages tarda 1-2 min en publicar lo que acaba de entrar a main. Avisar antes
+          # de eso sería invitar al buscador a leer la página vieja, que es lo contrario de lo
+          # que queremos.
+          sleep 150
+          node scripts/indexnow.mjs --desde="$INDEXNOW_DESDE" --hasta=HEAD --aplicar
