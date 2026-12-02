@@ -318,6 +318,65 @@ export const CATEGORIAS = {
       firma: ['capacidad', 'potencia'],
     },
   },
+  estufas: {
+    titulo: 'Estufas', file: 'electrodomesticos/estufas/index.html', varName: 'productos',
+    /* Medido sobre la API el 2-dic-2026 con los 19 catálogos de la categoría. Los tres dominios
+       que son estufa: MLM-RANGES (estufa de piso con horno, lo que ML llama «cocina»),
+       MLM-COOKTOPS (parrillas de mesa, empotrables, de gabinete y eléctricas) y
+       MLM-CAMPING_STOVES (la de cartucho de butano). El ranking responde en las dos categorías
+       de Electrodomésticos > Cocción: Estufas (MLM158434, MLM-RANGES) y Parrillas (MLM158540,
+       MLM-COOKTOPS); las de campamento viven en otra rama y solo entran por búsqueda.
+       Cobertura: BURNERS_NUMBER 19/19, HEIGHT y DEPTH 18/19, IGNITION_TYPE 17/19, WIDTH 16/19,
+       GRATES_MATERIAL 15/19, válvulas 16/19, GAS_TYPE+RANGE_GAS_TYPE 14/19,
+       OVEN_VOLUME_CAPACITY 3/19.
+       `tipo` NO se mapea a propósito: el atributo de instalación de ML (MOUNTING_TYPE) dice
+       «De pie» en parrillas de mesa de 10 cm de alto y en una empotrable de 5 quemadores, así
+       que volcarlo metería el producto en el filtro equivocado. Es la clave con la que la página
+       separa piso / gabinete / empotrable / mesa / eléctrica / portátil, así que va como
+       obligatoria y se elige a mano en el Centro antes de publicar. */
+    descubrir: {
+      terminos: [
+        'estufa', 'estufa de piso', 'estufa 4 quemadores', 'estufa 6 quemadores',
+        'estufa de gas', 'estufa empotrable', 'parrilla empotrable', 'parrilla de gas',
+        'parrilla de mesa', 'estufa de gabinete', 'estufa de anaquel', 'cocina integral de gas',
+        'parrilla electrica de induccion', 'estufa portatil para acampar',
+      ],
+      categoriasML: ['MLM158434', 'MLM158540'],
+      dominios: ['MLM-RANGES', 'MLM-COOKTOPS', 'MLM-CAMPING_STOVES'],
+      mapa: {
+        BURNERS_NUMBER: 'quemadores',
+        IGNITION_TYPE: 'encendido',
+        POWER_SUPPLY_TYPES: 'energia',
+        GAS_TYPE: 'gas',
+        WIDTH: 'ancho',
+        HEIGHT: 'alto',
+        DEPTH: 'profundidad',
+        GRATES_MATERIAL: 'parrillas',
+        WITH_SAFETY_VALVES: 'valvulas',
+        OVEN_VOLUME_CAPACITY: 'hornoLitros',
+        COOKTOPS_TOTAL_POWER: 'potenciaW',
+        MODEL: 'modelo',
+      },
+      tipos: {
+        quemadores: 'numero', ancho: 'cm', alto: 'cm', profundidad: 'cm',
+        hornoLitros: 'litros', potenciaW: 'watts', valvulas: 'bool',
+      },
+      /* Vocabulario cerrado: lo que no está aquí se queda vacío y sale en rojo en el Centro.
+         `energia` solo tiene dos valores en la página (Gas / Eléctrica) y el «Gas/Eléctrica» de
+         una estufa de piso con encendido de 127 V es una estufa de gas. */
+      valores: {
+        encendido: { manual: 'Manual', 'electronico': 'Electrónico' },
+        energia: { gas: 'Gas', 'gas electrica': 'Gas', 'corriente domestica': 'Eléctrica' },
+        gas: {
+          lp: 'LP', glp: 'LP', 'licuado glp lp': 'LP', 'gas licuado': 'LP',
+          multigas: 'Multigas', natural: 'Natural', 'gas natural': 'Natural', butano: 'Butano',
+        },
+      },
+      obligatorias: ['tipo', 'quemadores'],
+      recomendadas: ['energia', 'encendido', 'ancho', 'alto', 'profundidad', 'parrillas', 'valvulas', 'gas'],
+      firma: ['quemadores', 'ancho'],
+    },
+  },
   refrigeradores: {
     titulo: 'Refrigeradores', file: 'electrodomesticos/refrigeradores/index.html', varName: 'productos',
     descuentos: 'electrodomesticos/refrigeradores/descuentos.json',

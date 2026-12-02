@@ -32,6 +32,7 @@ window.CMX_SUBS = [
   { name: 'Complejo B',  sub: 'B12, B6, ácido fólico',            icon: '🧬', url: '/suplementos/complejo-b/',     tags: ['complejo b','b12','vitamina b'] },
   { name: 'Vitamina D',  sub: 'D3, con o sin K2',                 icon: '☀️', url: '/suplementos/vitamina-d/',     tags: ['vitamina d','d3'] },
   { name: 'Cafeteras',   sub: 'Espresso, cápsulas, automáticas',  icon: '☕', url: '/electrodomesticos/cafeteras/', tags: ['cafetera','cafe','nespresso','dolce gusto','espresso'] },
+  { name: 'Estufas', sub: 'De piso, gabinete, empotrables y de mesa', icon: '🔥', url: '/electrodomesticos/estufas/', tags: ['estufa','parrilla','cocina','quemadores','estufa de gas','parrilla empotrable','anafre'] },
   { name: 'Refrigeradores', sub: 'French door, side by side, top mount', icon: '🧊', url: '/electrodomesticos/refrigeradores/', tags: ['refrigerador','refri','nevera','heladera','frigobar','french door','side by side'] },
   { name: 'Ollas de Cocción Lenta', sub: 'Programables, con tapa de vidrio', icon: '🍲', url: '/electrodomesticos/ollas/', tags: ['olla','slow cooker','crock pot','crockpot','coccion lenta'] },
   { name: 'Controles',   sub: 'Para consola y PC',                icon: '🎮', url: '/videojuegos/controles/',      tags: ['control','joystick','gamepad'] },

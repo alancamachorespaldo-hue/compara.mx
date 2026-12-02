@@ -12,6 +12,7 @@ export const NOMBRES = {
   freidoras: ['freidora de aire', 'freidoras de aire'],
   microondas: ['microondas', 'microondas'],
   cafeteras: ['cafetera', 'cafeteras'],
+  estufas: ['estufa', 'estufas'],
   refrigeradores: ['refrigerador', 'refrigeradores'],
   lavadoras: ['lavadora', 'lavadoras'],
   ollas: ['olla', 'ollas'],

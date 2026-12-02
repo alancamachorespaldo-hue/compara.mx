@@ -52,7 +52,7 @@ const HUB = {
   celulares: '/celulares/', iphone: '/celulares/iphone/', proteina: '/suplementos/proteina/', creatina: '/suplementos/creatina/',
   magnesio: '/suplementos/magnesio/', omega3: '/suplementos/omega3/', complejob: '/suplementos/complejo-b/', suplementos: '/suplementos/',
   bicis: '/bicis/', laptops: '/laptops/', cafeteras: '/electrodomesticos/cafeteras/', freidoras: '/electrodomesticos/freidoras/',
-  microondas: '/electrodomesticos/microondas/', refrigeradores: '/electrodomesticos/refrigeradores/', lavadoras: '/electrodomesticos/lavadoras/', electro: '/electrodomesticos/', ollas: '/electrodomesticos/ollas/', audifonos: '/tecnologia/audifonos/',
+  microondas: '/electrodomesticos/microondas/', refrigeradores: '/electrodomesticos/refrigeradores/', lavadoras: '/electrodomesticos/lavadoras/', estufas: '/electrodomesticos/estufas/', electro: '/electrodomesticos/', ollas: '/electrodomesticos/ollas/', audifonos: '/tecnologia/audifonos/',
   bocinas: '/tecnologia/bocinas/', smartwatches: '/tecnologia/smartwatches/', lentes: '/tecnologia/lentes-inteligentes/', tecnologia: '/tecnologia/', videojuegos: '/videojuegos/',
   televisiones: '/entretenimiento/televisiones/', salas: '/hogar/salas/', hogar: '/hogar/',
 };
@@ -72,6 +72,7 @@ const RELATED_CATS = {
   microondas: ['/electrodomesticos/freidoras/', '/electrodomesticos/refrigeradores/', '/electrodomesticos/'],
   refrigeradores: ['/electrodomesticos/freidoras/', '/electrodomesticos/microondas/', '/electrodomesticos/cafeteras/'],
   lavadoras: ['/electrodomesticos/refrigeradores/', '/electrodomesticos/microondas/', '/electrodomesticos/freidoras/'],
+  estufas: ['/electrodomesticos/refrigeradores/', '/electrodomesticos/lavadoras/', '/electrodomesticos/microondas/'],
   electro: ['/electrodomesticos/refrigeradores/', '/electrodomesticos/freidoras/', '/electrodomesticos/microondas/'],
   ollas: ['/electrodomesticos/freidoras/', '/electrodomesticos/cafeteras/', '/electrodomesticos/microondas/'],
   audifonos: ['/tecnologia/bocinas/', '/tecnologia/smartwatches/', '/celulares/'],
@@ -102,6 +103,7 @@ function topicOf(p) {
   if (p.startsWith('/electrodomesticos/microondas/')) return 'microondas';
   if (p.startsWith('/electrodomesticos/refrigeradores/')) return 'refrigeradores';
   if (p.startsWith('/electrodomesticos/lavadoras/')) return 'lavadoras';
+  if (p.startsWith('/electrodomesticos/estufas/')) return 'estufas';
   if (p.startsWith('/electrodomesticos/ollas/')) return 'ollas';
   if (p === '/electrodomesticos/') return 'electro';
   if (p.startsWith('/guias/tecnologia/')) {
@@ -177,7 +179,7 @@ const SHARE_BTN = '<button class="btn-share" onclick="shareCurrentPage()" title=
    Sus estilos viven en /assets/css/cmx-home.css mientras solo lo use el inicio. */
 const HUBS_V2 = ['/hogar/', '/electrodomesticos/', '/suplementos/', '/tecnologia/', '/entretenimiento/', '/celulares/', '/bicis/', '/videojuegos/'];
 /* Listados que ya usan la plantilla cmx-list */
-const LISTS_V2 = ['/hogar/salas/', '/tecnologia/lentes-inteligentes/', '/tecnologia/smartwatches/', '/tecnologia/bocinas/', '/celulares/android/', '/celulares/iphone/', '/suplementos/proteina/', '/laptops/', '/electrodomesticos/cafeteras/', '/suplementos/omega3/', '/suplementos/complejo-b/', '/suplementos/creatina/', '/videojuegos/consolas/', '/bicicletas/bici-ruta/', '/bicicletas/bici-electricas/', '/bicicletas/bici-montana/', '/electrodomesticos/freidoras/', '/electrodomesticos/microondas/', '/electrodomesticos/ollas/', '/electrodomesticos/refrigeradores/', '/electrodomesticos/lavadoras/', '/entretenimiento/televisiones/', '/tecnologia/audifonos/'];
+const LISTS_V2 = ['/hogar/salas/', '/tecnologia/lentes-inteligentes/', '/tecnologia/smartwatches/', '/tecnologia/bocinas/', '/celulares/android/', '/celulares/iphone/', '/suplementos/proteina/', '/laptops/', '/electrodomesticos/cafeteras/', '/suplementos/omega3/', '/suplementos/complejo-b/', '/suplementos/creatina/', '/videojuegos/consolas/', '/bicicletas/bici-ruta/', '/bicicletas/bici-electricas/', '/bicicletas/bici-montana/', '/electrodomesticos/freidoras/', '/electrodomesticos/microondas/', '/electrodomesticos/ollas/', '/electrodomesticos/refrigeradores/', '/electrodomesticos/lavadoras/', '/electrodomesticos/estufas/', '/entretenimiento/televisiones/', '/tecnologia/audifonos/'];
 /* Guías con el sistema nuevo (skill guia-ml-noviembre-2026): mismo encabezado que los listados */
 const GUIAS_V2 = ['/guias/celulares/precios-iphone-mexico/', '/guias/celulares/iphone-menos-20000-mexico/', '/guias/celulares/mejores-celulares-menos-5000/', '/guias/celulares/celulares-menos-3000-mexico/', '/guias/celulares/mejores-celulares-calidad-precio/', '/guias/cafeteras/espresso-menos-2000/', '/suplementos/creatina/creatina-mexico-cual-comprar/', '/guias/videojuegos/que-consola-comprar-gta-6/', '/guias/videojuegos/gta-6-guia-completa/', '/guias/laptops/macbook-reacondicionadas/', '/guias-compra/freidoras/oster-freidoras-vale-la-pena/', '/guias/televisiones/smart-tv-menos-5000/', '/guias/televisiones/smart-tv-menos-3000/'];
 /* Página de ofertas (/ofertas/): encabezado y pie del rediseño, y pie solo-Mercado Libre. */
