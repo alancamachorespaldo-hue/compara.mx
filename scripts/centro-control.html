@@ -5068,15 +5068,40 @@ var R_PLANTILLAS=[
   ['tip','Consejo de compra','contenido que no vende nada: qué mirar antes de comprar'],
   ['libre','Libre','lo escribes tú desde cero']
 ];
-var R_HASH={laptops:['#laptops','#computadoras'],celulares:['#celulares','#smartphone'],iphone:['#iPhone','#Apple'],
-  android:['#Android','#smartphone'],proteina:['#proteina','#gym','#suplementos'],creatina:['#creatina','#gym'],
-  omega3:['#omega3','#salud'],magnesio:['#magnesio','#salud'],'complejo-b':['#vitaminas','#salud'],'vitamina-d':['#vitaminaD','#salud'],
-  freidoras:['#freidoraDeAire','#cocina'],microondas:['#microondas','#cocina'],cafeteras:['#cafe','#cafetera'],
-  lavadoras:['#lavadora','#hogar'],refrigeradores:['#refrigerador','#hogar'],ollas:['#cocina','#ollaExpress'],
-  televisiones:['#smartTV','#television'],streaming:['#streaming','#smartTV'],audifonos:['#audifonos','#audio'],
-  bocinas:['#bocinas','#audio'],smartwatches:['#smartwatch','#wearables'],consolas:['#gaming','#consolas'],
-  juegos:['#gaming','#videojuegos'],controles:['#gaming','#controles'],bicis:['#bicicletas','#ciclismo'],
-  salas:['#muebles','#hogar'],'lentes-inteligentes':['#tecnologia','#gadgets']};
+/* Los hashtags van por CLAVE REAL de la categoria (la de merged-admin.json, que
+   es la que trae `D.categorias`), no por el nombre corto: con `consolas` o
+   `android` en lugar de `videojuegos_consolas` y `celulares_android`, 14 de las
+   28 categorias salian sin ningun hashtag de tema. */
+var R_HASH={
+  laptops:['#laptops','#computadoras'],
+  celulares_iphone:['#iPhone','#Apple','#celulares'],
+  celulares_android:['#Android','#smartphone','#celulares'],
+  proteina:['#proteina','#gym','#suplementos'],
+  creatina:['#creatina','#gym','#suplementos'],
+  omega3:['#omega3','#salud','#suplementos'],
+  magnesio:['#magnesio','#salud','#suplementos'],
+  complejo_b:['#vitaminas','#salud','#suplementos'],
+  vitamina_d:['#vitaminaD','#salud','#suplementos'],
+  freidoras:['#freidoraDeAire','#cocina'],
+  microondas:['#microondas','#cocina'],
+  cafeteras:['#cafe','#cafetera'],
+  ollas:['#cocina','#ollaExpress'],
+  lavadoras:['#lavadora','#hogar'],
+  refrigeradores:['#refrigerador','#hogar'],
+  hogar_salas:['#muebles','#hogar','#sala'],
+  televisiones:['#smartTV','#television'],
+  streaming:['#streaming','#smartTV'],
+  tecnologia_audifonos:['#audifonos','#audio'],
+  tecnologia_bocinas:['#bocinas','#audio'],
+  tecnologia_smartwatches:['#smartwatch','#wearables'],
+  tecnologia_lentes:['#tecnologia','#gadgets'],
+  videojuegos_consolas:['#gaming','#consolas'],
+  videojuegos_juegos:['#gaming','#videojuegos'],
+  videojuegos_controles:['#gaming','#controles'],
+  bicis:['#bicicletas','#ciclismo'],
+  bicisMontana:['#bicicletas','#MTB','#ciclismo'],
+  bicisGravelRuta:['#bicicletas','#ciclismoDeRuta','#gravel']
+};
 
 function rCat(clave){return (D&&D.categorias||[]).filter(function(c){return c.clave===clave})[0]||null}
 function rProd(key){
