@@ -40,10 +40,13 @@ Antes de decidir filtros o características, mide el catálogo con Node (evalúa
 Con eso propón a Alan, en una tabla corta, y espera su visto bueno si hay duda:
 - **Características de la tarjeta** (máx. 5–6, las que más productos tienen y más ayudan a decidir). **Confianza del comprador (obligatorio cuando exista el dato):** `Calificación` como estrellas con las opiniones entre paréntesis (p. ej. `4.9 (3,914)`, el valor que traiga la ficha/API, nunca redondeado ni inventado) y `Vendidos` (cantidad de unidades vendidas, p. ej. `1,200 vendidos`). Ir en la tarjeta (filas arriba, con iconos `star` y `cart`) y en la comparativa. Si el producto no trae el dato, la fila no se muestra (tarjeta) o dice "Sin dato" (comparativa). Alan: saber cuánta gente ya compró y cómo lo calificó es de lo que más pesa en la decisión. En la comparativa `Calificación` solo puntúa con ≥ 30 opiniones y `Vendidos` puntúa por cantidad.
   Antes de proponer, mide cuántos productos tienen estrellas, opiniones y vendidos y dilo en la tabla. Si la categoría no los tiene (la API de ML con nuestras credenciales da 403 en `/reviews` y en `/items/{id}`, o sea no entrega ni calificaciones ni `sold_quantity`), dilo en el reporte: no se llenan a mano ni se inventan.
-- **Histórico de precio**: mide cuántos productos de la categoría tienen datos en
+- **Histórico de precio**: va en TODAS las categorías, también en una recién creada (ver
+  "Histórico de precio" más abajo). Mide de todos modos cuántos productos tienen datos en
   `assets/data/historico/<categoria>.json` y en qué estado (`completo` / `parcial` / `nuevo` /
-  `insuficiente`). Dilo en la tabla. Si el archivo no existe o casi ningún producto llega a 7
-  registros, la categoría va **sin** histórico y se reporta; no se activa "para que se vea".
+  `insuficiente`) y dilo en la tabla, para que Alan sepa qué va a ver hoy: en una categoría nueva
+  la ventana dirá "Producto recién incorporado… necesitamos al menos 7 días", que es la verdad y se
+  llena sola con las corridas diarias. Lo que NO se hace es inventar datos ni dibujar una gráfica
+  con menos de 7 registros: eso ya lo impide `cmx-historico.js`.
 - **Filtros** (Marca casi siempre; el resto según los datos). Un campo con menos de ~40 % de cobertura no sirve de filtro.
 - **Criterios de comparación** y cuáles pueden puntuarse ("más es mejor", "menos es mejor", sí/no). Si no se puede decir objetivamente cuál es mejor, la fila va sin `score`.
 
@@ -64,7 +67,7 @@ Trabaja con un script Node de reemplazos con ancla verificada (si un ancla no ap
 4. `<main class="cl">` con: hero (`cl-hero`, h1 único, buscador, 3 fotos `data-cmx-img`), centinela + barra fija (`cl-sentinel`, `cl-sticky` con pasos y `cl-bar`: Filtros, chips, Ordenar, Guardados), `cl-layout` (aside `cl-filters` vacío + `cl-main` con contador, grid, vacío, mostrar más) y `cl-below` (guías, cómo elegir, FAQ, editorial). **`cl-below` va DENTRO de `cl-layout`** (como último hijo, después de `cl-main`), no como hermano: así el panel de filtros sigue fijo hasta el final del contenido de la página y no desaparece al bajar al texto editorial (CSS: `.cl-layout > .cl-below`). Smartwatches aún tiene `cl-below` como hermano; pendiente de moverlo con el OK de Alan.
    **Formulario "¿No encuentras lo que buscas? Te comparamos."**: justo después de `</main>`, el bloque `<section class="hub-leads">…</section>` copiado tal cual de `/celulares/index.html` (mismo Google Form), envuelto en `<div class="hub-page" style="margin:0;background:transparent">`, y cargar `/assets/css/cmx-hub.css` (después de `cmx-list.css`) y `/assets/js/cmx-hub.js` (defer, al pie). Va en todas las categorías convertidas.
 5. Dock, backdrop, toast y vista de comparativa (`cl-dock`, `cl-backdrop`, `cl-toast`, `cl-cmp-view`) antes del script.
-6. `<script src="/assets/js/cmx-historico.js"></script>` (solo si la categoría lleva histórico;
+6. `<script src="/assets/js/cmx-historico.js"></script>` (**siempre**, en toda categoría;
    **sin `defer` y antes** de `cmx-list.js`, que lo busca en `window.cmxHist` al iniciar),
    `<script src="/assets/js/cmx-list.js"></script>` y luego el script de la página: **el arreglo de productos intacto** + el bloque de pausas si existe + `CmxList.init({...})`. Se elimina la lógica vieja (cardHtml, render, toggleSelect, modal…).
 7. Scripts del pie: quita `favorites.js`, `filters-panel.js`, `cards-enhance.js`, `filters-scroll.js`. Conserva `price-drops.js`, `onboarding.js`, `site-nav.js`, `share.js`.
@@ -106,8 +109,13 @@ Con `variants`, `price`, `link` y los `get`/`score` de `specs` y `compare.rows` 
 - La comparativa ya avisa en cada celda "Sin dato" ("Verifícalo en la publicación de Mercado Libre") y en el pie explica dónde buscarlo; no hace falta configurarlo.
 ### Histórico de precio (30 días)
 
-La plantilla puede mostrar cómo se movió el precio de cada producto en los últimos 30 días.
-**Nunca es obligatorio**: sin `historico` en la configuración, la tarjeta sale igual que siempre.
+La plantilla muestra cómo se movió el precio de cada producto en los últimos 30 días.
+**Va en todas las categorías, incluidas las que se crean hoy** (decisión de Alan, 2-dic-2026): se
+conecta al convertir o crear el listado y no se deja "para después". Salas se publicó el
+1-dic-2026 con `cmx-historico.js` cargado pero sin la clave `historico` en `CmxList.init`, así que
+el botón nunca se pintó y el histórico se perdió de vista aunque el registro diario ya estaba
+corriendo. Técnicamente sigue siendo opcional (sin `historico` en la configuración la tarjeta sale
+igual que siempre), pero omitirlo es un error, no una opción.
 
 **De dónde salen los datos.** La API de Mercado Libre **no** entrega histórico de publicaciones
 ajenas (nov-2026: `/items/{id}` y `/items/{id}/prices` dan 403 con nuestras credenciales, y
@@ -135,7 +143,19 @@ producto mejor compra.
    varias categorías, que se juntan (lo usan las guías que mezclan Android e iPhone).
 3. Con variantes, `histId: (p, v) => …` devolviendo el id de la variante elegida — **el mismo id
    que usa `drop`**, porque el histórico se guarda por variante. Sin variantes no hace falta: usa `p.id`.
-4. Nada más. El botón, la ventana y la sección de la comparativa salen de la plantilla.
+4. **Categoría nueva: deja el archivo creado**, o la página pedirá un JSON que no existe (404) y
+   ninguna tarjeta enseñará el botón. `node scripts/historico-precios.js` (registra el precio de
+   hoy de todo lo que esté en `merged-admin.json`, la categoría nueva incluida) y luego
+   `node scripts/generar-historico.js`, que escribe `assets/data/historico/<categoria>.json` con
+   todas las series en estado `nuevo`. Commitea ese archivo. **`generar-historico.js` reescribe el
+   directorio completo y borra `ofertas.json`** (lo arma después `generar-ofertas.js` en el
+   workflow), así que al correrlo a mano devuelve ese archivo a como estaba
+   (`git checkout -- assets/data/historico/ofertas.json`) antes de commitear.
+5. Comprueba que los ids del arreglo de la página coincidan con las claves de la serie
+   (`<categoria>|<id>` en `scripts/historico-precios.json`). Si el id de la página no es el de la
+   base —pasa en streaming y en celulares—, el histórico sale vacío sin avisar: ahí se resuelve con
+   `histId`.
+6. Nada más. El botón, la ventana y la sección de la comparativa salen de la plantilla.
 
 **Reglas de transparencia (no se negocian)**
 - Menos de 7 registros → **no hay gráfica**. El panel dice desde cuándo registramos ese producto
@@ -220,6 +240,11 @@ Entrega, en este orden: qué cambió; tabla de características/filtros/criterio
 - Páginas con `<base href="https://comparalo.mx/">`: en local cargan estilos del sitio en vivo.
 - Histórico: cargar `cmx-historico.js` con `defer` o después de `cmx-list.js`. `CmxList.init` lee
   `window.cmxHist` al arrancar; si no está, no dibuja el botón y no avisa.
+- Histórico: cargar `cmx-historico.js` y **olvidar la clave `historico`** en `CmxList.init`. Es lo
+  que pasó en Salas (1-dic-2026): el script estaba, el registro diario estaba, y la página no
+  enseñaba nada porque faltaba una línea. Las dos cosas van juntas o no va ninguna.
+- Histórico: dejarlo fuera de una categoría nueva "porque todavía no hay datos". La ventana ya dice
+  desde cuándo registramos; si no se conecta el día del alta, nadie se acuerda después.
 - Histórico: desplegar la gráfica **dentro** de la tarjeta. Se probó (nov-2026) y Alan lo rechazó:
   alarga la tarjeta y a ese tamaño no se leen ni las fechas ni los precios. Va en ventana superpuesta.
 - Histórico: dibujar con menos de 7 registros, rellenar los huecos o publicar la variación con
