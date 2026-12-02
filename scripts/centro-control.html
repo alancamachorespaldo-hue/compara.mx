@@ -285,6 +285,22 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
 .an-row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .an-row .pc{text-align:right;color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums}
 .an-mas{background:none;border:0;color:var(--ac);font:inherit;font-size:12px;font-weight:600;padding:6px;cursor:pointer;text-align:left}
+/* recorridos: una tarjeta por visita, con sus pasos minuto a minuto */
+.an-vis{display:flex;flex-direction:column;gap:9px}
+.an-v{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--surface)}
+.an-v.clic{border-color:var(--ac)}
+.an-v .vh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:7px 11px;background:var(--surface2);font-size:12.5px}
+.an-v .vh .hora{font-weight:800;font-variant-numeric:tabular-nums}
+.an-v .vh .or{font-weight:700;color:var(--ac)}
+.an-v .vh .mu{color:var(--muted)}
+.an-pasos{list-style:none;margin:0;padding:7px 11px 9px}
+.an-pasos li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:9px;font-size:12.5px;padding:2px 0}
+.an-pasos li+li{border-top:1px dashed var(--line)}
+.an-pasos .t{color:var(--faint);font-variant-numeric:tabular-nums;font-size:11.5px;padding-top:2px}
+.an-pasos .q{min-width:0}
+.an-pasos .ru{word-break:break-word}
+.an-pasos .ev{display:inline-block;background:var(--surface2);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:600;margin:2px 4px 0 0;color:var(--muted)}
+.an-pasos .ev.oro{background:var(--ac-soft);color:var(--ac)}
 .an-mapw{position:relative}
 .an-map{width:100%;height:auto;display:block}
 .an-map .tierra{fill:var(--surface2);stroke:var(--faint);stroke-width:1;stroke-linejoin:round}
@@ -5562,7 +5578,7 @@ var AN=null, anPer='7d', anDeDonde='';
 function anUsar(j,origen){
   if(!j||!j.generado)return;
   if(AN&&AN.generado&&AN.generado>=j.generado)return;
-  AN=j; AP=null; anDeDonde=origen;
+  AN=j; AP=null; AR=null; anDeDonde=origen;
   if(VIEW==='analitica')pintarAnalitica();
   if(VIEW==='plan')pRefrescar();   // los KPI de la semana salen de aquí
 }
@@ -5923,11 +5939,13 @@ var AN_MED_NOM={usuarios:'usuarios',sesiones:'sesiones',vistas:'vistas',clics:'c
 function anCargaFiltros(){
   var s=store('anFiltros')||{};
   AF={rango:s.rango||'28',desde:s.desde||'',hasta:s.hasta||'',f:s.f||{},med:s.med||'usuarios',desg:s.desg==null?'origen':s.desg,
-    cols:s.cols||['origen','entrada'],xs:s.xs||'sesiones',xd:s.xd||'desc',xl:100,geo:s.geo||'ciudad'};
+    cols:s.cols||['origen','entrada'],xs:s.xs||'sesiones',xd:s.xd||'desc',xl:100,geo:s.geo||'ciudad',
+    rfecha:s.rfecha||'',rclic:!!s.rclic,rlim:25};
   Object.keys(AF.f).forEach(function(k){if(!AN_DIMS[k]||!Array.isArray(AF.f[k]))delete AF.f[k]});
 }
 function anGuardaFiltros(){
-  store('anFiltros',{rango:AF.rango,desde:AF.desde,hasta:AF.hasta,f:AF.f,med:AF.med,desg:AF.desg,cols:AF.cols,xs:AF.xs,xd:AF.xd,geo:AF.geo});
+  store('anFiltros',{rango:AF.rango,desde:AF.desde,hasta:AF.hasta,f:AF.f,med:AF.med,desg:AF.desg,cols:AF.cols,xs:AF.xs,xd:AF.xd,geo:AF.geo,
+    rfecha:AF.rfecha,rclic:AF.rclic});
 }
 function anToggle(dim,val){
   var a=(AF.f[dim]||[]).slice(), i=a.indexOf(val);
@@ -6415,6 +6433,173 @@ function anPop(dim,ancla){
   setTimeout(function(){document.addEventListener('mousedown',anFueraPop,true);q.focus()},0);
 }
 
+/* ───────── Recorrido de los visitantes (2-dic-2026) ─────────
+   La pregunta de Alan: «¿quién llegó, de dónde, por dónde pasó y a qué le dio
+   clic?». Ninguna cifra agregada lo contesta y la API de GA4 no da identificador
+   de usuario ni de sesión —eso solo sale del export a BigQuery—, así que la
+   visita se RECONSTRUYE: `analitica.mjs` trae las filas con el MINUTO de cada
+   evento (ver `recorridos` allá) y aquí se agrupan por origen + ciudad +
+   dispositivo, cortando cuando aparece un `session_start` o pasan más de 30
+   minutos sin nada, que es la regla de sesión de GA4.
+
+   Lo que esto NO es: una identidad. Dos personas del mismo origen, ciudad y
+   dispositivo en el mismo minuto salen como una sola visita, y una que cruza la
+   medianoche sale partida en dos. La tarjeta lo dice cuando pasa (varios
+   «session_start» en la misma visita) en vez de presentarlo como un hecho. */
+var AR=null;          // recorridos preparados
+var AN_EV_NOM={page_view:'Vio la página',session_start:'Empezó la visita',first_visit:'Primera vez en el sitio',
+  affiliate_click_ml:'Clic a Mercado Libre',click_ml:'Clic a Mercado Libre',affiliate_click_amazon:'Clic a Amazon',affiliate_click_amz:'Clic a Amazon',
+  leads_form_submit:'Dejó sus datos',scroll:'Bajó la página',scroll_profundidad:'Bajó la página',
+  select_product:'Eligió un producto',click_seleccionar_comparar:'Marcó para comparar',click_comparar_categoria:'Comparar desde la categoría',
+  compare_start:'Abrió la comparativa',compare_2_products:'Comparó 2 productos',compare_3_products:'Comparó 3 productos',comparison_section_view:'Vio la comparativa',
+  filtro_aplicar:'Filtró',filtro_precio:'Filtró por precio',filtro_bajada_precio:'Filtró bajadas de precio',filtros_limpiar:'Limpió los filtros',filtro_guardados:'Filtró sus guardados',
+  guardados_abrir:'Abrió sus guardados',favorito_guardar:'Guardó un favorito',favorito_quitar:'Quitó un favorito',save_product:'Guardó un producto',
+  historico_abrir:'Abrió el histórico de precios',historico_cerrar:'Cerró el histórico',historico_sin_datos:'Histórico sin datos',historico_comparativa_view:'Comparó históricos',
+  guide_open:'Abrió una guía',guide_compare_open:'Comparativa de la guía',guide_index_open:'Abrió el índice',guide_offers_open:'Ofertas de la guía',
+  guide_section_click:'Fue a una sección',guide_product_click:'Clic en un producto de la guía',guia_filtro:'Filtró en la guía',guia_configurador:'Usó el configurador',
+  guia_seleccion:'Eligió en la guía',guia_comparar:'Comparó en la guía',search_open:'Abrió el buscador',category_click:'Fue a una categoría',
+  click_ofertas_cta:'Fue a Ofertas',cta_click:'Clic en un botón',click:'Clic',share_click:'Compartió',
+  onboarding_shown:'Vio el tutorial',onboarding_closed:'Cerró el tutorial',onboarding_completed:'Terminó el tutorial',
+  onboarding_step_view:'Paso del tutorial',tutorial_step_view:'Paso del tutorial'};
+function arEvNom(e){return AN_EV_NOM[e]||e}
+function arHora(m){var h=Math.floor(m/60),x=m%60;return (h<10?'0':'')+h+':'+(x<10?'0':'')+x}
+
+function arPrep(){
+  var r=AN&&AN.ga4&&AN.ga4.recorridos; if(!r||!r.filas||!r.filas.length)return null;
+  var DEV={desktop:'Computadora',mobile:'Celular',tablet:'Tableta'};
+  var T={}, et=(AN.ga4.hechos&&AN.ga4.hechos.eventosTienda)||{};
+  (et.ml||[]).forEach(function(e){T[e]='ml'}); (et.amazon||[]).forEach(function(e){T[e]='amz'});
+  var porFecha={};
+  r.filas.forEach(function(x){(porFecha[x[0]]=porFecha[x[0]]||[]).push(x)});
+  return {
+    r:r, porFecha:porFecha,
+    origen:r.dic.fuente.map(anOrigen),
+    dev:r.dic.dispositivo.map(function(x){return DEV[x]||x}),
+    ciudadLbl:r.dic.ciudad.map(function(c,i){return c}),
+    evT:r.dic.evento.map(function(e){return T[e]||''}),
+    inicio:r.dic.evento.map(function(e){return (r.marcaInicio||[]).indexOf(e)>=0})
+  };
+}
+
+/** las visitas de un día, ya reconstruidas y en orden de hora */
+function arVisitas(fi){
+  var R=AR.r, filas=AR.porFecha[fi]||[], g={};
+  filas.forEach(function(x){var k=x[2]+'|'+x[3]+'|'+x[4]+'|'+x[5];(g[k]=g[k]||[]).push(x)});
+  var out=[];
+  Object.keys(g).forEach(function(k){
+    var lista=g[k].slice().sort(function(a,b){return a[1]-b[1]}), cur=null;
+    lista.forEach(function(x){
+      var esIni=AR.inicio[x[6]];
+      if(!cur||(x[1]-cur.fin)>R.corteMin||(esIni&&x[1]>cur.ini)){
+        cur={ini:x[1],fin:x[1],fuente:x[2],ciudad:x[3],estado:x[4],disp:x[5],pasos:[],evs:{},pags:[],clics:0,inicios:0,eventos:0};
+        out.push(cur);
+      }
+      cur.fin=x[1];
+      var ev=R.dic.evento[x[6]], pg=R.dic.pagina[x[7]];
+      if(AR.inicio[x[6]])cur.inicios+=(ev==='session_start'?x[8]:0);
+      else {cur.eventos+=x[8]; cur.pasos.push(x); cur.evs[ev]=(cur.evs[ev]||0)+x[8]}
+      if(AR.evT[x[6]])cur.clics+=x[8];
+      if(ev==='page_view'&&cur.pags.indexOf(pg)<0)cur.pags.push(pg);
+      if(!cur.entrada)cur.entrada=pg;
+    });
+  });
+  out.sort(function(a,b){return a.ini-b.ini});
+  return out;
+}
+
+/* los filtros del tablero que SÍ se pueden aplicar a una visita. El canal no
+   viaja en esta tabla (no cabía en las 9 dimensiones de GA4) y se deduciría de
+   la fuente, así que se ignora y se dice. */
+var AR_IGNORA={canal:1};
+function arPasa(v){
+  var F=AF.f, ok=true;
+  var uno=function(dim,val){var a=F[dim];return !a||!a.length||a.indexOf(val)>=0};
+  ok=ok&&uno('origen',AR.origen[v.fuente])&&uno('fuente',AR.r.dic.fuente[v.fuente]);
+  ok=ok&&uno('ciudad',AR.r.dic.ciudad[v.ciudad]+' · '+AR.r.dic.estado[v.estado])&&uno('estado',AR.r.dic.estado[v.estado]);
+  ok=ok&&uno('dispositivo',AR.dev[v.disp]);
+  /* página de entrada, categoría y tipo salen de la PRIMERA página de la visita */
+  ok=ok&&uno('entrada',v.entrada)&&uno('categoria',anCatNombre(anCat(v.entrada||'')))&&uno('tipo',anTipo(v.entrada));
+  /* evento y página del evento se leen como «la visita pasó por ahí» */
+  if(ok&&F.evento&&F.evento.length)ok=F.evento.some(function(e){return v.evs[e]>0});
+  if(ok&&F.pagina&&F.pagina.length)ok=F.pagina.some(function(p){return v.pasos.some(function(x){return AR.r.dic.pagina[x[7]]===p})});
+  if(ok&&AF.rclic)ok=v.clics>0;
+  return ok;
+}
+
+function arTarjeta(v){
+  /* los pasos de un mismo minuto y una misma página van juntos: así se lee
+     «12:56 /celulares/iphone/ · Filtró ×6 · Vio la comparativa» */
+  var R=AR.r, por={}, orden=[];
+  v.pasos.forEach(function(x){
+    var k=x[1]+'|'+x[7];
+    if(!por[k]){por[k]={min:x[1],pag:R.dic.pagina[x[7]],evs:[]};orden.push(k)}
+    por[k].evs.push({ev:R.dic.evento[x[6]],n:x[8],tienda:AR.evT[x[6]]});
+  });
+  var pasos=orden.map(function(k){return por[k]}).sort(function(a,b){return a.min-b.min});
+  var li=pasos.map(function(p,i){
+    var evs=p.evs.slice().sort(function(a,b){return (a.ev==='page_view'?0:1)-(b.ev==='page_view'?0:1)});
+    var chips=evs.map(function(e){
+      if(e.ev==='page_view')return '';
+      return '<span class="ev'+(e.tienda?' oro':'')+'">'+esc(arEvNom(e.ev))+(e.n>1?' ×'+e.n:'')+'</span>';
+    }).join('');
+    var vio=evs.some(function(e){return e.ev==='page_view'});
+    return '<li><span class="t">'+arHora(p.min)+'</span><span class="q">'+
+      '<span class="ru">'+(i===0?'Llegó a ':(vio?'Pasó a ':'En '))+esc(p.pag)+'</span>'+(chips?'<br>'+chips:'')+'</span></li>';
+  }).join('');
+  var dur=v.fin-v.ini;
+  var ciudad=R.dic.ciudad[v.ciudad], estado=R.dic.estado[v.estado];
+  return '<div class="an-v'+(v.clics?' clic':'')+'">'+
+    '<div class="vh"><span class="hora">'+arHora(v.ini)+'</span>'+
+      '<span class="or">'+esc(AR.origen[v.fuente])+'</span>'+
+      '<span class="mu">'+esc(ciudad===estado?ciudad:ciudad+', '+estado)+'</span>'+
+      '<span class="mu">'+esc(AR.dev[v.disp])+'</span>'+
+      '<span class="mu">'+(dur?dur+' min · ':'')+v.pags.length+' '+(v.pags.length===1?'página':'páginas')+'</span>'+
+      (v.clics?'<span class="chip ac">'+v.clics+' clic'+(v.clics>1?'s':'')+' a tienda</span>':'')+
+      (v.inicios>1?'<span class="chip warn" title="GA4 contó '+v.inicios+' inicios de sesión en este mismo minuto, origen y ciudad: pueden ser varias personas a la vez">≈'+v.inicios+' juntas</span>':'')+
+    '</div><ul class="an-pasos">'+li+'</ul></div>';
+}
+
+function anRecorridos(){
+  if(!AR)return '';
+  var R=AR.r, fechas=R.fechas;
+  /* cada día con cuántas visitas tiene (ya filtradas), para elegir con criterio */
+  var cache={}, dias=fechas.map(function(f,i){
+    var vs=arVisitas(i).filter(arPasa); cache[f]=vs;
+    return {f:f,i:i,n:vs.length,clics:vs.reduce(function(s,v){return s+(v.clics>0?1:0)},0)};
+  });
+  var sel=AF.rfecha&&cache[AF.rfecha]?AF.rfecha:null;
+  if(!sel){ /* por defecto, el día más reciente que tenga algo */
+    for(var k=dias.length-1;k>=0;k--)if(dias[k].n){sel=dias[k].f;break}
+    if(!sel)sel=fechas[fechas.length-1];
+  }
+  var vs=cache[sel]||[];
+  var SEM=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var p=sel.split('-'), dow=SEM[new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()];
+  var porOrigen={};
+  vs.forEach(function(v){var o=AR.origen[v.fuente];porOrigen[o]=(porOrigen[o]||0)+1});
+  var top=Object.keys(porOrigen).sort(function(a,b){return porOrigen[b]-porOrigen[a]}).slice(0,4)
+    .map(function(o){return porOrigen[o]+' de '+o}).join(' · ');
+  var conClic=vs.filter(function(v){return v.clics>0}).length;
+  var pills=dias.map(function(d){
+    return '<button type="button" class="an-pill'+(d.f===sel?' on':'')+'" data-act="rfecha" data-v="'+d.f+'" title="'+esc(d.f)+'">'+
+      esc(anDia(d.f))+'<span class="t" style="color:var(--faint);font-weight:600">'+d.n+(d.clics?' · '+d.clics+'↗':'')+'</span></button>';
+  }).join('');
+  var ign=Object.keys(AF.f).filter(function(k){return AF.f[k]&&AF.f[k].length&&AR_IGNORA[k]});
+  return '<div class="card"><div class="hd"><h3>Recorrido de los visitantes</h3>'+
+    '<span class="note">minuto a minuto · últimos '+R.dias+' días ('+esc(anDia(R.desde))+' – '+esc(anDia(R.hasta))+')</span>'+
+    '<button type="button" class="an-pill'+(AF.rclic?' on':'')+'" data-act="rclic" style="margin-left:auto">'+(AF.rclic?'✓ ':'')+'Solo con clic a tienda</button></div>'+
+    '<div class="bd stack">'+
+    '<div class="an-fbar"><span class="an-lbl">Día</span>'+pills+'</div>'+
+    '<div class="an-prev">El <b>'+dow+' '+esc(anDia(sel))+'</b>: <b>'+vs.length+'</b> '+(vs.length===1?'visita':'visitas')+
+      (top?' · '+esc(top):'')+' · <b>'+conClic+'</b> con clic a tienda'+
+      (anActivos().length?' <span class="sm">(con los filtros de arriba'+(ign.length?', menos '+ign.map(function(k){return AN_DIMS[k].t}).join(' y ')+', que no viaja en esta tabla':'')+')</span>':'')+'</div>'+
+    (vs.length?'<div class="an-vis">'+vs.slice(0,AF.rlim).map(arTarjeta).join('')+'</div>':
+      '<p class="sm" style="margin:0">Ese día no hubo visitas con estos filtros.</p>')+
+    (vs.length>AF.rlim?'<button type="button" class="btn sm" data-act="rmas">Ver 25 más (de '+vs.length+')</button>':'')+
+    '<div class="an-nota">Una <b>visita</b> es lo que GA4 llama sesión, reconstruida aquí: GA4 no entrega un identificador de persona —eso solo sale del export a BigQuery—, así que se juntan los eventos del mismo <b>origen, ciudad y dispositivo</b> y se corta en cada inicio de sesión o tras '+R.corteMin+' minutos sin nada. Dos personas iguales en el mismo minuto saldrían juntas (la tarjeta lo avisa) y una visita que cruza la medianoche sale partida. Las horas son las de la propiedad de GA4.</div>'+
+    '</div></div>';
+}
+
 /* el tablero completo (todo lo de GA4); Search Console va aparte, abajo */
 function anPintarDash(){
   var v=el('anDash'); if(!v||!AP)return;
@@ -6441,6 +6626,7 @@ function anPintarDash(){
         anPanel('estado','Estados',10)+
         anPanel('dispositivo','Dispositivo',5)+
       '</div></div>'+
+    (AR?'<div class="sec"><div class="sech"><h2>¿Quién fue y qué hizo?</h2><span class="note">la visita de cada persona, paso por paso</span></div>'+anRecorridos()+'</div>':'')+
     '<div class="sec">'+anMetas()+'</div>'+
     '<div class="sec">'+anExplorador()+'</div>';
   v.innerHTML=h;
@@ -6471,6 +6657,9 @@ function anEnlazaDash(v){
     }
     else if(act==='sortx'){var k=a.getAttribute('data-k');if(AF.xs===k)AF.xd=AF.xd==='asc'?'desc':'asc';else{AF.xs=k;AF.xd=k.indexOf('d:')===0?'asc':'desc'}}
     else if(act==='xmas'){AF.xl+=100}
+    else if(act==='rfecha'){AF.rfecha=val;AF.rlim=25}
+    else if(act==='rclic'){AF.rclic=!AF.rclic;AF.rlim=25}
+    else if(act==='rmas'){AF.rlim+=25}
     else if(act==='metaver'){
       var o=AKPI.filter(function(x){return x.id===a.getAttribute('data-id')})[0]; if(!o)return;
       var PM=anMetaPeriodo(o);
@@ -6512,6 +6701,39 @@ function anEnlazaDash(v){
   });
 }
 
+/* Lo que se descartó por venir de la copia local del sitio, dicho en pantalla.
+   El 1-dic-2026 una auditoría de los enlaces de afiliado abrió el sitio en
+   http://localhost:8765 y dejó 434 clics a tienda falsos en un día: más que todo
+   un mes de clics de verdad. El interruptor de `sync-ga-local.js` evita que
+   vuelva a entrar, pero GA4 ya no deja borrar lo recogido, así que la analítica
+   lo resta. Se enseña en vez de callarse: una cifra corregida sin decirlo es la
+   misma trampa al revés. */
+function anAvisoLocal(){
+  var x=AN.ga4&&AN.ga4.hechos&&AN.ga4.hechos.excluidoLocal, h='';
+  if(x&&x.eventos){
+    var CL={affiliate_click_ml:1,click_ml:1,affiliate_click_amazon:1,affiliate_click_amz:1};
+    var pe=Object.keys(x.porEvento||{}).sort(function(a,b){return x.porEvento[b]-x.porEvento[a]});
+    var clics=pe.filter(function(e){return CL[e]}).reduce(function(s,e){return s+x.porEvento[e]},0);
+    var pf=Object.keys(x.porFecha||{}).sort(function(a,b){return x.porFecha[b]-x.porFecha[a]}).slice(0,6);
+    h+='<div class="sec"><details class="card"><summary class="hd" style="cursor:pointer"><h3>Pruebas locales descartadas</h3>'+
+      '<span class="note">'+anNum(x.eventos)+' eventos fuera, '+anNum(clics)+' de ellos clics a tienda · '+esc((x.hosts||[]).join(', ')||'localhost')+'</span></summary>'+
+      '<div class="bd stack"><p class="sm" style="margin:0">Las páginas llevan dentro el GA4 de <b>producción</b>, así que abrir la copia local del sitio manda eventos de verdad a esta propiedad. '+
+      'Pasó el <b>1-dic-2026</b> con una revisión de los enlaces de afiliado: un día con '+anNum((x.porFecha||{})['2026-12-01']||0)+' eventos de prueba, la mayoría clics. '+
+      'GA4 no deja borrarlos, así que aquí se restan: en cada consulta donde cabe el filtro de host, y fila por fila en la tabla de eventos, que no admite una dimensión más.</p>'+
+      '<div class="an-fbar">'+pe.slice(0,10).map(function(e){return '<span class="an-pill fijo'+(CL[e]?' on':'')+'">'+esc(arEvNom(e))+' '+anNum(x.porEvento[e])+'</span>'}).join('')+'</div>'+
+      '<p class="sm" style="margin:0">Días con más: '+pf.map(function(f){return esc(anDia(f))+' ('+anNum(x.porFecha[f])+')'}).join(' · ')+'.</p>'+
+      (x.noEmparejados&&x.noEmparejados.length?'<div class="an-nota"><b>'+x.noEmparejados.length+' no se pudieron restar</b> porque no había fila que les correspondiera; siguen contados en la tabla de eventos. Están en <code>hechos.excluidoLocal.noEmparejados</code> de <code>analitica.json</code>.</div>':'')+
+      '<p class="sm" style="margin:0">Para que no vuelva a pasar: el interruptor de <code>scripts/sync-ga-local.js</code> apaga GA4 en <code>localhost</code>, en <code>file://</code> y en cualquier URL con <code>?bot=claude</code>, que además se queda recordado en ese navegador. <code>check-site.js</code> falla si una página carga gtag.js sin él.</p>'+
+      '</div></details></div>';
+  }
+  if(AN.sinFiltrarHost&&AN.sinFiltrarHost.length){
+    h+='<div class="sec"><div class="alert warn"><div><b>Una consulta no pudo descartar el tráfico local</b>'+
+      '<p>GA4 admite 9 dimensiones contando las de los filtros, y a estas no les cupo el host: <code>'+
+      AN.sinFiltrarHost.map(esc).join('</code>, <code>')+'</code>. Sus cifras pueden incluir pruebas locales.</p></div></div></div>';
+  }
+  return h;
+}
+
 function pintarAnalitica(){
   var v=el('v-analitica');
   anCierraPop();
@@ -6527,13 +6749,16 @@ function pintarAnalitica(){
     return;
   }
   if(!AP)AP=anPrep();
+  if(!AR)AR=arPrep();
   if(!AF)anCargaFiltros();
   var h='<div class="sec"><div class="an-head">'+
     '<span class="chip mute" title="'+(anDeDonde==='base'?'Llegó por la base del Centro (tarea programada diaria)':'El analitica.json publicado con la página')+'">Datos del '+esc(fecha(AN.generado))+(anDeDonde==='base'?' · al día':'')+'</span>'+
     '<span class="chip ac">Solo visitas desde México</span>'+
+    '<span class="chip ac" title="Las páginas llevan dentro el GA4 de producción, así que abrir la copia local del sitio manda eventos de verdad a esta propiedad. Todo lo que entró por localhost se descarta: en la consulta donde cabe el filtro, y restado fila por fila en la tabla de eventos.">Sin pruebas locales</span>'+
     (AP?'<span class="sm">Analytics: '+esc(AP.desde)+' → '+esc(AP.hasta)+' (hoy va a medias)</span>':'')+
     '<button class="btn sm copy" type="button" data-copy="'+esc(JSON.stringify(AN.semana||{},null,2))+'" style="margin-left:auto">Copiar KPI de la semana'+(AN.semana&&AN.semana.desde?' ('+esc(anDia(AN.semana.desde))+' – '+esc(anDia(AN.semana.hasta))+')':'')+'</button>'+
   '</div></div>';
+  h+=anAvisoLocal();
   if(AN.estado==='parcial'){
     h+='<div class="sec"><div class="alert warn"><div><b>Falta una de las dos fuentes</b><p>'+
       (AN.errores||[]).map(function(e){return '<code>'+esc(e.donde)+'</code>: '+esc(e.mensaje)}).join('<br>')+'</p></div></div></div>';

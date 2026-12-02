@@ -474,8 +474,46 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   cada mes— en total y por canal, fuente, estado y dispositivo. Con ese rango y a lo más un filtro de
   esas dimensiones el Centro enseña la cifra de GA4 («dato de GA4»); si no, la suma por fila por el
   cociente exacto/suma del periodo («≈ estimado»). La serie diaria usa el cociente de cada día. GA4 no da coordenadas: salen de `scripts/_geo-mx.js` (ciudad+estado
-  → lat/lon; lo que no está cae en el centro de su estado con borde punteado). El tráfico de
-  `localhost` se descarta en el Centro.
+  → lat/lon; lo que no está cae en el centro de su estado con borde punteado).
+  **NADA DE PRUEBAS NUESTRAS EN LOS NÚMEROS (1 y 2-dic-2026), y es la lección cara.** Las páginas
+  llevan dentro el GA4 de PRODUCCIÓN, así que cualquier revisión que abra el sitio y haga clic
+  manda eventos de verdad a la propiedad, y GA4 ya no deja borrarlos. Pasó el 1-dic: una auditoría
+  de los enlaces de afiliado abrió la copia local y dejó **434 clics a tienda falsos en un día**
+  (más que todo un mes real). Dos capas, las dos hay que mantenerlas:
+  · **Que no entren.** `scripts/sync-ga-local.js` deja en TODA página con GA4 una línea que apaga
+  el medidor —el `ga-disable-<ID>` oficial, antes del `<script async>`— en `localhost`,
+  `127.0.0.1`, `::1`, `*.local`, `*.test` y `file://`, y también cuando la revisión es del sitio
+  **publicado**: ahí el host es comparalo.mx y lo que lo marca es `?bot=claude`, que desde el
+  2-dic **se recuerda en `localStorage.cmx-bot`** de ese navegador (abrir una URL con él basta
+  para toda la revisión; `?bot=off` lo quita). Acordarse de pegar un parámetro en cada URL no es
+  una defensa: por eso el host y la marca pegajosa. `check-site.js` falla si una página carga
+  gtag.js sin el interruptor, o con uno que no cubra el host o no recuerde la marca.
+  **Al revisar el sitio en vivo, abrir primero `https://comparalo.mx/?bot=claude`.**
+  · **Que no cuenten lo ya recogido.** Todas las consultas de `analitica.mjs` descartan
+  `hostName` local al lado del filtro de país (`FILTRO_MX`), menos una: la tabla de eventos de
+  `hechos` usa 8 dimensiones y con país + host serían 10, uno por encima del tope de GA4. Esa se
+  limpia restando: `eventosLocales()` pide los mismos eventos **solo** del host local con seis
+  dimensiones y `restarLocales()` los descuenta fila por fila. Lo descontado viaja en
+  `hechos.excluidoLocal` (total, por evento, por fecha, hosts, ciudades y lo que no encontró fila)
+  y el Centro lo **enseña** en «Pruebas locales descartadas»: una cifra corregida en silencio es
+  la misma trampa al revés. `filtroBase()` cuenta los campos DISTINTOS de cada consulta, así que
+  un filtro sobre una dimensión que ya se pide no gasta presupuesto.
+  **Recorrido de cada visitante (`ga4.recorridos`, 2-dic-2026).** «¿Quién llegó, de dónde, por
+  dónde pasó y a qué le dio clic?» no lo contesta ninguna cifra agregada, y la API de GA4 **no da
+  identificador de usuario ni de sesión** (eso solo sale del export a BigQuery). Lo que sí da es
+  `dateHourMinute`: el MINUTO de cada evento. Así que viajan las filas de **14 días** con minuto,
+  fuente, ciudad, estado, dispositivo, evento y página (7 dimensiones + país + host = 9, el tope
+  exacto; por eso ahí no caben el canal —se deduce de la fuente— ni la página de entrada —es la
+  primera del recorrido—), y el Centro **reconstruye** la visita: agrupa por origen + ciudad +
+  dispositivo y corta en cada `session_start` o tras 30 minutos sin nada, que es la regla de
+  sesión de GA4. Por eso aquí `session_start` y `first_visit` sí viajan, aunque en `hechos` sean
+  ruido: son el marcador de dónde empieza una visita. Se lee como «el martes 1 de dic: 30 visitas,
+  26 de ChatGPT, 6 con clic a tienda», y cada tarjeta es una visita paso por paso con la hora, la
+  ciudad, el dispositivo y las páginas. **No es una identidad**: dos personas del mismo origen,
+  ciudad y dispositivo en el mismo minuto salen juntas (la tarjeta lo avisa con «≈N juntas») y una
+  visita que cruza la medianoche sale partida. Los filtros del tablero se le aplican cuando la
+  dimensión existe ahí (origen, fuente, ciudad, estado, dispositivo; entrada/categoría/tipo por la
+  primera página; evento y página como «la visita pasó por ahí»); el canal no viaja y se dice.
   **Se actualiza sin republicar (28-nov-2026; cada 6 horas desde el 1-dic-2026):** la tarea
   programada local «Centro · analítica al día» (1:15, 7:15, 13:15 y 19:15 hora de la máquina,
   45 minutos después de cada corrida de `analitica.yml`) hace `git pull`, corre
