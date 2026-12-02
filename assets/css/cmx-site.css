@@ -397,3 +397,12 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 
 /* La banda fuera de la plantilla de listado (páginas que aún no usan cmx-list): se centra sola. */
 .cl-ofcta--solo { max-width: 1200px; margin: 26px auto; width: calc(100% - 32px); }
+
+/* "Precios de Mercado Libre verificados el …" — lo escribe scripts/sync-verificado.mjs.
+   Discreta a propósito: es una prueba de frescura, no un reclamo publicitario. */
+/* Sin flex a propósito: con display:flex el <time> es un hijo más y el gap se suma al
+   espacio que ya trae el texto, así que la fecha salía separada por un hueco doble. */
+.cmx-verif { font-size: 12.5px; color: #64748B; margin: 0 0 14px; }
+.cmx-verif::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #16A34A; margin-right: 6px; vertical-align: middle; }
+li.cmx-verif { margin: 0; }
+li.cmx-verif::before { content: none; }

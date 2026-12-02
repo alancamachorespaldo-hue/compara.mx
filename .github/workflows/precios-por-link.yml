@@ -142,6 +142,12 @@ jobs:
       - name: Armar la página de ofertas (/ofertas/)
         run: node scripts/generar-ofertas.js
 
+      # El último que toca páginas, y a propósito: mira con git qué páginas cambió ESTA
+      # corrida para mover el dateModified solo en esas. Si corriera antes, los generadores que
+      # vienen después le cambiarían la respuesta.
+      - name: Poner la fecha de verificación de precios en las páginas
+        run: node scripts/sync-verificado.mjs --aplicar
+
       - name: Resumir todo para el Centro de Control
         run: node scripts/generar-centro.js
 
