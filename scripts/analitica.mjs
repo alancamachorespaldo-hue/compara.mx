@@ -178,14 +178,49 @@ const filaGA4 = (f) => ({
   mets: (f.metricValues || []).map((m) => (m.value == null ? 0 : Number(m.value)))
 });
 
-const FILTRO_MX = { filter: { fieldName: 'countryId', stringFilter: { value: PAIS_GA4 } } };
+const FILTRO_PAIS = { filter: { fieldName: 'countryId', stringFilter: { value: PAIS_GA4 } } };
+
+/* Las páginas llevan dentro el GA4 de PRODUCCIÓN, así que una copia del sitio
+ * servida en local manda eventos reales a esta misma propiedad. El 1-dic-2026 una
+ * auditoría local metió ~1,000 clics de afiliado falsos.
+ *
+ * El Centro ya descartaba «lo local», pero mirando la FUENTE de la sesión, y eso
+ * NO funciona: comprobado contra la API ese día, TODO el tráfico con
+ * hostName=localhost entra con sessionSource «(direct)» y canal «Direct», o sea
+ * indistinguible del tráfico directo de verdad. Lo que sí lo distingue es el
+ * HOST, y por eso se descarta aquí, en la consulta, y no más adelante: así
+ * ninguna cifra del Centro puede olvidarse de hacerlo, igual que con el país.
+ *
+ * El interruptor de scripts/sync-ga-local.js evita que esto vuelva a entrar, pero
+ * lo ya recogido no se puede borrar de GA4, así que el filtro tiene que quedarse. */
+const FILTRO_LOCAL = { notExpression: { filter: { fieldName: 'hostName', inListFilter: { values: ['localhost', '127.0.0.1', '::1'] } } } };
+
+const FILTRO_MX = { andGroup: { expressions: [FILTRO_PAIS, FILTRO_LOCAL] } };
+
+/* GA4 cuenta como dimensión CADA campo citado, también los de los filtros: el
+ * tope de 9 incluye el de país y el de host («this request is for 10
+ * dimensions»). Así que el filtro de host se pone donde quepa, y donde no, la
+ * consulta sale solo con el de país y se avisa: callarlo sería dar por limpia
+ * una cifra que no lo está. Si algún día esa consulta pierde una dimensión, el
+ * filtro entra solo. */
+const TOPE_DIMS = 9;
+const sinFiltrarHost = [];
+function filtroBase(cuerpo, etiqueta) {
+  const propias = (cuerpo.dimensions || []).length;
+  const delFiltro = cuerpo.dimensionFilter ? 1 : 0; /* los cuerpos que llegan filtran por un solo campo */
+  if (propias + delFiltro + 2 <= TOPE_DIMS) return FILTRO_MX;
+  if (etiqueta && !sinFiltrarHost.includes(etiqueta)) sinFiltrarHost.push(etiqueta);
+  return FILTRO_PAIS;
+}
 
 /** una corrida de runReport ya desarmada en filas simples, siempre solo México
  *  y, con `paginar`, completa (GA4 corta en `limit` y dice en `rowCount` cuántas había) */
 async function reporte(tk, prop, cuerpo) {
   const c = Object.assign({}, cuerpo);
   delete c.paginar;
-  c.dimensionFilter = c.dimensionFilter ? { andGroup: { expressions: [FILTRO_MX, c.dimensionFilter] } } : FILTRO_MX;
+  const base = filtroBase(c, cuerpo.etiqueta || (c.dimensions || []).map((d) => d.name).join('+'));
+  delete c.etiqueta;
+  c.dimensionFilter = c.dimensionFilter ? { andGroup: { expressions: [base, c.dimensionFilter] } } : base;
   let filas = [], offset = 0;
   for (;;) {
     const j = await api(ga4Url(prop), tk, Object.assign({}, c, offset ? { offset } : {}));
@@ -334,7 +369,7 @@ async function porRangos(tk, prop, rangos, dim) {
   const cuerpo = {
     dateRanges: rangos.map((r) => ({ startDate: r.desde, endDate: r.hasta })),
     metrics: MET_EXACTAS.map((name) => ({ name })),
-    dimensionFilter: FILTRO_MX, limit: 10000
+    dimensionFilter: filtroBase({ dimensions: dim ? [{ name: dim }] : [] }, 'exactos:' + (dim || "total")), limit: 10000
   };
   if (dim) cuerpo.dimensions = [{ name: dim }];
   const j = await api(ga4Url(prop), tk, cuerpo);
@@ -560,6 +595,11 @@ if (!sa) {
   if (!salida.ga4 && !salida.gsc) salida.estado = 'error';
   else if (salida.errores.length) salida.estado = 'parcial';
 }
+
+/* Qué consultas se quedaron sin el filtro de host por el tope de 9 dimensiones.
+   Viaja en el JSON para que el Centro pueda decirlo en pantalla en vez de
+   enseñar una cifra sucia como si estuviera limpia. */
+if (sinFiltrarHost.length) salida.sinFiltrarHost = sinFiltrarHost.slice();
 
 /* resumen corto: es lo que el Planificador usa como KPI de la semana sin tener
    que volver a sumar nada */
