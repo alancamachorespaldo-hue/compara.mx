@@ -501,7 +501,7 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   **Recorrido de cada visitante (`ga4.recorridos`, 2-dic-2026).** «¿Quién llegó, de dónde, por
   dónde pasó y a qué le dio clic?» no lo contesta ninguna cifra agregada, y la API de GA4 **no da
   identificador de usuario ni de sesión** (eso solo sale del export a BigQuery). Lo que sí da es
-  `dateHourMinute`: el MINUTO de cada evento. Así que viajan las filas de **14 días** con minuto,
+  `dateHourMinute`: el MINUTO de cada evento. Así que viajan las filas de **30 días** con minuto,
   fuente, ciudad, estado, dispositivo, evento y página (7 dimensiones + país + host = 9, el tope
   exacto; por eso ahí no caben el canal —se deduce de la fuente— ni la página de entrada —es la
   primera del recorrido—), y el Centro **reconstruye** la visita: agrupa por origen + ciudad +

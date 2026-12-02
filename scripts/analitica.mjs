@@ -44,7 +44,7 @@
  * contesta ninguna cifra agregada, y la API de GA4 **no da identificador de
  * usuario ni de sesión** (eso solo sale del export a BigQuery). Lo que sí da es
  * `dateHourMinute`, o sea el MINUTO de cada evento, y eso basta para reconstruir
- * la visita: las filas de 14 días con minuto, fuente, ciudad, estado,
+ * la visita: las filas de 30 días con minuto, fuente, ciudad, estado,
  * dispositivo, evento y página (7 dimensiones + país + host = 9, el tope justo),
  * ordenadas por minuto. El Centro las agrupa por origen+ciudad+dispositivo y
  * corta cuando aparece un `session_start` o pasan más de 30 minutos, que es como
@@ -78,7 +78,7 @@ const RETRASO_GSC = 3;                      // días que tarda Search Console en
 const PAIS_GA4 = 'MX';                      // countryId de GA4
 const PAIS_GSC = 'mex';                     // país de Search Console (ISO 3166-1 alfa-3)
 const DIAS_HECHOS = 90;                     // ventana de las filas que filtra el Centro
-const DIAS_RECORRIDOS = 14;                 // ventana de las visitas minuto a minuto
+const DIAS_RECORRIDOS = 30;                 // ventana de las visitas minuto a minuto
 /* eventos que no dicen nada por sí solos y solo inflarían las filas */
 const EV_RUIDO = ['session_start', 'first_visit', 'user_engagement'];
 /* en los recorridos sí valen `session_start` y `first_visit` (marcan dónde empieza
@@ -345,7 +345,7 @@ function restarLocales(filasEv, local, idx) {
 }
 
 /* ───────── recorridos: la visita minuto a minuto ─────────
- * Las filas de 14 días con el MINUTO de cada evento. GA4 no da identificador de
+ * Las filas de 30 días con el MINUTO de cada evento. GA4 no da identificador de
  * usuario ni de sesión (eso es BigQuery), así que la visita se reconstruye en el
  * Centro agrupando por origen + ciudad + dispositivo y cortando en cada
  * `session_start` o tras 30 minutos sin nada, que es la regla de sesión de GA4.
