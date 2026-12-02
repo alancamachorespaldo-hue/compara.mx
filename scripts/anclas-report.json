@@ -1,15 +1,28 @@
 {
   "fecha": "2026-12-02",
-  "generado": "2026-12-02T10:16:44.412Z",
+  "generado": "2026-12-02T23:23:10.817Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 605,
-    "soltadas": 0,
+    "bajadasVigentes": 632,
+    "soltadas": 1,
     "sinSerie": 0,
-    "pocosDatos": 71
+    "pocosDatos": 84
   },
-  "soltadas": []
+  "soltadas": [
+    {
+      "categoria": "refrigeradores",
+      "id": 60,
+      "nombre": "Refrigerador Whirlpool WSR57R18DM color acero inoxidable monocromático con capacidad de 510L",
+      "mlId": "MLM16085800",
+      "anclaSoltada": 60299,
+      "precioHoy": 39990,
+      "mediana30": 39990,
+      "pctQueAnunciaba": 34,
+      "vecesSobreLaMediana": 1.51,
+      "dias": 30
+    }
+  ]
 }
