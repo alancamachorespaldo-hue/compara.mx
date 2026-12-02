@@ -1622,7 +1622,8 @@ function cardHTML(p) {
 
   return '<div class="pcard' + (isSel ? ' pcard-sel' : '') + '" id="p-' + p.id + '" onclick="toggleSelect(' + p.id + ')">' +
     (isSel ? '<div class="sel-check">✓</div>' : '') +
-    '<a class="pcard-img-link" href="' + esc(link) + '" target="_blank" rel="nofollow noopener sponsored" aria-label="' + esc(p.nombre) + ' en Mercado Libre" onclick="event.stopPropagation()">' +
+    '<a class="pcard-img-link" href="' + esc(link) + '" target="_blank" rel="nofollow noopener sponsored" aria-label="' + esc(p.nombre) + ' en Mercado Libre" onclick="event.stopPropagation();if(typeof gtag===\'function\'){gtag(\'event\',\'affiliate_click_ml\',{\'platform\':\'mercado_libre\',\'product_name\':this.dataset.n||\'\',' +
+    '\'price\':parseFloat(this.dataset.v)||0,\'page_section\':\'entretenimiento_streaming\',\'location\':\'imagen\'});}" data-n="' + esc(p.nombre) + '" data-v="' + (p.precioML||0) + '">' +
     '<div class="pcard-img"><img src="' + esc(p.img) + '" alt="' + esc(p.nombre) + '" loading="lazy" width="200" height="200"></div>' +
     '</a>' +
     '<div class="pcard-body">' +

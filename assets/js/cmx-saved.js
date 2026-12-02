@@ -48,11 +48,11 @@
           + '<b>' + esc(i.n) + '</b>'
           + '<span class="cmx-sv-pr">' + (typeof i.p === 'number' ? money(i.p) : 'Consulta el precio') + '</span>'
           + '<label class="cmx-sv-pick"><input type="checkbox" data-pick' + (on ? ' checked' : '') + '><span>Comparar</span></label>'
-          + (i.l ? '<a class="cmx-sv-ml" href="' + esc(i.l) + '" target="_blank" rel="sponsored nofollow noopener">Ver en Mercado Libre &#8599;</a>' : '')
+          + (i.l ? '<a class="cmx-sv-ml" href="' + esc(i.l) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(i.n) + '" data-v="' + (typeof i.p === 'number' ? i.p : 0) + '">Ver en Mercado Libre &#8599;</a>' : '')
           + '</article>';
       }).join('');
       var n = ch.length;
-      return '<section class="cmx-sv-cat" data-k="' + esc(c.k) + '"><div class="cmx-sv-cathd"><h3>' + esc(c.t) + ' <em>(' + c.items.length + ')</em></h3><a href="' + esc(c.u) + '">Ver categoría &rarr;</a></div>'
+      return '<section class="cmx-sv-cat" data-k="' + esc(c.k) + '" data-s="' + esc(c.s || '') + '"><div class="cmx-sv-cathd"><h3>' + esc(c.t) + ' <em>(' + c.items.length + ')</em></h3><a href="' + esc(c.u) + '">Ver categoría &rarr;</a></div>'
         + '<div class="cmx-sv-row">' + cards + '</div>'
         + '<div class="cmx-sv-bar"><span>' + (c.items.length < 2 ? 'Guarda otro de esta categoría para poder comparar.' : n < 2 ? 'Elige 2 o 3 de ' + esc(c.t) + ' para compararlos.' : n + ' elegidos de ' + esc(c.t) + '.') + '</span>'
         + '<button type="button" class="cmx-sv-go" data-go' + (n < 2 ? ' disabled' : '') + '>Comparar' + (n ? ' (' + n + ')' : '') + '</button></div></section>';
@@ -98,6 +98,8 @@
     panel.addEventListener('click', function (e) {
       var t = e.target, it = t.closest('.cmx-sv-item'), cat = t.closest('.cmx-sv-cat');
       if (t.closest('.cmx-sv-close')) return close();
+      var ml = t.closest('.cmx-sv-ml');
+      if (ml) return ga('affiliate_click_ml', { platform: 'mercado_libre', product_name: ml.getAttribute('data-n') || '', price: parseFloat(ml.getAttribute('data-v')) || 0, page_section: cat ? (cat.getAttribute('data-s') || '') : '', location: 'guardados' });
       if (t.closest('[data-rm]') && it && cat) return remove(cat.getAttribute('data-k'), it.getAttribute('data-id'));
       if (t.closest('[data-go]') && cat) {
         var k = cat.getAttribute('data-k'), ids = sel[k] || [], c = cats().filter(function (x) { return x.k === k; })[0];
