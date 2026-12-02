@@ -60,7 +60,12 @@ for (const abs of walk(ROOT)) {
   // que es justo lo que le pasa desapercibido a la comprobacion de arriba.
   const cargaGA4 = html.includes('googletagmanager.com/gtag/js');
   if (cargaGA4 && !html.includes('ga-disable-G-9TKZ4ER13X')) err(file, 'GA4 sin interruptor de no-produccion (corre: node scripts/sync-ga-local.js)');
+  // Dos piezas: el host (apaga la copia local) y la marca recordada (apaga una
+  // revision del sitio PUBLICADO, donde el host es comparalo.mx: se abre una vez
+  // con ?bot=claude y queda guardada en ese navegador). Faltando cualquiera, la
+  // pagina mide de menos o de mas segun quien la abra.
   if (html.includes('ga-disable-G-9TKZ4ER13X') && !html.includes('test(location.hostname)')) err(file, 'el interruptor de GA4 esta desactualizado: no cubre localhost (corre: node scripts/sync-ga-local.js)');
+  if (html.includes('ga-disable-G-9TKZ4ER13X') && !html.includes("'cmx-bot'")) err(file, 'el interruptor de GA4 no recuerda ?bot=claude entre paginas (corre: node scripts/sync-ga-local.js)');
   if (!isRedirect && file !== '404.html' && !html.includes('/js/onboarding.js')) err(file, 'falta /js/onboarding.js');
 
   // Único tag de afiliado de Amazon del sitio: la cuenta vigente (StoreID

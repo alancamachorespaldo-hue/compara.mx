@@ -33,6 +33,12 @@
  * (solo `bot=claude`) queda con la nueva, sin duplicados. Al crear una página
  * nueva, correrlo una vez (check-site.js falla si falta).
  *
+ * CÓMO REVISAR EL SITIO SIN ENSUCIAR LOS NÚMEROS (2-dic-2026):
+ *   · la copia local (http://localhost:8765) no manda nada, sin hacer nada;
+ *   · el sitio publicado, abriendo UNA vez https://comparalo.mx/?bot=claude —
+ *     queda recordado en ese navegador para todas las páginas siguientes;
+ *   · para volver a medir normal en ese navegador: https://comparalo.mx/?bot=off
+ *
  *   node scripts/sync-ga-local.js [--check]
  */
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
@@ -52,7 +58,28 @@ const TAG = new RegExp('([ \\t]*)<script[^>]*src="https://www\\.googletagmanager
 const VIEJO = new RegExp('[ \\t]*<script>(?:(?!</script>).)*ga-disable-' + ID + '(?:(?!</script>).)*</script>\\r?\\n?', 'g');
 
 const LOCAL = 'location.protocol==="file:"||/^(localhost|127\\.0\\.0\\.1|\\[::1\\]|::1)$|\\.local$|\\.test$/.test(location.hostname)';
-const GUARD = '<script>if(location.search.includes(\'bot=claude\')||' + LOCAL + ')window[\'ga-disable-' + ID + '\']=true;</script>';
+
+/* POR QUÉ ADEMÁS SE RECUERDA (2-dic-2026). El host cubre la copia local, pero no
+ * la otra forma de ensuciar los números: revisar el sitio PUBLICADO. Ahí el host
+ * es comparalo.mx y los clics cuentan como de un visitante. Para eso estaba
+ * `?bot=claude`, y falla por lo mismo de siempre: hay que acordarse de pegarlo en
+ * cada URL, y una revisión navega por decenas de páginas (un clic en un enlace de
+ * afiliado lleva a otra URL sin el parámetro).
+ *
+ * Así que basta marcarlo UNA vez: `?bot=claude` queda guardado en
+ * `localStorage.cmx-bot` de ese navegador y GA4 sigue apagado en las siguientes
+ * páginas de ese origen hasta que se abra `?bot=off`. Deja un aviso en la consola
+ * para que quien revisa sepa en qué modo está. Si localStorage no se puede usar
+ * (modo privado, cookies bloqueadas) todo sigue funcionando como antes: el
+ * parámetro apaga esa página y el host apaga lo local. */
+const MARCA = 'cmx-bot';
+const GUARD = '<script>(function(){try{var s=null;try{s=localStorage}catch(e){}' +
+  'if(/[?&]bot=off/.test(location.search)){if(s)s.removeItem(\'' + MARCA + '\');return}' +
+  'var b=/[?&]bot=claude/.test(location.search)||(s&&s.getItem(\'' + MARCA + '\')===\'1\');' +
+  'if(b&&s)s.setItem(\'' + MARCA + '\',\'1\');' +
+  'if(b||' + LOCAL + '){window[\'ga-disable-' + ID + '\']=true;' +
+  'if(window.console&&console.info)console.info(\'[comparalo] GA4 apagado: revision o fuera de produccion\')}' +
+  '}catch(e){}})();</script>';
 
 function paginas(dir, acc) {
   for (const e of readdirSync(dir)) {
