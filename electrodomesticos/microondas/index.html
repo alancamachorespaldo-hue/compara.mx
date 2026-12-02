@@ -685,7 +685,7 @@ const micros = [
     marca: "Whirlpool",
     modelo: "WM1811D",
     tipo: "microondas",
-    precio: 3166,
+    precio: 3029,
     capacidad: 31.15,
     potencia: 900,
     nivelPotencia: 7,
@@ -827,7 +827,7 @@ const micros = [
     marca: "Panasonic",
     modelo: "NN-SU64MBRUH",
     tipo: "microondas",
-    precio: 3009,
+    precio: 3199,
     capacidad: 36,
     potencia: 1100,
     nivelPotencia: 10,
@@ -873,7 +873,7 @@ const micros = [
     marca: "Koblenz",
     modelo: "MWKM-07BHA",
     tipo: "microondas",
-    precio: 1961,
+    precio: 1489,
     capacidad: 20,
     potencia: 1050,
     nivelPotencia: null,
@@ -1880,11 +1880,17 @@ const micros = [
     nivelPotencia: null,
     voltaje: "127V",
     peso: 4,
-    dimensiones: { ancho: 5, alto: 5, profundidad: 5 },
+    dimensiones: {
+      ancho: 5,
+      alto: 5,
+      profundidad: 5
+    },
     dimensionesInternas: null,
     platoDiametro: null,
     timerMax: null,
-    funciones: ["seguridad-ninos"],
+    funciones: [
+      "seguridad-ninos"
+    ],
     programas: null,
     acabado: "espejo",
     interior: null,
@@ -1899,7 +1905,7 @@ const micros = [
     linkML: "https://meli.la/1SPKSmb",
     img: "https://http2.mlstatic.com/D_NQ_NP_882901-MLA112021312356_062026-F.jpg",
     precioML: 1609,
-    vendidos: 1000,
+    vendidos: 1000
   },
   {
     id: 46,
@@ -1913,11 +1919,20 @@ const micros = [
     nivelPotencia: 3,
     voltaje: "127V",
     peso: 16,
-    dimensiones: { ancho: 53.9, alto: 30, profundidad: 41 },
+    dimensiones: {
+      ancho: 53.9,
+      alto: 30,
+      profundidad: 41
+    },
     dimensionesInternas: null,
     platoDiametro: 12.2,
     timerMax: null,
-    funciones: ["descongelar-peso", "descongelar-tiempo", "descongelar-rapido", "seguridad-ninos"],
+    funciones: [
+      "descongelar-peso",
+      "descongelar-tiempo",
+      "descongelar-rapido",
+      "seguridad-ninos"
+    ],
     programas: 9,
     acabado: "espejo",
     interior: null,
@@ -1932,8 +1947,8 @@ const micros = [
     linkML: "https://meli.la/11bZ5hn",
     img: "https://http2.mlstatic.com/D_NQ_NP_845622-MLA99506591288_112025-F.jpg",
     precioML: 2649,
-    vendidos: 10000,
-  },
+    vendidos: 10000
+  }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=micros.length-1;_i>=0;_i--){var _p=micros[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)micros.splice(_i,1);}}catch(e){}
 
