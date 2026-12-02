@@ -49,6 +49,18 @@ for (const abs of walk(ROOT)) {
   isRedirect ? redirects++ : pages++;
 
   if (!html.includes('G-9TKZ4ER13X')) err(file, 'falta GA4 G-9TKZ4ER13X');
+  // El GA4 de estas paginas es el de PRODUCCION, asi que una copia servida en
+  // local manda eventos reales a la propiedad: el 1-dic-2026 una auditoria local
+  // metio ~1,000 clics de afiliado falsos que GA4 ya no deja borrar. El
+  // interruptor lo pone scripts/sync-ga-local.js; si falta, la pagina es una
+  // fuga. Se comprueba el host, no solo el viejo 'bot=claude', porque acordarse
+  // de un parametro en cada URL no es una defensa.
+  // Se ancla en el <script> de gtag.js y no en el ID suelto: el ID aparece por
+  // casualidad dentro de un nombre de producto ("Unifull SY-KQZG-9TKZ4ER13X"),
+  // que es justo lo que le pasa desapercibido a la comprobacion de arriba.
+  const cargaGA4 = html.includes('googletagmanager.com/gtag/js');
+  if (cargaGA4 && !html.includes('ga-disable-G-9TKZ4ER13X')) err(file, 'GA4 sin interruptor de no-produccion (corre: node scripts/sync-ga-local.js)');
+  if (html.includes('ga-disable-G-9TKZ4ER13X') && !html.includes('test(location.hostname)')) err(file, 'el interruptor de GA4 esta desactualizado: no cubre localhost (corre: node scripts/sync-ga-local.js)');
   if (!isRedirect && file !== '404.html' && !html.includes('/js/onboarding.js')) err(file, 'falta /js/onboarding.js');
 
   // Único tag de afiliado de Amazon del sitio: la cuenta vigente (StoreID
