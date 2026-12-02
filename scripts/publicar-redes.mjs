@@ -48,11 +48,13 @@ const API = 'https://graph.facebook.com/v21.0';
 
 const args = process.argv.slice(2);
 const APLICAR = args.includes('--aplicar');
+const DIAGNOSTICO = args.includes('--diagnostico');
 const archivo = args.find((a) => !a.startsWith('--'));
 const soloRed = (args.find((a) => a.startsWith('--red=')) || '').slice(6).split(',').filter(Boolean);
 
-if (!archivo) {
+if (!archivo && !DIAGNOSTICO) {
   console.error('Uso: node scripts/publicar-redes.mjs <archivo.json> [--aplicar] [--red=facebook,instagram]');
+  console.error('     node scripts/publicar-redes.mjs --diagnostico   (comprueba los secrets, no publica nada)');
   process.exit(2);
 }
 
@@ -160,6 +162,75 @@ async function aInstagram(p) {
   if (estado !== 'FINISHED') throw new Error('el contenedor de Instagram no quedó listo (status ' + (estado || 'desconocido') + ')');
   const r = await meta('/' + IG_ID + '/media_publish', { creation_id: cont.id });
   return { id: r.id, url: r.id ? 'https://www.instagram.com/p/' + r.id : null };
+}
+
+/* --------- diagnostico: comprueba los secrets sin publicar nada ---------
+   La revision en seco solo mira que los secrets no esten VACIOS, asi que un
+   token mal pegado, caducado o sin permisos no se descubriria hasta la
+   publicacion de verdad, que es irreversible. Esto pregunta a Meta quien es el
+   token, a que pagina llega y si ve la cuenta de Instagram. Nunca imprime el
+   token, solo lo que Meta contesta sobre el. */
+if (DIAGNOSTICO) {
+  const linea = (ok, txt) => console.log('  ' + (ok ? 'OK ' : '-- ') + txt);
+  let fallo = false;
+  const falla = (txt) => { fallo = true; linea(false, txt); };
+
+  console.log('\nSecrets presentes');
+  linea(!!TOKEN, 'META_ACCESS_TOKEN' + (TOKEN ? ' (' + TOKEN.length + ' caracteres)' : ': FALTA'));
+  linea(!!PAGE_ID, 'META_PAGE_ID' + (PAGE_ID ? ': ' + PAGE_ID : ': FALTA'));
+  linea(!!IG_ID, 'META_IG_USER_ID' + (IG_ID ? ': ' + IG_ID : ': FALTA (sin el solo se publica en Facebook)'));
+  if (!TOKEN) { console.error('\nSin token no hay nada que comprobar.'); process.exit(2); }
+
+  console.log('\nEl token');
+  try {
+    const d = await metaGet('/debug_token', { input_token: TOKEN });
+    const t = d.data || {};
+    if (!t.is_valid) falla('Meta dice que el token NO es valido' + (t.error && t.error.message ? ': ' + t.error.message : ''));
+    else linea(true, 'valido, tipo ' + (t.type || '?') + (t.app_id ? ', app ' + t.app_id : ''));
+    if (t.expires_at === 0 || t.expires_at == null) linea(true, 'no caduca');
+    else {
+      const cuando = new Date(t.expires_at * 1000);
+      const dias = Math.round((cuando - Date.now()) / 86400000);
+      linea(dias > 7, 'caduca el ' + cuando.toISOString().slice(0, 10) + ' (en ' + dias + ' dias)');
+      if (dias <= 7) fallo = true;
+    }
+    const sc = t.scopes || [];
+    ['pages_manage_posts', 'pages_read_engagement', 'instagram_basic', 'instagram_content_publish'].forEach((s) => {
+      if (sc.includes(s)) linea(true, 'permiso ' + s);
+      else falla('falta el permiso ' + s);
+    });
+  } catch (e) { falla('no se pudo revisar el token: ' + e.message); }
+
+  if (PAGE_ID) {
+    console.log('\nLa pagina de Facebook');
+    try {
+      const p = await metaGet('/' + PAGE_ID, { fields: 'id,name,instagram_business_account' });
+      linea(true, 'llega a: ' + (p.name || p.id));
+      const ig = p.instagram_business_account && p.instagram_business_account.id;
+      if (!ig) linea(false, 'esta pagina no tiene cuenta de Instagram ligada');
+      else if (IG_ID && ig !== IG_ID) falla('la pagina apunta a la cuenta de Instagram ' + ig + ', y META_IG_USER_ID dice ' + IG_ID);
+      else linea(true, 'cuenta de Instagram ligada: ' + ig);
+    } catch (e) { falla('no se pudo leer la pagina: ' + e.message); }
+  }
+
+  if (IG_ID) {
+    console.log('\nLa cuenta de Instagram');
+    try {
+      const u = await metaGet('/' + IG_ID, { fields: 'id,username' });
+      linea(true, 'llega a: @' + (u.username || u.id));
+    } catch (e) { falla('no se pudo leer la cuenta: ' + e.message); }
+    try {
+      const l = await metaGet('/' + IG_ID + '/content_publishing_limit', { fields: 'quota_usage,config' });
+      const q = (l.data && l.data[0]) || {};
+      const tope = (q.config && q.config.quota_total) || 100;
+      linea(true, 'publicaciones usadas en 24 h: ' + (q.quota_usage != null ? q.quota_usage : '?') + ' de ' + tope);
+    } catch (e) { linea(false, 'no se pudo leer el tope de publicaciones: ' + e.message); }
+  }
+
+  console.log('\n' + (fallo
+    ? 'Hay algo que arreglar antes de publicar (las lineas con --).'
+    : 'Los tres secrets funcionan. Nada se publico: esto fue solo una comprobacion.'));
+  process.exit(fallo ? 1 : 0);
 }
 
 /* ───────── corrida ───────── */

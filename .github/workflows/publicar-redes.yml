@@ -15,10 +15,15 @@ on:
   workflow_dispatch:
     inputs:
       publicaciones:
-        description: 'JSON del botón «Copiar para publicar» del Centro'
-        required: true
+        description: 'JSON del botón «Copiar para publicar» del Centro (vacío si solo compruebas los secrets)'
+        required: false
+        default: ''
       aplicar:
         description: 'Publicar de verdad (sin esto solo valida y enseña lo que saldría)'
+        type: boolean
+        default: false
+      diagnostico:
+        description: 'Solo comprobar que los secrets de Meta funcionan (no publica nada y no hace falta JSON)'
         type: boolean
         default: false
       red:
@@ -43,7 +48,20 @@ jobs:
           node-version: '22'
 
       # Lo pegado viaja por variable de entorno, nunca interpolado en el shell.
+      # Comprueba que el token llega a la pagina y a la cuenta de Instagram, sin
+      # publicar nada: la revision en seco solo mira que los secrets no esten
+      # vacios, y un token caducado o sin permisos no se veria hasta la
+      # publicacion de verdad, que es irreversible.
+      - name: Comprobar los secrets de Meta
+        if: ${{ inputs.diagnostico }}
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+        run: node scripts/publicar-redes.mjs --diagnostico | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Guardar el JSON
+        if: ${{ !inputs.diagnostico }}
         env:
           PUBS: ${{ inputs.publicaciones }}
         run: |
@@ -51,6 +69,7 @@ jobs:
           node -e "const j=require('/tmp/publicaciones.json');const l=Array.isArray(j)?j:(j.publicaciones||[]);console.log('Publicaciones en el JSON: '+l.length)"
 
       - name: Publicar
+        if: ${{ !inputs.diagnostico }}
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
@@ -62,7 +81,7 @@ jobs:
             ${{ inputs.red != '' && format('--red={0}', inputs.red) || '' }}
 
       - name: Resumen
-        if: always()
+        if: always() && !inputs.diagnostico
         run: |
           node -e "
           const fs=require('fs');
@@ -85,15 +104,15 @@ jobs:
           " >> "$GITHUB_STEP_SUMMARY"
 
       - name: Regenerar el Centro
-        if: always()
+        if: always() && !inputs.diagnostico
         run: node scripts/generar-centro.js
 
       - name: Validar los datos antes de commitear
-        if: always()
+        if: always() && !inputs.diagnostico
         run: node scripts/validar-datos.js
 
       - name: Commitear el reporte
-        if: always()
+        if: always() && !inputs.diagnostico
         run: |
           if git diff --quiet -- scripts/redes-report.json scripts/centro-datos.json; then
             echo "Sin cambios"

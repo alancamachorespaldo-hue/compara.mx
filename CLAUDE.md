@@ -829,6 +829,11 @@ republicar.
   regenera el Centro y commitea `redes-report.json`, que es el acuse de recibo con el que el
   Centro marca las fichas que salieron. Secrets: `META_ACCESS_TOKEN`, `META_PAGE_ID`,
   `META_IG_USER_ID`. Lo pegado viaja por variable de entorno, no interpolado en el shell.
+  La casilla **diagnostico** (`publicar-redes.mjs --diagnostico`, sin JSON) le pregunta a Meta
+  quien es el token, a que pagina llega, si ve la cuenta de Instagram, cuando caduca y si trae
+  los cuatro permisos; nunca imprime el token, solo su largura. Existe porque la revision en
+  seco solo comprueba que los secrets no esten VACIOS, asi que un token mal pegado o caducado
+  no se descubriria hasta la publicacion de verdad, que es irreversible.
 - `revisar-disponibilidad.yml` ("Revisar disponibilidad en ML (DORMIDO…)") — **dormido**: su
   capa 1 es la API de precios. Desde el 26-nov-2026 lo dice su propio nombre y además **sondea la
   API en el primer paso**: si sigue cerrada, falla en 5 segundos y el resumen de la corrida
