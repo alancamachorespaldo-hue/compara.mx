@@ -36,6 +36,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { entradas, paginasDe, tituloDe } from './categorias.js';
 import { nombresDe } from './_nombres.js';
+import { articuloPlural } from './_articulos.js';
+import { ponerFaqLd } from './_faq-ld.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..');
@@ -66,12 +68,6 @@ function nombreDe(clave, id) {
   return pr && pr.nombre ? String(pr.nombre) : '';
 }
 
-// El artículo del plural. La regla general ("termina en -as" → las) acierta en 25 de 29
-// categorías; estas cuatro son las que no, y se escriben a mano porque adivinar el género en
-// español con una terminación es justo lo que produce "los freidoras".
-const ARTICULO = { laptops: 'las', microondas: 'los', omega3: 'los', televisiones: 'las' };
-const articuloDe = (clave, plural) =>
-  ARTICULO[clave] || (/as$/i.test(String(plural).split(' ')[0]) ? 'las' : 'los');
 
 /* ── la ventana comparable ───────────────────────────────────────────────── */
 // Solo los días medidos con la misma regla. Ver la regla 1 de la cabecera.
@@ -110,7 +106,7 @@ const reBloque = /[ \t]*<!-- cmx-histxt:start[\s\S]*?<!-- cmx-histxt:end -->/;
 function pregunta(clave, nombres) {
   const muchos = nombres[1];
   if (!muchos) return '¿Cuándo bajan de precio estos productos en México?';
-  return `¿Cuándo bajan de precio ${articuloDe(clave, muchos)} ${muchos} en México?`;
+  return `¿Cuándo bajan de precio ${articuloPlural(clave, muchos)} ${muchos} en México?`;
 }
 
 function parrafo(st, nombres) {
@@ -152,36 +148,6 @@ ${sangria}</section>
 ${sangria}${FIN}`;
 }
 
-/**
- * Mete la misma pregunta en el FAQPage del JSON-LD, que es el formato que las IA citan.
- *
- * Se reemplaza si ya está (la respuesta cambia cada día) y se añade al final si no. Solo
- * toca páginas que YA tienen un FAQPage: crear uno donde no lo había es una decisión
- * editorial de esa página, no de este script. Si el resultado no parsea, se descarta: un
- * JSON-LD roto es peor que uno sin esta pregunta.
- */
-function ponerFaqLd(html, pregunta, respuesta) {
-  const re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
-  let tocado = false;
-  const salida = html.replace(re, (todo, json) => {
-    if (tocado || !/"@type"\s*:\s*"FAQPage"/.test(json)) return todo;
-    let j = json;
-    const nodo = `{"@type":"Question","name":${JSON.stringify(pregunta)},"acceptedAnswer":{"@type":"Answer","text":${JSON.stringify(respuesta)}}}`;
-    const yaRx = new RegExp(`\\{"@type":"Question","name":${JSON.stringify(pregunta).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},"acceptedAnswer":\\{"@type":"Answer","text":"[^"]*"\\}\\}`);
-    if (yaRx.test(j)) j = j.replace(yaRx, nodo);
-    else {
-      const m = j.match(/"@type"\s*:\s*"FAQPage"\s*,\s*"mainEntity"\s*:\s*\[/);
-      if (!m) return todo;
-      const i = j.indexOf(m[0]) + m[0].length;
-      j = j.slice(0, i) + nodo + ',' + j.slice(i);
-    }
-    if (j === json) return todo;
-    try { JSON.parse(j); } catch { return todo; }
-    tocado = true;
-    return `<script type="application/ld+json">${j}</script>`;
-  });
-  return tocado ? salida : null;
-}
 
 /** La respuesta de la FAQ: las mismas cifras del párrafo, sin etiquetas. */
 function respuestaFaq(st, nombres) {

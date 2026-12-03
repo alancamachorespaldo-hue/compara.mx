@@ -1,0 +1,44 @@
+/**
+ * El artículo que lleva el nombre de una categoría, en plural y en singular.
+ *
+ * Lo comparten los scripts que escriben texto en las páginas (sync-historico-texto.mjs,
+ * sync-respuestas.mjs). Existe porque la regla general —«termina en -as» → femenino—
+ * acierta en 25 de las 29 categorías, y en las otras cuatro produce «los freidoras» o
+ * «las microondas», que en un sitio de compras cuesta confianza. Esas cuatro se escriben
+ * a mano: adivinar el género en español por la terminación no tiene arreglo.
+ *
+ * El singular sale del plural (las → una, los → un), así que una sola tabla basta.
+ */
+
+const ARTICULO = {
+  laptops: 'las', microondas: 'los', omega3: 'los', televisiones: 'las',
+  // «bicis» no termina en -as y la regla las daría por masculinas.
+  bicis: 'las', bicisMontana: 'las', bicisGravelRuta: 'las',
+};
+
+/**
+ * Categorías cuyo nombre no tiene singular de verdad: «un lentes inteligentes» no se dice,
+ * y «un audífono» se entiende pero nadie lo busca así. Para estas, la pregunta va en plural
+ * («¿Cuánto cuestan unos audífonos…?»).
+ */
+const PLURALIA = new Set(['tecnologia_lentes', 'tecnologia_audifonos']);
+
+/** true si esta categoría solo se nombra en plural. */
+export function soloPlural(clave) { return PLURALIA.has(clave); }
+
+/** 'las' | 'los' para el nombre en plural de la categoría. */
+export function articuloPlural(clave, plural) {
+  return ARTICULO[clave] || (/as$/i.test(String(plural).split(' ')[0]) ? 'las' : 'los');
+}
+
+/** 'una' | 'un' para el nombre en singular ('unas' | 'unos' si la categoría es solo plural). */
+export function articuloSingular(clave, plural) {
+  const f = articuloPlural(clave, plural) === 'las';
+  if (soloPlural(clave)) return f ? 'unas' : 'unos';
+  return f ? 'una' : 'un';
+}
+
+/** 'la' | 'el', para «la mitad de las …» y frases parecidas. */
+export function articuloDefinido(clave, plural) {
+  return articuloPlural(clave, plural) === 'las' ? 'la' : 'el';
+}
