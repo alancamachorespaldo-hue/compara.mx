@@ -919,6 +919,19 @@ categorías: que toda categoría de `merged-admin.json` esté en `scripts/catego
 exista con el array declarado y que tenga el bloque `/*PAUSAS*/` (si no, pausar un producto en el
 gestor no lo quitaría del sitio). Si falla, no hacer push.
 
+**Las guías comparan contra el listado de su categoría (dic-2026).** El botón «Comparar» de una
+guía `cg` manda al listado con `url#comparar=id1,id2…` y ese listado busca los ids en SU array,
+así que un `modeloBase` que no sea un id del listado no abre nada. El 2-dic-2026 la guía de
+laptops llevó un día en vivo con slugs inventados (`hp-255-g10`) y el botón no hacía nada, en
+silencio. Ahora `check-site.js` lee el array que la guía le pasa a `CMX_GUIA` en `familias`,
+resuelve `compare.url` en `categorias.js` y exige que cada `modeloBase` sea un id de ese listado
+(en las páginas de familias vale el `modeloBase` de la familia, que es lo que la página usa como
+id). Solo mira ese array: los `preciosIp` de las guías de iPhone también llevan `modeloBase`, pero
+esos son `dbId` de la base. Deuda conocida y anotada en `GUIAS_DEUDA`: las tres guías de GTA 6
+mezclan consolas y juegos —dos listados, y el botón solo abre uno— y llevan fichas que ya no
+están en `/videojuegos/consolas/`; arreglarlas es elegir con qué producto del listado se queda
+cada ficha, o sea trabajo editorial.
+
 **Límites de buscador (nov-2026).** En toda página indexable, `check-site.js` exige además que el
 `<title>` no pase de **70 caracteres** y que la `meta description` quede entre **25 y 160**. Son los
 límites que Bing Webmaster Tools marca como ERROR, y Bing empezó a mandar tráfico real al sitio en

@@ -5,6 +5,7 @@ import { join, relative, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import vm from 'vm';
 import { entradas, clavesDeDatos } from './categorias.js';
+import { leerArray } from './_html-precios.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['node_modules', '_interno', 'scripts', '.git', '.github', '.claude', 'admin']);
@@ -41,6 +42,7 @@ const TITLE_MAX = 70, DESC_MAX = 160, DESC_MIN = 25;
 const errors = [];
 const err = (file, msg) => errors.push(`${file}: ${msg}`);
 let pages = 0, redirects = 0;
+const guias = []; // las guías cg, para validar abajo sus ids de comparación
 
 for (const abs of walk(ROOT)) {
   const file = relative(ROOT, abs).replace(/\\/g, '/');
@@ -129,6 +131,8 @@ for (const abs of walk(ROOT)) {
     if (mal.length) err(file, mal.join('; '));
   }
 
+  if (html.includes('window.CMX_GUIA')) guias.push({ file, html });
+
   for (const needle of MUST_CONTAIN[file] || [])
     if (!html.includes(needle)) err(file, `falta contenido esperado: ${needle}`);
 }
@@ -193,6 +197,46 @@ if (existsSync(HIST_DIR)) {
     else if (!html.includes('/*PAUSAS*/'))
       err(c.file, `${clave}: falta el bloque de pausas — corre "node scripts/sync-pausas.js"`);
   }
+}
+
+// ── Las guías comparan contra el listado de su categoría ─────────────────────
+// El botón "Comparar" de una guía cg manda al listado con  url#comparar=id1,id2…
+// y ese listado busca los ids en SU propio array (byId de cmx-list.js): un
+// `modeloBase` que no sea un id de ese listado no abre nada. El 2-dic-2026 la guía
+// de laptops llevaba un día en vivo con slugs inventados ('hp-255-g10') y el botón
+// no hacía nada, sin ningún aviso. Esto lo atrapa antes de publicar.
+// En las páginas de familias (celulares) el id del listado es el `modeloBase` de la
+// familia (la página hace `f.id = f.modeloBase`), así que valen los dos.
+// Deuda conocida: las tres guías de GTA 6 mezclan consolas y juegos —dos listados
+// distintos, y el botón solo abre uno— y llevan productos que ya no están en
+// /videojuegos/consolas/. Arreglarlas es trabajo editorial (hay que elegir con qué
+// producto del listado se queda cada ficha), no un cambio de ids.
+const GUIAS_DEUDA = new Set([
+  'guias/videojuegos/gta-6-guia-completa/index.html',
+  'guias/videojuegos/gta-6-impacto-economico-industria/index.html',
+  'guias/videojuegos/que-consola-comprar-gta-6/index.html',
+]);
+for (const { file, html } of guias) {
+  // Solo el array que la guía le pasa a CMX_GUIA en `familias`: otros arrays de la
+  // página (los `preciosIp` que mantiene sync-guias-precios.js) también llevan
+  // modeloBase, y esos son dbId de la base, no ids del listado.
+  const nomFam = (html.match(/familias: *([A-Za-z0-9_$]+)/) || [])[1];
+  if (!nomFam) continue;
+  const fam = leerArray(join(ROOT, file), nomFam);
+  if (!fam.ok) { err(file, `no se pudo leer su array ${nomFam}: ${fam.motivo}`); continue; }
+  const bases = [...new Set(fam.datos.map((p) => p.modeloBase).filter((v) => v != null).map(String))];
+  if (!bases.length) continue;
+  const url = (html.match(/compare: *{[^}]*url: *'([^']+)'/) || [])[1];
+  if (!url) { err(file, 'tiene productos en window.CMX_GUIA pero no declara contra qué listado compara (compare.url)'); continue; }
+  const pagina = url.replace(/^\//, '').replace(/\/$/, '') + '/index.html';
+  const reg = entradas().find(([, c]) => c.file === pagina);
+  if (!reg) { err(file, `compare.url apunta a ${url}, que no es una categoría registrada en scripts/categorias.js`); continue; }
+  const arr = leerArray(join(ROOT, pagina), reg[1].varName);
+  if (!arr.ok) { err(file, `no se pudo leer el listado ${pagina}: ${arr.motivo}`); continue; }
+  const ids = new Set(arr.datos.flatMap((p) => [p.id, p.modeloBase]).filter((v) => v != null).map(String));
+  const falta = bases.filter((b) => !ids.has(b));
+  if (falta.length && !GUIAS_DEUDA.has(file))
+    err(file, `modeloBase que no es un id de ${pagina}, así que el botón "Comparar" no abriría nada: ${falta.join(', ')}`);
 }
 
 if (errors.length) {
