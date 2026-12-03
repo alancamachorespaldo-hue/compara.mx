@@ -517,6 +517,13 @@ export const CATEGORIAS = {
   proteina: {
     titulo: 'Proteína', file: 'suplementos/proteina/index.html', varName: 'productos',
     descuentos: 'suplementos/proteina/descuentos.json',
+    // Lo que una guía de proteína necesita para hablar de costo real: el precio no basta, porque
+    // el argumento es «cuánto cuestan 25 g de proteína» y eso sale de las porciones y de los
+    // gramos de proteína de cada una.
+    catalogMini: {
+      salida: ['suplementos', 'proteina', 'catalog-mini.json'],
+      especs: ['tipoProteina', 'contenidoGramos', 'gramosPorPorcion', 'proteinaPorPorcion', 'concentracion', 'porciones', 'vegana'],
+    },
     // Piloto del descubrimiento por catálogo (nov-2026). Los términos salen de la prueba real:
     // con offset máximo 100 la API da ~150 productos por término, así que la cobertura se
     // consigue con varios términos, no paginando más hondo.
