@@ -251,6 +251,7 @@
         nombre: p ? cfg.name(p) : '', img: p ? cfg.img(p) : '',
         chip: vmap && vv !== undefined ? vmap.chip(vv) : '',
         precio: p ? price(p, vv) : null, section: cfg.section, origen: 'tarjeta',
+        link: p ? cfg.link(p, vv) : '', nombreFull: p ? full(p) : '',
       });
     }
     function buy(p, v, vv) {
@@ -395,7 +396,10 @@
         var cont = $('cl-cmp-hist');
         var lista = ps.map(function (p) {
           var vv = V(p);
-          return { id: cfg.histId ? cfg.histId(p, vv) : p.id, nombre: short(p) };
+          return {
+            id: cfg.histId ? cfg.histId(p, vv) : p.id, nombre: short(p),
+            link: cfg.link(p, vv), nombreFull: full(p), precio: price(p, vv),
+          };
         });
         window.cmxHist.cargar().then(function () {
           if (!cont || !cont.parentNode) return;

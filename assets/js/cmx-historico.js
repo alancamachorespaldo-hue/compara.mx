@@ -46,6 +46,19 @@
   var IC_TABLE = '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="9" y1="9.5" x2="9" y2="20"/>';
   var IC_INFO = '<circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="7.6" x2="12.01" y2="7.6"/>';
   var IC_CHEV = '<polyline points="6 9 12 15 18 9"/>';
+  var ML_IC = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="#F1BE11"><path d="M12 2.5c-5.247 0-9.5 4.253-9.5 9.5s4.253 9.5 9.5 9.5 9.5-4.253 9.5-9.5S17.247 2.5 12 2.5z"/></svg>';
+
+  /** Botón «Ver en Mercado Libre». Usa la misma clase y data-atributos que las tarjetas
+   *  del listado, para que el click lo recoja el delegado de cmx-list.js y dispare
+   *  `affiliate_click_ml`. Así un producto recién agregado por `aplicar-nuevos.mjs`
+   *  queda medido sin tocar la página. */
+  function botonML(link, nombre, precio, origen) {
+    if (!link) return '';
+    return '<a class="cl-btn-ml cl-h-btn-ml" href="' + esc(link) + '" target="_blank" rel="sponsored nofollow noopener"'
+      + ' data-n="' + esc(nombre || '') + '" data-v="' + (Number(precio) || 0) + '"'
+      + ' data-origen="' + esc(origen || '') + '">'
+      + ML_IC + '<span>Ver en Mercado Libre</span> <span aria-hidden="true">&#8599;</span></a>';
+  }
 
   var CATS = [], datos = null, pendiente = null;
 
@@ -328,7 +341,9 @@
       + '<div><dt>Mínimo (30 días)</dt><dd>' + mxn(d.min) + ' <span>' + esc(fecha(d.minFecha, 'larga')) + '</span></dd></div>'
       + '<div><dt>Máximo (30 días)</dt><dd>' + mxn(d.max) + ' <span>' + esc(fecha(d.maxFecha, 'larga')) + '</span></dd></div>'
       + '<div><dt>Variación del periodo</dt><dd>' + variacion(d) + '</dd></div>'
-      + '</dl></aside>';
+      + '</dl>'
+      + botonML(ctx.link, ctx.nombreFull || ctx.nombre, precio, 'historico_modal')
+      + '</aside>';
 
     var tabs = '<div class="cl-hm-tabs" role="tablist">'
       + '<button type="button" class="is-on" role="tab" aria-selected="true" data-tab="graf">' + svgIc(IC_CHART, 16, 1.8) + ' Gráfica de precios</button>'
@@ -390,7 +405,10 @@
 
     var cols = items.map(function (x) {
       var nom = '<h4>' + esc(x.it.nombre || '') + '</h4>';
-      if (!graficable(x.d)) return '<div class="cl-hc-col">' + nom + sinDatos(x.d) + '</div>';
+      if (!graficable(x.d)) {
+        return '<div class="cl-hc-col">' + nom + sinDatos(x.d)
+          + botonML(x.it.link, x.it.nombreFull || x.it.nombre, x.it.precio, 'historico_comparativa') + '</div>';
+      }
       var d = x.d;
       return '<div class="cl-hc-col">' + nom
         + '<div class="cl-h-graf">' + chart(d, fechas, { w: 420, h: 170, ejeY: true, badge: true, marcas: 5, lo: lo, hi: hi }) + '</div>'
@@ -399,7 +417,9 @@
         + '<div><dt>Mínimo</dt><dd>' + money(d.min) + '</dd></div>'
         + '<div><dt>Máximo</dt><dd>' + money(d.max) + '</dd></div>'
         + '<div><dt>Variación</dt><dd>' + variacion(d) + '</dd></div>'
-        + '</dl></div>';
+        + '</dl>'
+        + botonML(x.it.link, x.it.nombreFull || x.it.nombre, typeof x.it.precio === 'number' ? x.it.precio : d.actual, 'historico_comparativa')
+        + '</div>';
     }).join('');
 
     // Observación, no veredicto.
