@@ -1,0 +1,56 @@
+{
+  "fecha": "2026-12-03",
+  "desde": "2026-11-25",
+  "hasta": "2026-12-02",
+  "dias": 8,
+  "aplicado": true,
+  "paginas": [
+    {
+      "archivo": "bicis/index.html",
+      "clave": "bicis",
+      "seguidos": 81,
+      "conDatos": 23,
+      "bajaron": 5,
+      "faq": false
+    },
+    {
+      "archivo": "bicis/index.html",
+      "clave": "bicisMontana",
+      "seguidos": 58,
+      "conDatos": 38,
+      "bajaron": 2,
+      "faq": false
+    },
+    {
+      "archivo": "bicis/index.html",
+      "clave": "bicisGravelRuta",
+      "seguidos": 29,
+      "conDatos": 29,
+      "bajaron": 6,
+      "faq": false
+    }
+  ],
+  "quitadas": [],
+  "sin": [
+    {
+      "clave": "estufas",
+      "motivo": "ninguna serie llega a 7 días"
+    },
+    {
+      "clave": "bicisElectricasDed",
+      "motivo": "sin series en el histórico"
+    },
+    {
+      "clave": "bicisMontanaDed",
+      "motivo": "sin series en el histórico"
+    },
+    {
+      "clave": "bicisGravelDed",
+      "motivo": "sin series en el histórico"
+    },
+    {
+      "clave": "hogar_salas",
+      "motivo": "ninguna serie llega a 7 días"
+    }
+  ]
+}

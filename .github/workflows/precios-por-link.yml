@@ -142,6 +142,12 @@ jobs:
       - name: Armar la página de ofertas (/ofertas/)
         run: node scripts/generar-ofertas.js
 
+      # Lo que sabemos del histórico, en texto y en el JSON-LD. El gráfico de cada ficha solo
+      # se pide al hacer clic, así que un buscador o una IA nunca lo ven: esto es lo mismo,
+      # escrito en la página. Va antes de sync-verificado, que es quien mira el diff.
+      - name: Escribir en las páginas lo que dice el histórico de precios
+        run: node scripts/sync-historico-texto.mjs --aplicar
+
       # El último que toca páginas, y a propósito: mira con git qué páginas cambió ESTA
       # corrida para mover el dateModified solo en esas. Si corriera antes, los generadores que
       # vienen después le cambiarían la respuesta.

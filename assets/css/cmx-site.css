@@ -406,3 +406,11 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 .cmx-verif::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #16A34A; margin-right: 6px; vertical-align: middle; }
 li.cmx-verif { margin: 0; }
 li.cmx-verif::before { content: none; }
+
+/* "¿Cuándo baja de precio …?" — el bloque de histórico en texto que escribe
+   scripts/sync-historico-texto.mjs. Existe para que el buscador y las IA puedan LEER lo que
+   la gráfica solo enseña al hacer clic, así que es texto plano a propósito. */
+.cmx-histxt { max-width: 1200px; margin: 26px auto; width: calc(100% - 32px); background: var(--s1, #F2F4F7); border: 1px solid var(--bd, #E2E8E4); border-radius: 14px; padding: 18px 20px; }
+.cmx-histxt h2 { font-size: 17px; font-weight: 800; letter-spacing: -.4px; margin: 0 0 8px; color: var(--tx, #0F172A); }
+.cmx-histxt p { font-size: 14px; line-height: 1.65; color: var(--tx2, #64748B); margin: 0; }
+.cmx-histxt strong { color: var(--tx, #0F172A); font-weight: 700; }
