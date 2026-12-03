@@ -1206,6 +1206,19 @@ const productos = [
     precioAmz: null,
     linkAmz: null,
   },
+  {
+    id: 11,
+    nombre: "PS Portal Reproductor Remoto para PS5 – Color Blanco | PlayStation",
+    marca: "Sony",
+    img: "https://http2.mlstatic.com/D_NQ_NP_679327-MLA99856339879_112025-F.jpg",
+    linkML: "https://meli.la/2UiHiFL",
+    precioML: 5537,
+    vendidos: 10000,
+    estrellas: 4.8,
+    especs: { accesorios: "1 Manula de usuario, 1 cargador", lectorDiscos: "Sí", formatoJuegos: "Físico y digital", almacenamiento: "16 GB" },
+    precioAmz: null,
+    linkAmz: null,
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
 
