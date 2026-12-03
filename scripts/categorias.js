@@ -85,6 +85,12 @@ export const CATEGORIAS = {
   laptops: {
     titulo: 'Laptops', file: 'laptops/index.html', varName: 'productos',
     descuentos: 'laptops/descuentos.json',
+    /* Lo leen las guías de laptops para enseñar el precio de hoy y no el que se escribió
+       el día que se publicó la guía. */
+    catalogMini: {
+      salida: ['laptops', 'catalog-mini.json'],
+      especs: ['procesador', 'ram', 'almacenamiento', 'pantalla', 'resolucion', 'gpu', 'so', 'peso'],
+    },
     /* Medido el 27-nov-2026 sobre la API: el dominio de una laptop es MLM-NOTEBOOKS y los
        accesorios tienen el suyo (MLM-LAPTOP_BRIEFCASES, MLM-LAPTOP_STANDS, MLM-RAM_MEMORY…),
        así que el filtro de dominio solo deja laptops y no hace falta filtro de clase.

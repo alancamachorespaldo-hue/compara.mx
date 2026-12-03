@@ -37,6 +37,7 @@ const GUIAS = [
   'guias/videojuegos/gta-6-guia-completa/index.html',
   'guias/televisiones/smart-tv-menos-5000/index.html',
   'guias/televisiones/smart-tv-menos-3000/index.html',
+  'guias/laptops/mejores-laptops-menos-10000/index.html',
 ];
 
 const APLICAR = process.argv.includes('--aplicar');
