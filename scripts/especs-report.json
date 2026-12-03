@@ -1,36 +1,94 @@
 {
   "fecha": "2026-12-03",
-  "generado": "2026-12-03T00:05:07.386Z",
+  "generado": "2026-12-03T00:06:41.846Z",
   "aplicado": true,
   "categorias": [
-    "videojuegos_juegos"
+    "lavadoras"
   ],
   "totales": {
-    "revisados": 118,
-    "con_relleno": 0,
-    "campos": 0,
-    "atributos": 2697,
+    "revisados": 90,
+    "con_relleno": 2,
+    "campos": 74,
+    "atributos": 2704,
     "sembradas": 0,
     "imagenes": 0,
-    "con_diferencias": 80,
-    "errores": 1,
-    "no_existen": 1
+    "con_diferencias": 0,
+    "errores": 0,
+    "no_existen": 0
   },
   "productos": [
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-001",
-      "nombre": "The Legend Of Zelda Breath Of The Wild Nintendo Switch 2",
-      "mlId": "MLM52858284",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "1",
+      "nombre": "Lavadora Semi-automática White-Westinghouse de 25 kg con Doble Tina",
+      "mlId": "MLM46811771",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
+      "difieren": [],
+      "atributos": 37,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "2",
+      "nombre": "Lavadora semi-automática Mabe hasta 21kg color blanco",
+      "mlId": "MLM63714683",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 36,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "3",
+      "nombre": "Lavadora Semiautomática Midea Doble Tina 11 Kg Twin Force Pulsator Color Blanco",
+      "mlId": "MLM46084659",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 12,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "4",
+      "nombre": "Hisense WSA1102PCN Lavadora semiautomática doble tina 11 kg",
+      "mlId": "MLM22029747",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 42,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "5",
+      "nombre": "Lavadora 2 Tinas 11kg Mabe Lmdx1123hbab Ort Color Blanco",
+      "mlId": "MLM38212881",
+      "rellenadas": [],
+      "difieren": [],
       "atributos": 20,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -40,58 +98,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-002",
-      "nombre": "Resident Evil Requiem Nintendo Switch 2 Eur Físico",
-      "mlId": "MLM80273818",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-003",
-      "nombre": "Resident Evil 3 Remake Ps5 Eur Físico",
-      "mlId": "MLM80318454",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "6",
+      "nombre": "Lavadora Midea Auto Carga Superior 16kg Wave Impeller Blanca Color Blanco",
+      "mlId": "MLM42806036",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 0,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": "el catálogo ya no existe (404)",
-      "noExiste": true
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-004",
-      "nombre": "Videojuego The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
-      "mlId": "MLM79125357",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 22,
+      "atributos": 17,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -100,14 +114,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-005",
-      "nombre": "Wreckfest Standard Edition (Físico)",
-      "mlId": "MLM57341538",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "7",
+      "nombre": "Lavadora semi-automática Acros hasta 22kg color gris",
+      "mlId": "MLM15810418",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 16,
+      "atributos": 44,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -116,146 +130,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-006",
-      "nombre": "Resident Evil: Origins Collection Capcom Ps4 Físico",
-      "mlId": "MLM6162905",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS4",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 32,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-007",
-      "nombre": "Resident Evil 6 Ps4 Formato Fisico - Zonagamerchile",
-      "mlId": "MLM20890459",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS4",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 28,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-008",
-      "nombre": "Super Mario Party Jamboree Nsw 2 Edition + Jamboree Tv",
-      "mlId": "MLM54452896",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-009",
-      "nombre": "Star Fox Nintendo Switch 2 Físico",
-      "mlId": "MLM69446233",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-010",
-      "nombre": "Videojuego Konami Silent Hill: Townfall para PlayStation",
-      "mlId": "MLM67412190",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 14,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-011",
-      "nombre": "The Last Of Us Remastered Hits Ps4 Físico",
-      "mlId": "MLM6084032",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS4",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 32,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-012",
-      "nombre": "Resident Evil 3 Xbox One",
-      "mlId": "MLM25211190",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "8",
+      "nombre": "Lavadora Whirlpool Carga Superior Impeller Xpert System 20 K",
+      "mlId": "MLM36599881",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 29,
+      "atributos": 17,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -264,20 +146,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-013",
-      "nombre": "Wwe 2k25 Xbox Series X | Xbox One Físico",
-      "mlId": "MLM46318951",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "10",
+      "nombre": "Lavadora Semi-automática Acros de 22 kg Color Morado",
+      "mlId": "MLM15810417",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox Series X|S",
-          "ml": "Xbox Series X"
-        }
-      ],
-      "atributos": 23,
+      "difieren": [],
+      "atributos": 44,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -286,129 +162,13 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-014",
-      "nombre": "Ea Sports Fc 27 Nintendo Switch 1 Estándar Físico",
-      "mlId": "MLM77515508",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "11",
+      "nombre": "Lavasecadora Samsung Bespoke 14Kg Carga Frontal Ai Ecobubble Negro",
+      "mlId": "MLM53274916",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-015",
-      "nombre": "Mario Kart World",
-      "mlId": "MLM48926357",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-016",
-      "nombre": "Video Juego HMC-P-BPDPA Super Mario Galaxy + Super Mario Galaxy 2 Nintendo Switch",
-      "mlId": "MLM66533157",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-017",
-      "nombre": "Super Mario Party Jamboree para Nintendo Switch",
-      "mlId": "MLM61495764",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-018",
-      "nombre": "Grand Theft Auto V Premium Edition Ps4 EUR Físico",
-      "mlId": "MLM80271090",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS4",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-019",
-      "nombre": "Rockstar Games Video Juego Red Dead Redemption 2 PlayStation 4 Físico +18",
-      "mlId": "MLM14807280",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS4",
-          "ml": "Sony"
-        }
-      ],
+      "difieren": [],
       "atributos": 34,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -418,58 +178,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-020",
-      "nombre": "Hyrule Warriors: Age Of Imprisonment",
-      "mlId": "MLM61058489",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-021",
-      "nombre": "Ea Sports Fc 27 Xbox Series X/ Xbox One Estándar Físico",
-      "mlId": "MLM77515504",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox Series X|S",
-          "ml": "Xbox"
-        }
-      ],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-022",
-      "nombre": "Red Dead Redemption 2 Xbox One Físico",
-      "mlId": "MLM14807282",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "12",
+      "nombre": "Lavasecadora Midea Carga Frontal Smart Dial 15 Kg / 8 Kg Color Blanco",
+      "mlId": "MLM39365425",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 31,
+      "atributos": 32,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -478,20 +194,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-023",
-      "nombre": "Dead Or Alive Xtreme 3 Scarlet - Playstation 4 Fisico",
-      "mlId": "MLM25891185",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "13",
+      "nombre": "Lavadora Whirlpool Carga Frontal 21 Kg Xpert Inverter Blanca Color Blanco",
+      "mlId": "MLM44595060",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS4",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 24,
+      "difieren": [],
+      "atributos": 10,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -500,19 +210,221 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-024",
-      "nombre": "Digimon Survive Para Xbox One (Físico)",
-      "mlId": "MLM19518391",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "15",
+      "nombre": "Lavadora Midea Carga Superior 22kg Vortex Agitador Blanco",
+      "mlId": "MLM49822692",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox One",
-          "ml": "Microsoft"
-        }
-      ],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "16",
+      "nombre": "Mabe LMDX6124HBAB0 lavadora blanca semiautomática de 16kg",
+      "mlId": "MLM35842874",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "17",
+      "nombre": "Koblenz Blanca Nadia LRK-2211A lavadora semiautomática rosa 22kg",
+      "mlId": "MLM15791628",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 44,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "18",
+      "nombre": "Hisense Lavadora doble tina WSA1301P, Semiautomática, 13 Kg, Temporizador de Lavado y Centrifugado, 80x47x97cm(AnchoxLargoxAlto), Blanco/Gris",
+      "mlId": "MLM18625466",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 44,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "19",
+      "nombre": "Lavadora Dos Tinas Acros 16kg Blanco Blanco/gris",
+      "mlId": "MLM54771421",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "20",
+      "nombre": "Lavadora Semi-Automática Acros de 19 kg con Doble Tina y MaxSpindry",
+      "mlId": "MLM15821851",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "21",
+      "nombre": "Hisense Lavadora doble tina WSA1102PCN1,Semiautomática, 11 Kg, Blanco/Gris",
+      "mlId": "MLM51447322",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 35,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "22",
+      "nombre": "Lavadora Carga Superior Xpert Eco 21kg Negro Ww21btahme Whir Color Gris",
+      "mlId": "MLM24785291",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "23",
+      "nombre": "Lavadora Carga Superior Whirlpool 20kg Xpert 8mwtw2041wjm Color Blanco",
+      "mlId": "MLM18087401",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 40,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "24",
+      "nombre": "Lavadora Koblenz Lrk-161 De 16 Kilos De Rodillo Color Blanco Con Negro",
+      "mlId": "MLM35343827",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 37,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "25",
+      "nombre": "Lavadora WSA1803P semiautomática 18 Kilogramos Color Blanco Hisense",
+      "mlId": "MLM17958046",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "26",
+      "nombre": "Lavadora semi-automática Hisense hasta 20kg color blanco",
+      "mlId": "MLM18087403",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 42,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "27",
+      "nombre": "Lavadora Semiautomática Wsa1804p 18kg Gris Hisense 127v",
+      "mlId": "MLM42197482",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 42,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "29",
+      "nombre": "Lavadora automática Mabe hasta 18kg color blanco",
+      "mlId": "MLM18947917",
+      "rellenadas": [],
+      "difieren": [],
       "atributos": 29,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -522,14 +434,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-025",
-      "nombre": "BioShock The Collection Xbox One (Físico)",
-      "mlId": "MLM6244239",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "31",
+      "nombre": "Lavadora Samsung 22Kg Carga Frontal Ai Y WiFi Smartthings Gris",
+      "mlId": "MLM53265094",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 22,
+      "atributos": 36,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -538,20 +450,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-026",
-      "nombre": "Assassin's Creed Mirage Físico Ubisoft Xbox Series X One",
-      "mlId": "MLM26882384",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "32",
+      "nombre": "Lavadora Automática Daewoo 19 Kg Carga Superior Dla-1920mwa Color Blanco",
+      "mlId": "MLM50640743",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox Series X|S",
-          "ml": "Microsoft"
-        }
-      ],
-      "atributos": 22,
+      "difieren": [],
+      "atributos": 24,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -560,11 +466,123 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-027",
-      "nombre": "Grand Theft Auto V Premium Edition Xbox One / Series",
-      "mlId": "MLM24577346",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "33",
+      "nombre": "Lavadora Doble Tina LG 18 Kg/10 Kg Wp18mar Negro",
+      "mlId": "MLM43925969",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "34",
+      "nombre": "Lavasecadora Whirlpool 13 Kg Carga Frontal - Xpert Inverter - Color Titanium - 7MWFC1308LA",
+      "mlId": "MLM77323016",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "35",
+      "nombre": "Lavadora Whirlpool 16kg Carga Superior Impeller Blanca Blanco",
+      "mlId": "MLM66167878",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "36",
+      "nombre": "Lavadora Midea 18 Kg Automática Con Agitador Blanca Blanco",
+      "mlId": "MLM79301519",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 8,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "37",
+      "nombre": "Lavadora Semiautomática 18 Kg Doble Tina Mabe Lmdx8124hbab0 Color Blanco",
+      "mlId": "MLM29723475",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "38",
+      "nombre": "Lavadora Carga Superior Whirlpool 22kg Xpert System",
+      "mlId": "MLM15798864",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 40,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "39",
+      "nombre": "Whirlpool Xpert System 8MWTW2244WSG Eléctrico Gris oscuro",
+      "mlId": "MLM75855119",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "40",
+      "nombre": "Lavadora Carga Superior Xpert System 20 Kg Whirlpool Blanco",
+      "mlId": "MLM74550419",
       "rellenadas": [],
       "difieren": [],
       "atributos": 33,
@@ -576,124 +594,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-028",
-      "nombre": "The Legend Of Zelda Tears Of The Kingdom Nsw 2 Edition",
-      "mlId": "MLM51976279",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-029",
-      "nombre": "Videojuego Marvel's Wolverine Ps5 Físico Playstation 5",
-      "mlId": "MLM66764100",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 25,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-030",
-      "nombre": "Grand Theft Auto VI GTA VI Caja física con código de descarga para Xbox Series X",
-      "mlId": "MLM74151710",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox Series X|S",
-          "ml": "Xbox"
-        }
-      ],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-031",
-      "nombre": "Gears Of War: E-day - Xbox Series X",
-      "mlId": "MLM73134263",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox Series X|S",
-          "ml": "Microsoft"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-032",
-      "nombre": "Ea Sports Fc 27 Playstation 5 Estándar Físico",
-      "mlId": "MLM77515512",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-033",
-      "nombre": "Assassin's Creed Odyssey Xbox One Juego Físico Aventura Ubisoft",
-      "mlId": "MLM22827998",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "42",
+      "nombre": "Lavadora Hisense Doble Tina 16kg 2 Ciclos Timer Wsa1604p Color Blanco",
+      "mlId": "MLM25920586",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 26,
+      "atributos": 34,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -702,36 +610,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-034",
-      "nombre": "Pokémon Pokopia Nintendo Switch 2 Eur Físico",
-      "mlId": "MLM80271377",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-035",
-      "nombre": "Fifa 17 Para Xbox One",
-      "mlId": "MLM22914541",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "43",
+      "nombre": "Lavadora Automática 19 Kg Diamond Gray Mabe Lmx79114wdab0 Diamond Gray",
+      "mlId": "MLM58787635",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 26,
+      "atributos": 20,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -740,20 +626,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-036",
-      "nombre": "Dark Souls 3 The Fire Fades Edition XBOX ONE Edición Física The Fire Fades Edition PlayStation 5 (Físico)",
-      "mlId": "MLM9835319",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "44",
+      "nombre": "Lavadora Midea Auto Carga Superior 18kg Wave Impeller Blanca Color Blanco",
+      "mlId": "MLM42809966",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 32,
+      "difieren": [],
+      "atributos": 27,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -762,19 +642,13 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-037",
-      "nombre": "Paw Patrol: Championship Ed. Estándar - Switch Físico",
-      "mlId": "MLM65705152",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "45",
+      "nombre": "Lavadora Automática 19 Kg Blanca Con Sanitizado Mabe Lma7911 Color Blanco",
+      "mlId": "MLM39261727",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
+      "difieren": [],
       "atributos": 17,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -784,20 +658,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-038",
-      "nombre": "Videojuego Konami Metal Gear Solid Master Collection Ps5",
-      "mlId": "MLM66910108",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "46",
+      "nombre": "Lavasecadora Samsung 20 kg Lavado y 13 kg Secado EcoBubble color Acero Platinado",
+      "mlId": "MLM18520420",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 20,
+      "difieren": [],
+      "atributos": 50,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -806,19 +674,77 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-039",
-      "nombre": "Lego Dc Super Villanos Nintendo Switch 1 Eur Físico",
-      "mlId": "MLM80274101",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "47",
+      "nombre": "Lavasecadora automática LG inverter hasta 16kg color acero",
+      "mlId": "MLM17748644",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
+      "difieren": [],
+      "atributos": 40,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "48",
+      "nombre": "Lavadora LG Carga Superior 21kg Wt21wt6hka Color Blanco",
+      "mlId": "MLM26899122",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 33,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "49",
+      "nombre": "Lavadora automática Whirlpool hasta 18kg color blanco",
+      "mlId": "MLM15764094",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 41,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "50",
+      "nombre": "Lavadora Carga Superior Whirlpool 19kg Xpert System",
+      "mlId": "MLM16156779",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 39,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "52",
+      "nombre": "Lavadora Semiautomática 22 Kg Doble Tina Mabe Lmdx2224hbab0 Color Blanco",
+      "mlId": "MLM36526445",
+      "rellenadas": [],
+      "difieren": [],
       "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -828,58 +754,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-040",
-      "nombre": "Mario + Rabbids Sparks Of Hope Nintendo Switch 1 Eur Físico",
-      "mlId": "MLM80318142",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-041",
-      "nombre": "LEGO Batman Legacy of the Dark Knight - Nintendo Switch 2",
-      "mlId": "MLM75434376",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 20,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-042",
-      "nombre": "Bandai namco de jump force, standard edition (Físico)",
-      "mlId": "MLM14141441",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "53",
+      "nombre": "Lavadora Samsung 22 Kg Carga Superior",
+      "mlId": "MLM28138173",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 29,
+      "atributos": 28,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -888,80 +770,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-043",
-      "nombre": "Minecraft Nintendo Switch Standard Físico",
-      "mlId": "MLM22619571",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-044",
-      "nombre": "EA SPORTS FC 26 - Nintendo Switch 2",
-      "mlId": "MLM57015563",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-045",
-      "nombre": "Captain Tsubasa II World Fighters Estándar (Físico)",
-      "mlId": "MLM71513168",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 17,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-046",
-      "nombre": "Dragon Ball Z: Kakarot Xbox One Físico",
-      "mlId": "MLM15393901",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "55",
+      "nombre": "Lavadora semi-automática de doble tina Koblenz LDM-19 blanca 19kg",
+      "mlId": "MLM17462534",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 26,
+      "atributos": 38,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -970,20 +786,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-047",
-      "nombre": "Videojuego Battlefield 2042 Xbox Series X Español Físico",
-      "mlId": "MLM18616305",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "56",
+      "nombre": "Lavadora automática Mabe hasta 16kg color blanco",
+      "mlId": "MLM15799138",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox Series X|S",
-          "ml": "Microsoft"
-        }
-      ],
-      "atributos": 24,
+      "difieren": [],
+      "atributos": 39,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -992,85 +802,13 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-048",
-      "nombre": "Super Mario Bros Wonder Nintendo Switch 2 Edition + Meetup In Bellabel Park",
-      "mlId": "MLM66624045",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "57",
+      "nombre": "Lavadora Semiautomatica 2 Tinas 15 Kg Awtt15wxxat Aucma Blanco",
+      "mlId": "MLM66109148",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 25,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-049",
-      "nombre": "Capcom Fighting Collection 2 Switch",
-      "mlId": "MLM50240114",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PC",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-050",
-      "nombre": "Red Dead Redemption Ps4",
-      "mlId": "MLM27823721",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS4",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-051",
-      "nombre": "Metal Gear Solid: Master Collection Vol 2 - Nintendo Switch",
-      "mlId": "MLM74344570",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
+      "difieren": [],
       "atributos": 19,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -1080,19 +818,13 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-052",
-      "nombre": "Ea Sports Fc 27 Nintendo Switch 2 Estándar Físico",
-      "mlId": "MLM77515506",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "58",
+      "nombre": "Lavadora Semiautomática Hisense Dos Tinas 13 Kg Wsa1304p Blanco",
+      "mlId": "MLM65988318",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
+      "difieren": [],
       "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -1102,129 +834,13 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-053",
-      "nombre": "Pokémon Legends: Arceus",
-      "mlId": "MLM18758238",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "59",
+      "nombre": "Hisense Lavadora Semiautomática Doble Tina Wsa1104p | Capacidad De Lavado 11 Kg Centrifugado 5.5 Kg | Motores Independientes | Cubierta Antioxidante De Plástico | 3 Perillas De Control",
+      "mlId": "MLM67475070",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 28,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-054",
-      "nombre": "Videojuego Fifa 22 Standard Xbox Series X Español Físico",
-      "mlId": "MLM18437550",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox Series X|S",
-          "ml": "Xbox Series X"
-        }
-      ],
-      "atributos": 28,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-055",
-      "nombre": "Fifa 23 Xbox Series X Eur Físico",
-      "mlId": "MLM80271561",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox Series X|S",
-          "ml": "Xbox"
-        }
-      ],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-056",
-      "nombre": "EA Sports FC 24 Xbox Juego Físico",
-      "mlId": "MLM26103564",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox",
-          "ml": "Microsoft"
-        }
-      ],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-057",
-      "nombre": "FC 26 Standard para PS4 Sony",
-      "mlId": "MLM75630401",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS4",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-058",
-      "nombre": "Fc 25 Fifa Easports PS4",
-      "mlId": "MLM43537279",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox Series X|S",
-          "ml": "Xbox"
-        }
-      ],
+      "difieren": [],
       "atributos": 25,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -1234,58 +850,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-059",
-      "nombre": "Ea Sports Fc 26 Fifa Soccer 2026 -- Nintendo Switch 2",
-      "mlId": "MLM59417784",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-060",
-      "nombre": "Videojuego Fifa 23 Estándar Ps5 Físico Español",
-      "mlId": "MLM19540152",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 35,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-061",
-      "nombre": "FIFA 20 De lanzamiento (Físico)",
-      "mlId": "MLM15246346",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "60",
+      "nombre": "Lavadora semi-automática Hisense hasta 16kg color blanco/gris",
+      "mlId": "MLM18514086",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 32,
+      "atributos": 43,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1294,495 +866,13 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-062",
-      "nombre": "Videojuego FIFA 21 Legacy Edition para Nintendo Switch Físico",
-      "mlId": "MLM16142550",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-063",
-      "nombre": "Fifa 22 Xbox One",
-      "mlId": "MLM18437543",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "61",
+      "nombre": "Lavadora Samsung 25Kg Carga Superior Activewave Smartthings Negra",
+      "mlId": "MLM48294143",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 28,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-064",
-      "nombre": "Ea Sports Madden Nfl 27 - Playstation 5",
-      "mlId": "MLM74430324",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-065",
-      "nombre": "Grand Theft Auto: The Trilogy Edición Definitiva (Físico)",
-      "mlId": "MLM19176614",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-067",
-      "nombre": "Grand Theft Auto VI PS5 Formato Físico con Código",
-      "mlId": "MLM79181988",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-068",
-      "nombre": "Grand Theft Auto V Nueva Generación PS5 (Físico)",
-      "mlId": "MLM80271209",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "JUE-069",
-      "nombre": "Grand Theft Auto VI PS5 Edición Estándar (Preventa)",
-      "mlId": "MLM2097193552",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "1",
-      "nombre": "Grand Theft Auto VI GTA VI Caja física con código de descarga para Ps5",
-      "mlId": "MLM74108173",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "2",
-      "nombre": "Super Smash Bros. Ultimate Nintendo Switch Físico",
-      "mlId": "MLM13876383",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 32,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "3",
-      "nombre": "Donkey Kong Bananza Nintendo Switch 2",
-      "mlId": "MLM50667117",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "4",
-      "nombre": "Gta Grand Theft Auto Trilogy Definitive Ed ::.. Switch",
-      "mlId": "MLM19176606",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 28,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "5",
-      "nombre": "Sports Resort",
-      "mlId": "MLM75495385",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "6",
-      "nombre": "Tomodachi Life: Living The Dream - Nintendo Switch",
-      "mlId": "MLM65196728",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "7",
-      "nombre": "Minecraft Nintendo Switch Standard Edition Físico Mojang",
-      "mlId": "MLM15256378",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "8",
-      "nombre": "Super Mario Galaxy + Super Mario Galaxy 2 Nintendo Switch Físico",
-      "mlId": "MLM57063825",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "9",
-      "nombre": "Videojuego Metroid Prime 4 Beyond 15+ Nintendo Switch",
-      "mlId": "MLM56728351",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "10",
-      "nombre": "The Legend Of Zelda: Tears Of The Kingdom Nintendo Switch Físico",
-      "mlId": "MLM22384557",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "11",
-      "nombre": "Videojuego Nintendo Switch Super Mario Bros. Wonder Físico",
-      "mlId": "MLM27826560",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "12",
-      "nombre": "Saros - Juego Ps5",
-      "mlId": "MLM67130511",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "13",
-      "nombre": "Juego Ps4 Farpoint",
-      "mlId": "MLM21770307",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS4",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 14,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "14",
-      "nombre": "Monopoly Juego Xbox Series X",
-      "mlId": "MLM80595345",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Xbox Series X|S",
-          "ml": "Xbox"
-        }
-      ],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "15",
-      "nombre": "Avatar Frontiers Of Pandora Juego Xbox Series X",
-      "mlId": "MLM29033209",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 20,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "16",
-      "nombre": "Pokemon Scarlet Nintendo Switch",
-      "mlId": "MLM28929038",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "17",
-      "nombre": "Pokémon Shield Nintendo Switch",
-      "mlId": "MLM15246112",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
       "atributos": 31,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -1792,14 +882,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "18",
-      "nombre": "Juego Ps4 Awesomenauts Assemble",
-      "mlId": "MLM29284758",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "62",
+      "nombre": "Lavasecadora Con Pedestal Samsung 22/13 Kg F-wd22t6500vwe Color Negro",
+      "mlId": "MLM23460491",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 21,
+      "atributos": 44,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1808,36 +898,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "19",
-      "nombre": "Turok Trilogy Bundle Juego Nintendo Switch",
-      "mlId": "MLM61640919",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 17,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "20",
-      "nombre": "MySims Cozy Bundle Juego PS5",
-      "mlId": "MLM62773574",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "63",
+      "nombre": "Lavadora automática Whirlpool Xpert System hasta 24kg color gris",
+      "mlId": "MLM18919814",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 16,
+      "atributos": 39,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1846,11 +914,219 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "21",
-      "nombre": "Juego Ps4 South Park",
-      "mlId": "MLM21253735",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "64",
+      "nombre": "Lavadora Dace 13 Kilos Doble Tina Blanca Ls13061ppba Blanco/azul",
+      "mlId": "MLM63122357",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "65",
+      "nombre": "Lavadora Samsung Wa21a3344gvax 21kg Carga Superior Negro",
+      "mlId": "MLM19879364",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 45,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "66",
+      "nombre": "Lavadora Xpert Eco Agitador, Carga Superior Blanca 21kgs Blanco",
+      "mlId": "MLM75895457",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "67",
+      "nombre": "Lavadora Carga Superior Xpert System 18 Kg Whirlpool Color Blanco/Chrome shadow",
+      "mlId": "MLM15807868",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 39,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "68",
+      "nombre": "Lavadora Whirlpool Carga Superior 20kgs Xpert System 8mwtw20",
+      "mlId": "MLM33432723",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "69",
+      "nombre": "Lavadora automática Mabe hasta 20kg color blanco",
+      "mlId": "MLM8739724",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 36,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "70",
+      "nombre": "Lavasecadora automática Samsung hasta 20kg color blanco",
+      "mlId": "MLM20618713",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 39,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "71",
+      "nombre": "Lavadora Automática Whirlpool Xpert Eco de 21 kg, Carga Superior en Negro",
+      "mlId": "MLM76745179",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "72",
+      "nombre": "Lavadora Carga Superior Whirlpool 16kg Xpert 8mwtw1612mjq",
+      "mlId": "MLM15821853",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 38,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "73",
+      "nombre": "Lavasecadora Midea Carga Frontal Smart Dial 12.5 Kg / 7 Kg Color Titanium",
+      "mlId": "MLM19600145",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 44,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "74",
+      "nombre": "Lavadora semi-automática Acros hasta 15kg color gris",
+      "mlId": "MLM14576620",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 35,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "75",
+      "nombre": "Lavadora compacta semiautomática Koblenz LCK-60 6kg color Blanco",
+      "mlId": "MLM10410545",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 45,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "76",
+      "nombre": "Lavadora Semiautomática Acros de Dos Tinas 13 kg",
+      "mlId": "MLM19081981",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "78",
+      "nombre": "Lavadora 20 Kg Automática Carga Superior Wa20a3341gw Blanco",
+      "mlId": "MLM67922742",
       "rellenadas": [],
       "difieren": [],
       "atributos": 12,
@@ -1862,189 +1138,11 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "22",
-      "nombre": "Gran Turismo Psp",
-      "mlId": "MLM34101254",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "23",
-      "nombre": "Jagged Alliance: ¡Furia! juego Ps4",
-      "mlId": "MLM30113840",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 25,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "24",
-      "nombre": "EA Sports FC 26 Juego Xbox Series X One Multijugador Física Español",
-      "mlId": "MLM53395341",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "25",
-      "nombre": "Ea Sports Fc 26 - Playstation 4",
-      "mlId": "MLM53897849",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS4",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 27,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "26",
-      "nombre": "Juego Nintendo Switch Princess Peach Showtime",
-      "mlId": "MLM32487605",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "27",
-      "nombre": "Juego Nintendo World Championships NES Edition para Nintendo Switch Físico",
-      "mlId": "MLM44134309",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "28",
-      "nombre": "Juego Ps5 The Calígula Effect 2 Fisico",
-      "mlId": "MLM28689037",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 8,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "29",
-      "nombre": "Ea Sports Fc 26 - Nintendo Switch",
-      "mlId": "MLM54118461",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "30",
-      "nombre": "Juego Ps5 Playstation God Of War Ragnarok Ss",
-      "mlId": "MLM35959995",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 20,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "31",
-      "nombre": "Nintendo Juego Pokémon Violet Switch",
-      "mlId": "MLM40902770",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "32",
-      "nombre": "Juego Ps4 Injustice 2 Físico",
-      "mlId": "MLM28685593",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "79",
+      "nombre": "Lavasecadora automática LG Lavasecadora inverter hasta 12kg color blanco",
+      "mlId": "MLM44565451",
       "rellenadas": [],
       "difieren": [],
       "atributos": 22,
@@ -2056,11 +1154,267 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "33",
-      "nombre": "Juego Xbox 360 Lego The Movie Sellado",
-      "mlId": "MLM21703102",
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "80",
+      "nombre": "Lavadora Dos Tinas Mabe Modelo Lmdx3123hbab0 Blanco",
+      "mlId": "MLM81611505",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 8,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "81",
+      "nombre": "Lavadora Carga Frontal Capacidad 11kg Wd11t4046bx Samsung Color Negro",
+      "mlId": "MLM26899118",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 43,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "82",
+      "nombre": "Lavadora Dos Tinas 22kg Lavado Propela Semi-automática Mabe Color Blanco",
+      "mlId": "MLM24236754",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "83",
+      "nombre": "Lavadora Midea Semiautomática Dos Tinas 22kg Force Pulsator",
+      "mlId": "MLM37050349",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "84",
+      "nombre": "Lavadora automática LG LAVADORA inverter hasta 18kg color blanco",
+      "mlId": "MLM43936716",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 13,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "85",
+      "nombre": "Lavadora Mabe Automática Lmh70211wdab0 20 Kg Negro",
+      "mlId": "MLM28754841",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 10,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "86",
+      "nombre": "Lavadora Carga Frontal Midea Titan Wash 21kg Silver Titanio",
+      "mlId": "MLM65124476",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "87",
+      "nombre": "Lavadora automática LG LAVADORA inverter hasta 19kg color gris",
+      "mlId": "MLM43938663",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "88",
+      "nombre": "Lavadora Digital Carga Superior 17kg Midea Ma500w17/w-co Color Gris",
+      "mlId": "MLM35175749",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "89",
+      "nombre": "Lavadora Semiautomática Dos Tinas Midea 15Kg Twin Force Pulsator Blanca",
+      "mlId": "MLM36526447",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "90",
+      "nombre": "Lavadora Automática 16 Kg Blanca Mabe - Lma76112cbab0 Color Blanco",
+      "mlId": "MLM8735138",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 35,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "91",
+      "nombre": "Lavadora Semiautomática De 14 Kg",
+      "mlId": "MLM30959306",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 44,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "92",
+      "nombre": "Lavadora Midea Semiautomática Dos Tinas 11kg Twin Force Pulsator",
+      "mlId": "MLM35290277",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "93",
+      "nombre": "Lavadora Semiautomática Dos Tinas Midea 13kg Twin Force Pulsator Color Blanco",
+      "mlId": "MLM33323761",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "94",
+      "nombre": "Lavadora Semiautomática Koblenz 22kg Zoraya Gris",
+      "mlId": "MLM15786171",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 46,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "95",
+      "nombre": "Lavadora Semiautomática Koblenz Nuria Rosa 18kg",
+      "mlId": "MLM16999580",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "96",
+      "nombre": "Lavadora Aqua Saver Green 20 Kg Mabe - Lma70214cbab0 Color Blanco",
+      "mlId": "MLM35093929",
       "rellenadas": [],
       "difieren": [],
       "atributos": 11,
@@ -2072,36 +1426,50 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "34",
-      "nombre": "Pokémon Pokopia - Nintendo Switch 2",
-      "mlId": "MLM63980306",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Switch 2",
-          "ml": "Nintendo"
-        }
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "97",
+      "nombre": "Lavadora semi-automática Acros hasta 15kg color rosa",
+      "mlId": "MLM14269912",
+      "rellenadas": [
+        "Marca",
+        "Modelo",
+        "Voltaje",
+        "Color",
+        "Color principal",
+        "Tipo de lavadora",
+        "Tipo de carga",
+        "Tipos de carga de agua",
+        "Capacidad de la lavadora",
+        "Eficiencia energética",
+        "Con centrifugado",
+        "Es lavasecadora",
+        "Es industrial",
+        "Con tecnología inverter",
+        "Con función para control de smartphone",
+        "Con conexión Wi-Fi",
+        "Con comienzo diferido",
+        "Altura",
+        "Ancho",
+        "Profundidad",
+        "Peso",
+        "Con display",
+        "Tipos de control",
+        "Cantidad de tinas",
+        "Es portátil",
+        "Material de la tina",
+        "Sistema de lavado",
+        "Con impacto positivo",
+        "Con regulador de temperatura",
+        "Con regulación de velocidad de centrifugado",
+        "Con filtro",
+        "Modelo detallado",
+        "Cantidad de programas de lavado",
+        "Temperatura del agua",
+        "MPN"
       ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "35",
-      "nombre": "Juego Ps5 Regresa a Monkey Island Midia Fisica",
-      "mlId": "MLM36220657",
-      "rellenadas": [],
       "difieren": [],
-      "atributos": 8,
+      "atributos": 35,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -2110,274 +1478,54 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "36",
-      "nombre": "Juego Nintendo Switch Super Mario Party Jamboree",
-      "mlId": "MLM47224089",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "37",
-      "nombre": "Pokemon Scarlet Nintendo Switch (digital)",
-      "mlId": "MLM56628258",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
+      "categoria": "lavadoras",
+      "titulo": "Lavadoras",
+      "id": "98",
+      "nombre": "Lavadora Whirlpool 22 Kg Gris Obscuro 8mwtwla31wjg",
+      "mlId": "MLM19037761",
+      "rellenadas": [
+        "Marca",
+        "Línea",
+        "Modelo",
+        "Voltaje",
+        "Color",
+        "Color principal",
+        "Tipo de lavadora",
+        "Tipo de carga",
+        "Tipos de carga de agua",
+        "Capacidad de la lavadora",
+        "Eficiencia energética",
+        "Con centrifugado",
+        "Es lavasecadora",
+        "Es industrial",
+        "Con bomba de desagote",
+        "Con lavado rápido",
+        "Altura",
+        "Ancho",
+        "Profundidad",
+        "Peso",
+        "Con display",
+        "Con bloqueo de seguridad de puerta",
+        "Con carga autoadaptativa",
+        "Tipos de control",
+        "Cantidad de tinas",
+        "Niveles de agua",
+        "Material de la tina",
+        "Sistema de lavado",
+        "Con impacto positivo",
+        "Tipo de alimentación",
+        "Con regulador de temperatura",
+        "Con regulación de velocidad de centrifugado",
+        "Con filtro",
+        "Velocidad de centrifugado",
+        "Tecnologías integradas",
+        "Fabricante",
+        "Cantidad de programas de lavado",
+        "Temperatura del agua",
+        "MPN"
       ],
-      "atributos": 10,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "38",
-      "nombre": "Pokémon Scarlet Nintendo Switch Físico",
-      "mlId": "MLM19711677",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 31,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "39",
-      "nombre": "Juego Ps5 Gear Club Unlimited 2 Ultimate Edition // Físico",
-      "mlId": "MLM22294413",
-      "rellenadas": [],
       "difieren": [],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "40",
-      "nombre": "Dead Rising Deluxe Remaster Juego PS5 Físico Acción Capcom",
-      "mlId": "MLM41518982",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 25,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "41",
-      "nombre": "Juego Nintendo Switch Activision Crash Nitro Fueled Físico",
-      "mlId": "MLM45901862",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "42",
-      "nombre": "Sega Rise Of Nightmares - Juego Xbox 360 Fisico",
-      "mlId": "MLM39172691",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "43",
-      "nombre": "Call Of Duty: Ghosts - Ps3",
-      "mlId": "MLM24577461",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "44",
-      "nombre": "Pokémon Shining Pearl Nintendo Switch Latam",
-      "mlId": "MLM50751308",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 28,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "45",
-      "nombre": "Ride 2 Juego Ps4 - Motos - Express - Zonagamerchile",
-      "mlId": "MLM36288225",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 12,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "46",
-      "nombre": "Pokemon Legends Arceus Nintendo Switch (Digital)",
-      "mlId": "MLM56737891",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "Nintendo Switch",
-          "ml": "Nintendo"
-        }
-      ],
-      "atributos": 10,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "47",
-      "nombre": "Assassins Creed Mirage Juego Ps4 Y Sellado",
-      "mlId": "MLM61858536",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "48",
-      "nombre": "The Legend Of Zelda: Link's Awakening",
-      "mlId": "MLM15249449",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "49",
-      "nombre": "Ps5 Ea Sports Fc 24",
-      "mlId": "MLM28296454",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS5",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "videojuegos_juegos",
-      "titulo": "Juegos",
-      "id": "50",
-      "nombre": "Dark Souls 2 Juego Ps4 Y Sellado",
-      "mlId": "MLM21337802",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "plataforma",
-          "tuyo": "PS4",
-          "ml": "Sony"
-        }
-      ],
-      "atributos": 30,
+      "atributos": 39,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
