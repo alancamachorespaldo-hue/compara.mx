@@ -1,1424 +1,30 @@
 {
   "fecha": "2026-12-03",
-  "generado": "2026-12-03T00:27:56.209Z",
+  "generado": "2026-12-03T00:29:32.019Z",
   "aplicado": true,
   "categorias": [
-    "hogar_salas"
+    "bicisMontana"
   ],
   "totales": {
-    "revisados": 64,
-    "con_relleno": 9,
-    "campos": 9,
-    "atributos": 1489,
+    "revisados": 43,
+    "con_relleno": 0,
+    "campos": 0,
+    "atributos": 1124,
     "sembradas": 0,
     "imagenes": 0,
-    "con_diferencias": 51,
+    "con_diferencias": 0,
     "errores": 0,
     "no_existen": 0
   },
   "productos": [
     {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "2",
-      "nombre": "Sillón Cama Individual Dot de UTILIA, Sofá Plegable con Espuma Viscoelástica para Recámara",
-      "mlId": "MLM70661535",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 95,
-          "ml": "95 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 85,
-          "ml": "85 cm"
-        }
-      ],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "3",
-      "nombre": "Sofá Modular Convertible UTILIA SoftBed de Chenilla Negro para Sala",
-      "mlId": "MLM68453734",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 200,
-          "ml": "200 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 100,
-          "ml": "100 cm"
-        }
-      ],
-      "atributos": 34,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "4",
-      "nombre": "Sala Lounge Minimalista Moderna Puff Sillones Color Blanco",
-      "mlId": "MLM46331417",
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "101",
+      "nombre": "Terrafit Venum R26",
+      "mlId": "MLM47063986",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "5",
-      "nombre": "Sofá Cama Plegable UTILIA Memory Foam Verde, Modular 3 Plazas, Boneless Couch Matrimonial King Size, Sala Moderna, Comprimido al Vacío",
-      "mlId": "MLM68041204",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Verde",
-          "ml": "Oliva"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 200,
-          "ml": "200 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 100,
-          "ml": "100 cm"
-        }
-      ],
-      "atributos": 32,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "6",
-      "nombre": "Sala Esquinera Caprice Modular Izquierda O Derecha Color Negro",
-      "mlId": "MLM50401438",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "7",
-      "nombre": "Sala Esquinero De 3 Plazas Con Chaise Integrado Bossa Lisboa Color Gris Oscuro",
-      "mlId": "MLM53338968",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Gris oscuro"
-        }
-      ],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "8",
-      "nombre": "Sofá 2 Plazas De Terciopelo Memory Foam Sillón Para Sala Reahome Deco HF101 Gris",
-      "mlId": "MLM74793213",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 196,
-          "ml": "196 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 90,
-          "ml": "90 cm"
-        }
-      ],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "9",
-      "nombre": "Sala León Esquinera en L 5 Plazas 2 Piezas Tapizado Bouclé con Cojines Gris",
-      "mlId": "MLM77088350",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 14,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "10",
-      "nombre": "Sala León Esquinera en L 5 Plazas 2 Piezas Tapizado Bouclé con Cojines Beige",
-      "mlId": "MLM77088345",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 14,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "11",
-      "nombre": "Sala Esquinera Sofá Cama Reclinable Queen Size Reversible Con Cojines Onix",
-      "mlId": "MLM75249580",
-      "rellenadas": [
-        "color"
-      ],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 300,
-          "ml": "300 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 176,
-          "ml": "176 cm"
-        }
-      ],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "12",
-      "nombre": "Sala Esquinera Mod. Annet Con Brazos Diferentes telas y tonos",
-      "mlId": "MLM66737019",
-      "rellenadas": [
-        "color"
-      ],
-      "difieren": [],
-      "atributos": 12,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "13",
-      "nombre": "Sala Esquinera Sofá Cama Reclinable Queen Size Reversible Con Cojines Gris",
-      "mlId": "MLM75249591",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 300,
-          "ml": "300 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 176,
-          "ml": "176 cm"
-        }
-      ],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "14",
-      "nombre": "Sofá Cama Matrimonial Río Sillón Reclinable 3 Posiciones Para Sala Color Gris Tela Lino Grueso",
-      "mlId": "MLM45689085",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 186,
-          "ml": "186 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 110,
-          "ml": "110 cm"
-        }
-      ],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "15",
-      "nombre": "Sala Esquinera Modular Reversible 4 Plazas Con Cojines Marfil",
-      "mlId": "MLM74893894",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Beige",
-          "ml": "Marfil"
-        }
-      ],
-      "atributos": 10,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "16",
-      "nombre": "Sala Esquinera Makora Cerati Gris Claro",
-      "mlId": "MLM58747329",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Gris claro"
-        }
-      ],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "17",
-      "nombre": "Sofá Cama Individual Reclinable Plegable de 3 Posiciones Kingshouse Cómodo de Madera y Tapiz Suave Color Negro",
-      "mlId": "MLM79182506",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Negro"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 177,
-          "ml": "177 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 50,
-          "ml": "50 cm"
-        }
-      ],
-      "atributos": 33,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "18",
-      "nombre": "Sala Esquinera El Bazar Ares Lado Izq Y Der Lino Chocolate",
-      "mlId": "MLM78702256",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Café",
-          "ml": "Chocolate"
-        }
-      ],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "19",
-      "nombre": "Sala Esquinera Modular Barcelona, Atlas Del Descanso 5 Pieza Gris",
-      "mlId": "MLM52750561",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "20",
-      "nombre": "Sala Esquinera El Bazar Ares Lado Izq Y Der Lino Beige",
-      "mlId": "MLM78707445",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "21",
-      "nombre": "Sala Modular Katy Atlas Del Descanso Gris Madera De Pino Gris",
-      "mlId": "MLM65098043",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 14,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "22",
-      "nombre": "Sala Esquinera Caprice Modular Izquierda O Derecha Color Gris oscuro",
-      "mlId": "MLM50399802",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Gris oscuro"
-        }
-      ],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "23",
-      "nombre": "Sofá Berlín 2 Plazas Sillón Tela De Lino Moderno Minimalista Color Gris claro",
-      "mlId": "MLM27078836",
-      "rellenadas": [
-        "profundidad"
-      ],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Gris claro"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 150,
-          "ml": "150 cm"
-        }
-      ],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "24",
-      "nombre": "Sofá Berlín 2 Plazas Sillón Tela De Lino Moderno Minimalista Color Gris oscuro",
-      "mlId": "MLM26893613",
-      "rellenadas": [
-        "profundidad"
-      ],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Gris oscuro"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 150,
-          "ml": "150 cm"
-        }
-      ],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "25",
-      "nombre": "Sala Modular Colima 4 Plazas Sofá Con Taburete Para Sala Color Gris Tela Tipo Boucle",
-      "mlId": "MLM52905246",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Gris oscuro"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 185,
-          "ml": "185 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 137,
-          "ml": "137 cm"
-        }
-      ],
-      "atributos": 27,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "26",
-      "nombre": "Sala Esquinera 2 Piezas Sofá + Loveseat Tapiz Texturizado Resistente Configurable en L con 6 Cojines Marfil",
-      "mlId": "MLM74961313",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Beige",
-          "ml": "Marfil"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 210,
-          "ml": "210 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 200,
-          "ml": "200 cm"
-        }
-      ],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "27",
-      "nombre": "Sala Esquinera Economica Moderna Mobeler Minimalista Sillón Esquiner Color Gris Diseño de la tela Lino",
-      "mlId": "MLM37089845",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 220,
-          "ml": "220 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 60,
-          "ml": "60 cm"
-        }
-      ],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "28",
-      "nombre": "Sala Esquinera Sofá Cama Reclinable Queen Size Reversible Con Cojines Chocolate",
-      "mlId": "MLM75249589",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Café",
-          "ml": "Chocolate"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 300,
-          "ml": "300 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 176,
-          "ml": "176 cm"
-        }
-      ],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "29",
-      "nombre": "Sala Esquinera Moderna Lino Aston El Bazar 260x200cm Plata",
-      "mlId": "MLM78714382",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Plata"
-        }
-      ],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "30",
-      "nombre": "Sofa Cama Onstore Tulum2 Sillon Reclinable Moderno Para Sala",
-      "mlId": "MLM74589167",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Café",
-          "ml": "Chocolate"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 190,
-          "ml": "190 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 96,
-          "ml": "96 cm"
-        }
-      ],
-      "atributos": 32,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "31",
-      "nombre": "Sala Esquinera El Bazar Hermes Lado Izq Y Der Lino Chocolate",
-      "mlId": "MLM78705269",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Café",
-          "ml": "Chocolate"
-        }
-      ],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "32",
-      "nombre": "Juego de Sala Clásico 3 Piezas Kessa Muebles Vanessa Marrón Oscuro Piel Sintética",
-      "mlId": "MLM33324708",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Café",
-          "ml": "Marrón oscuro"
-        }
-      ],
-      "atributos": 14,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "33",
-      "nombre": "Sala Modular Esquinera Con 3 Reclinables Mod. Hermes Color Personalizado - Izquierda",
-      "mlId": "MLM67199070",
-      "rellenadas": [
-        "color"
-      ],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "34",
-      "nombre": "Sofá Cama Matrimonial Río Sillón Reclinable 3 Posiciones Para Sala Color Oxford Tela Oslo Grueso",
-      "mlId": "MLM45689083",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Gris oscuro"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 186,
-          "ml": "186 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 110,
-          "ml": "110 cm"
-        }
-      ],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "35",
-      "nombre": "Sofá Cama Modular UTILIA SoftBed Convertible para Sala Moderno Taupe",
-      "mlId": "MLM68032953",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Café",
-          "ml": "Taupe"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 200,
-          "ml": "200 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 200,
-          "ml": "200 cm"
-        }
-      ],
-      "atributos": 33,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "36",
-      "nombre": "Sofá Cama Matrimonial Río Sillón Reclinable 3 Posiciones Para Sala Color Avena Tela Lino Grueso",
-      "mlId": "MLM45689086",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Café con Gris"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 186,
-          "ml": "186 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 110,
-          "ml": "110 cm"
-        }
-      ],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "37",
-      "nombre": "Sala Modular Monaco Lase Minimalista 4 Sillones Color Gris",
-      "mlId": "MLM62775867",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 14,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "38",
-      "nombre": "Sala Modular Minimalista Mónaco Lase de 4 Sillones en Color Chocolate",
-      "mlId": "MLM62335136",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Café",
-          "ml": "Chocolate"
-        }
-      ],
-      "atributos": 14,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "40",
-      "nombre": "Sofá Cama Leia Sillón Plegable Sala Moderna Velvet + Cojín Color Gris Oscuro Kingshouse",
-      "mlId": "MLM54624522",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Gris oscuro"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 178,
-          "ml": "178 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 66,
-          "ml": "66 cm"
-        }
-      ],
-      "atributos": 36,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "41",
-      "nombre": "Sala Esquinera Sofá Cama Reclinable Queen Size Reversible Con Cojines Late",
-      "mlId": "MLM75249583",
-      "rellenadas": [
-        "color"
-      ],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 300,
-          "ml": "300 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 176,
-          "ml": "176 cm"
-        }
-      ],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "42",
-      "nombre": "Sofá Cama Individual UTILIA Chill, Sillón Cama Tipo Nube con Asiento Profundo, Memory Foam y Funda Lavable de Pana, Sillón Individual Moderno para Sala y Recámara Negro 170x127 cm",
-      "mlId": "MLM67712781",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 127,
-          "ml": "127 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 170,
-          "ml": "170 cm"
-        }
-      ],
-      "atributos": 32,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "43",
-      "nombre": "Sofá Cama Plegable Individual Color Gris LeiLei Global SC1066",
-      "mlId": "MLM38222634",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 184,
-          "ml": "184 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 76,
-          "ml": "76 cm"
-        }
-      ],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "45",
-      "nombre": "Sillon Sala Esquinera En L 2 Piezas 5 Plazas Linato Armada Esmeralda Liso",
-      "mlId": "MLM65753229",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Verde",
-          "ml": "Esmeralda"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 225,
-          "ml": "225 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 190,
-          "ml": "190 cm"
-        }
-      ],
-      "atributos": 27,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "46",
-      "nombre": "Sala Esquinera Moderna Modular Aquiles El Bazar Lino Beige",
-      "mlId": "MLM78773877",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "47",
-      "nombre": "Sala Esquinera Moderna Lino Aston El Bazar 260x200cm Beige",
-      "mlId": "MLM78724574",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "48",
-      "nombre": "Sala Esquinera 2 Piezas Sofá + Loveseat Tapiz Texturizado Resistente Configurable en L con 6 Cojines Onix",
-      "mlId": "MLM74961310",
-      "rellenadas": [
-        "color"
-      ],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 210,
-          "ml": "210 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 200,
-          "ml": "200 cm"
-        }
-      ],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "49",
-      "nombre": "Sofa Cama Plegable Para Tres Plazas Ilios Innova Forrado En Lino Color Beige",
-      "mlId": "MLM38018431",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 167,
-          "ml": "167 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 40,
-          "ml": "40 cm"
-        }
-      ],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "50",
-      "nombre": "Sala Modular Esquinera Con Un Reclinable Mod. Hermes Peque Color Personalizado | Reclinable Izquierdo",
-      "mlId": "MLM66657309",
-      "rellenadas": [
-        "color"
-      ],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "51",
-      "nombre": "Sala Esquinera El Bazar Hermes Lado Izq Y Der Lino Azul Marino",
-      "mlId": "MLM78774674",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Negro",
-          "ml": "Azul marino"
-        }
-      ],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "52",
-      "nombre": "Sofá Cama Salas Modernas Minimalistas Capitonado Sofas Cama Color Gris Oxford",
-      "mlId": "MLM19680107",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Gris Oxford"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 182,
-          "ml": "182 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 92,
-          "ml": "92 cm"
-        }
-      ],
-      "atributos": 29,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "54",
-      "nombre": "Sala Modular Lase Mónaco Minimalista Azul Marino 4 Piezas Configurable",
-      "mlId": "MLM62543943",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Azul",
-          "ml": "Azul marino"
-        }
-      ],
-      "atributos": 14,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "55",
-      "nombre": "Sillón Reclinable London de Lino Color Marino para 2 Cuerpos",
-      "mlId": "MLM24005236",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Azul",
-          "ml": "Marino"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 65,
-          "ml": "65 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 45,
-          "ml": "45 cm"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "56",
-      "nombre": "Sala Modular Colima 4 Plazas Sofá Con Taburete Para Sala Color Chocolate Tela Tipo Boucle",
-      "mlId": "MLM52905248",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Café",
-          "ml": "Chocolate"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 185,
-          "ml": "185 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 137,
-          "ml": "137 cm"
-        }
-      ],
-      "atributos": 27,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "57",
-      "nombre": "Sofa Cama Reclinable Onstore Tulum Tela Dalton Color Azul Marino Sillon Reclinable Moderno Para Sala Ver Tv O Descanso",
-      "mlId": "MLM74589212",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Azul",
-          "ml": "Azul marino"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 190,
-          "ml": "190 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 96,
-          "ml": "96 cm"
-        }
-      ],
-      "atributos": 32,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "58",
-      "nombre": "Sofá Cama Reclinable 3 Personas Sala Sillón Minimalista Tapizado Poliéster Con Reposabrazos Moderno Gris Oscuro Kingshouse Serene",
-      "mlId": "MLM53212239",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 185,
-          "ml": "185 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 65,
-          "ml": "65 cm"
-        }
-      ],
-      "atributos": 37,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "59",
-      "nombre": "Sala Esquinera 2 Piezas Sofá + Loveseat Tapiz Texturizado Resistente Configurable en L con 6 Cojines Oxford",
-      "mlId": "MLM74961311",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Oxford"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 210,
-          "ml": "210 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 200,
-          "ml": "200 cm"
-        }
-      ],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "60",
-      "nombre": "Sofá Cama Makora Zambroni Reclinable Con Memory Foam Gris Terciopelo",
-      "mlId": "MLM38692985",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 184,
-          "ml": "184 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 80,
-          "ml": "80 cm"
-        }
-      ],
       "atributos": 28,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -1428,117 +34,13 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "61",
-      "nombre": "Sofá Cama Individual Dot de UTILIA con Memory Foam y Pana Aterciopelada Beige",
-      "mlId": "MLM70661533",
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "102",
+      "nombre": "Kubor Cosmo 26",
+      "mlId": "MLM26811150",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 95,
-          "ml": "95 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 85,
-          "ml": "85 cm"
-        }
-      ],
-      "atributos": 32,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "62",
-      "nombre": "Sofa Cama Matrimonial Cozy Plegable | Memory Foam Home Color Marrón Claro",
-      "mlId": "MLM38248026",
-      "rellenadas": [
-        "color"
-      ],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 135,
-          "ml": "135 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 186,
-          "ml": "186 cm"
-        }
-      ],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "63",
-      "nombre": "Sofá Cama Matrimonial Río Sillón Reclinable 3 Posiciones Para Sala Color Azul Marino Tela suave y resistente",
-      "mlId": "MLM45689082",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Azul",
-          "ml": "Azul oscuro"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 186,
-          "ml": "186 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 110,
-          "ml": "110 cm"
-        }
-      ],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "64",
-      "nombre": "Bossa Sillón Reclinable Individual Atlanta Café Reposet Color Marrón Diseño de la tela Big ponme",
-      "mlId": "MLM35089850",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Café",
-          "ml": "Marrón"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 85,
-          "ml": "85 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 84,
-          "ml": "84 cm"
-        }
-      ],
+      "difieren": [],
       "atributos": 29,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -1548,30 +50,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "65",
-      "nombre": "Sofá Cama Individual Reclinable Gris de Kingshouse con Estructura de Madera",
-      "mlId": "MLM27718095",
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "105",
+      "nombre": "Kubor Calipso 4 R29",
+      "mlId": "MLM50825041",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Gris claro"
-        },
-        {
-          "campo": "ancho",
-          "tuyo": 167,
-          "ml": "167 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 75,
-          "ml": "75 cm"
-        }
-      ],
-      "atributos": 37,
+      "difieren": [],
+      "atributos": 26,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1580,24 +66,317 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "66",
-      "nombre": "Sofa Cama Plegable Ilios Innova SC1067 Color Gris",
-      "mlId": "MLM38001661",
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "202",
+      "nombre": "Kubor Octopus R29 9V Shimano Acera",
+      "mlId": "MLM46689385",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 167,
-          "ml": "167 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 40,
-          "ml": "40 cm"
-        }
-      ],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "204",
+      "nombre": "Kubor Calipso 3 R27 Blanco",
+      "mlId": "MLM39312277",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "205",
+      "nombre": "Kubor Calipso 4 R29 Azul",
+      "mlId": "MLM67426344",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "206",
+      "nombre": "Terrafit Venum R26 Verde",
+      "mlId": "MLM46688555",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "501",
+      "nombre": "Bicicleta De Montaña Terrafit Crow 29 21v Naranja M",
+      "mlId": "MLM46070719",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "503",
+      "nombre": "Bicicleta de Montaña Neon Xtrail-2 Rodado 29 para Adulto con 21 Velocidades",
+      "mlId": "MLM41534921",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "504",
+      "nombre": "Bicicleta Montaña Spider 29 Azul Doble Suspensión Shimano Terrafit",
+      "mlId": "MLM54104134",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "505",
+      "nombre": "Bicicleta De Montaña Neon Xtrail Rodada 29 Aluminio",
+      "mlId": "MLM53277742",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "508",
+      "nombre": "Bicicleta Benotto Montaña Sniper R27.5 21v Doble Suspensión",
+      "mlId": "MLM36510187",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "509",
+      "nombre": "Bicicleta de Montaña Terrafit Spider 29 Doble Suspensión",
+      "mlId": "MLM54104132",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "512",
+      "nombre": "Bicicleta de Montaña Terrafit Crow Rodada 29 21 Velocidades",
+      "mlId": "MLM46070720",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "513",
+      "nombre": "Bicicleta Montaña R26 Neon XTRAIL Freno De Disco 21 Velocidades",
+      "mlId": "MLM41507382",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "514",
+      "nombre": "Bicicleta Montaña Neon XTRAIL R26 Aluminio 21V Shimano",
+      "mlId": "MLM44075899",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "516",
+      "nombre": "Bicicleta de Montaña Kubor Calipso 3 R29 21 Velocidades Negro",
+      "mlId": "MLM19628090",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "517",
+      "nombre": "Bicicleta De Montaña Bluelander Rodada 26 Freno De Disco",
+      "mlId": "MLM23140215",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "518",
+      "nombre": "Bicicleta de Montaña Rodada 29 Doble Suspensión Kubor",
+      "mlId": "MLM23986376",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "520",
+      "nombre": "Bicicleta Forza Montaña Rover DS R29 24v Hombre",
+      "mlId": "MLM67564234",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "521",
+      "nombre": "Bicicleta Kubor Mujer 21 Velocidades R26 Venus Rosa",
+      "mlId": "MLM68065505",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "525",
+      "nombre": "Bicicleta de Montaña Terrafit Venum Rodado 26 21 Velocidades",
+      "mlId": "MLM47064081",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "527",
+      "nombre": "Bicicleta Rockjumper R26 MTB Doble Suspension 24v",
+      "mlId": "MLM63605019",
+      "rellenadas": [],
+      "difieren": [],
       "atributos": 27,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -1607,25 +386,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "67",
-      "nombre": "Sofá Cama Económico De Ajuste Del Ángulo Mecánico Barato De 8 Posiciones Jm Vaal Negro Cuadrificado",
-      "mlId": "MLM78908793",
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "528",
+      "nombre": "Bicicleta Urbana Terrafit EveryRider Rodada 26",
+      "mlId": "MLM25800531",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 66,
-          "ml": "66 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 178,
-          "ml": "178 cm"
-        }
-      ],
-      "atributos": 36,
+      "difieren": [],
+      "atributos": 30,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1634,25 +402,302 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "hogar_salas",
-      "titulo": "Salas y sofás",
-      "id": "68",
-      "nombre": "Sofá Reposet Reclinable Individual Tapizado De Tela Sillón Acolchado Color Gris Kingshouse",
-      "mlId": "MLM51384519",
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "529",
+      "nombre": "Bicicleta Benotto Montaña PMO R26 1v Hombre Frenos V Acero",
+      "mlId": "MLM65113408",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "ancho",
-          "tuyo": 73,
-          "ml": "73 cm"
-        },
-        {
-          "campo": "profundidad",
-          "tuyo": 70,
-          "ml": "70 cm"
-        }
-      ],
+      "difieren": [],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "530",
+      "nombre": "Bicicleta De Montaña Mercurio DS ZTX R26 21v",
+      "mlId": "MLM54838981",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "531",
+      "nombre": "Bicicleta Rockjumper-Pro R27.5 Doble Suspension 24v",
+      "mlId": "MLM63755146",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "533",
+      "nombre": "Bicicleta Alubike Slite SLT R29 Aluminio 2025 Roja 24v",
+      "mlId": "MLM65357379",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "534",
+      "nombre": "Bicicleta Mountain Bike Kubor Cosmo Rodada 26",
+      "mlId": "MLM26811149",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "535",
+      "nombre": "Bicicleta Rockjumper R26 MTB Doble Suspension 24v V1per",
+      "mlId": "MLM63604812",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "536",
+      "nombre": "Bicicleta Raptor R29 21v MTB Freno Disco Suspensión",
+      "mlId": "MLM63545513",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "537",
+      "nombre": "Bicicleta De Montaña Galaxy R29 21v Color Azul Kubor",
+      "mlId": "MLM54498400",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "539",
+      "nombre": "Bicicleta De Montaña Sierra 7 R26 V24 Adulto Unisex Kubor",
+      "mlId": "MLM38296020",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "540",
+      "nombre": "Bicicleta de Montaña Neon XTRAIL-2OR R29 21 Velocidades",
+      "mlId": "MLM41510131",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "312",
+      "nombre": "Bicicleta De Montaña Rodada 29 Aluminio Kubor Calipso Frenos Disco Shimano color Naranja",
+      "mlId": "MLM27171014",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "326",
+      "nombre": "Bicicleta Strike R29 Shimano 21v Disco Suspensión Mtb V1per Negro",
+      "mlId": "MLM63750978",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "422",
+      "nombre": "Mountain Bike Mtb Doble Suspensión Fuji Pro 10v Color Verde Tamaño Del Cuadro S",
+      "mlId": "MLM59944544",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "543",
+      "nombre": "Bicicleta Huffy Rock Creek Rodada 26 Azul 18 Velocidades Mon Azul Estandar",
+      "mlId": "MLM62090862",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "544",
+      "nombre": "Bicicleta Mountain Bike Bigview Rodado 20 para Niños con Asiento Trasero y Cesta",
+      "mlId": "MLM66364059",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "545",
+      "nombre": "Bicicleta de Montaña Bigview Rodada 20\" para Niños con Cesta y Accesorios Completos",
+      "mlId": "MLM66363997",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "546",
+      "nombre": "Bicicletas Mountain bike Color Rojo - Rodada R16 para Niños con Ruedas Auxiliares, Incluye Kit de Protección e Inflador",
+      "mlId": "MLM63230952",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "547",
+      "nombre": "Bicicleta infantil deportiva Alemine R20 Sport Mountain Color naranja Tamaño del cuadro 20",
+      "mlId": "MLM28443397",
+      "rellenadas": [],
+      "difieren": [],
       "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "bicisMontana",
+      "titulo": "Bicis de montaña",
+      "id": "549",
+      "nombre": "NOVANGUA Bicicleta para Niños, Bicicleta Rodada 16, Rosa, Ligera con Ruedas",
+      "mlId": "MLM27002937",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 15,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
