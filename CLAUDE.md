@@ -531,6 +531,25 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   Centro se queda con la última cifra que recibió (lo dice en «Números al …» bajo los KPIs
   de la semana). El Centro nunca pide los datos a GitHub por su cuenta: la CSP del artifact
   bloquea las llamadas a dominios de fuera, que es lo mismo que obliga a `generar-miniaturas.mjs`.
+- **Lo que el sitio sabe, escrito en la página (dic-2026).** Las tarjetas, los filtros y el
+  gráfico de 30 días contestan preguntas que una IA no puede resumir: el gráfico solo se pide
+  al hacer clic y los filtros son JS. Dos scripts escriben esas respuestas como TEXTO, entre
+  marcadores y **sin editarse a mano**, y meten la misma pregunta en el `FAQPage` del JSON-LD:
+  · `sync-respuestas.mjs [--categoria=a,b] [--texto] [--aplicar]` — «¿Cuánto cuesta una laptop
+  en México?»: cuántas seguimos, de cuánto a cuánto, la mediana, qué característica cambia con
+  el precio y las marcas con más modelos. Bloque `cmx-resp`. El mapa editorial de qué
+  característica contar por categoría vive en `CLAVE`, en el propio script. Candados: la
+  característica se nombra solo si está en ≥60% del catálogo y si el tercio barato y el caro no
+  dicen lo mismo; en las claves numéricas, **más es más**, así que un tercio caro con MENOS que
+  el barato no se publica (en gravel salía «más caro, 12 velocidades», cierto y aun así se lee
+  como un error); las de sí-o-no se cuentan en prosa, nunca como «domina No … domina Sí».
+  · `sync-historico-texto.mjs` — «¿Cuándo bajan de precio las laptops?», con la ventana
+  comparable del histórico (solo los días de fuente `link`). Bloque `cmx-histxt`.
+  Los dos corren en `precios-por-link.yml` **antes** de `sync-verificado.mjs`, que es quien mira
+  el diff. Comparten `_articulos.js` (el artículo de cada categoría: «las bicis», no «los
+  bicis» — adivinar el género por la terminación falla en cuatro de 29) y `_faq-ld.js` (meter o
+  quitar una pregunta del `FAQPage`; solo toca páginas que YA tienen uno, y descarta el cambio
+  si el JSON no parsea: un JSON-LD roto se lleva por delante el Article y el BreadcrumbList).
 - `check-site.js` — validaciones del sitio (ver abajo).
 
 ## La bandeja de productos nuevos (el alta por API, nov-2026)
