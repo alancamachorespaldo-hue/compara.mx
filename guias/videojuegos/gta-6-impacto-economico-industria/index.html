@@ -101,10 +101,10 @@
         <li><a href="#sec-presupuesto">¿Cuánto costó desarrollar GTA 6?</a></li>
         <li><a href="#sec-take-two">Qué dicen realmente las cifras de Take-Two</a></li>
         <li data-cg-group><a href="#sec-consolas">El efecto en el mercado de consolas</a>
-          <ul><li><a href="#sec-CON-PS5S-001">PlayStation 5</a></li><li><a href="#sec-CON-XBSXD-001">Xbox Series X</a></li></ul>
+          <ul><li><a href="#sec-CON-PS5B1-001">PlayStation 5</a></li><li><a href="#sec-CON-XBSXD-001">Xbox Series X</a></li></ul>
         </li>
         <li data-cg-group><a href="#sec-fisico">La edición física que no incluye disco</a>
-          <ul><li><a href="#sec-JUE-069">GTA VI edición estándar</a></li><li><a href="#sec-JUE-067">GTA VI físico con código</a></li></ul>
+          <ul><li><a href="#sec-gta6-ps5">GTA VI físico con código (PS5)</a></li></ul>
         </li>
         <li><a href="#sec-productividad">¿Un impacto de mil millones en productividad?</a></li>
         <li><a href="#sec-mexico">El IEPS a videojuegos violentos en México</a></li>
@@ -201,18 +201,18 @@
       <p>Si estás pensando en comprar una consola, consulta nuestra guía: <a href="/guias/videojuegos/que-consola-comprar-gta-6/">¿Qué consola comprar para jugar GTA 6: PS5, PS5 Pro o Xbox Series X?</a></p>
     </section>
 
-    <section class="cg-sec cg-model" id="sec-CON-PS5S-001" data-cg-sec>
+    <section class="cg-sec cg-model" id="sec-CON-PS5B1-001" data-cg-sec>
       <div>
         <h2 class="cg-h2">PlayStation 5</h2>
-        <p>La plataforma que Rockstar destaca como la mejor forma de jugar GTA 6, con el DualSense y el audio 3D Tempest, a <span class="cg-p-inline" data-cmx-precio="CON-PS5S-001">$14,999</span> en Mercado Libre.</p>
+        <p>La plataforma que Rockstar destaca como la mejor forma de jugar GTA 6, con el DualSense y el audio 3D Tempest, a <span class="cg-p-inline" data-cmx-precio="CON-PS5B1-001">$14,699</span> en Mercado Libre.</p>
       </div>
-      <div class="cg-pcw" data-cg-cardfor="CON-PS5S-001"></div>
+      <div class="cg-pcw" data-cg-cardfor="CON-PS5B1-001"></div>
     </section>
 
     <section class="cg-sec cg-model" id="sec-CON-XBSXD-001" data-cg-sec>
       <div>
         <h2 class="cg-h2">Xbox Series X</h2>
-        <p>Una de las dos plataformas confirmadas para GTA 6 y la consola Xbox de mayor capacidad, disponible a <span class="cg-p-inline" data-cmx-precio="CON-XBSXD-001">$16,527</span> en Mercado Libre.</p>
+        <p>Una de las dos plataformas confirmadas para GTA 6 y la consola Xbox de mayor capacidad, disponible a <span class="cg-p-inline" data-cmx-precio="CON-XBSXD-001">$18,168</span> en Mercado Libre.</p>
       </div>
       <div class="cg-pcw" data-cg-cardfor="CON-XBSXD-001"></div>
     </section>
@@ -224,8 +224,7 @@
       <p>La decisión es significativa porque el formato físico ha ofrecido tradicionalmente un disco que puede prestarse, revenderse o conservarse como parte de una colección. Una caja con código mantiene parte de la presentación comercial del producto, pero no ofrece las mismas posibilidades de propiedad e intercambio que un disco tradicional.</p>
       <p>Por sí sola, esta decisión no demuestra que el formato físico vaya a desaparecer. Sí muestra que incluso uno de los lanzamientos más importantes de la industria puede adoptar un modelo de distribución que depende de la descarga digital, aun cuando el comprador adquiera una caja en una tienda.</p>
       <p>GTA 6 ya está disponible para reserva en Mercado Libre en este formato físico con código de descarga, para PS5:</p>
-      <div class="cg-pcw" id="sec-JUE-069" data-cg-cardfor="JUE-069"></div>
-      <div class="cg-pcw" id="sec-JUE-067" data-cg-cardfor="JUE-067"></div>
+      <div class="cg-pcw" id="sec-gta6-ps5" data-cg-cardfor="gta6-ps5"></div>
       <p class="cg-note">Revisa la plataforma y la región de tu cuenta antes de comprar.</p>
     </section>
 
@@ -384,50 +383,42 @@
 /* PRECIOS: los mantiene scripts/sync-guias-precios.js a partir de dbId. No escribir "precio antes" a mano. */
 const familiasGta6Impacto = [
   {
-    modeloBase: 'CON-PS5S-001',
-    dbId: 'CON-PS5S-001',
+    modeloBase: 'CON-PS5B1-001',
+    dbId: 'CON-PS5B1-001',
+    dbCat: 'videojuegos_consolas',
     corto: 'PS5',
-    nombre: 'Consola PlayStation 5 Slim 1TB',
+    nombre: 'Consola PlayStation 5 1TB + Astro Bot + Gran Turismo 7',
     marca: 'Sony',
     destaca: 'Recomendada por Rockstar',
-    img: 'https://http2.mlstatic.com/D_NQ_NP_825411-MLA99993031597_112025-F.jpg',
-    especs: { generacion: '9na generación', tipoConsola: 'Sobremesa', almacenamiento: '1 TB SSD', lectorDiscos: 'Sí', formatoJuegos: 'Físico y digital', accesorios: 'Control DualSense + Cable HDMI', condicion: 'Nuevo' },
-    variantes: [ { precio: 14999, linkML: 'https://meli.la/2vrENez' } ]
+    img: 'https://http2.mlstatic.com/D_NQ_NP_688800-MLA94378047872_102025-F.jpg',
+    especs: { generacion: '9na generación', tipoConsola: 'Sobremesa', almacenamiento: '1 TB SSD', lectorDiscos: 'Sí', formatoJuegos: 'Físico y digital', accesorios: 'Control DualSense + Astro Bot y Gran Turismo 7', condicion: 'Nuevo' },
+    variantes: [ { precio: 14699, linkML: 'https://meli.la/1ozJLjm' } ]
   },
   {
     modeloBase: 'CON-XBSXD-001',
     dbId: 'CON-XBSXD-001',
+    dbCat: 'videojuegos_consolas',
     corto: 'Xbox Series X',
     nombre: 'Consola Xbox Series X Digital Robot White 1TB',
     marca: 'Microsoft',
     destaca: 'Mayor capacidad Xbox',
     img: 'https://http2.mlstatic.com/D_NQ_NP_607427-MLA100016259575_122025-F.jpg',
     especs: { generacion: '9na generación', tipoConsola: 'Sobremesa', almacenamiento: '1 TB SSD', lectorDiscos: 'No', formatoJuegos: 'Solo digital', accesorios: 'Control inalámbrico + Cable HDMI', condicion: 'Nuevo' },
-    variantes: [ { precio: 16527, linkML: 'https://meli.la/2pwhADD' } ]
+    variantes: [ { precio: 18168, linkML: 'https://meli.la/2pwhADD' } ]
   },
   {
-    modeloBase: 'JUE-069',
-    dbId: 'JUE-069',
-    corto: 'GTA 6 (PS5 Estándar)',
-    nombre: 'Grand Theft Auto VI PS5 Edición Estándar (Preventa)',
+    modeloBase: 'gta6-ps5',
+    noComparar: true,
+    dbId: '1',
+    dbCat: 'videojuegos_juegos',
+    corto: 'GTA 6 (PS5)',
+    nombre: 'Grand Theft Auto VI GTA VI Caja física con código de descarga para PS5',
     marca: 'Rockstar Games',
     tipo: 'juego',
     destaca: 'Formato físico con código',
-    img: 'https://http2.mlstatic.com/D_836773-MLA113000722584_072026-F.jpg',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_729300-MLA119755956154_112026-F.jpg',
     especs: { plataforma: 'PS5', formato: 'Físico', desarrollador: 'Rockstar Games', anio: '2026', genero: 'Acción' },
-    variantes: [ { precio: 1999, linkML: 'https://meli.la/1Cdovub' } ]
-  },
-  {
-    modeloBase: 'JUE-067',
-    dbId: 'JUE-067',
-    corto: 'GTA 6 (PS5 con código)',
-    nombre: 'Grand Theft Auto VI PS5 Formato Físico con Código',
-    marca: 'Rockstar Games',
-    tipo: 'juego',
-    destaca: 'Formato físico con código',
-    img: 'https://http2.mlstatic.com/D_NQ_NP_883446-MLA116011251800_092026-F.jpg',
-    especs: { plataforma: 'PS5', formato: 'Físico', desarrollador: 'Rockstar Games', anio: '2026', genero: 'Acción' },
-    variantes: [ { precio: 1798, linkML: 'https://meli.la/16BcrEM' } ]
+    variantes: [ { precio: 1889, linkML: 'https://meli.la/1Nef5XM' } ]
   }
 ];
 
@@ -440,7 +431,7 @@ window.CMX_GUIA = {
   bajadasKey: ['videojuegos_consolas', 'videojuegos_juegos'],
   historico: ['videojuegos_consolas', 'videojuegos_juegos'],
   max: 5,
-  compare: { url: '/videojuegos/consolas/' },
+  compare: { url: '/videojuegos/consolas/', key: 'videojuegos_consolas' },
   fav: { key: 'videojuegos_consolas', title: 'Consolas', url: '/videojuegos/consolas/', section: 'videojuegos_consolas' },
   specsDe: function (fam, e) {
     e = e || {};

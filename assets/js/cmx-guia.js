@@ -107,6 +107,21 @@
   });
   var price = function (it) { return it.fam ? v0(it.fam).precio : it.precio; };
   var link = function (it) { return it.fam ? v0(it.fam).linkML : it.link; };
+  /* Una ficha puede declarar `noComparar: true`: en las guias de GTA 6 lo llevan los juegos,
+     porque comparar un juego contra una consola no dice nada y, sobre todo, porque el boton
+     "Comparar" abre UN listado (compare.url) y un juego no existe en el de consolas.
+     Una ficha asi se ve y se compra, pero no se le pinta boton de comparar en ningun sitio
+     ni entra en el panel de seleccion. */
+  var puedeCmp = function (it) { return !!it && !it.noComparar && !(it.fam && it.fam.noComparar); };
+  /* El nombre de la tarjeta lleva al analisis de ese producto: #sec-<id>, o #sec-<ancla>
+     cuando la guia titula sus secciones de otra manera (en la de proteina el producto 104
+     tiene su analisis en #sec-empower-n). Si ese ancla no existe en la pagina no se pinta
+     enlace: una ficha puede estar solo en la tabla y en las ofertas, sin analisis propio,
+     y un enlace a ninguna parte es peor que un titulo sin enlace. */
+  var anclaDe = function (it) {
+    var a = (it.fam && it.fam.ancla) || it.id;
+    return document.getElementById('sec-' + a) ? a : null;
+  };
 
   /* ── Medición ── */
   function ev(name, p) {
@@ -153,7 +168,7 @@
     clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('is-on'); }, 2600);
   }
   function toggle(id, section) {
-    var it = REG[id]; if (!it) return;
+    var it = REG[id]; if (!puedeCmp(it)) return;
     var i = sel.indexOf(id);
     if (i !== -1) {
       sel.splice(i, 1);
@@ -183,6 +198,7 @@
       + ML_IC + '<span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>';
   }
   function cmpBtn(it, section, on) {
+    if (!puedeCmp(it)) return '';
     return '<button type="button" class="cl-cmp" data-cg-sel="' + esc(it.id) + '" data-ga-section="' + section + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + esc(it.nombre) + '"><i></i>' + (on ? 'Comparando' : 'Comparar') + '</button>';
   }
   function favBtn(it, section) {
@@ -203,7 +219,7 @@
       + (it.pct ? '<span class="cl-drop">&#8722;' + it.pct + '% · Bajó ' + money(it.antes - pr) + '</span>' : '')
       + '<div class="cl-card-img"><img src="' + esc(it.img) + '" alt="' + esc(it.nombre) + '" loading="lazy" referrerpolicy="no-referrer"></div>'
       + (withTag && it.fam && it.fam.destaca ? '<span class="cg-tag">' + esc(it.fam.destaca) + '</span>' : '')
-      + '<h3 class="cl-card-name">' + (it.own ? '<a href="#sec-' + esc(it.id) + '" data-cg-prod="' + esc(it.id) + '" data-ga-section="' + section + '">' + esc(it.nombre) + '</a>' : esc(it.nombre)) + '</h3>'
+      + '<h3 class="cl-card-name">' + (it.own && anclaDe(it) ? '<a href="#sec-' + esc(anclaDe(it)) + '" data-cg-prod="' + esc(it.id) + '" data-ga-section="' + section + '">' + esc(it.nombre) + '</a>' : esc(it.nombre)) + '</h3>'
       + '<ul class="cl-specs">' + specs + '</ul>'
       + '<div class="cl-price"><div class="cl-price-store">' + ML_IC + '<span>Mercado<br>Libre</span></div>'
       + '<div class="cl-price-row">' + (typeof pr === 'number' ? '<strong>' + money(pr) + ' MXN</strong>' : '<strong>Consulta el precio</strong>') + (it.pct ? '<s>' + money(it.antes) + ' MXN</s>' : '') + '</div>'
@@ -290,7 +306,7 @@
     var sl = $('#cg-sel-list');
     if (sl) {
       var extra = sel.filter(function (id) { return !REG[id].own; }).map(function (id) { return REG[id]; });
-      sl.innerHTML = own.concat(extra).map(function (it) {
+      sl.innerHTML = own.filter(puedeCmp).concat(extra).map(function (it) {
         var on = sel.indexOf(it.id) !== -1, pr = price(it);
         return '<button type="button" class="cg-sel-row' + (on ? ' is-sel' : '') + '" data-cg-sel="' + esc(it.id) + '" data-ga-section="panel_comparar" aria-pressed="' + on + '">'
           + '<img src="' + esc(it.img) + '" alt="" referrerpolicy="no-referrer"><span>' + esc(it.nombre) + '<small>' + esc(it.own ? (it.fam.destaca || '') : 'Oferta del día') + (pr ? ' · ' + money(pr) : '') + '</small></span><i aria-hidden="true">' + (on ? '✓' : '') + '</i></button>';
@@ -351,9 +367,15 @@
     /* bajadasKey normalmente es una sola categoría; una guía que mezcla categorías
        (p. ej. consolas + juegos) puede pasar un arreglo y aquí se juntan las bajadas. */
     var keys = Array.isArray(C.bajadasKey) ? C.bajadasKey : [C.bajadasKey];
-    var arr = [].concat.apply([], keys.map(function (k) { return (baj && baj.categorias && baj.categorias[k]) || []; }));
+    /* Cada bajada recuerda de que categoria salio: el boton "Comparar" abre UN listado,
+       asi que una oferta de otra categoria se enseña y se compra, pero no se compara.
+       compare.key dice cual de las bajadasKey es la del listado que abre ese boton. */
+    var arr = [].concat.apply([], keys.map(function (k) {
+      return ((baj && baj.categorias && baj.categorias[k]) || []).map(function (b) { return { b: b, k: k }; });
+    }));
     var r = C.rango || {}, out = [];
-    arr.forEach(function (b) {
+    arr.forEach(function (x) {
+      var b = x.b;
       var c = cat[b.id];
       if (!(b.plataforma === 'ml' && c && c.linkML && Math.round(c.precioML) === Math.round(b.ahora) && b.antes > b.ahora && b.pct >= 1
         && (!r.max || b.ahora <= r.max) && (!r.min || b.ahora >= r.min))) return;
@@ -362,7 +384,7 @@
       if (C.ofertaOk && !C.ofertaOk(c, b)) return;
       var id = C.idDe ? C.idDe(b.id) : b.id, it = REG[id], e = c.especs || {};
       if (!it) {
-        it = REG[id] = { id: id, dbId: b.id, nombre: c.nombre.replace(/\s+\d+\s?(GB|TB)\/\d+\s?GB RAM$/i, ''), corto: c.nombre.replace(/\s+\d+\s?(GB|TB)\/\d+\s?GB RAM$/i, ''), img: c.imagen, precio: b.ahora, link: c.linkML, own: false, especs: e,
+        it = REG[id] = { id: id, dbId: b.id, noComparar: !!(C.compare && C.compare.key && x.k !== C.compare.key), nombre: c.nombre.replace(/\s+\d+\s?(GB|TB)\/\d+\s?GB RAM$/i, ''), corto: c.nombre.replace(/\s+\d+\s?(GB|TB)\/\d+\s?GB RAM$/i, ''), img: c.imagen, precio: b.ahora, link: c.linkML, own: false, especs: e,
           variante: C.varianteDe ? (C.varianteDe(e, null) || '') : [e.almacenamiento, e.ram ? e.ram + ' RAM' : ''].filter(Boolean).join(' · ') };
       } else if (it.own) {
         it.variante = C.varianteDe ? (C.varianteDe(it.especs || e, it.fam) || '')

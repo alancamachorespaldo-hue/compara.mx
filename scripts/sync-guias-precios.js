@@ -36,6 +36,7 @@ const GUIAS = [
   'guias/suplementos/proteina-menos-700/index.html',
   'guias/videojuegos/que-consola-comprar-gta-6/index.html',
   'guias/videojuegos/gta-6-guia-completa/index.html',
+  'guias/videojuegos/gta-6-impacto-economico-industria/index.html',
   'guias/televisiones/smart-tv-menos-5000/index.html',
   'guias/televisiones/smart-tv-menos-3000/index.html',
   'guias/laptops/mejores-laptops-menos-10000/index.html',
@@ -78,6 +79,14 @@ function procesar(rel, base, reporte) {
   const re = /modeloBase: *'([^']+)',[\s\S]{0,400}?dbId: *'([^']+)',[\s\S]{0,2000}?precio: *([\d.]+)/g;
   let m;
   while ((m = re.exec(s))) familias.set(m[1], { dbId: m[2], precioGuia: +m[3], precioRaw: m[3] });
+  /* Una ficha puede declarar ademas  dbCat: '<clave de merged-admin.json>'  cuando no es de
+     la categoria de la guia: en las guias de GTA 6 las consolas son de videojuegos_consolas
+     y el juego de videojuegos_juegos. Hace falta porque ese juego tiene el id 1, y un id
+     numerico se repite en media base: sin la categoria, la busqueda global lo confundia con
+     el 1 de otra categoria y le ponia a GTA 6 un precio de $8,099.
+     Con dbCat declarado NO hay caida al mapa global: si no esta ahi, se reporta. */
+  const reCat = /modeloBase: *'([^']+)',[\s\S]{0,400}?dbCat: *'([^']+)'/g;
+  while ((m = reCat.exec(s))) if (familias.has(m[1])) familias.get(m[1]).dbCat = m[2];
 
   if (!familias.size) {
     reporte.push({ guia: rel, estado: 'sin familias con dbId' });
@@ -90,7 +99,9 @@ function procesar(rel, base, reporte) {
 
   let cambios = 0;
   for (const [mb, info] of familias) {
-    const p = (mapaCat && mapaCat.get(String(info.dbId))) || base.global.get(String(info.dbId));
+    const propio = info.dbCat ? base.porCat.get(info.dbCat) : null;
+    const p = info.dbCat ? (propio && propio.get(String(info.dbId))) || null
+      : (mapaCat && mapaCat.get(String(info.dbId))) || base.global.get(String(info.dbId));
     if (!p) { reporte.push({ guia: rel, modeloBase: mb, motivo: 'dbId no existe en la base', dbId: info.dbId }); continue; }
     const nuevo = p.precioML;
     if (!nuevo || nuevo <= 0) { reporte.push({ guia: rel, modeloBase: mb, motivo: 'la base no tiene precioML' }); continue; }

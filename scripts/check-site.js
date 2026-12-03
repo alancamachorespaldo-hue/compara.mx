@@ -207,15 +207,6 @@ if (existsSync(HIST_DIR)) {
 // no hacía nada, sin ningún aviso. Esto lo atrapa antes de publicar.
 // En las páginas de familias (celulares) el id del listado es el `modeloBase` de la
 // familia (la página hace `f.id = f.modeloBase`), así que valen los dos.
-// Deuda conocida: las tres guías de GTA 6 mezclan consolas y juegos —dos listados
-// distintos, y el botón solo abre uno— y llevan productos que ya no están en
-// /videojuegos/consolas/. Arreglarlas es trabajo editorial (hay que elegir con qué
-// producto del listado se queda cada ficha), no un cambio de ids.
-const GUIAS_DEUDA = new Set([
-  'guias/videojuegos/gta-6-guia-completa/index.html',
-  'guias/videojuegos/gta-6-impacto-economico-industria/index.html',
-  'guias/videojuegos/que-consola-comprar-gta-6/index.html',
-]);
 for (const { file, html } of guias) {
   // Solo el array que la guía le pasa a CMX_GUIA en `familias`: otros arrays de la
   // página (los `preciosIp` que mantiene sync-guias-precios.js) también llevan
@@ -224,7 +215,9 @@ for (const { file, html } of guias) {
   if (!nomFam) continue;
   const fam = leerArray(join(ROOT, file), nomFam);
   if (!fam.ok) { err(file, `no se pudo leer su array ${nomFam}: ${fam.motivo}`); continue; }
-  const bases = [...new Set(fam.datos.map((p) => p.modeloBase).filter((v) => v != null).map(String))];
+  // Una ficha con `noComparar: true` no lleva boton de comparar en ningun sitio (los juegos
+  // de las guias de GTA 6), asi que no tiene por que estar en el listado de consolas.
+  const bases = [...new Set(fam.datos.filter((p) => !p.noComparar).map((p) => p.modeloBase).filter((v) => v != null).map(String))];
   if (!bases.length) continue;
   const url = (html.match(/compare: *{[^}]*url: *'([^']+)'/) || [])[1];
   if (!url) { err(file, 'tiene productos en window.CMX_GUIA pero no declara contra qué listado compara (compare.url)'); continue; }
@@ -234,8 +227,14 @@ for (const { file, html } of guias) {
   const arr = leerArray(join(ROOT, pagina), reg[1].varName);
   if (!arr.ok) { err(file, `no se pudo leer el listado ${pagina}: ${arr.motivo}`); continue; }
   const ids = new Set(arr.datos.flatMap((p) => [p.id, p.modeloBase]).filter((v) => v != null).map(String));
+  // Un `ancla` que no existe en la pagina deja el nombre de la tarjeta sin enlace (el motor
+  // no pinta enlaces a ninguna parte), asi que es un despiste silencioso: mejor avisarlo.
+  for (const p of fam.datos) {
+    if (p.ancla && !html.includes("id=\"sec-" + p.ancla + "\""))
+      err(file, `la ficha ${p.modeloBase} declara ancla "${p.ancla}" y la página no tiene id="sec-${p.ancla}"`);
+  }
   const falta = bases.filter((b) => !ids.has(b));
-  if (falta.length && !GUIAS_DEUDA.has(file))
+  if (falta.length)
     err(file, `modeloBase que no es un id de ${pagina}, así que el botón "Comparar" no abriría nada: ${falta.join(', ')}`);
 }
 

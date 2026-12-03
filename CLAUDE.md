@@ -932,6 +932,33 @@ mezclan consolas y juegos —dos listados, y el botón solo abre uno— y llevan
 están en `/videojuegos/consolas/`; arreglarlas es elegir con qué producto del listado se queda
 cada ficha, o sea trabajo editorial.
 
+**Arreglo de las tres guías de GTA 6 (3-dic-2026), y los tres campos que salieron de ahí.**
+Lo que estaba roto no era solo el botón: las guías anunciaban productos cuyo enlace de
+afiliado ya había muerto (`_dispEstado: sin_link` en la base). Se cambiaron por las
+publicaciones vivas, con precio y enlace leídos de `merged-admin.json`: la PS5 Slim 1TB pasó a
+`CON-PS5B1-001`, la PS5 Pro —que no existía en la base con ese id y llevaba un precio de
+$39,935— a `CON-PS5PR-001` ($21,959), y las dos ediciones de GTA 6 para PS5 a la única que
+sigue en venta. La Xbox One S se quedó sin ninguna publicación viva (GTA 6 no corre en ella,
+solo se transmite), así que **se quitó el producto y se quedó el análisis**: la sección sigue,
+sin tarjeta, sin precio y sin comparar. Tres campos nuevos, los tres por un motivo:
+· **`noComparar: true`** en una ficha (`cmx-guia.js`): no se le pinta botón de comparar en
+  ningún sitio ni entra en el panel de selección. Lo llevan los juegos, porque el botón abre UN
+  listado (`compare.url`) y un juego no existe en el de consolas. `check-site.js` no le exige
+  entonces que su `modeloBase` sea un id de ese listado. En las ofertas del día lo pone el motor
+  solo: `compare: { url, key }` dice cuál de las `bajadasKey` es la del listado que abre el botón,
+  y una oferta de otra categoría se enseña y se compra, pero no se compara.
+· **`dbCat: '<clave de merged-admin.json>'`** en una ficha (`sync-guias-precios.js`): de qué
+  categoría de la base es ese producto, cuando no es la de la guía. Hace falta porque el GTA 6
+  de PS5 tiene el id `1` y un id numérico se repite en media base: la búsqueda global lo
+  confundía con el `1` de otra categoría y le ponía $8,099. Con `dbCat` no hay caída al mapa
+  global: si no está ahí, se reporta.
+· **`ancla: '<slug>'`** en una ficha (`cmx-guia.js`): el nombre de la tarjeta enlaza a
+  `#sec-<id>`, y las guías de proteína y laptops titulan sus secciones con slugs
+  (`#sec-empower-n`), así que tras pasar los `modeloBase` a ids del listado esos enlaces no
+  llevaban a ninguna parte. El motor **solo pinta el enlace si el ancla existe en la página**
+  (una ficha puede estar solo en la tabla y en las ofertas), y `check-site.js` falla si una
+  ficha declara un `ancla` que la página no tiene.
+
 **Límites de buscador (nov-2026).** En toda página indexable, `check-site.js` exige además que el
 `<title>` no pase de **70 caracteres** y que la `meta description` quede entre **25 y 160**. Son los
 límites que Bing Webmaster Tools marca como ERROR, y Bing empezó a mandar tráfico real al sitio en
