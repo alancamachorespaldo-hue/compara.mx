@@ -350,7 +350,7 @@ const micros = [
     marca: "SHTARK",
     modelo: "SHT20L01",
     tipo: "microondas",
-    precio: 2898,
+    precio: 2750,
     capacidad: 20,
     potencia: 700,
     nivelPotencia: null,
@@ -794,7 +794,7 @@ const micros = [
     marca: "Acros",
     modelo: "AM1807D",
     tipo: "microondas",
-    precio: 3469,
+    precio: 3969,
     capacidad: 19.82,
     potencia: 700,
     nivelPotencia: 10,
@@ -888,7 +888,7 @@ const micros = [
     marca: "Koblenz",
     modelo: "MWKM-07BHA",
     tipo: "microondas",
-    precio: 1489,
+    precio: 1500,
     capacidad: 20,
     potencia: 1050,
     nivelPotencia: null,
@@ -1976,11 +1976,20 @@ const micros = [
     nivelPotencia: 10,
     voltaje: "127V",
     peso: 11,
-    dimensiones: { ancho: 45.2, alto: 26.1, profundidad: 38.7 },
+    dimensiones: {
+      ancho: 45.2,
+      alto: 26.1,
+      profundidad: 38.7
+    },
     dimensionesInternas: null,
     platoDiametro: null,
     timerMax: null,
-    funciones: ["descongelar-peso", "descongelar-tiempo", "descongelar-rapido", "seguridad-ninos"],
+    funciones: [
+      "descongelar-peso",
+      "descongelar-tiempo",
+      "descongelar-rapido",
+      "seguridad-ninos"
+    ],
     programas: 6,
     acabado: "espejo",
     interior: null,
@@ -1995,8 +2004,8 @@ const micros = [
     linkML: "https://meli.la/1Hu3B9V",
     img: "https://http2.mlstatic.com/D_NQ_NP_944928-MLA112812361117_062026-F.jpg",
     precioML: 1370,
-    vendidos: 100000,
-  },
+    vendidos: 100000
+  }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=micros.length-1;_i>=0;_i--){var _p=micros[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)micros.splice(_i,1);}}catch(e){}
 
