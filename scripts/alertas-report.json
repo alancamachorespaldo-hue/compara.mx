@@ -1,31 +1,34 @@
 {
-  "generado": "2026-12-04T13:42:19.173Z",
-  "aplicado": false,
-  "seguidos": 3,
-  "conBajada": 1,
+  "generado": "2026-12-04T20:27:10.893Z",
+  "aplicado": true,
+  "seguidos": 5,
+  "conBajada": 3,
   "envio": {
     "ok": true,
-    "seco": true,
-    "personas": 1,
-    "avisos": 1
+    "personas": 2,
+    "mandados": 2,
+    "fallos": 0
   },
   "suscriptores": {
-    "activo": 2,
-    "pendiente": 1
+    "pendiente": 1,
+    "activo": 2
   },
   "productos": {
-    "activo": 4,
+    "activo": 6,
     "baja": 1
   },
   "porCategoria": {
     "laptops": 2,
-    "suplementos_magnesio": 2
+    "suplementos_magnesio": 2,
+    "proteina": 1,
+    "microondas": 1
   },
   "envios": {
-    "total": 3,
+    "total": 5,
     "conError": 0,
-    "ultimo": "2026-12-04T05:30:12.483022+00:00",
+    "ultimo": "2026-12-04T20:27:10.178218+00:00",
     "porTipo": {
+      "bajada": 2,
       "confirmacion": 3
     }
   }

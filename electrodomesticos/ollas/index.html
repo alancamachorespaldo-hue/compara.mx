@@ -174,7 +174,7 @@
     <!-- cmx-resp:start (lo escribe scripts/sync-respuestas.mjs; no editar a mano) -->
     <section class="cmx-histxt cmx-resp" aria-labelledby="cmx-resp-h">
       <h2 id="cmx-resp-h">¿Cuánto cuesta una olla en México?</h2>
-      <p>Hoy seguimos <strong>62 ollas</strong> en Mercado Libre, de <strong>$436</strong> a <strong>$7,985</strong>. La mitad cuesta menos de <strong>$1,518</strong>. Lo que más cambia con el precio es la capacidad: en el tercio más barato lo normal son <strong>3.8 L</strong> y en el más caro, <strong>6 L</strong>. Las marcas con más modelos son Hamilton Beach (13), Crock-Pot (8) y Oster (5). Son precios de hoy de la publicación a la que lleva nuestro enlace; los revisamos todos los días.</p>
+      <p>Hoy seguimos <strong>60 ollas</strong> en Mercado Libre, de <strong>$436</strong> a <strong>$7,985</strong>. La mitad cuesta menos de <strong>$1,521</strong>. Lo que más cambia con el precio es la capacidad: en el tercio más barato lo normal son <strong>3.8 L</strong> y en el más caro, <strong>6.6 L</strong>. Las marcas con más modelos son Hamilton Beach (13), Crock-Pot (8) y Oster (5). Son precios de hoy de la publicación a la que lleva nuestro enlace; los revisamos todos los días.</p>
     </section>
     <!-- cmx-resp:end -->
     <!-- cmx-histxt:start (lo escribe scripts/sync-historico-texto.mjs; no editar a mano) -->
@@ -361,7 +361,7 @@ const productos = [
     tapaMaterial: "Vidrio",
     color: "Plateado",
     precio: 0,
-    precioML: 483, vendidos: 10000,
+    precioML: 479, vendidos: 10000,
     precioAmz: null,
     estrellas: 4.8,
     resenas: null,
@@ -384,7 +384,7 @@ const productos = [
     tapaMaterial: "Vidrio",
     color: "Blanco/gris",
     precio: 0,
-    precioML: 447, vendidos: 5000,
+    precioML: 443, vendidos: 5000,
     precioAmz: null,
     estrellas: 4.8,
     resenas: null,
@@ -1134,29 +1134,7 @@ const productos = [
     img: "https://http2.mlstatic.com/D_651927-CBT79798493620_102024-O.jpg",
     badges: [{ t: "ML", c: "b-ml" }],
   },
-  {
-    id: 43,
-    mlId: "MLM48041002",
-    nombre: "Olla Eléctrica de Cocción Lenta Brentwood de 2.8 L",
-    marca: "Brentwood",
-    capacidadL: 2.8,
-    potenciaW: 170,
-    material: "Acero inoxidable",
-    programable: null,
-    mantenerCaliente: true,
-    displayDigital: null,
-    tapaMaterial: "Vidrio",
-    color: "Acero inoxidable",
-    precio: 0,
-    precioML: 899, vendidos: 100,
-    precioAmz: null,
-    estrellas: 4.6,
-    resenas: null,
-    linkML: "https://meli.la/1ptdgoP",
-    linkAmz: "",
-    img: "https://http2.mlstatic.com/D_NQ_NP_661392-MLA99905122407_112025-O.jpg",
-    badges: [{ t: "ML", c: "b-ml" }],
-  },
+  
   {
     id: 44,
     mlId: "MLM64274390",
@@ -1481,7 +1459,7 @@ const productos = [
     tapaMaterial: "Acero inoxidable",
     color: "Gris",
     precio: 1835,
-    precioML: 1711,
+    precioML: 1699,
     vendidos: 500,
     precioAmz: null,
     estrellas: 4.9,
@@ -1697,7 +1675,7 @@ const productos = [
     tapaMaterial: "Vidrio",
     color: "Negro",
     precio: 2050,
-    precioML: 2250,
+    precioML: 1799,
     vendidos: 100,
     precioAmz: null,
     estrellas: 4.9,
@@ -1770,7 +1748,7 @@ const productos = [
     tapaMaterial: "Acero inoxidable",
     color: "Rojo",
     precio: 1415,
-    precioML: 1424,
+    precioML: 1415,
     vendidos: 1000,
     precioAmz: null,
     estrellas: 4.7,
@@ -1900,30 +1878,7 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_952794-MLA121763024333_112026-F.jpg",
     badges: null,
   },
-  {
-    id: 76,
-    mlId: null,
-    nombre: "Olla A Presión Eléctrica 6L Multifuncional Instant Express 1000W Acero Inoxidable Olla de Presion Electrica Para Cocina Electrodomesticos",
-    marca: "Heaimo",
-    capacidadL: 6,
-    potenciaW: 1050,
-    material: "Acero inoxidable",
-    programable: null,
-    mantenerCaliente: true,
-    displayDigital: true,
-    tapaMaterial: "Acero inoxidable",
-    color: "Gris",
-    precio: 1196,
-    precioML: 1196,
-    vendidos: 100,
-    precioAmz: null,
-    estrellas: 4.4,
-    resenas: null,
-    linkML: "https://meli.la/1r84rJN",
-    linkAmz: null,
-    img: "https://http2.mlstatic.com/D_NQ_NP_804352-MLA116340770602_092026-F.jpg",
-    badges: null,
-  },
+  
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
 
