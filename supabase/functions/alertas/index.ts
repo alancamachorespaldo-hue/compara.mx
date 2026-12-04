@@ -32,7 +32,13 @@ const REMITENTE = Deno.env.get('ALERTAS_REMITENTE') || 'comparalo.mx <alertas@co
 /* ── Utilidades ──────────────────────────────────────────────────────────── */
 
 function cors(origen: string | null) {
-  const ok = origen && ORIGENES_OK.includes(origen) ? origen : SITIO;
+  // Cualquier puerto de localhost vale: el servidor de desarrollo cambia de puerto
+  // solo (8765 ocupado -> 8766) y con la lista fija la prueba local fallaba con un
+  // "no hubo conexion" que parece un error del formulario y no lo es. CORS aqui no
+  // es la frontera de seguridad -este endpoint es publico a proposito-: lo que
+  // protege son la validacion, los topes y el token que solo viaja en el correo.
+  const local = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origen || '');
+  const ok = origen && (ORIGENES_OK.includes(origen) || local) ? origen : SITIO;
   return {
     'Access-Control-Allow-Origin': ok,
     'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info',
