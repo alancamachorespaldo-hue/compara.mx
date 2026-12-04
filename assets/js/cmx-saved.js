@@ -9,7 +9,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var money = function (n) { return '$' + Math.round(n).toLocaleString('es-MX') + ' MXN'; };
   var ga = function (n, p) { if (typeof window.gtag === 'function') { try { window.gtag('event', n, p || {}); } catch (e) {} } };
-  var HEART = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+  var SOBRE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>';
   var sel = {}; /* categoría -> ids elegidos para comparar */
   var btn, panel, bd, lastFocus;
 
@@ -28,13 +28,13 @@
   function count() {
     var n = total(), e = document.getElementById('cmx-sv-n');
     if (e) e.textContent = n;
-    if (btn) { btn.classList.toggle('has-favs', n > 0); btn.setAttribute('aria-label', 'Mis guardados (' + n + ')'); }
+    if (btn) { btn.classList.toggle('has-favs', n > 0); btn.setAttribute('aria-label', 'Mis avisos de precio (' + n + ')'); }
   }
 
   function body() {
     var cs = cats(), el = panel.querySelector('.cmx-sv-body');
     if (!cs.length) {
-      el.innerHTML = '<div class="cmx-sv-empty">' + HEART + '<h3>Aún no guardas productos</h3><p>Toca el corazón de cualquier producto y aparecerá aquí, en este dispositivo, para que lo encuentres cuando vuelvas.</p></div>';
+      el.innerHTML = '<div class="cmx-sv-empty">' + SOBRE + '<h3>Aún no sigues ningún precio</h3><p>Dale a «Avísame si baja» en cualquier producto y aparecerá aquí. Te escribimos el día que baje, nunca a diario.</p></div>';
       aviso(el);
       return;
     }
@@ -44,7 +44,7 @@
       var cards = c.items.map(function (i) {
         var on = ch.indexOf(i.id) >= 0;
         return '<article class="cmx-sv-item' + (on ? ' is-on' : '') + '" data-id="' + esc(i.id) + '">'
-          + '<button type="button" class="cmx-sv-x" data-rm aria-label="Quitar de guardados: ' + esc(i.n) + '">&times;</button>'
+          + '<button type="button" class="cmx-sv-x" data-rm aria-label="Dejar de seguir el precio de: ' + esc(i.n) + '">&times;</button>'
           + '<img src="' + esc(i.i) + '" alt="" referrerpolicy="no-referrer" loading="lazy">'
           + '<b>' + esc(i.n) + '</b>'
           + '<span class="cmx-sv-pr">' + (typeof i.p === 'number' ? money(i.p) : 'Consulta el precio') + '</span>'
@@ -87,6 +87,9 @@
       localStorage.setItem(key, JSON.stringify(a));
     } catch (e) {}
     ga('favorito_quitar', { product_name: id, page_section: k, origen: 'panel_guardados' });
+    /* Quitarlo de aquí es dejar de seguir ese precio, no solo sacarlo de una lista:
+       si no se le dijera a la base, el correo seguiría llegando. */
+    if (window.cmxAlertas) window.cmxAlertas.olvida({ categoria: k, id: id }, 'usuario');
     window.dispatchEvent(new CustomEvent('cmx:favs', { detail: { src: 'panel' } }));
     count(); body();
   }
@@ -95,12 +98,12 @@
     var act = document.querySelector('.cmx-hd-act'); if (!act) return;
     btn = document.createElement('button'); btn.type = 'button'; btn.id = 'cmx-sv-btn'; btn.className = 'cmx-sv-btn';
     btn.setAttribute('aria-haspopup', 'dialog');
-    btn.innerHTML = HEART + '<span class="cmx-sv-tx">Guardados</span><em id="cmx-sv-n">0</em>';
+    btn.innerHTML = SOBRE + '<span class="cmx-sv-tx">Avisos</span><em id="cmx-sv-n">0</em>';
     act.insertBefore(btn, document.getElementById('cmx-hd-searchbtn') || act.firstChild);
     bd = document.createElement('div'); bd.className = 'cmx-sv-bd';
     panel = document.createElement('aside'); panel.className = 'cmx-sv'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-labelledby', 'cmx-sv-h');
-    panel.innerHTML = '<div class="cmx-sv-head"><h2 id="cmx-sv-h">Mis guardados</h2><button type="button" class="cmx-sv-close" aria-label="Cerrar">&times;</button></div>'
-      + '<p class="cmx-sv-sub">Se guardan en este dispositivo y siguen aquí cuando vuelvas. Solo puedes comparar productos de la misma categoría. El precio es el de tu última visita a cada categoría.</p>'
+    panel.innerHTML = '<div class="cmx-sv-head"><h2 id="cmx-sv-h">Mis avisos de precio</h2><button type="button" class="cmx-sv-close" aria-label="Cerrar">&times;</button></div>'
+      + '<p class="cmx-sv-sub">Los productos cuyo precio sigues, guardados en este dispositivo. Solo puedes comparar productos de la misma categoría. El precio es el de tu última visita a cada categoría.</p>'
       + '<div class="cmx-sv-body"></div>';
     document.body.appendChild(bd); document.body.appendChild(panel);
     btn.addEventListener('click', open); bd.addEventListener('click', close);

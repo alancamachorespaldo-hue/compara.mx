@@ -46,6 +46,8 @@
     spark: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>',
     tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/>',
     heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+    mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
+    check: '<polyline points="4 12.5 9.5 18 20 6"/>',
     /* electrodomésticos */
     cup: '<path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 9h2.5a2.5 2.5 0 0 1 0 5H16"/><line x1="4" y1="21" x2="16" y2="21"/>',
     drop: '<path d="M12 3s6 6.4 6 10a6 6 0 0 1-12 0c0-3.6 6-10 6-10z"/>',
@@ -155,8 +157,15 @@
     } catch (e) {}
     window.dispatchEvent(new CustomEvent('cmx:favs', { detail: { src: 'list' } }));
     ev(favs.has(id) ? 'favorito_guardar' : 'favorito_quitar', { product_name: it.nombre, item_id: it.dbId || it.id, value: favs.size, page_section: section });
-    toast(favs.has(id) ? 'Guardado. Lo encuentras en «Guardados», arriba.' : 'Quitado de tus guardados.');
     paint();
+    /* Igual que en los listados: el botón pide el aviso por correo. El toast
+       lo pone cmx-alertas.js con el resultado real, así que aquí solo se
+       anuncia la baja. */
+    var A = window.cmxAlertas;
+    var ficha = { categoria: FAV.key, id: id, nombre: it.nombre, url: FAV.url || location.pathname, precio: typeof price(it) === 'number' ? price(it) : null };
+    if (!favs.has(id)) { if (A) A.olvida(ficha, 'usuario'); else toast('Ya no te avisamos de este producto.'); return; }
+    if (!A) { toast('Guardado. Lo encuentras arriba, en «Avisos».'); return; }
+    A.pedir(ficha, 'guia').then(function (ok) { if (!ok) { favs.delete(id); try { localStorage.setItem(FK, JSON.stringify(Array.from(favs))); } catch (e) {} paint(); } });
   }
   window.addEventListener('cmx:favs', function (e) { if (e.detail && e.detail.src === 'panel') { favs = readFavs(); paint(); } });
 
@@ -204,7 +213,8 @@
   function favBtn(it, section) {
     if (!FAV) return '';
     var on = favs.has(it.id);
-    return '<button type="button" class="cl-fav" data-cg-fav="' + esc(it.id) + '" data-ga-section="' + section + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de guardados: ' : 'Guardar: ') + esc(it.nombre) + '">' + svg(IC.heart, 22, 2.2) + '</button>';
+    return '<button type="button" class="cl-fav' + (on ? ' is-on' : '') + '" data-cg-fav="' + esc(it.id) + '" data-ga-section="' + section + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Dejar de recibir avisos de precio: ' : 'Avisarme por correo si baja de precio: ') + esc(it.nombre) + '">'
+      + svg(on ? IC.check : IC.mail, 15, 2.4) + '<span>' + (on ? 'Te avisamos' : 'Avísame si baja') + '</span></button>';
   }
   /* Tarjeta del listado de la categoría (cl-card) */
   function card(it, section, withTag) {
@@ -497,4 +507,14 @@
 
   paint();
   spy();
+
+  /* Alertas de precio por correo: el botón "Avísame si baja" de cada ficha.
+     Solo hace falta donde la guía tiene favoritos declarados (FAV). */
+  if (FAV && !window.__cmxAlertasLoaded) {
+    window.__cmxAlertasLoaded = 1;
+    var alSc = document.createElement('script');
+    alSc.src = '/assets/js/cmx-alertas.js';
+    alSc.defer = true;
+    document.head.appendChild(alSc);
+  }
 })();

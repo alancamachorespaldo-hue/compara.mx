@@ -950,7 +950,7 @@ Las piezas:
 | Qué | Dónde |
 |---|---|
 | Esquema (3 tablas, RLS encendido y SIN políticas) | `supabase/alertas.sql` |
-| Edge Function `alertas` (alta, confirmar, estado, baja) | `supabase/functions/alertas/index.ts` |
+| Edge Function `alertas` (alta, confirmar, estado, baja, quitar) | `supabase/functions/alertas/index.ts` |
 | Captura en el sitio | `assets/js/cmx-alertas.js` |
 | Confirmar / administrar y darse de baja | `alertas/confirmar/`, `alertas/baja/` (noindex) |
 | Pasos de Resend, DNS y despliegue | `supabase/README-alertas.md` |
@@ -959,8 +959,31 @@ Las piezas:
 `publishable` del sitio solo sirve para invocar la función; la `service_role` vive dentro de ella.
 Una lista de correos es justo lo que no puede quedar a tiro de quien abra el inspector.
 
-Dos puntos de captura, los dos donde la intención ya está puesta: el panel de **Guardados** (todos
-los guardados de una) y la ventana del **histórico** (ese producto, justo debajo de su gráfica). Los
+**EL BOTÓN DE LA TARJETA ES EL PUNTO DE CAPTURA (4-dic-2026), y el dato es el motivo.**
+El corazón de «guardar» llevaba 28 días con **cero** `favorito_guardar` en GA4 — contra 1,173
+`page_view` y 167 clics a tienda — y `historico_abrir` solo 2. Nadie guarda, porque guardar no
+le devuelve nada a quien lo pulsa. Así que el corazón se convirtió en **«✉ Avísame si baja»**
+(encendido: «✓ Te avisamos»), en los tres sitios donde existía: los listados (`cmx-list.js`),
+las guías (`cmx-guia.js`) y `/ofertas/` (`cmx-ofertas.js` + `generar-ofertas.js`). Reglas:
+· **El favorito y el aviso son lo mismo.** Guardar sin avisar ya no existe: el botón se enciende
+  al instante (nadie espera a la red para ver que su clic sirvió) y `pedir()` lo **apaga** si el
+  alta no se hizo. Un botón que dice «Te avisamos» cuando no se avisó de nada es peor que no
+  tenerlo. Por eso `pedir()` devuelve `true` solo si quedó pedido.
+· **La ventana del correo aparece UNA vez.** Con el correo ya en `localStorage`, el clic
+  siguiente no abre nada: da de alta y lo dice en un aviso de una línea (`aviso()`). Volver a
+  pedir lo que ya se sabe es la forma más rápida de que dejen de pulsarlo.
+· **Apagarlo da de baja de verdad**, con la acción `quitar` de la Edge Function: por correo y
+  producto, sin token, porque el token solo vive dentro del correo. No es autenticación y no
+  pretende serlo — quien sepa un correo podría quitarle un aviso — pero el daño llega hasta ahí
+  (no se lee ni se da de alta nada, y la baja TOTAL sí pide token) y a cambio el botón no miente.
+  Responde **siempre** `ok:true`, exista o no el correo: distinguir los dos casos sería una forma
+  cómoda de preguntarle a la base quién está suscrito.
+· El panel pasó a llamarse **«Mis avisos de precio»** y el chip del listado, «Mis avisos»; el
+  corazón rojo del encabezado es ahora un sobre verde. El texto del chip vive en el HTML de cada
+  página (25 páginas), no en el script.
+
+Los otros dos puntos de captura, donde la intención ya está puesta: el panel de **Mis avisos**
+(todos de una) y la ventana del **histórico** (ese producto, justo debajo de su gráfica). Los
 engancha `cmx-list.js`, que carga el script, y dos eventos nuevos: `cmx:saved-body` (lo lanza
 `cmx-saved.js` al repintar el panel) y `cmx:hist-open` (lo lanza `cmx-historico.js` al abrir la
 ventana). El histórico y los guardados siguen funcionando igual si ese script no está.

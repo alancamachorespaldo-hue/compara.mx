@@ -136,6 +136,8 @@ const IC = {
   chart: '<line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="12" width="3.5" height="7"/><rect x="10.2" y="7" width="3.5" height="12"/><rect x="15.4" y="14" width="3.5" height="5"/>',
   arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/>',
   heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+  mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
+  check: '<polyline points="4 12.5 9.5 18 20 6"/>',
   tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/>',
   screen: '<rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
   battery: '<rect x="2" y="7" width="17" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="5" y="10" width="6" height="4" fill="currentColor" stroke="none"/>',
@@ -242,7 +244,7 @@ function tarjeta(sec, o) {
     : '';
   return `<article class="cl-card" data-id="${esc(o.id)}" data-cat="${esc(sec.cat)}">`
     + `<div class="cl-card-top"><button type="button" class="cl-cmp" data-pick aria-pressed="false" aria-label="Comparar: ${name}"><i></i>Comparar</button>`
-    + `<button type="button" class="cl-fav" data-fav aria-pressed="false" aria-label="Guardar en favoritos: ${name}">${ic('heart', 22)}</button></div>`
+    + `<button type="button" class="cl-fav" data-fav aria-pressed="false" aria-label="Avisarme por correo si baja de precio: ${name}">${ic('mail', 15)}<span>Avísame si baja</span></button></div>`
     + `<span class="cl-drop">&#8722;${o.pct}% · Bajó ${esc(money(o.ahorro))}</span>`
     + `<div class="cl-card-img"><img src="${esc(o.imagen)}" alt="${name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`
     + `<h3 class="cl-card-name">${name}</h3>`

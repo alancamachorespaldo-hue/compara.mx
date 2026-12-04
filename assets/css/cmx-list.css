@@ -113,10 +113,11 @@
 .cl-card.is-sel .cl-cmp { background: var(--cl-green-action); color: #fff; border-radius: 999px; padding: 3px 12px 3px 4px; }
 .cl-card.is-sel .cl-cmp i { border-color: #fff; background: #fff; }
 .cl-card.is-sel .cl-cmp i::after { content: ''; width: 9px; height: 5px; border-left: 2.4px solid var(--cl-green-action); border-bottom: 2.4px solid var(--cl-green-action); transform: rotate(-45deg) translate(1px, -1px); }
-.cl-fav { border: 0; background: none; width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer; color: var(--cl-text); border-radius: 50%; }
-.cl-fav:hover { background: #F1F5F4; }
-.cl-fav[aria-pressed="true"] { color: var(--cl-red); }
-.cl-fav[aria-pressed="true"] svg { fill: var(--cl-red); }
+.cl-fav { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; border: 1.5px solid var(--cl-green-action); background: #fff; padding: 6px 11px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: -.1px; color: var(--cl-green); white-space: nowrap; }
+.cl-fav svg { flex: 0 0 auto; }
+.cl-fav:hover { background: var(--cl-green-soft); }
+.cl-fav.is-on { background: var(--cl-green-action); border-color: var(--cl-green-action); color: #fff; }
+.cl-fav.is-on:hover { background: var(--cl-green); }
 .cl-cmp:focus-visible, .cl-fav:focus-visible { outline: 2px solid var(--cl-green); outline-offset: 2px; }
 .cl-drop { position: absolute; left: 10px; top: 44px; z-index: 2; background: var(--cl-red); color: #fff; font-size: 12px; font-weight: 800; border-radius: 7px; padding: 2px 8px; line-height: 1.35; }
 .cl-card-img { height: 150px; display: flex; align-items: center; justify-content: center; padding: 2px 0 6px; overflow: hidden; }
@@ -338,7 +339,8 @@
   .cl-card-top { min-height: 28px; }
   .cl-cmp { font-size: 0; gap: 0; padding: 2px; }
   .cl-card.is-sel .cl-cmp { font-size: 10.5px; gap: 5px; padding: 2px 8px 2px 3px; }
-  .cl-fav { width: 30px; height: 30px; }
+  .cl-fav { font-size: 10.5px; padding: 5px 8px; gap: 4px; }
+  .cl-fav svg { width: 13px; height: 13px; }
   .cl-drop { left: 8px; top: 38px; font-size: 11px; padding: 1px 6px; }
   .cl-card-img { height: 104px; }
   .cl-card-name { font-size: 14px; }
@@ -435,9 +437,9 @@
 .cl-chips-clear:hover { text-decoration: underline; }
 .cl-sort { border-radius: 999px; }
 .cl-saved { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border: 1.5px solid var(--cl-border); border-radius: 999px; background: #fff; color: var(--cl-text); font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-.cl-saved svg { color: var(--cl-red); }
-.cl-saved.has-favs svg { fill: var(--cl-red); }
-.cl-saved[aria-pressed="true"] { border-color: var(--cl-red); background: #FFF1F1; }
+.cl-saved svg { color: var(--cl-green-action); }
+.cl-saved.has-favs { border-color: var(--cl-green-action); color: var(--cl-green); }
+.cl-saved[aria-pressed="true"] { border-color: var(--cl-green-action); background: var(--cl-green-soft); color: var(--cl-green); }
 .cl-open:focus-visible, .cl-saved:focus-visible, .cl-chips-clear:focus-visible { outline: 2px solid var(--cl-green); outline-offset: 2px; }
 #cl-layout { scroll-margin-top: calc(var(--cl-hd) + var(--cl-stick, 130px)); }
 @media (min-width: 901px) {
@@ -471,8 +473,8 @@
 
 /* ── Guardados globales: botón del encabezado + panel (cmx-saved.js) ───────────── */
 .cmx-sv-btn { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 12px 0 14px; border: 1.5px solid #E5E7EB; border-radius: 999px; background: #fff; color: #111827; font: 800 14px/1 'Satoshi', system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
-.cmx-sv-btn svg { color: #EF1B24; fill: none; }
-.cmx-sv-btn.has-favs svg { fill: #EF1B24; }
+.cmx-sv-btn svg { color: var(--cl-green-action, #00843D); fill: none; }
+.cmx-sv-btn.has-favs { border-color: var(--cl-green-action, #00843D); }
 .cmx-sv-btn:hover { background: #F8F9FA; border-color: #D1D5DB; }
 .cmx-sv-btn em { font-style: normal; min-width: 22px; height: 22px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 999px; background: #EAF7EF; color: #006847; font-size: 13px; font-weight: 800; }
 .cmx-sv-bd { display: none; position: fixed; inset: 0; z-index: 699; background: rgba(15,23,42,.5); }

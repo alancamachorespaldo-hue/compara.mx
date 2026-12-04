@@ -67,7 +67,7 @@
 
   var MENSAJE = {
     correo: 'Revisa el correo: parece que le falta algo.',
-    sin_productos: 'Primero guarda algún producto con el corazón.',
+    sin_productos: 'Primero elige algún producto con «Avísame si baja».',
     envio: 'No pudimos mandar el correo de confirmación. Inténtalo en un rato.',
     red: 'No hubo conexión. Inténtalo otra vez.',
     servidor: 'Algo falló de nuestro lado. Inténtalo más tarde.',
@@ -138,6 +138,7 @@
           diga('Te mandamos un correo a ' + email + '. Dale clic al botón para confirmar; hasta entonces no te llega nada más.', 'ok');
         }
         form.querySelector('.cmx-al-row').hidden = true;
+        if (o.hecho) o.hecho(r, productos);
       });
     });
 
@@ -166,6 +167,17 @@
     var items = guardados();
     if (!items.length) return;                       // sin guardados no hay qué seguir
     var nuevos = items.filter(function (p) { return !yaPedido(p.categoria, p.id); });
+    /* Si ya se siguen todos, el formulario no tiene nada que pedir: pedir el
+       correo otra vez para no agregar nada es ruido. */
+    if (!nuevos.length) {
+      var ya = document.createElement('p');
+      ya.className = 'cmx-al-ya';
+      ya.textContent = items.length === 1
+        ? 'Te avisamos si este producto baja de precio.'
+        : 'Te avisamos si cualquiera de estos ' + items.length + ' baja de precio.';
+      body.appendChild(ya);
+      return;
+    }
     var box = formulario({
       id: 'cmx-al-sv',
       titulo: 'Avísame si bajan de precio',
@@ -173,7 +185,7 @@
         ? (items.length === 1
             ? 'Te escribimos solo cuando el producto que guardaste baje de precio en Mercado Libre, con su histórico de 30 días.'
             : 'Te escribimos solo cuando alguno de tus ' + items.length + ' guardados baje de precio en Mercado Libre, con su histórico de 30 días.')
-        : 'Ya sigues ' + (items.length - nuevos.length) + ' de tus ' + items.length + ' guardados. Agrega el resto con el mismo correo.',
+        : 'Ya sigues ' + (items.length - nuevos.length) + ' de tus ' + items.length + '. Agrega ' + (nuevos.length === 1 ? 'el que falta' : 'los ' + nuevos.length + ' que faltan') + ' con el mismo correo.',
       cta: 'Avísame',
       origen: 'panel_guardados',
       productos: function () { return items; },
@@ -216,9 +228,98 @@
     ga('alerta_ver', { origen: 'historico', page_section: cat });
   }
 
+  /* ── 3. Desde la tarjeta: "Avísame si baja" ──────────────────────────────
+     Es el punto de captura que importa. El corazón de guardar llevaba 28 días
+     con CERO clics —1,173 vistas, 167 clics a tienda, ni un guardado— porque
+     guardar, por sí solo, no le devuelve nada a quien lo pulsa. Aquí el botón
+     promete algo (te escribo cuando baje) y lo cobra en el momento: si ya
+     tenemos el correo en este dispositivo, un clic basta y no se abre nada. */
+
+  var toastT = null;
+  function aviso(texto, clase) {
+    var t = document.querySelector('.cmx-al-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'cmx-al-toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
+    t.textContent = texto;
+    t.className = 'cmx-al-toast is-on' + (clase ? ' is-' + clase : '');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.className = 'cmx-al-toast'; }, 4200);
+  }
+
+  /* La ventana solo aparece cuando falta el correo: una vez dado, el resto de
+     la sesión —y de las visitas siguientes— es un clic y ya. */
+  function ventana(producto, origen) {
+    return new Promise(function (resolve) {
+      var listo = false;
+      var bd = document.createElement('div');
+      bd.className = 'cmx-al-bd';
+      bd.innerHTML = '<div class="cmx-al-win" role="dialog" aria-modal="true" aria-label="Avísame si baja de precio">'
+        + '<button type="button" class="cmx-al-x" aria-label="Cerrar">&times;</button></div>';
+      var win = bd.querySelector('.cmx-al-win');
+      var antes = document.activeElement;
+
+      function cierra() {
+        if (!bd.parentNode) return;
+        document.removeEventListener('keydown', tecla);
+        bd.parentNode.removeChild(bd);
+        try { if (antes && antes.focus) antes.focus(); } catch (e) {}
+        resolve(listo);
+      }
+      function tecla(e) { if (e.key === 'Escape') cierra(); }
+
+      win.appendChild(formulario({
+        id: 'cmx-al-card',
+        titulo: 'Avísame si baja de precio',
+        texto: (producto.nombre ? '«' + producto.nombre + '». ' : '')
+          + 'Déjanos tu correo y te escribimos el día que baje en Mercado Libre, con su histórico de 30 días. Nada de correos diarios.',
+        cta: 'Avísame',
+        origen: origen,
+        productos: function () { return [producto]; },
+        hecho: function (r) {
+          listo = !!(r && r.ok);
+          setTimeout(cierra, r && r.estado === 'activo' ? 1200 : 3200);
+        },
+      }));
+
+      bd.addEventListener('click', function (e) { if (e.target === bd) cierra(); });
+      bd.querySelector('.cmx-al-x').addEventListener('click', cierra);
+      document.addEventListener('keydown', tecla);
+      document.body.appendChild(bd);
+      var inp = bd.querySelector('.cmx-al-in'); if (inp) inp.focus();
+      ga('alerta_ver', { origen: origen, page_section: producto.categoria || '' });
+    });
+  }
+
+  /* Devuelve true solo si el aviso quedó pedido de verdad. Quien llama apaga
+     el botón cuando sale false: un botón que dice "Te avisamos" después de un
+     error es peor que no tenerlo. */
+  function pedir(producto, origen) {
+    if (!producto || !producto.categoria || !producto.id) return Promise.resolve(false);
+    if (yaPedido(producto.categoria, producto.id)) return Promise.resolve(true);
+    var email = correoGuardado();
+    if (!email) return ventana(producto, origen || 'tarjeta');
+    return alta(email, [producto], origen || 'tarjeta').then(function (r) {
+      if (!r || !r.ok) { aviso(errorDe(r), 'mal'); return false; }
+      aviso(r.estado === 'activo'
+        ? 'Listo: te escribimos si baja de precio.'
+        : 'Te mandamos un correo a ' + email + ' para confirmarlo.');
+      return true;
+    });
+  }
+
+  /* Apagar el aviso. Sin correo en este dispositivo no hay nada que pedirle a
+     la base: nunca se dio de alta desde aquí. */
+  function olvida(producto, motivo) {
+    var m = mem();
+    if (m.hechos) { delete m.hechos[producto.categoria + ':' + producto.id]; guardaMem(m); }
+    var email = correoGuardado();
+    if (!email) return Promise.resolve(true);
+    ga('alerta_quitar', { page_section: producto.categoria || '', motivo: motivo || 'usuario' });
+    return api('quitar', { email: email, producto: { categoria: producto.categoria, id: producto.id }, motivo: motivo || null })
+      .then(function () { return true; });
+  }
   /* ── Enganches ───────────────────────────────────────────────────────── */
   window.addEventListener('cmx:saved-body', function (e) { pintaEnPanel(e.detail && e.detail.body); });
   window.addEventListener('cmx:hist-open', function (e) { pintaEnHistorico(e.detail); });
 
-  window.cmxAlertas = { api: api, alta: alta, formulario: formulario, guardados: guardados, correoOk: correoOk, errorDe: errorDe };
+  window.cmxAlertas = { api: api, alta: alta, pedir: pedir, olvida: olvida, aviso: aviso, formulario: formulario, guardados: guardados, yaPedido: yaPedido, correoGuardado: correoGuardado, correoOk: correoOk, errorDe: errorDe };
 })();

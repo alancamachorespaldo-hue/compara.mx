@@ -348,6 +348,25 @@ async function baja(token: string, producto: Record<string, unknown> | null, mot
   return { ok: true, tipo: 'total' };
 }
 
+/* Quitar UN producto desde la propia página, sin token.
+   El botón de la tarjeta dice "Te avisamos", así que al apagarlo tiene que
+   dejar de avisar de verdad — y el token solo vive dentro del correo. Aquí se
+   identifica por la dirección que esa persona escribió en ESE dispositivo.
+   No es autenticación, y no pretende serlo: quien sepa un correo podría
+   quitarle un aviso. El daño llega hasta ahí (no se lee nada, no se da de alta
+   nada, y la baja TOTAL sigue pidiendo token), y a cambio el botón no miente.
+   Por eso responde SIEMPRE ok:true, exista o no el correo: una respuesta que
+   distinguiera los dos casos sería una forma cómoda de preguntarle a la base
+   quién está suscrito. */
+async function quitar(email: string, producto: Record<string, unknown> | null, motivo: string | null) {
+  if (!correoOk(email) || !producto || !producto.categoria || !producto.id) return { ok: true };
+  const f = await db('alertas_suscriptores?email=eq.' + encodeURIComponent(email.trim().toLowerCase()) + '&select=id,token');
+  const s = f && f[0];
+  if (!s) return { ok: true };
+  const r = await baja(String(s.token), producto, motivo) as Record<string, unknown>;
+  return { ok: true, tipo: r.tipo || 'producto', vacio: !!r.vacio };
+}
+
 /* ── Entrada ─────────────────────────────────────────────────────────────── */
 
 Deno.serve(async (req) => {
@@ -381,6 +400,7 @@ Deno.serve(async (req) => {
       case 'confirmar': return json(await confirmar(t), 200, origen);
       case 'estado':    return json(await estado(t), 200, origen);
       case 'baja':      return json(await baja(t, (b.producto as Record<string, unknown>) || null, limpio(b.motivo, 20)), 200, origen);
+      case 'quitar':    return json(await quitar(limpio(b.email, 160), (b.producto as Record<string, unknown>) || null, limpio(b.motivo, 20)), 200, origen);
       default:          return json({ ok: false, error: 'accion' }, 400, origen);
     }
   } catch (e) {

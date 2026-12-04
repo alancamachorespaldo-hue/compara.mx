@@ -82,8 +82,21 @@
       var cat = art.getAttribute('data-cat'), id = art.getAttribute('data-id');
       var set = cache[cat] || (cache[cat] = favSet(cat));
       var b = art.querySelector('[data-fav]');
-      if (b) b.setAttribute('aria-pressed', set.has(String(id)) ? 'true' : 'false');
+      if (b) pintaFav(b, set.has(String(id)));
     });
+  }
+
+  /* El botón dice lo que hace, y lo dice en los dos estados. El HTML estático
+     lo escribe siempre apagado, porque lo guardado vive en este dispositivo. */
+  var ICO = {
+    mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
+    check: '<polyline points="4 12.5 9.5 18 20 6"/>',
+  };
+  function pintaFav(b, on) {
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('is-on', !!on);
+    b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + (on ? ICO.check : ICO.mail) + '</svg><span>' + (on ? 'Te avisamos' : 'Avísame si baja') + '</span>';
   }
 
   /* ── Selección (siempre dentro de una sola categoría) ── */
@@ -333,12 +346,22 @@
     if ((el = t.closest('[data-fav]'))) {
       var art = el.closest('.cl-card'), cat = art.getAttribute('data-cat'), id = String(art.getAttribute('data-id'));
       var set = favSet(cat), on = !set.has(id);
-      if (on) set.add(id); else set.delete(id);
-      favGuardar(cat, set);
-      favMeta(cat, id, on);
-      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var ponFav = function (v) {
+        var s2 = favSet(cat);
+        if (v) s2.add(id); else s2.delete(id);
+        favGuardar(cat, s2); favMeta(cat, id, v); pintaFav(el, v);
+      };
+      ponFav(on);
       var it = de(cat, id);
       ga(on ? 'favorito_guardar' : 'favorito_quitar', { product_name: it ? it.n : '', page_section: 'ofertas', categoria: cat });
+      /* El botón pide el aviso por correo, igual que en los listados: se apaga
+         solo si el alta no llegó a hacerse. */
+      var A = window.cmxAlertas;
+      if (A) {
+        var ficha = { categoria: cat, id: id, nombre: it ? it.n : '', url: (CAT[cat] && CAT[cat].u) || location.pathname, precio: it && typeof it.p === 'number' ? it.p : null };
+        if (!on) A.olvida(ficha, 'usuario');
+        else A.pedir(ficha, 'ofertas').then(function (ok) { if (!ok) ponFav(false); });
+      }
       return;
     }
     if ((el = t.closest('[data-ix]'))) { ga('ofertas_indice', { categoria: el.getAttribute('data-ix').replace(/^of-/, '') }); return; }
@@ -396,5 +419,15 @@
     sv.src = '/assets/js/cmx-saved.js';
     sv.defer = true;
     document.head.appendChild(sv);
+  }
+
+  /* Alertas de precio por correo: el botón "Avísame si baja" de cada ficha.
+     La página de ofertas tiene el mismo botón en cada tarjeta. */
+  if (!window.__cmxAlertasLoaded) {
+    window.__cmxAlertasLoaded = 1;
+    var alSc = document.createElement('script');
+    alSc.src = '/assets/js/cmx-alertas.js';
+    alSc.defer = true;
+    document.head.appendChild(alSc);
   }
 })();

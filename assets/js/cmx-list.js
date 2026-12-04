@@ -29,7 +29,9 @@
     filter: '<polygon points="22 3 2 3 10 12.5 10 19 14 21 14 12.5 22 3"/>',
     x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
     chart: '<line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="12" width="3.5" height="7"/><rect x="10.2" y="7" width="3.5" height="12"/><rect x="15.4" y="14" width="3.5" height="5"/>',
-    chev: '<polyline points="6 9 12 15 18 9"/>'
+    chev: '<polyline points="6 9 12 15 18 9"/>',
+    mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
+    check: '<polyline points="4 12.5 9.5 18 20 6"/>'
   };
   var ML_IC = '<img class="cl-ml-ic" src="/logomercado-ic.png" alt="">';
   var EMPTY_ART = '<svg width="180" height="120" viewBox="0 0 180 120" fill="none" aria-hidden="true"><ellipse cx="86" cy="62" rx="74" ry="46" fill="#EAF7EF"/><rect x="58" y="6" width="40" height="18" rx="5" fill="#00843D"/><rect x="58" y="94" width="40" height="20" rx="5" fill="#00843D"/><rect x="48" y="20" width="60" height="78" rx="14" fill="#fff" stroke="#111827" stroke-width="5"/><polyline points="68 60 76 68 90 52" stroke="#00843D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="122" cy="80" r="19" fill="#fff" stroke="#111827" stroke-width="6"/><line x1="136" y1="94" x2="152" y2="110" stroke="#111827" stroke-width="8" stroke-linecap="round"/><line x1="128" y1="14" x2="134" y2="26" stroke="#F6D94A" stroke-width="5" stroke-linecap="round"/><line x1="146" y1="18" x2="140" y2="30" stroke="#F6D94A" stroke-width="5" stroke-linecap="round"/></svg>';
@@ -155,7 +157,7 @@
         + '<div class="cl-f-scroll">'
         + '<details class="cl-f-group" open><summary>Precio máximo</summary><div class="cl-f-body"><input class="cl-range" id="cl-range" type="range" min="' + PMIN + '" max="' + PMAX + '" step="100" value="' + PMAX + '" aria-label="Precio máximo"><p class="cl-range-val" id="cl-range-val"></p></div></details>'
         + '<label class="cl-f-opt cl-f-check"><input type="checkbox" id="cl-drop"><span><b>Solo bajó de precio</b><small>Mostrar únicamente productos que bajaron de precio.</small></span></label>'
-        + '<label class="cl-f-opt cl-f-check"><input type="checkbox" id="cl-fav-only"><span><b>Mis guardados <em id="cl-fav-n"></em></b><small>Mostrar solo los productos que guardaste con el corazón.</small></span></label>'
+        + '<label class="cl-f-opt cl-f-check"><input type="checkbox" id="cl-fav-only"><span><b>Mis avisos <em id="cl-fav-n"></em></b><small>Mostrar solo los productos cuyo precio sigues.</small></span></label>'
         + groups
         + '</div>'
         + '<div class="cl-f-foot"><button type="button" class="cl-btn-out" data-clear>Limpiar todo</button><button type="button" class="cl-btn-green" data-close id="cl-f-apply"></button></div>';
@@ -225,7 +227,8 @@
       var chips = vopt.length > 1 ? '<div class="cl-vars" role="group" aria-label="Elige la capacidad">' + vopt.map(function (o) { var act = vmap.chip(vv) === o.label; return '<button type="button" class="cl-var' + (act ? ' is-on' : '') + '" data-var="' + esc(o.label) + '" aria-pressed="' + act + '">' + esc(o.label) + '</button>'; }).join('') + '</div>' : '';
       return '<article class="cl-card' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
         + '<div class="cl-card-top"><button type="button" class="cl-cmp" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '"><i></i>' + (on ? 'Comparando' : 'Comparar') + '</button>'
-        + '<button type="button" class="cl-fav" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Quitar de favoritos' : 'Guardar en favoritos') + '">' + svg(IC.heart, 22, 2.2) + '</button></div>'
+        + '<button type="button" class="cl-fav' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme por correo si baja de precio: ') + name + '">'
+        + svg(fav ? IC.check : IC.mail, 15, 2.4) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si baja') + '</span></button></div>'
         + (d ? '<span class="cl-drop">&#8722;' + d.pct + '% · Bajó ' + money(d.ahorro).replace(' MXN', '') + '</span>' : '')
         + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
         + '<h3 class="cl-card-name">' + name + '</h3>' + social(p) + chips
@@ -280,7 +283,7 @@
       var ap = $('cl-f-apply'); if (ap) ap.innerHTML = 'Ver ' + list.length + ' ' + noun(list.length) + ' ' + svg(IC.arrow, 18, 2.6);
       var nf = items.filter(function (p) { return favs.has(String(p.id)); }).length;
       var fn = $('cl-fav-n'); if (fn) fn.textContent = '(' + nf + ')';
-      var sb = $('cl-saved'); if (sb) { $('cl-saved-n').textContent = nf; sb.setAttribute('aria-pressed', st.favOnly); sb.classList.toggle('has-favs', nf > 0); sb.setAttribute('aria-label', (st.favOnly ? 'Mostrar todos los productos' : 'Ver solo mis guardados') + ' (' + nf + ')'); }
+      var sb = $('cl-saved'); if (sb) { $('cl-saved-n').textContent = nf; sb.setAttribute('aria-pressed', st.favOnly); sb.classList.toggle('has-favs', nf > 0); sb.setAttribute('aria-label', (st.favOnly ? 'Mostrar todos los productos' : 'Ver solo los productos cuyo precio sigo') + ' (' + nf + ')'); }
       var rv = $('cl-range-val'); if (rv) rv.textContent = st.max == null ? 'Sin límite' : 'Hasta: ' + money(st.max);
       var grid = $('cl-grid'), empty = $('cl-empty'), more = $('cl-more');
       if (!list.length) {
@@ -446,12 +449,33 @@
       if (t.closest('#cl-empty [data-clear]')) { clearAll(true); return; }
       if (t.closest('[data-clear-chips]')) { clearAll(); return; }
       if ((el = t.closest('[data-fav]'))) {
+        /* El botón ya no guarda y punto: pide el aviso por correo. Se enciende
+           al instante (nadie espera a la red para ver que su clic sirvió) y se
+           apaga solo si el alta no llegó a hacerse, para que no quede diciendo
+           "Te avisamos" cuando no avisamos de nada. */
         var id = String(el.closest('.cl-card').getAttribute('data-id'));
-        if (favs.has(id)) favs.delete(id); else favs.add(id);
-        try { localStorage.setItem(favKey, JSON.stringify(Array.from(favs))); } catch (err) {}
-        ga(favs.has(id) ? 'favorito_guardar' : 'favorito_quitar', { product_name: byId[id] ? cfg.name(byId[id]) : '', value: favs.size, page_section: cfg.section });
-        syncMeta();
-        render();
+        var A = window.cmxAlertas, p = byId[id];
+        var marca = function (on) {
+          if (on) favs.add(id); else favs.delete(id);
+          try { localStorage.setItem(favKey, JSON.stringify(Array.from(favs))); } catch (err) {}
+          syncMeta(); render();
+        };
+        var ficha = function () {
+          var pr = p ? price(p) : null;
+          return {
+            categoria: cfg.favKey || cfg.section, id: id, nombre: p ? cfg.name(p) : '',
+            url: location.pathname, precio: typeof pr === 'number' ? pr : null,
+          };
+        };
+        if (favs.has(id)) {
+          marca(false);
+          ga('favorito_quitar', { product_name: p ? cfg.name(p) : '', value: favs.size, page_section: cfg.section });
+          if (A) A.olvida(ficha(), 'usuario');
+          return;
+        }
+        marca(true);
+        ga('favorito_guardar', { product_name: p ? cfg.name(p) : '', value: favs.size, page_section: cfg.section });
+        if (A) A.pedir(ficha(), 'tarjeta').then(function (ok) { if (!ok) marca(false); });
         return;
       }
       if ((el = t.closest('.cl-card')) && !t.closest('a')) pick(el.getAttribute('data-id'));
@@ -537,7 +561,7 @@
     var hm = /^#comparar=(.+)$/.exec(location.hash);
     if (hm) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} openIds(hm[1]); }
     if (!window.__cmxSavedLoaded) { window.__cmxSavedLoaded = 1; var sv = document.createElement('script'); sv.src = '/assets/js/cmx-saved.js'; sv.defer = true; document.head.appendChild(sv); }
-    /* Alertas de precio por correo (panel de guardados + ventana del histórico) */
+    /* Alertas de precio por correo: el botón de la tarjeta, el panel de guardados y la ventana del histórico */
     if (!window.__cmxAlertasLoaded) { window.__cmxAlertasLoaded = 1; var al = document.createElement('script'); al.src = '/assets/js/cmx-alertas.js'; al.defer = true; document.head.appendChild(al); }
   }
 
