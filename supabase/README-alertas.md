@@ -109,11 +109,21 @@ arriba de `assets/js/cmx-alertas.js`.
 
    ```
    npx supabase login
-   npx supabase functions deploy alertas --project-ref rrmojaeophhprkhrgevl
+   npx supabase functions deploy alertas --project-ref rrmojaeophhprkhrgevl --no-verify-jwt
    ```
 
-   También se puede pegar el archivo en **Edge Functions → New function** del
-   panel de Supabase, si prefieres no instalar nada.
+   **`--no-verify-jwt` no es un descuido.** Por defecto Supabase exige un JWT de
+   sesión en cada llamada, y aquí quien llama es un visitante anónimo que todavía no
+   tiene cuenta de nada: con la verificación puesta, el formulario respondería 401
+   siempre. La función no queda abierta de par en par por eso: valida el correo, topa
+   los productos, trae trampa para robots, frena el reenvío de confirmaciones y toda
+   acción sobre una suscripción exige el token uuid que solo viaja en el correo. La
+   `service_role` sigue dentro de la función y las tablas siguen con RLS sin
+   políticas, así que la llave pública del sitio no lee ni escribe una fila.
+
+   También se puede pegar el archivo en **Edge Functions → New function** del panel
+   de Supabase; ahí la opción equivalente es desmarcar **"Verify JWT with legacy
+   secret"** al crearla.
 
 ## 3. Probar antes de que lo vea nadie
 
