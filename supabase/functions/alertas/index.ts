@@ -28,6 +28,7 @@ const SB_URL = Deno.env.get('SUPABASE_URL')!;
 const SB_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const RESEND = Deno.env.get('RESEND_API_KEY') || '';
 const REMITENTE = Deno.env.get('ALERTAS_REMITENTE') || 'comparalo.mx <alertas@comparalo.mx>';
+const FN_URL = SB_URL + '/functions/v1/alertas';
 
 /* ── Utilidades ──────────────────────────────────────────────────────────── */
 
@@ -126,12 +127,25 @@ Puedes darte de baja cuando quieras. <a href="${SITIO}/privacidad/" style="color
   return { html, texto, asunto: 'Confirma tus alertas de precio · comparalo.mx' };
 }
 
-async function mandar(para: string, asunto: string, html: string, texto: string) {
+async function mandar(para: string, asunto: string, html: string, texto: string, token?: string) {
   if (!RESEND) throw new Error('falta RESEND_API_KEY');
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: REMITENTE, to: [para], subject: asunto, html, text: texto }),
+    body: JSON.stringify({
+      from: REMITENTE, to: [para], subject: asunto, html, text: texto,
+      // RFC 8058. Gmail y Outlook exigen la baja en un clic a quien manda correo
+      // en volumen, y la premian en la colocación: sin esto, la única salida que
+      // ve el filtro es el botón de "spam", que es el que de verdad hace daño.
+      // El enlace apunta a la función (no a la página), porque un clic de estos
+      // llega como POST y una página estática no puede atenderlo.
+      ...(token ? {
+        headers: {
+          'List-Unsubscribe': '<' + FN_URL + '?unsub=' + token + '>',
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        },
+      } : {}),
+    }),
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error('resend ' + r.status + ': ' + JSON.stringify(d).slice(0, 200));
@@ -216,7 +230,7 @@ async function alta(b: Record<string, unknown>) {
 
   const t = plantillaConfirmacion(sus.token, productos.map((p) => ({ nombre: p.nombre || '', precio: p.precio_alta })));
   let id: string | null = null, error: string | null = null;
-  try { id = await mandar(email, t.asunto, t.html, t.texto); }
+  try { id = await mandar(email, t.asunto, t.html, t.texto, sus.token); }
   catch (e) { error = String(e).slice(0, 300); }
 
   await db('alertas_envios', {
@@ -307,6 +321,22 @@ async function baja(token: string, producto: Record<string, unknown> | null, mot
 Deno.serve(async (req) => {
   const origen = req.headers.get('origin');
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors(origen) });
+  // ── Baja en un clic desde el cliente de correo (RFC 8058) ────────────────
+  // Llega como POST sin JSON desde Gmail/Outlook, o como GET si la persona
+  // abre el enlace a mano. El GET no da de baja: lo manda a la página, donde
+  // puede quitar un solo producto en vez de todo. El POST sí, porque ahí la
+  // decisión ya la tomó en su cliente de correo.
+  const unsub = limpio(new URL(req.url).searchParams.get('unsub'), 60);
+  if (unsub) {
+    if (req.method === 'GET') {
+      return Response.redirect(SITIO + '/alertas/baja/?t=' + encodeURIComponent(unsub), 302);
+    }
+    try { await baja(unsub, null, 'usuario'); } catch (e) { console.error('unsub:', e); }
+    return new Response('Listo: ya no te escribiremos.', {
+      status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+
   if (req.method !== 'POST') return json({ ok: false, error: 'metodo' }, 405, origen);
 
   let b: Record<string, unknown>;
