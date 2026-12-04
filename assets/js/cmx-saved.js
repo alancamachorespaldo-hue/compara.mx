@@ -35,6 +35,7 @@
     var cs = cats(), el = panel.querySelector('.cmx-sv-body');
     if (!cs.length) {
       el.innerHTML = '<div class="cmx-sv-empty">' + HEART + '<h3>Aún no guardas productos</h3><p>Toca el corazón de cualquier producto y aparecerá aquí, en este dispositivo, para que lo encuentres cuando vuelvas.</p></div>';
+      aviso(el);
       return;
     }
     el.innerHTML = cs.map(function (c) {
@@ -57,6 +58,14 @@
         + '<div class="cmx-sv-bar"><span>' + (c.items.length < 2 ? 'Guarda otro de esta categoría para poder comparar.' : n < 2 ? 'Elige 2 o 3 de ' + esc(c.t) + ' para compararlos.' : n + ' elegidos de ' + esc(c.t) + '.') + '</span>'
         + '<button type="button" class="cmx-sv-go" data-go' + (n < 2 ? ' disabled' : '') + '>Comparar' + (n ? ' (' + n + ')' : '') + '</button></div></section>';
     }).join('');
+    aviso(el);
+  }
+
+  /* El bloque de alertas por correo lo pinta /assets/js/cmx-alertas.js, que
+     escucha este evento. Se avisa en cada repintado porque el panel se
+     reconstruye entero cada vez que se guarda o se quita algo. */
+  function aviso(el) {
+    window.dispatchEvent(new CustomEvent('cmx:saved-body', { detail: { body: el } }));
   }
 
   function open() {

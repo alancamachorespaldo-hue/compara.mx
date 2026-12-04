@@ -317,6 +317,12 @@
       var d = de(id), fechas = (datos && datos.fechas) || [], hay = graficable(d);
       modal.querySelector('.cl-hm-box').innerHTML = cuerpo(d, fechas, ctx, hay);
       var x = modal.querySelector('.cl-hm-x'); if (x) x.focus();
+      /* "Avísame si baja": lo pinta /assets/js/cmx-alertas.js. Aquí solo se
+         avisa, para que el histórico siga funcionando aunque ese script no
+         esté cargado en la página. */
+      window.dispatchEvent(new CustomEvent('cmx:hist-open', {
+        detail: { id: id, ctx: ctx, box: modal.querySelector('.cl-hm-box') },
+      }));
       ga(hay ? 'historico_abrir' : 'historico_sin_datos', {
         product_id: String(id), product_name: ctx.nombre || '', page_section: ctx.section || '',
         origen: ctx.origen || 'tarjeta', dias_disponibles: d ? d.n : 0, estado: d ? d.estado : 'sin_datos',

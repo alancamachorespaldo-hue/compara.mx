@@ -251,6 +251,10 @@
         nombre: p ? cfg.name(p) : '', img: p ? cfg.img(p) : '',
         chip: vmap && vv !== undefined ? vmap.chip(vv) : '',
         precio: p ? price(p, vv) : null, section: cfg.section, origen: 'tarjeta',
+        /* Para las alertas por correo: la MISMA pareja (categoría, id) con la que
+           esta página escribe los guardados, que no siempre es la del histórico
+           (ahí el id puede ser el de una variante). */
+        favKey: cfg.favKey || cfg.section, favId: pid,
         link: p ? cfg.link(p, vv) : '', nombreFull: p ? full(p) : '',
       });
     }
@@ -533,6 +537,8 @@
     var hm = /^#comparar=(.+)$/.exec(location.hash);
     if (hm) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} openIds(hm[1]); }
     if (!window.__cmxSavedLoaded) { window.__cmxSavedLoaded = 1; var sv = document.createElement('script'); sv.src = '/assets/js/cmx-saved.js'; sv.defer = true; document.head.appendChild(sv); }
+    /* Alertas de precio por correo (panel de guardados + ventana del histórico) */
+    if (!window.__cmxAlertasLoaded) { window.__cmxAlertasLoaded = 1; var al = document.createElement('script'); al.src = '/assets/js/cmx-alertas.js'; al.defer = true; document.head.appendChild(al); }
   }
 
   window.CmxList = { init: init };

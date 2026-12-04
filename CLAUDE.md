@@ -917,6 +917,57 @@ republicar.
   escriben `merged-admin.json`. El 16-nov-2026 un `git pull --rebase --autostash` de dos corridas
   traslapadas publicó la base con 1,065 bloques de conflicto; no volver a meter stash aquí.
 
+## Alertas de precio por correo (dic-2026, fase 1)
+
+Lo que el sitio ya sabe —que un precio bajó y cuánto llevaba costando— no sirve de nada si nadie
+vuelve a entrar ese día. Las alertas son la salida de ese pipeline: la persona deja su correo y se
+le escribe **solo cuando alguno de sus productos baja**, con su histórico. La idea salió del correo
+de eDreams que Alan recibió por un vuelo congelado.
+
+- **Nada de enlaces de afiliado en el correo.** Amazon Associates lo prohíbe expresamente y ML lo
+  restringe: un `meli.la` en un correo se juega la cuenta. El correo enlaza a la página del producto
+  en comparalo.mx con UTM, y de ahí la persona sale con nuestro enlace. Misma regla que en redes.
+- **Nada de correo diario.** Se escribe cuando hay noticia (una bajada real), con tope de uno cada
+  48 h por persona agrupando todos sus productos. Un correo que dice "sigue igual" es la receta para
+  acabar en spam y arrastrar el dominio entero.
+- **La gráfica va en barras HTML, no en SVG**: Gmail borra el SVG en línea y no ejecuta JS.
+- **Doble confirmación siempre.** El alta queda en `pendiente` y no sale ni un aviso hasta el clic
+  del correo de confirmación; lo no confirmado se borra a los 30 días (lo hace `purgaPendientes()`
+  en cada alta, porque el aviso de privacidad lo promete). Sin esto cualquiera da de alta correos
+  ajenos y la reputación de envío del dominio se va con ellos.
+- **Ninguna baja ocurre al abrir un enlace.** Los antivirus y los filtros de correo abren los
+  enlaces por su cuenta para revisarlos, así que `/alertas/baja/` siempre pide un clic en un botón,
+  incluso cuando el enlace del correo ya trae el producto.
+
+Las piezas:
+
+| Qué | Dónde |
+|---|---|
+| Esquema (3 tablas, RLS encendido y SIN políticas) | `supabase/alertas.sql` |
+| Edge Function `alertas` (alta, confirmar, estado, baja) | `supabase/functions/alertas/index.ts` |
+| Captura en el sitio | `assets/js/cmx-alertas.js` |
+| Confirmar / administrar y darse de baja | `alertas/confirmar/`, `alertas/baja/` (noindex) |
+| Pasos de Resend, DNS y despliegue | `supabase/README-alertas.md` |
+
+**El navegador nunca toca las tablas**: RLS está encendido y sin políticas, así que la llave
+`publishable` del sitio solo sirve para invocar la función; la `service_role` vive dentro de ella.
+Una lista de correos es justo lo que no puede quedar a tiro de quien abra el inspector.
+
+Dos puntos de captura, los dos donde la intención ya está puesta: el panel de **Guardados** (todos
+los guardados de una) y la ventana del **histórico** (ese producto, justo debajo de su gráfica). Los
+engancha `cmx-list.js`, que carga el script, y dos eventos nuevos: `cmx:saved-body` (lo lanza
+`cmx-saved.js` al repintar el panel) y `cmx:hist-open` (lo lanza `cmx-historico.js` al abrir la
+ventana). El histórico y los guardados siguen funcionando igual si ese script no está.
+
+La pareja que identifica un producto en la base de alertas es **(favKey, favId)**, la misma con la
+que la página escribe los guardados, y no la del histórico —ahí el id puede ser el de una variante—.
+`cmx-list.js` la pasa en el `ctx`.
+
+**Falta la fase 2**: el envío diario desde `precios-por-link.yml` cruzando `bajadas.json` con los
+suscriptores, la plantilla del aviso y la sección del Centro. Al escribirla, validar cada `favKey`
+contra `scripts/categorias.js`: casi siempre coinciden, pero no está garantizado en las 32, y una
+clave que no case es una alerta que nunca se manda y de la que nadie se entera.
+
 ## Validación
 
 `node scripts/check-site.js` revisa en todas las páginas: GA4 presente, onboarding presente, tag de
