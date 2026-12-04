@@ -39,7 +39,7 @@
   function init(cfg) {
     var items = cfg.items || [];
     var PAGE = 24;
-    var st = { sel: {}, max: null, drop: false, favOnly: false, q: '', sort: 'default', shown: PAGE, picked: [], vsel: {} };
+    var st = { sel: {}, max: null, drop: false, favOnly: false, q: '', ver: '', sort: 'default', shown: PAGE, picked: [], vsel: {} };
     var favKey = 'comparalo:fav:' + (cfg.favKey || cfg.section);
     var favs = (function () { try { return new Set(JSON.parse(localStorage.getItem(favKey) || '[]')); } catch (e) { return new Set(); } })();
     var price = cfg.price, byId = {};
@@ -111,6 +111,8 @@
       if (st.drop && !anyDrop(p)) return false;
       if (st.favOnly && !favs.has(String(p.id))) return false;
       if (st.q) { if ((cfg.text(p) || '').toLowerCase().indexOf(st.q) < 0) return false; }
+      // #ver=<id>: el producto del correo de aviso, ya resuelto a un id de ESTA pagina.
+      if (st.ver && String(p.id) !== st.ver) return false;
       return true;
     }
     function activeChips() {
@@ -119,10 +121,11 @@
       if (st.max != null) out.push({ k: 'max', label: 'Hasta ' + money(st.max).replace(' MXN', '') });
       if (st.drop) out.push({ k: 'drop', label: 'Bajó de precio' });
       if (st.q) out.push({ k: 'q', label: '“' + st.q + '”' });
+      if (st.ver) out.push({ k: 'ver', label: 'Tu aviso: ' + ((byId[st.ver] && cfg.name(byId[st.ver])) || st.ver) });
       return out;
     }
     function removeChip(k) {
-      if (k === 'max') st.max = null; else if (k === 'drop') st.drop = false; else if (k === 'fav') st.favOnly = false; else if (k === 'q') { st.q = ''; var i = $('cl-search-in'); if (i) i.value = ''; }
+      if (k === 'max') st.max = null; else if (k === 'drop') st.drop = false; else if (k === 'fav') st.favOnly = false; else if (k === 'ver') st.ver = ''; else if (k === 'q') { st.q = ''; var i = $('cl-search-in'); if (i) i.value = ''; }
       else { var parts = k.split(':'); st.sel[parts[1]].delete(parts.slice(2).join(':')); }
       syncFilters(); render(); toResults();
     }
@@ -136,7 +139,7 @@
     function clearAll(all) {
       ga('filtros_limpiar', { page_section: cfg.section });
       facets.forEach(function (f) { st.sel[f.id].clear(); });
-      st.max = null; st.drop = false; st.q = ''; if (all) st.favOnly = false;
+      st.max = null; st.drop = false; st.q = ''; st.ver = ''; if (all) st.favOnly = false;
       var i = $('cl-search-in'); if (i) i.value = '';
       syncFilters(); render(); toResults();
     }
@@ -560,6 +563,34 @@
     syncMeta();
     var hm = /^#comparar=(.+)$/.exec(location.hash);
     if (hm) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} openIds(hm[1]); }
+    /* #ver=<id>: el enlace del correo de aviso de bajada. Deja el listado con ESE producto
+       y un chip para quitarlo, en vez de soltar a la persona en una lista de 60 donde tiene
+       que volver a buscar lo que ya le dijimos que bajo.
+       Empareja por id y, si no, por el enlace de la tienda: el id que guardamos sale de la
+       tarjeta, pero el de otras entradas (el panel, la ventana del historico) puede ser el de
+       una variante. Si no lo encuentra NO filtra nada: la lista completa es mejor que una
+       pagina vacia cuando el producto ya se vendio o se retiro. */
+    function aplicarVer() {
+      var vm = /^#ver=(.+)$/.exec(location.hash);
+      if (!vm) return;
+      var want = ''; try { want = decodeURIComponent(vm[1]); } catch (e) { want = vm[1]; }
+      var hit = byId[want] ? want : '';
+      if (!hit && cfg.link) {
+        for (var vi = 0; vi < items.length; vi++) {
+          var vl = ''; try { vl = cfg.link(items[vi]) || ''; } catch (e) { vl = ''; }
+          if (vl && (vl === want || vl.indexOf(want) >= 0)) { hit = String(items[vi].id); break; }
+        }
+      }
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      ga('aviso_abrir_producto', { page_section: cfg.section, search_term: want, encontrado: hit ? 1 : 0 });
+      if (hit) { st.ver = hit; st.shown = PAGE; syncFilters(); render(); toResults(); }
+    }
+    aplicarVer();
+    /* Tambien al cambiar el hash estando ya en la pagina: dos productos de la misma
+       categoria en un mismo correo son dos enlaces que solo se diferencian en el
+       hash, asi que el segundo no recarga nada y sin esto no haria absolutamente
+       nada al hacer clic. */
+    window.addEventListener('hashchange', aplicarVer);
     if (!window.__cmxSavedLoaded) { window.__cmxSavedLoaded = 1; var sv = document.createElement('script'); sv.src = '/assets/js/cmx-saved.js'; sv.defer = true; document.head.appendChild(sv); }
     /* Alertas de precio por correo: el botón de la tarjeta, el panel de guardados y la ventana del histórico */
     if (!window.__cmxAlertasLoaded) { window.__cmxAlertasLoaded = 1; var al = document.createElement('script'); al.src = '/assets/js/cmx-alertas.js'; al.defer = true; document.head.appendChild(al); }

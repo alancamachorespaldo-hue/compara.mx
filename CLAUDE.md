@@ -1024,6 +1024,18 @@ devuelve `{categoria, id, url, personas, avisado}` y los correos no salen de Sup
   plano sale como barras a media altura en vez de todas pegadas al borde.
 - Sin la clave el script **no manda nada y termina bien** (`exit 0` + `continue-on-error`): una
   pieza por conectar no puede tumbar la corrida de precios del sitio entero.
+- **El correo lleva al PRODUCTO, no al listado** (`#ver=<id>`, 4-dic-2026). Cada ficha enlaza a
+  `/<categoria>/?utm…#ver=<id>` y `cmx-list.js` deja la lista con ESE producto y un chip
+  («Tu aviso: …») para quitarlo. Sin esto el correo decía «bajó este» y soltaba a la persona en
+  una lista de sesenta a buscarlo otra vez, que es la fricción que hace que un aviso no sirva de
+  nada. Detalles que no son capricho: empareja por id y, si no, por el enlace de la tienda —el id
+  guardado sale de la tarjeta, pero el del panel o el de la ventana del histórico puede ser el de
+  una variante—; si no lo encuentra **no filtra nada**, porque la lista completa es mejor que una
+  página vacía cuando el producto ya se retiró; y se aplica también en `hashchange`, porque dos
+  productos de la misma categoría en un mismo correo son dos enlaces que solo se diferencian en el
+  hash y el segundo no recarga la página. Evento GA4 `aviso_abrir_producto`, con `encontrado`.
+  Funciona en las **24 categorías que usan `cmx-list`**; en las otras 8 el enlace cae en la
+  categoría, como antes.
 - `resumen` devuelve solo cuentas → `scripts/alertas-report.json` (que se commitea, así que **no
   lleva ni un correo**) → `generar-centro.js` lo pone en `alertas` de `datos.json` → el Centro lo
   enseña como el KPI **«Avisos de precio»** y avisa si la corrida no pudo hablar con la función

@@ -234,11 +234,24 @@ function diaCorto(iso: string) {
 /** La UTM va en la página de comparalo.mx, NUNCA en el enlace de afiliado:
     un meli.la con parámetros se rompe y el clic se pierde. Además, Amazon
     Associates prohíbe enlaces de afiliado en correo. */
-function conUtm(url: string) {
-  const u = String(url || '/');
+/**
+ * El enlace del correo. Siempre a comparalo.mx y nunca a la tienda: Amazon lo
+ * prohíbe y Mercado Libre lo restringe, así que la persona llega a la página y
+ * sale de ahí con nuestro enlace. La UTM va en NUESTRA página, jamás pegada a
+ * un `meli.la`, que se rompe y pierde el clic.
+ *
+ * Con `id` añade `#ver=<id>`, que deja el listado con ESE producto y un chip
+ * para quitarlo. Sin eso, el correo dice "bajó este" y suelta a la persona en
+ * una lista de sesenta a buscarlo otra vez, que es justo la fricción que hace
+ * que un aviso no sirva de nada. El listado lo ignora en silencio si no lo
+ * encuentra, así que un producto retirado cae a la lista completa.
+ */
+function conUtm(url: string, id?: string) {
+  const u = String(url || '/').split('#')[0];
   const limpia = /^https?:\/\//i.test(u) ? u : SITIO + (u.startsWith('/') ? u : '/' + u);
   if (!limpia.startsWith(SITIO)) return SITIO;
-  return limpia + (limpia.includes('?') ? '&' : '?') + 'utm_source=correo&utm_medium=alerta&utm_campaign=bajada';
+  const conQuery = limpia + (limpia.includes('?') ? '&' : '?') + 'utm_source=correo&utm_medium=alerta&utm_campaign=bajada';
+  return id ? conQuery + '#ver=' + encodeURIComponent(String(id)) : conQuery;
 }
 
 type Baja = {
@@ -265,7 +278,7 @@ function plantillaBajada(token: string, bajas: Baja[]) {
 <p style="margin:0;font:13.5px ${FUENTE};color:#00843D;font-weight:700">&#8595; ${b.pct}% · ahorras ${esc(pesos(ahorro))}</p>
 ${conGrafica ? barras(b.serie || []) : ''}
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 0"><tr><td style="background:#006847;border-radius:9px">
-<a href="${conUtm(b.url)}" style="display:inline-block;padding:11px 20px;font:700 15px ${FUENTE};color:#fff;text-decoration:none">Ver el precio de hoy</a>
+<a href="${conUtm(b.url, b.id)}" style="display:inline-block;padding:11px 20px;font:700 15px ${FUENTE};color:#fff;text-decoration:none">Ver el precio de hoy</a>
 </td></tr></table>
 </td></tr></table>`;
   };
@@ -291,7 +304,7 @@ ${pie(token)}
 </table></body></html>`;
 
   const texto = (n === 1 ? 'Bajó de precio' : `Bajaron ${n} de tus productos`) + '\n\n'
-    + bajas.map((b) => `- ${b.nombre || 'Producto'}: ${pesos(b.ahora)} (antes ${pesos(b.antes)}, -${b.pct}%)\n  ${conUtm(b.url)}`).join('\n')
+    + bajas.map((b) => `- ${b.nombre || 'Producto'}: ${pesos(b.ahora)} (antes ${pesos(b.antes)}, -${b.pct}%)\n  ${conUtm(b.url, b.id)}`).join('\n')
     + `\n\nAdministrar o darte de baja: ${SITIO}/alertas/baja/?t=${token}`;
 
   return { html, texto, asunto };
