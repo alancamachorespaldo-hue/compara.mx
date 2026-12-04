@@ -89,35 +89,67 @@ async function db(ruta: string, init: RequestInit = {}) {
   return txt ? JSON.parse(txt) : null;
 }
 
+/* ── Correo: la marca, compartida por todos los avisos ───────────────────── */
+
+const LOGO = SITIO + '/logopng.png';
+const FUENTE = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+
+/* Cabecera con el logo. Va en BLANCO y no sobre el verde: el logo lleva un
+   chevron rojo que sobre #006847 se apaga, y el fondo blanco es además el que
+   usa el encabezado del sitio. Si el cliente de correo bloquea las imágenes
+   —Outlook lo hace de entrada— el alt deja la marca escrita, y la franja verde
+   de abajo sigue dando el color de la casa. */
+function cabecera() {
+  return `<tr><td style="padding:18px 24px 14px;background:#fff">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding-right:9px;vertical-align:middle"><img src="${LOGO}" alt="" width="30" height="30" style="display:block;border:0"></td>
+<td style="vertical-align:middle;font:800 19px/1 ${FUENTE};letter-spacing:-.4px;color:#006847">comparalo<span style="color:#9aa8a3;font-weight:600">.mx</span></td>
+</tr></table></td></tr>
+<tr><td style="height:4px;background:#006847;font-size:0;line-height:0">&nbsp;</td></tr>`;
+}
+
+function pie(token: string) {
+  const baja = SITIO + '/alertas/baja/?t=' + encodeURIComponent(token);
+  return `<tr><td style="padding:18px 24px 22px;background:#f7faf9;border-top:1px solid #e3e9e7">
+<p style="margin:0 0 8px;font:13px/1.55 ${FUENTE};color:#6b7c77">
+Recibes este correo porque pediste que te avisáramos cuando bajen de precio productos de comparalo.mx. Nunca compartimos tu dirección.</p>
+<p style="margin:0;font:13px/1.55 ${FUENTE};color:#6b7c77">
+<a href="${baja}" style="color:#006847">Administrar o darme de baja</a> &nbsp;·&nbsp;
+<a href="${SITIO}/privacidad/" style="color:#006847">Aviso de privacidad</a></p>
+</td></tr>`;
+}
+
 /* ── Correo de confirmación ──────────────────────────────────────────────── */
 
 function plantillaConfirmacion(token: string, productos: { nombre: string; precio: number | null }[]) {
   const url = SITIO + '/alertas/confirmar/?t=' + token;
   const lista = productos.slice(0, 10).map((p) =>
-    '<tr><td style="padding:6px 0;border-bottom:1px solid #eceff1;font:15px/1.4 system-ui,sans-serif;color:#102a24">'
+    `<tr><td style="padding:9px 0;border-bottom:1px solid #eceff1;font:15px/1.4 ${FUENTE};color:#102a24">`
     + esc(p.nombre || 'Producto')
-    + (typeof p.precio === 'number' ? ' <span style="color:#5b6b66">· ' + esc(pesos(p.precio)) + '</span>' : '')
+    + (typeof p.precio === 'number' ? ` <span style="color:#5b6b66;white-space:nowrap">· ${esc(pesos(p.precio))}</span>` : '')
     + '</td></tr>').join('');
-  const resto = productos.length > 10 ? '<p style="font:14px system-ui,sans-serif;color:#5b6b66">y ' + (productos.length - 10) + ' más.</p>' : '';
+  const resto = productos.length > 10 ? `<p style="margin:10px 0 0;font:14px ${FUENTE};color:#5b6b66">y ${productos.length - 10} más.</p>` : '';
 
   const html = `<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Confirma tus alertas de precio</title></head>
 <body style="margin:0;background:#f4f7f6;padding:24px 12px">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Un clic y te avisamos cuando bajen de precio. Nada de correos diarios.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e3e9e7">
-<tr><td style="background:#006847;padding:20px 24px;font:700 18px system-ui,sans-serif;color:#fff">comparalo.mx</td></tr>
-<tr><td style="padding:24px">
-<h1 style="margin:0 0 10px;font:700 21px/1.3 system-ui,sans-serif;color:#102a24">Confirma que quieres estas alertas</h1>
-<p style="margin:0 0 16px;font:16px/1.55 system-ui,sans-serif;color:#33443f">
+${cabecera()}
+<tr><td style="padding:24px 24px 26px">
+<h1 style="margin:0 0 10px;font:800 22px/1.3 ${FUENTE};letter-spacing:-.5px;color:#102a24">Confirma que quieres estas alertas</h1>
+<p style="margin:0 0 18px;font:16px/1.55 ${FUENTE};color:#33443f">
 Falta un paso. Da clic en el botón y te avisaremos <b>solo cuando alguno de estos productos baje de precio</b> en Mercado Libre. Nada de correos diarios.</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px">${lista}</table>${resto}
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px">${lista}</table>${resto}
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px">
 <tr><td style="background:#006847;border-radius:10px">
-<a href="${url}" style="display:inline-block;padding:13px 26px;font:700 16px system-ui,sans-serif;color:#fff;text-decoration:none">Sí, avísame cuando baje</a>
+<a href="${url}" style="display:inline-block;padding:14px 28px;font:700 16px ${FUENTE};color:#fff;text-decoration:none">Sí, avísame cuando baje</a>
 </td></tr></table>
-<p style="margin:0;font:13px/1.5 system-ui,sans-serif;color:#6b7c77">
-Si no pediste esto, ignora el correo: sin este clic no te llega nada más y tu dirección se borra sola.<br>
-Puedes darte de baja cuando quieras. <a href="${SITIO}/privacidad/" style="color:#006847">Aviso de privacidad</a>.</p>
-</td></tr></table></body></html>`;
+<p style="margin:0;font:13px/1.5 ${FUENTE};color:#6b7c77">
+Si no pediste esto, ignora el correo: sin este clic no te llega nada más y tu dirección se borra sola.</p>
+</td></tr>
+${pie(token)}
+</table></body></html>`;
 
   const texto = 'Confirma tus alertas de precio en comparalo.mx\n\n'
     + productos.map((p) => '- ' + (p.nombre || 'Producto')).join('\n')

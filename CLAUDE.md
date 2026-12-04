@@ -931,6 +931,12 @@ de eDreams que Alan recibió por un vuelo congelado.
   48 h por persona agrupando todos sus productos. Un correo que dice "sigue igual" es la receta para
   acabar en spam y arrastrar el dominio entero.
 - **La gráfica va en barras HTML, no en SVG**: Gmail borra el SVG en línea y no ejecuta JS.
+- **La marca del correo vive en `cabecera()` y `pie()`**, en la propia función: todo aviso
+  nuevo las reutiliza en vez de volver a maquetar. La cabecera va en BLANCO con `logopng.png`,
+  no sobre el verde — el logo lleva un chevron rojo que sobre `#006847` se apaga — y la franja
+  verde de debajo pone el color de la casa aunque el cliente bloquee las imágenes, que es lo
+  que hace Outlook de entrada. El pie lleva siempre el "por qué recibes esto" y el enlace de
+  baja con el token: un correo sin eso es el que acaba marcado como spam.
 - **Doble confirmación siempre.** El alta queda en `pendiente` y no sale ni un aviso hasta el clic
   del correo de confirmación; lo no confirmado se borra a los 30 días (lo hace `purgaPendientes()`
   en cada alta, porque el aviso de privacidad lo promete). Sin esto cualquiera da de alta correos
