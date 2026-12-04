@@ -333,6 +333,13 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
      producto no tiene `linkML` en `catalog-mini.json` **no deja una cifra vieja**, escribe "Consulta el
      precio en la tienda". Se carga **sin `defer` y antes del script en línea**: con `defer` se ejecutaba
      después de que el `fetch` ya había resuelto y la llamada se saltaba en silencio.
+     **Dos fichas de la misma publicación rompen esto** (3-dic-2026): el mapa es por enlace, así
+     que si dos productos de la base comparten `linkML` gana el último y la guía puede pintar el
+     precio del otro. Pasó con `CON-XBSXD-001` y `CON-XBSXDW2-001` —el mismo `mlId MLM40162063`
+     y el mismo enlace, dados de alta dos veces— y la guía de GTA 6 enseñaba $11,744 donde su
+     propio texto decía $21,599; la copia ni siquiera recibía precio por enlace. Se borraron los
+     dos duplicados (también `CON-NS2C-001`, copia de `CON-NS2-001`), con copia en la papelera.
+     Al dar de alta a mano, comprobar que ese `mlId` o ese enlace no estén ya en la categoría.
   2. `sync-guias-precios.js` mantiene al día el HTML estático (lo que ven los buscadores y quien no
      ejecuta JS). Las dos capas usan la misma anotación `data-cmx-precio`.
   `cmxPreciosGuia(datos, mapa, rango)` acepta las dos formas de datos que hay en las guías:
