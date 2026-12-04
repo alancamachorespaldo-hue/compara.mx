@@ -952,7 +952,8 @@ Las piezas:
 | Esquema (3 tablas, RLS encendido y SIN políticas) | `supabase/alertas.sql` |
 | Edge Function `alertas` (alta, confirmar, estado, baja, quitar) | `supabase/functions/alertas/index.ts` |
 | Captura en el sitio | `assets/js/cmx-alertas.js` |
-| Confirmar / administrar y darse de baja | `alertas/confirmar/`, `alertas/baja/` (noindex) |
+| Confirmar el alta y darse de baja | `alertas/confirmar/`, `alertas/baja/` (noindex) |
+| **Mis avisos de precio** (lo que sigue cada quien) | `avisos/` (noindex) + `scripts/generar-avisos-catalogo.js` |
 | Pasos de Resend, DNS y despliegue | `supabase/README-alertas.md` |
 
 **El navegador nunca toca las tablas**: RLS está encendido y sin políticas, así que la llave
@@ -1036,6 +1037,26 @@ devuelve `{categoria, id, url, personas, avisado}` y los correos no salen de Sup
   hash y el segundo no recarga la página. Evento GA4 `aviso_abrir_producto`, con `encontrado`.
   Funciona en las **24 categorías que usan `cmx-list`**; en las otras 8 el enlace cae en la
   categoría, como antes.
+- **`/avisos/?t=<token>`, la página de quien recibe** (4-dic-2026). El correo la enlaza arriba
+  («Todo lo que sigues, en una página») y en el pie, y el pie separa **«Ver mis avisos»** de
+  **«Darme de baja»**: con un solo enlace que decía «administrar o darme de baja», quien solo
+  quería mirar tenía que hacer clic en algo que nombra la baja. `/alertas/baja/` sigue existiendo
+  y es la que tiene que seguir siendo, porque es la URL de la cabecera `List-Unsubscribe`
+  (RFC 8058). Como la de baja, **no da de baja a nadie al abrirse**: los antivirus abren los
+  enlaces solos.
+  Cada producto sale con foto, precio de HOY, cuánto cambió desde que lo siguió, su histórico (el
+  mismo `cmx-historico.js` del listado), «Ver en Mercado Libre» y «Ver la ficha» (que usa el
+  `#ver=` de arriba). Eso **no sale de la base de alertas**, que solo guarda lo que la persona vio
+  al suscribirse, sino de `assets/data/avisos/<favKey>.json`.
+- `scripts/generar-avisos-catalogo.js` — escribe esos 24 archivos desde **el array de cada
+  página** (no desde `merged-admin.json`: el id de la base no siempre es el de la página, y el
+  precio que importa es el que ve el visitante). Corre tras `sync-pausas.js`. **La clave del
+  archivo es el `favKey` de la página**, porque es la que viaja a la base de alertas y lo único
+  que `/avisos/` recibe: magnesio es `suplementos_magnesio` y iPhone es `celulares-iphone`.
+  Dentro va además la clave del HISTÓRICO —una tercera forma: `magnesio`, `celulares_iphone`— y
+  la URL del listado, para que la página no lleve escrita una tabla de equivalencias que se
+  desincronice en silencio. No es `catalog-mini.json` porque aquel lo publican 12 categorías con
+  las especificaciones enteras (62 KB solo laptops) y aquí hacen falta las 32 con cuatro campos.
 - `resumen` devuelve solo cuentas → `scripts/alertas-report.json` (que se commitea, así que **no
   lleva ni un correo**) → `generar-centro.js` lo pone en `alertas` de `datos.json` → el Centro lo
   enseña como el KPI **«Avisos de precio»** y avisa si la corrida no pudo hablar con la función

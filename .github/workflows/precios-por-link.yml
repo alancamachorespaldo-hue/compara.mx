@@ -124,6 +124,11 @@ jobs:
       - name: Cuadrar los contadores de los hubs con lo que se ve
         run: node scripts/sync-hub-counts.js
 
+      # El catalogo minimo que lee /avisos/ (nombre, foto, precio y enlace por producto).
+      # Va DESPUES de sync-pausas: lo que ya no se ve en su pagina tampoco debe salir ahi.
+      - name: Armar el catalogo de la pagina Mis avisos
+        run: node scripts/generar-avisos-catalogo.js
+
       - name: Pintar calificación y ventas en las tarjetas
         run: node scripts/sync-social.mjs --todas --aplicar
 

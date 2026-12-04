@@ -114,13 +114,25 @@ function cabecera() {
 <tr><td style="height:4px;background:#006847;font-size:0;line-height:0">&nbsp;</td></tr>`;
 }
 
+/**
+ * El pie de todo correo. Lleva SIEMPRE el "por qué recibes esto" y la baja con
+ * token: un correo sin eso es el que acaba marcado como spam.
+ *
+ * Son dos enlaces y no uno: /avisos/ es mirar lo que sigues (precio de hoy,
+ * histórico, ficha) y /alertas/baja/ es irse. Con uno solo que dijera
+ * "administrar o darme de baja", quien solo quería mirar tenía que hacer clic
+ * en algo que nombra la baja. Y la baja tiene que seguir siendo esa URL: es la
+ * que va en la cabecera List-Unsubscribe (RFC 8058).
+ */
 function pie(token: string) {
   const baja = SITIO + '/alertas/baja/?t=' + encodeURIComponent(token);
+  const avisos = SITIO + '/avisos/?t=' + encodeURIComponent(token);
   return `<tr><td style="padding:18px 24px 22px;background:#f7faf9;border-top:1px solid #e3e9e7">
 <p style="margin:0 0 8px;font:13px/1.55 ${FUENTE};color:#6b7c77">
 Recibes este correo porque pediste que te avisáramos cuando bajen de precio productos de comparalo.mx. Nunca compartimos tu dirección.</p>
 <p style="margin:0;font:13px/1.55 ${FUENTE};color:#6b7c77">
-<a href="${baja}" style="color:#006847">Administrar o darme de baja</a> &nbsp;·&nbsp;
+<a href="${avisos}" style="color:#006847">Ver mis avisos</a> &nbsp;·&nbsp;
+<a href="${baja}" style="color:#006847">Darme de baja</a> &nbsp;·&nbsp;
 <a href="${SITIO}/privacidad/" style="color:#006847">Aviso de privacidad</a></p>
 </td></tr>`;
 }
@@ -284,6 +296,10 @@ ${conGrafica ? barras(b.serie || []) : ''}
   };
 
   const fichas = bajas.map((b, i) => ficha(b, i < CON_GRAFICA)).join('');
+  // La pagina con todo lo que sigue. Va ARRIBA, no solo en el pie: es la respuesta
+  // a "y los otros que estoy siguiendo?", que es justo lo que uno se pregunta al
+  // leer que bajo uno.
+  const avisos = SITIO + '/avisos/?t=' + encodeURIComponent(token);
 
   const html = `<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(asunto)}</title></head>
@@ -296,16 +312,21 @@ ${cabecera()}
 <p style="margin:0 0 20px;font:16px/1.55 ${FUENTE};color:#33443f">
 Esto es lo que cambió en Mercado Libre desde la última vez que te escribimos. El precio lo vimos hoy; en Mercado Libre puede cambiar en cualquier momento.</p>
 ${fichas}
-<p style="margin:0 0 4px;font:13px/1.55 ${FUENTE};color:#6b7c77">
-¿Ya lo compraste? Dínoslo y dejamos de escribirte de ese producto:
-<a href="${SITIO}/alertas/baja/?t=${encodeURIComponent(token)}" style="color:#006847">administrar mis avisos</a>.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 6px"><tr>
+<td style="padding:14px 16px;background:#f2f8f5;border:1px solid #d9e8e1;border-radius:10px">
+<p style="margin:0 0 4px;font:700 14px/1.45 ${FUENTE};color:#102a24">Todo lo que sigues, en una página</p>
+<p style="margin:0;font:13px/1.55 ${FUENTE};color:#54655f">Precio de hoy, histórico y ficha de cada producto; y si ya lo compraste, dínoslo ahí y dejamos de escribirte de ese.
+<a href="${avisos}" style="color:#006847;font-weight:700">Ver mis avisos</a></p>
+</td></tr></table>
 </td></tr>
 ${pie(token)}
 </table></body></html>`;
 
   const texto = (n === 1 ? 'Bajó de precio' : `Bajaron ${n} de tus productos`) + '\n\n'
     + bajas.map((b) => `- ${b.nombre || 'Producto'}: ${pesos(b.ahora)} (antes ${pesos(b.antes)}, -${b.pct}%)\n  ${conUtm(b.url, b.id)}`).join('\n')
-    + `\n\nAdministrar o darte de baja: ${SITIO}/alertas/baja/?t=${token}`;
+    + `\n\nTodo lo que sigues: ${avisos}`
+    + `
+Darte de baja: ${SITIO}/alertas/baja/?t=${token}`;
 
   return { html, texto, asunto };
 }

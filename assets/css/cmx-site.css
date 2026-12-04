@@ -479,3 +479,45 @@ li.cmx-verif::before { content: none; }
 .cmx-alp-list { list-style: none; margin: 16px 0; padding: 0; }
 .cmx-alp-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--bd, #E2E8E4); font-size: 14.5px; color: var(--tx, #0F172A); }
 .cmx-alp-list button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ac, #006847); background: none; border: 1px solid var(--bd, #E2E8E4); border-radius: 8px; padding: 6px 11px; cursor: pointer; white-space: nowrap; }
+
+/* ── Mis avisos de precio (/avisos/) ──────────────────────────────────────────
+   Mas ancha que .cmx-alp (640px) porque aqui cada producto es una ficha con
+   foto, precio y botones, no una linea de texto. */
+.cmx-av { max-width: 780px; margin: 40px auto 64px; width: calc(100% - 32px); }
+.cmx-av h1 { font-size: 26px; font-weight: 800; letter-spacing: -.6px; color: var(--tx, #0F172A); margin: 0 0 8px; }
+.cmx-av-intro { font-size: 15.5px; line-height: 1.6; color: var(--tx2, #475569); margin: 0 0 22px; }
+.cmx-av-load { font-size: 15.5px; color: var(--tx2, #475569); }
+.cmx-av-lista { display: grid; gap: 14px; }
+.cmx-av-card { display: flex; gap: 16px; border: 1px solid var(--bd, #E2E8E4); border-radius: 14px; background: #fff; padding: 16px; }
+.cmx-av-msg { display: block; padding: 24px; }
+.cmx-av-img { width: 80px; height: 80px; object-fit: contain; border-radius: 10px; background: var(--s1, #F2F4F7); flex: 0 0 80px; }
+.cmx-av-cuerpo { flex: 1; min-width: 0; }
+.cmx-av-cat { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--tx3, #64748B); margin: 0 0 3px; }
+.cmx-av-nombre { font-size: 15.5px; font-weight: 700; line-height: 1.35; color: var(--tx, #0F172A); margin: 0 0 6px; }
+.cmx-av-precio { font-size: 14px; color: var(--tx2, #475569); margin: 0 0 11px; }
+.cmx-av-precio b { font-size: 19px; color: var(--ac, #006847); }
+.cmx-av-baja { color: #00843D; font-weight: 700; }
+.cmx-av-sube { color: #8A1C1C; font-weight: 700; }
+.cmx-av-igual { color: var(--tx3, #64748B); }
+.cmx-av-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cmx-av-btn { display: inline-block; padding: 8px 14px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ac, #006847); background: #fff; border: 1px solid var(--bd, #E2E8E4); border-radius: 9px; text-decoration: none; cursor: pointer; }
+.cmx-av-btn:hover { border-color: var(--ac, #006847); }
+/* El boton de ML se estila aqui: .cl-btn-ml de cmx-list.css cuenta con estar
+   dentro de una .cl-card y fuera sale como un enlace suelto. */
+.cmx-av-btns .cl-btn-ml { display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; font: inherit; font-size: 13.5px; font-weight: 700; color: #2D2D2D; background: var(--ml, #f0c000); border: 0; border-radius: 9px; text-decoration: none; }
+.cmx-av-btns .cl-btn-ml:hover { background: #d9ae00; }
+.cmx-av-quita { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 11px; }
+.cmx-av-quita button { font: inherit; font-size: 13px; color: var(--tx3, #64748B); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.cmx-av-quita button:hover { color: var(--tx, #0F172A); }
+.cmx-av-quita button[disabled] { opacity: .5; cursor: default; }
+.cmx-av-mas { margin-top: 30px; }
+.cmx-av-mas h2 { font-size: 17px; font-weight: 800; color: var(--tx, #0F172A); margin: 0 0 11px; }
+.cmx-av-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cmx-av-chips a { padding: 8px 14px; font-size: 13.5px; font-weight: 600; color: var(--ac, #006847); background: #E7F4EE; border-radius: 999px; text-decoration: none; }
+.cmx-av-chips a:hover { background: #D6EBE1; }
+.cmx-av-pie { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--bd, #E2E8E4); }
+@media (max-width: 560px) {
+  .cmx-av-card { gap: 12px; padding: 13px; }
+  .cmx-av-img { width: 62px; height: 62px; flex-basis: 62px; }
+  .cmx-av-nombre { font-size: 14.5px; }
+}
