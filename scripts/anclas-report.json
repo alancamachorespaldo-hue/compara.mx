@@ -1,15 +1,40 @@
 {
-  "fecha": "2026-12-03",
-  "generado": "2026-12-03T14:38:27.583Z",
+  "fecha": "2026-12-04",
+  "generado": "2026-12-04T13:22:26.240Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 742,
-    "soltadas": 0,
+    "bajadasVigentes": 706,
+    "soltadas": 2,
     "sinSerie": 0,
-    "pocosDatos": 149
+    "pocosDatos": 143
   },
-  "soltadas": []
+  "soltadas": [
+    {
+      "categoria": "videojuegos_consolas",
+      "id": "CON-ROGAL-001",
+      "nombre": "Consola ASUS ROG Xbox Ally Ryzen Z2A 16GB 512GB",
+      "mlId": "MLM54543868",
+      "anclaSoltada": 18499,
+      "precioHoy": 11499,
+      "mediana30": 11499,
+      "pctQueAnunciaba": 38,
+      "vecesSobreLaMediana": 1.61,
+      "dias": 30
+    },
+    {
+      "categoria": "lavadoras",
+      "id": 38,
+      "nombre": "Lavadora Carga Superior Whirlpool 22kg Xpert System",
+      "mlId": "MLM15798864",
+      "anclaSoltada": 16900,
+      "precioHoy": 11799,
+      "mediana30": 10499,
+      "pctQueAnunciaba": 30,
+      "vecesSobreLaMediana": 1.61,
+      "dias": 30
+    }
+  ]
 }
