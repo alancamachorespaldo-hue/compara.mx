@@ -19,79 +19,76 @@ y ninguno toca el código.
 ## 1. Resend + el DNS en Namecheap
 
 El DNS de comparalo.mx lo lleva **Namecheap** (`dns1/dns2.registrar-servers.com`).
-Ahí hay que poner tres registros que te dará Resend.
+
+**No hay que tocar ni un solo MX.** Resend verifica el dominio con un TXT de DKIM y
+delega el SPF con dos CNAME (`rsend` y `send`, que apuntan a su infraestructura de
+envío). Eso significa que el **reenvío de correo de Namecheap** —los cinco registros
+`eforward1…5` que hacen que funcione `contacto@comparalo.mx`— y el **SPF de la raíz**
+(`v=spf1 include:spf.efwd.registrar-servers.com ~all`) se quedan exactamente como
+están. Solo se AGREGAN registros nuevos; no se borra ni se cambia ninguno.
+
+> Ojo si lees guías viejas (o la documentación de Resend para otros proveedores):
+> hablan de un `MX` en el host `send` y de un `TXT` de SPF con
+> `include:amazonses.com`. **Ese ya no es el alta de hoy** (comprobado en el panel el
+> 3-dic-2026). Si alguna vez el panel vuelve a pedir un MX, entonces sí habría que
+> pasar Mail Settings a *Custom MX* y volver a capturar a mano los cinco `eforward`
+> con sus prioridades (10, 10, 10, 15, 20), porque ese cambio los borra.
 
 ### 1.1 Crear la cuenta y el dominio en Resend
 
 1. Cuenta en <https://resend.com> (gratis: 3,000 correos al mes, 100 al día, 3 dominios).
-2. **Domains → Add Domain → `comparalo.mx`**, región **North Virginia (us-east-1)**.
-3. Resend enseña una tabla con tres registros. **Déjala abierta**: los valores son
-   tuyos y cambian de cuenta a cuenta, así que hay que copiarlos de ahí.
+2. **Domains → Add Domain → `comparalo.mx`**.
+3. Deja **"Enable receiving" APAGADO**. Encenderlo mandaría a Resend el correo
+   entrante de ese host, que es justo lo que no queremos: ahí vive el reenvío.
+4. Resend muestra cuatro registros. **Copia cada valor con su botón de copiar**: el
+   panel los enseña recortados (`p=MIGfMA[…]wIDAQAB`) y transcribirlos a mano es la
+   forma más rápida de que la verificación falle sin saber por qué.
 
-Los tres son, con los nombres tal como los pide Namecheap (**sin el dominio**):
+### 1.2 Agregarlos en Namecheap
 
-| Tipo | Host | Valor | Prioridad |
-|---|---|---|---|
-| `MX Record` | `send` | el que enseñe Resend (algo como `feedback-smtp.us-east-1.amazonses.com`) | `10` |
-| `TXT Record` | `send` | `v=spf1 include:amazonses.com ~all` | — |
-| `TXT Record` | `resend._domainkey` | la llave larga que empieza con `p=` | — |
+**Domain List → Manage → Advanced DNS → HOST RECORDS → ADD NEW RECORD**, cuatro veces.
+El host va **sin el dominio** (`send`, no `send.comparalo.mx`) y el TTL en `Automatic`:
 
-> **Los tres cuelgan de `send.comparalo.mx`, no del dominio raíz.** Por eso el SPF que
-> ya tienes en la raíz (`v=spf1 include:spf.efwd.registrar-servers.com ~all`, el del
-> reenvío de correo de Namecheap) **no se toca ni se mezcla**. Nunca juntes los dos
-> `include` en un solo registro: un dominio no puede tener dos SPF y romperías el
-> correo que ya funciona.
-
-### 1.2 ⚠️ Lo único que puede romper algo: el MX
-
-Hoy `comparalo.mx` usa el **reenvío de correo de Namecheap**, que es lo que hace
-que funcione `contacto@comparalo.mx`. En Namecheap, para poder agregar el MX de
-Resend hay que cambiar **Mail Settings** de *Email Forwarding* a **Custom MX**, y
-ese cambio **borra los MX del reenvío**. Si no los vuelves a poner, dejas de
-recibir en `contacto@comparalo.mx`.
-
-Así que, en **Advanced DNS → Mail Settings → Custom MX**, agrega SEIS registros:
-los cinco del reenvío (los de hoy, para que nada se caiga) y el de Resend.
-
-| Host | Valor | Prioridad |
+| Tipo | Host | Valor |
 |---|---|---|
-| `@` | `eforward1.registrar-servers.com` | 10 |
-| `@` | `eforward2.registrar-servers.com` | 10 |
-| `@` | `eforward3.registrar-servers.com` | 10 |
-| `@` | `eforward4.registrar-servers.com` | 15 |
-| `@` | `eforward5.registrar-servers.com` | 20 |
-| `send` | el MX que dé Resend | 10 |
+| `TXT Record` | `resend._domainkey` | la llave larga que empieza con `p=` (DKIM) |
+| `CNAME Record` | `rsend` | el `rsend.…mta.net` que da Resend |
+| `CNAME Record` | `send` | el `send.…mta.net` que da Resend |
+| `TXT Record` | `_dmarc` | `v=DMARC1; p=none; rua=mailto:contacto@comparalo.mx;` |
 
-Antes de guardar, **toma una captura de la pantalla como está hoy**. Si algo sale
-mal, volver atrás es volver a poner lo de la foto.
+Al terminar, **Save all changes** (el botón verde; Namecheap no guarda solo).
 
-### 1.3 Los dos TXT
+Qué NO hacer:
 
-En **Advanced DNS → Host Records → Add New Record**:
+- **No tocar MAIL SETTINGS.** Nada de esto es correo entrante.
+- **No borrar los TXT que ya están en `@`**: el SPF del reenvío y el
+  `google-site-verification` (ese sostiene Search Console). Dale a **SHOW MORE** para
+  verlos; la lista sale recortada.
+- **No juntar el SPF de Resend con el de la raíz.** No hace falta: aquí el SPF viaja
+  por los CNAME. Un dominio no puede tener dos registros SPF, y mezclarlos rompería
+  el correo que ya funciona.
 
-- `TXT Record` · Host `send` · Value `v=spf1 include:amazonses.com ~all` · TTL Automatic
-- `TXT Record` · Host `resend._domainkey` · Value la llave `p=…` de Resend · TTL Automatic
+El DMARC lo marca Resend como recomendado, no obligatorio. Vale la pena: hoy no
+tienes ninguno y Gmail lo nota. `p=none` solo observa y reporta, no bloquea nada; el
+`rua=` es para que los reportes lleguen a algún lado (sin él no te enteras de nada).
+Cuando lleven unas semanas llegando bien, se sube a `p=quarantine`.
 
-**No borres** los TXT que ya están en `@` (el SPF del reenvío y el
-`google-site-verification`): no estorban y uno de ellos sostiene Search Console.
+### 1.3 Verificar
 
-### 1.4 DMARC (recomendado, cinco minutos)
+En Resend, **"I've already added the records"** → **Verify DNS Records**. Suele tardar
+minutos; Resend se da hasta 72 horas. Mientras no diga **Verified**, no sirve de nada
+seguir con el paso 2.
 
-No lo exige Resend, pero sin él Gmail te mira con más desconfianza. Agrega:
+Para comprobarlo desde la máquina:
 
-- `TXT Record` · Host `_dmarc` · Value `v=DMARC1; p=none; rua=mailto:contacto@comparalo.mx;`
+```
+nslookup -type=TXT resend._domainkey.comparalo.mx
+nslookup -type=CNAME send.comparalo.mx
+```
 
-`p=none` solo observa y reporta, no bloquea nada. Cuando lleven unas semanas
-llegando bien, se sube a `p=quarantine`.
-
-### 1.5 Verificar
-
-En Resend, **Verify DNS Records**. Suele tardar minutos; Resend se da hasta 72
-horas. Mientras no diga **Verified**, no sirve de nada seguir con el paso 2.
-
-Cuando verifique, el remitente queda como `comparalo.mx <alertas@comparalo.mx>`.
-No hace falta crear ese buzón: es una dirección de salida. Si alguien contesta,
-cae en el reenvío de Namecheap, que es justo por lo que lo cuidamos arriba.
+Ya verificado, el remitente queda como `comparalo.mx <alertas@comparalo.mx>`. No hace
+falta crear ese buzón: es una dirección de salida. Si alguien responde, cae en el
+reenvío de Namecheap, que sigue intacto.
 
 ## 2. Supabase: tablas y función
 
