@@ -787,6 +787,7 @@ function kpi(o){
 function pintarDashboard(){
   var t=D.totales;
   var pl=D.preciosLink||null;
+  var av=D.alertas||null;
   el('kpis').innerHTML=[
     (pl?kpi({lab:'Precios por link',val:fmt(pl.cambiaron),
       fine:(pl.frenado?'⛔ la corrida se frenó':fmt(pl.revisados)+' revisados · '+fmt(pl.bajaron)+' bajaron')+' · '+esc(fecha(pl.fecha)),
@@ -796,7 +797,10 @@ function pintarDashboard(){
     kpi({lab:'Con problema en ML',val:fmt(t.problemas),fine:'link roto, catálogo caído o publicación pausada',tono:'bad',view:'verificador'}),
     kpi({lab:'Sin ID de catálogo',val:fmt(t.sinMlId),fine:fmt(t.sinMlIdConLink)+' ya tienen link de ML',tono:'warn',view:'ids'}),
     kpi({lab:'Nunca revisados',val:fmt(t.nuncaRevisado),fine:'no han pasado por la revisión de disponibilidad',view:'verificador'}),
-    kpi({lab:'Con bajada de precio',val:fmt(t.bajadas),fine:'lo que hoy puede salir en /ofertas/',tono:'ok'})
+    kpi({lab:'Con bajada de precio',val:fmt(t.bajadas),fine:'lo que hoy puede salir en /ofertas/',tono:'ok'}),
+    (av?kpi({lab:'Avisos de precio',val:fmt(av.activos||0),
+      fine:(av.conectado?fmt(av.siguiendo||0)+' productos seguidos'+((av.pendientes||0)?' · '+fmt(av.pendientes)+' sin confirmar':'')+((av.avisos||0)?' · '+fmt(av.avisos)+' avisos la última corrida':''):'sin conectar'),
+      tono:(av.conectado?((av.fallos||0)?'bad':'ok'):'warn')}):'')
   ].join('');
   el('kpis').onclick=function(e){var b=e.target.closest('[data-view]');if(b)ir(b.getAttribute('data-view'))};
 
@@ -810,6 +814,20 @@ function pintarDashboard(){
   if(D.necesitanEspecs>0){
     al.push({t:'warn',b:fmt(D.necesitanEspecs)+' alta(s) esperando sus características',
       p:'Las pegaste en el gestor con su ID de catálogo y su enlace, pero todavía no han pasado por <code>especs-por-id.mjs</code>, que es quien les pone características e imagen desde la API.',v:'productos'});
+  }
+  // Avisos de precio. Lo unico que de verdad hay que mirar aqui: si la corrida no pudo
+  // hablar con la Edge Function nadie recibio nada, y un correo que falla en Resend es una
+  // persona que dejo su correo y no esta recibiendo lo que le prometimos.
+  if(av){
+    if(!av.conectado){
+      al.push({t:'warn',b:'Los avisos de precio no estan conectados',
+        p:'La corrida de precios no pudo hablar con la Edge Function de alertas, asi que nadie recibio aviso. Falta el secret <code>ALERTAS_CRON_SECRET</code>, con el MISMO valor en el repo (Settings → Secrets → Actions) y en la Edge Function de Supabase.'});
+    }else{
+      if((av.fallos||0)>0)al.push({t:'bad',b:fmt(av.fallos)+' correo(s) de aviso no salieron',
+        p:'Quedaron anotados en <code>alertas_envios</code> con su error. Casi siempre es Resend: revisa la llave y el dominio verificado.'});
+      if((av.pendientes||0)>=3)al.push({t:'warn',b:fmt(av.pendientes)+' personas no han confirmado su correo',
+        p:'Hasta que hagan clic en el correo de confirmacion no reciben ni un aviso. Lo no confirmado se borra solo a los 30 dias.'});
+    }
   }
   var sinT=D.colas.sinTienda.length;
   if(sinT)al.push({t:'bad',b:sinT+' productos activos sin ninguna tienda',p:'Sin link de ML ni de Amazon la tarjeta queda sin precio ni botón. <code>sync-pausas.js</code> los quita de la página.',v:'productos'});

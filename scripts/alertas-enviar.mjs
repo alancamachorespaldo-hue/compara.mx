@@ -1,0 +1,164 @@
+#!/usr/bin/env node
+/**
+ * alertas-enviar.mjs — manda los avisos de "bajó de precio" (alertas, fase 2).
+ *
+ * Corre al final de precios-por-link.yml, cuando bajadas.json ya está al día.
+ *
+ * POR QUÉ ESTE REPARTO: el repo NO tiene la service_role de Supabase ni la
+ * llave de Resend, y no las va a tener. Las credenciales viven en un solo
+ * sitio —dentro de la Edge Function— y este script solo toca el timbre con una
+ * clave compartida (ALERTAS_CRON_SECRET). Si el repo se filtrara, la lista de
+ * correos seguiría fuera de alcance.
+ *
+ * Y AL REVÉS TAMBIÉN: aquí nunca entra un correo. La función contesta en
+ * `seguidos` qué productos tiene alguien siguiendo, sin decir quién; este
+ * script cruza eso con las bajadas del día y devuelve solo esos productos, ya
+ * con su histórico. El repo es el sitio: un correo en un JSON del repo se
+ * publicaría en comparalo.mx.
+ *
+ * Uso:
+ *   node scripts/alertas-enviar.mjs            # en seco: dice a cuántos escribiría
+ *   node scripts/alertas-enviar.mjs --aplicar  # manda de verdad
+ *
+ * Variables: ALERTAS_CRON_SECRET (obligatoria), ALERTAS_FN_URL (opcional).
+ */
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const require = createRequire(import.meta.url);
+const AQUI = dirname(fileURLToPath(import.meta.url));
+const RAIZ = join(AQUI, '..');
+
+const FN = process.env.ALERTAS_FN_URL || 'https://rrmojaeophhprkhrgevl.supabase.co/functions/v1/alertas';
+const CLAVE = process.env.ALERTAS_CRON_SECRET || '';
+const APLICAR = process.argv.includes('--aplicar');
+const DIAS = 30;
+
+const p = (...x) => join(RAIZ, ...x);
+const leer = (ruta) => (existsSync(ruta) ? JSON.parse(readFileSync(ruta, 'utf8')) : null);
+
+async function api(accion, extra = {}) {
+  const r = await fetch(FN, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ accion, clave: CLAVE, ...extra }),
+  });
+  const txt = await r.text();
+  let j = null;
+  try { j = JSON.parse(txt); } catch { /* respuesta no-JSON: se reporta abajo */ }
+  if (!r.ok || !j || !j.ok) throw new Error(`${accion}: HTTP ${r.status} ${txt.slice(0, 200)}`);
+  return j;
+}
+
+/** Expande la serie comprimida (tramos + puntos de cambio) a días con precio.
+    Un día fuera de los tramos es un hueco real —pausado, sin stock— y NO se
+    interpola: la gráfica del correo debe poder tener agujeros. */
+function expandir(serie, fechas) {
+  const out = [];
+  const tramos = serie.r || [], puntos = serie.p || [];
+  let i = 0, precio = null;
+  for (const f of fechas) {
+    while (i < puntos.length && puntos[i][0] <= f) precio = puntos[i++][1];
+    if (precio != null && tramos.some(([a, b]) => f >= a && f <= b)) out.push({ f, p: precio });
+  }
+  return out;
+}
+
+function main() {
+  if (!CLAVE) {
+    console.log('⚠ Falta ALERTAS_CRON_SECRET: no se manda nada.');
+    console.log('  Ponla como secret del repo y como secret de la Edge Function (el MISMO valor).');
+    process.exit(0);                  // no tumba el pipeline de precios
+  }
+
+  const bajadas = leer(p('assets', 'data', 'bajadas.json'));
+  if (!bajadas || !bajadas.categorias) { console.log('⚠ No está bajadas.json; nada que avisar.'); process.exit(0); }
+
+  const hist = leer(p('scripts', 'historico-precios.json')) || { fechas: [], series: {} };
+  const fechas = (hist.fechas || []).slice(-DIAS);
+
+  // Mapa página → claves de bajadas. El cruce por URL es el fiable: la clave con
+  // la que el sitio guarda un favorito (favKey) NO siempre es la de categorias.js
+  // —magnesio se guarda como `suplementos_magnesio`—, y la url de la página sí
+  // viaja con cada alerta desde el principio.
+  const { entradas } = require(p('scripts', 'categorias.js'));
+  const porPagina = new Map();
+  for (const [clave, info] of entradas()) {
+    if (!bajadas.categorias[clave]) continue;
+    const url = '/' + String(info.file || '').replace(/index\.html$/, '');
+    if (!porPagina.has(url)) porPagina.set(url, []);
+    porPagina.get(url).push(clave);
+  }
+
+  const norm = (u) => {
+    let s = String(u || '').trim();
+    s = s.replace(/^https?:\/\/[^/]+/i, '').replace(/[?#].*$/, '');
+    if (!s.startsWith('/')) s = '/' + s;
+    if (!s.endsWith('/')) s += '/';
+    return s;
+  };
+
+  const indice = new Map();           // "clave|id" → bajada
+  for (const [clave, lista] of Object.entries(bajadas.categorias)) {
+    for (const b of lista || []) indice.set(clave + '|' + String(b.id), { ...b, _cat: clave });
+  }
+
+  return (async () => {
+    const seg = await api('seguidos');
+    const productos = seg.productos || [];
+    if (!productos.length) {
+      console.log('Nadie sigue ningún producto todavía: no hay a quién escribirle.');
+      reporte({ seguidos: 0, conBajada: 0 });
+      return;
+    }
+
+    const bajas = [];
+    const sinCruce = [];
+    for (const s of productos) {
+      const id = String(s.id);
+      const candidatas = [s.categoria, ...(porPagina.get(norm(s.url)) || [])];
+      let b = null;
+      for (const c of candidatas) { b = indice.get(c + '|' + id); if (b) break; }
+      if (!b) { sinCruce.push(s.categoria + '|' + id); continue; }
+      const serie = hist.series ? hist.series[b._cat + '|' + id] : null;
+      bajas.push({
+        categoria: s.categoria, id,
+        nombre: b.nombre || '', url: s.url || '',
+        antes: b.antes, ahora: b.ahora, pct: b.pct,
+        serie: serie ? expandir(serie, fechas) : [],
+      });
+    }
+
+    console.log(`Siguiendo: ${productos.length} productos · bajaron hoy: ${bajas.length}`);
+    if (sinCruce.length) console.log(`  (${sinCruce.length} seguidos sin bajada hoy)`);
+
+    const r = await api('enviar', { bajas, aplicar: APLICAR });
+    if (!APLICAR) {
+      console.log(`EN SECO: se escribiría a ${r.personas || 0} persona(s), ${r.avisos || 0} aviso(s).`);
+      console.log('  Con --aplicar se mandan de verdad.');
+    } else {
+      console.log(`✓ Correos mandados: ${r.mandados || 0} · fallos: ${r.fallos || 0} · personas: ${r.personas || 0}`);
+    }
+
+    reporte({ seguidos: productos.length, conBajada: bajas.length, envio: r });
+  })();
+}
+
+/** El reporte que lee el Centro. Cifras, nunca correos: este JSON se commitea
+    y el repo es el sitio. */
+async function reporte(extra) {
+  let res = null;
+  try { res = await api('resumen'); } catch (e) { console.log('  (sin resumen: ' + e.message + ')'); }
+  const salida = {
+    generado: new Date().toISOString(),
+    aplicado: APLICAR,
+    ...extra,
+    ...(res ? { suscriptores: res.suscriptores, productos: res.productos, porCategoria: res.porCategoria, envios: res.envios } : {}),
+  };
+  writeFileSync(p('scripts', 'alertas-report.json'), JSON.stringify(salida, null, 2) + '\n');
+  console.log('  → scripts/alertas-report.json');
+}
+
+await main();

@@ -159,6 +159,18 @@ jobs:
       - name: Poner la fecha de verificación de precios en las páginas
         run: node scripts/sync-verificado.mjs --aplicar
 
+      # Los avisos de precio. Va DESPUES de generar-bajadas.js (de ahi salen las bajadas) y
+      # ANTES de generar-centro.js, que es quien lleva las cifras al Centro de Control.
+      # El repo no tiene la service_role de Supabase ni la llave de Resend: este paso solo
+      # toca el timbre de la Edge Function con una clave compartida, y los correos de las
+      # personas nunca salen de Supabase. Sin la clave no manda nada y termina bien, para no
+      # tumbar la corrida de precios por una pieza que todavia no este conectada.
+      - name: Avisar por correo a quien sigue un producto que bajo
+        continue-on-error: true
+        env:
+          ALERTAS_CRON_SECRET: ${{ secrets.ALERTAS_CRON_SECRET }}
+        run: node scripts/alertas-enviar.mjs --aplicar
+
       - name: Resumir todo para el Centro de Control
         run: node scripts/generar-centro.js
 
@@ -210,6 +222,7 @@ jobs:
           # -u y no -A: nunca confirma archivos sueltos sin versionar, y antes de llegar aquí ya
           # corrieron check-site.js y validar-datos.js.
           git add -u
+          git add scripts/alertas-report.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios."
             exit 0

@@ -992,10 +992,42 @@ La pareja que identifica un producto en la base de alertas es **(favKey, favId)*
 que la página escribe los guardados, y no la del histórico —ahí el id puede ser el de una variante—.
 `cmx-list.js` la pasa en el `ctx`.
 
-**Falta la fase 2**: el envío diario desde `precios-por-link.yml` cruzando `bajadas.json` con los
-suscriptores, la plantilla del aviso y la sección del Centro. Al escribirla, validar cada `favKey`
-contra `scripts/categorias.js`: casi siempre coinciden, pero no está garantizado en las 32, y una
-clave que no case es una alerta que nunca se manda y de la que nadie se entera.
+### El envío diario (fase 2, dic-2026)
+
+El paso **«Avisar por correo a quien sigue un producto que bajó»** de `precios-por-link.yml` corre
+`scripts/alertas-enviar.mjs --aplicar` después de `generar-bajadas.js` y antes de
+`generar-centro.js`. **El reparto es el mismo que en redes: el repo decide, el servidor ejecuta.**
+El repo no tiene la `service_role` de Supabase ni la llave de Resend —un secret en Actions no se
+puede leer, pero un JSON del repo se publica en comparalo.mx—, así que el script solo **toca el
+timbre** de la Edge Function con una clave compartida (`ALERTAS_CRON_SECRET`, el MISMO valor como
+secret del repo y como secret de la Edge Function). **Aquí nunca entra un correo:** la función
+devuelve `{categoria, id, url, personas, avisado}` y los correos no salen de Supabase.
+
+- `seguidos` (en la función) lista lo que alguien sigue, con `alertas_suscriptores!inner` filtrado a
+  `estado=activo`: un alta sin confirmar no cuenta para nada.
+- El script cruza eso con `bajadas.json` **por la URL guardada**, no por la clave de categoría. Es a
+  propósito: la pareja `(favKey, favId)` con la que la página escribe los guardados **no siempre es
+  la clave de `categorias.js`** —una alerta de magnesio llega como `suplementos_magnesio` y
+  `bajadas.json` la llama `magnesio`—, así que cruzar por clave perdería avisos en silencio. Se
+  prueban la `favKey` y todas las claves cuyo `file` apunte a esa misma página.
+- La serie de 30 días sale de `historico-precios.json` con el mismo `expandir()` de siempre: tramos
+  (`r`) más puntos de cambio (`p`), y **los huecos no se interpolan** (un día sin registro es un día
+  pausado o sin stock, no un precio).
+- `enviar` arma y manda el correo. Candados, todos dentro de la función: no se repite el aviso del
+  **mismo precio** (`ultimo_aviso_precio`), **uno cada 48 h** por persona agrupando sus productos
+  (`HORAS_ENTRE_ENVIOS`), tope de **8 fichas** por correo ordenadas por % de bajada (`TOPE_FICHAS`),
+  y `ultimo_aviso_precio` se escribe **solo** en las fichas que de verdad viajaron en ese correo —si
+  se marcaran todas, las que no entraron por el tope no volverían a avisarse nunca.
+- **La gráfica va en barras HTML**, no en SVG: Gmail borra el SVG en línea y no ejecuta JS. Solo las
+  **3 primeras** fichas la llevan (`CON_GRAFICA`); el resto va en lista, porque 8 gráficas hacen un
+  correo que ningún cliente pinta igual. Una serie de menos de 7 días no dibuja nada, y un precio
+  plano sale como barras a media altura en vez de todas pegadas al borde.
+- Sin la clave el script **no manda nada y termina bien** (`exit 0` + `continue-on-error`): una
+  pieza por conectar no puede tumbar la corrida de precios del sitio entero.
+- `resumen` devuelve solo cuentas → `scripts/alertas-report.json` (que se commitea, así que **no
+  lleva ni un correo**) → `generar-centro.js` lo pone en `alertas` de `datos.json` → el Centro lo
+  enseña como el KPI **«Avisos de precio»** y avisa si la corrida no pudo hablar con la función
+  (nadie recibió nada), si Resend rechazó algún correo o si hay 3 o más altas sin confirmar.
 
 ## Validación
 

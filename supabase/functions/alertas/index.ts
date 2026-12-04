@@ -10,11 +10,17 @@
  *   confirmar  { t }                      → activa la suscripción
  *   estado     { t }                      → qué sigue esa persona (para /alertas/baja/)
  *   baja       { t, producto?, motivo? }  → baja total, o de un producto ("comprado")
+ *   quitar     { email, producto }        → quitar un aviso desde la propia página
+ *   seguidos   { clave }                  → qué productos sigue alguien (sin correos)
+ *   enviar     { clave, bajas[], aplicar }→ manda los avisos de bajada
+ *   resumen    { clave }                  → cifras para el Centro (sin correos)
  *
  * Secretos que necesita (Supabase → Edge Functions → Secrets):
  *   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY   (los pone Supabase solo)
  *   RESEND_API_KEY                            (de resend.com)
  *   ALERTAS_REMITENTE                         p.ej. "comparalo.mx <alertas@comparalo.mx>"
+ *   ALERTAS_CRON_SECRET                       el mismo valor que el secret de GitHub,
+ *                                             para que solo el workflow pueda enviar
  *
  * Desplegar:  supabase functions deploy alertas --project-ref <ref>
  */
@@ -184,6 +190,263 @@ async function mandar(para: string, asunto: string, html: string, texto: string,
   return d.id as string;
 }
 
+
+/* ── Correo de bajada de precio (fase 2) ──────────────────────────────────
+   La gráfica va en BARRAS HTML, no en SVG: Gmail borra el SVG en línea y no
+   ejecuta JS, así que lo único que sobrevive en todos los clientes es una
+   tabla con celdas de color. `valign="bottom"` es lo que las apoya en el
+   suelo; sin eso Outlook las centra y la gráfica se lee al revés. */
+
+const ALTO_BARRA = 92;          // px de la caja de la gráfica
+const CON_GRAFICA = 3;          // cuántos productos la llevan; el resto, lista
+
+function barras(serie: { f: string; p: number }[]) {
+  const pts = (serie || []).filter((d) => d && typeof d.p === 'number').slice(-30);
+  if (pts.length < 7) return '';          // con menos días la gráfica engaña más que informa
+  const vals = pts.map((d) => d.p);
+  const min = Math.min(...vals), max = Math.max(...vals);
+  const rango = max - min;
+  const ancho = Math.max(4, Math.floor(300 / pts.length) - 2);
+
+  const celdas = pts.map((d, i) => {
+    // Con precio plano el rango es 0: se pinta media barra, que es lo honesto
+    // (ni suelo ni techo), en vez de dividir entre cero.
+    const alto = rango > 0 ? Math.round(14 + ((d.p - min) / rango) * (ALTO_BARRA - 14)) : Math.round(ALTO_BARRA * 0.55);
+    const hoy = i === pts.length - 1;
+    const color = hoy ? '#00843D' : '#BFD9CC';
+    return `<td valign="bottom" style="padding:0 1px"><div style="width:${ancho}px;height:${alto}px;background:${color};border-radius:2px 2px 0 0;font-size:0;line-height:0">&nbsp;</div></td>`;
+  }).join('');
+
+  const desde = pts[0].f, hasta = pts[pts.length - 1].f;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 6px"><tr>${celdas}</tr></table>`
+    + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>`
+    + `<td style="font:12px ${FUENTE};color:#8a9a95">${esc(diaCorto(desde))}</td>`
+    + `<td align="right" style="font:12px ${FUENTE};color:#8a9a95">${esc(diaCorto(hasta))} · mín ${esc(pesos(min))} · máx ${esc(pesos(max))}</td>`
+    + `</tr></table>`;
+}
+
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+function diaCorto(iso: string) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  return m ? `${Number(m[3])} ${MESES[Number(m[2]) - 1]}` : String(iso || '');
+}
+
+/** La UTM va en la página de comparalo.mx, NUNCA en el enlace de afiliado:
+    un meli.la con parámetros se rompe y el clic se pierde. Además, Amazon
+    Associates prohíbe enlaces de afiliado en correo. */
+function conUtm(url: string) {
+  const u = String(url || '/');
+  const limpia = /^https?:\/\//i.test(u) ? u : SITIO + (u.startsWith('/') ? u : '/' + u);
+  if (!limpia.startsWith(SITIO)) return SITIO;
+  return limpia + (limpia.includes('?') ? '&' : '?') + 'utm_source=correo&utm_medium=alerta&utm_campaign=bajada';
+}
+
+type Baja = {
+  categoria: string; id: string; nombre: string; url: string;
+  antes: number; ahora: number; pct: number;
+  serie?: { f: string; p: number }[];
+};
+
+function plantillaBajada(token: string, bajas: Baja[]) {
+  const n = bajas.length;
+  const mejor = bajas[0];
+  const asunto = n === 1
+    ? `Bajó ${mejor.pct}%: ${(mejor.nombre || 'tu producto').slice(0, 60)}`
+    : `${n} de tus productos bajaron de precio`;
+
+  const ficha = (b: Baja, conGrafica: boolean) => {
+    const ahorro = Math.max(0, Math.round((b.antes || 0) - (b.ahora || 0)));
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;border:1px solid #e3e9e7;border-radius:12px">
+<tr><td style="padding:16px 18px 18px">
+<p style="margin:0 0 4px;font:700 16px/1.35 ${FUENTE};color:#102a24">${esc(b.nombre || 'Producto')}</p>
+<p style="margin:0 0 2px;font:${FUENTE};font-size:15px;color:#33443f">
+<b style="font-size:22px;color:#006847">${esc(pesos(b.ahora))}</b>
+<span style="color:#8a9a95;text-decoration:line-through;margin-left:8px">${esc(pesos(b.antes))}</span></p>
+<p style="margin:0;font:13.5px ${FUENTE};color:#00843D;font-weight:700">&#8595; ${b.pct}% · ahorras ${esc(pesos(ahorro))}</p>
+${conGrafica ? barras(b.serie || []) : ''}
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 0"><tr><td style="background:#006847;border-radius:9px">
+<a href="${conUtm(b.url)}" style="display:inline-block;padding:11px 20px;font:700 15px ${FUENTE};color:#fff;text-decoration:none">Ver el precio de hoy</a>
+</td></tr></table>
+</td></tr></table>`;
+  };
+
+  const fichas = bajas.map((b, i) => ficha(b, i < CON_GRAFICA)).join('');
+
+  const html = `<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(asunto)}</title></head>
+<body style="margin:0;background:#f4f7f6;padding:24px 12px">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(mejor.nombre || '')} ahora en ${esc(pesos(mejor.ahora))}.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e3e9e7">
+${cabecera()}
+<tr><td style="padding:24px 24px 6px">
+<h1 style="margin:0 0 10px;font:800 22px/1.3 ${FUENTE};letter-spacing:-.5px;color:#102a24">${n === 1 ? 'Bajó de precio' : `Bajaron ${n} de tus productos`}</h1>
+<p style="margin:0 0 20px;font:16px/1.55 ${FUENTE};color:#33443f">
+Esto es lo que cambió en Mercado Libre desde la última vez que te escribimos. El precio lo vimos hoy; en Mercado Libre puede cambiar en cualquier momento.</p>
+${fichas}
+<p style="margin:0 0 4px;font:13px/1.55 ${FUENTE};color:#6b7c77">
+¿Ya lo compraste? Dínoslo y dejamos de escribirte de ese producto:
+<a href="${SITIO}/alertas/baja/?t=${encodeURIComponent(token)}" style="color:#006847">administrar mis avisos</a>.</p>
+</td></tr>
+${pie(token)}
+</table></body></html>`;
+
+  const texto = (n === 1 ? 'Bajó de precio' : `Bajaron ${n} de tus productos`) + '\n\n'
+    + bajas.map((b) => `- ${b.nombre || 'Producto'}: ${pesos(b.ahora)} (antes ${pesos(b.antes)}, -${b.pct}%)\n  ${conUtm(b.url)}`).join('\n')
+    + `\n\nAdministrar o darte de baja: ${SITIO}/alertas/baja/?t=${token}`;
+
+  return { html, texto, asunto };
+}
+
+/* ── El envío: lo dispara el workflow, no el navegador ────────────────────
+   Dos acciones, las dos con la clave compartida ALERTAS_CRON_SECRET. El repo
+   NO lleva la service_role ni la llave de Resend: las credenciales viven en un
+   solo sitio, aquí dentro, y GitHub Actions solo sabe tocar el timbre.
+
+   `seguidos` devuelve qué productos tiene alguien siguiendo (sin un solo
+   correo: el repo es público y un correo en un JSON del repo es una fuga).
+   El workflow cruza eso con bajadas.json y devuelve en `enviar` solo los que
+   de verdad bajaron, ya con su histórico. */
+
+const CRON = Deno.env.get('ALERTAS_CRON_SECRET') || '';
+const HORAS_ENTRE_ENVIOS = 48;
+const TOPE_FICHAS = 8;          // por correo; el resto se ve en el sitio
+
+function claveOk(c: unknown) {
+  // Comparación de largo constante, por costumbre: un secreto corto comparado
+  // con === se puede adivinar carácter a carácter midiendo el tiempo.
+  const a = String(c || ''), b = CRON;
+  if (!b || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+async function seguidos() {
+  const filas = await db('alertas_productos?estado=eq.activo&select=categoria,producto_id,url,ultimo_aviso_precio,suscriptor_id,alertas_suscriptores!inner(estado)&alertas_suscriptores.estado=eq.activo');
+  const vistos = new Map<string, { categoria: string; id: string; url: string; personas: number; avisado: number | null }>();
+  for (const f of (filas || []) as Record<string, unknown>[]) {
+    const k = String(f.categoria) + '|' + String(f.producto_id);
+    const y = vistos.get(k);
+    const precio = f.ultimo_aviso_precio == null ? null : Number(f.ultimo_aviso_precio);
+    if (y) {
+      y.personas++;
+      // Se queda el aviso MÁS ALTO: si a alguien no se le ha avisado nunca
+      // (null), ese producto entra aunque a otro ya se le avisara.
+      if (precio == null || (y.avisado != null && precio > y.avisado)) y.avisado = precio;
+    } else {
+      vistos.set(k, { categoria: String(f.categoria), id: String(f.producto_id), url: String(f.url || ''), personas: 1, avisado: precio });
+    }
+  }
+  return { ok: true, productos: [...vistos.values()], total: vistos.size };
+}
+
+async function enviar(bajas: Baja[], seco: boolean) {
+  const porClave = new Map<string, Baja>();
+  for (const b of bajas || []) {
+    if (!b || !b.categoria || !b.id || typeof b.ahora !== 'number') continue;
+    porClave.set(String(b.categoria) + '|' + String(b.id), b);
+  }
+  if (!porClave.size) return { ok: true, avisos: 0, personas: 0, motivo: 'sin bajadas' };
+
+  const filas = await db('alertas_productos?estado=eq.activo&select=id,suscriptor_id,categoria,producto_id,nombre,url,ultimo_aviso_precio,alertas_suscriptores!inner(id,email,estado,ultimo_envio)&alertas_suscriptores.estado=eq.activo') as Record<string, unknown>[];
+
+  const ahora = Date.now();
+  const porPersona = new Map<string, { email: string; ultimo: number; filas: Record<string, unknown>[]; bajas: Baja[] }>();
+
+  for (const f of filas || []) {
+    const b = porClave.get(String(f.categoria) + '|' + String(f.producto_id));
+    if (!b) continue;
+    // Ya se avisó por este precio (o por uno más bajo): no se repite el aviso.
+    const ya = f.ultimo_aviso_precio == null ? null : Number(f.ultimo_aviso_precio);
+    if (ya != null && b.ahora >= ya) continue;
+
+    const s = f.alertas_suscriptores as Record<string, unknown>;
+    const sid = String(s.id);
+    const ultimo = s.ultimo_envio ? Date.parse(String(s.ultimo_envio)) : 0;
+    if (ahora - ultimo < HORAS_ENTRE_ENVIOS * 3600e3) continue;   // tope de uno cada 48 h
+
+    const p = porPersona.get(sid) || { email: String(s.email), ultimo, filas: [], bajas: [] };
+    p.filas.push(f);
+    // El nombre que vio la persona manda sobre el de hoy: es el que reconoce.
+    p.bajas.push({ ...b, nombre: String(f.nombre || b.nombre || ''), url: String(f.url || b.url || '') });
+    porPersona.set(sid, p);
+  }
+
+  if (seco) {
+    return {
+      ok: true, seco: true,
+      personas: porPersona.size,
+      avisos: [...porPersona.values()].reduce((n, p) => n + p.bajas.length, 0),
+    };
+  }
+
+  let mandados = 0, fallos = 0;
+  for (const [sid, p] of porPersona) {
+    // El token no viaja en la consulta de arriba a propósito: se pide solo
+    // para quien de verdad va a recibir correo.
+    const sus = await db('alertas_suscriptores?id=eq.' + sid + '&select=token,envios') as Record<string, unknown>[];
+    const token = sus && sus[0] ? String(sus[0].token) : '';
+    if (!token) { fallos++; continue; }
+    const llevaba = sus[0] && typeof sus[0].envios === 'number' ? (sus[0].envios as number) : 0;
+
+    p.bajas.sort((a, b) => (b.pct || 0) - (a.pct || 0));
+    const lista = p.bajas.slice(0, TOPE_FICHAS);
+    const t = plantillaBajada(token, lista);
+
+    let envioId = '', err = '';
+    try { envioId = await mandar(p.email, t.asunto, t.html, t.texto, token); mandados++; }
+    catch (e) { err = String(e).slice(0, 300); fallos++; }
+
+    await db('alertas_envios', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ suscriptor_id: sid, tipo: 'bajada', asunto: t.asunto, productos: lista.length, proveedor_id: envioId || null, error: err || null }),
+    });
+    if (err) continue;
+
+    const iso = new Date().toISOString();
+    await db('alertas_suscriptores?id=eq.' + sid, {
+      method: 'PATCH', headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ ultimo_envio: iso, envios: llevaba + 1 }),
+    });
+    // El precio avisado se marca SOLO en los productos que fueron en el correo:
+    // si se marcaran todos, los que no cupieron no volverían a avisar nunca.
+    for (const b of lista) {
+      const f = p.filas.find((x) => String(x.categoria) === b.categoria && String(x.producto_id) === b.id);
+      if (!f) continue;
+      await db('alertas_productos?id=eq.' + String(f.id), {
+        method: 'PATCH', headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ ultimo_aviso_precio: b.ahora, ultimo_aviso: iso }),
+      });
+    }
+  }
+  return { ok: true, personas: porPersona.size, mandados, fallos };
+}
+
+/** Cifras para el Centro. Ni un correo: solo cuántos. */
+async function resumen() {
+  const sus = await db('alertas_suscriptores?select=estado') as Record<string, unknown>[];
+  const prod = await db('alertas_productos?select=estado,categoria') as Record<string, unknown>[];
+  const env = await db('alertas_envios?select=tipo,error,creado&order=creado.desc&limit=200') as Record<string, unknown>[];
+  const cuenta = (xs: Record<string, unknown>[], k: string) => {
+    const o: Record<string, number> = {};
+    for (const x of xs || []) o[String(x[k] ?? '?')] = (o[String(x[k] ?? '?')] || 0) + 1;
+    return o;
+  };
+  const porCat = cuenta((prod || []).filter((p) => p.estado === 'activo'), 'categoria');
+  return {
+    ok: true,
+    suscriptores: cuenta(sus, 'estado'),
+    productos: cuenta(prod, 'estado'),
+    porCategoria: porCat,
+    envios: {
+      total: (env || []).length,
+      conError: (env || []).filter((e) => e.error).length,
+      ultimo: env && env[0] ? String(env[0].creado) : null,
+      porTipo: cuenta(env, 'tipo'),
+    },
+  };
+}
 /* ── Acciones ────────────────────────────────────────────────────────────── */
 
 /**
@@ -401,6 +664,10 @@ Deno.serve(async (req) => {
       case 'estado':    return json(await estado(t), 200, origen);
       case 'baja':      return json(await baja(t, (b.producto as Record<string, unknown>) || null, limpio(b.motivo, 20)), 200, origen);
       case 'quitar':    return json(await quitar(limpio(b.email, 160), (b.producto as Record<string, unknown>) || null, limpio(b.motivo, 20)), 200, origen);
+      /* Las tres de abajo las llama el workflow de precios, no el navegador. */
+      case 'seguidos':  return claveOk(b.clave) ? json(await seguidos(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
+      case 'enviar':    return claveOk(b.clave) ? json(await enviar((b.bajas as Baja[]) || [], !b.aplicar), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
+      case 'resumen':   return claveOk(b.clave) ? json(await resumen(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       default:          return json({ ok: false, error: 'accion' }, 400, origen);
     }
   } catch (e) {

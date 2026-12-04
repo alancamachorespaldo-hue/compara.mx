@@ -28,6 +28,7 @@ const leer = (p, def = null) => {
 const base = leer('scripts/merged-admin.json', {});
 const disp = leer('scripts/disponibilidad-report.json', {});
 const sug = leer('scripts/ml-sugerencias.json', {});
+const alertasRep = leer('scripts/alertas-report.json', null);
 const linkRep = leer('scripts/precios-link-report.json', {});
 const especsRep = leer('scripts/especs-report.json', {});
 const redesRep = leer('scripts/redes-report.json', null);
@@ -363,6 +364,45 @@ const salida = {
   // esté cerrada). Lo importante aquí no es solo cuántos precios cambiaron, sino si la corrida
   // se frenó o lleva días sin ejecutarse: si nadie avisa, el sitio enseña precios viejos con
   // toda naturalidad, que es exactamente lo que pasó entre el 23 y el 24 de noviembre.
+  // Avisos de precio por correo. Aqui NO hay ni un correo: `scripts/alertas-report.json`
+  // trae solo cifras, porque este JSON se publica al lado del Centro y el repo es el sitio.
+  // Lo que importa ver: cuanta gente confirmo (un `pendiente` que no confirma no recibe
+  // nada), cuantos avisos salieron en la ultima corrida y si la corrida pudo hablar con la
+  // Edge Function; sin la clave compartida no manda nada y lo dice sin fallar.
+  alertas: (() => {
+    const r = alertasRep;
+    if (!r) return { conectado: false, nota: 'Todavia no ha corrido el envio: falta ALERTAS_CRON_SECRET en el repo y en la Edge Function.' };
+    const s = r.suscriptores || {};
+    const pr = r.productos || {};
+    const e = r.envio || {};
+    return {
+      conectado: !!r.suscriptores,
+      generado: r.generado || null,
+      dias: dias(r.generado),
+      aplicado: r.aplicado === true,
+      activos: s.activo || 0,
+      pendientes: s.pendiente || 0,
+      bajas: s.baja || 0,
+      siguiendo: pr.activo || 0,
+      comprados: pr.comprado || 0,
+      porCategoria: r.porCategoria || {},
+      // De la ultima corrida: cuantos productos seguidos bajaron y a cuantas personas se
+      // escribio. `conBajada` por encima de `avisos` es lo normal: el tope de 48 h por
+      // persona agrupa, y no se repite el aviso del mismo precio.
+      seguidosRevisados: r.seguidos ?? null,
+      conBajada: r.conBajada ?? null,
+      personas: e.personas ?? 0,
+      avisos: e.avisos ?? 0,
+      mandados: e.mandados ?? 0,
+      fallos: e.fallos ?? 0,
+      enviosTotal: r.envios?.total ?? null,
+      enviosConError: r.envios?.conError ?? null,
+      ultimoEnvio: r.envios?.ultimo || null,
+      alerta: !r.suscriptores
+        ? 'La corrida de precios no pudo hablar con la Edge Function de alertas: nadie recibio aviso.'
+        : ((e.fallos || 0) > 0 ? e.fallos + ' correo(s) no salieron; revisa Resend.' : null),
+    };
+  })(),
   preciosLink: (() => {
     const t = linkRep?.totales;
     if (!t) return null;
