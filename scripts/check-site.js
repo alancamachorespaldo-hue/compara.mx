@@ -131,6 +131,23 @@ for (const abs of walk(ROOT)) {
     if (mal.length) err(file, mal.join('; '));
   }
 
+  // Canónica autoreferencial y un solo <h1> en toda página indexable. Mismo alcance
+  // que el sitemap y los metadatos. La canónica a la URL limpia propia evita el
+  // conflicto www↔apex y que una página se canonicalice a otra; el <h1> único es
+  // señal básica para buscadores e IA. Hoy las 117 páginas lo cumplen: esto lo
+  // mantiene, sin lista de excepciones.
+  if (!isRedirect && file.endsWith('/index.html') && !/noindex/i.test(html)) {
+    const expected = 'https://comparalo.mx/' + file.replace(/index\.html$/, '');
+    const cm = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/i);
+    if (!cm) err(file, 'falta <link rel="canonical">');
+    else {
+      const hm = cm[0].match(/href=["']([^"']+)["']/i);
+      if (!hm || hm[1] !== expected) err(file, `canónica no autoreferencial: ${hm ? hm[1] : '(sin href)'} (esperada ${expected})`);
+    }
+    const h1 = (html.match(/<h1[\s>]/gi) || []).length;
+    if (h1 !== 1) err(file, `debe haber exactamente un <h1> (hay ${h1})`);
+  }
+
   if (html.includes('window.CMX_GUIA')) guias.push({ file, html });
 
   for (const needle of MUST_CONTAIN[file] || [])

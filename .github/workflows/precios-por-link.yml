@@ -179,6 +179,12 @@ jobs:
       - name: Resumir todo para el Centro de Control
         run: node scripts/generar-centro.js
 
+      # Regenera sitemap.xml escaneando las páginas reales, con lastmod de git (cambio real de
+      # cada archivo). Va antes de check-site e IndexNow: así el sitemap siempre refleja el
+      # sitio de hoy y IndexNow (que solo anuncia lo que está en el sitemap) ve fechas frescas.
+      - name: Regenerar el sitemap
+        run: node scripts/generar-sitemap.js
+
       - name: Revisar el sitio
         run: node scripts/check-site.js
 

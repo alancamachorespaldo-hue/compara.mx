@@ -14,7 +14,8 @@ const ROOT = resolve(__dirname, '..');
 const BASE_URL = 'https://comparalo.mx';
 
 // Directorios que no son páginas públicas
-const SKIP_DIRS = new Set(['node_modules', '.git', 'scripts', 'assets']);
+// 'admin' es el panel de gestión (no debe indexarse; también Disallow en robots.txt)
+const SKIP_DIRS = new Set(['node_modules', '.git', 'scripts', 'assets', 'admin']);
 
 // Prioridades por sección
 function getPriority(urlPath) {
