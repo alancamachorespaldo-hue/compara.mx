@@ -17,6 +17,8 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'fs';
 import { resolve } from 'path';
 import { publicado } from './_ofertas.js';
+import { leerArray } from './_html-precios.js';
+import { CATEGORIAS } from './categorias.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const HIST = resolve(ROOT, 'scripts/historico-precios.json');
@@ -101,6 +103,23 @@ function resumen(s) {
   return out;
 }
 
+
+/** Alias de id de pagina -> serie, emparejando por linkML con el array del HTML. */
+function alias(cat, lista, productos) {
+  const cfg = CATEGORIAS[cat];
+  if (!cfg || !cfg.file || !cfg.varName) return;
+  const r = leerArray(resolve(ROOT, cfg.file), cfg.varName);
+  if (!r.ok) return;
+  const porLink = new Map();
+  for (const p of lista) if (p.linkML && p.id != null) porLink.set(p.linkML, String(p.id));
+  for (const p of r.datos) {
+    const pid = p && p.id != null ? String(p.id) : null;
+    if (!pid || productos[pid] || !p.linkML) continue;
+    const bid = porLink.get(p.linkML);
+    if (bid && productos[bid]) productos[pid] = productos[bid];
+  }
+}
+
 mkdirSync(DIR, { recursive: true });
 const escritos = new Set();
 let totalProd = 0, conGrafica = 0, conAtipicos = 0;
@@ -123,6 +142,12 @@ for (const [cat, lista] of Object.entries(admin)) {
     if (r.estado === 'completo' || r.estado === 'parcial') conGrafica++;
     if (r.atipicos) conAtipicos++;
   }
+  // El id de la pagina no siempre es el de la base (streaming: base "streaming-12", pagina "12"),
+  // y cmx-historico.js busca por el id que la pagina le pasa. Se agregan alias POR linkML, la
+  // misma regla con la que sync-pausas.js empareja: si el enlace no empata, no hay alias y la
+  // ficha dice "sin datos" — nunca se ensena la serie de otro producto.
+  alias(cat, lista, productos);
+
   if (!Object.keys(productos).length) continue;
   const file = `${cat}.json`;
   writeFileSync(resolve(DIR, file), JSON.stringify({
