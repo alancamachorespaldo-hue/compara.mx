@@ -301,6 +301,44 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
 .an-pasos .ru{word-break:break-word}
 .an-pasos .ev{display:inline-block;background:var(--surface2);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:600;margin:2px 4px 0 0;color:var(--muted)}
 .an-pasos .ev.oro{background:var(--ac-soft);color:var(--ac)}
+/* ── Historial de visitantes ── */
+#v-visitantes .hv-nota{background:var(--warn-soft);color:var(--warn);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.5;margin-bottom:12px}
+#v-visitantes .hv-nota b{color:var(--warn)}
+#v-visitantes .hv-wrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:900px){#v-visitantes .hv-wrap{grid-template-columns:minmax(0,1fr)}}
+#v-visitantes .hv-filtros{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#v-visitantes .hv-filtros input,#v-visitantes .hv-filtros select{font:inherit;font-size:12.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);min-width:0}
+#v-visitantes .hv-filtros .q{flex:1 1 100%}
+#v-visitantes .hv-filtros select{flex:1 1 46%}
+#v-visitantes .hv-filtros input[type=date]{flex:1 1 46%}
+#v-visitantes .hv-kpis{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+#v-visitantes .hv-kpi{flex:1;min-width:76px;background:var(--surface2);border-radius:9px;padding:7px 9px}
+#v-visitantes .hv-kpi b{display:block;font-family:var(--display);font-weight:800;font-size:17px;color:var(--ac)}
+#v-visitantes .hv-kpi span{font-size:10.5px;color:var(--muted)}
+#v-visitantes .hv-lista{max-height:66vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+#v-visitantes .hv-row{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface);cursor:pointer;text-align:left;width:100%}
+#v-visitantes .hv-row:hover{border-color:var(--ac)}
+#v-visitantes .hv-row[aria-current="true"]{border-color:var(--ac);background:var(--ac-soft)}
+#v-visitantes .hv-av{width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-family:var(--display)}
+#v-visitantes .hv-nm{font-weight:700}
+#v-visitantes .hv-sub{color:var(--muted);font-size:12px;margin-top:1px}
+#v-visitantes .hv-chips{margin-top:5px;display:flex;gap:4px;flex-wrap:wrap}
+#v-visitantes .hv-det{min-height:240px}
+#v-visitantes .hv-dhead{display:flex;gap:13px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:13px}
+#v-visitantes .hv-dhead .hv-av{width:50px;height:50px;font-size:19px}
+#v-visitantes .hv-dhead h3{font-size:19px}
+#v-visitantes .hv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:9px;margin:12px 0}
+#v-visitantes .hv-stat{background:var(--surface2);border-radius:10px;padding:9px 11px}
+#v-visitantes .hv-stat b{display:block;font-family:var(--display);font-weight:800;font-size:15px;color:var(--ac2)}
+#v-visitantes .hv-stat span{font-size:11px;color:var(--muted)}
+#v-visitantes .hv-sec{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);font-weight:700;margin:15px 0 7px}
+#v-visitantes .hv-ints{display:flex;gap:6px;flex-wrap:wrap}
+#v-visitantes .hv-int{background:var(--ac-soft);color:var(--ac);border-radius:8px;padding:4px 9px;font-size:12px}
+#v-visitantes .hv-int b{font-weight:800}
+#v-visitantes .hv-tl{display:flex;flex-direction:column;gap:10px}
+#v-visitantes .hv-vh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:8px 11px;border-bottom:1px solid var(--line)}
+#v-visitantes .hv-vh .hora{font-weight:800;font-variant-numeric:tabular-nums}
+#v-visitantes .hv-vh .mu{color:var(--muted);font-size:12px}
 .an-mapw{position:relative}
 .an-map{width:100%;height:auto;display:block}
 .an-map .tierra{fill:var(--surface2);stroke:var(--faint);stroke-width:1;stroke-linejoin:round}
@@ -687,6 +725,7 @@ node scripts/check-site.js" type="button">Copiar</button></div></div></li>
       <section class="view" id="v-captura" hidden></section>
       <section class="view" id="v-guias" hidden></section>
       <section class="view" id="v-analitica" hidden></section>
+      <section class="view" id="v-visitantes" hidden></section>
       <section class="view" id="v-plan" hidden></section>
       <section class="view" id="v-redes" hidden></section>
     </div>
@@ -732,6 +771,7 @@ var MODULOS=[
   {id:'captura',ico:'⤓',nombre:'Captura Amazon',titulo:'Captura Amazon',sub:'Sube el producto, su enlace y sus características: la ficha la arma la categoría',grupo:'Crecimiento'},
   {id:'guias',ico:'▸',nombre:'Guías Amazon',titulo:'Guías Amazon',sub:'Centro de Productos Amazon: inventario, ASIN, enlaces y paquetes de guía',grupo:'Crecimiento'},
   {id:'analitica',ico:'∿',nombre:'Analítica',titulo:'Analítica',sub:'Visitas, clics a tienda e impresiones en Google',grupo:'Crecimiento'},
+  {id:'visitantes',ico:'⊙',nombre:'Historial de visitantes',titulo:'Historial de visitantes',sub:'Quién llegó, por dónde pasó y a qué le dio clic, visitante por visitante',grupo:'Crecimiento'},
   {id:'plan',ico:'◎',nombre:'Planificador',titulo:'Planificador',sub:'Tareas de la semana, objetivos y avances, guardados en tu cuenta',grupo:'Crecimiento'},
   {id:'redes',ico:'◉',nombre:'Redes sociales',titulo:'Redes sociales',sub:'Arma la publicación, guárdala y publícala en Facebook e Instagram',grupo:'Crecimiento'}
 ];
@@ -772,6 +812,7 @@ function ir(id){
   if(id==='redes')pintarRedes();
   if(id==='guias')pintarGuias();
   if(id==='analitica')pintarAnalitica();
+  if(id==='visitantes')pintarVisitantes();
   if(PENDIENTES[id])pintarPendiente(id);
   window.scrollTo({top:0,behavior:'auto'});
 }
@@ -5596,8 +5637,9 @@ var AN=null, anPer='7d', anDeDonde='';
 function anUsar(j,origen){
   if(!j||!j.generado)return;
   if(AN&&AN.generado&&AN.generado>=j.generado)return;
-  AN=j; AP=null; AR=null; anDeDonde=origen;
+  AN=j; AP=null; AR=null; HV=null; anDeDonde=origen;
   if(VIEW==='analitica')pintarAnalitica();
+  if(VIEW==='visitantes')pintarVisitantes();
   if(VIEW==='plan')pRefrescar();   // los KPI de la semana salen de aquí
 }
 
@@ -6840,6 +6882,161 @@ function anPintarGsc(){
   v.querySelectorAll('[data-per]').forEach(function(b){
     b.addEventListener('click',function(){anPer=b.getAttribute('data-per');store('anPer',anPer);anPintarGsc()});
   });
+}
+
+/* ───────── Historial de visitantes ─────────
+   Mismos recorridos de Analítica, pero vueltos un VISITANTE: las visitas de
+   todos los días se juntan por origen + ciudad + dispositivo y se les da un
+   alias estable «Ciudad N». Sigue sin ser una identidad real —eso llega con
+   `user_pseudo_id` de BigQuery—, y el aviso de arriba lo dice. No se inventa
+   nada: si no hay recorridos, la sección lo explica. */
+var HV=null, HVsel=null, HVf={q:'',ciudad:'',rec:'',cat:'',act:'',desde:'',hasta:''};
+var HV_MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function hvFechaLbl(fi){var s=(HV.R.fechas[fi]||'').split('-');return s.length===3?((+s[2])+' '+HV_MES[(+s[1])-1]):'';}
+
+function hvPrep(){
+  if(!AN||!AN.ga4||!AN.ga4.recorridos||!AN.ga4.recorridos.filas||!AN.ga4.recorridos.filas.length)return null;
+  if(!AR)AR=arPrep(); if(!AR)return null;
+  var R=AR.r, mapa={};
+  for(var fi=0;fi<R.fechas.length;fi++){
+    arVisitas(fi).forEach(function(v){
+      var key=v.fuente+'|'+v.ciudad+'|'+v.disp;
+      var g=mapa[key]||(mapa[key]={fuente:v.fuente,ciudad:v.ciudad,estado:v.estado,disp:v.disp,ses:[],dias:{},clics:0,cats:{},pags:{},clicPags:{}});
+      v.fi=fi; v.abs=fi*1440+v.ini; v.absFin=fi*1440+v.fin;
+      g.ses.push(v); g.dias[fi]=1; g.clics+=v.clics;
+      v.pasos.forEach(function(x){
+        var evn=R.dic.evento[x[6]], pg=R.dic.pagina[x[7]];
+        if(evn==='page_view'&&pg){var c=anCatNombre(anCat(pg));g.cats[c]=(g.cats[c]||0)+x[8];g.pags[pg]=(g.pags[pg]||0)+x[8];}
+        if(AR.evT[x[6]]&&pg)g.clicPags[pg]=(g.clicPags[pg]||0)+x[8];
+      });
+    });
+  }
+  var arr=Object.keys(mapa).map(function(k){
+    var g=mapa[k];
+    g.ses.sort(function(a,b){return a.abs-b.abs});
+    g.nDias=Object.keys(g.dias).length; g.nVis=g.ses.length; g.recurrente=g.nDias>1;
+    g.primera=g.ses[0].abs; g.ultima=g.ses[g.ses.length-1].absFin;
+    return g;
+  });
+  arr.sort(function(a,b){return a.primera-b.primera});
+  var cont={};
+  arr.forEach(function(g,i){
+    var base=R.dic.ciudad[g.ciudad]; if(base==='(sin ciudad)'||!base)base='Sin ciudad';
+    cont[base]=(cont[base]||0)+1; g.alias=base+' '+cont[base]; g.inicial=base.charAt(0).toUpperCase(); g.ix=i;
+  });
+  return {arr:arr, R:R};
+}
+
+function hvFiltrar(){
+  var R=HV.R, q=HVf.q.trim().toLowerCase();
+  var di=HVf.desde?R.fechas.indexOf(HVf.desde):-1, hi=HVf.hasta?R.fechas.indexOf(HVf.hasta):-1;
+  return HV.arr.filter(function(g){
+    if(q&&g.alias.toLowerCase().indexOf(q)<0)return false;
+    if(HVf.ciudad&&R.dic.ciudad[g.ciudad]!==HVf.ciudad)return false;
+    if(HVf.rec==='rec'&&!g.recurrente)return false;
+    if(HVf.rec==='new'&&g.recurrente)return false;
+    if(HVf.cat&&!g.cats[HVf.cat])return false;
+    if(HVf.act==='clk'&&!(g.clics>0))return false;
+    if(di>=0||hi>=0){if(!g.ses.some(function(s){return (di<0||s.fi>=di)&&(hi<0||s.fi<=hi)}))return false;}
+    return true;
+  });
+}
+
+function pintarVisitantes(){
+  var host=el('v-visitantes');
+  if(!AN){host.innerHTML='<div class="card" style="padding:16px"><div class="empty">Los números de GA4 todavía no han cargado. Si nunca cargan, <code>analitica.json</code> no está publicado al lado del Centro.</div></div>';return;}
+  if(!HV)HV=hvPrep();
+  if(!HV||!HV.arr.length){host.innerHTML='<div class="card" style="padding:16px"><div class="empty">Este <code>analitica.json</code> no trae recorridos minuto a minuto. Corre el workflow «📈 Analítica» (o <code>node scripts/analitica.mjs</code>) y vuelve a publicar el Centro.</div></div>';return;}
+  var R=HV.R;
+  var ciudades=[];var vis={};HV.arr.forEach(function(g){var c=R.dic.ciudad[g.ciudad];if(!vis[c]){vis[c]=1;ciudades.push(c)}});ciudades.sort();
+  var cats={};HV.arr.forEach(function(g){Object.keys(g.cats).forEach(function(c){cats[c]=1})});cats=Object.keys(cats).sort();
+  var opt=function(sel,v,t){return '<option value="'+esc(v)+'"'+(sel===v?' selected':'')+'>'+esc(t)+'</option>'};
+  host.innerHTML=
+    '<div class="hv-nota"><b>Datos reales, identidad aproximada.</b> Cada visitante se arma con los recorridos de GA4 agrupados por <b>origen + ciudad + dispositivo</b> ('+R.desde+' a '+R.hasta+'). La Data API no da identificador de usuario, así que dos personas con ese mismo perfil se ven como una y la recurrencia entre días es aproximada. El alias persistente de verdad (<code>user_pseudo_id</code>) llegará de BigQuery, ya activado. Nada aquí es inventado.</div>'+
+    '<div class="hv-wrap">'+
+      '<div>'+
+        '<div class="hv-filtros">'+
+          '<input class="q" id="hvQ" type="search" placeholder="Buscar por alias (p. ej. Culiacán 1)…" value="'+esc(HVf.q)+'">'+
+          '<select id="hvCiudad"><option value="">Todas las ciudades</option>'+ciudades.map(function(c){return opt(HVf.ciudad,c,c)}).join('')+'</select>'+
+          '<select id="hvRec">'+opt(HVf.rec,'','Nuevos y recurrentes')+opt(HVf.rec,'rec','Solo recurrentes')+opt(HVf.rec,'new','Solo nuevos')+'</select>'+
+          '<select id="hvCat"><option value="">Cualquier categoría</option>'+cats.map(function(c){return opt(HVf.cat,c,c)}).join('')+'</select>'+
+          '<select id="hvAct">'+opt(HVf.act,'','Toda actividad')+opt(HVf.act,'clk','Con clic a tienda')+'</select>'+
+          '<input id="hvDesde" type="date" min="'+R.desde+'" max="'+R.hasta+'" value="'+esc(HVf.desde)+'" title="Desde">'+
+          '<input id="hvHasta" type="date" min="'+R.desde+'" max="'+R.hasta+'" value="'+esc(HVf.hasta)+'" title="Hasta">'+
+        '</div>'+
+        '<div class="hv-kpis" id="hvKpis"></div>'+
+        '<div class="hv-lista" id="hvLista"></div>'+
+      '</div>'+
+      '<div class="card hv-det" id="hvDet" style="padding:15px 17px"><div class="empty">Selecciona un visitante para ver su perfil, su línea de tiempo y sus intereses.</div></div>'+
+    '</div>';
+  var bind=function(id,ev,fn){var n=el(id);if(n)n.addEventListener(ev,fn)};
+  bind('hvQ','input',function(e){HVf.q=e.target.value;hvLista()});
+  bind('hvCiudad','change',function(e){HVf.ciudad=e.target.value;hvLista()});
+  bind('hvRec','change',function(e){HVf.rec=e.target.value;hvLista()});
+  bind('hvCat','change',function(e){HVf.cat=e.target.value;hvLista()});
+  bind('hvAct','change',function(e){HVf.act=e.target.value;hvLista()});
+  bind('hvDesde','change',function(e){HVf.desde=e.target.value;hvLista()});
+  bind('hvHasta','change',function(e){HVf.hasta=e.target.value;hvLista()});
+  el('hvLista').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;HVsel=+b.getAttribute('data-i');hvLista();hvDetalle(HVsel)});
+  hvLista();
+  if(HVsel!=null)hvDetalle(HVsel);
+}
+
+function hvLista(){
+  var R=HV.R, arr=hvFiltrar().slice().sort(function(a,b){return b.ultima-a.ultima});
+  var rec=0,clk=0;arr.forEach(function(g){if(g.recurrente)rec++;if(g.clics>0)clk++});
+  var kp=function(n,t){return '<div class="hv-kpi"><b>'+fmt(n)+'</b><span>'+t+'</span></div>'};
+  el('hvKpis').innerHTML=kp(arr.length,'Visitantes')+kp(rec,'Recurrentes')+kp(arr.length-rec,'Nuevos')+kp(clk,'Con clic a tienda');
+  if(!arr.length){el('hvLista').innerHTML='<div class="empty">Ningún visitante con esos filtros.</div>';return}
+  el('hvLista').innerHTML=arr.map(function(g){
+    var topc=Object.keys(g.cats).sort(function(a,b){return g.cats[b]-g.cats[a]}).slice(0,3).map(function(c){return '<span class="chip mute">'+esc(c)+'</span>'}).join('');
+    return '<button class="hv-row" type="button" data-i="'+g.ix+'"'+(HVsel===g.ix?' aria-current="true"':'')+'>'+
+      '<span class="hv-av">'+esc(g.inicial)+'</span>'+
+      '<span class="hv-nm" style="flex:1;min-width:0">'+esc(g.alias)+
+        ' <span class="chip '+(g.recurrente?'ac':'mute')+'" style="font-weight:700">'+(g.recurrente?'Recurrente':'Nuevo')+'</span>'+
+        (g.clics>0?' <span class="chip amz">'+fmt(g.clics)+' clic'+(g.clics>1?'s':'')+'</span>':'')+
+        '<span class="hv-sub">'+esc(AR.dev[g.disp])+' · '+esc(AR.origen[g.fuente])+' · '+g.nVis+' visita'+(g.nVis>1?'s':'')+' · '+g.nDias+' día'+(g.nDias>1?'s':'')+'</span>'+
+        (topc?'<span class="hv-chips">'+topc+'</span>':'')+
+      '</span></button>';
+  }).join('');
+}
+
+function hvSesion(v){
+  var R=HV.R, por={}, orden=[];
+  v.pasos.forEach(function(x){var k=x[1]+'|'+x[7];if(!por[k]){por[k]={min:x[1],pag:R.dic.pagina[x[7]],evs:[]};orden.push(k)}por[k].evs.push({ev:R.dic.evento[x[6]],n:x[8],tienda:AR.evT[x[6]]})});
+  var pasos=orden.map(function(k){return por[k]}).sort(function(a,b){return a.min-b.min});
+  var li=pasos.map(function(p,i){
+    var vio=p.evs.some(function(e){return e.ev==='page_view'});
+    var chips=p.evs.filter(function(e){return e.ev!=='page_view'}).map(function(e){return '<span class="ev'+(e.tienda?' oro':'')+'">'+esc(arEvNom(e.ev))+(e.n>1?' ×'+e.n:'')+'</span>'}).join('');
+    return '<li><span class="t">'+arHora(p.min)+'</span><span class="q"><span class="ru">'+(i===0?'Llegó a ':(vio?'Pasó a ':'En '))+esc(p.pag||'—')+'</span>'+(chips?'<br>'+chips:'')+'</span></li>';
+  }).join('');
+  var dur=v.fin-v.ini;
+  return '<div class="an-v'+(v.clics?' clic':'')+'"><div class="hv-vh">'+
+    '<span class="hora">'+esc(hvFechaLbl(v.fi))+' · '+arHora(v.ini)+'</span>'+
+    '<span class="mu">'+(dur?dur+' min · ':'')+v.pags.length+' '+(v.pags.length===1?'página':'páginas')+(v.clics?(' · '+v.clics+' clic a tienda'):'')+'</span>'+
+    '</div><ul class="an-pasos">'+li+'</ul></div>';
+}
+
+function hvDetalle(ix){
+  var g=HV.arr[ix]; if(!g)return; var R=HV.R;
+  var st=function(n,t){return '<div class="hv-stat"><b>'+n+'</b><span>'+t+'</span></div>'};
+  var topcats=Object.keys(g.cats).sort(function(a,b){return g.cats[b]-g.cats[a]}).slice(0,8);
+  var toppags=Object.keys(g.pags).sort(function(a,b){return g.pags[b]-g.pags[a]}).slice(0,6);
+  var clicPags=Object.keys(g.clicPags).sort(function(a,b){return g.clicPags[b]-g.clicPags[a]});
+  var p=g.ses[0], u=g.ses[g.ses.length-1];
+  var ciudad=R.dic.ciudad[g.ciudad], estado=R.dic.estado[g.estado];
+  var ses=g.ses.slice().sort(function(a,b){return b.abs-a.abs}).map(hvSesion).join('');
+  el('hvDet').innerHTML=
+    '<div class="hv-dhead"><span class="hv-av">'+esc(g.inicial)+'</span><div><h3>'+esc(g.alias)+
+      ' <span class="chip '+(g.recurrente?'ac':'mute')+'">'+(g.recurrente?'Recurrente':'Nuevo')+'</span></h3>'+
+      '<div class="hv-sub">'+esc(ciudad===estado?ciudad:ciudad+(estado?(', '+estado):''))+' · '+esc(AR.dev[g.disp])+' · llegó por '+esc(AR.origen[g.fuente])+'</div></div></div>'+
+    '<div class="hv-stats">'+
+      st(g.nVis,'Visitas (sesiones)')+st(g.nDias,'Días distintos')+st(fmt(g.clics),'Clics a tienda')+
+      st(esc(hvFechaLbl(p.fi))+' '+arHora(p.ini),'Primera visita')+st(esc(hvFechaLbl(u.fi))+' '+arHora(u.fin),'Última visita')+'</div>'+
+    (topcats.length?'<div class="hv-sec">Intereses · categorías</div><div class="hv-ints">'+topcats.map(function(c){return '<span class="hv-int"><b>'+fmt(g.cats[c])+'</b> '+esc(c)+'</span>'}).join('')+'</div>':'')+
+    (toppags.length?'<div class="hv-sec">Páginas más vistas</div><div class="hv-ints">'+toppags.map(function(pg){return '<span class="hv-int"><b>'+fmt(g.pags[pg])+'</b> '+esc(pg)+'</span>'}).join('')+'</div>':'')+
+    (clicPags.length?'<div class="hv-sec">Clics a tienda</div><div class="hv-ints">'+clicPags.map(function(pg){return '<span class="hv-int" style="background:var(--amz-soft);color:var(--amz)">🛒 <b>'+fmt(g.clicPags[pg])+'</b> '+esc(pg)+'</span>'}).join('')+'</div><div class="sm" style="margin-top:5px">El producto exacto del clic no viaja en estos datos (solo la página); llegará con los parámetros de evento de BigQuery.</div>':'')+
+    '<div class="hv-sec">Línea de tiempo · '+g.nVis+' sesion'+(g.nVis>1?'es':'')+'</div><div class="hv-tl">'+ses+'</div>';
 }
 
 /* ───────── módulos por conectar ───────── */
