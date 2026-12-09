@@ -26,7 +26,7 @@ export function ponerFaqLd(html, pregunta, respuesta) {
     if (tocado || !/"@type"\s*:\s*"FAQPage"/.test(json)) return todo;
     let j = json;
     const nodo = `{"@type":"Question","name":${JSON.stringify(pregunta)},"acceptedAnswer":{"@type":"Answer","text":${JSON.stringify(respuesta)}}}`;
-    const yaRx = new RegExp(`\\{"@type":"Question","name":${JSON.stringify(pregunta).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},"acceptedAnswer":\\{"@type":"Answer","text":"[^"]*"\\}\\}`);
+    const yaRx = new RegExp(`\\{"@type":"Question","name":${JSON.stringify(pregunta).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},"acceptedAnswer":\\{"@type":"Answer","text":"(?:[^"\\\\]|\\\\.)*"\\}\\}`);
     if (yaRx.test(j)) j = j.replace(yaRx, nodo);
     else {
       const m = j.match(/"@type"\s*:\s*"FAQPage"\s*,\s*"mainEntity"\s*:\s*\[/);
@@ -48,7 +48,7 @@ export function quitarFaqLd(html, pregunta) {
   let tocado = false;
   const salida = html.replace(re, (todo, json) => {
     if (!/"@type"\s*:\s*"FAQPage"/.test(json)) return todo;
-    const rx = new RegExp(`,?\\{"@type":"Question","name":${JSON.stringify(pregunta).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},"acceptedAnswer":\\{"@type":"Answer","text":"[^"]*"\\}\\}`);
+    const rx = new RegExp(`,?\\{"@type":"Question","name":${JSON.stringify(pregunta).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},"acceptedAnswer":\\{"@type":"Answer","text":"(?:[^"\\\\]|\\\\.)*"\\}\\}`);
     const j = json.replace(rx, '');
     if (j === json) return todo;
     try { JSON.parse(j); } catch { return todo; }
