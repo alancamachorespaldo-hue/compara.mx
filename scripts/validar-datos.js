@@ -75,17 +75,27 @@ for (const abs of archivos) {
     problemas.push(`${rel}: no se pudo leer (${e.message})`);
     continue;
   }
-  if (MARCAS.test(texto)) {
-    const linea = texto.split('\n').findIndex((l) => MARCAS.test(l)) + 1;
-    problemas.push(`${rel}: tiene marcas de conflicto de git (línea ${linea})`);
+  /* PRIMERO se intenta leer el JSON, y solo si NO se puede se buscan marcas de conflicto.
+     El orden importa y costó una corrida de 20 minutos (9-dic-2026): un conflicto de git deja
+     sus marcas FUERA de las comillas, así que rompe el JSON sin remedio; pero `<<<<<<< ` o
+     `>>>>>>> ` DENTRO de una cadena son texto de un vendedor de Mercado Libre, que adorna sus
+     descripciones así («>>>>>>> Más de 100 recetas <<<<<<<»). Al revisar las marcas antes de
+     parsear, una descripción de ésas tumbaba la corrida de `descubrir-catalogo.yml` con «tiene
+     marcas de conflicto de git» y no se commiteaba nada de lo encontrado. Si el archivo parsea,
+     no hay conflicto que valga: lo que haya ahí es contenido. */
+  const linea = () => texto.split('\n').findIndex((l) => MARCAS.test(l)) + 1;
+  if (abs.endsWith('.json')) {
+    try {
+      JSON.parse(texto);
+    } catch (e) {
+      const n = linea();
+      problemas.push(n
+        ? `${rel}: tiene marcas de conflicto de git (línea ${n})`
+        : `${rel}: no es JSON válido (${e.message})`);
+    }
     continue;
   }
-  if (!abs.endsWith('.json')) continue;
-  try {
-    JSON.parse(texto);
-  } catch (e) {
-    problemas.push(`${rel}: no es JSON válido (${e.message})`);
-  }
+  if (MARCAS.test(texto)) problemas.push(`${rel}: tiene marcas de conflicto de git (línea ${linea()})`);
 }
 
 /* La base no puede quedarse vacía: si un script falló a la mitad, mejor no publicarla */
