@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { bajadaAmz, camposOferta, publicado, vendible } from './_ofertas.js';
+import { acotarDescuento } from './_cap30.js';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const merged = JSON.parse(readFileSync(join(__dirname, 'merged-admin.json'), 'utf8'));
@@ -67,6 +68,8 @@ const bajadasML = productos
     especs: especsOferta(p),
     _updatedAt: p._updatedAt || new Date().toISOString(),
   }))
+  .map(e => acotarDescuento('creatina', e))
+  .filter(Boolean)
   .sort((a, b) => b.pct - a.pct);
 
 const bajadas = [...bajadasAmz, ...bajadasML].sort((a, b) => b.pct - a.pct);

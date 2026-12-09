@@ -173,6 +173,12 @@ function ofertaDe(cat, p, h) {
   let antes = null, fecha = null, origen = null;
   if (b && b.plataforma === 'ml') {
     antes = b.antes; fecha = p._precioMLFecha || null; origen = 'racha';
+    // El ancla de la racha puede ser más alta que cualquier precio de los últimos 30 días. Si el
+    // histórico de la ventana lo desmiente, se acota al máximo real del periodo: una oferta no
+    // anuncia una rebaja que no ocurrió en los 30 días que muestra la gráfica (ver _cap30.js). Se
+    // acota con cualquier dato del histórico, no solo con una serie graficable: si en la ventana
+    // solo observamos el producto a $318, anunciar "antes $370" es afirmar algo que no vimos.
+    if (d && typeof d.max === 'number' && d.max < antes) antes = d.max;
   } else if (graficable(d) && !(d.atipicos && d.atipicos.length) && d.max > d.actual) {
     const pct = ((d.max - d.actual) / d.max) * 100;
     if (pct < PCT_MIN) return null;

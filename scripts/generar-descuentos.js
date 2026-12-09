@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { mejorBajada, camposOferta, publicado, vendible } from "./_ofertas.js";
+import { acotarDescuento } from "./_cap30.js";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const adminPath  = join(__dirname, "merged-admin.json");
@@ -34,6 +35,8 @@ const drops = prods
     },
     _updatedAt: p._updatedAt || null,
   }))
+  .map(e => acotarDescuento("celulares_android", e))
+  .filter(Boolean)
   .sort((a, b) => b.ahorro - a.ahorro)
   .slice(0, 3);
 

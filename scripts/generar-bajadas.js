@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { mejorBajada, publicado, vendible } from './_ofertas.js';
+import { max30 } from './_cap30.js';
 // El mapa de descuentos.json sale del registro único: una categoría nueva entra sola.
 import { mapaDescuentos, CATEGORIAS } from './categorias.js';
 
@@ -19,23 +20,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const merged = JSON.parse(readFileSync(join(root, 'scripts/merged-admin.json'), 'utf8'));
 
 // ── Honestidad de la bajada: acotar "antes" al máximo REAL de los últimos 30 días ──────────
-// El ancla de ML (_precioMLAntes) es el precio más alto de la RACHA de bajada, que puede ser
-// más viejo (y más alto) que cualquier precio dentro de la ventana de 30 días que enseña la
-// gráfica. Anunciar "Bajó $669 · −75% · Antes $887" cuando en 30 días el máximo fue $323 es
-// prometer una rebaja que no ocurrió en ese periodo. La fuente honesta del máximo de 30 días es
-// el histórico ya publicado (assets/data/historico/<cat>.json, que escribe generar-historico.js
-// ANTES que este script). Se acota "antes" a ese máximo y se recalculan ahorro y %; si una vez
-// acotado el producto no estuvo por encima del precio de hoy, no hubo bajada en 30 días y se omite.
-const HIST_DIR = join(root, 'assets/data/historico');
-const histCache = {};
-function max30(cat, id) {
-  if (!(cat in histCache)) {
-    try { histCache[cat] = JSON.parse(readFileSync(join(HIST_DIR, `${cat}.json`), 'utf8')); } catch { histCache[cat] = null; }
-  }
-  const j = histCache[cat];
-  const d = j && j.productos && j.productos[String(id)];
-  return d && typeof d.max === 'number' ? d.max : null;
-}
+// El máximo de 30 días sale del histórico ya publicado (ver _cap30.js). Aquí la entrada usa
+// {antes, ahora} en vez de {precioAntes, precioOferta}, así que se acota con su propio helper.
 function acotar30(cat, e) {
   if (e.plataforma !== 'ml') return e;            // el histórico es de ML; Amazon no se publica
   const m = max30(cat, e.id);

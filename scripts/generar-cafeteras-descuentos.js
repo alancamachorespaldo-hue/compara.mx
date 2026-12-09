@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { mejorBajada, camposOferta, publicado, vendible } from './_ofertas.js';
+import { acotarDescuento } from './_cap30.js';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const merged = JSON.parse(readFileSync(join(__dirname, 'merged-admin.json'), 'utf8'));
@@ -31,6 +32,8 @@ const drops = productos
     },
     _updatedAt: (b.plataforma === 'amazon' ? p._precioAmzFecha : p._mlCheckedAt) || null,
   }))
+  .map(e => acotarDescuento('cafeteras', e))
+  .filter(Boolean)
   .sort((a, b) => b.pct - a.pct);
 
 const output = {
