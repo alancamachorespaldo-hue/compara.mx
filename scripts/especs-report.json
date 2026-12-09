@@ -1,117 +1,37 @@
 {
   "fecha": "2026-12-09",
-  "generado": "2026-12-09T05:36:54.149Z",
+  "generado": "2026-12-09T05:38:06.507Z",
   "aplicado": true,
   "categorias": [
-    "laptops"
+    "videojuegos_juegos"
   ],
   "totales": {
-    "revisados": 67,
-    "con_relleno": 0,
-    "campos": 0,
-    "atributos": 3540,
+    "revisados": 120,
+    "con_relleno": 1,
+    "campos": 1,
+    "atributos": 2759,
     "sembradas": 0,
     "imagenes": 0,
-    "con_diferencias": 12,
-    "errores": 0,
-    "no_existen": 0
+    "con_diferencias": 82,
+    "errores": 1,
+    "no_existen": 1
   },
   "productos": [
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "exp_MLM65737068",
-      "nombre": "Laptop Hp 15-fc0217la AMD",
-      "mlId": "MLM65737068",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 73,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "14",
-      "nombre": "Apple MacBook Air 13 M5 16GB 512GB Azul Cielo",
-      "mlId": "MLM73080506",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "22",
-      "nombre": "Apple MacBook Air 13 M5 16GB 512GB Blanco Estelar",
-      "mlId": "MLM1066159886",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 47,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "23",
-      "nombre": "Apple MacBook Air 15 M5 16GB 512GB Azul Cielo",
-      "mlId": "MLM73080506",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "30",
-      "nombre": "Acer Nitro V 16S Ryzen 7 260 32GB 1TB RTX 5060 Gaming",
-      "mlId": "MLM80298100",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 43,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "53",
-      "nombre": "HP OmniBook 17 Core Ultra 7-258V 32GB 1TB Touch FHD",
-      "mlId": "MLM69741169",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-001",
+      "nombre": "The Legend Of Zelda Breath Of The Wild Nintendo Switch 2",
+      "mlId": "MLM52858284",
       "rellenadas": [],
       "difieren": [
         {
-          "campo": "peso",
-          "tuyo": "2 kg",
-          "ml": "2.35 kg"
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
         }
       ],
-      "atributos": 65,
+      "atributos": 20,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -120,84 +40,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "54",
-      "nombre": "Lenovo Legion Pro 7 Ryzen 9 9955HX3D 32GB 1TB RTX 5080 OLED Gaming",
-      "mlId": "MLM66602144",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 74,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "59",
-      "nombre": "HP Pavilion 15 Intel N200 4GB 128GB",
-      "mlId": "MLM63240659",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 63,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "63",
-      "nombre": "HP 15 Pentium N200 4GB 128GB Azul FD0082",
-      "mlId": "MLM63081442",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 64,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "69",
-      "nombre": "Lenovo IdeaPad Slim 3 Ryzen 5 7520U 8GB 256GB Azul",
-      "mlId": "MLM70394812",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 46,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "70",
-      "nombre": "HP Stream 14 Celeron N150 4GB 128GB Rosa",
-      "mlId": "MLM64150731",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-002",
+      "nombre": "Resident Evil Requiem Nintendo Switch 2 Eur Físico",
+      "mlId": "MLM80273818",
       "rellenadas": [],
       "difieren": [
         {
-          "campo": "peso",
-          "tuyo": "1.5 kg",
-          "ml": "4.684 kg"
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
         }
       ],
-      "atributos": 46,
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -206,14 +62,36 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "71",
-      "nombre": "HP 14 Celeron N150 4GB 128GB Rosa Dorado 14-dq6015dx",
-      "mlId": "MLM58343227",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-003",
+      "nombre": "Resident Evil 3 Remake Ps5 Eur Físico",
+      "mlId": "MLM80318454",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 50,
+      "atributos": 0,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": "el catálogo ya no existe (404)",
+      "noExiste": true
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-004",
+      "nombre": "Videojuego The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "mlId": "MLM79125357",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -222,11 +100,471 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "73",
-      "nombre": "Apple MacBook Pro 14\" M5 10CPU 10GPU 16GB 1TB Negro Espacial (2025)",
-      "mlId": "MLM1054139854",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-005",
+      "nombre": "Wreckfest Standard Edition (Físico)",
+      "mlId": "MLM57341538",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-006",
+      "nombre": "Resident Evil: Origins Collection Capcom Ps4 Físico",
+      "mlId": "MLM6162905",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-007",
+      "nombre": "Resident Evil 6 Ps4 Formato Fisico - Zonagamerchile",
+      "mlId": "MLM20890459",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-008",
+      "nombre": "Super Mario Party Jamboree Nsw 2 Edition + Jamboree Tv",
+      "mlId": "MLM54452896",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-009",
+      "nombre": "Star Fox Nintendo Switch 2 Físico",
+      "mlId": "MLM69446233",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-010",
+      "nombre": "Videojuego Konami Silent Hill: Townfall para PlayStation",
+      "mlId": "MLM67412190",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-011",
+      "nombre": "The Last Of Us Remastered Hits Ps4 Físico",
+      "mlId": "MLM6084032",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-012",
+      "nombre": "Resident Evil 3 Xbox One",
+      "mlId": "MLM25211190",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-013",
+      "nombre": "Wwe 2k25 Xbox Series X | Xbox One Físico",
+      "mlId": "MLM46318951",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox Series X"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-014",
+      "nombre": "Ea Sports Fc 27 Nintendo Switch 1 Estándar Físico",
+      "mlId": "MLM77515508",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-015",
+      "nombre": "Mario Kart World",
+      "mlId": "MLM48926357",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-016",
+      "nombre": "Video Juego HMC-P-BPDPA Super Mario Galaxy + Super Mario Galaxy 2 Nintendo Switch",
+      "mlId": "MLM66533157",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-017",
+      "nombre": "Super Mario Party Jamboree para Nintendo Switch",
+      "mlId": "MLM61495764",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-018",
+      "nombre": "Grand Theft Auto V Premium Edition Ps4 EUR Físico",
+      "mlId": "MLM80271090",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-019",
+      "nombre": "Rockstar Games Video Juego Red Dead Redemption 2 PlayStation 4 Físico +18",
+      "mlId": "MLM14807280",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 34,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-020",
+      "nombre": "Hyrule Warriors: Age Of Imprisonment",
+      "mlId": "MLM61058489",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-021",
+      "nombre": "Ea Sports Fc 27 Xbox Series X/ Xbox One Estándar Físico",
+      "mlId": "MLM77515504",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-022",
+      "nombre": "Red Dead Redemption 2 Xbox One Físico",
+      "mlId": "MLM14807282",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-023",
+      "nombre": "Dead Or Alive Xtreme 3 Scarlet - Playstation 4 Fisico",
+      "mlId": "MLM25891185",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-024",
+      "nombre": "Digimon Survive Para Xbox One (Físico)",
+      "mlId": "MLM19518391",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox One",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-025",
+      "nombre": "BioShock The Collection Xbox One (Físico)",
+      "mlId": "MLM6244239",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-026",
+      "nombre": "Assassin's Creed Mirage Físico Ubisoft Xbox Series X One",
+      "mlId": "MLM26882384",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-027",
+      "nombre": "Grand Theft Auto V Premium Edition Xbox One / Series",
+      "mlId": "MLM24577346",
       "rellenadas": [],
       "difieren": [],
       "atributos": 33,
@@ -238,52 +576,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "74",
-      "nombre": "Apple MacBook Neo 13\" A18 Pro 6CPU 5GPU 8GB 512GB Rosa Rubor (2026)",
-      "mlId": "MLM66172744",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 49,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "77",
-      "nombre": "Apple MacBook Neo 13\" A18 Pro 6CPU 5GPU 8GB 256GB Índigo (2026)",
-      "mlId": "MLM1066172678",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 48,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM72665234",
-      "nombre": "Laptop Gamer LOQ 32gb Ram 512gb Ssd Rtx 5050 Gris Lenovo",
-      "mlId": "MLM72665234",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-028",
+      "nombre": "The Legend Of Zelda Tears Of The Kingdom Nsw 2 Edition",
+      "mlId": "MLM51976279",
       "rellenadas": [],
       "difieren": [
         {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Gris Luna"
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
         }
       ],
-      "atributos": 76,
+      "atributos": 19,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -292,239 +598,17 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM53516976",
-      "nombre": "Laptop Lenovo Ideapad 15,3 Snapdragon X 24gb + 512gb Con IA",
-      "mlId": "MLM53516976",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 63,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM51480509",
-      "nombre": "Notebook N150 14 4gb De Ram - 128gb Ssd - Intel Processor",
-      "mlId": "MLM51480509",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 60,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM77331152",
-      "nombre": "Laptop Asus VivoBook con Intel Core i7, 16GB RAM y 512GB SSD",
-      "mlId": "MLM77331152",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 57,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM1066172675",
-      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Rosa Rubor - Distribuidor Autorizado",
-      "mlId": "MLM1066172675",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-029",
+      "nombre": "Videojuego Marvel's Wolverine Ps5 Físico Playstation 5",
+      "mlId": "MLM66764100",
       "rellenadas": [],
       "difieren": [
         {
-          "campo": "color",
-          "tuyo": "Rosa",
-          "ml": "Rosa rubor"
-        }
-      ],
-      "atributos": 48,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM1066172676",
-      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Color Plata - Distribuidor Autorizado",
-      "mlId": "MLM1066172676",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Plata"
-        }
-      ],
-      "atributos": 48,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM1066172746",
-      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 512 gb) - Color Plata - Distribuidor Autorizado",
-      "mlId": "MLM1066172746",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Gris",
-          "ml": "Plata"
-        }
-      ],
-      "atributos": 49,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM76403131",
-      "nombre": "Laptops 2 en 1 Android 16 2026 Matepad IPS 11.6 Pulgadas 22GB RAM 1024GB ROM Ampliablehasta 2TB por Tarjeta TF WidevineL1 Netflix HD WiFi Doble Banda8800mAh Incluye Funda TecladoDiuetoouir y Raton",
-      "mlId": "MLM76403131",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 48,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM75474152",
-      "nombre": "HP Intel N250 4GB DDR5 128GB UFS Screen 15.6 HD Windows 11 Intel Graphics Laptop 15-FD0092 With Gift",
-      "mlId": "MLM75474152",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 55,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM54098986",
-      "nombre": "Hp Pavilion Core I5 1334u 512gb Ssd 8gb Ram Pantalla Fhd 1920 Px X 1080 Px Intel Iris Xe Graphics Incluye Windows Instalado Laptop 15-fd0152 Con Regalo",
-      "mlId": "MLM54098986",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 67,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM80023002",
-      "nombre": "Notebook Gamer HP OmniBook de 16\" WUXGA con Intel Core Ultra 7 355 24 GB RAM y 1 TB SSD Intel Graphics",
-      "mlId": "MLM80023002",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 53,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM1066172677",
-      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Amarillo Cítrico - Distribuidor Autorizado",
-      "mlId": "MLM1066172677",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Amarillo",
-          "ml": "Amarillo cítrico"
-        }
-      ],
-      "atributos": 48,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM50283172",
-      "nombre": "Laptop Gamer HP Victus NVIDIA GeForce RTX 3050 Intel Core i5 8GB RAM 512GB SSD Windows 11 Home",
-      "mlId": "MLM50283172",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Negro",
-          "ml": "Mica silver"
-        }
-      ],
-      "atributos": 60,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM75109711",
-      "nombre": "Laptop Asus Gaming Tuf R7 16gb 512ssd RTX3050",
-      "mlId": "MLM75109711",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "color",
-          "tuyo": "Negro",
-          "ml": "Negro grafito"
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
         }
       ],
       "atributos": 25,
@@ -536,20 +620,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM69533291",
-      "nombre": "Laptop Asus Zenbook 14 Ultra5225H 16gb 512gb + Sleeve",
-      "mlId": "MLM69533291",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-030",
+      "nombre": "Grand Theft Auto VI GTA VI Caja física con código de descarga para Xbox Series X",
+      "mlId": "MLM74151710",
       "rellenadas": [],
       "difieren": [
         {
-          "campo": "color",
-          "tuyo": "Plateado",
-          "ml": "Foggy Silver"
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox"
         }
       ],
-      "atributos": 76,
+      "atributos": 18,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -558,52 +642,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM69612379",
-      "nombre": "HP Ryzen 5 7520U 8GB RAM 1TB SSD Pantalla 15,6 FHD 1920 x 1080 AMD Radeon Graphics Windows 11 Instalado Laptop 15-FC0025 Con Regalo",
-      "mlId": "MLM69612379",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 62,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM77673866",
-      "nombre": "Laptop ACEMAGICIAN LX15 Pro de 15.6\" Full HD con Ryzen 5 7430U, 16 GB RAM y 512 GB SSD",
-      "mlId": "MLM77673866",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 40,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM73943613",
-      "nombre": "Asus 2 en 1 Core I5 8gb Ram 512gb Ssd Pantalla Táctil 16 Wuxga 1920 Px X 1200 Px Incluye Windows Instalado Intel Iris Xe Graphics Laptop Gamer Tp3604va Con Regalo",
-      "mlId": "MLM73943613",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-031",
+      "nombre": "Gears Of War: E-day - Xbox Series X",
+      "mlId": "MLM73134263",
       "rellenadas": [],
       "difieren": [
         {
-          "campo": "color",
-          "tuyo": "Plateado",
-          "ml": "Silver"
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Microsoft"
         }
       ],
-      "atributos": 66,
+      "atributos": 23,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -612,36 +664,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM64287866",
-      "nombre": "Notebook QaelixNote Win 11 Pro de 14\" Full HD con Intel Pentium Gold 6500Y, 8 GB de RAM y 256 GB SSD",
-      "mlId": "MLM64287866",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 70,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM67134843",
-      "nombre": "Laptop Asus Vivobook 15 Ci5 120 16GB 512GB SSD+ Mochila y Mouse",
-      "mlId": "MLM67134843",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-032",
+      "nombre": "Ea Sports Fc 27 Playstation 5 Estándar Físico",
+      "mlId": "MLM77515512",
       "rellenadas": [],
       "difieren": [
         {
-          "campo": "color",
-          "tuyo": "Plateado",
-          "ml": "Cool silver"
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
         }
       ],
-      "atributos": 74,
+      "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -650,14 +686,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM80256211",
-      "nombre": "Laptop ASUS Vivobook 15 D1502NAQ AMD Ryzen 5 150 16GB DDR5 SSD 512GB Pantalla 15.6\" IPS FHD Windows 11 Teclado Español",
-      "mlId": "MLM80256211",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-033",
+      "nombre": "Assassin's Creed Odyssey Xbox One Juego Físico Aventura Ubisoft",
+      "mlId": "MLM22827998",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 39,
+      "atributos": 26,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -666,14 +702,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM54489352",
-      "nombre": "Notebook Asus Vivobook Wuxga 16 Fhd 1tb / 16gb Ram I9-13900h W11 - Silver",
-      "mlId": "MLM54489352",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-034",
+      "nombre": "Pokémon Pokopia Nintendo Switch 2 Eur Físico",
+      "mlId": "MLM80271377",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 40,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -682,14 +724,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM53983379",
-      "nombre": "Notebook 2en1 Dell Core Ultra7 Serie2 16gb 1tb Arc Aluminio Ice Blue",
-      "mlId": "MLM53983379",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-035",
+      "nombre": "Fifa 17 Para Xbox One",
+      "mlId": "MLM22914541",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 70,
+      "atributos": 26,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -698,14 +740,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM69968498",
-      "nombre": "Dell Intel Core 7 150U 16GB Ram 1 TB SSD Pantalla Táctil 16 Intel Graphics Incluye Windows Instalado Laptop Gamer LDC16250 Con Regalo",
-      "mlId": "MLM69968498",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-036",
+      "nombre": "Dark Souls 3 The Fire Fades Edition XBOX ONE Edición Física The Fire Fades Edition PlayStation 5 (Físico)",
+      "mlId": "MLM9835319",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 64,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 32,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -714,14 +762,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM78875805",
-      "nombre": "Laptop Aspire Lite 16 15.6 Fhd Amd Ryzen 5 40 16gb 512gb Plateado",
-      "mlId": "MLM78875805",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-037",
+      "nombre": "Paw Patrol: Championship Ed. Estándar - Switch Físico",
+      "mlId": "MLM65705152",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 55,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 17,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -730,14 +784,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM80198233",
-      "nombre": "Tablet 2 en 1 Yinber S11 Ultra con Android 16, Gemini AI, Teclado y Lápiz Táctil",
-      "mlId": "MLM80198233",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-038",
+      "nombre": "Videojuego Konami Metal Gear Solid Master Collection Ps5",
+      "mlId": "MLM66910108",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 48,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 20,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -746,14 +806,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM80264590",
-      "nombre": "Laptops 2 en 1 BIDIAN S12PLUS 12.8\", HP Android 15, 10Core, 16GB RAM +1TB ROM, Batería 8800mAh, Dual SIM, Gemini AI, Netflix Widevine L1 GMS Certificada Incluye Teclado Ratón, Funda Negro",
-      "mlId": "MLM80264590",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-039",
+      "nombre": "Lego Dc Super Villanos Nintendo Switch 1 Eur Físico",
+      "mlId": "MLM80274101",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 48,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -762,14 +828,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "ml_MLM80236761",
-      "nombre": "Laptops 2 en 1 BIDIAN MatePad WiFi Android 16, 22GB RAM +1024GB ROM, Pantalla IPS 11.6 Pulgadas Hp Procesador MTK6799, Batería 8800mAh, Bluetooth 5.4, Kit Completo Teclado, Funda y Ratón Negro",
-      "mlId": "MLM80236761",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-040",
+      "nombre": "Mario + Rabbids Sparks Of Hope Nintendo Switch 1 Eur Físico",
+      "mlId": "MLM80318142",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 45,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -778,14 +850,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "52",
-      "nombre": "HP Pavilion 17 Core 5-120U 16GB 1TB Touch HD+",
-      "mlId": "MLM56952040",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-041",
+      "nombre": "LEGO Batman Legacy of the Dark Knight - Nintendo Switch 2",
+      "mlId": "MLM75434376",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 65,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 20,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -794,14 +872,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "75",
-      "nombre": "Apple MacBook Air 13\" M5 10CPU 10GPU 24GB 1TB Plateado (2026)",
-      "mlId": "MLM1066159885",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-042",
+      "nombre": "Bandai namco de jump force, standard edition (Físico)",
+      "mlId": "MLM14141441",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 47,
+      "atributos": 29,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -810,14 +888,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "87",
-      "nombre": "Laptop Lenovo Ideapad Slim 3 IA PC Intel C3 Serie 3 304 (2026) 14\" 8GB 512GB Menta Oled",
-      "mlId": "MLM80132048",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-043",
+      "nombre": "Minecraft Nintendo Switch Standard Físico",
+      "mlId": "MLM22619571",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 59,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 29,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -826,14 +910,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "88",
-      "nombre": "Laptop Hp 255 G10 15.6 Fhd Amd Ryzen 3 7335u | 8gb Ddr5 | Ssd 512gb Nvme | Radeon 660m | Windows 11 Home | Wi-fi 6 | Teclado Retroiluminado En Español.",
-      "mlId": "MLM64969830",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-044",
+      "nombre": "EA SPORTS FC 26 - Nintendo Switch 2",
+      "mlId": "MLM57015563",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 54,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 24,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -842,13 +932,343 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "89",
-      "nombre": "Laptop Intel G6500y Ram 16gb Ssd 512gb 15.6in Win11 Pro Gris",
-      "mlId": "MLM69013704",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-045",
+      "nombre": "Captain Tsubasa II World Fighters Estándar (Físico)",
+      "mlId": "MLM71513168",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-046",
+      "nombre": "Dragon Ball Z: Kakarot Xbox One Físico",
+      "mlId": "MLM15393901",
       "rellenadas": [],
       "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-047",
+      "nombre": "Videojuego Battlefield 2042 Xbox Series X Español Físico",
+      "mlId": "MLM18616305",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-048",
+      "nombre": "Super Mario Bros Wonder Nintendo Switch 2 Edition + Meetup In Bellabel Park",
+      "mlId": "MLM66624045",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-049",
+      "nombre": "Capcom Fighting Collection 2 Switch",
+      "mlId": "MLM50240114",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PC",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-050",
+      "nombre": "Red Dead Redemption Ps4",
+      "mlId": "MLM27823721",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-051",
+      "nombre": "Metal Gear Solid: Master Collection Vol 2 - Nintendo Switch",
+      "mlId": "MLM74344570",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-052",
+      "nombre": "Ea Sports Fc 27 Nintendo Switch 2 Estándar Físico",
+      "mlId": "MLM77515506",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-053",
+      "nombre": "Pokémon Legends: Arceus",
+      "mlId": "MLM18758238",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-054",
+      "nombre": "Videojuego Fifa 22 Standard Xbox Series X Español Físico",
+      "mlId": "MLM18437550",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox Series X"
+        }
+      ],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-055",
+      "nombre": "Fifa 23 Xbox Series X Eur Físico",
+      "mlId": "MLM80271561",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-056",
+      "nombre": "EA Sports FC 24 Xbox Juego Físico",
+      "mlId": "MLM26103564",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-057",
+      "nombre": "FC 26 Standard para PS4 Sony",
+      "mlId": "MLM75630401",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-058",
+      "nombre": "Fc 25 Fifa Easports PS4",
+      "mlId": "MLM43537279",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox"
+        }
+      ],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-059",
+      "nombre": "Ea Sports Fc 26 Fifa Soccer 2026 -- Nintendo Switch 2",
+      "mlId": "MLM59417784",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-060",
+      "nombre": "Videojuego Fifa 23 Estándar Ps5 Físico Español",
+      "mlId": "MLM19540152",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
       "atributos": 35,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -858,14 +1278,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "90",
-      "nombre": "Laptop Intel G6500y Ram 8gb Ssd 256gb Win11 Pro 15.6in Gris",
-      "mlId": "MLM69013800",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-061",
+      "nombre": "FIFA 20 De lanzamiento (Físico)",
+      "mlId": "MLM15246346",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 36,
+      "atributos": 32,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -874,14 +1294,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "91",
-      "nombre": "Laptop Gamer Lenovo LOQ 15.6\" FHD AMD Ryzen 7 170 16 GB RAM 512 GB SSD NVIDIA GeForce RTX 4050 6 GB",
-      "mlId": "MLM78830231",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-062",
+      "nombre": "Videojuego FIFA 21 Legacy Edition para Nintendo Switch Físico",
+      "mlId": "MLM16142550",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 61,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 29,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -890,14 +1316,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "92",
-      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Rosa Rubor",
-      "mlId": "MLM66172675",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-063",
+      "nombre": "Fifa 22 Xbox One",
+      "mlId": "MLM18437543",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 48,
+      "atributos": 28,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -906,14 +1332,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "94",
-      "nombre": "Laptop HP 245 AMD Ryzen 3 7330U 16GB 512GB SSD 14\" W11 Teclado Español para Estudiante y Oficina",
-      "mlId": "MLM27440340",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-064",
+      "nombre": "Ea Sports Madden Nfl 27 - Playstation 5",
+      "mlId": "MLM74430324",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 64,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -922,14 +1354,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "95",
-      "nombre": "Laptop Hyjoy 15.6 Intel Celeron N5095 16+512g 1920*1080p Windows 11 Notebook Gris",
-      "mlId": "MLM52065813",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-065",
+      "nombre": "Grand Theft Auto: The Trilogy Edición Definitiva (Físico)",
+      "mlId": "MLM19176614",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 34,
+      "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -938,14 +1370,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "96",
-      "nombre": "Laptop HP 15-fc0287la AMD Ryzen 7 8GB RAM 512GB SSD 15.6\" FHD",
-      "mlId": "MLM65697857",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-067",
+      "nombre": "Grand Theft Auto VI PS5 Formato Físico con Código",
+      "mlId": "MLM79181988",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 76,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 23,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -954,14 +1392,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "97",
-      "nombre": "Laptop Vsap intel Celeron N5100 Ddr4 16gb Ram 512gb Ssd 15.6in",
-      "mlId": "MLM75901050",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-068",
+      "nombre": "Grand Theft Auto V Nueva Generación PS5 (Físico)",
+      "mlId": "MLM80271209",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 37,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -970,14 +1414,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "98",
-      "nombre": "Laptop I7 9750h Rtx3050 32gb Ram 1tb Ssd Notebook Ddr4 16in",
-      "mlId": "MLM60187256",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-069",
+      "nombre": "Grand Theft Auto VI PS5 Edición Estándar (Preventa)",
+      "mlId": "MLM2097193552",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 55,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 30,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -986,14 +1436,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "99",
-      "nombre": "Laptop i7 13620h 16gb Ram 1tb Ssd Win11 Pro DDR4 Notebook 15.6in",
-      "mlId": "MLM67333795",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "1",
+      "nombre": "Grand Theft Auto VI GTA VI Caja física con código de descarga para Ps5",
+      "mlId": "MLM74108173",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 49,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1002,14 +1458,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "100",
-      "nombre": "Laptop I7 10750h 16 Gb Ram 1 Tb Ssd Ddr4 Win11 15.6inch",
-      "mlId": "MLM67333373",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "2",
+      "nombre": "Super Smash Bros. Ultimate Nintendo Switch Físico",
+      "mlId": "MLM13876383",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 43,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 32,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1018,14 +1480,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "101",
-      "nombre": "Laptop Lenovo Ideapad 2en1 Ryzen AI 7 16GB 512GB",
-      "mlId": "MLM78960359",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "3",
+      "nombre": "Donkey Kong Bananza Nintendo Switch 2",
+      "mlId": "MLM50667117",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 52,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 29,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1034,30 +1502,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "102",
-      "nombre": "Laptop HP N150 4GB RAM 128GB UFS 14” 14-ep2112wm Azul",
-      "mlId": "MLM80736381",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "4",
+      "nombre": "Gta Grand Theft Auto Trilogy Definitive Ed ::.. Switch",
+      "mlId": "MLM19176606",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 44,
-      "atributosNuevos": 1,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "103",
-      "nombre": "Laptop HP N150 4GB RAM 128GB UFS 14” 14-ep2111wm Rosa",
-      "mlId": "MLM80736382",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 42,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 28,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1066,14 +1524,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "104",
-      "nombre": "Laptop HP 14 14-dq6103dx Intel N150 4 GB RAM 128 GB UFS pantalla 14 HD antirreflejo Windows 11 Home color Verde sauce (Willow Green)",
-      "mlId": "MLM73886109",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "5",
+      "nombre": "Sports Resort",
+      "mlId": "MLM75495385",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 71,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1082,14 +1546,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "105",
-      "nombre": "Notebook Lenovo Ideapad Slim 3i 15,6 Fhd 256gb / 16gb Ram Core I5-1355u - Gray",
-      "mlId": "MLM71570920",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "6",
+      "nombre": "Tomodachi Life: Living The Dream - Nintendo Switch",
+      "mlId": "MLM65196728",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 34,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1098,14 +1568,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "106",
-      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Color Plata",
-      "mlId": "MLM66172676",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "7",
+      "nombre": "Minecraft Nintendo Switch Standard Edition Físico Mojang",
+      "mlId": "MLM15256378",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 48,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 29,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1114,14 +1590,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "107",
-      "nombre": "Laptop Asus Vivobook S16 M3607 16gb 512gb Salvia Green",
-      "mlId": "MLM67135049",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "8",
+      "nombre": "Super Mario Galaxy + Super Mario Galaxy 2 Nintendo Switch Físico",
+      "mlId": "MLM57063825",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 61,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 29,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1130,14 +1612,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "108",
-      "nombre": "Laptop Intel Pentium Gold 6500Y 16GB Ram 256GB Ssd 15.6inch 1920X1080px Computadoras Notebook",
-      "mlId": "MLM54956346",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "9",
+      "nombre": "Videojuego Metroid Prime 4 Beyond 15+ Nintendo Switch",
+      "mlId": "MLM56728351",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 45,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1146,14 +1634,796 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "laptops",
-      "titulo": "Laptops",
-      "id": "109",
-      "nombre": "Laptop Intel Core I3 Notebook 8Gb Ram Ssd 256Gb Pantalla 15.6 Pulgadas 1920*1080 Px Color Plata Windows 11 Pro",
-      "mlId": "MLM66764952",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "10",
+      "nombre": "The Legend Of Zelda: Tears Of The Kingdom Nintendo Switch Físico",
+      "mlId": "MLM22384557",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 65,
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "11",
+      "nombre": "Videojuego Nintendo Switch Super Mario Bros. Wonder Físico",
+      "mlId": "MLM27826560",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "12",
+      "nombre": "Saros - Juego Ps5",
+      "mlId": "MLM67130511",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "13",
+      "nombre": "Juego Ps4 Farpoint",
+      "mlId": "MLM21770307",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "14",
+      "nombre": "Monopoly Juego Xbox Series X",
+      "mlId": "MLM80595345",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox"
+        }
+      ],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "15",
+      "nombre": "Avatar Frontiers Of Pandora Juego Xbox Series X",
+      "mlId": "MLM29033209",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "16",
+      "nombre": "Pokemon Scarlet Nintendo Switch",
+      "mlId": "MLM28929038",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "17",
+      "nombre": "Pokémon Shield Nintendo Switch",
+      "mlId": "MLM15246112",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "18",
+      "nombre": "Juego Ps4 Awesomenauts Assemble",
+      "mlId": "MLM29284758",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "19",
+      "nombre": "Turok Trilogy Bundle Juego Nintendo Switch",
+      "mlId": "MLM61640919",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "20",
+      "nombre": "MySims Cozy Bundle Juego PS5",
+      "mlId": "MLM62773574",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "21",
+      "nombre": "Juego Ps4 South Park",
+      "mlId": "MLM21253735",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 12,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "22",
+      "nombre": "Gran Turismo Psp",
+      "mlId": "MLM34101254",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "23",
+      "nombre": "Jagged Alliance: ¡Furia! juego Ps4",
+      "mlId": "MLM30113840",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "24",
+      "nombre": "EA Sports FC 26 Juego Xbox Series X One Multijugador Física Español",
+      "mlId": "MLM53395341",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "25",
+      "nombre": "Ea Sports Fc 26 - Playstation 4",
+      "mlId": "MLM53897849",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "26",
+      "nombre": "Juego Nintendo Switch Princess Peach Showtime",
+      "mlId": "MLM32487605",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "27",
+      "nombre": "Juego Nintendo World Championships NES Edition para Nintendo Switch Físico",
+      "mlId": "MLM44134309",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "28",
+      "nombre": "Juego Ps5 The Calígula Effect 2 Fisico",
+      "mlId": "MLM28689037",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 8,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "29",
+      "nombre": "Ea Sports Fc 26 - Nintendo Switch",
+      "mlId": "MLM54118461",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "30",
+      "nombre": "Juego Ps5 Playstation God Of War Ragnarok Ss",
+      "mlId": "MLM35959995",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "31",
+      "nombre": "Nintendo Juego Pokémon Violet Switch",
+      "mlId": "MLM40902770",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "32",
+      "nombre": "Juego Ps4 Injustice 2 Físico",
+      "mlId": "MLM28685593",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "33",
+      "nombre": "Juego Xbox 360 Lego The Movie Sellado",
+      "mlId": "MLM21703102",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 11,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "34",
+      "nombre": "Pokémon Pokopia - Nintendo Switch 2",
+      "mlId": "MLM63980306",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "35",
+      "nombre": "Juego Ps5 Regresa a Monkey Island Midia Fisica",
+      "mlId": "MLM36220657",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 8,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "36",
+      "nombre": "Juego Nintendo Switch Super Mario Party Jamboree",
+      "mlId": "MLM47224089",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "37",
+      "nombre": "Pokemon Scarlet Nintendo Switch (digital)",
+      "mlId": "MLM56628258",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 10,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "38",
+      "nombre": "Pokémon Scarlet Nintendo Switch Físico",
+      "mlId": "MLM19711677",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "39",
+      "nombre": "Juego Ps5 Gear Club Unlimited 2 Ultimate Edition // Físico",
+      "mlId": "MLM22294413",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "40",
+      "nombre": "Dead Rising Deluxe Remaster Juego PS5 Físico Acción Capcom",
+      "mlId": "MLM41518982",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "41",
+      "nombre": "Juego Nintendo Switch Activision Crash Nitro Fueled Físico",
+      "mlId": "MLM45901862",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "42",
+      "nombre": "Sega Rise Of Nightmares - Juego Xbox 360 Fisico",
+      "mlId": "MLM39172691",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "43",
+      "nombre": "Call Of Duty: Ghosts - Ps3",
+      "mlId": "MLM24577461",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "44",
+      "nombre": "Pokémon Shining Pearl Nintendo Switch Latam",
+      "mlId": "MLM50751308",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "45",
+      "nombre": "Ride 2 Juego Ps4 - Motos - Express - Zonagamerchile",
+      "mlId": "MLM36288225",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 12,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "46",
+      "nombre": "Pokemon Legends Arceus Nintendo Switch (Digital)",
+      "mlId": "MLM56737891",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 10,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "48",
+      "nombre": "The Legend Of Zelda: Link's Awakening",
+      "mlId": "MLM15249449",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "49",
+      "nombre": "Ps5 Ea Sports Fc 24",
+      "mlId": "MLM28296454",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "50",
+      "nombre": "Dark Souls 2 Juego Ps4 Y Sellado",
+      "mlId": "MLM21337802",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "51",
+      "nombre": "Nintendo Switch 2 Metroid Prime 4: Beyond Estandar",
+      "mlId": "MLM56728307",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "52",
+      "nombre": "Videojuego Grand Theft Auto V Rockstar Games Ps4 Físico +17",
+      "mlId": "MLM21726660",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "53",
+      "nombre": "Yoshi and the Mysterious Book - Nintendo Switch 2",
+      "mlId": "MLM67975233",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
