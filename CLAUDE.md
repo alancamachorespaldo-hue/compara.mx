@@ -877,6 +877,21 @@ Lo que el módulo trata distinto en cada red, porque no son lo mismo:
 · «✦ Escribir con Claude» usa la capacidad `sample`: la página le pide el texto con los datos
   reales del producto. Por eso el Centro ahora se publica con `capabilities: {db, user, sample}`.
 
+**Un filtro puesto se tiene que ver puesto (9-dic-2026).** Al elegir «Pausado (en cualquier
+tienda)» en el desplegable, la lista salía recortada y nada en la pantalla decía por qué: ni el
+chip de arriba ni el desplegable cambiaban de aspecto. Ahora el control con filtro se marca con
+el color de la casa (`.inp.act`), el chip de los KPIs que corresponde al filtro lleva contorno, y
+la fila «Viendo» lista **cada filtro activo con su ✕** (estado, motivo, texto, tienda, bajadas),
+así que se quita uno sin perder los demás. «Quitar todos» aparece solo cuando hay más de uno.
+
+**Del Centro a GitHub sin pasar por la máquina (9-dic-2026).** Cuando hay cambios guardados en la
+pestaña «Editar», la barra del Gestor enseña **«N productos sin aplicar»** con «Copiar para
+publicar» (JSON a secas, el que acepta el campo del workflow), un enlace a
+`aplicar-productos.yml` y «Ver cuáles» (deja en la lista solo lo editado). El botón «Copiar
+cambios» de dentro de la ficha sigue donde estaba, con las instrucciones para la terminal
+alrededor. Un cambio que la base ya trae **sale solo de la cola** (`ediOlvidarAplicados()`), que
+es lo que evita que «3 sin aplicar» se quede ahí para siempre después de correr el workflow.
+
 **Editar un producto desde el Centro** (pestaña «Editar» del detalle, 25-nov-2026): nombre, marca,
 `precioML`, `precioAmz`, `linkML`, `linkAmz`, `mlId`, `activo`, `pausaML`, `pausaAmz` y
 `_eliminado`. Se guarda en la colección `productos` de su `db` —**solo los campos que cambiaron**,
@@ -922,6 +937,15 @@ republicar.
   `generar-centro.js`, `check-site.js` y `validar-datos.js`, y hace commit. Es el camino por el
   que un producto de la bandeja llega al sitio sin tocar la máquina. Lo pegado viaja por variable
   de entorno, no interpolado en el shell.
+- `aplicar-productos.yml` ("Aplicar cambios de producto (Centro)") — **manual**: recibe en
+  `cambios` el JSON del botón «Copiar para publicar» de la sección **«Editado aquí»** del Gestor
+  y corre `aplicar-productos.mjs` (con `aplicar` y `forzar` como casillas), `sync-pausas.js`,
+  `sync-hub-counts.js`, `generar-centro.js`, `check-site.js` y `validar-datos.js`, y hace commit.
+  Existe desde el 9-dic-2026: hasta entonces un cambio hecho en la pestaña «Editar» solo podía
+  aplicarse corriendo el script en la máquina, así que **pegarle un enlace nuevo a un producto
+  que lo había perdido** —el caso de todos los días, los que el Gestor marca «necesita un link
+  nuevo»— no tenía camino desde el panel. Es el gemelo de `publicar-nuevos.yml` para los
+  productos que YA están en la base. Lo pegado viaja por variable de entorno.
 - `publicar-redes.yml` ("Publicar en redes (Facebook e Instagram)") — **manual**: recibe en
   `publicaciones` el JSON del botón «Copiar para publicar» del Centro y corre
   `publicar-redes.mjs`. Sin marcar «aplicar» solo valida (publicar es irreversible). Al final

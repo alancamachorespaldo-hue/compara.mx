@@ -1,0 +1,128 @@
+name: Aplicar cambios de producto (Centro)
+
+# Lleva al sitio lo que Alan editó a mano en la pestaña «Editar» del Gestor del Centro de
+# Control: un enlace de afiliado nuevo, un precio, una pausa, el ID de catálogo, el nombre.
+#
+# Cómo se usa: Gestor → abres el producto → pestaña «Editar» → «Guardar cambios». Eso queda
+# guardado en el Centro, no en el repo. Cuando tengas los que quieras, en la barra del Gestor
+# sale «N productos sin aplicar» → «Copiar para publicar» → Run workflow y lo pegas en `cambios`.
+#
+# Por qué existe este workflow: hasta el 9-dic-2026 el único camino era copiar el JSON y correr
+# `aplicar-productos.mjs` en la máquina, así que pegarle un enlace nuevo a un producto que lo
+# había perdido —lo más común: se ven en el Gestor como «necesita un link nuevo»— no tenía forma
+# de llegar al sitio desde el panel. El alta de la bandeja ya iba por aquí; esto es su gemelo
+# para los productos que YA están en la base.
+#
+# Candados (los pone scripts/aplicar-productos.mjs, no este archivo): tope de salto del 25% en
+# los precios, un linkAmz sin tag=guiasdecomp01-20 se rechaza, un campo fuera de la lista se
+# rechaza, `_eliminado` solo marca, y una pausa puesta aquí queda como a mano. Viaja solo lo que
+# cambió, campo por campo, así que no pisa lo que haya escrito la corrida de precios entre medias.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cambios:
+        description: 'El JSON del botón «Copiar para publicar» del Gestor (sección «Editado aquí»)'
+        required: true
+        type: string
+      aplicar:
+        description: '¿Aplicar de verdad? (si no, solo dice qué haría)'
+        type: boolean
+        default: true
+      forzar:
+        description: 'Saltarse el tope de salto del 25% en los precios (solo si sabes que el precio es ese)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: datos-comparalo
+  cancel-in-progress: false
+
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm install
+
+      - name: Guardar lo pegado en un archivo
+        env:
+          CAMBIOS: ${{ inputs.cambios }}
+        # Por variable de entorno y no interpolado en el `run`: lo que se pega es texto libre y
+        # no tiene por qué acabar dentro de un comando de shell.
+        run: |
+          printf '%s' "$CAMBIOS" > cambios.json
+          node -e "
+            const c = JSON.parse(require('fs').readFileSync('cambios.json','utf8'));
+            const lista = Array.isArray(c) ? c : Object.values(c);
+            console.log(lista.length + ' producto(s):');
+            for (const x of lista) console.log('  · ' + x.cat + ' / ' + x.id + ' → ' + Object.keys(x.cambios||{}).join(', '));
+          "
+
+      - name: Aplicar los cambios a la base y a las páginas
+        env:
+          APLICAR: ${{ inputs.aplicar && '--aplicar' || '' }}
+          FORZAR: ${{ inputs.forzar && '--forzar' || '' }}
+        run: node scripts/aplicar-productos.mjs cambios.json $APLICAR $FORZAR
+
+      # Las pausas, lo inactivo y lo eliminado no los escribe aplicar-productos.mjs en el HTML:
+      # los aplica esto, con el mismo criterio con el que la página decide qué enseñar. Y un
+      # producto que recupera su enlace vuelve a la página por aquí.
+      - name: Aplicar pausas a las páginas
+        if: ${{ inputs.aplicar }}
+        run: node scripts/sync-pausas.js
+
+      - name: Cuadrar los contadores de los hubs
+        if: ${{ inputs.aplicar }}
+        run: node scripts/sync-hub-counts.js
+
+      - name: Resumir todo para el Centro de Control
+        if: ${{ inputs.aplicar }}
+        run: node scripts/generar-centro.js
+
+      - name: Revisar el sitio
+        if: ${{ inputs.aplicar }}
+        run: node scripts/check-site.js
+
+      - name: Revisar que los datos estén sanos
+        if: ${{ inputs.aplicar }}
+        run: node scripts/validar-datos.js
+
+      - name: Commit y push si hay cambios
+        if: ${{ inputs.aplicar }}
+        run: |
+          rm -f cambios.json
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # -u y no -A: solo lo ya versionado que esta corrida tocó (la base, las páginas de esas
+          # categorías y los JSON del Centro).
+          git add -u
+          git add scripts/centro-bandeja 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "Sin cambios: ningún producto se movió (puede que el tope de salto los frenara; mira el paso de arriba)."
+            exit 0
+          fi
+          git commit -m "fix(productos): cambios hechos a mano en el Centro $(date +'%Y-%m-%d')"
+          for intento in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::El rebase chocó con otro commit del remoto. No se publica nada; revísalo a mano."
+              exit 1
+            fi
+            node scripts/validar-datos.js || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push rechazado (intento $intento de 3); vuelvo a traer el remoto."
+          done
+          exit 1

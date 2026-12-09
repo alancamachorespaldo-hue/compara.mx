@@ -97,6 +97,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pbar>.lb{flex:none;min-width:86px;font-size:10.5px;font-weight:700;letter-spacing:.05em;
   text-transform:uppercase;color:var(--faint)}
 .pbar .sep{color:var(--faint);font-size:11px}
+/* Un filtro puesto tiene que verse PUESTO (9-dic-2026, Alan): con «Pausado» elegido en el
+   desplegable, la barra seguía igual que sin filtro y nada decía que la lista estaba recortada. */
+.inp.act{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac-soft)}
+.fchip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
+  padding:2px 6px 2px 9px;border-radius:999px;background:var(--ac-soft);color:var(--ac);
+  border:1px solid var(--ac)}
+.fchip button{all:unset;cursor:pointer;font-weight:700;line-height:1;padding:0 2px;opacity:.75}
+.fchip button:hover{opacity:1}
 .sech h2{font-size:15px}
 .sech .note{color:var(--muted);font-size:12px}
 
@@ -989,7 +997,7 @@ var pTope=200, pSel=null;
 /* El motivo por el que un producto no se ve, como filtro. No vive en el <select> #pest porque
    es otra pregunta —ahi se elige el estado en la base, aqui el porque de la pagina— y porque
    asignarle al <select> un valor que no es ninguna de sus <option> lo deja en '' sin avisar. */
-var pMot='';
+var pMot='', pSoloEdi=false;
 /* Un producto marcado como eliminado ya no es inventario: la corrida lo borra de la base y de
    su página en cuanto confirma que no existe en Mercado Libre, así que mientras tanto estorba en
    la lista y falsea las cuentas. Queda fuera salvo que se pida su estado a propósito. */
@@ -1004,6 +1012,7 @@ function filtrados(o){
   return D.productos.filter(function(p){
     if(cat&&p.cat!==cat)return false;
     if(mot&&p.motivo!==mot)return false;
+    if(pSoloEdi&&!EDI[p.cat+'__'+p.id])return false;
     if(p.eliminado&&est!=='eliminado'&&!o.conEliminados)return false;
     if(est==='visible'&&!p.visible)return false;
     else if(est==='oculto'&&p.visible)return false;
@@ -1087,9 +1096,21 @@ function pintarCmdBarra(){
     b.title=pc;
   }
 }
+/** Deja marcado el control que tiene un filtro puesto: un <select> en un valor que no es el de
+    siempre no se distingue de uno sin tocar, y esa es media explicación de «filtré pausados y no
+    se nota» (9-dic-2026, Alan). */
+function pMarcarControles(){
+  [['pest',function(){return !!el('pest').value}],
+   ['pcat',function(){return !!el('pcat').value}],
+   ['ptienda',function(){return !!el('ptienda').value}],
+   ['pq',function(){return !!el('pq').value.trim()}]].forEach(function(x){
+    var n=el(x[0]); if(n)n.classList.toggle('act',x[1]());
+  });
+}
 function pintarProductos(){
   pedirImgs();
   if(!el('pcat').options.length)llenarSelects();
+  pMarcarControles();
   pintarKpis();
   pintarCmdBarra();
   // El filtro «Nuevos sin publicar» no mira la base: mira la bandeja, que es otra lista con
@@ -1150,14 +1171,67 @@ function pDesgloseHTML(donde,cuantosFiltrados){
     partes.push(chip(grupos[k],etq,m[0],attr,act,m[2].replace(/<[^>]+>/g,'')));
   });
   var sumaOk=(enWeb+claves.reduce(function(n,k){return n+grupos[k]},0))===todos.length;
-  var hayFiltro=!!(est||pMot||el('pq').value.trim()||el('ptienda').value||el('pbaj').checked);
+  /* Cada filtro puesto, con su nombre y su ✕. El desplegable de estado tiene valores que no son
+     ninguno de los chips de arriba —«Pausado (en cualquier tienda)», «Sin ID», «Inactivo»…—, así
+     que sin esto la lista salía recortada y nada en la barra decía por qué (9-dic-2026, Alan). */
+  var activos=[];
+  var sel=el('pest').options[el('pest').selectedIndex];
+  if(est)activos.push(['est','Estado: '+(sel?sel.text:est)]);
+  if(pMot){
+    var m=MOTIVOS[pMot]||['mute',pMot,''];
+    activos.push(['mot','Motivo: '+(m[1].indexOf('·')>0?m[1].split('·')[1].trim():m[1])]);
+  }
+  if(el('pq').value.trim())activos.push(['q','Texto: «'+el('pq').value.trim()+'»']);
+  if(el('ptienda').value){
+    var t=el('ptienda').options[el('ptienda').selectedIndex];
+    activos.push(['tienda',t?t.text:el('ptienda').value]);
+  }
+  if(el('pbaj').checked)activos.push(['baj','Solo bajadas']);
   return '<div class="pbar"><span class="lb">'+esc(donde)+'</span>'+
     '<span class="sm"><b>'+fmt(todos.length)+'</b> en la base'+(sumaOk?' =':'')+'</span>'+
     partes.join('<span class="sep">+</span>')+
     '</div>'+
     '<div class="pbar"><span class="lb">Viendo</span>'+
-    '<span class="sm"><b>'+fmt(cuantosFiltrados)+'</b> con los filtros de ahora</span>'+
-    (hayFiltro?'<button class="btn sm" id="pLimpia" type="button" title="Deja el estado, el motivo, el texto, la tienda y las bajadas sin filtro. La categoria se queda.">Quitar filtros</button>':'')+
+    '<span class="sm"><b>'+fmt(cuantosFiltrados)+'</b> '+(activos.length?'con estos filtros':'sin filtros')+'</span>'+
+    activos.map(function(a){
+      return '<span class="fchip">'+esc(a[1])+'<button type="button" data-quita="'+a[0]+'" title="Quitar este filtro">✕</button></span>';
+    }).join('')+
+    (activos.length>1?'<button class="btn sm" id="pLimpia" type="button" title="Deja el estado, el motivo, el texto, la tienda y las bajadas sin filtro. La categoría se queda.">Quitar todos</button>':'')+
+    '</div>'+
+    pEditadosHTML();
+}
+/* La cola de ediciones del Gestor, con el mismo camino que la bandeja: copiar y pegar en un
+   workflow. Antes «Copiar cambios» vivía SOLO dentro de la pestaña Editar de un producto, y
+   copiaba un texto con instrucciones alrededor del JSON —útil para la terminal, imposible de
+   pegar en GitHub—, así que pegar un enlace de afiliado aquí no tenía forma de llegar al sitio
+   sin abrir la máquina (9-dic-2026, Alan). */
+/* Un cambio que la base ya trae esta APLICADO: fuera de la cola. Sin esto, «3 sin aplicar»
+   se quedaria para siempre despues de correr el workflow, y el dia que pegaras un enlace de
+   verdad no sabrias cual de los tres es nuevo. Se mira cada campo contra la base del repo, que
+   es la misma comparacion que hace ediGuardar al guardar. */
+function ediOlvidarAplicados(){
+  if(!D||!D.productos)return;
+  Object.keys(EDI).forEach(function(k){
+    var e=EDI[k], c=e&&e.cambios; if(!c)return;
+    var p=D.productos.filter(function(x){return x.cat===e.cat&&String(x.id)===String(e.id)})[0];
+    if(!p)return;                                   // ya no esta en la base: no se toca
+    var queda=Object.keys(c).some(function(campo){return !ediIgual(campo,c[campo],ediBase(p,campo))});
+    if(queda)return;
+    delete EDI[k];
+    if(PDB)try{PDB.collection('productos').doc(k).delete()}catch(_){}
+  });
+}
+function pEditadosHTML(){
+  ediOlvidarAplicados();
+  var n=Object.keys(EDI).length;
+  if(!n)return '';
+  var cats={}; Object.keys(EDI).forEach(function(k){cats[EDI[k].cat]=1});
+  return '<div class="pbar"><span class="lb">Editado aquí</span>'+
+    '<span class="chip warn">'+fmt(n)+(n===1?' producto sin aplicar':' productos sin aplicar')+
+      ' · '+Object.keys(cats).length+(Object.keys(cats).length===1?' categoría':' categorías')+'</span>'+
+    '<button class="btn sm pri" id="pEdiCopia" type="button" title="Copia el JSON de todos los cambios guardados aquí, listo para pegarlo en el workflow">Copiar para publicar</button>'+
+    '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/aplicar-productos.yml" target="_blank" rel="noopener">Publicar en GitHub ↗</a>'+
+    '<button class="btn sm" id="pEdiVer" type="button" title="Deja en la lista solo los productos que editaste aquí">Ver cuáles</button>'+
     '</div>';
 }
 function llenarSelects(){
@@ -2203,11 +2277,14 @@ function pintarKpis(){
   var nTit=listos
     ? 'Fichas pendientes en la bandeja'+(h.quitados?', ya sin las '+fmt(h.quitados)+' que quitaste aquí':'')
     : 'Del índice de la última búsqueda'+(quit?', menos las '+fmt(quit)+' que quitaste aquí':'')+'. Las fichas se bajan al elegir la categoría.';
+  // Marcado el que está puesto: estos chips son el filtro, y antes no había manera de saber
+  // cuál de los cuatro estaba aplicado.
+  var act=function(v){return (el('pest').value===v&&!pMot)?' ac" style="outline:2px solid var(--ac);outline-offset:1px':''};
   el('pKpis').innerHTML=
-    '<button class="chip ok" type="button" data-est="visible">✓ '+fmt(enWeb)+' publicados</button> '+
-    '<button class="chip warn" type="button" data-est="pausados">⏸ '+fmt(paus)+' pausados</button> '+
-    '<button class="chip" type="button" data-est="nuevos" title="'+esc(nTit)+'">▣ '+fmt(nMostrar)+' nuevos sin publicar</button> '+
-    '<button class="chip '+((listos?h.atencion:atencion)?'bad':'mute')+'" type="button" data-est="nuevos-sin-validar" title="Sin enlace de afiliado o sin una característica obligatoria: no se pueden publicar así.">⚠ '+(listos?'':'≈ ')+fmt(listos?h.atencion:atencion)+' requieren atención</button>'+
+    '<button class="chip ok'+act('visible')+'" type="button" data-est="visible">✓ '+fmt(enWeb)+' publicados</button> '+
+    '<button class="chip warn'+act('pausados')+'" type="button" data-est="pausados">⏸ '+fmt(paus)+' pausados</button> '+
+    '<button class="chip'+act('nuevos')+'" type="button" data-est="nuevos" title="'+esc(nTit)+'">▣ '+fmt(nMostrar)+' nuevos sin publicar</button> '+
+    '<button class="chip '+((listos?h.atencion:atencion)?'bad':'mute')+act('nuevos-sin-validar')+'" type="button" data-est="nuevos-sin-validar" title="Sin enlace de afiliado o sin una característica obligatoria: no se pueden publicar así.">⚠ '+(listos?'':'≈ ')+fmt(listos?h.atencion:atencion)+' requieren atención</button>'+
     (quit?' <button class="chip mute" type="button" data-est="nuevos" title="Los quitaste en este Centro. No vuelven, pero la última búsqueda del repo todavía los cuenta: de ahí la diferencia con lo que ves en la tabla.">'+fmt(quit)+' quitados aquí</button>':'')+
     (D.bandeja&&D.bandeja.generado?' <span class="sm">· última búsqueda de catálogo: '+esc(fecha(D.bandeja.generado))+'</span>':'');
 }
@@ -2492,11 +2569,11 @@ el('pDetail').addEventListener('click',function(e){
   var b=e.target.closest('[data-tab]');
   if(b){pTab=b.getAttribute('data-tab'); pEditEsp=false; detalle(pSel); return}
   var id=e.target.id;
-  if(id==='edi_ok'){ if(ediGuardar(pSel))detalle(pSel); return }
+  if(id==='edi_ok'){ if(ediGuardar(pSel)){pintarProductos(); detalle(pSel);} return }
   if(id==='edi_no'){ pTab='resumen'; detalle(pSel); return }
   if(id==='edi_del'){
     if(PDB)PDB.collection('productos').doc(ediKey(pSel)).delete();
-    delete EDI[ediKey(pSel)]; detalle(pSel); toast('Cambios descartados'); return;
+    delete EDI[ediKey(pSel)]; pintarProductos(); detalle(pSel); toast('Cambios descartados'); return;
   }
   if(id==='edi_copy'){
     var pend=Object.keys(EDI).map(function(k){var x=EDI[k];
@@ -2573,9 +2650,29 @@ el('pcount').addEventListener('click',function(e){
     el('pest').value='';
     pTope=200;pintarProductos();return;
   }
+  var qx=e.target.closest('[data-quita]');
+  if(qx){
+    var cual=qx.getAttribute('data-quita');
+    if(cual==='est')el('pest').value='';
+    if(cual==='mot')pMot='';
+    if(cual==='q')el('pq').value='';
+    if(cual==='tienda')el('ptienda').value='';
+    if(cual==='baj')el('pbaj').checked=false;
+    pTope=200; pintarProductos(); return;
+  }
   if(e.target.id==='pLimpia'){
     el('pest').value=''; el('pq').value=''; el('ptienda').value=''; el('pbaj').checked=false;
-    pMot=''; pTope=200; pintarProductos(); return;
+    pMot=''; pSoloEdi=false; pTope=200; pintarProductos(); return;
+  }
+  if(e.target.id==='pEdiVer'){ pSoloEdi=!pSoloEdi; pTope=200; pintarProductos(); return }
+  if(e.target.id==='pEdiCopia'){
+    /* JSON a secas, que es lo que acepta el campo del workflow. El botón de la pestaña Editar
+       copia lo mismo envuelto en instrucciones para la terminal; ese sigue donde estaba. */
+    var pend=Object.keys(EDI).map(function(k){var x=EDI[k];
+      return {cat:x.cat,id:x.id,nombre:x.nombre,cambios:x.cambios}});
+    copiar(JSON.stringify(pend));
+    toast('Copiados '+pend.length+' · pégalo en el workflow «Aplicar cambios de producto»');
+    return;
   }
   var b=e.target.closest('[data-est]');if(!b)return;
   pFiltrar(b.getAttribute('data-est'));
