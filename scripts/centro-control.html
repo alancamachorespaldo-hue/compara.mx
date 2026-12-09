@@ -1599,7 +1599,11 @@ function banResumen(){
   var idx=banIndice(), claves=Object.keys(idx).filter(function(c){return (idx[c].nuevos||0)+(idx[c].revisar||0)>0});
   var q=el('pq').value.trim().toLowerCase();
   if(q)claves=claves.filter(function(c){return (idx[c].titulo+' '+c).toLowerCase().indexOf(q)>=0});
-  claves.sort(function(a,b){return (idx[b].nuevos+idx[b].revisar)-(idx[a].nuevos+idx[a].revisar)});
+  /* Se ordena por lo que QUEDA por trabajar, no por lo que trajo la búsqueda: una categoría
+     que ya vaciaste a mano no tiene por qué encabezar la tabla (iPhone salía arriba con 0
+     pendientes y 208 quitados). */
+  var pendDe=function(c){return Math.max(0,(idx[c].nuevos||0)+(idx[c].revisar||0)-banQuitados(c))};
+  claves.sort(function(a,b){return pendDe(b)-pendDe(a)});
   var totPend=0,totQuit=0;
   el('pHead').innerHTML='<tr><th>Categoría</th><th class="num">Pendientes</th><th class="num">Se venden hoy</th>'+
     '<th class="num">Falta enlace</th><th class="num">Requieren atención</th><th class="num">Quitados aquí</th><th></th></tr>';
@@ -1607,14 +1611,20 @@ function banResumen(){
     var i=idx[c], quit=banQuitados(c), pend=Math.max(0,(i.nuevos||0)+(i.revisar||0)-quit);
     totPend+=pend; totQuit+=quit;
     var cargada=!!BAN[c];
-    return '<tr data-bcat="'+esc(c)+'" style="cursor:pointer">'+
-      '<td><span class="nm">'+esc(i.titulo||c)+'</span>'+(cargada?' <span class="chip ok" title="Ya bajada en esta sesión">✓ abierta</span>':'')+'</td>'+
+    /* Las otras columnas salen del índice del repo, que NO descuenta lo que quitaste aquí. Si
+       ya no queda nada pendiente, enseñarlas sería contradecir la primera columna («0
+       pendientes · 182 falta enlace»), así que la fila se apaga entera. */
+    var hay=pend>0;
+    return '<tr data-bcat="'+esc(c)+'" style="cursor:pointer'+(hay?'':';opacity:.55')+'">'+
+      '<td><span class="nm">'+esc(i.titulo||c)+'</span>'+
+        (cargada?' <span class="chip ok" title="Ya bajada en esta sesión">✓ abierta</span>':'')+
+        (hay?'':' <span class="chip mute" title="Lo que trajo la búsqueda lo quitaste tú en el Centro. Vuelve a buscar catálogo para traer más.">nada pendiente</span>')+'</td>'+
       '<td class="num"><b>'+fmt(pend)+'</b></td>'+
-      '<td class="num">'+(i.seVenden?'<span class="chip ok">'+fmt(i.seVenden)+'</span>':'—')+'</td>'+
-      '<td class="num">'+(i.sinEnlace?fmt(i.sinEnlace):'—')+'</td>'+
-      '<td class="num">'+(i.atencion?'<span class="chip warn">'+fmt(i.atencion)+'</span>':'—')+'</td>'+
+      '<td class="num">'+(hay&&i.seVenden?'<span class="chip ok">'+fmt(i.seVenden)+'</span>':'—')+'</td>'+
+      '<td class="num">'+(hay&&i.sinEnlace?fmt(i.sinEnlace):'—')+'</td>'+
+      '<td class="num">'+(hay&&i.atencion?'<span class="chip warn">'+fmt(i.atencion)+'</span>':'—')+'</td>'+
       '<td class="num sm">'+(quit?fmt(quit):'—')+'</td>'+
-      '<td><button class="btn sm pri" type="button" data-bcat="'+esc(c)+'">Trabajar ↓</button></td></tr>';
+      '<td>'+(hay?'<button class="btn sm pri" type="button" data-bcat="'+esc(c)+'">Trabajar ↓</button>':'<button class="btn sm" type="button" data-bcat="'+esc(c)+'">Ver</button>')+'</td></tr>';
   }).join(''):'<tr><td colspan="7"><div class="empty">La bandeja está vacía. Usa «Buscar catálogo en API de Mercado Libre» para llenarla.</div></td></tr>';
   el('pMore').hidden=true;
   el('pcount').innerHTML=
