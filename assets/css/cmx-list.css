@@ -326,9 +326,6 @@
   .cl-f-foot .cl-btn-green { border-radius: 12px; height: 48px; width: 100%; font-size: 17px; }
 
   .cl-bar { gap: 8px; margin-bottom: 6px; }
-  .cl-open { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--cl-green-action); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
-  .cl-open em { font-style: normal; background: #fff; color: var(--cl-green); border-radius: 999px; min-width: 20px; height: 20px; font-size: 12px; display: none; place-items: center; padding: 0 5px; }
-  .cl-open em.is-on { display: inline-grid; }
   .cl-sort { height: 42px; flex: 1; min-width: 0; justify-content: center; }
   .cl-sort select { max-width: 100%; }
   .cl-chips { order: 3; width: 100%; }
@@ -427,11 +424,21 @@
 .cl-step-n.is-on { background: var(--cl-green-action); color: #fff; box-shadow: 0 0 0 1.5px #fff; }
 .is-stuck .cl-step-n { background: var(--cl-green-soft); color: var(--cl-green); }
 .is-stuck .cl-step-n.is-on { background: var(--cl-green-action); color: #fff; box-shadow: none; }
-.cl-open { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--cl-green-action); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
-.cl-open:hover { background: var(--cl-green); }
-.cl-open em, .cl-open em.is-on { font-style: normal; display: inline-grid; place-items: center; background: #fff; color: var(--cl-green); border-radius: 999px; min-width: 20px; height: 20px; font-size: 12px; padding: 0 5px; }
-.cl-open svg { transition: transform .15s; }
-.cl-nofilters .cl-open svg { transform: rotate(-90deg); }
+/* ── Botón de filtros con jerarquía (icono · Filtros · Personaliza tu búsqueda · frase · flecha) ──
+   El contenido lo arma cmx-list.js; aquí vive el aspecto de tarjeta verde compacta. */
+.cl-open { display: inline-flex; align-items: center; gap: 11px; min-height: 52px; max-width: 350px; padding: 7px 14px; border: 0; border-radius: 16px; background: var(--cl-green-action); color: #fff; text-align: left; cursor: pointer; box-shadow: 0 4px 14px rgba(0,104,71,.26); transition: background .15s, box-shadow .15s, transform .12s; }
+.cl-open:hover { background: var(--cl-green); color: #fff; box-shadow: 0 6px 18px rgba(0,104,71,.32); }
+.cl-open:active { transform: translateY(1px); }
+.cl-open-ic { flex-shrink: 0; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.18); color: #fff; }
+.cl-open-tx { flex: 1; min-width: 0; display: grid; line-height: 1.15; }
+.cl-open-tx small, .cl-open-tx b, .cl-open-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-open-tx small { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.82); }
+.cl-open-tx b { font-size: 15px; font-weight: 800; letter-spacing: -.3px; }
+.cl-open-sub { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.9); }
+.cl-open-n { font-style: normal; flex-shrink: 0; display: none; place-items: center; background: #fff; color: var(--cl-green); border-radius: 999px; min-width: 22px; height: 22px; font-size: 12.5px; font-weight: 800; padding: 0 6px; }
+.cl-open-n.is-on { display: inline-grid; }
+.cl-open-chev { flex-shrink: 0; color: rgba(255,255,255,.95); transition: transform .15s; }
+.cl-nofilters .cl-open .cl-open-chev { transform: rotate(-90deg); }
 .cl-bar .cl-chip { background: var(--cl-green-soft); border-color: var(--cl-green-soft); color: var(--cl-text); }
 .cl-chips-clear { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--cl-green); font-size: 13.5px; font-weight: 800; cursor: pointer; padding: 6px 4px; white-space: nowrap; }
 .cl-chips-clear:hover { text-decoration: underline; }
@@ -453,9 +460,17 @@
   .cl-sticky { margin-top: -30px; }
   .cl-steps-wrap { padding: 0 12px; }
   .cl-bar-wrap { padding: 10px 12px 0; }
-  .cl-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
-  .cl-open { grid-column: 1; grid-row: 1; justify-self: start; }
-  .cl-saved { grid-column: 2; grid-row: 1; justify-self: end; }
+  .cl-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .cl-open { grid-column: 1; grid-row: 1; justify-self: stretch; width: 100%; max-width: none; min-height: 50px; padding: 6px 8px; gap: 6px; border-radius: 14px; }
+  .cl-open-ic { width: 29px; height: 29px; border-radius: 9px; }
+  .cl-open-ic svg { width: 17px; height: 17px; }
+  .cl-open-chev { width: 15px; height: 15px; }
+  .cl-open-tx small { font-size: 9px; }
+  .cl-open-tx b { font-size: 12px; }
+  .cl-open-sub { font-size: 10px; }
+  /* "Mis avisos" compacto en móvil para dejarle el ancho a la tarjeta de filtros */
+  .cl-saved { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; height: auto; min-height: 44px; padding: 0 9px; font-size: 11.5px; gap: 4px; }
+  .cl-saved svg { width: 15px; height: 15px; }
   .cl-sort { grid-column: 1 / -1; grid-row: 2; margin-left: 0; height: 40px; }
   .cl-chips { grid-column: 1 / -1; grid-row: 3; order: 0; width: auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .cl-chips::-webkit-scrollbar { display: none; }

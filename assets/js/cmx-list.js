@@ -31,7 +31,15 @@
     chart: '<line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="12" width="3.5" height="7"/><rect x="10.2" y="7" width="3.5" height="12"/><rect x="15.4" y="14" width="3.5" height="5"/>',
     chev: '<polyline points="6 9 12 15 18 9"/>',
     mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
-    check: '<polyline points="4 12.5 9.5 18 20 6"/>'
+    check: '<polyline points="4 12.5 9.5 18 20 6"/>',
+    sliders: '<line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/><circle cx="8" cy="7" r="2.6" fill="currentColor"/><circle cx="16" cy="12" r="2.6" fill="currentColor"/><circle cx="10" cy="17" r="2.6" fill="currentColor"/>'
+  };
+  /* Frase secundaria del botón de filtros, por categoría. La mayoría se arma sola con
+     el nombre singular (cfg.noun.one → "Encuentra tu cafetera ideal"); aquí solo viven
+     las excepciones de concordancia (plural tantum, etc.). Una categoría nueva no necesita
+     tocar esto: cae en el valor derivado, o en "Encuentra tu producto ideal" si no hay noun. */
+  var CTA_FRASE = {
+    tecnologia_audifonos: 'Encuentra tus audífonos ideales'
   };
   var ML_IC = '<img class="cl-ml-ic" src="/logomercado-ic.png" alt="">';
   var EMPTY_ART = '<svg width="180" height="120" viewBox="0 0 180 120" fill="none" aria-hidden="true"><ellipse cx="86" cy="62" rx="74" ry="46" fill="#EAF7EF"/><rect x="58" y="6" width="40" height="18" rx="5" fill="#00843D"/><rect x="58" y="94" width="40" height="20" rx="5" fill="#00843D"/><rect x="48" y="20" width="60" height="78" rx="14" fill="#fff" stroke="#111827" stroke-width="5"/><polyline points="68 60 76 68 90 52" stroke="#00843D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="122" cy="80" r="19" fill="#fff" stroke="#111827" stroke-width="6"/><line x1="136" y1="94" x2="152" y2="110" stroke="#111827" stroke-width="8" stroke-linecap="round"/><line x1="128" y1="14" x2="134" y2="26" stroke="#F6D94A" stroke-width="5" stroke-linecap="round"/><line x1="146" y1="18" x2="140" y2="30" stroke="#F6D94A" stroke-width="5" stroke-linecap="round"/></svg>';
@@ -558,6 +566,22 @@
       st.picked = ids; dock(); render(); compare();
     }
     window.addEventListener('cmx:compare', function (e) { if (e.detail && e.detail.section === cfg.section) openIds((e.detail.ids || []).join(',')); });
+
+    /* Botón de filtros con jerarquía (icono de sliders · "Filtros" · "Personaliza tu búsqueda" ·
+       frase por categoría · flecha). Se arma aquí para que TODAS las categorías lo hereden sin
+       tocar su HTML; la frase secundaria sale del nombre singular (cfg.noun.one), con las
+       excepciones de concordancia en CTA_FRASE y "Encuentra tu producto ideal" como último recurso.
+       Conserva #cl-open-n, que render() usa para el contador discreto de filtros activos. */
+    (function () {
+      var ob = $('cl-open'); if (!ob) return;
+      var frase = CTA_FRASE[cfg.section] || (cfg.noun && cfg.noun.one ? 'Encuentra tu ' + cfg.noun.one + ' ideal' : 'Encuentra tu producto ideal');
+      ob.innerHTML =
+        '<span class="cl-open-ic" aria-hidden="true">' + svg(IC.sliders, 22, 2) + '</span>'
+        + '<span class="cl-open-tx"><small>Filtros</small><b>Personaliza tu búsqueda</b><span class="cl-open-sub">' + esc(frase) + '</span></span>'
+        + '<em class="cl-open-n" id="cl-open-n">0</em>'
+        + svg(IC.chev, 18, 2.8).replace('<svg ', '<svg class="cl-open-chev" ');
+      ob.setAttribute('aria-label', 'Filtros: personaliza tu búsqueda. ' + frase);
+    })();
 
     buildFilters(); render(); dock();
     syncMeta();
