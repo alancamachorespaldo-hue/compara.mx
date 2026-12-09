@@ -1066,6 +1066,21 @@ const productos = [
     almacenamiento: "8 GB",
     asistente: "Alexa",
   },
+  {
+    id: 64,
+    nombre: "Wifi Inalámbrico Convertidor De Pantalla Misma Empujador Hdm Negro Estándar",
+    marca: "AOMU",
+    img: "https://http2.mlstatic.com/D_NQ_NP_720876-MLA112771752372_062026-F.jpg",
+    precioML: 248,
+    vendidos: 1000,
+    estrellas: 4,
+    linkML: "https://meli.la/26MUD9u",
+    mlId: null,
+    resolucion: null,
+    formato: "TV Box",
+    almacenamiento: null,
+    asistente: null,
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
 
