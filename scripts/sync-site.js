@@ -277,7 +277,7 @@ function relatedHtml(p) {
   const hub = HUB[t];
   if (guide && hub && hub !== p) {
     const c = BY_URL[hub];
-    out += `<h3>Compara los productos</h3><div class="cmx-rel-grid">${card(hub, 'Comparativa', c ? c.name : 'Ver productos', c ? c.sub : 'Precios en Amazon MX y Mercado Libre', c ? c.icon : '', ' cmx-rel-hub')}</div>`;
+    out += `<h3>Compara los productos</h3><div class="cmx-rel-grid">${card(hub, 'Comparativa', c ? c.name : 'Ver productos', c ? c.sub : 'Precios de Mercado Libre con histórico', c ? c.icon : '', ' cmx-rel-hub')}</div>`;
   }
   const guides = GUIDES.filter((g) => g.topic === t && g.path !== p).slice(0, 4);
   out += `<h3>${guides.length ? 'Guías relacionadas' : 'Guías de compra'}</h3><div class="cmx-rel-grid">${guides.map((g) => card(g.path, 'Guía', g.title)).join('')}${card('/guias/', 'Guías', 'Ver todas las guías de compra', 'Cómo elegir, comparativas y ofertas')}</div>`;
@@ -296,13 +296,12 @@ function relatedHtml(p) {
 
 const FOOT_CATS = [['Celulares', '/celulares/'], ['Android', '/celulares/android/'], ['iPhone', '/celulares/iphone/'], ['Laptops', '/laptops/'], ['Electrodomésticos', '/electrodomesticos/'], ['Suplementos', '/suplementos/'], ['Bicicletas', '/bicis/'], ['Videojuegos', '/videojuegos/'], ['Tecnología', '/tecnologia/']];
 function footerV2Html(mlOnly) {
-  const amz2 = mlOnly ? '' : 'Amazon MX y ';
   const li = (a) => a.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('');
   const col = (title, items, cls) => `<div class="cmx-ft2-col${cls || ''}"><h3><button type="button" aria-expanded="false" onclick="var c=this.closest('.cmx-ft2-col');this.setAttribute('aria-expanded',c.classList.toggle('open'))">${title}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></h3><ul>${li(items)}</ul></div>`;
   return `<!-- cmx-footer:start -->
 <div class="cmx-ft2" role="contentinfo" id="cmx-ft"><div class="cmx-ft2-in">
 <div class="cmx-ft2-grid">
-<div class="cmx-ft2-brand"><a class="cmx-ft2-logo" href="/" aria-label="comparalo.mx, inicio"><img src="/logopng.png" alt="" width="40" height="40" loading="lazy"><span>comparalo<i>.mx</i></span></a><p>Comparamos precios de ${amz2}Mercado Libre para que decidas con datos, no a ciegas.</p></div>
+<div class="cmx-ft2-brand"><a class="cmx-ft2-logo" href="/" aria-label="comparalo.mx, inicio"><img src="/logopng.png" alt="" width="40" height="40" loading="lazy"><span>comparalo<i>.mx</i></span></a><p>Seguimos los precios de Mercado Libre a diario, con histórico, para que decidas con datos qué comprar y cuándo.</p></div>
 ${col('Categorías', [['Celulares', '/celulares/'], ['Laptops', '/laptops/'], ['Electrodomésticos', '/electrodomesticos/'], ['Suplementos', '/suplementos/'], ['Bicicletas', '/bicis/'], ['Videojuegos', '/videojuegos/'], ['Tecnología', '/tecnologia/'], ['Todas las categorías', '/#categorias']], ' cmx-ft2-cats')}
 ${col('Recursos', [['Guías y artículos', '/guias/'], ['Cómo comparamos', '/#metodo'], ['Quiénes somos', '/sobre-nosotros/'], ['Contacto', '/contacto/']])}
 ${col('Legal', [['Aviso de afiliados', '/aviso-afiliados/'], ['Privacidad', '/privacidad/'], ['Términos', '/terminos/']])}
@@ -319,7 +318,7 @@ function footerHtml(p) {
 <div class="cmx-ft" role="contentinfo" id="cmx-ft"><div class="cmx-ft-in">
 <div class="cmx-ft-disc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div><h2>Aviso de afiliados</h2><p>comparalo.mx participa en los programas de afiliados de Amazon México y Mercado Libre. Si compras a través de nuestros enlaces recibimos una comisión, sin costo adicional para ti. Esa comisión no influye en el orden ni en las recomendaciones. <a href="/aviso-afiliados/">Leer el aviso de afiliados completo</a></p></div></div>
 <div class="cmx-ft-grid">
-<div><span class="cmx-ft-brand"><img src="/logopng.png" alt="" width="28" height="28" loading="lazy">comparalo<i>.mx</i></span><p>Comparamos precios de Amazon MX y Mercado Libre para que decidas con datos, no a ciegas.</p></div>
+<div><span class="cmx-ft-brand"><img src="/logopng.png" alt="" width="28" height="28" loading="lazy">comparalo<i>.mx</i></span><p>Seguimos los precios de Mercado Libre a diario, con histórico, para que decidas con datos qué comprar y cuándo.</p></div>
 <div><h3>Categorías</h3><ul>${li(FOOT_CATS)}</ul></div>
 <div><h3>Recursos</h3><ul>${li([['Guías y artículos', '/guias/'], ['Cómo comparamos', '/#metodo'], ['Quiénes somos', '/sobre-nosotros/'], ['Contacto', '/contacto/'], ['Mapa del sitio', '/sitemap.xml']])}</ul></div>
 <div><h3>Legal</h3><ul>${li([['Aviso de afiliados', '/aviso-afiliados/'], ['Privacidad', '/privacidad/'], ['Términos', '/terminos/']])}</ul></div>
