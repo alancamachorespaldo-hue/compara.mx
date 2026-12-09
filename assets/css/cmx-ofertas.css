@@ -152,3 +152,10 @@
   .of-sum b { font-size: 14.5px; }
   .of-upd { font-size: 12.5px; }
 }
+
+/* Sección "En su precio más bajo registrado" */
+.of-sec-min .of-sec-hd h2 em { background: var(--ac, #006847); color: #fff; }
+.of-minbadge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800;
+  letter-spacing: .2px; text-transform: uppercase; color: var(--ac, #006847); background: #e8f3ee;
+  border: 1px solid #bfe0d0; border-radius: 999px; padding: 3px 9px; }
+.of-minbadge svg { width: 13px; height: 13px; }

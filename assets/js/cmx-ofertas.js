@@ -365,7 +365,7 @@
       return;
     }
     if ((el = t.closest('[data-ix]'))) { ga('ofertas_indice', { categoria: el.getAttribute('data-ix').replace(/^of-/, '') }); return; }
-    if ((el = t.closest('.cl-card[data-cat]')) && !t.closest('a')) {
+    if ((el = t.closest('.cl-card[data-cat]')) && !t.closest('a') && !t.closest('.of-sec-min')) {
       pick(el.getAttribute('data-cat'), el.getAttribute('data-id'));
     }
   });

@@ -164,6 +164,26 @@ function historico(cat) {
 }
 const graficable = (d) => !!(d && d.p && d.p.length && d.estado !== 'nuevo' && d.estado !== 'insuficiente');
 
+/* ── Mínimo histórico (serie completa de historico-precios.json) ──────────────
+   Las <cat>.json de /assets/data/historico son de 30 días; el "mínimo histórico
+   registrado" sale de la serie entera (hasta 400 días), clave "<cat>|<id>". */
+const SERIES = (() => {
+  try { return JSON.parse(readFileSync(join(ROOT, 'scripts/historico-precios.json'), 'utf8')).series || {}; }
+  catch { return {}; }
+})();
+const MIN_DIAS = 14;      // registro mínimo para hablar de "mínimo histórico"
+const MIN_RANGO_PCT = 5;  // el máximo tiene que estar al menos esto por encima del mínimo
+const TOPE_MIN = 24;      // tarjetas en la sección de mínimos
+
+/** {min, max, desde} de toda la serie registrada de un producto, o null si no es usable. */
+function rangoHist(cat, id) {
+  const s = SERIES[cat + '|' + id];
+  if (!s || !Array.isArray(s.p) || s.p.length < 2) return null;
+  const precios = s.p.map((x) => x[1]).filter((v) => typeof v === 'number' && v > 0);
+  if (precios.length < 2 || new Set(precios).size < 3) return null; // tiene que haberse movido de verdad
+  return { min: Math.min(...precios), max: Math.max(...precios), desde: s.desde };
+}
+
 /** La oferta de un producto, o null. */
 function ofertaDe(cat, p, h) {
   if (!(vendible(p) && publicado(p))) return null;
@@ -235,6 +255,37 @@ function recolectar() {
   return grupos;
 }
 
+/** Productos que HOY están en (o por debajo de) el precio más bajo que les hemos registrado. */
+function recolectarMinimos() {
+  const items = [];
+  for (const cat of clavesDeDatos()) {
+    const lista = merged[cat];
+    if (!Array.isArray(lista)) continue;
+    const h = historico(cat);
+    for (const p of lista) {
+      if (!(vendible(p) && publicado(p))) continue;
+      if (!p.linkML || typeof p.precioML !== 'number' || !(p.precioML > 0)) continue;
+      const r = rangoHist(cat, String(p.id));
+      if (!r) continue;
+      if (!(p.precioML <= r.min + 0.5)) continue;                 // hoy = su mínimo registrado
+      if (((r.max - r.min) / r.max) * 100 < MIN_RANGO_PCT) continue;
+      const dias = r.desde ? Math.round((Date.now() - Date.parse(r.desde)) / 86400000) : 0;
+      if (dias < MIN_DIAS) continue;
+      const d = h && h.productos ? h.productos[String(p.id)] : null;
+      items.push({
+        cat, id: String(p.id), nombre: p.nombre, marca: p.marca || null,
+        imagen: p.imagen || p.img || '', link: p.linkML, precio: p.precioML,
+        antes: r.max, ahorro: Math.round(r.max - p.precioML),
+        pct: Math.round(((r.max - p.precioML) / r.max) * 100), desde: r.desde,
+        especs: especsDe(cat, p),
+        hist: graficable(d) ? { min: d.min, max: d.max, var: d.var, n: d.n } : null,
+      });
+    }
+  }
+  items.sort((a, b) => b.pct - a.pct || b.ahorro - a.ahorro);
+  return items.slice(0, TOPE_MIN);
+}
+
 /* ── HTML ────────────────────────────────────────────────────────────────────── */
 function tarjeta(sec, o) {
   const name = esc(o.nombre);
@@ -284,6 +335,46 @@ function seccion(sec) {
     + `</section>`;
 }
 
+/* ── Mínimos históricos: tarjeta sin comparador (hereda histórico y favoritos por
+   delegación en cmx-ofertas.js; el pick de comparar se omite vía .of-sec-min). ── */
+function tarjetaMin(o) {
+  const name = esc(o.nombre);
+  const specs = o.especs.length
+    ? o.especs.map(([l, v]) => `<li>${ic(IC[ICONOS[l]] ? ICONOS[l] : 'tag', 15)}<span><b>${esc(l)}:</b> ${esc(v)}</span></li>`).join('')
+    : '<li class="is-none">Especificaciones no disponibles</li>';
+  const histBtn = o.hist
+    ? `<button type="button" class="cl-hist-b" data-hist="${esc(o.cat + ':' + o.id)}">${ic('chart', 16)}<span class="lg">Histórico de precio · 30 días</span><span class="sm">Histórico · 30 días</span>${ic('arrow', 15)}</button>`
+    : '';
+  const desde = o.desde ? ` desde el ${esc(fechaLarga(o.desde))}` : '';
+  return `<article class="cl-card" data-id="${esc(o.id)}" data-cat="${esc(o.cat)}">`
+    + `<div class="cl-card-top"><span class="of-minbadge">${ic('chart', 14)} En su mínimo</span>`
+    + `<button type="button" class="cl-fav" data-fav aria-pressed="false" aria-label="Avisarme por correo si baja de precio: ${name}">${ic('mail', 15)}<span>Avísame si baja</span></button></div>`
+    + `<span class="cl-drop">&#8722;${o.pct}% vs. su máximo</span>`
+    + `<div class="cl-card-img"><img src="${esc(o.imagen)}" alt="${name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`
+    + `<h3 class="cl-card-name">${name}</h3>`
+    + `<ul class="cl-specs">${specs}</ul>`
+    + `<div class="cl-price"><div class="cl-price-store"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span>Mercado<br>Libre</span></div>`
+    + `<div class="cl-price-row"><strong>${esc(money(o.precio))} MXN</strong><s>${esc(money(o.antes))} MXN</s></div>`
+    + `<p class="of-note">Su precio más bajo registrado${desde}</p>`
+    + `<a class="cl-btn-ml" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener" data-n="${name}" data-v="${o.precio}"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a></div>`
+    + `${histBtn}</article>`;
+}
+
+function seccionMinimos(items) {
+  if (!items.length) return '';
+  const n = items.length;
+  const pctMax = Math.max(...items.map((o) => o.pct));
+  const lead = `${n === 1 ? 'Hay 1 producto' : 'Hay ' + n + ' productos'} hoy en el precio más bajo que les hemos registrado en Mercado Libre desde que empezamos a seguirlos`
+    + `: el mayor está ${pctMax} % debajo de su precio más alto. El "antes" es ese máximo, no una promoción que nos manden.`;
+  return `<section class="of-sec of-sec-min" id="of-minimos" aria-labelledby="of-h-minimos">`
+    + `<header class="of-sec-hd"><div><h2 id="of-h-minimos">En su precio más bajo registrado <em>${n} ${n === 1 ? 'producto' : 'productos'}</em></h2>`
+    + `<p class="of-sec-lead">${esc(lead)}</p></div></header>`
+    + `<div class="of-row-wrap"><button type="button" class="of-nav of-prev" data-nav="-1" aria-label="Ver mínimos anteriores">‹</button>`
+    + `<div class="of-row" role="list">${items.map(tarjetaMin).join('')}</div>`
+    + `<button type="button" class="of-nav of-next" data-nav="1" aria-label="Ver más mínimos">›</button></div>`
+    + `</section>`;
+}
+
 function indice(grupos) {
   return grupos.map((g) => `<div class="of-ix-g"><h3><span aria-hidden="true">${g.icono}</span> ${esc(g.titulo)}</h3><ul>`
     + g.secciones.map((s) => `<li><a href="#of-${esc(s.cat)}" data-ix="of-${esc(s.cat)}">${esc(s.titulo)} <em>${s.total}</em></a></li>`).join('')
@@ -291,7 +382,7 @@ function indice(grupos) {
 }
 
 /* ── Histórico recortado ─────────────────────────────────────────────────────── */
-function historicoOfertas(grupos) {
+function historicoOfertas(grupos, minimos) {
   const cats = grupos.flatMap((g) => g.secciones.map((s) => s.cat));
   const base = cats.map(historico).filter(Boolean)
     .slice().sort((a, b) => (b.fechas || []).length - (a.fechas || []).length)[0];
@@ -307,12 +398,19 @@ function historicoOfertas(grupos) {
       if (graficable(d)) productos[s.cat + ':' + o.id] = d;
     }
   }
+  for (const o of minimos || []) {
+    const h = historico(o.cat);
+    if (!h || (h.fechas || []).join() !== clave) continue;
+    const d = h.productos[o.id];
+    if (graficable(d)) productos[o.cat + ':' + o.id] = d;
+  }
   if (fuera) console.log(`  aviso: ${fuera} categoría(s) con otra ventana de fechas quedaron sin histórico en la página`);
   return { generado: base.generado, ventana: base.ventana, desde: base.desde, hasta: base.hasta, fechas: base.fechas, productos };
 }
 
 /* ── Salida ──────────────────────────────────────────────────────────────────── */
 const grupos = recolectar();
+const minimos = recolectarMinimos();
 const secciones = grupos.flatMap((g) => g.secciones);
 const totalProd = secciones.reduce((n, s) => n + s.total, 0);
 const totalEnPagina = secciones.reduce((n, s) => n + Math.min(s.total, TOPE), 0);
@@ -320,7 +418,7 @@ const ahorroMax = secciones.length ? Math.max(...secciones.flatMap((s) => s.item
 const pctMax = secciones.length ? Math.max(...secciones.flatMap((s) => s.items.map((o) => o.pct))) : 0;
 const hoy = new Date().toISOString().slice(0, 10);
 
-const hist = historicoOfertas(grupos);
+const hist = historicoOfertas(grupos, minimos);
 
 const resumen = `<p class="of-sum">`
   + `<span><b>${totalProd}</b> productos bajaron de precio</span>`
@@ -351,6 +449,7 @@ let html = readFileSync(pagina, 'utf8');
 html = bloque(html, 'resumen', resumen);
 html = bloque(html, 'indice', indice(grupos));
 html = bloque(html, 'secciones', sprite() + '\n' + secciones.map(seccion).join('\n'));
+html = bloque(html, 'minimos', seccionMinimos(minimos));
 html = bloque(html, 'datos', datos);
 
 if (DRY) {
@@ -365,4 +464,5 @@ for (const g of grupos) {
   console.log(`  ${g.titulo}`);
   for (const s of g.secciones) console.log('    ' + s.cat.padEnd(24) + String(s.total).padStart(4) + '  ' + s.url);
 }
+console.log(`  mínimos históricos: ${minimos.length} productos`);
 if (hist) console.log(`  histórico recortado: ${Object.keys(hist.productos).length} productos`);
