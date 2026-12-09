@@ -1567,7 +1567,8 @@ const productos = [
       "profundidad": 186,
       "pesoMax": 150,
       "incluye": "Funda removible y lavable",
-      "color": "Marrón claro"
+      "color": "Marrón claro",
+      "estilo": "Clásico"
     },
   },
   {
@@ -1641,6 +1642,18 @@ const productos = [
     estrellas: 4.7,
     imagen: "https://http2.mlstatic.com/D_NQ_NP_992063-MLA86355767163_062025-F.jpg",
     especs: { cuerpos: 1, estructura: "Madera reforzada", reclinable: "Sí", armado: "Sí", enCaja: "Sí", estilo: "Moderno", color: "Gris", ancho: 73, profundidad: 70, alto: 100, pesoMax: 150 },
+  },
+  {
+    id: 69,
+    nombre: "Sillón Cama Individual Utilia Dot con Memory Foam y Pana Aterciopelada, Negro",
+    marca: "UTILIA",
+    mlId: null,
+    linkML: "https://meli.la/15ZirBE",
+    precioML: 2399,
+    vendidos: 500,
+    estrellas: 4.5,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_639546-MLA112584306507_062026-F.jpg",
+    especs: { formato: ["Modular"], cuerpos: 1, tapizado: "Chenille", estructura: "Memory Form", reclinable: "No", armado: "No", enCaja: "No", estilo: "Moderno", color: "Negro", ancho: 95, profundidad: 85, alto: 68, pesoMax: 100, incluye: "Almohada" },
   },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}

@@ -1,47 +1,42 @@
 {
   "fecha": "2026-12-09",
-  "generado": "2026-12-09T05:47:31.499Z",
+  "generado": "2026-12-09T05:49:04.380Z",
   "aplicado": true,
   "categorias": [
-    "ollas"
+    "hogar_salas"
   ],
   "totales": {
-    "revisados": 68,
+    "revisados": 65,
     "con_relleno": 1,
-    "campos": 25,
-    "atributos": 1198,
+    "campos": 1,
+    "atributos": 1520,
     "sembradas": 0,
     "imagenes": 0,
-    "con_diferencias": 3,
+    "con_diferencias": 52,
     "errores": 0,
     "no_existen": 0
   },
   "productos": [
     {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "1",
-      "nombre": "Olla Eléctrica de Cocción Lenta Chefman con Función Mantener Caliente de 4.7 L",
-      "mlId": "MLM55703188",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 17,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
       "id": "2",
-      "nombre": "Olla Cocción Lenta Chefman Digital 7 Cuartos Vidrio LED Cerámica",
-      "mlId": "MLM62831048",
+      "nombre": "Sillón Cama Individual Dot de UTILIA, Sofá Plegable con Espuma Viscoelástica para Recámara",
+      "mlId": "MLM70661535",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 95,
+          "ml": "95 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 85,
+          "ml": "85 cm"
+        }
+      ],
+      "atributos": 30,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -50,20 +45,41 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "ollas",
-      "titulo": "Ollas",
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "3",
+      "nombre": "Sofá Modular Convertible UTILIA SoftBed de Chenilla Negro para Sala",
+      "mlId": "MLM68453734",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 200,
+          "ml": "200 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 100,
+          "ml": "100 cm"
+        }
+      ],
+      "atributos": 34,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
       "id": "4",
-      "nombre": "Olla De Lenta Cocción 33 3.79 Litros Plateada Hamilton Beach",
-      "mlId": "MLM19722396",
+      "nombre": "Sala Lounge Minimalista Moderna Puff Sillones Color Blanco",
+      "mlId": "MLM46331417",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "Sistema de cocción",
-          "tuyo": "A vapor",
-          "ml": "Cocción lenta"
-        }
-      ],
-      "atributos": 21,
+      "difieren": [],
+      "atributos": 15,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -72,14 +88,30 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "ollas",
-      "titulo": "Ollas",
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
       "id": "5",
-      "nombre": "Olla Lenta Cocción Hamilton Beach 33234 Blanco/gris 60 Hz",
-      "mlId": "MLM15573881",
+      "nombre": "Sofá Cama Plegable UTILIA Memory Foam Verde, Modular 3 Plazas, Boneless Couch Matrimonial King Size, Sala Moderna, Comprimido al Vacío",
+      "mlId": "MLM68041204",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 25,
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Verde",
+          "ml": "Oliva"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 200,
+          "ml": "200 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 100,
+          "ml": "100 cm"
+        }
+      ],
+      "atributos": 32,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -88,14 +120,63 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "ollas",
-      "titulo": "Ollas",
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "6",
+      "nombre": "Sala Esquinera Caprice Modular Izquierda O Derecha Color Negro",
+      "mlId": "MLM50401438",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "7",
+      "nombre": "Sala Esquinero De 3 Plazas Con Chaise Integrado Bossa Lisboa Color Gris Oscuro",
+      "mlId": "MLM53338968",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Gris oscuro"
+        }
+      ],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
       "id": "8",
-      "nombre": "Olla De Cocción Lenta Programable Hamilton Beach Con Facilid",
-      "mlId": "MLM38758525",
+      "nombre": "Sofá 2 Plazas De Terciopelo Memory Foam Sillón Para Sala Reahome Deco HF101 Gris",
+      "mlId": "MLM74793213",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 20,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 196,
+          "ml": "196 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 90,
+          "ml": "90 cm"
+        }
+      ],
+      "atributos": 19,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -104,951 +185,11 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "ollas",
-      "titulo": "Ollas",
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
       "id": "9",
-      "nombre": "Olla De Cocción Lenta Hamilton Beach Capacidad 6 Qt Negro 60 Hz",
-      "mlId": "MLM66374049",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "10",
-      "nombre": "Olla Eléctrica Lenta Cocción 4 cuartos Color Plateado Hamilton Beach",
-      "mlId": "MLM23541256",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "11",
-      "nombre": "Electrico Olla Coccion Lenta 5.6l Slow Cooker Lila Mainstays Color Verde claro",
-      "mlId": "MLM76056453",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 12,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "12",
-      "nombre": "Olla Eléctrica Record Nsc-800 De 8 L Color Gris",
-      "mlId": "MLM17415901",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "13",
-      "nombre": "Olla Cocción Lento Cocimiento 2.8 L Elite Cocina Hogar Color Negro Frecuencia 60",
-      "mlId": "MLM22893470",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 20,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "14",
-      "nombre": "Olla Eléctrica De Lenta Cocción Better Chef De Cerámica 5.5 L Gris 60 Hz",
-      "mlId": "MLM65657812",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "15",
-      "nombre": "Crock Pot Olla De Cocción Lenta De 7 Qts. 6.6 Litros Color Griss Mussel Frecuencia 50",
-      "mlId": "MLM57636840",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 20,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "18",
-      "nombre": "Olla Programable Crock-Pot Cocción Lenta 6.6L Gris Con Tapa Hermética",
-      "mlId": "MLM46401019",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "19",
-      "nombre": "Olla De Cocción Lenta 2.8lt Hamilton Beach 33234",
-      "mlId": "MLM23318583",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 25,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "20",
-      "nombre": "Olla De Cocción Lenta 5.7 Litros Hamilton Beach",
-      "mlId": "MLM22958002",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "21",
-      "nombre": "Olla Cocción Lento Cocimiento Programable 8 Lts Elite Cocina Color Plateado",
-      "mlId": "MLM28942289",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "22",
-      "nombre": "Olla Cocción Lento Cocimiento 8.5 Elite Cocina Fácil Hogar Plateado 60",
-      "mlId": "MLM70034449",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "23",
-      "nombre": "Olla Cocción Lenta Digital Elite Gourmet MST-900D 8L Acero Inoxidable",
-      "mlId": "MLM42947888",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "24",
-      "nombre": "Slow Cooker Homecookin 6l Digital Programmable W/ Timer",
-      "mlId": "MLM2111434626",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 10,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "25",
-      "nombre": "Olla De Lenta Cocción 1.8 Litros Mejoras Del Hogar Mejor Sab Color Negro Frecuencia",
-      "mlId": "MLM34096670",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "26",
-      "nombre": "Slow Cooker Ovente Slo35abr 3.5l With 3 Cooking Settings",
-      "mlId": "MLM2059135363",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "27",
-      "nombre": "Olla Eléctrica De Lenta Cocción Hamilton Beach Cerámica 3 Qt Color Negro Frecuencia 60 Hz",
-      "mlId": "MLM47269186",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "28",
-      "nombre": "Olla Eléctrica 3.8 Litros Lento Cocimiento Alta potencia 200 W Gris Claro SLOW-350WZ Timco",
-      "mlId": "MLM48774986",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "30",
-      "nombre": "Olla Eléctrica De Cocción Lenta Acero Inoxidable 1,89 Litros Color Gris",
-      "mlId": "MLM21946422",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "31",
-      "nombre": "Laura Ashley China Rose Large Slow Cookers 6.8 Quarts - China Rose 6.8 Quart Slow Cooker",
-      "mlId": "MLM2117012285",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 11,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "32",
-      "nombre": "Olla De Lenta Coccion Electrica Crock Pot 6qt 5.68lts Color Lambrusco Red Frecuencia 50hz",
-      "mlId": "MLM44917992",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "33",
-      "nombre": "Olla De Cocción Lenta 10 Qts 9.5 Lts Gris Hamilton Beach Color Gris Oscuro Frecuencia 50oz",
-      "mlId": "MLM44987860",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "34",
-      "nombre": "Olla Eléctrica Cocion Lenta Mainstays Vapor 6qt Color Acero Inoxidable Frecuencia 210 W",
-      "mlId": "MLM35912125",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "35",
-      "nombre": "Crock Pot Olla De Cocción Lenta De 7 Qts. 6.6 Litros Color Azul Verde Frecuencia 50",
-      "mlId": "MLM57698366",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 20,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "36",
-      "nombre": "Olla De Lenta Cocción Hamilton Beach Programable 9 En 1 Color Negro Frecuencia 60 Hz",
-      "mlId": "MLM49682918",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "37",
-      "nombre": "Sartén Eléctrico Antiadherente 1.6L, Olla a Vapor Sartén Redondo Cocción con Tapa de Vidrio 2 Nivel Ajustable 300W/600W, Portatil Eléctrica Cerámica Pot para Olla Caliente Hervir Freír Guisar Estofar",
-      "mlId": "MLM75542370",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 11,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "38",
-      "nombre": "Olla Lenta 8 Qt 7.57 L Extra Grande Para 10 Personas Color Rojo",
-      "mlId": "MLM36052929",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "39",
-      "nombre": "Magnifique 6 Coart Multi-cooker Con Olla De Olla Lenta Horno",
-      "mlId": "MLM2064330217",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "40",
-      "nombre": "Greenpan Elite 8 En 1, Olla De Cocción Lenta Eléctrica De 6 Blanco Crema",
-      "mlId": "MLM2057093549",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "41",
-      "nombre": "Olla Cocción Lenta Greenpan Elite 14 En 1 6qt Cerámica -",
-      "mlId": "MLM2062019159",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "42",
-      "nombre": "Greenpan Elite 8 - In -1 Programmable 6qt Electric Slow C...",
-      "mlId": "MLM2066629112",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "44",
-      "nombre": "Olla De Coccion Lenta Beautiful 4qt Pantalla Tactil Rosa",
-      "mlId": "MLM64274390",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "45",
-      "nombre": "Slow Cooker Elite Gourmet Mst-900rxt# Electric 8.5qt Metalli",
-      "mlId": "MLM2058641801",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 10,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "46",
-      "nombre": "Olla a Presión Eléctrica Hamilton Beach Quikcook de 7.5 L con Display Digital y 12 Programas",
-      "mlId": "MLM38363313",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "47",
-      "nombre": "Arrocera Eléctrica Aroma Housewares ARC-363NGB Negra 6 Tazas Cocidas / 3 Tazas Sin Cocer",
-      "mlId": "MLM79551160",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "48",
-      "nombre": "Olla Eléctrica Vapor Cocción Lenta 4qt 3.5lt Acero Inox 120v Color Plata Frecuencia 60 Hz",
-      "mlId": "MLM45801250",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "49",
-      "nombre": "Chefman Arrocera Electrica De 10 Tazas Cn Olla Antiadherente Negro 60",
-      "mlId": "MLM56755976",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "50",
-      "nombre": "Olla Multiusos Chefman Eléctrica a Presión de 5.6 L con 9 Funciones en 1",
-      "mlId": "MLM56721247",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "Capacidad en volumen",
-          "tuyo": "5.7 L",
-          "ml": "5.6 L"
-        }
-      ],
-      "atributos": 20,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "51",
-      "nombre": "Olla De Presión Eléctrica Multifuncional 6l Instant Express Calidyn 1000W olla presion electrica cocina electrodomesticos",
-      "mlId": "MLM68085755",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "52",
-      "nombre": "Olla Midea De Presión Multifuncional Inner Chef 6l Color Negro Frecuencia",
-      "mlId": "MLM29423143",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "53",
-      "nombre": "Olla De Presión Instant Pot Duo 60 5.7 Multifuncional Elect. Frecuencia ~ 50 60Hz",
-      "mlId": "MLM16176658",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "Con revestimiento antiadherente",
-          "tuyo": "Sí",
-          "ml": "No"
-        }
-      ],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "54",
-      "nombre": "Olla de Presión Eléctrica Pomuika H4 de 6 L con 14 Programas Inteligentes",
-      "mlId": "MLM70113228",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 25,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "55",
-      "nombre": "Olla a Presión Eléctrica Calidyn de 6 L, Inteligente y Multifuncional",
-      "mlId": "MLM76401022",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "56",
-      "nombre": "Sartén Eléctrico Profesional Sokany 6L, Ultraligero Y Portátil, Antiadherente Multifuncional De 1500W. Tapa De Vidrio Tipo Horno, Temperatura Ajustable, Ideal Para Cocinar Freír, Hervir Y Más Negro",
-      "mlId": "MLM21776809",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 20,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "57",
-      "nombre": "Olla De Presion Electrica Koblenz Kmp-1000 In 6l End Gris 1",
-      "mlId": "MLM60187204",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "58",
-      "nombre": "Multiolla Oster, Turbo, 5.7 L, Color Gris, Ckstpcect57df2",
-      "mlId": "MLM64140416",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "59",
-      "nombre": "Olla Multifuncional Oster Olla Electrica Oster Olla Multiuso Olla Electrica Oster Abs Olla Coccion Lenta Olla A Presion Electrica Olla Electrica Multiuso Coccion 14 En 1 Okshop",
-      "mlId": "MLM57294109",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "60",
-      "nombre": "Multiolla Oster Turbo 7.5 L 14 Funciones DiamondForce Gris CKSTPCECT75DF",
-      "mlId": "MLM51046046",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "61",
-      "nombre": "Oster Multiolla Turbo 7.5 L De Capacidad Ckstpcect75df Plateado 60 Hz",
-      "mlId": "MLM65698516",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "62",
-      "nombre": "Multiolla Turbo Oster 5.7l De Capacidad 14 Funciones Gris Plateado 60 Hz",
-      "mlId": "MLM53431894",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "63",
-      "nombre": "Electrico Olla Coccion Lenta 5.6l Slow Cooker Lila Mainstays",
-      "mlId": "MLM76164400",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 12,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "64",
-      "nombre": "Olla Cocción Lenta Crock-Pot Vidrio 8L Negra Programable",
-      "mlId": "MLM36016012",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "65",
-      "nombre": "Olla Cocción Lenta Crock-Pot 6.6L Acero Inoxidable Vidrio Antiadherente",
-      "mlId": "MLM43490609",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "66",
-      "nombre": "Olla Coccion Lenta Electrica Hamilton Beach Programable 6qts Color Negro Frecuencia 0",
-      "mlId": "MLM40799319",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "67",
-      "nombre": "Gourmia Olla Cocción Lenta 6 Cuartos 3 Ajustes Calor Cerámica Vidrio",
-      "mlId": "MLM62875172",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "69",
-      "nombre": "Olla Eléctrica A Presión Multifuncional Pomuika H1 6l 1000w Con 24h Reservar Mantener Caliente Cocción Simultánea Acero Inoxidable",
-      "mlId": "MLM70007132",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "70",
-      "nombre": "Olla A Presión Eléctrica Multifuncional Acero Inoxidable 5L Rojo 50 60hz",
-      "mlId": "MLM66042527",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "71",
-      "nombre": "Olla Cocción Lenta Brentwood Select 7 Cuartos Roja",
-      "mlId": "MLM37991721",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 8,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "72",
-      "nombre": "Instant Superior Cooker Olla Multifuncional 7.5qt 800W Negro",
-      "mlId": "MLM38269821",
+      "nombre": "Sala León Esquinera en L 5 Plazas 2 Piezas Tapizado Bouclé con Cojines Gris",
+      "mlId": "MLM77088350",
       "rellenadas": [],
       "difieren": [],
       "atributos": 14,
@@ -1060,14 +201,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "73",
-      "nombre": "Olla Cocción Lenta Electrica Hamilton Beach Y Tetera Silbado",
-      "mlId": "MLM42954002",
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "10",
+      "nombre": "Sala León Esquinera en L 5 Plazas 2 Piezas Tapizado Bouclé con Cojines Beige",
+      "mlId": "MLM77088345",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 16,
+      "atributos": 14,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1076,72 +217,1453 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "74",
-      "nombre": "Olla De Arroz Digital Programable 12 Tazas Azul",
-      "mlId": "MLM44462781",
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "11",
+      "nombre": "Sala Esquinera Sofá Cama Reclinable Queen Size Reversible Con Cojines Onix",
+      "mlId": "MLM75249580",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 5,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "75",
-      "nombre": "Hamilton Beach Olla Presión Eléctrica 6 Cuartos Ews",
-      "mlId": "MLM47982052",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 6,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "76",
-      "nombre": "Olla Eléctrica Express A Presión Inteligente 12811 Deco Hogar 9 Funciones Color Negro Express Con Accesorios Multifunciones",
-      "mlId": "MLM40526902",
-      "rellenadas": [
-        "Marca",
-        "Modelo",
-        "Color",
-        "Potencia",
-        "Tipo de producto",
-        "Funciones",
-        "Capacidad en volumen",
-        "Material de la tapa",
-        "Sistema de cocción",
-        "Con apagado automático",
-        "Con función mantener caliente",
-        "Color principal",
-        "Es programable",
-        "Con revestimiento antiadherente",
-        "Con display digital",
-        "Materiales",
-        "Voltaje",
-        "Incluye accesorios",
-        "Capacidad de tazas",
-        "Orígen del dato del paquete de fábrica",
-        "Profundidad",
-        "Ancho",
-        "Altura",
-        "Accesorios incluidos",
-        "Largo"
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 300,
+          "ml": "300 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 176,
+          "ml": "176 cm"
+        }
       ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "12",
+      "nombre": "Sala Esquinera Mod. Annet Con Brazos Diferentes telas y tonos",
+      "mlId": "MLM66737019",
+      "rellenadas": [],
       "difieren": [],
-      "atributos": 25,
+      "atributos": 12,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "13",
+      "nombre": "Sala Esquinera Sofá Cama Reclinable Queen Size Reversible Con Cojines Gris",
+      "mlId": "MLM75249591",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 300,
+          "ml": "300 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 176,
+          "ml": "176 cm"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "14",
+      "nombre": "Sofá Cama Matrimonial Río Sillón Reclinable 3 Posiciones Para Sala Color Gris Tela Lino Grueso",
+      "mlId": "MLM45689085",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 186,
+          "ml": "186 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 110,
+          "ml": "110 cm"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "15",
+      "nombre": "Sala Esquinera Modular Reversible 4 Plazas Con Cojines Marfil",
+      "mlId": "MLM74893894",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Beige",
+          "ml": "Marfil"
+        }
+      ],
+      "atributos": 10,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "16",
+      "nombre": "Sala Esquinera Makora Cerati Gris Claro",
+      "mlId": "MLM58747329",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Gris claro"
+        }
+      ],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "17",
+      "nombre": "Sofá Cama Individual Reclinable Plegable de 3 Posiciones Kingshouse Cómodo de Madera y Tapiz Suave Color Negro",
+      "mlId": "MLM79182506",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Negro"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 177,
+          "ml": "177 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 50,
+          "ml": "50 cm"
+        }
+      ],
+      "atributos": 33,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "18",
+      "nombre": "Sala Esquinera El Bazar Ares Lado Izq Y Der Lino Chocolate",
+      "mlId": "MLM78702256",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Café",
+          "ml": "Chocolate"
+        }
+      ],
+      "atributos": 13,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "19",
+      "nombre": "Sala Esquinera Modular Barcelona, Atlas Del Descanso 5 Pieza Gris",
+      "mlId": "MLM52750561",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "20",
+      "nombre": "Sala Esquinera El Bazar Ares Lado Izq Y Der Lino Beige",
+      "mlId": "MLM78707445",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 13,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "21",
+      "nombre": "Sala Modular Katy Atlas Del Descanso Gris Madera De Pino Gris",
+      "mlId": "MLM65098043",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "22",
+      "nombre": "Sala Esquinera Caprice Modular Izquierda O Derecha Color Gris oscuro",
+      "mlId": "MLM50399802",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Gris oscuro"
+        }
+      ],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "23",
+      "nombre": "Sofá Berlín 2 Plazas Sillón Tela De Lino Moderno Minimalista Color Gris claro",
+      "mlId": "MLM27078836",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Gris claro"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 150,
+          "ml": "150 cm"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "24",
+      "nombre": "Sofá Berlín 2 Plazas Sillón Tela De Lino Moderno Minimalista Color Gris oscuro",
+      "mlId": "MLM26893613",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Gris oscuro"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 150,
+          "ml": "150 cm"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "25",
+      "nombre": "Sala Modular Colima 4 Plazas Sofá Con Taburete Para Sala Color Gris Tela Tipo Boucle",
+      "mlId": "MLM52905246",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Gris oscuro"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 185,
+          "ml": "185 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 137,
+          "ml": "137 cm"
+        }
+      ],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "26",
+      "nombre": "Sala Esquinera 2 Piezas Sofá + Loveseat Tapiz Texturizado Resistente Configurable en L con 6 Cojines Marfil",
+      "mlId": "MLM74961313",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Beige",
+          "ml": "Marfil"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 210,
+          "ml": "210 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 200,
+          "ml": "200 cm"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "27",
+      "nombre": "Sala Esquinera Economica Moderna Mobeler Minimalista Sillón Esquiner Color Gris Diseño de la tela Lino",
+      "mlId": "MLM37089845",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 220,
+          "ml": "220 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 60,
+          "ml": "60 cm"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "28",
+      "nombre": "Sala Esquinera Sofá Cama Reclinable Queen Size Reversible Con Cojines Chocolate",
+      "mlId": "MLM75249589",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Café",
+          "ml": "Chocolate"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 300,
+          "ml": "300 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 176,
+          "ml": "176 cm"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "29",
+      "nombre": "Sala Esquinera Moderna Lino Aston El Bazar 260x200cm Plata",
+      "mlId": "MLM78714382",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Plata"
+        }
+      ],
+      "atributos": 13,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "30",
+      "nombre": "Sofa Cama Onstore Tulum2 Sillon Reclinable Moderno Para Sala",
+      "mlId": "MLM74589167",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Café",
+          "ml": "Chocolate"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 190,
+          "ml": "190 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 96,
+          "ml": "96 cm"
+        }
+      ],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "31",
+      "nombre": "Sala Esquinera El Bazar Hermes Lado Izq Y Der Lino Chocolate",
+      "mlId": "MLM78705269",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Café",
+          "ml": "Chocolate"
+        }
+      ],
+      "atributos": 13,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "32",
+      "nombre": "Juego de Sala Clásico 3 Piezas Kessa Muebles Vanessa Marrón Oscuro Piel Sintética",
+      "mlId": "MLM33324708",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Café",
+          "ml": "Marrón oscuro"
+        }
+      ],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "33",
+      "nombre": "Sala Modular Esquinera Con 3 Reclinables Mod. Hermes Color Personalizado - Izquierda",
+      "mlId": "MLM67199070",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 13,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "34",
+      "nombre": "Sofá Cama Matrimonial Río Sillón Reclinable 3 Posiciones Para Sala Color Oxford Tela Oslo Grueso",
+      "mlId": "MLM45689083",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Gris oscuro"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 186,
+          "ml": "186 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 110,
+          "ml": "110 cm"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "35",
+      "nombre": "Sofá Cama Modular UTILIA SoftBed Convertible para Sala Moderno Taupe",
+      "mlId": "MLM68032953",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Café",
+          "ml": "Taupe"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 200,
+          "ml": "200 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 200,
+          "ml": "100 cm"
+        }
+      ],
+      "atributos": 33,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "36",
+      "nombre": "Sofá Cama Matrimonial Río Sillón Reclinable 3 Posiciones Para Sala Color Avena Tela Lino Grueso",
+      "mlId": "MLM45689086",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Café con Gris"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 186,
+          "ml": "186 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 110,
+          "ml": "110 cm"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "37",
+      "nombre": "Sala Modular Monaco Lase Minimalista 4 Sillones Color Gris",
+      "mlId": "MLM62775867",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "38",
+      "nombre": "Sala Modular Minimalista Mónaco Lase de 4 Sillones en Color Chocolate",
+      "mlId": "MLM62335136",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Café",
+          "ml": "Chocolate"
+        }
+      ],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "40",
+      "nombre": "Sofá Cama Leia Sillón Plegable Sala Moderna Velvet + Cojín Color Gris Oscuro Kingshouse",
+      "mlId": "MLM54624522",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Gris oscuro"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 178,
+          "ml": "178 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 66,
+          "ml": "66 cm"
+        }
+      ],
+      "atributos": 36,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "41",
+      "nombre": "Sala Esquinera Sofá Cama Reclinable Queen Size Reversible Con Cojines Late",
+      "mlId": "MLM75249583",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 300,
+          "ml": "300 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 176,
+          "ml": "176 cm"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "42",
+      "nombre": "Sofá Cama Individual UTILIA Chill, Sillón Cama Tipo Nube con Asiento Profundo, Memory Foam y Funda Lavable de Pana, Sillón Individual Moderno para Sala y Recámara Negro 170x127 cm",
+      "mlId": "MLM67712781",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 127,
+          "ml": "127 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 170,
+          "ml": "170 cm"
+        }
+      ],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "43",
+      "nombre": "Sofá Cama Plegable Individual Color Gris LeiLei Global SC1066",
+      "mlId": "MLM38222634",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 184,
+          "ml": "184 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 76,
+          "ml": "76 cm"
+        }
+      ],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "45",
+      "nombre": "Sillon Sala Esquinera En L 2 Piezas 5 Plazas Linato Armada Esmeralda Liso",
+      "mlId": "MLM65753229",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Verde",
+          "ml": "Esmeralda"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 225,
+          "ml": "225 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 190,
+          "ml": "190 cm"
+        }
+      ],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "46",
+      "nombre": "Sala Esquinera Moderna Modular Aquiles El Bazar Lino Beige",
+      "mlId": "MLM78773877",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 13,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "47",
+      "nombre": "Sala Esquinera Moderna Lino Aston El Bazar 260x200cm Beige",
+      "mlId": "MLM78724574",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 13,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "48",
+      "nombre": "Sala Esquinera 2 Piezas Sofá + Loveseat Tapiz Texturizado Resistente Configurable en L con 6 Cojines Onix",
+      "mlId": "MLM74961310",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 210,
+          "ml": "210 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 200,
+          "ml": "200 cm"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "49",
+      "nombre": "Sofa Cama Plegable Para Tres Plazas Ilios Innova Forrado En Lino Color Beige",
+      "mlId": "MLM38018431",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 167,
+          "ml": "167 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 40,
+          "ml": "40 cm"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "50",
+      "nombre": "Sala Modular Esquinera Con Un Reclinable Mod. Hermes Peque Color Personalizado | Reclinable Izquierdo",
+      "mlId": "MLM66657309",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 13,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "51",
+      "nombre": "Sala Esquinera El Bazar Hermes Lado Izq Y Der Lino Azul Marino",
+      "mlId": "MLM78774674",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Negro",
+          "ml": "Azul marino"
+        }
+      ],
+      "atributos": 13,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "52",
+      "nombre": "Sofá Cama Salas Modernas Minimalistas Capitonado Sofas Cama Color Gris Oxford",
+      "mlId": "MLM19680107",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Gris Oxford"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 182,
+          "ml": "182 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 92,
+          "ml": "92 cm"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "54",
+      "nombre": "Sala Modular Lase Mónaco Minimalista Azul Marino 4 Piezas Configurable",
+      "mlId": "MLM62543943",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Azul",
+          "ml": "Azul marino"
+        }
+      ],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "55",
+      "nombre": "Sillón Reclinable London de Lino Color Marino para 2 Cuerpos",
+      "mlId": "MLM24005236",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Azul",
+          "ml": "Marino"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 65,
+          "ml": "65 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 45,
+          "ml": "45 cm"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "56",
+      "nombre": "Sala Modular Colima 4 Plazas Sofá Con Taburete Para Sala Color Chocolate Tela Tipo Boucle",
+      "mlId": "MLM52905248",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Café",
+          "ml": "Chocolate"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 185,
+          "ml": "185 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 137,
+          "ml": "137 cm"
+        }
+      ],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "57",
+      "nombre": "Sofa Cama Reclinable Onstore Tulum Tela Dalton Color Azul Marino Sillon Reclinable Moderno Para Sala Ver Tv O Descanso",
+      "mlId": "MLM74589212",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Azul",
+          "ml": "Azul marino"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 190,
+          "ml": "190 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 96,
+          "ml": "96 cm"
+        }
+      ],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "58",
+      "nombre": "Sofá Cama Reclinable 3 Personas Sala Sillón Minimalista Tapizado Poliéster Con Reposabrazos Moderno Gris Oscuro Kingshouse Serene",
+      "mlId": "MLM53212239",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 185,
+          "ml": "185 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 65,
+          "ml": "65 cm"
+        }
+      ],
+      "atributos": 37,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "59",
+      "nombre": "Sala Esquinera 2 Piezas Sofá + Loveseat Tapiz Texturizado Resistente Configurable en L con 6 Cojines Oxford",
+      "mlId": "MLM74961311",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Oxford"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 210,
+          "ml": "210 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 200,
+          "ml": "200 cm"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "60",
+      "nombre": "Sofá Cama Makora Zambroni Reclinable Con Memory Foam Gris Terciopelo",
+      "mlId": "MLM38692985",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 184,
+          "ml": "184 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 80,
+          "ml": "80 cm"
+        }
+      ],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "61",
+      "nombre": "Sofá Cama Individual Dot de UTILIA con Memory Foam y Pana Aterciopelada Beige",
+      "mlId": "MLM70661533",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 95,
+          "ml": "95 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 85,
+          "ml": "85 cm"
+        }
+      ],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "62",
+      "nombre": "Sofa Cama Matrimonial Cozy Plegable | Memory Foam Home Color Marrón Claro",
+      "mlId": "MLM38248026",
+      "rellenadas": [
+        "estilo"
+      ],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 135,
+          "ml": "135 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 186,
+          "ml": "74 cm"
+        }
+      ],
+      "atributos": 32,
+      "atributosNuevos": 2,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "63",
+      "nombre": "Sofá Cama Matrimonial Río Sillón Reclinable 3 Posiciones Para Sala Color Azul Marino Tela suave y resistente",
+      "mlId": "MLM45689082",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Azul",
+          "ml": "Azul oscuro"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 186,
+          "ml": "186 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 110,
+          "ml": "110 cm"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "64",
+      "nombre": "Bossa Sillón Reclinable Individual Atlanta Café Reposet Color Marrón Diseño de la tela Big ponme",
+      "mlId": "MLM35089850",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Café",
+          "ml": "Marrón"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 85,
+          "ml": "85 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 84,
+          "ml": "84 cm"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "65",
+      "nombre": "Sofá Cama Individual Reclinable Gris de Kingshouse con Estructura de Madera",
+      "mlId": "MLM27718095",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Gris claro"
+        },
+        {
+          "campo": "ancho",
+          "tuyo": 167,
+          "ml": "167 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 75,
+          "ml": "75 cm"
+        }
+      ],
+      "atributos": 37,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "66",
+      "nombre": "Sofa Cama Plegable Ilios Innova SC1067 Color Gris",
+      "mlId": "MLM38001661",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 167,
+          "ml": "167 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 40,
+          "ml": "40 cm"
+        }
+      ],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "67",
+      "nombre": "Sofá Cama Económico De Ajuste Del Ángulo Mecánico Barato De 8 Posiciones Jm Vaal Negro Cuadrificado",
+      "mlId": "MLM78908793",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 66,
+          "ml": "66 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 178,
+          "ml": "178 cm"
+        }
+      ],
+      "atributos": 36,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "68",
+      "nombre": "Sofá Reposet Reclinable Individual Tapizado De Tela Sillón Acolchado Color Gris Kingshouse",
+      "mlId": "MLM51384519",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 73,
+          "ml": "73 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 70,
+          "ml": "70 cm"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "hogar_salas",
+      "titulo": "Salas y sofás",
+      "id": "69",
+      "nombre": "Sillón Cama Individual Utilia Dot con Memory Foam y Pana Aterciopelada, Negro",
+      "mlId": "MLM70661536",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 95,
+          "ml": "95 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 85,
+          "ml": "85 cm"
+        }
+      ],
+      "atributos": 29,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
