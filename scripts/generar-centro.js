@@ -390,7 +390,9 @@ const salida = {
       // este repo). Agregados por quien dejo su correo: cuantos productos sigue, cuantos
       // se le avisaron y cuantos de los que sigue bajaron hoy. Los correos completos para
       // el newsletter NO estan aqui: salen del reporte local alertas-personas.mjs.
-      personas: Array.isArray(r.personas) ? r.personas : null,
+      // OJO: no usar la clave `personas` aqui — ya existe abajo (e.personas, el conteo
+      // de a cuantos se escribio en la ultima corrida) y una clave duplicada la pisaria.
+      tabla: Array.isArray(r.personas) ? r.personas : null,
       // De la ultima corrida: cuantos productos seguidos bajaron y a cuantas personas se
       // escribio. `conBajada` por encima de `avisos` es lo normal: el tope de 48 h por
       // persona agrupa, y no se repite el aviso del mismo precio.

@@ -7053,7 +7053,7 @@ function pintarAvisos(){
     '</div></div></div>';
     return;
   }
-  var P=Array.isArray(av.personas)?av.personas.slice():[];
+  var P=Array.isArray(av.tabla)?av.tabla.slice():[];
   // Activos primero, luego pendientes, luego bajas; dentro, quien sigue más arriba.
   var ord={activo:0,pendiente:1,baja:2};
   P.sort(function(a,b){return (ord[a.estado]-ord[b.estado])||((b.productos||0)-(a.productos||0))});
