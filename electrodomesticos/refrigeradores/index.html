@@ -2922,7 +2922,33 @@ const productos = [
     linkAmz: null,
     mlId: null,
     img: "https://http2.mlstatic.com/D_NQ_NP_616812-MLA112709219533_062026-F.jpg"
-  }
+  },
+  {
+    id: 99,
+    nombre: "Frigobar Refrigerador Con Freezer Cuory 86l 2 Puertas 3 Pies Color Negro",
+    marca: "Cuory",
+    precio: 3299,
+    precioML: 3299,
+    vendidos: 5000,
+    precioAmz: null,
+    capacidadTotal: "86 L",
+    capacidadL: 86,
+    puertas: 2,
+    conFreezer: true,
+    dispensadorHielo: false,
+    dimensiones: "40 × 42 × 86 cm",
+    estrellas: 4.6,
+    estrellasML: null,
+    estrellasAmz: null,
+    resenas: null,
+    resenasML: null,
+    resenasAmz: null,
+    badges: null,
+    linkML: "https://meli.la/2nt4zMD",
+    linkAmz: null,
+    mlId: null,
+    img: "https://http2.mlstatic.com/D_NQ_NP_708746-MLA112428823978_062026-F.jpg",
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
 
