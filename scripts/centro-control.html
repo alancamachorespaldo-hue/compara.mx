@@ -1197,16 +1197,26 @@ function pResumenHTML(p){
 /* ───────── bandeja de productos nuevos (descubiertos por la API de catálogo) ─────────
    De dónde sale: `descubrir-catalogo.mjs` busca en /products/search de Mercado Libre, descarta
    lo que no es de la categoría y deja lo que NO tenemos en scripts/bandeja-nuevos.json. Aquí se
-   lee la versión recortada que publica generar-centro.js al lado (bandeja.json), y se pide solo
-   al entrar al filtro: son cientos de fichas con todos sus atributos y no tienen por qué pesar
-   en el arranque.
+   lee la versión recortada que publica generar-centro.js al lado, UN ARCHIVO POR CATEGORÍA
+   (`bandeja-<clave>.json`), y se pide solo el de la categoría que estás trabajando: son miles
+   de fichas con todos sus atributos y no tienen por qué pesar en el arranque.
 
    NADA de lo que se toca aquí llega al sitio solo. Lo que Alan decide (enlace de afiliado,
    correcciones, publicar, eliminar) se guarda en el almacenamiento de este Centro, igual que las
    demás ediciones, y de ahí sale con «Copiar cambios» para aplicarlo con
    `node scripts/aplicar-nuevos.mjs cambios.json --aplicar`, que es quien vuelve a comprobar que
    el enlace abra DE VERDAD ese ID de catálogo antes de publicar nada. */
-var BAN=null, BSEL=null, BEDI={}, bTab='ficha', bPedida=false;
+/* LA BANDEJA SE BAJA POR CATEGORÍA (9-dic-2026, Alan). Antes era un `bandeja.json` con las 28
+   dentro —3,550 fichas, 6.5 MB— que el Centro se bajaba entero la primera vez que entrabas,
+   aunque fueras a mirar una sola; al ampliar la búsqueda de catálogo ese archivo se iba a
+   ~20 MB. Ahora `generar-centro.js` escribe uno por categoría y aquí se pide el de la que
+   estás trabajando (~200-700 KB).
+   `BAN` deja de ser «la bandeja» y pasa a ser «las categorías que ya bajé»: lo que no está
+   dentro no es que no exista, es que no se ha pedido. Por eso nada que recorra `BAN` puede
+   concluir que un producto desapareció (lo respeta `banVigente`), y el índice —cuántos hay en
+   cada categoría— sale de `D.bandeja.categorias`, que ya viaja en datos.json desde el arranque
+   y no cuesta una descarga. */
+var BAN={}, BANPIDE={}, BANVACIA={}, BSEL=null, BEDI={}, bTab='ficha';
 /* Lo marcado con la casilla y el borrado en dos pasos. El borrado NO usa confirm(): el
    artifact corre en un iframe de caja de arena y ahí confirm() no abre nada y devuelve
    false, así que el botón Eliminar parecía no hacer nada. Ahora el primer clic pone el
@@ -1272,17 +1282,38 @@ function banAfiliado(p,estado,link,fechaISO){
   PDB.collection('bandeja').doc(k).set(e).then(function(){},function(){});
   return true;
 }
-function pedirBandeja(){
-  if(bPedida)return; bPedida=true;
-  fetch('bandeja.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+/** El índice: cuántas fichas tiene cada categoría, de datos.json. No cuesta descarga. */
+function banIndice(){
+  var o={};
+  ((D&&D.bandeja&&D.bandeja.categorias)||[]).forEach(function(c){o[c.clave]=c});
+  return o;
+}
+/** Cuántas fichas de esa categoría quitaste aquí dentro (no están en el repo todavía). */
+function banQuitados(cat){
+  var n=0;
+  Object.keys(BEDI).forEach(function(k){
+    var e=BEDI[k];
+    if(e&&e.accion==='eliminar'&&(!cat||e.cat===cat))n++;
+  });
+  return n;
+}
+/** Baja las fichas de UNA categoría. Sin categoría elegida no se baja nada: se ve el resumen. */
+function pedirBandeja(cat){
+  if(!cat||BAN[cat]||BANPIDE[cat]||BANVACIA[cat])return;
+  var idx=banIndice()[cat];
+  // Una categoría sin pendientes no tiene archivo —generar-centro.js lo borra—, así que pedirlo
+  // sería un 404 seguro y un «cargando…» que no termina nunca.
+  if(idx&&(idx.nuevos||0)+(idx.revisar||0)===0){BANVACIA[cat]=true;return}
+  BANPIDE[cat]=true;
+  fetch('bandeja-'+encodeURIComponent(cat)+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})
     .then(function(j){
-      BAN=j||{};
+      BANPIDE[cat]=false;
+      if(j)BAN[cat]=j; else BANVACIA[cat]=true;
       if(VIEW==='productos')pintarProductos();
     });
 }
 /** Las fichas pendientes, ya filtradas por categoría, texto y sub-estado. */
 function banLista(){
-  if(!BAN)return [];
   var cat=el('pcat').value, q=el('pq').value.trim().toLowerCase(), est=el('pest').value, out=[];
   Object.keys(BAN).forEach(function(c){
     if(cat&&c!==cat)return;
@@ -1316,8 +1347,10 @@ function banLista(){
    explicar. */
 function banCuentas(cat){
   var hay={todos:0,venden:0,enlace:0,conEnlace:0,validar:0,porComprobar:0,comprobados:0,
-           afilEnlace:0,afilProblema:0,atencion:0,quitados:0,cargada:!!BAN};
-  if(!BAN)return hay;
+           afilEnlace:0,afilProblema:0,atencion:0,quitados:0,
+           // Con una categoría elegida, «cargada» es si ya se bajó SU archivo; con «Todas», si
+           // hay alguna bajada. Lo que no está bajado no se cuenta aquí: se estima del índice.
+           cargada: cat ? (!!BAN[cat]||!!BANVACIA[cat]) : Object.keys(BAN).length>0};
   Object.keys(BAN).forEach(function(c){
     if(cat&&c!==cat)return;
     (BAN[c].productos||[]).forEach(function(q){
@@ -1434,11 +1467,54 @@ function banChip(p){
   return '<span class="chip">○ Nuevo sin publicar</span>';
 }
 function banImg(p){return (IMGS&&IMGS['bandeja:'+p.id])||''}
+/* «Todas las categorías» en la bandeja: un resumen, no 12,000 filas. Es la otra mitad de bajar
+   por categoría —no hay fichas en memoria hasta que eliges una— y además es como se trabaja de
+   verdad: pegar enlaces es de 30 en 30 y siempre dentro de una categoría. Las cifras salen del
+   índice de datos.json menos lo que quitaste aquí, así que esta vista no cuesta descarga. */
+function banResumen(){
+  var idx=banIndice(), claves=Object.keys(idx).filter(function(c){return (idx[c].nuevos||0)+(idx[c].revisar||0)>0});
+  var q=el('pq').value.trim().toLowerCase();
+  if(q)claves=claves.filter(function(c){return (idx[c].titulo+' '+c).toLowerCase().indexOf(q)>=0});
+  claves.sort(function(a,b){return (idx[b].nuevos+idx[b].revisar)-(idx[a].nuevos+idx[a].revisar)});
+  var totPend=0,totQuit=0;
+  el('pHead').innerHTML='<tr><th>Categoría</th><th class="num">Pendientes</th><th class="num">Se venden hoy</th>'+
+    '<th class="num">Falta enlace</th><th class="num">Requieren atención</th><th class="num">Quitados aquí</th><th></th></tr>';
+  el('pRows').innerHTML=claves.length?claves.map(function(c){
+    var i=idx[c], quit=banQuitados(c), pend=Math.max(0,(i.nuevos||0)+(i.revisar||0)-quit);
+    totPend+=pend; totQuit+=quit;
+    var cargada=!!BAN[c];
+    return '<tr data-bcat="'+esc(c)+'" style="cursor:pointer">'+
+      '<td><span class="nm">'+esc(i.titulo||c)+'</span>'+(cargada?' <span class="chip ok" title="Ya bajada en esta sesión">✓ abierta</span>':'')+'</td>'+
+      '<td class="num"><b>'+fmt(pend)+'</b></td>'+
+      '<td class="num">'+(i.seVenden?'<span class="chip ok">'+fmt(i.seVenden)+'</span>':'—')+'</td>'+
+      '<td class="num">'+(i.sinEnlace?fmt(i.sinEnlace):'—')+'</td>'+
+      '<td class="num">'+(i.atencion?'<span class="chip warn">'+fmt(i.atencion)+'</span>':'—')+'</td>'+
+      '<td class="num sm">'+(quit?fmt(quit):'—')+'</td>'+
+      '<td><button class="btn sm pri" type="button" data-bcat="'+esc(c)+'">Trabajar ↓</button></td></tr>';
+  }).join(''):'<tr><td colspan="7"><div class="empty">La bandeja está vacía. Usa «Buscar catálogo en API de Mercado Libre» para llenarla.</div></td></tr>';
+  el('pMore').hidden=true;
+  el('pcount').innerHTML=
+    '<div class="pbar"><span class="lb">Bandeja</span>'+
+      '<span class="sm"><b>'+fmt(totPend)+'</b> fichas sin publicar en '+claves.length+' categorías'+
+      (totQuit?' · '+fmt(totQuit)+' quitadas aquí':'')+'</span>'+
+      (D.bandeja&&D.bandeja.generado?'<span class="sm">· última búsqueda: '+esc(fecha(D.bandeja.generado))+'</span>':'')+
+    '</div>'+
+    '<div class="pbar"><span class="lb">Cómo se usa</span>'+
+      '<span class="sm">Elige una categoría —en la fila o en el desplegable de arriba— y se baja solo su archivo. '+
+      'Pegar enlaces, dar de alta y publicar se hacen dentro de una categoría.</span>'+
+    '</div>';
+  document.querySelector('#v-productos .split').classList.remove('solo');
+  document.querySelector('#v-productos .split').classList.add('ban');
+  el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige una categoría para trabajarla.</div></div>';
+}
 function pintarBandeja(){
-  pedirImgs(); pedirBandeja();
-  if(!BAN){
+  pedirImgs();
+  var catSel=el('pcat').value;
+  if(!catSel){banResumen();return}
+  pedirBandeja(catSel);
+  if(!BAN[catSel]&&!BANVACIA[catSel]){
     el('pHead').innerHTML='<tr><th>Producto</th></tr>';
-    el('pRows').innerHTML='<tr><td><div class="empty">Cargando la bandeja…</div></td></tr>';
+    el('pRows').innerHTML='<tr><td><div class="empty">Bajando las fichas de esta categoría…</div></td></tr>';
     el('pMore').hidden=true;
     el('pcount').innerHTML='<span class="sm">Bandeja de productos nuevos</span>';
     return;
@@ -1486,7 +1562,7 @@ function pintarBandeja(){
           ' · '+esc(fecha(v.afiliadoFecha))+'</div>':'')+'</td>'+
       '<td><a class="btn sm" href="'+esc(p.urlML)+'" target="_blank" rel="noopener" title="Abrir la ficha en Mercado Libre">↗</a></td></tr>';
   }).join(''):'<tr><td colspan="6"><div class="empty">'+
-    (Object.keys(BAN).length?'Nada pendiente con esos filtros.':'La bandeja está vacía. Usa «Buscar catálogo en API de Mercado Libre» para llenarla.')+'</div></td></tr>';
+    'Nada pendiente con esos filtros.</div></td></tr>';
   el('pMore').hidden=lista.length<=pTope;
   el('pMore').textContent='Mostrar más ('+fmt(lista.length-vis.length)+' restantes)';
   bUltima=lista;
@@ -1543,8 +1619,8 @@ function banBarra(){
       (hay.afilProblema?tab('nuevos-afil-problema','⚠ Problemas afiliación',hay.afilProblema,'warn'):'')+
     '</div>'+
     '<div class="pbar"><span class="lb">Esta lista</span>'+
-      '<span class="sm"><b>'+fmt(lista.length)+'</b> '+(est&&est!=='nuevos'?'con este filtro':'pendientes')+
-        (cat?'':' en '+Object.keys(BAN).length+' categorías')+'</span>'+
+      '<span class="sm"><b>'+fmt(lista.length)+'</b> '+(est&&est!=='nuevos'?'con este filtro':'pendientes')+'</span>'+
+      '<button class="btn sm" id="bTodasCats" type="button" title="Vuelve al resumen de todas las categorías">← Todas las categorías</button>'+
       (yaPub?'<span class="chip ok" title="Estas fichas ya se publicaron y están en el sitio; salieron de la bandeja. El resto lo puedes revisar y quitar.">✓ '+fmt(yaPub)+' ya en publicados'+(cat&&descubiertos?' de '+fmt(descubiertos)+' descubiertos':'')+'</span>':'')+
       /* La diferencia con el chip de arriba, dicha en vez de callada: lo que se quito aqui
          sigue contado en el repo hasta la siguiente busqueda. */
@@ -2062,7 +2138,7 @@ function banVigente(e){
 }
 /** Borra de la base del Centro lo capturado de productos que ya salieron de la bandeja. */
 function banOlvidarPublicados(){
-  if(!BAN||!PDB)return;
+  if(!PDB)return;
   Object.keys(BEDI).forEach(function(k){
     if(banVigente(BEDI[k]))return;
     delete BEDI[k];
@@ -2116,18 +2192,23 @@ function pintarKpis(){
   /* Si la bandeja ya esta cargada, la cifra sale de ELLA y no del repo: es la unica que coincide
      con lo que se ve al dar clic. `D.bandeja` cuenta lo que dejo la ultima busqueda, sin
      descontar lo que se quito aqui dentro, y por eso el chip decia 119 donde la tabla ensenaba
-     uno (televisiones, 9-dic-2026). Mientras bandeja.json no llega se ensena la del repo, con
-     «≈» y el motivo en el titulo, en vez de una cifra que luego cambia sola. */
-  var h=banCuentas(cat), listos=h.cargada;
+     uno (televisiones, 9-dic-2026). Mientras el archivo de esa categoria no llega se ensena la
+     del indice de datos.json menos lo quitado aqui, con el motivo en el titulo. */
+  /* Con la categoría ya bajada se cuenta ficha por ficha; si no, del índice menos lo que
+     quitaste aquí —que eso sí lo sabemos sin bajar nada, porque las ediciones viven en la base
+     del Centro—. «Requieren atención» se queda con la cifra del índice y lleva «≈», que es lo
+     honesto: un producto quitado puede o no haber estado en esa cola. */
+  var h=banCuentas(cat), listos=h.cargada, quit=banQuitados(cat);
+  var nMostrar=listos?h.todos:Math.max(0,nuevos-quit);
   var nTit=listos
     ? 'Fichas pendientes en la bandeja'+(h.quitados?', ya sin las '+fmt(h.quitados)+' que quitaste aquí':'')
-    : 'Cuenta de la última búsqueda del repo. Al abrir la bandeja se descuenta lo que quitaste aquí, así que puede bajar.';
+    : 'Del índice de la última búsqueda'+(quit?', menos las '+fmt(quit)+' que quitaste aquí':'')+'. Las fichas se bajan al elegir la categoría.';
   el('pKpis').innerHTML=
     '<button class="chip ok" type="button" data-est="visible">✓ '+fmt(enWeb)+' publicados</button> '+
     '<button class="chip warn" type="button" data-est="pausados">⏸ '+fmt(paus)+' pausados</button> '+
-    '<button class="chip" type="button" data-est="nuevos" title="'+esc(nTit)+'">▣ '+(listos?'':'≈ ')+fmt(listos?h.todos:nuevos)+' nuevos sin publicar</button> '+
+    '<button class="chip" type="button" data-est="nuevos" title="'+esc(nTit)+'">▣ '+fmt(nMostrar)+' nuevos sin publicar</button> '+
     '<button class="chip '+((listos?h.atencion:atencion)?'bad':'mute')+'" type="button" data-est="nuevos-sin-validar" title="Sin enlace de afiliado o sin una característica obligatoria: no se pueden publicar así.">⚠ '+(listos?'':'≈ ')+fmt(listos?h.atencion:atencion)+' requieren atención</button>'+
-    (listos&&h.quitados?' <button class="chip mute" type="button" data-est="nuevos" title="Los quitaste en este Centro. No vuelven, pero la última búsqueda del repo todavía los cuenta: de ahí la diferencia con lo que ves en la tabla.">'+fmt(h.quitados)+' quitados aquí</button>':'')+
+    (quit?' <button class="chip mute" type="button" data-est="nuevos" title="Los quitaste en este Centro. No vuelven, pero la última búsqueda del repo todavía los cuenta: de ahí la diferencia con lo que ves en la tabla.">'+fmt(quit)+' quitados aquí</button>':'')+
     (D.bandeja&&D.bandeja.generado?' <span class="sm">· última búsqueda de catálogo: '+esc(fecha(D.bandeja.generado))+'</span>':'');
 }
 
@@ -2513,6 +2594,7 @@ el('pcount').addEventListener('click',function(e){
   if(id==='bAltaForzar'){banAltaLote(true);return}
   if(id==='bAltaCerrar'){BALTA=null;banBarra();return}
   if(id==='bBorra'){banBorraLote();return}
+  if(id==='bTodasCats'){ el('pcat').value=''; banLimpiarUI(); pTope=200; pintarProductos(); return }
   if(id==='bNada'){BMARCA={};pintarBandeja();return}   // aquí sí: hay que destildar las casillas
   /* Filtrar y marcar en un solo clic: deja la tabla con los que ya tienen enlace y los marca
      todos, que es lo que se quiere hacer justo después de pegar enlaces en bloque. */
@@ -2569,6 +2651,13 @@ el('pKpis').addEventListener('click',function(e){
   pFiltrar(b.getAttribute('data-est'));
 });
 el('pRows').addEventListener('click',function(e){
+  // ── bandeja: elegir una categoría en el resumen de «Todas» ──
+  var bcat=e.target.closest('[data-bcat]');
+  if(bcat){
+    el('pcat').value=bcat.getAttribute('data-bcat');
+    banLimpiarUI(); pTope=200; pintarProductos();
+    return;
+  }
   // ── bandeja ──
   var bc=e.target.closest('[data-bchk]');
   if(bc){

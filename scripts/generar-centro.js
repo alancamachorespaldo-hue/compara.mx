@@ -345,8 +345,34 @@ for (const [clave, info] of Object.entries(bandejaRaw.categorias || {})) {
     })),
   };
 }
-const bandejaDest = path.join(RAIZ, 'scripts', 'centro-bandeja.json');
-fs.writeFileSync(bandejaDest, JSON.stringify(bandejaDetalle));
+/* UN ARCHIVO POR CATEGORÍA (9-dic-2026, Alan), no uno con todas dentro.
+   Antes esto era `scripts/centro-bandeja.json`, publicado al lado del Centro como
+   `bandeja.json`: 3,550 fichas y 6.5 MB que el panel se bajaba ENTERAS la primera vez que
+   entrabas a la bandeja, aunque fueras a mirar una sola categoría. Al ampliar la búsqueda de
+   catálogo (fuente=ambas + términos de tendencias) ese archivo se iba a ~20 MB, que es una
+   espera en cada recarga del Centro y por los 28 a la vez.
+   Ahora cada categoría tiene el suyo y el Centro baja solo el de la que estás trabajando
+   (~200-700 KB). El ÍNDICE no es un archivo nuevo: son las cuentas por categoría que
+   `datos.json` ya lleva en `bandeja.categorias`, y que el Centro tiene desde que arranca; con
+   eso pinta el resumen de «Todas las categorías» sin bajar una sola ficha.
+   Se publican como `bandeja-<clave>.json` (ver la sección del Centro en CLAUDE.md). */
+const BANDEJA_DIR = path.join(RAIZ, 'scripts', 'centro-bandeja');
+fs.mkdirSync(BANDEJA_DIR, { recursive: true });
+let bandejaKB = 0;
+for (const [clave, detalle] of Object.entries(bandejaDetalle)) {
+  const dest = path.join(BANDEJA_DIR, `${clave}.json`);
+  fs.writeFileSync(dest, JSON.stringify(detalle));
+  bandejaKB += fs.statSync(dest).size / 1024;
+}
+/* Una categoría que se queda sin pendientes —todo publicado o eliminado— deja de tener archivo:
+   si no, el Centro se bajaría una lista vieja y enseñaría fichas que ya no existen. */
+for (const f of fs.readdirSync(BANDEJA_DIR)) {
+  if (f.endsWith('.json') && !bandejaDetalle[f.replace(/\.json$/, '')]) fs.unlinkSync(path.join(BANDEJA_DIR, f));
+}
+/* El de antes se borra para que nadie lo publique por costumbre: un `bandeja.json` viejo al lado
+   del Centro sería una bandeja congelada en el día que se generó. */
+const viejo = path.join(RAIZ, 'scripts', 'centro-bandeja.json');
+if (fs.existsSync(viejo)) fs.unlinkSync(viejo);
 
 const salida = {
   generado: new Date().toISOString(),
@@ -502,5 +528,6 @@ console.log(`centro-datos.json escrito (${kb} KB)`);
 console.log(`  ${totales.categorias} categorías · ${totales.productos} productos · ${totales.activos} activos`);
 console.log(`  sin mlId: ${totales.sinMlId} (con link: ${totales.sinMlIdConLink}) · pausados: ${totales.pausados} (auto ${totales.pausadosAuto})`);
 console.log(`  problemas de disponibilidad: ${totales.problemas} · nunca revisados: ${totales.nuncaRevisado}`);
-console.log(`  bandeja: ${salida.bandeja.pendientes} sin publicar en ${bandejaCats.length} categoría(s) → centro-bandeja.json (${(fs.statSync(bandejaDest).size / 1024).toFixed(0)} KB)`);
+console.log(`  bandeja: ${salida.bandeja.pendientes} sin publicar en ${bandejaCats.length} categoría(s) → scripts/centro-bandeja/<clave>.json (${bandejaKB.toFixed(0)} KB en total)`);
+console.log('  al republicar el Centro van como bandeja-<clave>.json, uno por categoría');
 if (sinRegistrar.length) console.log(`  OJO categorías sin registrar en categorias.js: ${sinRegistrar.join(', ')}`);

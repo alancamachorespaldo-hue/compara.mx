@@ -149,8 +149,11 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Por nombre, nunca `git add -A`: esta corrida solo tiene por qué tocar estos archivos.
+          # `scripts/centro-bandeja/` es una carpeta con un archivo por categoría desde el
+          # 9-dic-2026 (antes era un solo centro-bandeja.json de 6.5 MB que el Centro se
+          # bajaba entero). Se agrega la carpeta: así entran también las categorías nuevas.
           git add scripts/bandeja-nuevos.json scripts/busquedas-catalogo.json \
-                  scripts/centro-bandeja.json scripts/centro-datos.json
+                  scripts/centro-bandeja scripts/centro-datos.json
           # centro-imagenes.json no va: está en .gitignore (4 MB). Las miniaturas se bajan en la
           # máquina al republicar el Centro, con generar-miniaturas.mjs.
           if git diff --staged --quiet; then

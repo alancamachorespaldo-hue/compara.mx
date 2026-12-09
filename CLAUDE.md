@@ -591,9 +591,11 @@ El flujo completo, de la API al sitio:
    (`node scripts/descubrir-catalogo.mjs --todas --aplicar`, o `--categoria=proteina`).
 2. **Revisar.** En el Gestor, estado **«Nuevos sin publicar (bandeja)»** (más «pendientes de
    enlace» y «pendientes de validación»): otra tabla, con imagen, marca, características, ID de
-   catálogo, estado y enlace. Los datos salen de `scripts/centro-bandeja.json`, que publica
-   `generar-centro.js` al lado del Centro **como `bandeja.json`** y se pide con `fetch` solo al
-   entrar al filtro. Las miniaturas son las de siempre (`generar-miniaturas.mjs`, clave
+   catálogo, estado y enlace. **Primero se elige la categoría**: sin ella sale un resumen con una
+   fila por categoría (pendientes, se venden hoy, falta enlace, requieren atención, quitados
+   aquí) y un botón «Trabajar». Los datos salen de `scripts/centro-bandeja/<clave>.json`, que
+   publica `generar-centro.js` al lado del Centro **como `bandeja-<clave>.json`** y se pide con
+   `fetch` solo el de la categoría elegida. Las miniaturas son las de siempre (`generar-miniaturas.mjs`, clave
    `bandeja:<MLM…>`), porque la CSP del artifact bloquea toda imagen externa.
 3. **Completar.** El enlace de afiliado se pega en la pestaña **Identificación** (es lo primero
    que uno quiere hacer al abrir la ficha) o en **Enlace y publicación**, que además trae el de
@@ -794,9 +796,17 @@ en un panel, el panel es el Centro.
 
 Republicar el Centro: `node scripts/generar-centro.js` y publicar `scripts/centro-control.html`
 con `files: {"datos.json": "scripts/centro-datos.json", "imagenes.json": "scripts/centro-imagenes.json",
-"bandeja.json": "scripts/centro-bandeja.json", "analitica.json": "scripts/analitica.json"}` sobre esa URL. **Las cuatro van siempre**: un publish que solo mande `datos.json` conserva el
+"analitica.json": "scripts/analitica.json"}` sobre esa URL, **más un archivo por categoría de la
+bandeja**: cada `scripts/centro-bandeja/<clave>.json` va como `bandeja-<clave>.json` (28 hoy; el
+propio `generar-centro.js` lo recuerda al terminar). **Las tres fijas van siempre**: un publish
+que solo mande `datos.json` conserva el
 `imagenes.json` anterior (lo que no se nombra no se toca), así que las altas recientes saldrían sin
-foto hasta la siguiente corrida de `generar-miniaturas.mjs`. **Leer el artifact antes de
+foto hasta la siguiente corrida de `generar-miniaturas.mjs`. `bandeja.json` —el de todas juntas—
+**ya no existe**: se partió el 9-dic-2026 porque eran 6.5 MB que el Centro se bajaba enteros al
+entrar a la bandeja aunque fueras a trabajar una sola categoría, y con la búsqueda ampliada se
+iba a ~20 MB. Con «Todas las categorías» el Gestor enseña un resumen —las cuentas salen del
+índice que `datos.json` ya trae en `bandeja.categorias`— y no baja ni una ficha hasta que eliges
+categoría. **Leer el artifact antes de
 republicar** (lo exige la herramienta y evita pisar lo que Alan haya guardado dentro de la página).
 Son dos artifacts distintos: republicar el gestor no cambia nada en el Centro, que fue justo la
 confusión del 25-nov-2026.

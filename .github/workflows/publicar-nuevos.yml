@@ -135,6 +135,9 @@ jobs:
           # -u y no -A: solo lo ya versionado que esta corrida tocó (la base, la página de la
           # categoría, la bandeja y los JSON del Centro). Nada de archivos sueltos.
           git add -u
+          # Un archivo por categoría de la bandeja: `-u` solo ve los que ya están
+          # versionados, y al publicar puede aparecer el de una categoría que aún no tenía.
+          git add scripts/centro-bandeja 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios: ningún producto entró."
             exit 0
