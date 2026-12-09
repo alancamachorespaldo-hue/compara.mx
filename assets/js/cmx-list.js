@@ -480,12 +480,12 @@
         };
         if (favs.has(id)) {
           marca(false);
-          ga('favorito_quitar', { product_name: p ? cfg.name(p) : '', value: favs.size, page_section: cfg.section });
+          ga('avisame_quitar', { product_name: p ? cfg.name(p) : '', value: favs.size, page_section: cfg.section });
           if (A) A.olvida(ficha(), 'usuario');
           return;
         }
         marca(true);
-        ga('favorito_guardar', { product_name: p ? cfg.name(p) : '', value: favs.size, page_section: cfg.section });
+        ga('avisame_si_baja', { product_name: p ? cfg.name(p) : '', value: favs.size, page_section: cfg.section });
         if (A) A.pedir(ficha(), 'tarjeta').then(function (ok) { if (!ok) marca(false); });
         return;
       }

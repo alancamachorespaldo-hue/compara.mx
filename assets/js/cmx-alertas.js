@@ -125,6 +125,11 @@
       var productos = o.productos();
       if (!productos.length) { diga(MENSAJE.sin_productos, 'mal'); return; }
 
+      // Clic en el botón "Avísame" con un correo válido: el paso de "dejó su
+      // correo" del embudo, distinto de "avisame_si_baja" (el clic de la tarjeta,
+      // que a veces ni abre esta ventana porque el correo ya está en el equipo).
+      ga('avisame_correo', { origen: o.origen, value: productos.length });
+
       btn.disabled = true; var antes = btn.textContent; btn.textContent = 'Enviando…';
       diga('', ''); msg.hidden = true;
       alta(email, productos, o.origen).then(function (r) {
@@ -135,7 +140,7 @@
           diga('Listo: ya seguimos ' + (productos.length === 1 ? 'ese producto' : 'esos ' + productos.length + ' productos') + ' con este correo.', 'ok');
         } else {
           box.classList.add('is-ok');
-          diga('Te mandamos un correo a ' + email + '. Dale clic al botón para confirmar; hasta entonces no te llega nada más.', 'ok');
+          diga('Te mandamos un correo a ' + email + '. Dale clic al botón para confirmar. Revisa tu bandeja de entrada y, si no lo ves, la carpeta de spam o promociones. Hasta que confirmes no te llega nada más.', 'ok');
         }
         form.querySelector('.cmx-al-row').hidden = true;
         if (o.hecho) o.hecho(r, productos);
@@ -301,7 +306,7 @@
       if (!r || !r.ok) { aviso(errorDe(r), 'mal'); return false; }
       aviso(r.estado === 'activo'
         ? 'Listo: te escribimos si baja de precio.'
-        : 'Te mandamos un correo a ' + email + ' para confirmarlo.');
+        : 'Te mandamos un correo a ' + email + ' para confirmarlo. Revisa tu bandeja y la carpeta de spam.');
       return true;
     });
   }

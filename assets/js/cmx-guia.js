@@ -25,7 +25,7 @@
  *   [data-cg-sec] secciones del índice · [data-cg-prod] enlace al análisis · [data-ga-ev] medición genérica
  *
  * Eventos GA4: conserva affiliate_click_ml, cta_click, select_product, compare_start, compare_2_products,
- * compare_3_products, favorito_guardar y favorito_quitar; añade la familia guide_*.
+ * compare_3_products, avisame_si_baja y avisame_quitar; añade la familia guide_*.
  */
 (function () {
   'use strict';
@@ -156,7 +156,7 @@
       localStorage.setItem('comparalo:favmeta', JSON.stringify(all));
     } catch (e) {}
     window.dispatchEvent(new CustomEvent('cmx:favs', { detail: { src: 'list' } }));
-    ev(favs.has(id) ? 'favorito_guardar' : 'favorito_quitar', { product_name: it.nombre, item_id: it.dbId || it.id, value: favs.size, page_section: section });
+    ev(favs.has(id) ? 'avisame_si_baja' : 'avisame_quitar', { product_name: it.nombre, item_id: it.dbId || it.id, value: favs.size, page_section: section });
     paint();
     /* Igual que en los listados: el botón pide el aviso por correo. El toast
        lo pone cmx-alertas.js con el resultado real, así que aquí solo se

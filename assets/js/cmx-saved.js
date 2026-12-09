@@ -86,7 +86,7 @@
       var key = 'comparalo:fav:' + k, a = JSON.parse(localStorage.getItem(key) || '[]').filter(function (x) { return String(x) !== String(id); });
       localStorage.setItem(key, JSON.stringify(a));
     } catch (e) {}
-    ga('favorito_quitar', { product_name: id, page_section: k, origen: 'panel_guardados' });
+    ga('avisame_quitar', { product_name: id, page_section: k, origen: 'panel_guardados' });
     /* Quitarlo de aquí es dejar de seguir ese precio, no solo sacarlo de una lista:
        si no se le dijera a la base, el correo seguiría llegando. */
     if (window.cmxAlertas) window.cmxAlertas.olvida({ categoria: k, id: id }, 'usuario');

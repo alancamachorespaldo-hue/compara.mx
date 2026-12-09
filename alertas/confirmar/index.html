@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Confirmar alertas de precio — comparalo.mx</title>
+<title>Confirmación de avisos de precio — comparalo.mx</title>
 <meta name="description" content="Confirma tu suscripción a las alertas de bajada de precio de comparalo.mx.">
 <!-- Página transaccional: no se indexa ni va al sitemap. -->
 <meta name="robots" content="noindex, nofollow">
@@ -95,7 +95,9 @@ main{flex:1}
         if (r && r.error === 'token') return mal('Ese enlace ya no sirve. Puede que te hayas dado de baja o que el correo sea muy viejo. Vuelve a pedir la alerta desde el producto y te mandamos uno nuevo.');
         return mal(window.cmxAlertas.errorDe(r));
       }
-      if (typeof gtag === 'function') gtag('event', 'alerta_confirmada', { ya: r.ya ? 1 : 0 });
+      // Cada confirmación exitosa = un aviso NUEVO identificado. Nombre propio
+      // para seguirlo en GA4 junto a las vistas de esta página (/alertas/confirmar/).
+      if (typeof gtag === 'function') gtag('event', 'aviso_confirmado', { ya: r.ya ? 1 : 0 });
       pinta(OK, false, r.ya ? 'Ya estaba confirmado' : 'Listo, quedas avisado',
         r.ya
           ? 'Esta suscripción ya estaba activa. Te escribimos cuando alguno de tus productos baje de precio.'

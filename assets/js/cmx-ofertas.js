@@ -353,7 +353,7 @@
       };
       ponFav(on);
       var it = de(cat, id);
-      ga(on ? 'favorito_guardar' : 'favorito_quitar', { product_name: it ? it.n : '', page_section: 'ofertas', categoria: cat });
+      ga(on ? 'avisame_si_baja' : 'avisame_quitar', { product_name: it ? it.n : '', page_section: 'ofertas', categoria: cat });
       /* El botón pide el aviso por correo, igual que en los listados: se apaga
          solo si el alta no llegó a hacerse. */
       var A = window.cmxAlertas;
