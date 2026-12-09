@@ -13,8 +13,11 @@
     '/celulares/android/': 'celulares_android', '/celulares/iphone/': 'celulares_iphone',
     '/entretenimiento/streaming/': 'streaming'
   };
+  // La clave definitiva puede venir del propio bajadas.json (su mapa `rutas`, generado desde
+  // categorias.js), para que una categoría nueva no dependa de este MAP —que se desincronizaba—.
+  // No se corta aquí: la clave se resuelve en load() tras el fetch, y si al final no hay, no se
+  // hace nada. MAP queda como respaldo por si se sirviera un bajadas.json viejo sin `rutas`.
   var key = MAP[location.pathname];
-  if (!key) return;
 
   window.cmxPassers = window.cmxPassers || [];
   window.cmxPass = window.cmxPass || function (p) { return window.cmxPassers.every(function (f) { return f(p); }); };
@@ -105,6 +108,8 @@
 
   function load() {
     fetch('/assets/data/bajadas.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!key && j && j.rutas) key = j.rutas[location.pathname];
+      if (!key) return;
       var arr = (j && j.categorias && j.categorias[key]) || [];
       arr.forEach(function (d) { drops[String(d.id)] = d; });
       var any = list().some(function (p) { return window.cmxGetDrop(p); });

@@ -13,7 +13,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { mejorBajada, publicado, vendible } from './_ofertas.js';
 // El mapa de descuentos.json sale del registro único: una categoría nueva entra sola.
-import { mapaDescuentos } from './categorias.js';
+import { mapaDescuentos, CATEGORIAS } from './categorias.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const merged = JSON.parse(readFileSync(join(root, 'scripts/merged-admin.json'), 'utf8'));
@@ -55,7 +55,20 @@ for (const [file, cats] of Object.entries(DESCUENTOS)) {
 }
 for (const l of Object.values(categorias)) l.sort((a, b) => b.pct - a.pct);
 
+// Mapa ruta de la página → clave de datos, sacado del registro único. Lo lee price-drops.js para
+// saber qué bajadas le tocan a cada página SIN llevar su propia lista (que se desincronizaba: por
+// eso estufas, lentes, salas y televisiones mostraban "0 que bajaron" aunque sí había bajadas).
+// Una categoría nueva en categorias.js entra sola. Las páginas dedicadas (espejo) tienen URL propia
+// y apuntan a la clave de datos del hub (bici-electricas → bicis); si dos páginas comparten la
+// misma URL (el hub /bicis/ pinta electricas, montaña y gravel), gana la primera.
+const rutas = {};
+for (const [k, v] of Object.entries(CATEGORIAS)) {
+  if (!v.file) continue;
+  const url = '/' + String(v.file).replace(/index\.html$/, '').replace(/^\/+/, '');
+  if (!(url in rutas)) rutas[url] = v.datos || k;
+}
+
 mkdirSync(join(root, 'assets/data'), { recursive: true });
-writeFileSync(join(root, 'assets/data/bajadas.json'), JSON.stringify({ generadoEn: new Date().toISOString(), categorias }, null, 1) + '\n');
+writeFileSync(join(root, 'assets/data/bajadas.json'), JSON.stringify({ generadoEn: new Date().toISOString(), rutas, categorias }, null, 1) + '\n');
 console.log(`bajadas.json: ${total} bajadas en ${Object.keys(categorias).length} categorías`);
 for (const [c, l] of Object.entries(categorias)) console.log('  ' + c.padEnd(24) + l.length);
