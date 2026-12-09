@@ -41,7 +41,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
 import { CATEGORIAS, paginasDe } from './categorias.js';
-import { escribirPrecios } from './_html-precios.js';
+import { escribirPrecios, agregarProductos, leerArray } from './_html-precios.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const RUTA = resolve(ROOT, 'scripts/merged-admin.json');
@@ -120,6 +120,17 @@ function limpiar(campo, bruto) {
 }
 
 const crudo = JSON.parse(readFileSync(resolve(process.cwd(), archivo), 'utf8'));
+
+/* El gemelo del aviso de `aplicar-nuevos.mjs`: si lo pegado es el JSON de la BANDEJA
+   ({categoria, publicar:[…]}), aquí no hay nada que cambiar y el script diría «0 productos»
+   como si todo hubiera ido bien, que es peor que fallar. */
+if (!Array.isArray(crudo) && (crudo.publicar || crudo.eliminar) && crudo.categoria) {
+  console.error('Este JSON es el de la BANDEJA (altas de productos nuevos), no el de «Editado aquí».');
+  console.error('Va en el workflow «Publicar productos nuevos» (publicar-nuevos.yml), o en la máquina:');
+  console.error('  node scripts/aplicar-nuevos.mjs ' + archivo + ' --aplicar');
+  process.exit(1);
+}
+
 const lista = Array.isArray(crudo) ? crudo : Object.entries(crudo).map(([k, v]) => ({
   cat: v.cat ?? k.split('__')[0],
   id: String(v.id ?? k.split('__').slice(1).join('__')),
@@ -130,8 +141,9 @@ const db = JSON.parse(readFileSync(RUTA, 'utf8'));
 const titulo = {};
 for (const [clave, c] of Object.entries(CATEGORIAS)) titulo[c.datos || clave] = c.titulo;
 
-const hechos = [], fallos = [], frenados = [], pendientes = new Set();
+const hechos = [], fallos = [], frenados = [], pendientes = new Set(), rescates = [];
 const preciosPorCat = {};
+const tocados = [];   // todo producto nombrado en el JSON, haya cambiado algo o no
 
 for (const entrada of lista) {
   const cat = entrada.cat, id = String(entrada.id);
@@ -142,6 +154,7 @@ for (const entrada of lista) {
 
   const cambios = [];
   let tocaPagina = false;
+  tocados.push({ cat, id, p, campos: Object.keys(entrada.cambios || {}) });
 
   for (const [campo, bruto] of Object.entries(entrada.cambios || {})) {
     if (!(campo in CAMPOS)) { fallos.push(`${cat}/${id}: "${campo}" no es un campo editable`); continue; }
@@ -188,7 +201,68 @@ for (const entrada of lista) {
   hechos.push({ cat, catTitulo: titulo[cat] || cat, id, nombre: p.nombre, cambios });
 }
 
-if (APLICAR && hechos.length) writeFileSync(RUTA, JSON.stringify(db, null, 2));
+/* ─────────────────────────────────────────────────────────────────────────────────────────
+   RESCATE: pegar el enlace no basta para que el producto vuelva a verse (9-dic-2026).
+   Alan pegó 11 enlaces de productos marcados «necesita un link nuevo» y tres siguieron sin
+   aparecer. Son dos cosas distintas, y ninguna la arreglaba este script:
+     1. La PAUSA AUTOMÁTICA que lo escondió sigue puesta. Es de otro día y de otro motivo
+        («sin_ofertas», 19-nov), y mientras esté, sync-pausas lo saca de la página por mucho
+        enlace que tenga. Se levanta solo la automática: una pausa puesta a mano no se toca
+        jamás, y si este mismo cambio toca `pausaML`, manda el cambio.
+     2. LA TARJETA YA NO ESTÁ en el array de la página. sync-pausas esconde, no agrega, así que
+        un producto que salió del array no vuelve nunca. Se devuelve con `agregarProductos()`,
+        la misma de las altas, que copia el esquema de la página y se niega sin tocar nada si
+        el array quedara roto.
+   Se mira el ESTADO, no el diff: así, volver a pasar el mismo JSON repara lo que falte.
+   ───────────────────────────────────────────────────────────────────────────────────────── */
+for (const t of tocados) {
+  const { cat, id, p, campos } = t;
+  if (p._eliminado || p.activo === false) continue;
+  if (!p.linkML && !p.linkAmz) continue;
+  const acciones = [];
+
+  if (p.linkML && p.pausaML && p._pausaAuto === true && !campos.includes('pausaML')) {
+    acciones.push(`pausa automática levantada (era «${p._motivoPausa || 'sin motivo'}»)`);
+    if (APLICAR) {
+      p.pausaML = false;
+      delete p._pausaAuto; delete p._motivoPausa; delete p._pausaFecha;
+      if (p._dispEstado === 'sin_link') delete p._dispEstado;
+    }
+    pendientes.add('pausas');
+  }
+
+  for (const pag of paginasDe(cat)) {
+    if (pag.tipo === 'familias') continue;            // ahí la variante se agrega a mano
+    const abs = resolve(ROOT, pag.file);
+    const lec = leerArray(abs, pag.varName);
+    if (!lec.ok) { acciones.push(`no se pudo leer ${pag.file}: ${lec.motivo}`); continue; }
+    const esta = lec.datos.some(x => String(x.id) === id || (p.linkML && x.linkML === p.linkML));
+    if (esta) continue;
+    /* La tarjeta de la página no se llama igual que la base: la foto es `img` y no `imagen`,
+       el precio es `precio`, y cada categoría declara el resto en `descubrir.enPagina`
+       (laptops: `os` ← `so`, `duracionBateria` ← `bateria`). Es la misma traducción que hace
+       `aplicar-nuevos.mjs` al publicar; sin ella la tarjeta volvía sin foto. */
+    const especs = p.especs || {};
+    const ficha = {
+      ...p, ...especs,
+      img: p.imagen ?? null, imagen: p.imagen ?? null,
+      precio: p.precioML ?? null,
+      especs,
+    };
+    for (const [enTarjeta, enBase] of Object.entries(CATEGORIAS[cat]?.descubrir?.enPagina ?? {})) {
+      if (ficha[enTarjeta] == null) ficha[enTarjeta] = especs[enBase] ?? p[enBase] ?? null;
+    }
+    const r = agregarProductos(abs, pag.varName, pag.tipo, [ficha], { dryRun: !APLICAR });
+    acciones.push(r.ok && r.agregados
+      ? `tarjeta devuelta a ${pag.file}`
+      : `NO se pudo devolver la tarjeta a ${pag.file}: ${r.motivo || 'ya estaba'}`);
+    if (r.ok && r.agregados) pendientes.add('pausas');
+  }
+
+  if (acciones.length) rescates.push({ cat: titulo[cat] || cat, nombre: p.nombre, id, acciones });
+}
+
+if (APLICAR && (hechos.length || rescates.length)) writeFileSync(RUTA, JSON.stringify(db, null, 2));
 
 /* ── El precio de la página sale del array JS, no de la base: hay que escribirlo ahí también ── */
 let enHtml = 0;
@@ -210,6 +284,14 @@ for (const h of hechos) {
 }
 if (!hechos.length) console.log('  Nada que cambiar: la base ya dice lo mismo.');
 
+if (rescates.length) {
+  console.log(`\n  ♻ Rescate${APLICAR ? '' : ' (solo reporte)'} — para que vuelvan a verse en la página:`);
+  for (const r of rescates) {
+    console.log(`      ${r.cat} · ${r.nombre.slice(0, 50)} (${r.id})`);
+    for (const a of r.acciones) console.log('          · ' + a);
+  }
+}
+
 if (frenados.length) {
   console.log(`\n  🚧 Tope de salto (${MAX_SALTO}%) — no se escribieron, revísalos:`);
   for (const f of frenados) console.log('      · ' + f);
@@ -220,7 +302,7 @@ if (fallos.length) {
   for (const f of fallos) console.log('      · ' + f);
 }
 
-if (APLICAR && hechos.length) {
+if (APLICAR && (hechos.length || rescates.length)) {
   console.log(`\n  💾 merged-admin.json actualizado${enHtml ? ` · ${enHtml} precio(s) escritos en las páginas` : ''}`);
   const pasos = ['node scripts/generar-centro.js'];
   if (pendientes.has('pausas')) pasos.unshift('node scripts/sync-pausas.js');

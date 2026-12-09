@@ -59,9 +59,31 @@ const archivo = process.argv.slice(2).find(a => !a.startsWith('--'));
 if (!archivo) { console.error('Uso: node scripts/aplicar-nuevos.mjs <cambios.json> [--aplicar]'); process.exit(1); }
 
 const cambios = JSON.parse(readFileSync(resolve(archivo), 'utf8'));
+
+/* El Centro tiene DOS botones «Copiar para publicar» y los dos dan JSON, así que pegar uno en
+   el workflow del otro es el error fácil —lo hizo Alan el 9-dic-2026 y el mensaje fue
+   «Categoría "undefined" no registrada en categorias.js», que no dice nada—. Aquí se reconoce
+   el formato ajeno y se dice a dónde va. El de la BANDEJA es {categoria, publicar:[…]}; el de
+   «Editado aquí» es [{cat, id, cambios:{…}}]. */
+const pareceEdiciones = Array.isArray(cambios)
+  ? cambios.some(x => x && x.cambios && (x.cat || x.id))
+  : Object.values(cambios || {}).some(x => x && x.cambios);
+if (pareceEdiciones) {
+  console.error('Este JSON es el de «Editado aquí» del Gestor: son cambios de productos que YA');
+  console.error('están en la base (un enlace nuevo, un precio, una pausa), no altas de la bandeja.');
+  console.error('Va en el workflow «Aplicar cambios de producto (Centro)» (aplicar-productos.yml),');
+  console.error('o en la máquina:  node scripts/aplicar-productos.mjs ' + archivo + ' --aplicar');
+  process.exit(1);
+}
+
 const cat = Object.fromEntries(entradas())[cambios.categoria]
   ?? entradas().map(([, c]) => c).find(c => c.datos === cambios.categoria);
-if (!cat) { console.error(`Categoría "${cambios.categoria}" no registrada en categorias.js`); process.exit(1); }
+if (!cat) {
+  console.error(`Categoría "${cambios.categoria}" no registrada en categorias.js`);
+  console.error('Si pegaste el JSON de la bandeja, su campo `categoria` tiene que ser una clave');
+  console.error('de categorias.js. Si no trae `categoria`, quizá sea el JSON de otro botón.');
+  process.exit(1);
+}
 
 const base = JSON.parse(readFileSync(ADMIN_PATH, 'utf8'));
 const bandeja = existsSync(BANDEJA_PATH) ? JSON.parse(readFileSync(BANDEJA_PATH, 'utf8')) : { categorias: {} };

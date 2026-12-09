@@ -1115,6 +1115,32 @@ const productos = [
     precioAmz: null,
     linkAmz: null,
   },
+  {
+    id: "CON-PS530A-001",
+    nombre: "Consola PlayStation 5 Digital 1TB Edición 30º Aniversario Gris",
+    marca: "Sony",
+    img: "https://http2.mlstatic.com/D_NQ_NP_936456-MLA95935760669_102025-F.jpg",
+    linkML: "https://meli.la/2HUx1C5",
+    precioML: 22999,
+    vendidos: null,
+    estrellas: null,
+    especs: { generacion: "9na generación", tipoConsola: "Sobremesa", almacenamiento: "1 TB SSD", lectorDiscos: "No", formatoJuegos: "Solo digital", accesorios: "Control DualSense + Cable HDMI + Cable USB-C", condicion: "Nuevo" },
+    precioAmz: null,
+    linkAmz: null,
+  },
+  {
+    id: "CON-XBSS1TC-001",
+    nombre: "Consola Xbox Series S 1TB Blanca con cable HDMI",
+    marca: "Microsoft",
+    img: "https://http2.mlstatic.com/D_NQ_NP_880153-MLA99974462841_112025-F.jpg",
+    linkML: "https://meli.la/2kRJKD4",
+    precioML: 13429,
+    vendidos: null,
+    estrellas: null,
+    especs: { generacion: "9na generación", tipoConsola: "Sobremesa", almacenamiento: "1 TB SSD", lectorDiscos: "No", formatoJuegos: "Solo digital", accesorios: "Control inalámbrico + Cable HDMI + Cable de alimentación", condicion: "Nuevo" },
+    precioAmz: null,
+    linkAmz: null,
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
 
