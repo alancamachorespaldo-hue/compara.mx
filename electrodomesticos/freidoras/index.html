@@ -367,7 +367,7 @@ const productos = [
     marca: "Oster",
     modelo: "CKSTAF40WDDF",
     tipo: "freidora-aire",
-    precio: 1436,
+    precio: 999,
     capacidad: 4,
     tempMax: 200,
     potencia: 1300,
@@ -403,7 +403,7 @@ const productos = [
     marca: "Ninja",
     modelo: "AF161",
     tipo: "freidora-aire",
-    precio: 2078,
+    precio: 2094,
     capacidad: 5,
     tempMax: 232.2,
     potencia: 1750,
@@ -478,7 +478,7 @@ const productos = [
     marca: "Oster",
     modelo: "CKSTAF60WDDF-052",
     tipo: "freidora-aire",
-    precio: 1799,
+    precio: 1599,
     capacidad: 6,
     tempMax: 200,
     potencia: 1600,
@@ -514,7 +514,7 @@ const productos = [
     marca: "Oster",
     modelo: "CKSTAF75WDSSDF",
     tipo: "freidora-aire",
-    precio: 1528,
+    precio: 1619,
     capacidad: 7.5,
     tempMax: 200,
     potencia: 1600,
@@ -555,7 +555,7 @@ const productos = [
     marca: "Coriumae",
     modelo: null,
     tipo: "freidora-aire",
-    precio: 981,
+    precio: 995,
     capacidad: 7.5,
     tempMax: 200,
     potencia: 2000,
@@ -591,7 +591,7 @@ const productos = [
     marca: "Welikera",
     modelo: null,
     tipo: "freidora-aire",
-    precio: 961,
+    precio: 975,
     capacidad: 7.5,
     tempMax: 200,
     potencia: 1500,
@@ -628,7 +628,7 @@ const productos = [
     marca: "Ninja",
     modelo: "FN101GY",
     tipo: "freidora-aire",
-    precio: 3228,
+    precio: 3323,
     capacidad: 3.8,
     tempMax: 232,
     potencia: 1500,
@@ -664,7 +664,7 @@ const productos = [
     marca: "Welikera",
     modelo: "Horno freidora 8L",
     tipo: "freidora-aire",
-    precio: 1082,
+    precio: 1077,
     capacidad: 8,
     tempMax: 220,
     potencia: 1600,
@@ -848,7 +848,7 @@ const productos = [
     marca: "Oster",
     modelo: "CKSTAF401MDF",
     tipo: "freidora-aire",
-    precio: 1006,
+    precio: 959,
     capacidad: 4,
     tempMax: 200,
     potencia: 1300,
@@ -952,7 +952,7 @@ const productos = [
     marca: "Ninja",
     modelo: "SL401LAA",
     tipo: "freidora-aire-dual",
-    precio: 3721,
+    precio: 3749,
     precioAmz: 3639,
     precioML: 3749,
     vendidos: 1000,
@@ -1062,14 +1062,13 @@ const productos = [
     precioML: 1699,
     vendidos: 1000
   },
-  
   {
     id: 35,
     nombre: "NutriChef NCAF539TB Freidora de Aire Vidrio 5.8L 8-en-1 Táctil LED Blanco",
     marca: "NutriChef",
     modelo: "NCAF539TB",
     tipo: "freidora-aire",
-    precio: 1842,
+    precio: 1899,
     capacidad: 5.8,
     tempMax: 200,
     potencia: 1200,
@@ -1673,7 +1672,6 @@ const productos = [
     precioML: 898,
     vendidos: 100
   },
-  
   {
     id: "ml_MLM75781649",
     nombre: "Freidora De Aire CUALLIBIONICS YXMXO33, Pantalla Tactil LED Digital, Ventana De Visualizacion, 4 Programas, Temporizable, Recubrimiento Libre De Adherencia Color Blanco",
@@ -1850,7 +1848,6 @@ const productos = [
     precioML: 1119,
     vendidos: 100
   },
-  
   {
     id: 61,
     nombre: "Freidora De Aire Digital 6lt Oster 10 Programas Ckstaf60wddf Color Negro",
@@ -1915,7 +1912,6 @@ const productos = [
     precioML: 2262,
     vendidos: 10000
   },
-  
   {
     id: 64,
     nombre: "Freidora de Aire Ninja con 2 Cestas para Freír y Asar, Negra",
@@ -2182,7 +2178,11 @@ const productos = [
     panel: null,
     ventana: true,
     antiadherente: true,
-    funciones: ["asar", "descongelar", "freir"],
+    funciones: [
+      "asar",
+      "descongelar",
+      "freir"
+    ],
     programas: null,
     estrellas: 4.7,
     resenas: null,
@@ -2192,8 +2192,8 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_904242-MLA111195862096_052026-F.jpg",
     videoResena: null,
     precioML: 768,
-    vendidos: 1000,
-  },
+    vendidos: 1000
+  }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
 
