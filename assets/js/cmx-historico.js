@@ -46,7 +46,7 @@
   var IC_TABLE = '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="9" y1="9.5" x2="9" y2="20"/>';
   var IC_INFO = '<circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="7.6" x2="12.01" y2="7.6"/>';
   var IC_CHEV = '<polyline points="6 9 12 15 18 9"/>';
-  var ML_IC = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="#F1BE11"><path d="M12 2.5c-5.247 0-9.5 4.253-9.5 9.5s4.253 9.5 9.5 9.5 9.5-4.253 9.5-9.5S17.247 2.5 12 2.5z"/></svg>';
+  var ML_IC = '<img class="cl-ml-ic" src="/logomercado-ic.png" alt="">';
 
   /** Botón «Ver en Mercado Libre». Usa la misma clase y data-atributos que las tarjetas
    *  del listado, para que el click lo recoja el delegado de cmx-list.js y dispare

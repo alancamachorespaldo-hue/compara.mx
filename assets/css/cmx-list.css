@@ -624,6 +624,9 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-hm-side { display: grid; grid-template-columns: 96px 1fr; gap: 10px 12px; align-items: center; text-align: left; }
   .cl-hm-side img { max-width: 96px; height: 92px; margin: 0; }
   .cl-hm-side .cl-hm-name, .cl-hm-side .cl-hm-chip { grid-column: 2; }
+  /* "Avísame si baja" lo inyecta cmx-alertas.js dentro del .cl-hm-side; sin esto
+     cae en la columna de 96px de la imagen y sale comprimido en vertical. */
+  .cl-hm-side .cmx-al, .cl-hm-side .cmx-al-ya { grid-column: 1 / -1; }
   .cl-hm-now { grid-column: 1 / -1; margin-top: 0; text-align: center; }
   .cl-hm-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; }
   .cl-hm-stats div + div { margin: 0; padding: 7px 4px; border-top: 0; }
