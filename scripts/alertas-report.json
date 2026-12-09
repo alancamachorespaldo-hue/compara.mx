@@ -1,15 +1,27 @@
 {
-  "generado": "2026-12-09T07:21:10.210Z",
+  "generado": "2026-12-09T23:37:25.524Z",
   "aplicado": true,
-  "seguidos": 182,
-  "conBajada": 76,
+  "seguidos": 183,
+  "conBajada": 72,
   "envio": {
     "ok": true,
-    "personas": 0,
-    "mandados": 0,
+    "personas": 1,
+    "mandados": 1,
     "fallos": 0
   },
   "personas": [
+    {
+      "m": "h***@gmail.com",
+      "estado": "activo",
+      "origen": "historico",
+      "creado": "2026-12-09T18:29:19.00769+00:00",
+      "confirmado": "2026-12-09T20:55:49.977+00:00",
+      "ultimoEnvio": "2026-12-09T23:37:23.555+00:00",
+      "envios": 1,
+      "productos": 1,
+      "notificados": 1,
+      "bajadaHoy": 1
+    },
     {
       "m": "i***@gmail.com",
       "estado": "pendiente",
@@ -32,7 +44,7 @@
       "envios": 2,
       "productos": 180,
       "notificados": 16,
-      "bajadaHoy": 76
+      "bajadaHoy": 70
     },
     {
       "m": "a***@gmail.com",
@@ -68,15 +80,15 @@
       "envios": 2,
       "productos": 2,
       "notificados": 2,
-      "bajadaHoy": 0
+      "bajadaHoy": 1
     }
   ],
   "suscriptores": {
     "pendiente": 2,
-    "activo": 3
+    "activo": 4
   },
   "productos": {
-    "activo": 187,
+    "activo": 188,
     "baja": 1
   },
   "porCategoria": {
@@ -85,15 +97,16 @@
     "microondas": 42,
     "proteina": 84,
     "entretenimiento_televisiones": 18,
-    "entretenimiento_streaming": 1
+    "entretenimiento_streaming": 1,
+    "videojuegos_consolas": 1
   },
   "envios": {
-    "total": 11,
+    "total": 13,
     "conError": 0,
-    "ultimo": "2026-12-08T22:16:48.901536+00:00",
+    "ultimo": "2026-12-09T23:37:23.467749+00:00",
     "porTipo": {
-      "bajada": 6,
-      "confirmacion": 5
+      "bajada": 7,
+      "confirmacion": 6
     }
   }
 }
