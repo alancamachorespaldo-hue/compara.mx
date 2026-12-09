@@ -16,6 +16,7 @@
  *   resumen    { clave }                  → cifras para el Centro (sin correos)
  *   panel      { clave }                  → tabla por persona, CORREOS ENMASCARADOS (Centro)
  *   suscriptores { clave }                → tabla por persona, CORREOS COMPLETOS (reporte local)
+ *   borrar     { clave, emails:[...] }    → HARD-DELETE por correo (limpiar pruebas)
  *
  * Secretos que necesita (Supabase → Edge Functions → Secrets):
  *   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY   (los pone Supabase solo)
@@ -557,6 +558,29 @@ async function suscriptores() {
   return { ok: true, personas: await recolectarPersonas() };
 }
 
+/** HARD-DELETE de suscriptores por correo. Para limpiar cuentas de prueba: una
+    'baja' las dejaría contadas como bajas, y lo que se quiere es que no cuenten
+    para nada. Borra sus acuses (si no, quedarían con suscriptor_id null) y luego
+    la persona; sus productos caen en cascada (ON DELETE CASCADE). Protegida con
+    la clave compartida y solo borra los correos que se le pasan EXPLÍCITAMENTE:
+    nunca hay un "borrar todo". */
+async function borrar(emails: string[]) {
+  const limpios = [...new Set((emails || [])
+    .map((e) => String(e || '').trim().toLowerCase())
+    .filter((e) => correoOk(e)))];
+  if (!limpios.length) return { ok: false, error: 'sin_emails' };
+  const resultados: { email: string; borrado: boolean; motivo?: string }[] = [];
+  for (const email of limpios) {
+    const f = await db('alertas_suscriptores?email=eq.' + encodeURIComponent(email) + '&select=id');
+    const s = f && f[0];
+    if (!s) { resultados.push({ email, borrado: false, motivo: 'no_existe' }); continue; }
+    await db('alertas_envios?suscriptor_id=eq.' + s.id, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+    await db('alertas_suscriptores?id=eq.' + s.id, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+    resultados.push({ email, borrado: true });
+  }
+  return { ok: true, resultados, borrados: resultados.filter((r) => r.borrado).length };
+}
+
 /* ── Acciones ────────────────────────────────────────────────────────────── */
 
 /**
@@ -780,6 +804,7 @@ Deno.serve(async (req) => {
       case 'resumen':   return claveOk(b.clave) ? json(await resumen(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       case 'panel':     return claveOk(b.clave) ? json(await panel(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       case 'suscriptores': return claveOk(b.clave) ? json(await suscriptores(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
+      case 'borrar':    return claveOk(b.clave) ? json(await borrar((b.emails as string[]) || []), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       default:          return json({ ok: false, error: 'accion' }, 400, origen);
     }
   } catch (e) {
