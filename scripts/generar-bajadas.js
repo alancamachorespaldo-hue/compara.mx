@@ -18,6 +18,34 @@ import { mapaDescuentos, CATEGORIAS } from './categorias.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const merged = JSON.parse(readFileSync(join(root, 'scripts/merged-admin.json'), 'utf8'));
 
+// ── Honestidad de la bajada: acotar "antes" al máximo REAL de los últimos 30 días ──────────
+// El ancla de ML (_precioMLAntes) es el precio más alto de la RACHA de bajada, que puede ser
+// más viejo (y más alto) que cualquier precio dentro de la ventana de 30 días que enseña la
+// gráfica. Anunciar "Bajó $669 · −75% · Antes $887" cuando en 30 días el máximo fue $323 es
+// prometer una rebaja que no ocurrió en ese periodo. La fuente honesta del máximo de 30 días es
+// el histórico ya publicado (assets/data/historico/<cat>.json, que escribe generar-historico.js
+// ANTES que este script). Se acota "antes" a ese máximo y se recalculan ahorro y %; si una vez
+// acotado el producto no estuvo por encima del precio de hoy, no hubo bajada en 30 días y se omite.
+const HIST_DIR = join(root, 'assets/data/historico');
+const histCache = {};
+function max30(cat, id) {
+  if (!(cat in histCache)) {
+    try { histCache[cat] = JSON.parse(readFileSync(join(HIST_DIR, `${cat}.json`), 'utf8')); } catch { histCache[cat] = null; }
+  }
+  const j = histCache[cat];
+  const d = j && j.productos && j.productos[String(id)];
+  return d && typeof d.max === 'number' ? d.max : null;
+}
+function acotar30(cat, e) {
+  if (e.plataforma !== 'ml') return e;            // el histórico es de ML; Amazon no se publica
+  const m = max30(cat, e.id);
+  if (m == null || m >= e.antes) return e;         // sin dato de 30 días, o el ancla ya cabe en la ventana
+  if (m <= e.ahora + 1) return null;               // en 30 días nunca estuvo por encima del precio de hoy
+  const ahorro = Math.round(m - e.ahora), pct = Math.round((m - e.ahora) / m * 100);
+  if (pct < 1) return null;
+  return { ...e, antes: m, ahorro, pct };
+}
+
 const categorias = {};
 let total = 0;
 for (const [cat, lista] of Object.entries(merged)) {
@@ -30,6 +58,8 @@ for (const [cat, lista] of Object.entries(merged)) {
       id: String(p.id), nombre: p.nombre, plataforma: b.plataforma, antes: b.antes, ahora: b.precio, ahorro: b.ahorro, pct: b.pct,
       fecha: b.plataforma === 'ml' ? (p._precioMLFecha || null) : (p._precioAmzFecha || null),
     }))
+    .map((e) => acotar30(cat, e))
+    .filter(Boolean)
     .sort((a, b) => b.pct - a.pct);
   if (bajadas.length) { categorias[cat] = bajadas; total += bajadas.length; }
 }
@@ -47,9 +77,11 @@ for (const [file, cats] of Object.entries(DESCUENTOS)) {
     for (const cat of cats) {
       if (cat === 'celulares_android' && !e.id.startsWith('android-')) continue;
       if (cat === 'celulares_iphone' && !e.id.startsWith('apple-')) continue;
+      const ec = acotar30(cat, e);
+      if (!ec) continue;
       const l = (categorias[cat] = categorias[cat] || []);
-      const i = l.findIndex((y) => y.id === e.id);
-      if (i < 0) { l.push(e); total++; } else if (e.pct > l[i].pct) l[i] = e;
+      const i = l.findIndex((y) => y.id === ec.id);
+      if (i < 0) { l.push(ec); total++; } else if (ec.pct > l[i].pct) l[i] = ec;
     }
   }
 }
