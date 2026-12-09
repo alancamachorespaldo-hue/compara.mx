@@ -342,13 +342,17 @@
       + (ctx.img ? '<img src="' + esc(ctx.img) + '" alt="" referrerpolicy="no-referrer">' : '')
       + '<p class="cl-hm-name">' + esc(ctx.nombre || '') + '</p>'
       + (ctx.chip ? '<span class="cl-hm-chip">' + esc(ctx.chip) + '</span>' : '')
+      // Precio actual y el botón de afiliado juntos: en móvil van lado a lado para que el CTA
+      // quede a la vista sin empujar la gráfica hacia abajo.
+      + '<div class="cl-hm-buy">'
       + '<div class="cl-hm-now"><span>Precio actual</span><b>' + mxn(precio) + '</b></div>'
+      + botonML(ctx.link, ctx.nombreFull || ctx.nombre, precio, 'historico_modal')
+      + '</div>'
       + '<dl class="cl-hm-stats">'
       + '<div><dt>Mínimo (30 días)</dt><dd>' + mxn(d.min) + ' <span>' + esc(fecha(d.minFecha, 'larga')) + '</span></dd></div>'
       + '<div><dt>Máximo (30 días)</dt><dd>' + mxn(d.max) + ' <span>' + esc(fecha(d.maxFecha, 'larga')) + '</span></dd></div>'
       + '<div><dt>Variación del periodo</dt><dd>' + variacion(d) + '</dd></div>'
       + '</dl>'
-      + botonML(ctx.link, ctx.nombreFull || ctx.nombre, precio, 'historico_modal')
       + '</aside>';
 
     var tabs = '<div class="cl-hm-tabs" role="tablist">'

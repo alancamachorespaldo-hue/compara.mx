@@ -610,9 +610,9 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-hc-obs { margin: 12px 0 0; padding: 10px 12px; background: var(--cl-green-soft); border-radius: 10px; font-size: 13px; line-height: 1.5; }
 /* Botón «Ver en Mercado Libre» dentro del histórico (modal y comparativa). Reusa .cl-btn-ml. */
 .cl-h-btn-ml { margin-top: 12px; width: 100%; height: 40px; padding: 0 12px; text-decoration: none; }
-.cl-hm-side .cl-h-btn-ml { margin-top: 14px; }
+/* En el modal, precio y botón van juntos; en escritorio apilados, en móvil lado a lado. */
+.cl-hm-buy .cl-h-btn-ml { margin-top: 14px; }
 .cl-hc-col .cl-h-btn-ml { margin-top: 10px; height: 36px; font-size: 13px; }
-@media (max-width: 860px) { .cl-hm-side .cl-h-btn-ml { grid-column: 1 / -1; } }
 
 @media (max-width: 860px) {
   .cl-hm { padding: 0; align-items: flex-end; }
@@ -620,20 +620,36 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-hm-hd { border-radius: 16px 16px 0 0; }
   .cl-hm-hd h2 { font-size: 16px; }
   .cl-hm-hd h2 span { display: block; font-size: 12.5px; }
-  .cl-hm-body { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
-  .cl-hm-side { display: grid; grid-template-columns: 96px 1fr; gap: 10px 12px; align-items: center; text-align: left; }
-  .cl-hm-side img { max-width: 96px; height: 92px; margin: 0; }
+  .cl-hm-body { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
+  .cl-hm-side { display: grid; grid-template-columns: 74px 1fr; gap: 8px 12px; align-items: center; text-align: left; padding: 12px; }
+  .cl-hm-side img { max-width: 74px; height: 70px; margin: 0; }
   .cl-hm-side .cl-hm-name, .cl-hm-side .cl-hm-chip { grid-column: 2; }
+  .cl-hm-side .cl-hm-name { font-size: 15px; }
   /* "Avísame si baja" lo inyecta cmx-alertas.js dentro del .cl-hm-side; sin esto
-     cae en la columna de 96px de la imagen y sale comprimido en vertical. */
+     cae en la columna de la imagen y sale comprimido en vertical. */
   .cl-hm-side .cmx-al, .cl-hm-side .cmx-al-ya { grid-column: 1 / -1; }
-  .cl-hm-now { grid-column: 1 / -1; margin-top: 0; text-align: center; }
+  /* Precio actual y botón de Mercado Libre lado a lado: el CTA queda a la vista y
+     la gráfica sube, así se scrollea menos para verla. */
+  .cl-hm-buy { grid-column: 1 / -1; display: flex; gap: 8px; align-items: stretch; }
+  .cl-hm-buy .cl-hm-now { flex: 0 0 auto; min-width: 102px; margin: 0; padding: 8px 10px; text-align: center; }
+  .cl-hm-now span { font-size: 10.5px; }
+  .cl-hm-now b { font-size: 17px; }
+  .cl-hm-buy .cl-h-btn-ml { flex: 1 1 auto; margin: 0; width: auto; height: auto; min-height: 46px; font-size: 13px; }
   .cl-hm-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; }
-  .cl-hm-stats div + div { margin: 0; padding: 7px 4px; border-top: 0; }
-  .cl-hm-stats div { padding: 7px 4px; background: #fff; border-radius: 8px; text-align: center; }
-  .cl-hm-stats dt { font-size: 10.5px; }
-  .cl-hm-stats dd { font-size: 14px; }
+  .cl-hm-stats div + div { margin: 0; padding: 6px 4px; border-top: 0; }
+  .cl-hm-stats div { padding: 6px 4px; background: #fff; border-radius: 8px; text-align: center; }
+  .cl-hm-stats dt { font-size: 10px; }
+  .cl-hm-stats dd { font-size: 12.5px; }
   .cl-hm-stats dd span { display: none; }
+  /* "Avísame si baja" más compacto: cabecera y texto ajustados y el correo + botón en una fila. */
+  .cl-hm-side .cmx-al--mini { padding: 11px 12px; margin-top: 2px; }
+  .cl-hm-side .cmx-al--mini .cmx-al-hd { margin-bottom: 4px; }
+  .cl-hm-side .cmx-al--mini .cmx-al-hd b { font-size: 13.5px; }
+  .cl-hm-side .cmx-al--mini .cmx-al-tx { font-size: 11.5px; line-height: 1.4; margin-bottom: 8px; }
+  .cl-hm-side .cmx-al--mini .cmx-al-row { flex-direction: row; flex-wrap: nowrap; gap: 6px; }
+  .cl-hm-side .cmx-al--mini .cmx-al-in { width: auto; flex: 1 1 auto; padding: 9px 11px; font-size: 14px; }
+  .cl-hm-side .cmx-al--mini .cmx-al-go { width: auto; flex: 0 0 auto; padding: 9px 14px; font-size: 14px; }
+  .cl-hm-side .cmx-al--mini .cmx-al-legal { font-size: 10.5px; margin-top: 7px; }
   .cl-hm-tabs, .cl-hm-regwrap { display: none; }
   .cl-hm-panel[data-panel="reg"] { display: none; }
   .cl-hm-acc { display: block; }
