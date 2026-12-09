@@ -146,14 +146,29 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   que ninguna página pinta. Mapear un atributo a una clave del esquema es decisión de categoría.
   `--id` solo enseña lo que trae un catálogo, sin tocar nada. Reporte: `especs-report.json`.
 - **Descubrir productos nuevos (nov-2026).** `descubrir-catalogo.mjs [--categoria=a,b|--todas]
-  [--aplicar] [--tope=150] [--paginas=3] [--concurrencia=4] [--terminos=a|b]` busca en
+  [--aplicar] [--tope=300] [--paginas=2] [--concurrencia=4] [--terminos=a|b] [--sin-tendencias]
+  [--tendencias=25]` busca en
   `/products/search` productos de CATÁLOGO que todavía no tenemos y los deja apagados en
   `scripts/bandeja-nuevos.json`. **No toca la base ni ninguna página.** Qué deja hacer hoy la API,
   medido el 25-nov-2026 con las credenciales del repo: `/products/search` **200** (con atributos),
   `/products/{id}` **200** (imágenes, variantes, descripción), `/sites/MLM/search` **403**
   (publicaciones de vendedores: cerrado, como los precios). Así que se descubre por catálogo o no
   se descubre. **El `offset` máximo es 100** —con 150 responde 400, y `paging.total` dice 10000 y
-  miente—, así que la cobertura se gana con MÁS TÉRMINOS, no paginando más hondo. `category_id` y
+  miente—, así que la cobertura se gana con MÁS TÉRMINOS, no paginando más hondo. El `limit`
+  máximo es 100 (con 200 responde 400), así que son **200 productos por término en dos
+  llamadas**; hasta el 9-dic-2026 se pedían de 50 en 50 y eran 150 en tres.
+  **Los términos salen de dos sitios (9-dic-2026).** Los de la mano de `categorias.js` son 7-16
+  por categoría y traen siempre a los mismos productos, así que la segunda corrida no descubría
+  nada: todos estaban ya en la bandeja. Ahora se suman los de `/trends/MLM/{categoriaML}`, que
+  responde **200 en las 28 categorías** y da de 34 a 50 términos de búsqueda reales (tope de 25,
+  `--tendencias=N`, se apaga con `--sin-tendencias`), y que además cambian solos con la
+  temporada. En televisiones eso pasó de 1,529 productos de catálogo a 4,360 y de 1,181
+  candidatos nuevos a 2,543, en 375 llamadas y 91 s. Los términos de tendencia que no son de la
+  categoría —las seis de suplementos comparten `MLM438195`, así que a magnesio le llegan los de
+  creatina— los descarta el filtro de dominio y clase de siempre; cuestan dos llamadas y nada
+  más. `q` es obligatorio: `/products/search` con solo `domain_id` o `category_id` responde 400,
+  o sea que **no hay forma de listar un dominio entero** y todo tiene que pasar por términos.
+  `category_id` y
   `domain_id` se aceptan pero no filtran: el filtro lo hace el script sobre el `domain_id` del
   resultado más el atributo de clase (`dominios` y `clase` del bloque `descubrir` de
   `categorias.js`). ~45% del catálogo viene `inactive` y se descarta. Duplicados: por `mlId`, por
@@ -165,7 +180,13 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   proteína», «110 kcal»), así que `proteinaPorPorcion` se escribe a mano y **no se deduce del
   nombre comercial**. Tampoco se puede saber aquí si el producto tiene vendedor hoy (ver la
   sección de la bandeja). Piloto: Proteína (570 productos de la categoría, 569 que no teníamos, en
-  29 llamadas). Historial de búsquedas en `scripts/busquedas-catalogo.json`.
+  29 llamadas). Historial de búsquedas en `scripts/busquedas-catalogo.json`, que guarda también
+  los términos de tendencia de esa corrida: sin ellos el historial no explicaría por qué una
+  corrida encontró más que la anterior con la misma lista escrita en `categorias.js`.
+  **El tope es por categoría y es el que manda en cuánto entra**: 300 por defecto, y el reporte
+  dice cuántos candidatos se quedaron fuera por él («⚠ 2,122 … vuelve a correrla o súbelo»), que
+  antes no se decía en ninguna parte. No es barra libre porque cada mil fichas pesan ~1.8 MB en
+  `bandeja.json` y el Centro se lo baja entero al abrir la bandeja.
 - `aplicar-nuevos.mjs <cambios.json> [--aplicar]` — publica lo que Alan aprobó en el Centro. Es el
   ÚNICO camino de la bandeja al sitio. Antes de publicar comprueba, producto por producto: que
   siga en la bandeja, que tenga enlace de ML, que **ese enlace abra de verdad ese ID de catálogo**
@@ -875,7 +896,11 @@ republicar.
 - `descubrir-catalogo.yml` ("Buscar catálogo en API de Mercado Libre") — **manual a propósito**
   (descubrir productos es una decisión, no una rutina): **categoría** como texto (`todas`, una
   clave de `categorias.js` o varias con coma; es texto porque `choice` admite 20 opciones y hay
-  26 categorías), **fuente** (`ranking` | `ambas` | `busqueda`), tope y aplicar. En iPhone el
+  26 categorías), **fuente** (`ambas` por defecto | `busqueda` | `ranking`), tope (300 por
+  defecto, por categoría), tendencias y aplicar. **`ambas` es el valor por defecto desde el
+  9-dic-2026**: con `ranking` la corrida solo pide `/highlights`, que da ~20 por categoría y
+  están casi todos en la bandeja, así que guardaba uno o dos y parecía que la búsqueda estaba
+  rota — las 28 corridas del historial anterior eran todas de ranking. En iPhone el
   ranking de MLM1055 son los más vendidos de TODAS las marcas y da ~2 iPhones por corrida, así que
   ahí la fuente útil es `ambas`. Su resumen sale como una tabla con una fila por categoría.
   Corre `descubrir-catalogo.mjs`, regenera el Centro, valida y commitea solo la bandeja, el

@@ -31,16 +31,28 @@ on:
         description: 'Categoría(s) a buscar: `todas`, una clave de categorias.js, o varias con coma'
         type: string
         default: todas
+      # `ambas` por defecto desde el 9-dic-2026. Con `ranking` una corrida trae ~20 por
+      # categoría —los más vendidos— y como ya están casi todos en la bandeja, acababa
+      # guardando uno o dos: parecía que la búsqueda estaba rota y en realidad era el valor de
+      # esta casilla. `ambas` pone el ranking primero (los que sabemos que se venden) y después
+      # la búsqueda por términos, que en televisiones sola ofrece 1,181 candidatos nuevos.
       fuente:
-        description: '¿De dónde sacar los candidatos? ranking = solo los que se venden hoy'
+        description: '¿De dónde sacar los candidatos? ranking = solo los que se venden hoy; ambas = ranking + búsqueda'
         type: choice
-        default: ranking
-        options: [ranking, ambas, busqueda]
+        default: ambas
+        options: [ambas, busqueda, ranking]
+      # Por categoría, no por corrida. Cada mil fichas pesan ~1.8 MB en bandeja.json, que el
+      # Centro se baja entero al abrir la bandeja: `0` (sin tope) en `todas` deja un archivo que
+      # el panel tarda en abrir, así que se usa para una categoría suelta.
       tope:
-        description: 'Máximo de productos nuevos que se guardan en esta corrida'
+        description: 'Máximo de productos nuevos por categoría en esta corrida (0 = sin tope)'
         type: choice
-        default: '150'
-        options: ['50', '150', '300', '0']
+        default: '300'
+        options: ['300', '500', '1000', '150', '50', '0']
+      tendencias:
+        description: 'Sumar los términos que la gente busca hoy en esa categoría (/trends)'
+        type: boolean
+        default: true
       aplicar:
         description: '¿Guardar lo encontrado en la bandeja? (si no, solo informa)'
         type: boolean
@@ -79,11 +91,12 @@ jobs:
           FUENTE:    ${{ inputs.fuente }}
           TOPE:      ${{ inputs.tope }}
           APLICAR:   ${{ inputs.aplicar && '--aplicar' || '' }}
+          TEND:      ${{ inputs.tendencias && '' || '--sin-tendencias' }}
         run: |
           if [ "$CATEGORIA" = "todas" ]; then
-            node scripts/descubrir-catalogo.mjs --todas --fuente="$FUENTE" --tope="$TOPE" $APLICAR
+            node scripts/descubrir-catalogo.mjs --todas --fuente="$FUENTE" --tope="$TOPE" $TEND $APLICAR
           else
-            node scripts/descubrir-catalogo.mjs --categoria="$CATEGORIA" --fuente="$FUENTE" --tope="$TOPE" $APLICAR
+            node scripts/descubrir-catalogo.mjs --categoria="$CATEGORIA" --fuente="$FUENTE" --tope="$TOPE" $TEND $APLICAR
           fi
 
       - name: Resumir todo para el Centro de Control

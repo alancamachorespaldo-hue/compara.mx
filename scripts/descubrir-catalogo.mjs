@@ -59,6 +59,8 @@
                      busqueda | ambas (por defecto)
    --concurrencia=N  fichas en paralelo (4)
  *   --terminos=a|b    términos a mano, en vez de los de categorias.js
+ *   --sin-tendencias  no pedir los términos de /trends (solo los de categorias.js)
+ *   --tendencias=N    cuántos términos de /trends se usan por categoría (25)
  */
 
 import 'dotenv/config';
@@ -79,8 +81,17 @@ const MAX_HISTORIAL = 60;
 const arg = n => process.argv.find(a => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
 const TODAS = process.argv.includes('--todas');
 const APLICAR = process.argv.includes('--aplicar');
-const TOPE = arg('tope') != null ? Number(arg('tope')) : 150;
-const PAGINAS = Math.min(Math.max(Number(arg('paginas') ?? 3), 1), 3);
+/* 300 y no 150 (9-dic-2026, Alan): con `fuente=ambas` y los términos de tendencias, una
+   categoría ofrece más de mil candidatos —televisiones da 1,181— y el tope era lo único que
+   hacía que una corrida pareciera traer «uno o dos». Cada mil fichas pesan ~1.8 MB en
+   bandeja.json, que el Centro se baja entero al abrir la bandeja: por eso hay tope y no barra
+   libre. */
+const TOPE = arg('tope') != null ? Number(arg('tope')) : 300;
+/* Páginas de 100. El tope de la API es offset 100 + limit 100, o sea DOS páginas y 200
+   productos por término; pedir una tercera responde 400. */
+const PAGINAS = Math.min(Math.max(Number(arg('paginas') ?? 2), 1), 2);
+const SIN_TENDENCIAS = process.argv.includes('--sin-tendencias');
+const TOPE_TENDENCIAS = Number(arg('tendencias') ?? 25);
 const CONC = Number(arg('concurrencia') ?? 4);
 const TERMINOS_ARG = (arg('terminos') ?? '').split('|').map(s => s.trim()).filter(Boolean);
 const FUENTE = arg('fuente') ?? 'ambas';   // ranking | busqueda | ambas
@@ -374,10 +385,44 @@ const attrsLegibles = d => Object.fromEntries((d?.attributes ?? [])
   .map(a => [String(a.name ?? '').trim(), String(a.value_name ?? '').trim()])
   .filter(([k, v]) => k && v && v !== '-'));
 
+/* Los términos que la gente de verdad busca en esa categoría, de `/trends/MLM/{categoriaML}`.
+   POR QUE EXISTE ESTO (9-dic-2026, Alan: «cada busqueda sube uno, dos, tres»). `q` es
+   obligatorio en /products/search —no se puede listar un dominio entero— y cada término se
+   agota en 200 productos, asi que lo unico que amplia la cobertura son MAS TERMINOS. Los de la
+   mano son 7-16 por categoria y traen siempre a los mismos: una corrida mas no descubre nada
+   porque ya estan todos en la bandeja. /trends responde 200 en las 28 categorias y da de 34 a
+   50 terminos vivos, que ademas cambian solos con la temporada.
+   Lo que NO hace: decidir si un producto es de la categoria. Un termino de tendencia puede
+   venir de otra cosa —las seis categorias de suplementos comparten la categoria de ML, asi que
+   a magnesio le llegan terminos de creatina—, y de eso se encargan, como siempre, el filtro de
+   dominio y el de clase. Un termino que no aporta solo cuesta dos llamadas. */
+async function terminosTendencia(cfg, aMano) {
+  if (SIN_TENDENCIAS || TOPE_TENDENCIAS <= 0) return [];
+  const ya = new Set(aMano.map(norm));
+  const out = [];
+  for (const catML of cfg.categoriasML ?? []) {
+    const r = await api(`/trends/MLM/${catML}`);
+    if (!r.ok) { ERRORES.push({ tendencias: catML, status: r.status }); continue; }
+    for (const t of Array.isArray(r.data) ? r.data : []) {
+      const k = String(t?.keyword ?? '').trim();
+      // Los nombres completos de una publicacion entran como «termino» en /trends («celular
+      // samsung galaxy s23 ultra ram 8gb + 256gb negro bateria 5 ah excelente reacondicionado»)
+      // y buscan un solo producto: no valen el par de llamadas.
+      if (!k || k.length > 48 || ya.has(norm(k))) continue;
+      ya.add(norm(k));
+      out.push(k);
+      if (out.length >= TOPE_TENDENCIAS) return out;
+    }
+  }
+  return out;
+}
+
 // ── descubrimiento de una categoría ──────────────────────────────────────────
 async function descubrir(cat, base, bandejaPrevia) {
   const cfg = cat.descubrir;
-  const terminos = TERMINOS_ARG.length ? TERMINOS_ARG : cfg.terminos;
+  const aMano = TERMINOS_ARG.length ? TERMINOS_ARG : cfg.terminos;
+  const deTendencia = TERMINOS_ARG.length ? [] : await terminosTendencia(cfg, aMano);
+  const terminos = [...aMano, ...deTendencia];
   const crudos = new Map();
   const porTermino = [];
 
@@ -402,15 +447,15 @@ async function descubrir(cat, base, bandejaPrevia) {
   if (FUENTE !== 'ranking') for (const q of terminos) {
     let n = 0, err = null;
     for (let p = 0; p < PAGINAS; p++) {
-      const off = p * 50;
-      const r = await api(`/products/search?site_id=MLM&q=${encodeURIComponent(q)}&limit=50&offset=${off}`);
+      const off = p * 100;
+      const r = await api(`/products/search?site_id=MLM&q=${encodeURIComponent(q)}&limit=100&offset=${off}`);
       if (!r.ok) { err = r.status; ERRORES.push({ termino: q, offset: off, status: r.status }); break; }
       const res = r.data?.results ?? [];
       // La posición en los resultados es lo más cerca que estamos de «qué tan buscado es»; se
       // guarda para ordenar la bandeja por ahí y no por cuántos atributos trae la ficha, que no
       // tiene nada que ver con que el producto se venda.
       res.forEach((it, i) => { n++; if (!crudos.has(it.id)) crudos.set(it.id, { ...it, _termino: q, _fuente: 'busqueda', _pos: off + i }); });
-      if (res.length < 50) break;
+      if (res.length < 100) break;
     }
     porTermino.push({ termino: q, resultados: n, error: err });
   }
@@ -588,7 +633,8 @@ async function descubrir(cat, base, bandejaPrevia) {
   return {
     productos,
     resumen: {
-      terminos: terminos.length, porTermino,
+      terminos: terminos.length, terminosMano: aMano.length, terminosTendencia: deTendencia.length,
+      listaTendencia: deTendencia, porTermino,
       crudos: crudos.size, relevantes: relevantes.length,
       descartes, ejemplosDescarte,
       duplicados: duplicados.length, duplicadosDetalle: duplicados.slice(0, 20),
@@ -604,6 +650,10 @@ async function descubrir(cat, base, bandejaPrevia) {
       guardados: productos.length,
       candidatos: candidatos.length,
       yaEnBandeja: candidatos.filter(r => yaEnBandeja.has(r.it.id)).length,
+      /* Los que la busqueda encontro, no estan en la bandeja y aun asi no se guardaron porque
+         el tope se lleno. Es la respuesta a «¿cuantos mas hay si subo el tope?», que antes no
+         se decia en ningun lado. */
+      fueraDeTope: Math.max(0, candidatos.filter(r => !yaEnBandeja.has(r.it.id)).length - productos.length),
       errores: ERRORES.length,
     },
   };
@@ -669,13 +719,14 @@ for (const cat of cats) {
   const segundos = ((Date.now() - t0) / 1000).toFixed(1);
 
   console.log(`\n═══ ${cat.titulo} (${cat.datos}) ═══`);
-  console.log(`  términos ${resumen.terminos} · ${resumen.crudos} de catálogo · ${resumen.relevantes} de la categoría`);
+  console.log(`  términos ${resumen.terminos} (${resumen.terminosMano} de la mano + ${resumen.terminosTendencia} de tendencias) · ${resumen.crudos} de catálogo · ${resumen.relevantes} de la categoría`);
   console.log(`  descartados: ${resumen.descartes.inactivo} inactivos · ${resumen.descartes.dominio} de otro dominio · ${resumen.descartes.clase} de otra clase`);
   console.log(`  duplicados en la base: ${resumen.duplicados} · posibles duplicados: ${resumen.posiblesDuplicados}`);
   if (Object.keys(resumen.duplicadosPorMotivo).length) {
     console.log(`    por: ${Object.entries(resumen.duplicadosPorMotivo).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
   }
   console.log(`  NUEVOS guardados: ${resumen.guardados} de ${resumen.candidatos} candidatos (ya en bandeja: ${resumen.yaEnBandeja})`);
+  if (resumen.fueraDeTope > 0) console.log(`  ⚠ ${resumen.fueraDeTope} candidatos se quedaron fuera por el tope (--tope=${TOPE}): vuelve a correrla o súbelo`);
   console.log(`  de ellos, del ranking de más vendidos (se venden hoy): ${resumen.delRanking}`);
   if (resumen.conFamilia !== undefined) {
     console.log(`  con familia en la página (publicables con su enlace): ${resumen.conFamilia} · sin familia (hay que escribirla antes): ${resumen.sinFamilia}`);
@@ -696,7 +747,11 @@ for (const cat of cats) {
     };
     historial.busquedas.unshift({
       fecha: new Date().toISOString(), categoria: cat.datos, titulo: cat.titulo,
-      terminos: (TERMINOS_ARG.length ? TERMINOS_ARG : cat.descubrir.terminos),
+      fuente: FUENTE,
+      // Los de verdad usados, tendencias incluidas: si no, el historial no explica por que una
+      // corrida encontro mas que la anterior con la misma lista escrita en categorias.js.
+      terminos: [...(TERMINOS_ARG.length ? TERMINOS_ARG : cat.descubrir.terminos), ...(resumen.listaTendencia ?? [])],
+      terminosTendencia: resumen.listaTendencia ?? [],
       encontrados: resumen.crudos, relevantes: resumen.relevantes, nuevos: resumen.guardados,
       duplicados: resumen.duplicados, posiblesDuplicados: resumen.posiblesDuplicados,
       descartados: resumen.descartes, errores: ERRORES.slice(0, 10), llamadas: LLAMADAS, segundos: Number(segundos),
