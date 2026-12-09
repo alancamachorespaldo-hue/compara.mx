@@ -997,7 +997,7 @@ var pTope=200, pSel=null;
 /* El motivo por el que un producto no se ve, como filtro. No vive en el <select> #pest porque
    es otra pregunta —ahi se elige el estado en la base, aqui el porque de la pagina— y porque
    asignarle al <select> un valor que no es ninguna de sus <option> lo deja en '' sin avisar. */
-var pMot='', pSoloEdi=false;
+var pMot='', pSoloEdi=false, pEdiAbierto=false, EDISEL={};
 /* Un producto marcado como eliminado ya no es inventario: la corrida lo borra de la base y de
    su página en cuanto confirma que no existe en Mercado Libre, así que mientras tanto estorba en
    la lista y falsea las cuentas. Queda fuera salvo que se pida su estado a propósito. */
@@ -1221,18 +1221,53 @@ function ediOlvidarAplicados(){
     if(PDB)try{PDB.collection('productos').doc(k).delete()}catch(_){}
   });
 }
+/** Las claves de la cola, en el orden en que se guardaron (lo último, arriba). */
+function ediCola(){
+  return Object.keys(EDI).sort(function(a,b){return String(EDI[b].ts||'').localeCompare(String(EDI[a].ts||''))});
+}
+/** Marcado por defecto: lo que acabas de capturar es lo que quieres publicar. */
+function ediMarcado(k){ return EDISEL[k]!==false }
+function ediMarcados(){ return ediCola().filter(ediMarcado) }
+/* La cola, con casillas. Antes «Copiar para publicar» copiaba TODO lo guardado alguna vez en
+   este Centro, así que al pegar tres enlaces de smartwatches salían también unas cafeteras de
+   otro día y no había manera de ver qué llevaba el JSON (9-dic-2026, Alan). Ahora se ve la
+   lista, se marca lo que va, y se copia solo eso. */
 function pEditadosHTML(){
   ediOlvidarAplicados();
-  var n=Object.keys(EDI).length;
+  var cola=ediCola(), n=cola.length;
   if(!n)return '';
-  var cats={}; Object.keys(EDI).forEach(function(k){cats[EDI[k].cat]=1});
+  var marc=ediMarcados().length;
+  var tit={}; (D.categorias||[]).forEach(function(c){tit[c.clave]=c.titulo});
+  var fila=function(k){
+    var e=EDI[k], c=e.cambios||{};
+    var que=Object.keys(c).map(function(campo){
+      var v=c[campo];
+      if(typeof v==='boolean')v=v?'sí':'no';
+      v=String(v===''?'(vacío)':v);
+      return '<span class="chip">'+esc(campo)+': '+esc(v.length>44?v.slice(0,42)+'…':v)+'</span>';
+    }).join(' ');
+    return '<tr>'+
+      '<td style="width:26px"><input type="checkbox" data-edisel="'+esc(k)+'"'+(ediMarcado(k)?' checked':'')+'></td>'+
+      '<td><span class="nm">'+esc(e.nombre||e.id)+'</span><div class="sm">'+esc(tit[e.cat]||e.cat)+' · <code>'+esc(e.id)+'</code>'+
+        (e.ts?' · guardado '+esc(fecha(e.ts)):'')+'</div></td>'+
+      '<td>'+que+'</td>'+
+      '<td style="width:30px"><button class="btn sm" data-edidel="'+esc(k)+'" type="button" title="Quitar este cambio de la cola (no toca la base)">✕</button></td>'+
+    '</tr>';
+  };
   return '<div class="pbar"><span class="lb">Editado aquí</span>'+
-    '<span class="chip warn">'+fmt(n)+(n===1?' producto sin aplicar':' productos sin aplicar')+
-      ' · '+Object.keys(cats).length+(Object.keys(cats).length===1?' categoría':' categorías')+'</span>'+
-    '<button class="btn sm pri" id="pEdiCopia" type="button" title="Copia el JSON de todos los cambios guardados aquí, listo para pegarlo en el workflow">Copiar para publicar</button>'+
+    '<span class="chip warn">'+fmt(n)+(n===1?' cambio sin aplicar':' cambios sin aplicar')+'</span>'+
+    '<button class="btn sm pri" id="pEdiCopia" type="button" title="Copia el JSON de lo marcado, listo para pegarlo en el workflow">Copiar para publicar ('+fmt(marc)+')</button>'+
     '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/aplicar-productos.yml" target="_blank" rel="noopener">Publicar en GitHub ↗</a>'+
-    '<button class="btn sm" id="pEdiVer" type="button" title="Deja en la lista solo los productos que editaste aquí">Ver cuáles</button>'+
-    '</div>';
+    '<button class="btn sm" id="pEdiVer" type="button">'+(pEdiAbierto?'Ocultar la lista':'Ver y elegir ('+fmt(n)+') ▾')+'</button>'+
+    '</div>'+
+    (pEdiAbierto?'<div class="pbar" style="display:block">'+
+      '<div class="row" style="justify-content:space-between;margin-bottom:4px">'+
+        '<label class="sm"><input type="checkbox" id="pEdiTodos"'+(marc===n?' checked':'')+'> Marcar todos</label>'+
+        '<button class="btn sm" id="pEdiFiltra" type="button">'+(pSoloEdi?'Ver toda la lista':'Ver solo éstos en la tabla')+'</button>'+
+      '</div>'+
+      '<table class="tb" style="width:100%"><tbody>'+cola.map(fila).join('')+'</tbody></table>'+
+      '<div class="sm" style="margin-top:4px">Lo de aquí se guardó en este Centro, en esta sesión o en otras. Nada llega al sitio hasta que lo pegues en el workflow; una vez aplicado desaparece solo de esta lista.</div>'+
+    '</div>':'');
 }
 function llenarSelects(){
   var opts='<option value="">Todas las categorías</option>'+D.categorias.map(function(c){
@@ -1244,6 +1279,7 @@ function llenarSelects(){
 var pTab='resumen';
 function pMLBusca(p){return 'https://listado.mercadolibre.com.mx/'+encodeURIComponent(p.nombre).replace(/%20/g,'-')}
 function pResumenHTML(p){
+  var pendC=ediDe(p), pendLink=!!(pendC&&Object.prototype.hasOwnProperty.call(pendC,'linkML'));
   return (imgSrc(p)?'<img src="'+esc(imgSrc(p))+'" alt="" style="max-height:120px;align-self:flex-start;border-radius:10px;border:1px solid var(--line)">':'')+
   '<dl class="kv">'+
     '<dt>Categoría</dt><dd>'+esc(p.catTitulo)+' <span class="sm">('+esc(p.cat)+')</span></dd>'+
@@ -1266,7 +1302,21 @@ function pResumenHTML(p){
     (p.linkAmz?'<a class="btn sm" href="'+esc(p.linkAmz)+'" target="_blank" rel="noopener">Abrir en Amazon ↗</a>':'')+
   '</div>'+
   (p.linkML?'<div class="row"><pre class="pre" style="flex:1">'+esc(p.linkML)+'</pre><button class="btn sm copy" data-copy="'+esc(p.linkML)+'" type="button">Copiar</button></div>':'')+
-  '<p class="sm" style="margin:0">Para cambiar precio, enlaces, pausas o el ID de catálogo, abre la pestaña <b>Editar</b>. Lo que guardes ahí vive en este Centro hasta que yo lo aplique a la base con <code>scripts/aplicar-productos.mjs</code>.</p>';
+  /* El campo del enlace, AQUÍ. Un producto sin enlace de afiliado se arregla abriendo su ficha
+     de catálogo, copiando el enlace y pegándolo: tenerlo en otra pestaña convertía dos clics en
+     cinco, y es lo que más se hace en esta pantalla (9-dic-2026, Alan). Lleva el mismo
+     `data-edi` que el formulario de Editar, así que lo guarda la misma función con los mismos
+     candados; lo que esté pendiente en los demás campos no se toca. */
+  '<div class="why" style="'+(p.linkML?'':'border-color:var(--warn)')+'">'+
+    '<b>Enlace de afiliado de Mercado Libre</b> '+
+    (pendLink?'<span class="chip warn">sin aplicar</span>':(p.linkML?'':'<span class="chip warn">falta: así no se ve en la web</span>'))+
+    '<div class="row" style="margin-top:6px">'+
+      '<input class="inp" data-edi="linkML" data-tipo="enlace" style="flex:1" placeholder="Pega aquí el enlace, p. ej. https://meli.la/1xDkAfb" value="'+esc(ediVista(p,'linkML')||'')+'">'+
+      '<button class="btn sm pri" id="edi_ok" type="button">Guardar</button>'+
+    '</div>'+
+    '<div class="sm" style="margin-top:4px">Se guarda en este Centro. Para que llegue al sitio, márcalo abajo en <b>Editado aquí</b> y usa «Copiar para publicar».</div>'+
+  '</div>'+
+  '<p class="sm" style="margin:0">Para cambiar precio, pausas o el ID de catálogo, abre la pestaña <b>Editar</b>. Lo que guardes ahí vive en este Centro hasta que yo lo aplique a la base con <code>scripts/aplicar-productos.mjs</code>.</p>';
 }
 /* ───────── bandeja de productos nuevos (descubiertos por la API de catálogo) ─────────
    De dónde sale: `descubrir-catalogo.mjs` busca en /products/search de Mercado Libre, descarta
@@ -2365,7 +2415,10 @@ function pEditarHTML(p){
 }
 function ediGuardar(p){
   if (!PDB) { toast('El almacenamiento todavía no responde'); return false }
-  var cambios = {}, n = 0, malo = '';
+  // Se parte de lo que ya estaba pendiente: el Resumen enseña SOLO el enlace, y sin esto
+  // guardar ahí borraría un precio o una pausa capturados antes en la pestaña Editar.
+  var cambios = {}, prev = ediDe(p) || {}, malo = '';
+  Object.keys(prev).forEach(function(k){cambios[k]=prev[k]});
   [].forEach.call(el('pDetail').querySelectorAll('[data-edi]'), function (i){
     var k = i.getAttribute('data-edi'), tipo = i.getAttribute('data-tipo');
     var v = tipo === 'bool' ? (i.value === 'si') : i.value.trim();
@@ -2378,10 +2431,10 @@ function ediGuardar(p){
     if (k === 'linkAmz' && v !== '' && String(v).indexOf('tag=' + TAG_AMZ) < 0) { malo = malo || 'el enlace de Amazon necesita tag=' + TAG_AMZ; return }
     if (k === 'mlId' && v !== '' && !/MLM\d{6,12}/i.test(v)) { malo = malo || '"' + v + '" no parece un ID de catálogo'; return }
     if (k === 'nombre' && v === '') { malo = malo || 'el nombre no puede quedar vacío'; return }
-    if (!ediIgual(k, v, ediBase(p, k))) { cambios[k] = v; n++ }
+    if (!ediIgual(k, v, ediBase(p, k))) cambios[k] = v; else delete cambios[k];
   });
   if (malo) { toast(malo); return false }
-  var key = ediKey(p);
+  var key = ediKey(p), n = Object.keys(cambios).length;
   if (!n) {
     PDB.collection('productos').doc(key).delete().then(function (){}, function (){});
     delete EDI[key]; toast('Sin cambios respecto a la base'); return true;
@@ -2664,14 +2717,31 @@ el('pcount').addEventListener('click',function(e){
     el('pest').value=''; el('pq').value=''; el('ptienda').value=''; el('pbaj').checked=false;
     pMot=''; pSoloEdi=false; pTope=200; pintarProductos(); return;
   }
-  if(e.target.id==='pEdiVer'){ pSoloEdi=!pSoloEdi; pTope=200; pintarProductos(); return }
+  if(e.target.id==='pEdiVer'){ pEdiAbierto=!pEdiAbierto; pintarProductos(); return }
+  if(e.target.id==='pEdiFiltra'){ pSoloEdi=!pSoloEdi; pTope=200; pintarProductos(); return }
+  if(e.target.id==='pEdiTodos'){
+    var poner=e.target.checked; ediCola().forEach(function(k){EDISEL[k]=poner}); pintarProductos(); return;
+  }
+  var es=e.target.closest('[data-edisel]');
+  if(es){ EDISEL[es.getAttribute('data-edisel')]=es.checked; pintarProductos(); return }
+  var ed=e.target.closest('[data-edidel]');
+  if(ed){
+    var kd=ed.getAttribute('data-edidel'), nom=(EDI[kd]||{}).nombre||'';
+    delete EDI[kd]; delete EDISEL[kd];
+    if(PDB)try{PDB.collection('productos').doc(kd).delete()}catch(_){}
+    pintarProductos(); if(pSel)detalle(pSel);
+    toast('Fuera de la cola: '+nom);
+    return;
+  }
   if(e.target.id==='pEdiCopia'){
     /* JSON a secas, que es lo que acepta el campo del workflow. El botón de la pestaña Editar
        copia lo mismo envuelto en instrucciones para la terminal; ese sigue donde estaba. */
-    var pend=Object.keys(EDI).map(function(k){var x=EDI[k];
+    var pend=ediMarcados().map(function(k){var x=EDI[k];
       return {cat:x.cat,id:x.id,nombre:x.nombre,cambios:x.cambios}});
+    if(!pend.length){toast('No hay nada marcado');return}
     copiar(JSON.stringify(pend));
-    toast('Copiados '+pend.length+' · pégalo en el workflow «Aplicar cambios de producto»');
+    var cuantas={}; pend.forEach(function(x){cuantas[x.cat]=1});
+    toast('Copiados '+pend.length+' de '+ediCola().length+' · '+Object.keys(cuantas).join(', '));
     return;
   }
   var b=e.target.closest('[data-est]');if(!b)return;

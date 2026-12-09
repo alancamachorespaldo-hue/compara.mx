@@ -884,13 +884,23 @@ el color de la casa (`.inp.act`), el chip de los KPIs que corresponde al filtro 
 la fila «Viendo» lista **cada filtro activo con su ✕** (estado, motivo, texto, tienda, bajadas),
 así que se quita uno sin perder los demás. «Quitar todos» aparece solo cuando hay más de uno.
 
-**Del Centro a GitHub sin pasar por la máquina (9-dic-2026).** Cuando hay cambios guardados en la
-pestaña «Editar», la barra del Gestor enseña **«N productos sin aplicar»** con «Copiar para
-publicar» (JSON a secas, el que acepta el campo del workflow), un enlace a
-`aplicar-productos.yml` y «Ver cuáles» (deja en la lista solo lo editado). El botón «Copiar
-cambios» de dentro de la ficha sigue donde estaba, con las instrucciones para la terminal
-alrededor. Un cambio que la base ya trae **sale solo de la cola** (`ediOlvidarAplicados()`), que
-es lo que evita que «3 sin aplicar» se quede ahí para siempre después de correr el workflow.
+**Del Centro a GitHub sin pasar por la máquina (9-dic-2026).** Pegar el enlace que le falta a un
+producto es lo que más se hace en esta pantalla, así que el campo está **en el Resumen**, junto a
+«Ficha de catálogo ↗»: se abre la ficha, se copia el enlace, se pega y se guarda, sin cambiar de
+pestaña. Lleva el mismo `data-edi="linkML"` que el formulario de Editar, así que lo guarda
+`ediGuardar()` con los mismos candados; esa función **parte de lo que ya estaba pendiente** y no
+borra un precio o una pausa capturados antes, que es lo que pasaría si tomara como cambios solo
+los campos que hay en pantalla.
+
+Abajo, la barra enseña **«N cambios sin aplicar»** y, con «Ver y elegir ▾», **la cola entera con
+casillas**: qué producto, de qué categoría, qué campo cambió, cuándo se guardó, y una ✕ para
+sacarlo. «Copiar para publicar (N)» copia **solo lo marcado**, como JSON a secas —el único
+formato que acepta el campo del workflow `aplicar-productos.yml`—. Nació de un caso real: al
+pegar tres enlaces de smartwatches el botón copiaba también unas cafeteras guardadas otro día,
+sin manera de ver qué llevaba el JSON. El botón «Copiar cambios» de dentro de la ficha sigue
+donde estaba, con las instrucciones para la terminal alrededor. Un cambio que la base ya trae
+**sale solo de la cola** (`ediOlvidarAplicados()`), que es lo que evita que «3 sin aplicar» se
+quede ahí para siempre después de correr el workflow.
 
 **Editar un producto desde el Centro** (pestaña «Editar» del detalle, 25-nov-2026): nombre, marca,
 `precioML`, `precioAmz`, `linkML`, `linkAmz`, `mlId`, `activo`, `pausaML`, `pausaAmz` y
