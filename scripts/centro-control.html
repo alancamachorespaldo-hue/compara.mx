@@ -87,6 +87,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grid{display:grid;gap:14px}
 .sec{margin-bottom:22px}
 .sech{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+/* La barra del gestor (#pcount) llevaba en UN solo renglon los chips de filtro, los ocho
+   botones de captura y las acciones de lo marcado, dentro del mismo flex que los botones de
+   workflow: todo acababa entremezclado y no se sabia que era filtro y que era accion
+   (9-dic-2026, Alan). Ahora va a renglon completo y por grupos con etiqueta. */
+#pcount{display:block;width:100%}
+.pbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 0}
+.pbar+.pbar{border-top:1px dashed var(--line)}
+.pbar>.lb{flex:none;min-width:86px;font-size:10.5px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--faint)}
+.pbar .sep{color:var(--faint);font-size:11px}
 .sech h2{font-size:15px}
 .sech .note{color:var(--muted);font-size:12px}
 
@@ -510,7 +520,7 @@ button.kpi.an-k[aria-pressed="true"]{border-color:var(--ac);box-shadow:inset 0 0
           </div>
           <div class="split">
             <div>
-              <div class="sech"><span class="note" id="pcount"></span>
+              <div class="sech"><span class="note" id="pcount" style="flex:1 1 100%;order:2"></span>
                 <span class="row" style="margin-left:auto;gap:6px">
                   <a class="btn sm" id="pPrecios" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/precios-por-link.yml" target="_blank" rel="noopener">Revisar precios por link ↗</a>
                   <a class="btn sm" id="pRevisar" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/revisar-disponibilidad.yml" target="_blank" rel="noopener">Revisar todos los enlaces ↗</a>
@@ -976,6 +986,10 @@ function pintarDashAmazon(){
 
 /* ───────── gestor ───────── */
 var pTope=200, pSel=null;
+/* El motivo por el que un producto no se ve, como filtro. No vive en el <select> #pest porque
+   es otra pregunta —ahi se elige el estado en la base, aqui el porque de la pagina— y porque
+   asignarle al <select> un valor que no es ninguna de sus <option> lo deja en '' sin avisar. */
+var pMot='';
 /* Un producto marcado como eliminado ya no es inventario: la corrida lo borra de la base y de
    su página en cuanto confirma que no existe en Mercado Libre, así que mientras tanto estorba en
    la lista y falsea las cuentas. Queda fuera salvo que se pida su estado a propósito. */
@@ -986,8 +1000,10 @@ function filtrados(o){
   o=o||{};
   var q=el('pq').value.trim().toLowerCase(), cat=el('pcat').value, ti=el('ptienda').value, baj=el('pbaj').checked;
   var est=o.sinEstado?'':el('pest').value;
+  var mot=o.sinEstado?'':pMot;
   return D.productos.filter(function(p){
     if(cat&&p.cat!==cat)return false;
+    if(mot&&p.motivo!==mot)return false;
     if(p.eliminado&&est!=='eliminado'&&!o.conEliminados)return false;
     if(est==='visible'&&!p.visible)return false;
     else if(est==='oculto'&&p.visible)return false;
@@ -1085,17 +1101,9 @@ function pintarProductos(){
   var lista=filtrados();
   // El panorama se cuenta SIN el desplegable de estado: elegir "pausados" no debe hacer que el
   // resto de las cifras se desplomen, que es justo cuando uno las quiere comparar.
-  var ambito=filtrados({sinEstado:true});
-  var enWeb=ambito.filter(function(p){return p.visible}).length;
-  var pausados=ambito.filter(esPausado).length;
-  var elim=filtrados({sinEstado:true,conEliminados:true}).filter(function(p){return p.eliminado}).length;
-  var cat=el('pcat').value, est=el('pest').value;
+  var cat=el('pcat').value;
   var donde=cat?(D.categorias.filter(function(c){return c.clave===cat})[0]||{}).titulo||cat:'todas las categorías';
-  el('pcount').innerHTML='<span class="sm">'+esc(donde)+'</span> '+
-    '<button class="chip ok" type="button" data-est="visible" title="Productos que hoy se ven en su página">'+fmt(enWeb)+' en la web</button> '+
-    '<button class="chip warn" type="button" data-est="pausados" title="Con una pausa en Mercado Libre o en Amazon">'+fmt(pausados)+' pausados</button> '+
-    (elim?'<button class="chip mute" type="button" data-est="eliminado" title="Fuera de la lista: la corrida los borra en cuanto confirma que no existen">'+fmt(elim)+' eliminados</button> ':'')+
-    '<span class="sm">· '+fmt(lista.length)+(est?' con este filtro':'')+'</span>';
+  el('pcount').innerHTML=pDesgloseHTML(donde,lista.length);
   var vis=lista.slice(0,pTope);
   el('pRows').innerHTML=vis.length?vis.map(function(p,i){
     var k=p.cat+'|'+p.id;
@@ -1109,6 +1117,48 @@ function pintarProductos(){
   }).join(''):'<tr><td colspan="5"><div class="empty">Nada coincide con esos filtros.</div></td></tr>';
   el('pMore').hidden=lista.length<=pTope;
   el('pMore').textContent='Mostrar más ('+fmt(lista.length-vis.length)+' restantes)';
+}
+/* «Televisiones 144, pero 129 publicados: los otros 15 donde estan?» (9-dic-2026, Alan).
+   La barra daba tres cifras sueltas —en la web, pausados, eliminados— que se solapan entre si y
+   no suman el total, asi que la diferencia quedaba sin explicar y habia que adivinarla. Aqui el
+   total de la categoria se reparte en grupos EXCLUYENTES que suman exacto: lo que se ve, y
+   despues cada motivo por el que lo demas no se ve, con su propio chip para filtrarlo.
+   El motivo sale de `visibilidad()` en generar-centro.js, el mismo criterio con el que
+   sync-pausas.js escribe el HTML, asi que es el porque de verdad y no una suposicion. */
+function pDesgloseHTML(donde,cuantosFiltrados){
+  var todos=filtrados({sinEstado:true,conEliminados:true});
+  var enWeb=0, grupos={};
+  todos.forEach(function(p){
+    if(p.visible){enWeb++;return}
+    var k=p.eliminado?'eliminado':(p.motivo||'otro');
+    grupos[k]=(grupos[k]||0)+1;
+  });
+  var claves=Object.keys(grupos).sort(function(a,b){return grupos[b]-grupos[a]});
+  var est=el('pest').value;
+  var chip=function(n,etq,tono,attr,act,tit){
+    return '<button class="chip '+(act?'ac':tono)+'" type="button" '+attr+
+      (act?' style="outline:2px solid var(--ac);outline-offset:1px"':'')+
+      ' title="'+esc(tit||etq)+'">'+fmt(n)+' '+esc(etq)+'</button>';
+  };
+  var partes=[chip(enWeb,'en la web','ok','data-est="visible"',est==='visible'&&!pMot,
+    'Los que hoy se ven en su pagina: tienen tienda con enlace y sin pausa')];
+  claves.forEach(function(k){
+    var m=MOTIVOS[k]||['mute',k,''];
+    var etq=m[1].indexOf('·')>0?m[1].split('·')[1].trim():m[1];
+    var attr=(k==='eliminado')?'data-est="eliminado"':'data-mot="'+esc(k)+'"';
+    var act=(k==='eliminado')?(est==='eliminado'):(pMot===k);
+    partes.push(chip(grupos[k],etq,m[0],attr,act,m[2].replace(/<[^>]+>/g,'')));
+  });
+  var sumaOk=(enWeb+claves.reduce(function(n,k){return n+grupos[k]},0))===todos.length;
+  var hayFiltro=!!(est||pMot||el('pq').value.trim()||el('ptienda').value||el('pbaj').checked);
+  return '<div class="pbar"><span class="lb">'+esc(donde)+'</span>'+
+    '<span class="sm"><b>'+fmt(todos.length)+'</b> en la base'+(sumaOk?' =':'')+'</span>'+
+    partes.join('<span class="sep">+</span>')+
+    '</div>'+
+    '<div class="pbar"><span class="lb">Viendo</span>'+
+    '<span class="sm"><b>'+fmt(cuantosFiltrados)+'</b> con los filtros de ahora</span>'+
+    (hayFiltro?'<button class="btn sm" id="pLimpia" type="button" title="Deja el estado, el motivo, el texto, la tienda y las bajadas sin filtro. La categoria se queda.">Quitar filtros</button>':'')+
+    '</div>';
 }
 function llenarSelects(){
   var opts='<option value="">Todas las categorías</option>'+D.categorias.map(function(c){
@@ -1256,6 +1306,35 @@ function banLista(){
     });
   });
   return out;
+}
+/* De donde salen las cifras de la bandeja, y por que importa (9-dic-2026, Alan).
+   «Filtro televisiones, le doy a los 119 sin publicar y aparece uno»: las dos cifras eran
+   ciertas y de fuentes distintas. El chip de arriba contaba `D.bandeja` —lo que dejo la ultima
+   busqueda en el repo— y la tabla contaba bandeja.json MENOS lo que se quito aqui, en la base
+   del Centro (en televisiones, los 118 que salieron con «Dejar solo los que se venden»). Ahora
+   las dos cuentan esto, y `quitados` deja a la vista la diferencia en vez de dejarla sin
+   explicar. */
+function banCuentas(cat){
+  var hay={todos:0,venden:0,enlace:0,conEnlace:0,validar:0,porComprobar:0,comprobados:0,
+           afilEnlace:0,afilProblema:0,atencion:0,quitados:0,cargada:!!BAN};
+  if(!BAN)return hay;
+  Object.keys(BAN).forEach(function(c){
+    if(cat&&c!==cat)return;
+    (BAN[c].productos||[]).forEach(function(q){
+      var x=Object.assign({},q,{cat:c}), v=banVista(x);
+      if(v.accion==='eliminar'){hay.quitados++;return}
+      hay.todos++;
+      if(x.seVende)hay.venden++;
+      if(v.revisado||x.seVende)hay.comprobados++; else hay.porComprobar++;
+      if(!v.linkML)hay.enlace++; else hay.conEnlace++;
+      var falta=banFaltan(x).length;
+      if(falta)hay.validar++;
+      if(!v.linkML||falta)hay.atencion++;
+      if(v.afiliadoEstado==='con_enlace')hay.afilEnlace++;
+      if(v.afiliadoEstado==='no_apto')hay.afilProblema++;
+    });
+  });
+  return hay;
 }
 /** Una ficha de la bandeja por categoría + ID de catálogo. */
 function banBuscar(cat,id){
@@ -1432,21 +1511,7 @@ function banBarra(){
   // estado y ahí no se encontraban: un <select> cerrado no se ve, y el buscador del navegador
   // tampoco lo mira (26-nov-2026).
   var est=el('pest').value;
-  var hay={todos:0,venden:0,enlace:0,conEnlace:0,validar:0,porComprobar:0,comprobados:0,afilEnlace:0,afilProblema:0};
-  Object.keys(BAN).forEach(function(c){
-    if(cat&&c!==cat)return;
-    (BAN[c].productos||[]).forEach(function(p){
-      var x=Object.assign({},p,{cat:c}), v=banVista(x);
-      if(v.accion==='eliminar')return;
-      hay.todos++;
-      if(x.seVende)hay.venden++;
-      if(v.revisado||x.seVende)hay.comprobados++; else hay.porComprobar++;
-      if(!v.linkML)hay.enlace++; else hay.conEnlace++;
-      if(banFaltan(x).length)hay.validar++;
-      if(v.afiliadoEstado==='con_enlace')hay.afilEnlace++;
-      if(v.afiliadoEstado==='no_apto')hay.afilProblema++;
-    });
-  });
+  var hay=banCuentas(cat);
   var tab=function(valor,etq,n,tono){
     var act=(est===valor);
     return '<button class="chip '+(act?'ac':(tono||'mute'))+'" type="button" data-est="'+valor+'"'+
@@ -1458,53 +1523,71 @@ function banBarra(){
   // «Centro · datos al día» republica con los datos frescos.
   var bcats=(D&&D.bandeja&&D.bandeja.categorias)||[], yaPub=0, descubiertos=0;
   bcats.forEach(function(c){ if(cat&&c.clave!==cat)return; yaPub+=(c.publicados||0); descubiertos+=(c.nuevos||0)+(c.revisar||0)+(c.publicados||0)+(c.eliminados||0); });
-  el('pcount').innerHTML='<span class="sm" style="margin-right:4px">Bandeja:</span>'+
-    (yaPub?'<span class="chip ok" title="Estas fichas ya se publicaron y están en el sitio; salieron de la bandeja. El resto lo puedes revisar y quitar.">✓ '+fmt(yaPub)+' ya en publicados'+(cat&&descubiertos?' de '+fmt(descubiertos)+' descubiertos':'')+'</span> ':'')+
-    tab('nuevos','Todos',hay.todos)+
-    (hay.venden?tab('nuevos-se-venden','↑ Se venden hoy',hay.venden,'ok'):'')+
-    tab('nuevos-por-comprobar','Por comprobar en ML',hay.porComprobar,'warn')+
-    (hay.comprobados?tab('nuevos-comprobados','✓ Comprobados',hay.comprobados,'ok'):'')+
-    tab('nuevos-sin-enlace','Falta enlace',hay.enlace,'warn')+
-    (hay.conEnlace?tab('nuevos-con-enlace','✓ Con enlace',hay.conEnlace,'ok'):'')+
-    /* El filtro existía en el desplegable y en ningún chip, así que la cola que de verdad
-       frena la publicación era la única invisible (30-nov-2026, Alan). */
-    (hay.validar?tab('nuevos-sin-validar','⚠ Falta característica',hay.validar,'warn'):'')+
-    (hay.afilEnlace?tab('nuevos-afil-enlace','✓ Afiliado',hay.afilEnlace,'ok'):'')+
-    (hay.afilProblema?tab('nuevos-afil-problema','⚠ Problemas afiliación',hay.afilProblema,'warn'):'')+
-    (enCola?'<span class="chip ok">'+fmt(selPub)+' a publicar'+(selElim?' · '+fmt(selElim)+' a quitar':'')+' · '+cambiosSel.length+(cambiosSel.length===1?' categoría':' categorías')+'</span> '+
-      '<button class="btn sm pri" id="bCopia" type="button">Copiar para publicar</button> '+
-      '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/publicar-nuevos.yml" target="_blank" rel="noopener">Publicar en GitHub ↗</a> ':'')+
-    (info&&info.actualizado?'<span class="sm">· búsqueda del '+esc(fecha(info.actualizado))+'</span> ':'')+
-    '<button class="btn sm" id="bPegarBtn" type="button" title="Pegar de una vez los enlaces de varios productos">Pegar enlaces en bloque</button> '+
-    /* El gemelo del anterior para el otro cuello de botella del alta: la característica que
-       falta. Solo aparece cuando hay alguna en lo que se está viendo. */
-    (hay.validar?'<button class="btn sm" id="bCompBtn" type="button" title="Teclear de corrido las características que faltan, con la pista de la ficha de ML al lado">Completar características en bloque</button> ':'')+
-    /* Generar enlaces de afiliado en bloque (29-nov-2026, Alan). El generador de afiliados de ML
-       recibe hasta 30 URLs /p/MLM… y devuelve, por cada una, su enlace meli.la o «no cumple con
-       los requisitos» —que es la señal de «no se vende» que la API no da—. Este botón abre el
-       panel para pegar ese resultado y repartirlo a los IDs que copiaste. */
-    '<button class="btn sm pri" id="bCopiaIds" type="button" title="Copia HASTA 30 URLs /p/MLM para generar sus enlaces en el generador de afiliados de Mercado Libre. De 30 en 30: si no marcas nada, toma los pendientes de este filtro; si marcas, usa los marcados (tope 30). La etiqueta dice qué números copia; vuelve a darle para los siguientes.">'+esc(banAfilEtiqueta())+'</button> '+
-    '<button class="btn sm" id="bAfilBtn" type="button" title="Pega lo que devolvió el generador de afiliados de ML para los IDs que copiaste">Enlazar afiliados</button> '+
-    /* El camino corto de «ya pegué los enlaces que pude» a «copiar el JSON» (27-nov-2026, Alan).
-       De una búsqueda salen cientos de fichas y solo unas pocas acaban con enlace —las demás ni
-       se venden—, así que ir marcándolas una por una entre 225 filas es el paso que estorba.
-       Este botón deja a la vista solo las que tienen enlace y las marca todas de una vez: queda
-       «Dar de alta» y «Copiar para publicar». Marca la lista ENTERA, no solo las filas pintadas,
-       que se cortan en las primeras 200. */
-    (hay.conEnlace?'<button class="btn sm pri" id="bSoloEnlace" type="button" title="Deja en la tabla solo los que ya tienen enlace de afiliado y los marca todos">✓ Marcar los '+fmt(hay.conEnlace)+' con enlace</button> ':'')+
-    (hay.porComprobar?'<button class="btn sm" id="bSoloVivos" type="button" title="Quita de la bandeja todo lo que no sabemos si se vende"'+
-      (bSoloVivosPide?' style="border-color:var(--bad);color:var(--bad)">¿Quitar '+fmt(hay.porComprobar)+'?':'>Dejar solo los que se venden')+'</button> ':'')+
-    (marcados.length
-      ? '<span class="row" style="gap:6px;margin-left:8px"><b class="sm">'+marcados.length+' marcados</b>'+
-        '<button class="btn sm pri" id="bAlta" type="button">Dar de alta</button>'+
-        '<button class="btn sm" id="bBorra" type="button">Eliminar</button>'+
-        '<button class="btn sm" id="bNada" type="button">Quitar marcas</button></span>'
-      : '<span class="sm" style="margin-left:8px">Marca las casillas para dar de alta o eliminar varios de una vez.</span>')+
-    /* El aviso que faltaba: cuántos de los marcados NO viajan en «Copiar para publicar». Antes
-       solo estaba el chip verde «N a publicar», y nadie compara 13 contra 19 de memoria. */
-    (marcados.length>enCola
-      ? ' <span class="chip bad" title="Estos están marcados pero no entrarían al workflow: o no les has dado de alta, o no pasan las validaciones.">⚠ '+fmt(marcados.length-enCola)+' marcados que NO van</span>'
-      : '')+
+  /* TRES RENGLONES CON ETIQUETA, no uno con veinte cosas (9-dic-2026, Alan). Aqui vivian
+     juntos, en el mismo flex que los botones de workflow, los diez chips de filtro, los seis
+     botones de captura y las cuatro acciones de lo marcado: se entremezclaban y no se
+     distinguia un filtro de una accion. El reparto es por lo que hace cada cosa —filtrar,
+     capturar, lo marcado—, que es tambien el orden en que se usan. */
+  el('pcount').innerHTML=
+    '<div class="pbar"><span class="lb">Bandeja</span>'+
+      tab('nuevos','Todos',hay.todos)+
+      (hay.venden?tab('nuevos-se-venden','↑ Se venden hoy',hay.venden,'ok'):'')+
+      tab('nuevos-por-comprobar','Por comprobar en ML',hay.porComprobar,'warn')+
+      (hay.comprobados?tab('nuevos-comprobados','✓ Comprobados',hay.comprobados,'ok'):'')+
+      tab('nuevos-sin-enlace','Falta enlace',hay.enlace,'warn')+
+      (hay.conEnlace?tab('nuevos-con-enlace','✓ Con enlace',hay.conEnlace,'ok'):'')+
+      /* El filtro existía en el desplegable y en ningún chip, así que la cola que de verdad
+         frena la publicación era la única invisible (30-nov-2026, Alan). */
+      (hay.validar?tab('nuevos-sin-validar','⚠ Falta característica',hay.validar,'warn'):'')+
+      (hay.afilEnlace?tab('nuevos-afil-enlace','✓ Afiliado',hay.afilEnlace,'ok'):'')+
+      (hay.afilProblema?tab('nuevos-afil-problema','⚠ Problemas afiliación',hay.afilProblema,'warn'):'')+
+    '</div>'+
+    '<div class="pbar"><span class="lb">Esta lista</span>'+
+      '<span class="sm"><b>'+fmt(lista.length)+'</b> '+(est&&est!=='nuevos'?'con este filtro':'pendientes')+
+        (cat?'':' en '+Object.keys(BAN).length+' categorías')+'</span>'+
+      (yaPub?'<span class="chip ok" title="Estas fichas ya se publicaron y están en el sitio; salieron de la bandeja. El resto lo puedes revisar y quitar.">✓ '+fmt(yaPub)+' ya en publicados'+(cat&&descubiertos?' de '+fmt(descubiertos)+' descubiertos':'')+'</span>':'')+
+      /* La diferencia con el chip de arriba, dicha en vez de callada: lo que se quito aqui
+         sigue contado en el repo hasta la siguiente busqueda. */
+      (hay.quitados?'<span class="chip mute" title="Los quitaste en este Centro («No está disponible» o «Dejar solo los que se venden»). No se volverán a traer, pero la última búsqueda del repo todavía los cuenta.">'+fmt(hay.quitados)+' quitados aquí</span>':'')+
+      (info&&info.actualizado?'<span class="sm">· búsqueda del '+esc(fecha(info.actualizado))+'</span>':'')+
+    '</div>'+
+    '<div class="pbar"><span class="lb">Capturar</span>'+
+      '<button class="btn sm" id="bPegarBtn" type="button" title="Pegar de una vez los enlaces de varios productos">Pegar enlaces en bloque</button>'+
+      /* El gemelo del anterior para el otro cuello de botella del alta: la característica que
+         falta. Solo aparece cuando hay alguna en lo que se está viendo. */
+      (hay.validar?'<button class="btn sm" id="bCompBtn" type="button" title="Teclear de corrido las características que faltan, con la pista de la ficha de ML al lado">Completar características en bloque</button>':'')+
+      /* Generar enlaces de afiliado en bloque (29-nov-2026, Alan). El generador de afiliados de ML
+         recibe hasta 30 URLs /p/MLM… y devuelve, por cada una, su enlace meli.la o «no cumple con
+         los requisitos» —que es la señal de «no se vende» que la API no da—. Este botón abre el
+         panel para pegar ese resultado y repartirlo a los IDs que copiaste. */
+      '<button class="btn sm pri" id="bCopiaIds" type="button" title="Copia HASTA 30 URLs /p/MLM para generar sus enlaces en el generador de afiliados de Mercado Libre. De 30 en 30: si no marcas nada, toma los pendientes de este filtro; si marcas, usa los marcados (tope 30). La etiqueta dice qué números copia; vuelve a darle para los siguientes.">'+esc(banAfilEtiqueta())+'</button>'+
+      '<button class="btn sm" id="bAfilBtn" type="button" title="Pega lo que devolvió el generador de afiliados de ML para los IDs que copiaste">Enlazar afiliados</button>'+
+      /* El camino corto de «ya pegué los enlaces que pude» a «copiar el JSON» (27-nov-2026, Alan).
+         De una búsqueda salen cientos de fichas y solo unas pocas acaban con enlace —las demás ni
+         se venden—, así que ir marcándolas una por una entre 225 filas es el paso que estorba.
+         Este botón deja a la vista solo las que tienen enlace y las marca todas de una vez: queda
+         «Dar de alta» y «Copiar para publicar». Marca la lista ENTERA, no solo las filas pintadas,
+         que se cortan en las primeras 200. */
+      (hay.conEnlace?'<button class="btn sm pri" id="bSoloEnlace" type="button" title="Deja en la tabla solo los que ya tienen enlace de afiliado y los marca todos">✓ Marcar los '+fmt(hay.conEnlace)+' con enlace</button>':'')+
+      (hay.porComprobar?'<button class="btn sm" id="bSoloVivos" type="button" title="Quita de la bandeja todo lo que no sabemos si se vende"'+
+        (bSoloVivosPide?' style="border-color:var(--bad);color:var(--bad)">¿Quitar '+fmt(hay.porComprobar)+'?':'>Dejar solo los que se venden')+'</button>':'')+
+    '</div>'+
+    '<div class="pbar"><span class="lb">Lo marcado</span>'+
+      (marcados.length
+        ? '<b class="sm">'+marcados.length+' marcados</b>'+
+          '<button class="btn sm pri" id="bAlta" type="button">Dar de alta</button>'+
+          '<button class="btn sm" id="bBorra" type="button">Eliminar</button>'+
+          '<button class="btn sm" id="bNada" type="button">Quitar marcas</button>'
+        : '<span class="sm">Marca las casillas para dar de alta o eliminar varios de una vez.</span>')+
+      (enCola?'<span class="chip ok">'+fmt(selPub)+' a publicar'+(selElim?' · '+fmt(selElim)+' a quitar':'')+' · '+cambiosSel.length+(cambiosSel.length===1?' categoría':' categorías')+'</span>'+
+        '<button class="btn sm pri" id="bCopia" type="button">Copiar para publicar</button>'+
+        '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/publicar-nuevos.yml" target="_blank" rel="noopener">Publicar en GitHub ↗</a>':'')+
+      /* El aviso que faltaba: cuántos de los marcados NO viajan en «Copiar para publicar». Antes
+         solo estaba el chip verde «N a publicar», y nadie compara 13 contra 19 de memoria. */
+      (marcados.length>enCola
+        ? '<span class="chip bad" title="Estos están marcados pero no entrarían al workflow: o no les has dado de alta, o no pasan las validaciones.">⚠ '+fmt(marcados.length-enCola)+' marcados que NO van</span>'
+        : '')+
+    '</div>'+
     banAvisoAlta();
 }
 /* El resultado del último «Dar de alta», a la vista y hasta que se dé otro. Dice cuántos
@@ -2030,11 +2113,21 @@ function pintarKpis(){
     nuevos+=c.nuevos+c.revisar;
     atencion+=(c.atencion!==undefined?c.atencion:c.sinEnlace);
   });
+  /* Si la bandeja ya esta cargada, la cifra sale de ELLA y no del repo: es la unica que coincide
+     con lo que se ve al dar clic. `D.bandeja` cuenta lo que dejo la ultima busqueda, sin
+     descontar lo que se quito aqui dentro, y por eso el chip decia 119 donde la tabla ensenaba
+     uno (televisiones, 9-dic-2026). Mientras bandeja.json no llega se ensena la del repo, con
+     «≈» y el motivo en el titulo, en vez de una cifra que luego cambia sola. */
+  var h=banCuentas(cat), listos=h.cargada;
+  var nTit=listos
+    ? 'Fichas pendientes en la bandeja'+(h.quitados?', ya sin las '+fmt(h.quitados)+' que quitaste aquí':'')
+    : 'Cuenta de la última búsqueda del repo. Al abrir la bandeja se descuenta lo que quitaste aquí, así que puede bajar.';
   el('pKpis').innerHTML=
     '<button class="chip ok" type="button" data-est="visible">✓ '+fmt(enWeb)+' publicados</button> '+
     '<button class="chip warn" type="button" data-est="pausados">⏸ '+fmt(paus)+' pausados</button> '+
-    '<button class="chip" type="button" data-est="nuevos">▣ '+fmt(nuevos)+' nuevos sin publicar</button> '+
-    '<button class="chip '+(atencion?'bad':'mute')+'" type="button" data-est="nuevos-sin-validar">⚠ '+fmt(atencion)+' requieren atención</button>'+
+    '<button class="chip" type="button" data-est="nuevos" title="'+esc(nTit)+'">▣ '+(listos?'':'≈ ')+fmt(listos?h.todos:nuevos)+' nuevos sin publicar</button> '+
+    '<button class="chip '+((listos?h.atencion:atencion)?'bad':'mute')+'" type="button" data-est="nuevos-sin-validar" title="Sin enlace de afiliado o sin una característica obligatoria: no se pueden publicar así.">⚠ '+(listos?'':'≈ ')+fmt(listos?h.atencion:atencion)+' requieren atención</button>'+
+    (listos&&h.quitados?' <button class="chip mute" type="button" data-est="nuevos" title="Los quitaste en este Centro. No vuelven, pero la última búsqueda del repo todavía los cuenta: de ahí la diferencia con lo que ves en la tabla.">'+fmt(h.quitados)+' quitados aquí</button>':'')+
     (D.bandeja&&D.bandeja.generado?' <span class="sm">· última búsqueda de catálogo: '+esc(fecha(D.bandeja.generado))+'</span>':'');
 }
 
@@ -2359,16 +2452,52 @@ el('pDetail').addEventListener('click',function(e){
   }
 });
 
+/* Deja la bandeja sin nada en curso. Se llama al cambiar de categoria o de filtro porque lo
+   marcado, el panel abierto, el lote de IDs copiados y el aviso del ultimo «Dar de alta» son
+   de la categoria que estabas viendo: en smartwatches seguian saliendo los de televisiones, y
+   «Copiar para publicar» copiaba aquellos (9-dic-2026, Alan). */
+function banLimpiarUI(){
+  BMARCA={}; BSEL=null; BALTA=null;
+  bPegar=false; bAfil=false; bComp=false; bCompLote=[]; bAfilLote=[];
+  bPorBorrar=null; bSoloVivosPide=false;
+}
 ['pq','pcat','pest','ptienda','pbaj'].forEach(function(id){
-  el(id).addEventListener('input',function(){pTope=200;pintarProductos()});
+  el(id).addEventListener('input',function(){
+    // El motivo es un filtro del panorama de la base: en cuanto se cambia otro filtro deja de
+    // tener sentido arrastrarlo, y era una de las formas de quedarse con la lista «atorada».
+    if(id!=='pest')pMot='';
+    pTope=200;
+    if(id==='pcat'){
+      banLimpiarUI();
+      el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>';
+    }
+    pintarProductos();
+  });
 });
 el('pMore').addEventListener('click',function(){pTope+=300;pintarProductos()});
-// Los contadores son también el filtro: un clic deja solo ese grupo y otro clic lo quita.
+/* Los contadores son también el filtro: un clic deja solo ese grupo y otro clic lo quita.
+   UN solo listener para esto: habia dos sobre #pcount y el segundo volvia a poner el valor que
+   el primero acababa de quitar, asi que apagar un chip era imposible (9-dic-2026). */
+function pFiltrar(v){
+  var era=(el('pest').value===v&&!pMot);
+  el('pest').value=era?'':v;
+  pMot='';
+  pTope=200; pintarProductos();
+}
 el('pcount').addEventListener('click',function(e){
+  var m=e.target.closest('[data-mot]');
+  if(m){
+    var k=m.getAttribute('data-mot');
+    pMot=(pMot===k)?'':k;
+    el('pest').value='';
+    pTope=200;pintarProductos();return;
+  }
+  if(e.target.id==='pLimpia'){
+    el('pest').value=''; el('pq').value=''; el('ptienda').value=''; el('pbaj').checked=false;
+    pMot=''; pTope=200; pintarProductos(); return;
+  }
   var b=e.target.closest('[data-est]');if(!b)return;
-  var v=b.getAttribute('data-est');
-  el('pest').value=(el('pest').value===v)?'':v;
-  pTope=200;pintarProductos();
+  pFiltrar(b.getAttribute('data-est'));
 });
 el('pHead').addEventListener('click',function(e){
   if(e.target.id!=='bAll')return;
@@ -2396,8 +2525,8 @@ el('pcount').addEventListener('click',function(e){
     toast(conEnlace.length+' con enlace, marcados · «Dar de alta» y luego «Copiar para publicar»');
     return;
   }
-  var fb=e.target.closest('[data-est]');
-  if(fb){ el('pest').value=fb.getAttribute('data-est'); pTope=200; pintarProductos(); return }
+  // Los chips de filtro los atiende el listener de arriba: aquí solo viven las acciones.
+  if(e.target.closest('[data-est]')||e.target.closest('[data-mot]'))return;
   if(id==='bPegarBtn'){ bPegar=true; bAfil=false; bComp=false; BSEL=null; banPegarPanel(); return }
   if(id==='bCompBtn'){ bComp=true; bPegar=false; bAfil=false; BSEL=null; banCompletarPanel(); return }
   if(id==='bCopiaIds'){ banAfilCopiarIds(); return }
@@ -2437,9 +2566,7 @@ el('pcount').addEventListener('click',function(e){
 // Los indicadores de arriba filtran igual que los contadores de la lista.
 el('pKpis').addEventListener('click',function(e){
   var b=e.target.closest('[data-est]');if(!b)return;
-  var v=b.getAttribute('data-est');
-  el('pest').value=(el('pest').value===v)?'':v;
-  pTope=200;pintarProductos();
+  pFiltrar(b.getAttribute('data-est'));
 });
 el('pRows').addEventListener('click',function(e){
   // ── bandeja ──
