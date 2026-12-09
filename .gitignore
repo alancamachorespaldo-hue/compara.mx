@@ -11,6 +11,13 @@ scripts/merged-admin.backup.*.json
 # de verdad lo conserva es scripts/historico-precios.json, que sí está versionado (400 días).
 historico-export/
 
+# Reporte local de suscriptores a las alertas de precio (scripts/alertas-personas.mjs).
+# Son los CORREOS COMPLETOS de la gente, con lo que sigue cada quien, y el CSV del
+# newsletter. NO van al repo: el repo es el sitio, así que commitearlos publicaría la
+# lista de correos en comparalo.mx. Por eso el Centro va enmascarado y esto vive solo
+# en tu máquina. El script sí se versiona; lo que escribe, no.
+alertas-export/
+
 # Miniaturas del Centro de Control: ~4 MB que se rehacen en minutos con
 # "node scripts/generar-miniaturas.mjs". Versionarlas metería un blob nuevo de 4 MB
 # en cada corrida y, como el repo es el sitio, las publicaría en comparalo.mx.

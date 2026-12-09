@@ -105,12 +105,34 @@ function main() {
     for (const b of lista || []) indice.set(clave + '|' + String(b.id), { ...b, _cat: clave });
   }
 
+  // ¿Alguno de los productos que sigue esta persona bajó hoy? Mismo cruce que
+  // `seguidos`: por la clave propia (favKey) y por las claves de la página.
+  const tieneBaja = (c, id, u) => {
+    const cands = [c, ...(porPagina.get(norm(u)) || [])];
+    return cands.some((cc) => indice.has(cc + '|' + String(id)));
+  };
+
+  // La tabla por persona del Centro. Correos ENMASCARADOS: los enmascara la
+  // Edge Function, así que aquí nunca entra uno de verdad. Guardamos solo
+  // agregados (cuántos sigue, cuántos se le avisaron, cuántos bajaron hoy); las
+  // claves de producto que trae `panel` se usan para contar y se descartan.
+  async function tablaPersonas() {
+    let pan = null;
+    try { pan = await api('panel'); } catch (e) { console.log('  (sin tabla por persona: ' + e.message + ')'); return null; }
+    return (pan.personas || []).map((x) => ({
+      m: x.m, estado: x.estado, origen: x.origen || null,
+      creado: x.creado || null, confirmado: x.confirmado || null, ultimoEnvio: x.ultimoEnvio || null,
+      envios: x.envios || 0, productos: x.nProductos || 0, notificados: x.nNotificados || 0,
+      bajadaHoy: (x.activos || []).filter((a) => tieneBaja(a.c, a.id, a.u)).length,
+    }));
+  }
+
   return (async () => {
     const seg = await api('seguidos');
     const productos = seg.productos || [];
     if (!productos.length) {
       console.log('Nadie sigue ningún producto todavía: no hay a quién escribirle.');
-      reporte({ seguidos: 0, conBajada: 0 });
+      reporte({ seguidos: 0, conBajada: 0, personas: await tablaPersonas() });
       return;
     }
 
@@ -142,12 +164,15 @@ function main() {
       console.log(`✓ Correos mandados: ${r.mandados || 0} · fallos: ${r.fallos || 0} · personas: ${r.personas || 0}`);
     }
 
-    reporte({ seguidos: productos.length, conBajada: bajas.length, envio: r });
+    reporte({ seguidos: productos.length, conBajada: bajas.length, envio: r, personas: await tablaPersonas() });
   })();
 }
 
-/** El reporte que lee el Centro. Cifras, nunca correos: este JSON se commitea
-    y el repo es el sitio. */
+/** El reporte que lee el Centro. Este JSON se commitea y el repo es el sitio,
+    así que nunca lleva un correo completo: `personas` trae el correo ENMASCARADO
+    que ya devolvió la Edge Function (a***@gmail.com), más agregados por persona.
+    Los correos completos para el newsletter salen del reporte LOCAL
+    (scripts/alertas-personas.mjs), que no se commitea. */
 async function reporte(extra) {
   let res = null;
   try { res = await api('resumen'); } catch (e) { console.log('  (sin resumen: ' + e.message + ')'); }

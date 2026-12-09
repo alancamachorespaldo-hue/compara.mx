@@ -728,6 +728,7 @@ node scripts/check-site.js" type="button">Copiar</button></div></div></li>
       <section class="view" id="v-visitantes" hidden></section>
       <section class="view" id="v-plan" hidden></section>
       <section class="view" id="v-redes" hidden></section>
+      <section class="view" id="v-avisos" hidden></section>
     </div>
   </div>
 </div>
@@ -773,7 +774,8 @@ var MODULOS=[
   {id:'analitica',ico:'∿',nombre:'Analítica',titulo:'Analítica',sub:'Visitas, clics a tienda e impresiones en Google',grupo:'Crecimiento'},
   {id:'visitantes',ico:'⊙',nombre:'Historial de visitantes',titulo:'Historial de visitantes',sub:'Quién llegó, por dónde pasó y a qué le dio clic, visitante por visitante',grupo:'Crecimiento'},
   {id:'plan',ico:'◎',nombre:'Planificador',titulo:'Planificador',sub:'Tareas de la semana, objetivos y avances, guardados en tu cuenta',grupo:'Crecimiento'},
-  {id:'redes',ico:'◉',nombre:'Redes sociales',titulo:'Redes sociales',sub:'Arma la publicación, guárdala y publícala en Facebook e Instagram',grupo:'Crecimiento'}
+  {id:'redes',ico:'◉',nombre:'Redes sociales',titulo:'Redes sociales',sub:'Arma la publicación, guárdala y publícala en Facebook e Instagram',grupo:'Crecimiento'},
+  {id:'avisos',ico:'✉',nombre:'Avisos de precio',titulo:'Avisos de precio',sub:'Quién dejó su correo, qué sigue y si ya se le avisó',grupo:'Crecimiento'}
 ];
 /* Nada pendiente por ahora: Redes sociales se construyó el 1-dic-2026. Se queda la
    maquinaria porque es la forma de anunciar un módulo a medias sin fingir que existe. */
@@ -813,6 +815,7 @@ function ir(id){
   if(id==='guias')pintarGuias();
   if(id==='analitica')pintarAnalitica();
   if(id==='visitantes')pintarVisitantes();
+  if(id==='avisos')pintarAvisos();
   if(PENDIENTES[id])pintarPendiente(id);
   window.scrollTo({top:0,behavior:'auto'});
 }
@@ -7037,6 +7040,75 @@ function hvDetalle(ix){
     (toppags.length?'<div class="hv-sec">Páginas más vistas</div><div class="hv-ints">'+toppags.map(function(pg){return '<span class="hv-int"><b>'+fmt(g.pags[pg])+'</b> '+esc(pg)+'</span>'}).join('')+'</div>':'')+
     (clicPags.length?'<div class="hv-sec">Clics a tienda</div><div class="hv-ints">'+clicPags.map(function(pg){return '<span class="hv-int" style="background:var(--amz-soft);color:var(--amz)">🛒 <b>'+fmt(g.clicPags[pg])+'</b> '+esc(pg)+'</span>'}).join('')+'</div><div class="sm" style="margin-top:5px">El producto exacto del clic no viaja en estos datos (solo la página); llegará con los parámetros de evento de BigQuery.</div>':'')+
     '<div class="hv-sec">Línea de tiempo · '+g.nVis+' sesion'+(g.nVis>1?'es':'')+'</div><div class="hv-tl">'+ses+'</div>';
+}
+
+/* ───────── avisos de precio ───────── */
+function pintarAvisos(){
+  var v=el('v-avisos');
+  var av=D.alertas||null;
+  if(!av||!av.conectado){
+    v.innerHTML='<div class="sec"><div class="card"><div class="hd"><h3>Los avisos de precio no están conectados</h3><span class="chip warn">sin conectar</span></div><div class="bd">'+
+      '<p style="margin:0 0 8px">'+esc((av&&av.nota)||'La corrida de precios no pudo hablar con la Edge Function de alertas, así que no hay datos de quién se suscribió.')+'</p>'+
+      '<p class="sm" style="margin:0">Hace falta el secret <code>ALERTAS_CRON_SECRET</code>, con el MISMO valor en el repo (Settings → Secrets → Actions) y en la Edge Function de Supabase. Después corre <code>precios-por-link.yml</code> y vuelve a publicar el Centro.</p>'+
+    '</div></div></div>';
+    return;
+  }
+  var P=Array.isArray(av.personas)?av.personas.slice():[];
+  // Activos primero, luego pendientes, luego bajas; dentro, quien sigue más arriba.
+  var ord={activo:0,pendiente:1,baja:2};
+  P.sort(function(a,b){return (ord[a.estado]-ord[b.estado])||((b.productos||0)-(a.productos||0))});
+
+  var h='<div class="sec"><div class="kpis">'+[
+    kpi({lab:'Correos activos',val:fmt(av.activos||0),fine:'confirmaron y reciben avisos',tono:'ok'}),
+    kpi({lab:'Sin confirmar',val:fmt(av.pendientes||0),fine:(av.pendientes||0)?'no reciben nada hasta dar clic · se borran a los 30 días':'todos confirmados',tono:(av.pendientes||0)?'warn':''}),
+    kpi({lab:'Bajas',val:fmt(av.bajas||0),fine:'se dieron de baja'}),
+    kpi({lab:'Productos seguidos',val:fmt(av.siguiendo||0),fine:(av.comprados||0)?fmt(av.comprados)+' marcados como comprados':'suma de todo lo que sigue la gente'}),
+    kpi({lab:'Avisos última corrida',val:fmt(av.avisos||0),fine:(av.personas!=null?'a '+fmt(av.personas)+' persona(s)':'')+' · '+esc(fecha(av.generado)),tono:(av.fallos||0)?'bad':'ok'})
+  ].join('')+'</div></div>';
+
+  // Cómo saber si "está funcionando": lo honesto, con sus límites.
+  h+='<div class="sec"><div class="card"><div class="hd"><h3>¿Está funcionando?</h3></div><div class="bd stack">'+
+    '<p style="margin:0">Aquí ves <b>quién</b> dejó su correo, <b>cuántos</b> productos sigue cada quien y si ya se le avisó de una bajada. Los correos van <b>enmascarados</b> (<code>a***@gmail.com</code>): esta página es un artifact público, y una lista de correos no puede quedar a tiro de cualquiera con el enlace.</p>'+
+    '<p style="margin:0" class="sm"><b>Correos completos para el newsletter:</b> corre en tu máquina <code>node scripts/alertas-personas.mjs</code>. Baja la tabla con correos reales a <code>alertas-export/</code> (ignorada por git, nunca se publica) y deja un CSV listo para importar.</p>'+
+    '<p style="margin:0" class="sm"><b>¿Ingresaron a la web?</b> No se puede saber por persona: GA4 no liga un clic a un correo concreto (eso solo saldría de BigQuery). En agregado sí: en <a href="#analitica">Analítica</a>, los correos de aviso llegan con <code>utm_campaign=bajada</code> y disparan el evento <code>aviso_abrir_producto</code>.</p>'+
+  '</div></div></div>';
+
+  // Reparto por categoría de lo que sigue la gente.
+  var cats=av.porCategoria||{};
+  var ck=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]});
+  if(ck.length){
+    h+='<div class="sec"><div class="card"><div class="hd"><h3>Qué siguen, por categoría</h3></div><div class="bd"><div style="display:flex;gap:6px;flex-wrap:wrap">'+
+      ck.map(function(k){return '<span class="chip ac"><b>'+fmt(cats[k])+'</b> '+esc(k)+'</span>'}).join('')+'</div></div></div></div>';
+  }
+
+  // La tabla por persona.
+  var chip={activo:'ok',pendiente:'warn',baja:'mute'};
+  var filas=P.length?P.map(function(x){
+    var est=x.estado||'?';
+    return '<tr>'+
+      '<td><span class="nm">'+esc(x.m||'—')+'</span>'+(x.origen?'<span class="sm">'+esc(x.origen)+'</span>':'')+'</td>'+
+      '<td><span class="chip '+(chip[est]||'mute')+'">'+esc(est)+'</span></td>'+
+      '<td class="tnum">'+fmt(x.productos||0)+'</td>'+
+      '<td class="tnum">'+fmt(x.notificados||0)+'</td>'+
+      '<td class="tnum">'+((x.bajadaHoy||0)?'<span class="chip ok">↓ '+fmt(x.bajadaHoy)+'</span>':'<span class="sm">—</span>')+'</td>'+
+      '<td class="sm">'+esc(fecha(x.creado))+'</td>'+
+      '<td class="sm">'+(x.ultimoEnvio?esc(fecha(x.ultimoEnvio))+' · '+fmt(x.envios||0):'nunca')+'</td>'+
+    '</tr>';
+  }).join(''):'<tr><td colspan="7"><div class="empty">Todavía nadie ha dejado su correo.</div></td></tr>';
+
+  h+='<div class="sec"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px"><h3 style="margin:0">Quién sigue qué <span class="sm">('+fmt(P.length)+')</span></h3>'+
+    (P.length?'<button class="btn sm" type="button" id="avCopiar">Copiar tabla para Excel</button>':'')+'</div>'+
+    '<div class="tbl-wrap"><table><thead><tr>'+
+      '<th>Correo (enmascarado)</th><th>Estado</th><th>Sigue</th><th>Avisados</th><th>Bajó hoy</th><th>Alta</th><th>Último aviso · total</th>'+
+    '</tr></thead><tbody>'+filas+'</tbody></table></div></div>';
+
+  v.innerHTML=h;
+  var bc=el('avCopiar');
+  if(bc)bc.addEventListener('click',function(){
+    var cab=['Correo','Estado','Sigue','Avisados','Bajo hoy','Alta','Ultimo aviso','Envios','Origen'].join('\t');
+    var cuerpo=P.map(function(x){return [x.m||'',x.estado||'',x.productos||0,x.notificados||0,x.bajadaHoy||0,fecha(x.creado),x.ultimoEnvio?fecha(x.ultimoEnvio):'',x.envios||0,x.origen||''].join('\t')}).join('\n');
+    copiar(cab+'\n'+cuerpo);
+  });
 }
 
 /* ───────── módulos por conectar ───────── */

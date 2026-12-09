@@ -14,6 +14,8 @@
  *   seguidos   { clave }                  → qué productos sigue alguien (sin correos)
  *   enviar     { clave, bajas[], aplicar }→ manda los avisos de bajada
  *   resumen    { clave }                  → cifras para el Centro (sin correos)
+ *   panel      { clave }                  → tabla por persona, CORREOS ENMASCARADOS (Centro)
+ *   suscriptores { clave }                → tabla por persona, CORREOS COMPLETOS (reporte local)
  *
  * Secretos que necesita (Supabase → Edge Functions → Secrets):
  *   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY   (los pone Supabase solo)
@@ -481,6 +483,80 @@ async function resumen() {
     },
   };
 }
+/* ── Quién sigue qué: el panel del Centro y el reporte local ───────────────
+   Dos acciones hermanas, las dos protegidas con la clave compartida:
+     panel         → correos ENMASCARADOS (a***@gmail.com). Lo llama
+                     `alertas-enviar.mjs` desde GitHub Actions, y lo que escribe
+                     va al reporte que se commitea y se publica con el Centro.
+     suscriptores  → correos COMPLETOS. SOLO lo llama el reporte local de Alan,
+                     en su máquina, para el CSV del newsletter.
+   El enmascarado ocurre AQUÍ, no en el script, para que el invariante se cumpla
+   solo: a GitHub Actions nunca le llega un correo de verdad. */
+
+function enmascarar(email: string) {
+  const e = String(email || '');
+  const i = e.lastIndexOf('@');
+  if (i < 1) return '***';
+  return e.slice(0, 1) + '***@' + e.slice(i + 1);
+}
+
+async function recolectarPersonas() {
+  const sus = await db('alertas_suscriptores?select=id,email,estado,origen,creado,confirmado,ultimo_envio,envios&order=creado.desc') as Record<string, unknown>[];
+  const prod = await db('alertas_productos?select=suscriptor_id,categoria,producto_id,nombre,url,precio_alta,estado,ultimo_aviso_precio,ultimo_aviso') as Record<string, unknown>[];
+  const porSus = new Map<string, Record<string, unknown>[]>();
+  for (const p of prod || []) {
+    const k = String(p.suscriptor_id);
+    if (!porSus.has(k)) porSus.set(k, []);
+    porSus.get(k)!.push(p);
+  }
+  return (sus || []).map((s) => {
+    const ps = porSus.get(String(s.id)) || [];
+    const activos = ps.filter((p) => p.estado === 'activo');
+    return {
+      email: String(s.email),
+      estado: String(s.estado),
+      origen: (s.origen as string) || null,
+      creado: (s.creado as string) || null,
+      confirmado: (s.confirmado as string) || null,
+      ultimoEnvio: (s.ultimo_envio as string) || null,
+      envios: typeof s.envios === 'number' ? s.envios : 0,
+      nProductos: activos.length,
+      nNotificados: activos.filter((p) => p.ultimo_aviso_precio != null).length,
+      productos: ps.map((p) => ({
+        categoria: p.categoria, id: p.producto_id, nombre: p.nombre || '', url: p.url || '',
+        precio: p.precio_alta == null ? null : Number(p.precio_alta),
+        estado: p.estado,
+        avisadoPrecio: p.ultimo_aviso_precio == null ? null : Number(p.ultimo_aviso_precio),
+        ultimoAviso: p.ultimo_aviso || null,
+      })),
+    };
+  });
+}
+
+/** Tabla por persona con el correo ENMASCARADO, para el Centro. Lleva las claves
+    "categoria|id" de lo que sigue (con su url) SOLO para que el script cuente
+    cuántos bajaron hoy; el script las descarta antes de escribir el reporte. */
+async function panel() {
+  const personas = await recolectarPersonas();
+  return {
+    ok: true,
+    personas: personas.map((p) => ({
+      m: enmascarar(p.email),
+      estado: p.estado, origen: p.origen,
+      creado: p.creado, confirmado: p.confirmado, ultimoEnvio: p.ultimoEnvio,
+      envios: p.envios, nProductos: p.nProductos, nNotificados: p.nNotificados,
+      activos: p.productos.filter((x) => x.estado === 'activo')
+        .map((x) => ({ c: x.categoria, id: x.id, u: x.url })),
+    })),
+  };
+}
+
+/** Correos COMPLETOS. Esto SOLO lo llama el reporte local, en la máquina de
+    Alan: nunca entra en nada que se commitee ni se publique. */
+async function suscriptores() {
+  return { ok: true, personas: await recolectarPersonas() };
+}
+
 /* ── Acciones ────────────────────────────────────────────────────────────── */
 
 /**
@@ -702,6 +778,8 @@ Deno.serve(async (req) => {
       case 'seguidos':  return claveOk(b.clave) ? json(await seguidos(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       case 'enviar':    return claveOk(b.clave) ? json(await enviar((b.bajas as Baja[]) || [], !b.aplicar), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       case 'resumen':   return claveOk(b.clave) ? json(await resumen(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
+      case 'panel':     return claveOk(b.clave) ? json(await panel(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
+      case 'suscriptores': return claveOk(b.clave) ? json(await suscriptores(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       default:          return json({ ok: false, error: 'accion' }, 400, origen);
     }
   } catch (e) {
