@@ -1,9 +1,9 @@
 {
- "generado": "2026-12-08T05:13:31.920Z",
+ "generado": "2026-12-09T02:50:53.276Z",
  "categorias": {
   "proteina": {
    "titulo": "Proteína",
-   "actualizado": "2026-12-08T05:13:26.495Z",
+   "actualizado": "2026-12-09T02:50:43.494Z",
    "productos": [
     {
      "id": "MLM44664907",
@@ -49728,7 +49728,7 @@
   },
   "celulares_iphone": {
    "titulo": "iPhone",
-   "actualizado": "2026-12-08T05:13:31.920Z",
+   "actualizado": "2026-12-09T02:50:53.276Z",
    "productos": [
     {
      "id": "MLM66131408",
@@ -87748,11 +87748,11 @@
     "terminos": 15,
     "porTermino": [],
     "crudos": 20,
-    "relevantes": 2,
+    "relevantes": 1,
     "descartes": {
      "inactivo": 0,
      "dominio": 0,
-     "clase": 18
+     "clase": 19
     },
     "ejemplosDescarte": [
      {
@@ -87781,14 +87781,14 @@
       "nombre": "Celular Samsung Galaxy S26 Ultra Violeta 512GB"
      },
      {
-      "id": "MLM62784937",
-      "motivo": "clase \"W555  W-555\"",
-      "nombre": "Smartphone Robusto W555 64GB / 4GB RAM- Dual SIM+NFC"
-     },
-     {
       "id": "MLM54068750",
       "motivo": "clase \"Xiaomi Pocophone POCO C85\"",
       "nombre": "Celular Xiaomi POCO C85 8GB RAM 256GB ROM Dual SIM 6000mAh"
+     },
+     {
+      "id": "MLM62784937",
+      "motivo": "clase \"W555  W-555\"",
+      "nombre": "Smartphone Robusto W555 64GB / 4GB RAM- Dual SIM+NFC"
      },
      {
       "id": "MLM74892982",
@@ -87796,24 +87796,17 @@
       "nombre": "HONOR CHOICE T10 / 8GB RAM (4+4) + 64GB / Batería de 5000mAh / Dual SIM 4G / Plateado"
      }
     ],
-    "duplicados": 2,
+    "duplicados": 1,
     "duplicadosDetalle": [
      {
       "id": "MLM1077855485",
       "nombre": "Apple iPhone 18 Pro Max (256 GB) - Color plata (sólo eSIM) - Distribuidor Autorizado",
       "motivo": "mlId",
       "base": "apple-iphone-18-pro-max-2tb-esim-ml-1"
-     },
-     {
-      "id": "MLM1054107038",
-      "nombre": "Apple iPhone 17 (256 GB) - Blanco - Sólo eSIM - Distribuidor Autorizado",
-      "motivo": "modelo+capacidad",
-      "base": "iphone-17 256 GB"
      }
     ],
     "duplicadosPorMotivo": {
-     "mlId": 1,
-     "modelo+capacidad": 1
+     "mlId": 1
     },
     "conFamilia": 0,
     "sinFamilia": 0,
@@ -87834,7 +87827,7 @@
   },
   "laptops": {
    "titulo": "Laptops",
-   "actualizado": "2026-12-08T05:13:23.146Z",
+   "actualizado": "2026-12-09T02:50:37.369Z",
    "productos": [
     {
      "id": "MLM80132048",
@@ -107657,7 +107650,7 @@
      "clase": 0
     },
     "ejemplosDescarte": [],
-    "duplicados": 14,
+    "duplicados": 13,
     "duplicadosDetalle": [
      {
       "id": "MLM58343227",
@@ -107678,16 +107671,16 @@
       "base": 87
      },
      {
-      "id": "MLM64969830",
-      "nombre": "Laptop Hp 255 G10 15.6 Fhd Amd Ryzen 3 7335u | 8gb Ddr5 | Ssd 512gb Nvme | Radeon 660m | Windows 11 Home | Wi-fi 6 | Teclado Retroiluminado En Español.",
-      "motivo": "mlId",
-      "base": 88
-     },
-     {
       "id": "MLM80736381",
       "nombre": "Laptop HP N150 4GB RAM 128GB UFS 14” 14-ep2112wm Azul",
       "motivo": "mlId",
       "base": 102
+     },
+     {
+      "id": "MLM64969830",
+      "nombre": "Laptop Hp 255 G10 15.6 Fhd Amd Ryzen 3 7335u | 8gb Ddr5 | Ssd 512gb Nvme | Radeon 660m | Windows 11 Home | Wi-fi 6 | Teclado Retroiluminado En Español.",
+      "motivo": "mlId",
+      "base": 88
      },
      {
       "id": "MLM69013800",
@@ -107708,16 +107701,16 @@
       "base": 69
      },
      {
-      "id": "MLM67134843",
-      "nombre": "Laptop Asus Vivobook 15 Ci5 120 16GB 512GB SSD+ Mochila y Mouse",
-      "motivo": "mlId",
-      "base": "ml_MLM67134843"
-     },
-     {
       "id": "MLM71570920",
       "nombre": "Notebook Lenovo Ideapad Slim 3i 15,6 Fhd 256gb / 16gb Ram Core I5-1355u - Gray",
       "motivo": "mlId",
       "base": 105
+     },
+     {
+      "id": "MLM67134843",
+      "nombre": "Laptop Asus Vivobook 15 Ci5 120 16GB 512GB SSD+ Mochila y Mouse",
+      "motivo": "mlId",
+      "base": "ml_MLM67134843"
      },
      {
       "id": "MLM50283172",
@@ -107732,12 +107725,6 @@
       "base": 91
      },
      {
-      "id": "MLM65697857",
-      "nombre": "Laptop HP 15-fc0287la AMD Ryzen 7 8GB RAM 512GB SSD 15.6\" FHD",
-      "motivo": "mlId",
-      "base": 96
-     },
-     {
       "id": "MLM52065813",
       "nombre": "Laptop Hyjoy 15.6 Intel Celeron N5095 16+512g 1920*1080p Windows 11 Notebook Gris",
       "motivo": "mlId",
@@ -107745,26 +107732,26 @@
      }
     ],
     "duplicadosPorMotivo": {
-     "mlId": 14
+     "mlId": 13
     },
     "posiblesDuplicados": 1,
-    "nuevos": 3,
+    "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM1652",
       "productos": 19
      }
     ],
-    "delRanking": 4,
-    "guardados": 4,
-    "candidatos": 5,
-    "yaEnBandeja": 1,
+    "delRanking": 0,
+    "guardados": 0,
+    "candidatos": 6,
+    "yaEnBandeja": 6,
     "errores": 0
    }
   },
   "freidoras": {
    "titulo": "Freidoras de aire",
-   "actualizado": "2026-12-08T05:13:23.518Z",
+   "actualizado": "2026-12-09T02:50:37.967Z",
    "productos": [
     {
      "id": "MLM42092742",
@@ -121013,7 +121000,7 @@
      "clase": 0
     },
     "ejemplosDescarte": [],
-    "duplicados": 15,
+    "duplicados": 16,
     "duplicadosDetalle": [
      {
       "id": "MLM45051966",
@@ -121023,7 +121010,7 @@
      },
      {
       "id": "MLM42092742",
-      "nombre": "Freidora De Aire Digital 6lt Oster 10 Programas Ckstaf60wddf Color Negro",
+      "nombre": "Freidora De Aire Oster 6L Ckstaf60wddf-052 Negro",
       "motivo": "mlId",
       "base": 61
      },
@@ -121065,7 +121052,7 @@
      },
      {
       "id": "MLM74339345",
-      "nombre": "7.5l Freidora Aire Digital 2000w 7 Programas Multifuncional Táctil Air Fryer Coriumae Con Horno Interna Ventana Luz Antiadherente Automáticos Recubrimiento 360° Controles Tiempoy 80-220°C Temperatura",
+      "nombre": "7.5l Freidora Aire Digital 2000w 7 Programas Multifuncional Táctil Air Fryer Coriumae Con Horno Interna Ventana Luz Antiadherente Automáticos Recubrimiento 360° Controles Tiempoy 80-200°C Temperatura",
       "motivo": "mlId",
       "base": 8
      },
@@ -121074,6 +121061,12 @@
       "nombre": "Horno Freidora De Aire 12l Multifuncional Hukën Masterchef Negro",
       "motivo": "mlId",
       "base": 14
+     },
+     {
+      "id": "MLM44143734",
+      "nombre": "Freidora de Aire Lagom MD339D-PRO Digital de 8 L, Negra",
+      "motivo": "mlId",
+      "base": 72
      },
      {
       "id": "MLM77374176",
@@ -121088,16 +121081,16 @@
       "base": "ml_MLM60403327"
      },
      {
-      "id": "MLM44143734",
-      "nombre": "Freidora de Aire Lagom MD339D-PRO Digital de 8 L, Negra",
-      "motivo": "mlId",
-      "base": 72
-     },
-     {
       "id": "MLM22374539",
       "nombre": "Freidora de Aire Ninja XL 5.5 Qt 7 Funciones Air Fry, Hornear, Rostizar y Deshidratar 75% Menos Grasa Alitas y Papas Crujientes Max Crisp 450°F Antiadherente AF161",
       "motivo": "mlId",
       "base": 2
+     },
+     {
+      "id": "MLM61443962",
+      "nombre": "WELIKERA Freidora de Aire 8L Negra Control Táctil 15 Accesorios 60-220°C electrodomesticos horno 3 en 1,air fryer Negro freidora horno",
+      "motivo": "mlId",
+      "base": 12
      },
      {
       "id": "MLM56570065",
@@ -121107,26 +121100,26 @@
      }
     ],
     "duplicadosPorMotivo": {
-     "mlId": 15
+     "mlId": 16
     },
     "posiblesDuplicados": 1,
-    "nuevos": 1,
+    "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM456045",
       "productos": 18
      }
     ],
-    "delRanking": 2,
-    "guardados": 2,
-    "candidatos": 3,
-    "yaEnBandeja": 1,
+    "delRanking": 0,
+    "guardados": 0,
+    "candidatos": 2,
+    "yaEnBandeja": 2,
     "errores": 0
    }
   },
   "microondas": {
    "titulo": "Microondas",
-   "actualizado": "2026-12-08T05:13:23.856Z",
+   "actualizado": "2026-12-09T02:50:38.705Z",
    "productos": [
     {
      "id": "MLM64956766",
@@ -134496,6 +134489,134 @@
      "precioML": 1370,
      "idBase": 47,
      "publicadoEn": "2026-12-03T00:31:46.372Z"
+    },
+    {
+     "id": "MLM18502711",
+     "catalogId": "MLM18502711",
+     "categoria": "microondas",
+     "estado": "new_unpublished",
+     "nombre": "Horno de Microondas Midea Gourmet 0.7 Pies Cúbicos (20L) Silver Mirror",
+     "marca": "Midea",
+     "modelo": "MMDR07S2MG",
+     "dominio": "MLM-MICROWAVES",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_841353-MLA113155669145_062026-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_841353-MLA113155669145_062026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_883145-MLA113155960715_062026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_723690-MLA113156431035_062026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_778851-MLA113156252893_062026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_788966-MLA112021148954_062026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_921606-MLA113156491089_062026-F.jpg"
+     ],
+     "descripcion": "Descubre el Horno De Microondas Midea 0.7 P3 Silver Puerta Espejo, una combinación perfecta de estilo y funcionalidad. Con un diseño moderno y elegante en color Silver, este microondas no solo embellece tu cocina, sino que también ofrece una capacidad de 20 litros, ideal para cualquier hogar. Equipado con 10 niveles de potencia y 6 programas predeterminados, optimiza tu tiempo de cocción y descongelamiento, incluyendo opciones automáticas por peso y tiempo. Su potente motor de 1050 W garantiza resultados rápidos y eficientes. Además, cuenta con un práctico bloqueo de seguridad para niños, un display digital y luz interior, asegurando comodidad y seguridad en su uso. Con un plato giratorio y un diseño de mesa, este microondas es la elección perfecta para quienes buscan calidad y estilo en su cocina.",
+     "caracteristicas": [
+      "Display digital.",
+      "Dimensiones: 25cm de ancho, 32cm de alto, 44cm de profundidad.",
+      "Cuenta con bloqueo de seguridad.",
+      "Incluye accesorios.",
+      "Con descongelado automático por peso.",
+      "Con puerta espejada.",
+      "Contiene luz interior.",
+      "Encuentra en sus 6 programas la función indicada para tus comidas.",
+      "Potencia de 1.05 kW."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Blanco",
+       "id": "MLM18502712"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Negro/Blanco",
+       "id": "MLM18502713"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Silver",
+       "id": "MLM18502711"
+      },
+      {
+       "picker": "Voltaje",
+       "etiqueta": "127V",
+       "id": "MLM18502711"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM18502711",
+     "actualizadoML": "2026-10-02T00:39:18Z",
+     "especs": {
+      "capacidad": 20,
+      "potencia": 1050,
+      "nivelPotencia": 10,
+      "voltaje": "127V",
+      "color": "silver",
+      "modelo": "MMDR07S2MG",
+      "programas": 6,
+      "peso": 10.5,
+      "acabado": "espejo",
+      "dimensiones": {
+       "ancho": 25,
+       "alto": 32,
+       "profundidad": 44
+      },
+      "funciones": [
+       "descongelar-peso",
+       "descongelar-tiempo",
+       "descongelar-rapido",
+       "seguridad-ninos"
+      ]
+     },
+     "_mlAtributos": {
+      "Marca": "Midea",
+      "Modelo": "MMDR07S2MG",
+      "Tipo de alimentación": "Corriente doméstica",
+      "Color": "Silver",
+      "Voltaje": "127V",
+      "Con puerta espejada": "Sí",
+      "Modelo detallado": "MMDR07S2MG",
+      "Capacidad en volumen": "20 L",
+      "Con grill": "No",
+      "Potencia": "1.05 kW",
+      "Tipos de montaje del microondas": "De mesa",
+      "Color principal": "Plateado",
+      "Orígen del dato del paquete de fábrica": "CERTIFIED_MEASUREMENT",
+      "Eficiencia energética": "A",
+      "Con impacto positivo": "Sí",
+      "Con función limpieza fácil": "No",
+      "Es industrial": "No",
+      "Con temporizador": "Sí",
+      "Con display digital": "Sí",
+      "Con luz interior": "Sí",
+      "Con plato giratorio": "Sí",
+      "Niveles de potencia": "10",
+      "Cantidad de programas": "6",
+      "Con traba de seguridad para niños": "Sí",
+      "Con descongelamiento automático por peso": "Sí",
+      "Con descongelamiento rápido": "Sí",
+      "Con descongelamiento por tiempo": "Sí",
+      "Frecuencia eléctrica": "60 Hz",
+      "Con Wi-Fi": "No",
+      "Accesorios incluidos": "1 plato",
+      "Ancho": "25 cm",
+      "Altura": "32 cm",
+      "Profundidad": "44 cm",
+      "Peso": "10.5 kg",
+      "MPN": "MMDR07S2MG"
+     },
+     "obligatoriasFaltantes": [],
+     "recomendadasFaltantes": [
+      "panel"
+     ],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM1577",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:38.704Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
     }
    ],
    "ultimaBusqueda": {
@@ -134509,7 +134630,7 @@
      "clase": 0
     },
     "ejemplosDescarte": [],
-    "duplicados": 18,
+    "duplicados": 17,
     "duplicadosDetalle": [
      {
       "id": "MLM18439163",
@@ -134524,10 +134645,10 @@
       "base": 20
      },
      {
-      "id": "MLM34115701",
-      "nombre": "Horno De Microondas Midea 0.7 Pies Cúbicos 20l Negro Espejo",
+      "id": "MLM18553094",
+      "nombre": "Horno de Microondas Doméstico Midea Mmdf07s2mg 0.7 Pies 20 Litros Acabado Espejo",
       "motivo": "mlId",
-      "base": 45
+      "base": 4
      },
      {
       "id": "MLM64185096",
@@ -134560,16 +134681,16 @@
       "base": 26
      },
      {
-      "id": "MLM47339021",
-      "nombre": "Hisense 1.4 C.F. Capacidad, Tecnología Inverter, 26menús mexicanos preestablecidos, Revestimiento Cerámico, ECO y Mute Cocina Inteligente, 10 Niveles De Potencia, Espejo Negro, HMMS3411BMV",
-      "motivo": "mlId",
-      "base": 28
-     },
-     {
       "id": "MLM8737302",
       "nombre": "Horno de Microondas Mabe HMM111BS Espejo 1.1 ft³ 30L Electrico Cocina Plato Estante",
       "motivo": "mlId",
       "base": 25
+     },
+     {
+      "id": "MLM47339021",
+      "nombre": "Hisense 1.4 C.F. Capacidad, Tecnología Inverter, 26menús mexicanos preestablecidos, Revestimiento Cerámico, ECO y Mute Cocina Inteligente, 10 Niveles De Potencia, Espejo Negro, HMMS3411BMV",
+      "motivo": "mlId",
+      "base": 28
      },
      {
       "id": "MLM18635382",
@@ -134578,16 +134699,16 @@
       "base": 27
      },
      {
-      "id": "MLM46684936",
-      "nombre": "Horno De Microondas Midea 0.7 Pies Tastexpress Blanco",
-      "motivo": "mlId",
-      "base": 8
-     },
-     {
       "id": "MLM65357421",
       "nombre": "Horno Microondas Mabe 0.7 Cuft 19.8 L 110v Color Negro Hmm07bbw 110",
       "motivo": "mlId",
       "base": 14
+     },
+     {
+      "id": "MLM46684936",
+      "nombre": "Horno De Microondas Midea 0.7 Pies Tastexpress Blanco",
+      "motivo": "mlId",
+      "base": 8
      },
      {
       "id": "MLM34115699",
@@ -134608,12 +134729,6 @@
       "base": 6
      },
      {
-      "id": "MLM18502713",
-      "nombre": "Horno De Microondas Midea 0.7 Pies Cúbicos Mmdr07s2bw Blanco",
-      "motivo": "mlId",
-      "base": 30
-     },
-     {
       "id": "MLM45538878",
       "nombre": "Microondas Shtark Sht25l 25l 900w Plateado Espejo",
       "motivo": "mlId",
@@ -134621,26 +134736,26 @@
      }
     ],
     "duplicadosPorMotivo": {
-     "mlId": 18
+     "mlId": 17
     },
     "posiblesDuplicados": 0,
-    "nuevos": 0,
+    "nuevos": 1,
     "rankings": [
      {
       "categoria": "MLM1577",
       "productos": 18
      }
     ],
-    "delRanking": 0,
-    "guardados": 0,
-    "candidatos": 0,
+    "delRanking": 1,
+    "guardados": 1,
+    "candidatos": 1,
     "yaEnBandeja": 0,
     "errores": 0
    }
   },
   "cafeteras": {
    "titulo": "Cafeteras",
-   "actualizado": "2026-12-08T05:13:24.235Z",
+   "actualizado": "2026-12-09T02:50:39.363Z",
    "productos": [
     {
      "id": "MLM19457496",
@@ -148625,16 +148740,16 @@
       "base": 2
      },
      {
-      "id": "MLM34285747",
-      "nombre": "Oster Cafetera Programable, Pantalla Táctil, Jarra de Vidrio, de 12 Tazas, Negro y Acero Inoxidable",
-      "motivo": "mlId",
-      "base": "cafetera-mlm34285747-11"
-     },
-     {
       "id": "MLM55285653",
       "nombre": "Cafetera Eléctrica Jarra Cristal 650ml Filtro Permanente Negro",
       "motivo": "mlId",
       "base": "cafetera-mlm55285653-9"
+     },
+     {
+      "id": "MLM34285747",
+      "nombre": "Oster Cafetera Programable, Pantalla Táctil, Jarra de Vidrio, de 12 Tazas, Negro y Acero Inoxidable",
+      "motivo": "mlId",
+      "base": "cafetera-mlm34285747-11"
      },
      {
       "id": "MLM63547505",
@@ -148713,23 +148828,23 @@
      "mlId": 19
     },
     "posiblesDuplicados": 0,
-    "nuevos": 1,
+    "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM31573",
       "productos": 20
      }
     ],
-    "delRanking": 1,
-    "guardados": 1,
+    "delRanking": 0,
+    "guardados": 0,
     "candidatos": 1,
-    "yaEnBandeja": 0,
+    "yaEnBandeja": 1,
     "errores": 0
    }
   },
   "refrigeradores": {
    "titulo": "Refrigeradores",
-   "actualizado": "2026-12-08T05:13:25.410Z",
+   "actualizado": "2026-12-09T02:50:41.591Z",
    "productos": [
     {
      "id": "MLM75386842",
@@ -163263,6 +163378,319 @@
      "linkML": null,
      "linkAmz": null,
      "precioML": null
+    },
+    {
+     "id": "MLM53697656",
+     "catalogId": "MLM53697656",
+     "categoria": "refrigeradores",
+     "estado": "new_unpublished",
+     "nombre": "Frigobar Refrigerador Con Freezer Cuory 86l 2 Puertas 3 Pies Color Plateado",
+     "marca": "Cozy Home",
+     "modelo": "CUO-BCD",
+     "dominio": "MLM-REFRIGERATORS",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_936868-MLA89415695170_082025-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_936868-MLA89415695170_082025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_601112-MLA110951777076_052026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_932687-MLA110951485082_052026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_749243-MLA110951544798_052026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_797080-MLA111921484077_052026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_744642-MLA110951806810_052026-F.jpg"
+     ],
+     "descripcion": "El Frigobar Cuory con congelador y dos puertas es una excelente opción para espacios reducidos o como complemento a tu cocina principal. Con 86 litros de capacidad, ofrece suficiente espacio para mantener tus alimentos y bebidas frescos y congelados. Su diseño de dos puertas facilita el acceso y la organización de tus productos. Además, al ser compacto, es ideal para oficinas, dormitorios o áreas de entretenimiento.\n\nEspecificaciones eléctricas:\n\nVoltaje: 110V\n\nFrecuencia: 60 Hz\n\nCorriente: 0.86A\n\nRefrigerante:\n\nR-600a: Este es un refrigerante natural que tiene un bajo potencial de agotamiento del ozono y un bajo potencial de calentamiento global.\n\nPotencia nominal de lámpara:\n\n1 W: Indica que la lámpara del frigobar tiene una potencia nominal de 1 vatio.\n\nGas de soplado aislamiento:\n\nC5H10: Hidrocarburo utilizado comúnmente como agente expansor en la fabricación de espumas aislantes.\n\nMasa total refrigerante: 21g.\n\nAgente espumante: Ciclopentano.",
+     "caracteristicas": [
+      "Capacidad total de 86 litros que permite almacenar los alimentos de una persona en espacios reducidos.",
+      "Configuración con 2 puertas que separa el freezer superior del compartimento refrigerado para optimizar el acceso.",
+      "Diseño compacto con 42 cm de profundidad que facilita la instalación en oficinas dormitorios o áreas de descanso.",
+      "Sistema de deshielo manual que permite controlar la acumulación de escarcha en el compartimento freezer superior.",
+      "Uso de refrigerante R-600a con una masa de 21 gramos que gestiona el enfriamiento con bajo impacto ambiental.",
+      "Integración de lámpara con potencia nominal de 1 vatio que permite visualizar el contenido interno con bajo consumo."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Negro",
+       "id": "MLM53708677"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Negro Cuory",
+       "id": "MLM53694136"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Plata",
+       "id": "MLM53708925"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Plateado",
+       "id": "MLM53697656"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Plateado Cuory",
+       "id": "MLM53709487"
+      },
+      {
+       "picker": "Voltaje",
+       "etiqueta": "127/220V",
+       "id": "MLM83293150"
+      },
+      {
+       "picker": "Voltaje",
+       "etiqueta": "127V",
+       "id": "MLM53697656"
+      },
+      {
+       "picker": "Voltaje",
+       "etiqueta": "220V",
+       "id": "MLM83293148"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM53697656",
+     "actualizadoML": "2026-10-19T21:38:44Z",
+     "especs": {
+      "capacidadTotal": "86 L",
+      "capacidadL": 86,
+      "puertas": 2,
+      "conFreezer": true,
+      "dispensadorHielo": false,
+      "dimensiones": "40 × 42 × 86 cm"
+     },
+     "_mlAtributos": {
+      "Marca": "Cozy Home",
+      "Modelo": "CUO-BCD",
+      "Color": "Plateado",
+      "Voltaje": "127V",
+      "Color principal": "Plateado",
+      "Con freezer": "Sí",
+      "Es minibar": "Sí",
+      "Con Wi-Fi": "No",
+      "Ubicación del freezer": "Superior",
+      "Tipo de deshielo": "Manual",
+      "Cantidad de puertas": "2",
+      "Capacidad total": "86 L",
+      "Ancho": "40 cm",
+      "Profundidad": "42 cm",
+      "Altura": "86 cm",
+      "Peso": "15 kg",
+      "Con puertas reversibles": "No",
+      "Con porta botellas": "Sí",
+      "Con porta latas": "Sí",
+      "Con porta huevos": "Sí",
+      "Con luz interior": "No",
+      "Con dispensador de agua": "No",
+      "Con dispensador de hielo": "No",
+      "Orígen del dato del paquete de fábrica": "CERTIFIED_MEASUREMENT"
+     },
+     "obligatoriasFaltantes": [],
+     "recomendadasFaltantes": [],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM158119",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:41.590Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
+    },
+    {
+     "id": "MLM25637357",
+     "catalogId": "MLM25637357",
+     "categoria": "refrigeradores",
+     "estado": "new_unpublished",
+     "nombre": "Refrigerador Frigobar Midea Mrd190ccndxw Silver 190l 115 Color Gris",
+     "marca": "Midea",
+     "modelo": "MRD190CCDLSW",
+     "dominio": "MLM-REFRIGERATORS",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_897164-MLA99496631280_112025-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_897164-MLA99496631280_112025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_976808-MLU74332195820_022024-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_758518-MLA91654201788_092025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_922672-MLA92054317917_092025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_749064-MLA91654398040_092025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_887734-MLA112731921290_062026-F.jpg"
+     ],
+     "descripcion": "Disfruta de tus alimentos frescos y almacénalos de manera práctica y cómoda en el refrigerador Midea, el protagonista de la cocina.\n\nComodidad para tu hogar\nEl sistema Semiautomático es una evolución de los modelos de deshielo manual y ofrece una opción intermediaria de precios y recursos. La gran diferencia con relación a estos otros es que el consumidor no necesita desenchufar el equipo para descongelarlo, por lo que el deshielo del equipo se realiza mientras sigue en funcionamiento.\n\nFrescura en tus alimentos\nCada vez que abres la puerta se cuela aire caliente; por eso, al tener control de temperatura podrás regular los grados para que tus productos se mantengan siempre frescos. \n\nEficiencia energética y utilidad\nGracias a su eficiencia energética A, vas a ahorrar en la economía de tu hogar y aprovechar al máximo su rendimiento, ya que cuenta con un 45% de ahorro de consumo. Además, con su dispensador de agua podrás refrescarte rápidamente sin tener que abrirla. \n\nPracticidad interior\nLa disposición de 3 estantes te proporcionará un gran ahorro de espacio y fácil localización de tus productos. Gracias a su resistente material no tendrás que preocuparte por el peso que deposites en ellos y organizarás a tu gusto cada rincón para optimizar su uso.",
+     "caracteristicas": [
+      "Capacidad total de 190 L para un amplio almacenamiento de alimentos.",
+      "Eficiencia energética A que ahorra hasta un 45% en consumo.",
+      "Tres estantes de cristal templado para una organización óptima.",
+      "Control de temperatura para mantener la frescura de los productos.",
+      "Dispensador de agua para un acceso rápido y conveniente.",
+      "Sistema de deshielo semiautomático que facilita el mantenimiento."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Gris",
+       "id": "MLM25637357"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Jazz black",
+       "id": "MLM19119707"
+      },
+      {
+       "picker": "Voltaje",
+       "etiqueta": "127V",
+       "id": "MLM25637357"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM25637357",
+     "actualizadoML": "2026-07-21T19:55:09Z",
+     "especs": {
+      "capacidadTotal": "190 L",
+      "capacidadL": 190,
+      "puertas": 1,
+      "conFreezer": false,
+      "dimensiones": "52 × 54 × 126.5 cm"
+     },
+     "_mlAtributos": {
+      "Marca": "Midea",
+      "Modelo": "MRD190CCDLSW",
+      "Con tecnología inverter": "No",
+      "Color": "Gris",
+      "Voltaje": "127V",
+      "Color principal": "Plateado",
+      "Con freezer": "No",
+      "Es minibar": "No",
+      "Con Wi-Fi": "No",
+      "Ubicación del freezer": "Side by side",
+      "Tipo de deshielo": "Semiautomático",
+      "Eficiencia energética Argentina": "A",
+      "Eficiencia energética Brasil": "A",
+      "Eficiencia energética Colombia": "A",
+      "Eficiencia energética Chile": "A",
+      "Eficiencia energética Uruguay": "A",
+      "Eficiencia energética Ecuador": "A",
+      "Eficiencia energética Perú": "A",
+      "Cantidad de puertas": "1",
+      "Capacidad total": "190 L",
+      "Ancho": "52 cm",
+      "Profundidad": "54 cm",
+      "Altura": "1.265 m",
+      "Peso": "31 kg",
+      "Con control de temperatura del refrigerador": "Sí",
+      "Con control de temperatura del freezer": "Sí",
+      "Con porta botellas": "Sí",
+      "Con porta latas": "Sí",
+      "Con porta huevos": "Sí",
+      "Con dispensador de agua": "Sí",
+      "Cantidad de estantes del refrigerador": "3",
+      "Tipo de panel de control": "Manual",
+      "Material de los estantes del refrigerador": "Cristal templado",
+      "Con sistema multi air flow": "Sí",
+      "Con cajón multiuso": "Sí",
+      "Con cajón de vegetales": "Sí",
+      "Con congelador": "Sí",
+      "Con impacto positivo": "Sí"
+     },
+     "obligatoriasFaltantes": [],
+     "recomendadasFaltantes": [
+      "dispensadorHielo"
+     ],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM158119",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:41.590Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
+    },
+    {
+     "id": "MLM49021025",
+     "catalogId": "MLM49021025",
+     "categoria": "refrigeradores",
+     "estado": "new_unpublished",
+     "nombre": "Refrigerador con freezer Whirlpool Top Mount WT02409D color plateado con capacidad de 247L",
+     "marca": "Whirlpool",
+     "modelo": "WT02409D",
+     "dominio": "MLM-REFRIGERATORS",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_720187-MLA99995908445_112025-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_720187-MLA99995908445_112025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_887813-MLA89570558881_082025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_999448-MLA89206108660_082025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_968851-MLA89570489711_082025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_626614-MLA89570835909_082025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_705184-MLA89570224455_082025-F.jpg"
+     ],
+     "descripcion": "Descubre el Refrigerador Xpert Inverter Top Mount 9 WT02409D, la combinación perfecta de eficiencia y funcionalidad. Diseñado por Whirlpool, este refrigerador cuenta con tecnología Xpert Inverter que no solo reduce el consumo energético, sino que también minimiza el ruido en un 15%, creando un ambiente más tranquilo en tu cocina. Su capacidad total de 247 L te permite organizar los alimentos de manera óptima gracias a los compartimentos especiales Xpert Spaces y Xpert Flex. Este modelo, con un elegante diseño de dos puertas y un freezer superior, incluye un control de temperatura tanto para el refrigerador como para el freezer, garantizando la frescura de tus alimentos. Además, su luz interior facilita la visualización, convirtiendo tus tareas diarias en una experiencia práctica y eficiente. Ideal para familias y amantes de la cocina, este refrigerador es una elección inteligente para tu hogar.",
+     "caracteristicas": [
+      "Freezer superior con control de temperatura.",
+      "Dimensiones: 55 cm de ancho, 1.67 m de alto y 60 cm de profundidad.",
+      "Posee puerta reversible."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Plateado",
+       "id": "MLM49021025"
+      },
+      {
+       "picker": "Voltaje",
+       "etiqueta": "127V",
+       "id": "MLM49021025"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM49021025",
+     "actualizadoML": "2025-11-19T06:57:16Z",
+     "especs": {
+      "capacidadTotal": "247 L",
+      "capacidadL": 247,
+      "puertas": 2,
+      "conFreezer": true,
+      "dispensadorHielo": false,
+      "dimensiones": "55 × 60 × 167 cm"
+     },
+     "_mlAtributos": {
+      "Marca": "Whirlpool",
+      "Línea": "Top Mount",
+      "Modelo": "WT02409D",
+      "Color": "Plateado",
+      "Voltaje": "127V",
+      "Con freezer": "Sí",
+      "Es minibar": "No",
+      "Con Wi-Fi": "No",
+      "Ubicación del freezer": "Superior",
+      "Tipo de deshielo": "Semiautomático",
+      "Cantidad de puertas": "2",
+      "Capacidad total": "247 L",
+      "Ancho": "55 cm",
+      "Profundidad": "60 cm",
+      "Altura": "1.67 m",
+      "Peso": "50 kg",
+      "Con puertas reversibles": "Sí",
+      "Con control de temperatura del refrigerador": "Sí",
+      "Con control de temperatura del freezer": "Sí",
+      "Con porta botellas": "No",
+      "Con porta latas": "No",
+      "Con porta huevos": "No",
+      "Con luz interior": "Sí",
+      "Con dispensador de agua": "No",
+      "Con dispensador de hielo": "No",
+      "Con cajón de vegetales": "Sí"
+     },
+     "obligatoriasFaltantes": [],
+     "recomendadasFaltantes": [],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM158119",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:41.590Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
     }
    ],
    "ultimaBusqueda": {
@@ -163276,7 +163704,7 @@
      "clase": 0
     },
     "ejemplosDescarte": [],
-    "duplicados": 16,
+    "duplicados": 13,
     "duplicadosDetalle": [
      {
       "id": "MLM19914963",
@@ -163297,6 +163725,12 @@
       "base": 32
      },
      {
+      "id": "MLM80185494",
+      "nombre": "Refrigerador Automático 300l Dark Silver Mabe Rma300fxmrq1 Dark Silver",
+      "motivo": "mlId",
+      "base": 71
+     },
+     {
       "id": "MLM44119008",
       "nombre": "Frigobar Hisense Rt31d6agx1 3 Pies Plata capacidad de 87 Litros Refrigerador con freezer",
       "motivo": "mlId",
@@ -163307,12 +163741,6 @@
       "nombre": "Refrigerador Top Mount Midea Low Frost 8 Pies Cúbicos Acero Inox",
       "motivo": "mlId",
       "base": 45
-     },
-     {
-      "id": "MLM80185494",
-      "nombre": "Refrigerador Automático 300l Dark Silver Mabe Rma300fxmrq1 Dark Silver",
-      "motivo": "mlId",
-      "base": 71
      },
      {
       "id": "MLM29339968",
@@ -163339,63 +163767,45 @@
       "base": 37
      },
      {
-      "id": "MLM75630592",
-      "nombre": "Refrigerador Frigobar 85 L 3 Pies Voltio con Dos Puertas, Congelador, Termostato y Estante para Botellas Color Negro",
-      "motivo": "mlId",
-      "base": 36
-     },
-     {
-      "id": "MLM19119707",
-      "nombre": "Refrigerador Midea Single Door 7 Pies/190 L Jazz Black",
-      "motivo": "mlId",
-      "base": 20
-     },
-     {
-      "id": "MLM10003745",
-      "nombre": "Refrigerador Hisense RR63D6WGX color plata con capacidad de 173L",
-      "motivo": "mlId",
-      "base": 23
-     },
-     {
       "id": "MLM72140683",
       "nombre": "Mini Frigobar Portátil Nevera Refrigerador 6 litros/8 latas Con Luz Led, Refrigeradors para Bebidas,Maquillaje y Cuidado de la piel, Negro",
       "motivo": "mlId",
       "base": 98
      },
      {
-      "id": "MLM16193079",
-      "nombre": "Refrigerador Top Mount Whirlpool 13 P³ Xpert Wt1331d Color Acero inoxidable",
+      "id": "MLM75630592",
+      "nombre": "Refrigerador Frigobar 85 L 3 Pies Voltio con Dos Puertas, Congelador, Termostato y Estante para Botellas Color Negro",
       "motivo": "mlId",
-      "base": 31
+      "base": 36
      },
      {
-      "id": "MLM76276774",
-      "nombre": "Refrigerador Retro 2 Puertas Frigobar 86 Litros Compacto Congela Estilo Vintage Color Negro",
+      "id": "MLM10003745",
+      "nombre": "Refrigerador Hisense RR63D6WGX color plata con capacidad de 173L",
       "motivo": "mlId",
-      "base": 97
+      "base": 23
      }
     ],
     "duplicadosPorMotivo": {
-     "mlId": 16
+     "mlId": 13
     },
     "posiblesDuplicados": 0,
-    "nuevos": 1,
+    "nuevos": 3,
     "rankings": [
      {
       "categoria": "MLM158119",
       "productos": 18
      }
     ],
-    "delRanking": 1,
-    "guardados": 1,
-    "candidatos": 2,
-    "yaEnBandeja": 1,
+    "delRanking": 3,
+    "guardados": 3,
+    "candidatos": 5,
+    "yaEnBandeja": 2,
     "errores": 0
    }
   },
   "lavadoras": {
    "titulo": "Lavadoras",
-   "actualizado": "2026-12-08T05:13:25.775Z",
+   "actualizado": "2026-12-09T02:50:42.218Z",
    "productos": [
     {
      "id": "MLM76745179",
@@ -177859,8 +178269,14 @@
      "clase": 0
     },
     "ejemplosDescarte": [],
-    "duplicados": 15,
+    "duplicados": 16,
     "duplicadosDetalle": [
+     {
+      "id": "MLM15810417",
+      "nombre": "Lavadora Semi-automática Acros de 22 kg Color Morado",
+      "motivo": "mlId",
+      "base": 10
+     },
      {
       "id": "MLM22029747",
       "nombre": "Hisense WSA1102PCN Lavadora semiautomática doble tina 11 kg",
@@ -177916,16 +178332,16 @@
       "base": 74
      },
      {
-      "id": "MLM24785291",
-      "nombre": "Lavadora Carga Superior Xpert Eco 21kg Negro Ww21btahme Whir Color Gris",
-      "motivo": "mlId",
-      "base": 22
-     },
-     {
       "id": "MLM10410545",
       "nombre": "Lavadora compacta semiautomática Koblenz LCK-60 6kg color Blanco",
       "motivo": "mlId",
       "base": 75
+     },
+     {
+      "id": "MLM24785291",
+      "nombre": "Lavadora Carga Superior Xpert Eco 21kg Negro Ww21btahme Whir Color Gris",
+      "motivo": "mlId",
+      "base": 22
      },
      {
       "id": "MLM19600145",
@@ -177953,26 +178369,26 @@
      }
     ],
     "duplicadosPorMotivo": {
-     "mlId": 15
+     "mlId": 16
     },
     "posiblesDuplicados": 0,
-    "nuevos": 2,
+    "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM27576",
       "productos": 18
      }
     ],
-    "delRanking": 2,
-    "guardados": 2,
-    "candidatos": 3,
-    "yaEnBandeja": 1,
+    "delRanking": 0,
+    "guardados": 0,
+    "candidatos": 2,
+    "yaEnBandeja": 2,
     "errores": 0
    }
   },
   "ollas": {
    "titulo": "Ollas",
-   "actualizado": "2026-12-08T05:13:26.148Z",
+   "actualizado": "2026-12-09T02:50:42.905Z",
    "productos": [
     {
      "id": "MLM38363313",
@@ -191723,13 +192139,105 @@
      "linkML": null,
      "linkAmz": null,
      "precioML": null
+    },
+    {
+     "id": "MLM23323260",
+     "catalogId": "MLM23323260",
+     "categoria": "ollas",
+     "estado": "new_unpublished",
+     "nombre": "Arrocera Hamilton Beach 37550 30 Tazas Gran Capacidad Color Negro Frecuencia 60",
+     "marca": "Hamilton Beach",
+     "modelo": "37550",
+     "dominio": "MLM-ELECTRIC_POTS_SKILLETS_AND_RICE_COOKERS",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_692350-MLA99985727657_112025-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_692350-MLA99985727657_112025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_756612-MLU72636716031_112023-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_885955-MLU72756190526_112023-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_945352-MLU72756171058_112023-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_698180-MLU74033822816_012024-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_833159-MLU72756132110_112023-F.jpg"
+     ],
+     "descripcion": "Material de la tapa\nLa tapa está fabricada en vidrio lo que te permitirá tener el control del estado de la cocción de tus alimentos y obtener el punto justo en tus comidas.\n\nTratamiento antiadherente\nEl tratamiento antiadherente brinda resistencia al desgaste y corrosión, de esta manera el producto tendrá más vida útil. Además, evita que los alimentos se peguen a la superficie.\n\nSistema de cocción\nEste producto con sistema a vapor permite que los alimentos mantengan sus nutrientes naturales. Además, podrán tener un mejor sabor a comparación con otros tipos de cocción.\n\nMantenimiento de calor\nLa función de mantener caliente el alimento nos permite conservar el sabor de recién hecho. Además, de mantener la calidad de cualquier preparación caliente.",
+     "caracteristicas": [
+      "Potencia de 1 kW para una cocción eficiente y rápida.",
+      "Capacidad de 30 tazas, ideal para grandes porciones.",
+      "Sistema de cocción a vapor que preserva nutrientes.",
+      "Función de mantener caliente para conservar el sabor.",
+      "Material de la tapa en vidrio para un control visual durante la cocción.",
+      "Revestimiento antiadherente que evita que los alimentos se peguen."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Negro",
+       "id": "MLM23323260"
+      },
+      {
+       "picker": "Voltaje",
+       "etiqueta": "127V",
+       "id": "MLM23323260"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM23323260",
+     "actualizadoML": "2026-10-02T00:27:58Z",
+     "especs": {
+      "capacidadL": 7.1,
+      "potenciaW": 1000,
+      "tapaMaterial": "Vidrio",
+      "color": "Negro",
+      "displayDigital": false,
+      "programable": true,
+      "mantenerCaliente": true
+     },
+     "_mlAtributos": {
+      "Marca": "Hamilton Beach",
+      "Modelo": "37550",
+      "Color": "Negro",
+      "Voltaje": "127V",
+      "Potencia": "1000 W",
+      "Tipo de producto": "Cacerola de arroz",
+      "Funciones": "Cocción lenta",
+      "Capacidad de tazas": "30",
+      "Capacidad en volumen": "7.098 L",
+      "Material de la tapa": "Vidrio",
+      "Sistema de cocción": "A vapor",
+      "Con apagado automático": "Sí",
+      "Con función mantener caliente": "Sí",
+      "Color principal": "Negro",
+      "Accesorios incluidos": "Vaso medidor, Cuchara, Bandeja de vapor",
+      "Orígen del dato del paquete de fábrica": "CERTIFIED_MEASUREMENT",
+      "Es programable": "Sí",
+      "Con revestimiento antiadherente": "Sí",
+      "Con display digital": "No",
+      "Materiales": "Carburo",
+      "Largo": "27.3 cm",
+      "Profundidad": "32.715 cm",
+      "Ancho": "33.02 cm",
+      "Altura": "27.305 cm",
+      "MPN": "37550"
+     },
+     "obligatoriasFaltantes": [],
+     "recomendadasFaltantes": [
+      "material"
+     ],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM189675",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:42.904Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
     }
    ],
    "ultimaBusqueda": {
     "terminos": 9,
     "porTermino": [],
-    "crudos": 19,
-    "relevantes": 19,
+    "crudos": 20,
+    "relevantes": 20,
     "descartes": {
      "inactivo": 0,
      "dominio": 0,
@@ -191793,6 +192301,12 @@
       "base": 53
      },
      {
+      "id": "MLM55703188",
+      "nombre": "Olla Eléctrica de Cocción Lenta Chefman con Función Mantener Caliente de 4.7 L",
+      "motivo": "mlId",
+      "base": 1
+     },
+     {
       "id": "MLM21776809",
       "nombre": "Sartén Eléctrico Profesional Sokany 6L, Ultraligero Y Portátil, Antiadherente Multifuncional De 1500W. Tapa De Vidrio Tipo Horno, Temperatura Ajustable, Ideal Para Cocinar Freír, Hervir Y Más Negro",
       "motivo": "mlId",
@@ -191821,35 +192335,29 @@
       "nombre": "Olla Eléctrica Record Nsc-800 De 8 L Color Gris",
       "motivo": "mlId",
       "base": 12
-     },
-     {
-      "id": "MLM76401022",
-      "nombre": "Olla a Presión Eléctrica Calidyn de 6 L, Inteligente y Multifuncional",
-      "motivo": "mlId",
-      "base": 55
      }
     ],
     "duplicadosPorMotivo": {
      "mlId": 15
     },
     "posiblesDuplicados": 0,
-    "nuevos": 2,
+    "nuevos": 1,
     "rankings": [
      {
       "categoria": "MLM189675",
-      "productos": 19
+      "productos": 20
      }
     ],
-    "delRanking": 2,
-    "guardados": 2,
-    "candidatos": 4,
-    "yaEnBandeja": 2,
+    "delRanking": 1,
+    "guardados": 1,
+    "candidatos": 5,
+    "yaEnBandeja": 4,
     "errores": 0
    }
   },
   "omega3": {
    "titulo": "Omega 3",
-   "actualizado": "2026-12-08T05:13:26.747Z",
+   "actualizado": "2026-12-09T02:50:43.948Z",
    "productos": [
     {
      "id": "MLM18910692",
@@ -204944,11 +205452,6 @@
       "nombre": "Magnesio Complex Beyond Vitamins, 4 Magnesios: Citrato, Glicinato, Gluconato y Óxido + D3 + Acerola, 60 Cápsulas"
      },
      {
-      "id": "MLM18486368",
-      "motivo": "clase \"Proteínas Proteínas Falcon Performance Black Series\"",
-      "nombre": "Birdman Falcon Performance Proteína en Polvo Vegana | con Creatina y BCAAs | Sin Lactosa | Golden Vainilla | 1.9kg"
-     },
-     {
       "id": "MLM47527014",
       "motivo": "clase \"Magnesio Citrato Bisglicinato Vitaminas/Multivitamínicos/Minerales Magnesio Complex 5 Magnesio - Magnesio Citrato\"",
       "nombre": "Magnesio Complex 5: Citrato, Glicinato, Treonato, Taurato, Gluconato, Vitamina C Y D3 Complejo Magnesium Oby 180 cápsulas"
@@ -204957,6 +205460,11 @@
       "id": "MLM47290541",
       "motivo": "clase \"Proteína Suero de leche Proteínas Whey Protein Proteina 100% whey\"",
       "nombre": "Proteína Suero de leche Unique Nutrition 100% whey en polvo sabor Vainilla x 2.27kg"
+     },
+     {
+      "id": "MLM18486368",
+      "motivo": "clase \"Proteínas Proteínas Falcon Performance Black Series\"",
+      "nombre": "Birdman Falcon Performance Proteína en Polvo Vegana | con Creatina y BCAAs | Sin Lactosa | Golden Vainilla | 1.9kg"
      },
      {
       "id": "MLM76230536",
@@ -205010,7 +205518,7 @@
   },
   "magnesio": {
    "titulo": "Magnesio",
-   "actualizado": "2026-12-08T05:13:26.944Z",
+   "actualizado": "2026-12-09T02:50:44.475Z",
    "productos": [
     {
      "id": "MLM22538839",
@@ -218842,14 +219350,14 @@
       "nombre": "Proteína Empower Nutrition Whey Pro en polvo sabor Choco avellana x 2.2kg"
      },
      {
-      "id": "MLM18486368",
-      "motivo": "clase \"Proteínas Proteínas Falcon Performance Black Series\"",
-      "nombre": "Birdman Falcon Performance Proteína en Polvo Vegana | con Creatina y BCAAs | Sin Lactosa | Golden Vainilla | 1.9kg"
-     },
-     {
       "id": "MLM47290541",
       "motivo": "clase \"Proteína Suero de leche Proteínas Whey Protein Proteina 100% whey\"",
       "nombre": "Proteína Suero de leche Unique Nutrition 100% whey en polvo sabor Vainilla x 2.27kg"
+     },
+     {
+      "id": "MLM18486368",
+      "motivo": "clase \"Proteínas Proteínas Falcon Performance Black Series\"",
+      "nombre": "Birdman Falcon Performance Proteína en Polvo Vegana | con Creatina y BCAAs | Sin Lactosa | Golden Vainilla | 1.9kg"
      },
      {
       "id": "MLM23997875",
@@ -218913,7 +219421,7 @@
   },
   "creatina": {
    "titulo": "Creatina",
-   "actualizado": "2026-12-08T05:13:27.176Z",
+   "actualizado": "2026-12-09T02:50:45.070Z",
    "productos": [
     {
      "id": "MLM46537778",
@@ -233260,11 +233768,6 @@
       "nombre": "Magnesio Complex Beyond Vitamins, 4 Magnesios: Citrato, Glicinato, Gluconato y Óxido + D3 + Acerola, 60 Cápsulas"
      },
      {
-      "id": "MLM18486368",
-      "motivo": "clase \"Proteínas Proteínas Falcon Performance Black Series\"",
-      "nombre": "Birdman Falcon Performance Proteína en Polvo Vegana | con Creatina y BCAAs | Sin Lactosa | Golden Vainilla | 1.9kg"
-     },
-     {
       "id": "MLM47527014",
       "motivo": "clase \"Magnesio Citrato Bisglicinato Vitaminas/Multivitamínicos/Minerales Magnesio Complex 5 Magnesio - Magnesio Citrato\"",
       "nombre": "Magnesio Complex 5: Citrato, Glicinato, Treonato, Taurato, Gluconato, Vitamina C Y D3 Complejo Magnesium Oby 180 cápsulas"
@@ -233273,6 +233776,11 @@
       "id": "MLM47290541",
       "motivo": "clase \"Proteína Suero de leche Proteínas Whey Protein Proteina 100% whey\"",
       "nombre": "Proteína Suero de leche Unique Nutrition 100% whey en polvo sabor Vainilla x 2.27kg"
+     },
+     {
+      "id": "MLM18486368",
+      "motivo": "clase \"Proteínas Proteínas Falcon Performance Black Series\"",
+      "nombre": "Birdman Falcon Performance Proteína en Polvo Vegana | con Creatina y BCAAs | Sin Lactosa | Golden Vainilla | 1.9kg"
      },
      {
       "id": "MLM23997875",
@@ -233327,23 +233835,23 @@
      "mlId": 5
     },
     "posiblesDuplicados": 0,
-    "nuevos": 1,
+    "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM438195",
       "productos": 19
      }
     ],
-    "delRanking": 1,
-    "guardados": 1,
+    "delRanking": 0,
+    "guardados": 0,
     "candidatos": 1,
-    "yaEnBandeja": 0,
+    "yaEnBandeja": 1,
     "errores": 0
    }
   },
   "complejo_b": {
    "titulo": "Complejo B",
-   "actualizado": "2026-12-08T05:13:27.378Z",
+   "actualizado": "2026-12-09T02:50:45.518Z",
    "productos": [
     {
      "id": "MLM37028993",
@@ -246013,11 +246521,6 @@
       "nombre": "Magnesio Complex Beyond Vitamins, 4 Magnesios: Citrato, Glicinato, Gluconato y Óxido + D3 + Acerola, 60 Cápsulas"
      },
      {
-      "id": "MLM18486368",
-      "motivo": "clase \"Proteínas Proteínas Falcon Performance Black Series\"",
-      "nombre": "Birdman Falcon Performance Proteína en Polvo Vegana | con Creatina y BCAAs | Sin Lactosa | Golden Vainilla | 1.9kg"
-     },
-     {
       "id": "MLM47527014",
       "motivo": "clase \"Magnesio Citrato Bisglicinato Vitaminas/Multivitamínicos/Minerales Magnesio Complex 5 Magnesio - Magnesio Citrato\"",
       "nombre": "Magnesio Complex 5: Citrato, Glicinato, Treonato, Taurato, Gluconato, Vitamina C Y D3 Complejo Magnesium Oby 180 cápsulas"
@@ -246026,6 +246529,11 @@
       "id": "MLM47290541",
       "motivo": "clase \"Proteína Suero de leche Proteínas Whey Protein Proteina 100% whey\"",
       "nombre": "Proteína Suero de leche Unique Nutrition 100% whey en polvo sabor Vainilla x 2.27kg"
+     },
+     {
+      "id": "MLM18486368",
+      "motivo": "clase \"Proteínas Proteínas Falcon Performance Black Series\"",
+      "nombre": "Birdman Falcon Performance Proteína en Polvo Vegana | con Creatina y BCAAs | Sin Lactosa | Golden Vainilla | 1.9kg"
      },
      {
       "id": "MLM23997875",
@@ -246058,7 +246566,7 @@
   },
   "vitamina_d": {
    "titulo": "Vitamina D",
-   "actualizado": "2026-12-08T05:13:27.578Z",
+   "actualizado": "2026-12-09T02:50:45.963Z",
    "productos": [
     {
      "id": "MLM67345692",
@@ -258682,11 +259190,6 @@
       "nombre": "Proteína Empower Nutrition Whey Pro en polvo sabor Choco avellana x 2.2kg"
      },
      {
-      "id": "MLM18486368",
-      "motivo": "clase \"Proteínas Proteínas Falcon Performance Black Series\"",
-      "nombre": "Birdman Falcon Performance Proteína en Polvo Vegana | con Creatina y BCAAs | Sin Lactosa | Golden Vainilla | 1.9kg"
-     },
-     {
       "id": "MLM47527014",
       "motivo": "clase \"Magnesio Citrato Bisglicinato Vitaminas/Multivitamínicos/Minerales Magnesio Complex 5 Magnesio - Magnesio Citrato\"",
       "nombre": "Magnesio Complex 5: Citrato, Glicinato, Treonato, Taurato, Gluconato, Vitamina C Y D3 Complejo Magnesium Oby 180 cápsulas"
@@ -258695,6 +259198,11 @@
       "id": "MLM47290541",
       "motivo": "clase \"Proteína Suero de leche Proteínas Whey Protein Proteina 100% whey\"",
       "nombre": "Proteína Suero de leche Unique Nutrition 100% whey en polvo sabor Vainilla x 2.27kg"
+     },
+     {
+      "id": "MLM18486368",
+      "motivo": "clase \"Proteínas Proteínas Falcon Performance Black Series\"",
+      "nombre": "Birdman Falcon Performance Proteína en Polvo Vegana | con Creatina y BCAAs | Sin Lactosa | Golden Vainilla | 1.9kg"
      },
      {
       "id": "MLM23997875",
@@ -258732,7 +259240,7 @@
   },
   "videojuegos_consolas": {
    "titulo": "Consolas",
-   "actualizado": "2026-12-08T05:13:27.895Z",
+   "actualizado": "2026-12-09T02:50:46.445Z",
    "productos": [
     {
      "id": "MLM2014099450",
@@ -273190,23 +273698,23 @@
      "mlId": 10
     },
     "posiblesDuplicados": 1,
-    "nuevos": 1,
+    "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM167860",
       "productos": 14
      }
     ],
-    "delRanking": 1,
-    "guardados": 1,
+    "delRanking": 0,
+    "guardados": 0,
     "candidatos": 3,
-    "yaEnBandeja": 2,
+    "yaEnBandeja": 3,
     "errores": 0
    }
   },
   "videojuegos_controles": {
    "titulo": "Controles",
-   "actualizado": "2026-12-08T05:13:28.303Z",
+   "actualizado": "2026-12-09T02:50:47.030Z",
    "productos": [
     {
      "id": "MLM76521561",
@@ -290716,8 +291224,8 @@
    "ultimaBusqueda": {
     "terminos": 9,
     "porTermino": [],
-    "crudos": 19,
-    "relevantes": 19,
+    "crudos": 18,
+    "relevantes": 18,
     "descartes": {
      "inactivo": 0,
      "dominio": 0,
@@ -290734,7 +291242,7 @@
      },
      {
       "id": "MLM80556099",
-      "nombre": "Joystick Inalámbrico Sony Original PS5 DualSense GTA VI Limited Edition - Blanco",
+      "nombre": "Control Inalámbrico Dualsense Grand Theft Auto Gta Vi Edicion Limitada - Blanco",
       "motivo": "mlId",
       "base": 4
      },
@@ -290751,10 +291259,10 @@
       "base": 7
      },
      {
-      "id": "MLM34500343",
-      "nombre": "BWDMH Control Genérico Inalámbrico Compatible Con Play Station 4 Color Negro",
+      "id": "MLM18010993",
+      "nombre": "Sony PlayStation DualSens Joystick inalámbrico black CFI-ZCT1W",
       "motivo": "mlId",
-      "base": 9
+      "base": 8
      },
      {
       "id": "MLM64368352",
@@ -290763,16 +291271,16 @@
       "base": "ctrl_MLM64368352"
      },
      {
+      "id": "MLM34500343",
+      "nombre": "BWDMH Control Genérico Inalámbrico Compatible Con Play Station 4 Color Negro",
+      "motivo": "mlId",
+      "base": 9
+     },
+     {
       "id": "MLM38028125",
       "nombre": "Control Inalámbrico Compatible Psp 4 Play Station 1p Blanco",
       "motivo": "mlId",
       "base": 11
-     },
-     {
-      "id": "MLM64369047",
-      "nombre": "Control Inalámbrico Dualsense Rhythm Blue Azul",
-      "motivo": "mlId",
-      "base": 38
      },
      {
       "id": "MLM77407707",
@@ -290781,16 +291289,16 @@
       "base": 10
      },
      {
-      "id": "MLM41152829",
-      "nombre": "Control joystick inalámbrico Sony PlayStation DualSense Edge blanco",
-      "motivo": "mlId",
-      "base": 39
-     },
-     {
       "id": "MLM81069429",
       "nombre": "Control Inalámbrico Para Ps5/ps5 Slim/ps5 Pro, Pc Y Android, Bluetooth 5.3 Rgb Led Joystick Gamepad Controlador Mando Para Ps5 Con Batería 1500mah, Botones Programables, Con 3.5 Mm Audio 6 Ejes,blanco",
       "motivo": "mlId",
       "base": 15
+     },
+     {
+      "id": "MLM41152829",
+      "nombre": "Control joystick inalámbrico Sony PlayStation DualSense Edge blanco",
+      "motivo": "mlId",
+      "base": 39
      },
      {
       "id": "MLM61364939",
@@ -290805,33 +291313,33 @@
       "base": 13
      },
      {
-      "id": "MLM28293035",
-      "nombre": "Modulo Control Dualsense Edge ::.. Joystick Ps5 Color Negro",
+      "id": "MLM75530958",
+      "nombre": "Control Inalámbrico Para PS5/PS5 Slim/PS5 Pro, PC y Android, Bluetooth 5.3 RGB LED Joystick Gamepad Controlador Mando Para Ps5 con Batería 1000mAh, Botones Programables, con 3.5mm Audio 6 Ejes, Negro",
       "motivo": "mlId",
-      "base": 14
+      "base": 16
      }
     ],
     "duplicadosPorMotivo": {
      "mlId": 14
     },
     "posiblesDuplicados": 4,
-    "nuevos": 1,
+    "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM455266",
-      "productos": 19
+      "productos": 18
      }
     ],
-    "delRanking": 4,
-    "guardados": 4,
-    "candidatos": 5,
-    "yaEnBandeja": 1,
+    "delRanking": 0,
+    "guardados": 0,
+    "candidatos": 4,
+    "yaEnBandeja": 4,
     "errores": 0
    }
   },
   "videojuegos_juegos": {
    "titulo": "Juegos",
-   "actualizado": "2026-12-08T05:13:28.689Z",
+   "actualizado": "2026-12-09T02:50:47.618Z",
    "productos": [
     {
      "id": "MLM74108173",
@@ -303776,22 +304284,16 @@
       "base": "JUE-015"
      },
      {
-      "id": "MLM69446233",
-      "nombre": "Star Fox Nintendo Switch 2 Físico",
-      "motivo": "mlId",
-      "base": "JUE-009"
-     },
-     {
       "id": "MLM50667117",
       "nombre": "Donkey Kong Bananza Nintendo Switch 2",
       "motivo": "mlId",
       "base": 3
      },
      {
-      "id": "MLM66764100",
-      "nombre": "Videojuego Marvel's Wolverine Ps5 Físico Playstation 5",
+      "id": "MLM69446233",
+      "nombre": "Star Fox Nintendo Switch 2 Físico",
       "motivo": "mlId",
-      "base": "JUE-029"
+      "base": "JUE-009"
      },
      {
       "id": "MLM57063825",
@@ -303804,6 +304306,12 @@
       "nombre": "Videojuego Nintendo Switch Super Mario Bros. Wonder Físico",
       "motivo": "mlId",
       "base": 11
+     },
+     {
+      "id": "MLM66764100",
+      "nombre": "Videojuego Marvel's Wolverine Ps5 Físico Playstation 5",
+      "motivo": "mlId",
+      "base": "JUE-029"
      },
      {
       "id": "MLM61495764",
@@ -303824,33 +304332,33 @@
       "base": 10
      },
      {
-      "id": "MLM80271377",
-      "nombre": "Pokémon Pokopia Nintendo Switch 2 Eur Físico",
+      "id": "MLM14807280",
+      "nombre": "Rockstar Games Video Juego Red Dead Redemption 2 PlayStation 4 Físico +18",
       "motivo": "mlId",
-      "base": "JUE-034"
+      "base": "JUE-019"
      }
     ],
     "duplicadosPorMotivo": {
      "mlId": 16
     },
     "posiblesDuplicados": 0,
-    "nuevos": 3,
+    "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM151595",
       "productos": 20
      }
     ],
-    "delRanking": 3,
-    "guardados": 3,
+    "delRanking": 0,
+    "guardados": 0,
     "candidatos": 3,
-    "yaEnBandeja": 0,
+    "yaEnBandeja": 3,
     "errores": 0
    }
   },
   "tecnologia_bocinas": {
    "titulo": "Bocinas inteligentes",
-   "actualizado": "2026-12-08T05:13:29.154Z",
+   "actualizado": "2026-12-09T02:50:48.324Z",
    "productos": [
     {
      "id": "MLM63800476",
@@ -317783,20 +318291,132 @@
      "linkML": null,
      "linkAmz": null,
      "precioML": null
+    },
+    {
+     "id": "MLM66708067",
+     "catalogId": "MLM66708067",
+     "categoria": "tecnologia_bocinas",
+     "estado": "revisar",
+     "nombre": "Amazon Echo Dot Kids - Gen 5 - Rainbow",
+     "marca": "Amazon",
+     "modelo": "Echo Dot 5th Gen Kids",
+     "dominio": "MLM-SMART_SPEAKERS",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_807995-MLA108041578166_032026-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_807995-MLA108041578166_032026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_674461-MLA108814022803_032026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_951647-MLA108041877346_032026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_997515-MLA110180347518_052026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_771944-MLA111102415375_052026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_949193-MLA111101394487_052026-F.jpg"
+     ],
+     "descripcion": "Echo Dot Kids - Parlante inteligente con Alexa más popular y adorable diseñado para niños (no es un juguete). El parlante mejorado proporciona voces más nítidas, así como un sonido detallado y vibrante.\n\nDonde el aprendizaje se une a la diversión - Los niños pueden pedirle a Alexa que ponga música, les lea un cuento para la hora de dormir, los ayude a hacer la tarea, entre otras cosas. Reproduce canciones por streaming en Amazon Music, Apple Music, Spotify, entre otros.\n\nIncluye 1 año de Amazon Kids+ - Una suscripción digital diseñada para niños de entre 3 y 12 años donde pueden aprender, desarrollarse y explorar con seguridad. Los niños pueden usar el Echo Dot para disfrutar de libros Audible, rutinas matutinas divertidas, Skills de Alexa educativas y juegos interactivos aptos para su edad. Después de un año, la suscripción se renovará automáticamente cada mes a partir de solo $5.99 más los impuestos correspondientes. Puedes cancelarla cuando quieras desde el Panel de control parental de Amazon o contactando al servicio al cliente.\n\nControl parental fácil de usar - Alexa automáticamente dará respuestas aptas para niños y filtrará canciones explícitas. También puedes establecer límites de tiempo diarios y revisar la actividad en el Parent Dashboard de Amazon.\n\nMayor independencia - Los pequeños del hogar toman el control de sus rutinas con Alexa, ya que pueden establecer sus propias alarmas, o apagar luces inteligentes compatibles. \n\nUsa el asistente de voz Hey Disney! para obtener información del clima con Mickey, poner un temporizador de lectura con Dory u Olaf, y más.\n\nConvierte la voz de Alexa en la de un búho, un dragón, un tigre o un panda, y disfruta de sus canciones, chistes y datos curiosos.\n\nDiseño que protege tu privacidad - Amazon no se dedica a vender la información personal de tu familia a terceros. Cuenta con varias capas de controles de privacidad, incluyendo un botón para desactivar los micrófonos.",
+     "caracteristicas": [
+      "Sistema de audio con emisión 360 grados que distribuye el sonido uniformemente en toda la habitación.",
+      "Conexión Wi-Fi mediante estándares IEEE 802.11a/b/g/n/ac para transmisión de contenido sin interrupciones.",
+      "Tecnología Bluetooth integrada que permite la vinculación con dispositivos externos para reproducir archivos de audio.",
+      "Botón físico dedicado para la desconexión electrónica de los micrófonos internos y gestión de la privacidad.",
+      "Fabricado con materiales reciclables para la reducción del impacto ambiental en sus componentes principales.",
+      "Integración de asistente virtual para la configuración de alarmas y gestión automatizada de tareas diarias."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Búho",
+       "id": "MLM28494938"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Dragon",
+       "id": "MLM20659980"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Morado",
+       "id": "MLM54443708"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Owl",
+       "id": "MLM20659982"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Rainbow",
+       "id": "MLM66708067"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Turquesa",
+       "id": "MLM55989578"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM66708067",
+     "actualizadoML": "2026-10-14T19:50:17Z",
+     "especs": {
+      "modelo": "Echo Dot 5th Gen Kids",
+      "asistentes": "Alexa",
+      "potencia": "15 W",
+      "alimentacion": "Adaptador de corriente",
+      "pantallaTactil": "No",
+      "camara": "No",
+      "sistemas": "iOS 14, Android 8.0, Fire OS 7.0"
+     },
+     "_mlAtributos": {
+      "Marca": "Amazon",
+      "Línea": "Echo Dot",
+      "Modelo": "Echo Dot 5th Gen Kids",
+      "Color": "Rainbow",
+      "Voltaje": "127/220V",
+      "Potencia": "15 W",
+      "Asistentes virtuales": "Alexa",
+      "Funciones": "Alarma, Calendario",
+      "Idiomas": "Español, Inglés",
+      "Tipos de alimentación": "Adaptador de corriente",
+      "Con conexión Wi-Fi": "Sí",
+      "Con sonido 360 grados": "Sí",
+      "Con materiales reciclables": "Sí",
+      "Homologación Anatel Nº": "168642201698",
+      "Fabricante": "Amazon",
+      "Orígen del dato del paquete de fábrica": "CERTIFIED_MEASUREMENT",
+      "Sistemas operativos compatibles": "iOS 14, Android 8.0, Fire OS 7.0",
+      "Estándares inalámbricos": "IEEE 802.11a/b/g/n/ac",
+      "Es resistente a la humedad": "No",
+      "Con Bluetooth": "Sí",
+      "Con sistema de audio multi-room": "No",
+      "Con display digital": "No",
+      "Con pantalla táctil": "No",
+      "Con cámara": "No"
+     },
+     "obligatoriasFaltantes": [],
+     "recomendadasFaltantes": [],
+     "posibleDuplicadoDe": {
+      "id": 35,
+      "nombre": "Amazon Echo Dot Echo Dot 5th Gen Kids con asistente virtual Alexa color owl"
+     },
+     "termino": "más vendidos MLM187752",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:48.324Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
     }
    ],
    "ultimaBusqueda": {
     "terminos": 10,
     "porTermino": [],
-    "crudos": 18,
-    "relevantes": 18,
+    "crudos": 17,
+    "relevantes": 17,
     "descartes": {
      "inactivo": 0,
      "dominio": 0,
      "clase": 0
     },
     "ejemplosDescarte": [],
-    "duplicados": 17,
+    "duplicados": 16,
     "duplicadosDetalle": [
      {
       "id": "MLM63800476",
@@ -317811,22 +318431,28 @@
       "base": "boc_mlm23995388"
      },
      {
+      "id": "MLM25927704",
+      "nombre": "Amazon Echo Show 5 Blanco Glaciar",
+      "motivo": "mlId",
+      "base": 2
+     },
+     {
       "id": "MLM38462705",
       "nombre": "Asistente de voz Amazon Echo Spot",
       "motivo": "mlId",
       "base": "boc_mlm38462705"
      },
      {
-      "id": "MLM72991361",
-      "nombre": "Bocina Inteligente Amazon Echo Spot con Alexa y Pantalla Táctil Azul",
+      "id": "MLM68975072",
+      "nombre": "Amazon Echo Spot Bocina Inteligente Pantalla Con Reloj White Blanco",
       "motivo": "mlId",
-      "base": 3
+      "base": "boc_mlm68975072"
      },
      {
-      "id": "MLM60085447",
-      "nombre": "Amazon B0DKLNNYY4 Echo Dot Max con asistente virtual Alexa color púrpura 127/220V",
+      "id": "MLM61324434",
+      "nombre": "Alexa+ Echo Dot Max Sonido Envolvente, Color Grafito Graphite",
       "motivo": "mlId",
-      "base": "boc_mlm62334925"
+      "base": "boc_mlm61324434"
      },
      {
       "id": "MLM63425659",
@@ -317853,28 +318479,22 @@
       "base": 4
      },
      {
-      "id": "MLM63347629",
-      "nombre": "Amazon Echo Show 8 Última Generación Pantalla HD 8.7\" con Audio Espacial y Alexa+ Negro Gen4",
-      "motivo": "mlId",
-      "base": 6
-     },
-     {
       "id": "MLM43330156",
       "nombre": "Despertador Inteligente Alexa Amazon Echo Spot 2024 Azul",
       "motivo": "mlId",
       "base": "boc_mlm43330156"
      },
      {
+      "id": "MLM63347629",
+      "nombre": "Amazon Echo Show 8 Última Generación Pantalla HD 8.7\" con Audio Espacial y Alexa+ Negro Gen4",
+      "motivo": "mlId",
+      "base": 6
+     },
+     {
       "id": "MLM29812512",
       "nombre": "Amazon Echo Pop Kids Para Niños Color Marvel",
       "motivo": "mlId",
       "base": 7
-     },
-     {
-      "id": "MLM20659982",
-      "nombre": "Amazon Echo Dot Echo Dot 5th Gen Kids con asistente virtual Alexa color owl",
-      "motivo": "mlId",
-      "base": 35
      },
      {
       "id": "MLM24521961",
@@ -317893,35 +318513,29 @@
       "nombre": "Parlante Inteligente Xiaomi (ir Control)",
       "motivo": "mlId",
       "base": "boc_mlm27951975"
-     },
-     {
-      "id": "MLM32359282",
-      "nombre": "Altavoz Inteligente Echo 5a Generación Alexa Black Amazon Color Charcoal",
-      "motivo": "mlId",
-      "base": 10
      }
     ],
     "duplicadosPorMotivo": {
-     "mlId": 17
+     "mlId": 16
     },
     "posiblesDuplicados": 1,
     "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM187752",
-      "productos": 18
+      "productos": 17
      }
     ],
-    "delRanking": 0,
-    "guardados": 0,
+    "delRanking": 1,
+    "guardados": 1,
     "candidatos": 1,
-    "yaEnBandeja": 1,
+    "yaEnBandeja": 0,
     "errores": 0
    }
   },
   "tecnologia_audifonos": {
    "titulo": "Audífonos",
-   "actualizado": "2026-12-08T05:13:29.493Z",
+   "actualizado": "2026-12-09T02:50:48.908Z",
    "productos": [
     {
      "id": "MLM53225198",
@@ -331486,16 +332100,16 @@
       "base": 5
      },
      {
-      "id": "MLM32109460",
-      "nombre": "Audífonos Skullcandy Inalámbricos Dime 3 Auriculares In-ear",
-      "motivo": "mlId",
-      "base": "aud_mlm32109460"
-     },
-     {
       "id": "MLM28233322",
       "nombre": "Audífonos Skullcandy Smokin' Buds XT Bluetooth Inalámbricos | Resistentes al agua IPX4 | 20h batería",
       "motivo": "mlId",
       "base": 21
+     },
+     {
+      "id": "MLM32109460",
+      "nombre": "Audífonos Skullcandy Inalámbricos Dime 3 Auriculares In-ear",
+      "motivo": "mlId",
+      "base": "aud_mlm32109460"
      },
      {
       "id": "MLM29725014",
@@ -331504,10 +332118,10 @@
       "base": 8
      },
      {
-      "id": "MLM42426328",
-      "nombre": "Auriculares In-ear Inalámbricos Aiwa Awtwsg50ancb Noise Cancelling Negro",
+      "id": "MLM18627231",
+      "nombre": "Audífonos 1HORA Inalámbricos Bluetooth 6.0, In-ear con Pantalla LED, Micrófono y Manos Libres, Negro",
       "motivo": "mlId",
-      "base": "aud_mlm42426328"
+      "base": "aud_mlm18627231"
      }
     ],
     "duplicadosPorMotivo": {
@@ -331530,7 +332144,7 @@
   },
   "tecnologia_smartwatches": {
    "titulo": "Smartwatches",
-   "actualizado": "2026-12-08T05:13:29.866Z",
+   "actualizado": "2026-12-09T02:50:49.497Z",
    "productos": [
     {
      "id": "MLM64371506",
@@ -347060,16 +347674,16 @@
       "base": 124
      },
      {
-      "id": "MLM67714382",
-      "nombre": "Smartwatch HUAWEI Watch Fit 5 Blanco",
-      "motivo": "mlId",
-      "base": 126
-     },
-     {
       "id": "MLM69982449",
       "nombre": "Reloj Inteligente Honor Watch X5i",
       "motivo": "mlId",
       "base": "32"
+     },
+     {
+      "id": "MLM67714382",
+      "nombre": "Smartwatch HUAWEI Watch Fit 5 Blanco",
+      "motivo": "mlId",
+      "base": 126
      },
      {
       "id": "MLM80277249",
@@ -347130,23 +347744,23 @@
      "mlId": 16
     },
     "posiblesDuplicados": 0,
-    "nuevos": 1,
+    "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM126793",
       "productos": 18
      }
     ],
-    "delRanking": 1,
-    "guardados": 1,
+    "delRanking": 0,
+    "guardados": 0,
     "candidatos": 2,
-    "yaEnBandeja": 1,
+    "yaEnBandeja": 2,
     "errores": 0
    }
   },
   "tecnologia_lentes": {
    "titulo": "Lentes inteligentes",
-   "actualizado": "2026-12-08T05:13:29.867Z",
+   "actualizado": "2026-12-09T02:50:49.497Z",
    "productos": [
     {
      "id": "MLM74745904",
@@ -361271,7 +361885,7 @@
   },
   "streaming": {
    "titulo": "Streaming",
-   "actualizado": "2026-12-08T05:13:30.221Z",
+   "actualizado": "2026-12-09T02:50:50.148Z",
    "productos": [
     {
      "id": "MLM62234964",
@@ -374231,13 +374845,127 @@
      "linkML": null,
      "linkAmz": null,
      "precioML": null
+    },
+    {
+     "id": "MLM62572243",
+     "catalogId": "MLM62572243",
+     "categoria": "streaming",
+     "estado": "new_unpublished",
+     "nombre": "Amazon Fire TV Stick 4K Select Convertidor a Smart TV con Alexa Negro",
+     "marca": "Amazon",
+     "modelo": "4K SELECT",
+     "dominio": "MLM-STREAMING_MEDIA_DEVICES",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_778282-MLA99158972806_112025-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_778282-MLA99158972806_112025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_709448-MLA99159166936_112025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_944942-MLA99158913326_112025-F.jpg"
+     ],
+     "descripcion": "El convertidor a Smart TV Amazon Fire TV Stick 4K Select transforma cualquier televisor en un centro de entretenimiento inteligente. \n\nOfrece streaming en resolución 4K, acceso a aplicaciones, películas, series y contenido digital de manera sencilla y rápida. \n\nIncluye control remoto con Alexa para búsqueda por voz, control de dispositivos compatibles y comandos interactivos. \n\nSu conectividad avanzada garantiza streaming fluido y soporte para las principales plataformas de video y audio. \n\nIdeal para quienes desean actualizar su televisor sin reemplazarlo, el Amazon Fire TV Stick 4K Select combina tecnología moderna, facilidad de uso y entretenimiento ilimitado. \n\nEs la solución perfecta para convertir cualquier pantalla en un Smart TV eficiente y funcional.",
+     "caracteristicas": [
+      "Resolución máxima de video 4K para una experiencia visual impresionante.",
+      "Capacidad de almacenamiento de 8 GB para aplicaciones y contenido.",
+      "1.5 GB de RAM para un rendimiento fluido y rápido.",
+      "Conectividad Wi-Fi y Bluetooth para streaming sin interrupciones.",
+      "Asistente de voz Alexa integrado para control por voz.",
+      "Incluye cable HDMI para fácil conexión a tu televisor."
+     ],
+     "variantes": [
+      {
+       "picker": "Capacidad total del módulo de memoria RAM",
+       "etiqueta": "1 GB",
+       "id": "MLM62572243"
+      },
+      {
+       "picker": "Capacidad total del módulo de memoria RAM",
+       "etiqueta": "1.5 GB",
+       "id": "MLM62234964"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Negro",
+       "id": "MLM62572243"
+      },
+      {
+       "picker": "Tipo de control remoto",
+       "etiqueta": "De voz",
+       "id": "MLM62572243"
+      },
+      {
+       "picker": "Capacidad de almacenamiento",
+       "etiqueta": "8 GB",
+       "id": "MLM62572243"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM62572243",
+     "actualizadoML": "2026-10-27T05:24:42Z",
+     "especs": {
+      "formato": "Stick",
+      "resolucion": "4K",
+      "asistente": "Alexa",
+      "almacenamiento": "8 GB"
+     },
+     "_mlAtributos": {
+      "Marca": "Amazon",
+      "Línea": "firestick",
+      "Modelo": "4K SELECT",
+      "Generación": "1ª generación",
+      "Modelo alfanumérico": "GT533M0751360PHD",
+      "Color": "Negro",
+      "Capacidad de almacenamiento": "8 GB",
+      "Capacidad total del módulo de memoria RAM": "1 GB",
+      "Tipo de control remoto": "De voz",
+      "Color principal": "Negro",
+      "Formato del dispositivo": "Stick",
+      "Resolución máxima de video": "4K",
+      "Aplicaciones compatibles": "Amazon Prime Video, Apple TV, Disney+, Hulu, Netflix, Spotify, YouTube, entre otras aplicaciones de streaming",
+      "Dispositivos recomendados": "Televisores con puerto HDMI compatible",
+      "Interfaces de audio y video": "HDMI 2.0",
+      "Tipos de puertos y conectores": "Puerto HDMI, puerto micro USB para alimentación",
+      "Fabricante": "Amazon",
+      "Con Bluetooth": "Sí",
+      "Con Wi-Fi": "Sí",
+      "Con asistentes de voz integrados": "Sí",
+      "Asistentes de voz integrados": "Alexa",
+      "Incluye cable HDMI": "Sí",
+      "Incluye pilas": "No",
+      "Largo": "1.6 cm",
+      "Ancho": "14.2 cm",
+      "Altura": "3.8 cm",
+      "Peso": "32 g",
+      "Nombre del sistema operativo": "Vega OS",
+      "Versión del sistema operativo": "12",
+      "Edición del sistema operativo": "Vega OS",
+      "Frecuencias": "2.4 GHz, 5.0GHz",
+      "Orígen del dato del paquete de fábrica": "CERTIFIED_MEASUREMENT",
+      "Tecnologías de streaming": "Miracast",
+      "Calidad de audio": "Dolby",
+      "Opciones de idioma": "Multilenguaje",
+      "Sistemas operativos mínimos requeridos": "Android",
+      "CPU": "Quad-Core de 1.7 GHz",
+      "Procesador gráfico": "IMG GE8300",
+      "Estándares Wi-Fi": "2.4GHz, 5.8GHz",
+      "Voltaje de funcionamiento": "5 V"
+     },
+     "obligatoriasFaltantes": [],
+     "recomendadasFaltantes": [],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM126075",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:50.147Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
     }
    ],
    "ultimaBusqueda": {
     "terminos": 10,
     "porTermino": [],
-    "crudos": 17,
-    "relevantes": 17,
+    "crudos": 18,
+    "relevantes": 18,
     "descartes": {
      "inactivo": 0,
      "dominio": 0,
@@ -374257,12 +374985,6 @@
       "nombre": "Amazon Fire Tv Stick Hd 2026",
       "motivo": "mlId",
       "base": "streaming-6"
-     },
-     {
-      "id": "MLM62234964",
-      "nombre": "Amazon Fire Tv Stick 4k Select 8gb Control Con Alexa Negro De Voz Sistema VEGA OS - No Android.",
-      "motivo": "mlId",
-      "base": 49
      },
      {
       "id": "MLM66269256",
@@ -374313,6 +375035,12 @@
       "base": 63
      },
      {
+      "id": "MLM61654517",
+      "nombre": "Roku Streaming Stick Hd 2025 Tv Box Reproductor Streaming Control De Voz Para Tv 3840r Hdmi Wifi 2,4 Y 5ghz",
+      "motivo": "mlId",
+      "base": "streaming-13"
+     },
+     {
       "id": "MLM22765771",
       "nombre": "Roku Ultra LT 4801 de voz 4K negro con 2GB de memoria RAM",
       "motivo": "mlId",
@@ -374331,16 +375059,16 @@
       "base": "streaming-21"
      },
      {
-      "id": "MLM54342433",
-      "nombre": "Google 4k 2024 32gb Tv Streamer Control Hdr Blanco",
-      "motivo": "mlId",
-      "base": "streaming-17"
-     },
-     {
       "id": "MLM55999560",
       "nombre": "Convertidor Xiaomi Tv Stick 4k (2nd Gen)",
       "motivo": "mlId",
       "base": 62
+     },
+     {
+      "id": "MLM54342433",
+      "nombre": "Google 4k 2024 32gb Tv Streamer Control Hdr Blanco",
+      "motivo": "mlId",
+      "base": "streaming-17"
      }
     ],
     "duplicadosPorMotivo": {
@@ -374351,19 +375079,19 @@
     "rankings": [
      {
       "categoria": "MLM126075",
-      "productos": 17
+      "productos": 18
      }
     ],
     "delRanking": 1,
     "guardados": 1,
-    "candidatos": 1,
-    "yaEnBandeja": 0,
+    "candidatos": 2,
+    "yaEnBandeja": 1,
     "errores": 0
    }
   },
   "televisiones": {
    "titulo": "Televisiones",
-   "actualizado": "2026-12-08T05:13:30.464Z",
+   "actualizado": "2026-12-09T02:50:50.579Z",
    "productos": [
     {
      "id": "MLM54534508",
@@ -387747,12 +388475,6 @@
       "base": 73
      },
      {
-      "id": "MLM54534508",
-      "nombre": "Pantalla 65\" 2025 TCL qd-mini led 4k hdr google tv qm6k",
-      "motivo": "mlId",
-      "base": 127
-     },
-     {
       "id": "MLM63172085",
       "nombre": "Pantalla Smart Tv Aiwa Roku 50 Pulgadas Qled 4k Ultra Hd",
       "motivo": "mlId",
@@ -387765,10 +388487,16 @@
       "base": 9
      },
      {
-      "id": "MLM66642083",
-      "nombre": "Pantalla Aiwa 43 Pulgadas Qled Full Hd Smart Tv Con Wifi",
+      "id": "MLM54534508",
+      "nombre": "Pantalla 65\" 2025 TCL qd-mini led 4k hdr google tv qm6k",
       "motivo": "mlId",
-      "base": 4
+      "base": 127
+     },
+     {
+      "id": "MLM62592063",
+      "nombre": "Pantalla Smart Tv 43 Pulgadas Tfl Android Tv",
+      "motivo": "mlId",
+      "base": 59
      },
      {
       "id": "MLM45425994",
@@ -387777,10 +388505,10 @@
       "base": 26
      },
      {
-      "id": "MLM62592063",
-      "nombre": "Pantalla Smart Tv 43 Pulgadas Tfl Android Tv",
+      "id": "MLM66642083",
+      "nombre": "Pantalla Aiwa 43 Pulgadas Qled Full Hd Smart Tv Con Wifi",
       "motivo": "mlId",
-      "base": 59
+      "base": 4
      },
      {
       "id": "MLM51184789",
@@ -387801,45 +388529,45 @@
       "base": 1
      },
      {
-      "id": "MLM74064826",
-      "nombre": "Pantalla LG 70 Pulgadas Nano 4K UHD Smart TV 2026 70NU850BPSD",
-      "motivo": "mlId",
-      "base": 159
-     },
-     {
       "id": "MLM49755980",
       "nombre": "Hisense Smart TV Pantalla 55 Pulgadas QLED 55QD6QV Vidaa",
       "motivo": "mlId",
       "base": 128
      },
      {
-      "id": "MLM48765191",
-      "nombre": "Pantalla Smart TV Samsung 40'' Fhd Led Un40f6000ffxzx",
+      "id": "MLM74064826",
+      "nombre": "Pantalla LG 70 Pulgadas Nano 4K UHD Smart TV 2026 70NU850BPSD",
       "motivo": "mlId",
-      "base": 20
+      "base": 159
+     },
+     {
+      "id": "MLM67524995",
+      "nombre": "Pantalla Smart Tv Aiwa 40 Pulgadas Qled Full Hd Roku Tv",
+      "motivo": "mlId",
+      "base": 56
      }
     ],
     "duplicadosPorMotivo": {
      "mlId": 18
     },
     "posiblesDuplicados": 0,
-    "nuevos": 1,
+    "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM1002",
       "productos": 20
      }
     ],
-    "delRanking": 1,
-    "guardados": 1,
+    "delRanking": 0,
+    "guardados": 0,
     "candidatos": 2,
-    "yaEnBandeja": 1,
+    "yaEnBandeja": 2,
     "errores": 0
    }
   },
   "bicis": {
    "titulo": "Bicis eléctricas",
-   "actualizado": "2026-12-08T05:13:30.769Z",
+   "actualizado": "2026-12-09T02:50:51.055Z",
    "productos": [
     {
      "id": "MLM79424092",
@@ -401692,15 +402420,15 @@
    "ultimaBusqueda": {
     "terminos": 8,
     "porTermino": [],
-    "crudos": 14,
-    "relevantes": 14,
+    "crudos": 13,
+    "relevantes": 13,
     "descartes": {
      "inactivo": 0,
      "dominio": 0,
      "clase": 0
     },
     "ejemplosDescarte": [],
-    "duplicados": 13,
+    "duplicados": 12,
     "duplicadosDetalle": [
      {
       "id": "MLM75869058",
@@ -401733,16 +402461,16 @@
       "base": "neon-ex-1r-verde"
      },
      {
-      "id": "MLM26917327",
-      "nombre": "Bicicleta Eléctrica Plegable Honey Whale S6 PRO-S con Motor de 350W y Batería de 15Ah",
-      "motivo": "mlId",
-      "base": "honeywhale-s6-pro-s-v2"
-     },
-     {
       "id": "MLM26917329",
       "nombre": "Bicicleta Eléctrica HONEY WHALE K6S de 20\" y 1080W, con Batería de 48V y 15.6Ah",
       "motivo": "mlId",
       "base": "honeywhale-k6"
+     },
+     {
+      "id": "MLM26917327",
+      "nombre": "Bicicleta Eléctrica Plegable Honey Whale S6 PRO-S con Motor de 350W y Batería de 15Ah",
+      "motivo": "mlId",
+      "base": "honeywhale-s6-pro-s-v2"
      },
      {
       "id": "MLM52512968",
@@ -401773,35 +402501,29 @@
       "nombre": "Bicicleta Eléctrica isinwheel UcityS con Motor de 1000 W y Batería de 13 Ah",
       "motivo": "mlId",
       "base": 556
-     },
-     {
-      "id": "MLM40681806",
-      "nombre": "Honey Whale Bw02 Bicicleta Electrica Plegable Para Adultos Color Negro",
-      "motivo": "mlId",
-      "base": "honeywhale-bw02"
      }
     ],
     "duplicadosPorMotivo": {
-     "mlId": 13
+     "mlId": 12
     },
     "posiblesDuplicados": 1,
     "nuevos": 0,
     "rankings": [
      {
       "categoria": "MLM123977",
-      "productos": 14
+      "productos": 13
      }
     ],
-    "delRanking": 1,
-    "guardados": 1,
+    "delRanking": 0,
+    "guardados": 0,
     "candidatos": 1,
-    "yaEnBandeja": 0,
+    "yaEnBandeja": 1,
     "errores": 0
    }
   },
   "bicisMontana": {
    "titulo": "Bicis de montaña",
-   "actualizado": "2026-12-08T05:13:31.097Z",
+   "actualizado": "2026-12-09T02:50:51.632Z",
    "productos": [
     {
      "id": "MLM62090862",
@@ -415426,8 +416148,8 @@
    "ultimaBusqueda": {
     "terminos": 8,
     "porTermino": [],
-    "crudos": 16,
-    "relevantes": 5,
+    "crudos": 17,
+    "relevantes": 6,
     "descartes": {
      "inactivo": 0,
      "dominio": 0,
@@ -415445,14 +416167,14 @@
       "nombre": "R18 Bicicleta Infantil Rodada 18 para Niñas de Estatura 115-135 cm, Ruedas Auxiliares Luminosas Desmontables, Sillín y Manubrio Ajustables, Canasta Frontal, Asiento Trasero, Incluye Casco, Color Rosa"
      },
      {
-      "id": "MLM51270090",
-      "motivo": "clase \"Paseo  R16 Portamuñecas R-Aux\"",
-      "nombre": "Bicicleta Infantil Niñas R-16 Portamuñecas Ruedas Auxiliares Color Fucsia Tamaño Del Cuadro 16"
-     },
-     {
       "id": "MLM63273048",
       "motivo": "clase \"Infantil  Girl-14\"",
       "nombre": "Bicicletas Niños Color Rosa - Rodada R14 para Niñas con Ruedas Auxiliares, Incluye Kit de Protección"
+     },
+     {
+      "id": "MLM51270090",
+      "motivo": "clase \"Paseo  R16 Portamuñecas R-Aux\"",
+      "nombre": "Bicicleta Infantil Niñas R-16 Portamuñecas Ruedas Auxiliares Color Fucsia Tamaño Del Cuadro 16"
      },
      {
       "id": "MLM62784251",
@@ -415465,14 +416187,14 @@
       "nombre": "R20 Bicicleta Infantil Rodada 20 para Niñas de Estatura 125-150 cm, Ruedas Auxiliares Luminosas Desmontables, Sillín y Manubrio Ajustables, Canasta Frontal, Asiento Trasero, Incluye Casco, Color Rosa"
      },
      {
-      "id": "MLM62636125",
-      "motivo": "clase \"Infantil\"",
-      "nombre": "R16 Bicicleta Infantil Rodada 16 para Niñas de Estatura 105 a 125 cm, Ruedas Auxiliares Luminosas Desmontables, Soporte Trasero con Osito de Peluche, Sillín y Manubrio Ajustables, Incluye Casco"
+      "id": "MLM81312650",
+      "motivo": "clase \"Infantil  Y01\"",
+      "nombre": "18''bicicleta Ajustable Para Niños Con Cesta,asiento. Ruedas Auxiliares Iluminadas, Frenos Dobles Delanteros Y Traseros,altura Regulable.ideal Como Regalo De Cumpleaños, De Vuelta Al Cole O De Navidad"
      },
      {
-      "id": "MLM62341508",
-      "motivo": "clase \"Infantil  R16\"",
-      "nombre": "R16 Bicicleta Infantil Rodada 16 para Niñas de Estatura 105-125 cm, Ruedas Auxiliares Luminosas Desmontables, Sillín y Manubrio Ajustables, Canasta Frontal, Asiento Trasero, Incluye Casco, Color Rosa"
+      "id": "MLM25800531",
+      "motivo": "clase \"Urbana  EveryRider\"",
+      "nombre": "Bicicleta Urbana Terrafit EveryRider Rodada 26 para Hombre y Mujer con 21 Velocidades Adulto Ciudad"
      }
     ],
     "duplicados": 4,
@@ -415510,19 +416232,19 @@
     "rankings": [
      {
       "categoria": "MLM62091",
-      "productos": 16
+      "productos": 17
      }
     ],
-    "delRanking": 1,
-    "guardados": 1,
-    "candidatos": 1,
-    "yaEnBandeja": 0,
+    "delRanking": 0,
+    "guardados": 0,
+    "candidatos": 2,
+    "yaEnBandeja": 2,
     "errores": 0
    }
   },
   "bicisGravelRuta": {
    "titulo": "Bicis gravel y ruta",
-   "actualizado": "2026-12-08T05:13:31.260Z",
+   "actualizado": "2026-12-09T02:50:52.087Z",
    "productos": [
     {
      "id": "MLM37336542",
@@ -430014,12 +430736,12 @@
    "ultimaBusqueda": {
     "terminos": 7,
     "porTermino": [],
-    "crudos": 16,
+    "crudos": 17,
     "relevantes": 0,
     "descartes": {
      "inactivo": 0,
      "dominio": 0,
-     "clase": 16
+     "clase": 17
     },
     "ejemplosDescarte": [
      {
@@ -430033,19 +430755,19 @@
       "nombre": "R16 Bicicleta Infantil Rodada 16 para Niñas de Estatura 105-125 cm, Ruedas Auxiliares Luminosas Desmontables, Sillín y Manubrio Ajustables, Canasta Frontal, Asiento Trasero, Incluye Casco, Color Rosa"
      },
      {
-      "id": "MLM62090862",
-      "motivo": "clase \"Mountain bike  Rock Creek\"",
-      "nombre": "Bicicleta Huffy Rock Creek Rodada 26 Azul 18 Velocidades Mon Azul Estandar"
-     },
-     {
       "id": "MLM60015387",
       "motivo": "clase \"Infantil  Infantil 18 Rodada Rosa Jm\"",
       "nombre": "R18 Bicicleta Infantil Rodada 18 para Niñas de Estatura 115-135 cm, Ruedas Auxiliares Luminosas Desmontables, Sillín y Manubrio Ajustables, Canasta Frontal, Asiento Trasero, Incluye Casco, Color Rosa"
      },
      {
-      "id": "MLM51270090",
-      "motivo": "clase \"Paseo  R16 Portamuñecas R-Aux\"",
-      "nombre": "Bicicleta Infantil Niñas R-16 Portamuñecas Ruedas Auxiliares Color Fucsia Tamaño Del Cuadro 16"
+      "id": "MLM62090862",
+      "motivo": "clase \"Mountain bike  Rock Creek\"",
+      "nombre": "Bicicleta Huffy Rock Creek Rodada 26 Azul 18 Velocidades Mon Azul Estandar"
+     },
+     {
+      "id": "MLM63230840",
+      "motivo": "clase \"Mountain bike  boy-16\"",
+      "nombre": "Bicicletas Montana Color Azul - Rodada R16 para Niños con Ruedas Auxiliares, Incluye Kit de Protección e Inflador"
      },
      {
       "id": "MLM63273048",
@@ -430053,9 +430775,9 @@
       "nombre": "Bicicletas Niños Color Rosa - Rodada R14 para Niñas con Ruedas Auxiliares, Incluye Kit de Protección"
      },
      {
-      "id": "MLM46688555",
-      "motivo": "clase \"Mountain bike  Venum\"",
-      "nombre": "Bicicleta De Montaña Terrafit Venum R26 21vel. Verde M"
+      "id": "MLM51270090",
+      "motivo": "clase \"Paseo  R16 Portamuñecas R-Aux\"",
+      "nombre": "Bicicleta Infantil Niñas R-16 Portamuñecas Ruedas Auxiliares Color Fucsia Tamaño Del Cuadro 16"
      },
      {
       "id": "MLM62784251",
@@ -430071,7 +430793,7 @@
     "rankings": [
      {
       "categoria": "MLM62091",
-      "productos": 16
+      "productos": 17
      }
     ],
     "delRanking": 0,
@@ -430083,7 +430805,7 @@
   },
   "hogar_salas": {
    "titulo": "Salas y sofás",
-   "actualizado": "2026-12-08T05:13:31.566Z",
+   "actualizado": "2026-12-09T02:50:52.643Z",
    "productos": [
     {
      "id": "MLM38692985",
@@ -431718,6 +432440,436 @@
      "linkML": null,
      "linkAmz": null,
      "precioML": null
+    },
+    {
+     "id": "MLM38466100",
+     "catalogId": "MLM38466100",
+     "categoria": "hogar_salas",
+     "estado": "revisar",
+     "nombre": "Sofá Cama Makora Zambroni Reclinable Con Memory Foam Gris Oscuro Terciopelo",
+     "marca": "Makora",
+     "modelo": "Zambroni",
+     "dominio": "MLM-SOFAS_FUTONS_AND_ARMCHAIRS",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_976829-MLA121840507735_112026-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_976829-MLA121840507735_112026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_684194-MLA120086293068_112026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_762644-MLA117048628753_092026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_628712-MLA117048248617_092026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_641691-MLA115605913052_092026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_954573-MLA115605913062_092026-F.jpg"
+     ],
+     "descripcion": "Descubre el Sofá Cama Zambroni Makora Essentials, una pieza versátil y elegante que se adapta a tus necesidades. Con un respaldo reclinable en tres posiciones, podrás disfrutar de momentos de relax en su forma recta, inclinada o como sofá cama. Su tapizado de terciopelo no solo aporta un toque de sofisticación, sino que también es fácil de limpiar, asegurando que tu sofá se mantenga impecable. La estructura de madera de pino garantiza durabilidad, mientras que su diseño clásico se integra perfectamente en cualquier decoración. Además, su sistema de armado sin herramientas permite un ensamblaje rápido en menos de 5 minutos. Con un peso máximo soportado de 180 kg, es ideal para cualquier hogar. Recibe tu sofá en un empaque inteligente que facilita su transporte, asegurando que suba por escaleras y pase por cualquier marco de puerta sin complicaciones.",
+     "caracteristicas": [
+      "Soporta un peso máximo de 180 kg permitiendo el uso simultáneo de hasta 3 personas sobre su estructura de madera.",
+      "El formato de sofá en caja permite el transporte a través de marcos de puertas y escaleras reducidas.",
+      "Incluye portavasos integrados en la estructura para colocar recipientes y evitar derrames sobre la superficie.",
+      "El sistema de ensamblado requiere menos de 5 minutos mediante el uso del manual incluido para el montaje directo.",
+      "La profundidad de 80 cm permite el despliegue del mecanismo de cama para el descanso ocupando un espacio definido.",
+      "Cuenta con patas desmontables para facilitar el acceso a espacios limitados durante el proceso de instalación."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Azul",
+       "id": "MLM38465435"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Chocolate",
+       "id": "MLM38463809"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Gris",
+       "id": "MLM38692985"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Gris oscuro",
+       "id": "MLM38466100"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Rosa claro",
+       "id": "MLM79442948"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Verde",
+       "id": "MLM38691784"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Violeta",
+       "id": "MLM38466596"
+      },
+      {
+       "picker": "Diseño de la tela",
+       "etiqueta": "Terciopelo",
+       "id": "MLM38466100"
+      },
+      {
+       "picker": "Es reclinable",
+       "etiqueta": "Sí",
+       "id": "MLM38466100"
+      },
+      {
+       "picker": "Material de las patas",
+       "etiqueta": "Madera",
+       "id": "MLM38466100"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM38466100",
+     "actualizadoML": "2026-06-25T23:20:10Z",
+     "especs": {
+      "formato": [
+       "Sofá cama"
+      ],
+      "cuerpos": 1,
+      "estructura": "Madera",
+      "reclinable": "Sí",
+      "armado": "Sí",
+      "enCaja": "Sí",
+      "estilo": "Clásico",
+      "color": "Gris",
+      "ancho": 162,
+      "profundidad": 80,
+      "alto": 83,
+      "pesoMax": 180,
+      "incluye": "Cojines, Portavasos"
+     },
+     "_mlAtributos": {
+      "Marca": "Makora",
+      "Línea": "Essential",
+      "Modelo": "Zambroni",
+      "Tipo de producto": "Sofá",
+      "Cantidad de piezas": "1",
+      "Cantidad de cuerpos": "1",
+      "Color": "Gris oscuro",
+      "Diseño de la tela": "Terciopelo",
+      "Material de las patas": "Madera",
+      "Es reclinable": "Sí",
+      "Formato del sofá": "Sofá cama",
+      "Estilo": "Clásico",
+      "Materiales de la estructura": "Madera",
+      "Material de relleno del respaldo": "Espuma",
+      "Densidad de la espuma del asiento": "Media",
+      "Accesorios incluidos": "Cojines, Portavasos",
+      "Peso máximo soportado": "180 kg",
+      "Es sofá en caja": "Sí",
+      "Incluye colchón": "No",
+      "Requiere ensamblado": "Sí",
+      "Con funda desmontable": "No",
+      "Con patas desmontables": "Sí",
+      "Profundidad": "80 cm",
+      "Altura": "83 cm",
+      "Incluye manual de ensamblado": "Sí",
+      "Color filtrable": "Gris",
+      "Peso": "35 kg",
+      "Ancho": "162 cm"
+     },
+     "obligatoriasFaltantes": [],
+     "recomendadasFaltantes": [
+      "tapizado"
+     ],
+     "posibleDuplicadoDe": {
+      "id": 60,
+      "nombre": "Sofá Cama Makora Zambroni Reclinable Con Memory Foam Gris Terciopelo"
+     },
+     "termino": "más vendidos MLM429729",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:52.642Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
+    },
+    {
+     "id": "MLM25763871",
+     "catalogId": "MLM25763871",
+     "categoria": "hogar_salas",
+     "estado": "new_unpublished",
+     "nombre": "Sofá Cama Makora Queen Con Memory Foam Respaldo Reclinable Gris Claro Lino",
+     "marca": "Makora",
+     "modelo": "Queen",
+     "dominio": "MLM-SOFAS_FUTONS_AND_ARMCHAIRS",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_988443-MLA116985160197_082026-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_988443-MLA116985160197_082026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_973925-MLA116612083882_092026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_956169-MLA118483458620_102026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_734576-MLA115548842534_082026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_828270-MLA115548990738_082026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_796705-MLA116985332597_082026-F.jpg"
+     ],
+     "descripcion": "El sofá cama modelo Queen constituye una unidad de mobiliario de dos plazas con diseño contemporáneo, fabricada con una estructura interna de madera de pino. El mecanismo de articulación permite un respaldo reclinable ajustable en tres posiciones: recto, inclinado y horizontal, configurando una superficie de descanso de 160 cm de ancho por 103 cm de profundidad, con una altura de 45 cm.\n\nEl sistema de confort integra una capa de material viscoelástico (memory foam) sobre un asiento de espuma de alta densidad. El tapizado exterior está compuesto de tejido de lino, material seleccionado por sus propiedades de ventilación y resistencia a la limpieza superficial. El soporte estructural se completa con patas de madera, diseñadas con capacidad de desmontaje. El sistema de ensamblaje prescinde de herramientas adicionales para su instalación. El producto cuenta con accesorios integrados para la retención de recipientes y posee una capacidad de almacenamiento de carga dinámica de hasta 180 kg.",
+     "caracteristicas": [
+      "Superficie de descanso con 160 cm de ancho y 160 cm de largo para alojar a dos personas al extender el mueble.",
+      "Asiento con espuma de alta densidad que mantiene la forma original tras el uso continuo del sofá.",
+      "Cama con 45 cm de altura desde el piso que facilita el ascenso y descenso de las personas al levantarse.",
+      "Dimensiones de 103 cm de profundidad que permiten el despliegue total de la superficie para dormir sin ensamblado.",
+      "Estructura fabricada en madera de pino que soporta un peso máximo de 180 kg durante el uso diario prolongado."
+     ],
+     "variantes": [
+      {
+       "picker": "Color y Diseño",
+       "etiqueta": "Amarillo",
+       "id": "MLM25856688"
+      },
+      {
+       "picker": "Color y Diseño",
+       "etiqueta": "Azul",
+       "id": "MLM25763894"
+      },
+      {
+       "picker": "Color y Diseño",
+       "etiqueta": "Chocolate",
+       "id": "MLM25856683"
+      },
+      {
+       "picker": "Color y Diseño",
+       "etiqueta": "Gris claro",
+       "id": "MLM25763871"
+      },
+      {
+       "picker": "Color y Diseño",
+       "etiqueta": "Gris oscuro",
+       "id": "MLM25650448"
+      },
+      {
+       "picker": "Color y Diseño",
+       "etiqueta": "Rojo",
+       "id": "MLM25856654"
+      },
+      {
+       "picker": "Color y Diseño",
+       "etiqueta": "Rosa",
+       "id": "MLM25856675"
+      },
+      {
+       "picker": "Color de las patas",
+       "etiqueta": "Madera",
+       "id": "MLM25763871"
+      },
+      {
+       "picker": "Material del tapizado",
+       "etiqueta": "Lino",
+       "id": "MLM25763871"
+      },
+      {
+       "picker": "Es reclinable",
+       "etiqueta": "Sí",
+       "id": "MLM25763871"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM25763871",
+     "actualizadoML": "2026-12-08T20:18:13Z",
+     "especs": {
+      "formato": [
+       "Sofá cama"
+      ],
+      "cuerpos": 2,
+      "tapizado": "Lino",
+      "estructura": "Madera de pino",
+      "reclinable": "Sí",
+      "armado": "No",
+      "enCaja": "Sí",
+      "estilo": "Moderno",
+      "color": "Gris",
+      "ancho": 160,
+      "profundidad": 103,
+      "alto": 86.5,
+      "pesoMax": 180,
+      "incluye": "Almohada"
+     },
+     "_mlAtributos": {
+      "Marca": "Makora",
+      "Línea": "Clásicos",
+      "Modelo": "Queen",
+      "Tipo de producto": "Sofá",
+      "Cantidad de piezas": "1",
+      "Cantidad de cuerpos": "2",
+      "Color": "Gris claro",
+      "Material del tapizado": "Lino",
+      "Material de las patas": "Madera",
+      "Color de las patas": "Madera",
+      "Es reclinable": "Sí",
+      "Formato del sofá": "Sofá cama",
+      "Estilo": "Moderno",
+      "Materiales de la estructura": "Madera de pino",
+      "Material de relleno del respaldo": "Espuma",
+      "Densidad de la espuma del asiento": "Alta",
+      "Accesorios incluidos": "Almohada",
+      "Peso máximo soportado": "180 kg",
+      "Es sofá en caja": "Sí",
+      "Incluye colchón": "No",
+      "Requiere ensamblado": "No",
+      "Con funda desmontable": "No",
+      "Con patas desmontables": "Sí",
+      "Profundidad": "103 cm",
+      "Altura": "86.5 cm",
+      "Incluye manual de ensamblado": "Sí",
+      "Color filtrable": "Gris",
+      "Color principal": "Gris",
+      "Peso": "30 kg",
+      "Ancho": "160 cm",
+      "Largo del colchón": "160 cm",
+      "Ancho de la cama": "160 cm",
+      "Profundidad de la cama": "103 cm",
+      "Alto de la cama": "45 cm"
+     },
+     "obligatoriasFaltantes": [],
+     "recomendadasFaltantes": [],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM429729",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:52.642Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
+    },
+    {
+     "id": "MLM78024712",
+     "catalogId": "MLM78024712",
+     "categoria": "hogar_salas",
+     "estado": "new_unpublished",
+     "nombre": "Sofá Cama Individual Reclinable Plegable de 3 Plazas Kingshouse Cómodo de Madera y Tapiz Suave",
+     "marca": "Kingshouse",
+     "modelo": "KHSOFABED",
+     "dominio": "MLM-SOFAS_FUTONS_AND_ARMCHAIRS",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_884811-MLA115156732512_082026-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_884811-MLA115156732512_082026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_892570-MLA115156417350_082026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_884916-MLA115156358186_082026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_649716-MLA115156502046_082026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_899730-MLA115156908330_082026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_939694-MLA115156590576_082026-F.jpg"
+     ],
+     "descripcion": "Dale a tu espacio una combinación inteligente de comodidad, estilo y funcionalidad con este sofá cama de 3 plazas. Su diseño está pensado para convertirse en ese mueble que disfrutas todos los días: un lugar cómodo para sentarte, relajarte, recibir visitas o crear un espacio práctico para descansar.\n\nSu estructura de madera aporta una base firme y resistente, mientras que su espuma acojinada brinda una sensación confortable para disfrutar tus momentos de descanso. Además, está tapizado en tela de gran calidad, un acabado que aporta una apariencia acogedora y fácil de integrar con diferentes estilos de decoración.\n\nCon capacidad para soportar hasta 240 kg, ofrece una excelente alternativa para el uso cotidiano. Sus dimensiones permiten aprovechar mejor el espacio sin renunciar a una presencia amplia y funcional.\n\n¿Sala, habitación de visitas, estudio o un espacio multifuncional? Este sofá cama se adapta a distintos ambientes y necesidades. Es una excelente opción para quienes buscan aprovechar cada metro de su hogar con un mueble que combina dos funciones en una sola pieza.\n\nSu diseño aporta ese toque cálido y confortable que hace que cualquier espacio se sienta más completo. Perfecto para disfrutar una película, leer, conversar, recibir invitados o simplemente relajarte al final del día. Una pieza, más posibilidades: sofá para el día, cama para cuando necesites un espacio adicional de descanso. \n \n• Medidas sofá: 165 cm de largo x 67 cm de alto x 70 cm de ancho\n• Medidas sofá cama: 165 cm de largo x 32 cm de alto x 86 cm de ancho\n• Patas: 20 cm\n• Peso: 21 kg\n• Peso máximo soportado: 240 kg\n• Materiales: madera, foam y poliéster",
+     "caracteristicas": [
+      "Capacidad de soporte de 240 kg que permite el uso simultáneo por parte de personas con distintos pesos corporales.",
+      "Estructura de madera que proporciona soporte a la superficie de asiento y permite una vida útil prolongada.",
+      "Dimensiones de 165 cm de largo por 86 cm de ancho en modo extendido para habilitar una superficie de descanso.",
+      "Superficie de asiento con espuma de densidad media que mantiene la forma tras periodos de uso continuo.",
+      "Diseño de sofá en caja con dimensiones de 165 cm de largo por 70 cm de ancho para transporte en espacios reducidos.",
+      "Incluye almohada integrada que permite ajustar la posición de descanso sin necesidad de accesorios adicionales."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Azul",
+       "id": "MLM78025662"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Café",
+       "id": "MLM78024712"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Gris oscuro",
+       "id": "MLM50126771"
+      },
+      {
+       "picker": "Diseño de la tela",
+       "etiqueta": "Liso",
+       "id": "MLM78024712"
+      },
+      {
+       "picker": "Color de las patas",
+       "etiqueta": "Negro",
+       "id": "MLM78024712"
+      },
+      {
+       "picker": "Material del tapizado",
+       "etiqueta": "Poliéster",
+       "id": "MLM78024712"
+      },
+      {
+       "picker": "Es reclinable",
+       "etiqueta": "Sí",
+       "id": "MLM78024712"
+      },
+      {
+       "picker": "Material de las patas",
+       "etiqueta": "Plástico",
+       "id": "MLM78024712"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM78024712",
+     "actualizadoML": "2026-12-08T20:55:09Z",
+     "especs": {
+      "formato": [
+       "Sofá cama"
+      ],
+      "cuerpos": 2,
+      "tapizado": "Poliéster",
+      "estructura": "Madera",
+      "reclinable": "Sí",
+      "armado": "Sí",
+      "enCaja": "Sí",
+      "estilo": "Moderno",
+      "color": "Café",
+      "ancho": 165,
+      "profundidad": 70,
+      "alto": 67,
+      "pesoMax": 240,
+      "incluye": "Almohada"
+     },
+     "_mlAtributos": {
+      "Marca": "Kingshouse",
+      "Línea": "Sofas cama",
+      "Modelo": "KHSOFABED",
+      "Tipo de producto": "Sofá",
+      "Cantidad de piezas": "1",
+      "Cantidad de cuerpos": "2",
+      "Color": "Café",
+      "Diseño de la tela": "Liso",
+      "Material del tapizado": "Poliéster",
+      "Material de las patas": "Plástico",
+      "Color de las patas": "Negro",
+      "Es reclinable": "Sí",
+      "Formato del sofá": "Sofá cama",
+      "Estilo": "Moderno",
+      "Materiales de la estructura": "Madera",
+      "Material de relleno del respaldo": "Poliéster",
+      "Densidad de la espuma del asiento": "Media",
+      "Accesorios incluidos": "Almohada",
+      "Peso máximo soportado": "240 kg",
+      "Es sofá en caja": "Sí",
+      "Incluye colchón": "No",
+      "Requiere ensamblado": "Sí",
+      "Con funda desmontable": "No",
+      "Con patas desmontables": "No",
+      "Profundidad": "70 cm",
+      "Altura": "67 cm",
+      "Incluye manual de ensamblado": "Sí",
+      "Color principal": "Marrón",
+      "Peso": "21 kg",
+      "Ancho": "165 cm",
+      "Ancho del colchón": "86 cm",
+      "Largo del colchón": "160 cm",
+      "Incluye cama auxiliar": "No"
+     },
+     "obligatoriasFaltantes": [],
+     "recomendadasFaltantes": [],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM429729",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:52.642Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
     }
    ],
    "ultimaBusqueda": {
@@ -431731,14 +432883,8 @@
      "clase": 0
     },
     "ejemplosDescarte": [],
-    "duplicados": 10,
+    "duplicados": 9,
     "duplicadosDetalle": [
-     {
-      "id": "MLM38692985",
-      "nombre": "Sofá Cama Makora Zambroni Reclinable Con Memory Foam Gris Terciopelo",
-      "motivo": "mlId",
-      "base": 60
-     },
      {
       "id": "MLM38248026",
       "nombre": "Sofa Cama Matrimonial Cozy Plegable | Memory Foam Home Color Marrón Claro",
@@ -431752,10 +432898,10 @@
       "base": 63
      },
      {
-      "id": "MLM68032953",
-      "nombre": "Sofá Cama Modular UTILIA SoftBed Convertible para Sala Moderno Taupe",
+      "id": "MLM68041204",
+      "nombre": "Sofá Cama Plegable UTILIA Memory Foam Verde, Modular 3 Plazas, Boneless Couch Matrimonial King Size, Sala Moderna, Comprimido al Vacío",
       "motivo": "mlId",
-      "base": "35"
+      "base": "5"
      },
      {
       "id": "MLM38001661",
@@ -431782,22 +432928,22 @@
       "base": 67
      },
      {
-      "id": "MLM35089850",
-      "nombre": "Bossa Sillón Reclinable Individual Atlanta Café Reposet Color Marrón Diseño de la tela Big ponme",
-      "motivo": "mlId",
-      "base": 64
-     },
-     {
       "id": "MLM51384519",
       "nombre": "Sofá Reposet Reclinable Individual Tapizado De Tela Sillón Acolchado Color Gris Kingshouse",
       "motivo": "mlId",
       "base": 68
+     },
+     {
+      "id": "MLM35089850",
+      "nombre": "Bossa Sillón Reclinable Individual Atlanta Café Reposet Color Marrón Diseño de la tela Big ponme",
+      "motivo": "mlId",
+      "base": 64
      }
     ],
     "duplicadosPorMotivo": {
-     "mlId": 10
+     "mlId": 9
     },
-    "posiblesDuplicados": 1,
+    "posiblesDuplicados": 2,
     "nuevos": 2,
     "rankings": [
      {
@@ -431805,16 +432951,16 @@
       "productos": 13
      }
     ],
-    "delRanking": 2,
-    "guardados": 2,
-    "candidatos": 3,
+    "delRanking": 3,
+    "guardados": 3,
+    "candidatos": 4,
     "yaEnBandeja": 1,
     "errores": 0
    }
   },
   "estufas": {
    "titulo": "Estufas",
-   "actualizado": "2026-12-08T05:13:25.039Z",
+   "actualizado": "2026-12-09T02:50:40.921Z",
    "productos": [
     {
      "id": "MLM37173217",
@@ -436007,6 +437153,591 @@
      "linkML": null,
      "linkAmz": null,
      "precioML": null
+    },
+    {
+     "id": "MLM19311891",
+     "catalogId": "MLM19311891",
+     "categoria": "estufas",
+     "estado": "revisar",
+     "nombre": "Cocina Acros NAW1001S glp color gris con puerta con visor",
+     "marca": "Acros",
+     "modelo": "NAW1001S",
+     "dominio": "MLM-RANGES",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_606057-MLA95710603176_102025-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_606057-MLA95710603176_102025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_611019-MLA99938822835_112025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_914186-MLA95710473894_102025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_889151-MLA99938852429_112025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_692100-MLA99454986918_112025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_979018-MLA96153045447_102025-F.jpg"
+     ],
+     "descripcion": "La estufa Acros Naw1001s es la elección perfecta para quienes buscan eficiencia y estilo en la cocina. Con 4 quemadores, permite una cocción rápida y uniforme, ideal para preparar múltiples platillos al mismo tiempo. Su diseño en elegante color gris, complementado con una puerta y visor gris, se adapta a cualquier decoración. Esta estufa de pie cuenta con un horno de gran capacidad, con un volumen de 76.455 L, que facilita la cocción de grandes comidas. Además, su tipo de encendido manual y la posibilidad de ser convertible a gas natural (GN) la hacen versátil y práctica. Las rejillas de alambrón garantizan durabilidad, mientras que su acabado en acero porcelanizado asegura fácil limpieza. Con un termostato que permite un control preciso de la temperatura, esta estufa es ideal para quienes desean cocinar de manera cómoda y eficiente.",
+     "caracteristicas": [
+      "Capacidad del horno de 76.455 L para preparar múltiples platillos a la vez.",
+      "\nEficiencia energética de las hornallas clasificada como A, ahorrando hasta un 50% de energía.",
+      "\nProfundidad de 67.4 cm, ideal para espacios reducidos.",
+      "\nFunción de autolimpieza que facilita el mantenimiento del horno.",
+      "\nMaterial de las rejillas en alambrón, resistente y duradero.",
+      "\nTipo de encendido manual, ofreciendo un control directo en la cocción."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Acero inoxidable",
+       "id": "MLM8046238"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Gris",
+       "id": "MLM19311891"
+      },
+      {
+       "picker": "Tipo de gas",
+       "etiqueta": "GLP",
+       "id": "MLM19311891"
+      },
+      {
+       "picker": "Tipo de gas",
+       "etiqueta": "Multigas",
+       "id": "MLM8046238"
+      },
+      {
+       "picker": "Tipo de puerta del horno",
+       "etiqueta": "Con visor",
+       "id": "MLM19311891"
+      },
+      {
+       "picker": "Cantidad de hornallas",
+       "etiqueta": "4",
+       "id": "MLM19311891"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM19311891",
+     "actualizadoML": "2026-10-15T16:17:05Z",
+     "especs": {
+      "quemadores": 4,
+      "encendido": "Manual",
+      "ancho": 50,
+      "alto": 105.5,
+      "profundidad": 67.4,
+      "parrillas": "Alambrón",
+      "hornoLitros": 76,
+      "modelo": "NAW1001S"
+     },
+     "_mlAtributos": {
+      "Marca": "Acros",
+      "Modelo": "NAW1001S",
+      "Tipo de alimentación": "Gas",
+      "Cantidad de hornallas": "4",
+      "Color": "Gris",
+      "Tipo de puerta del horno": "Con visor",
+      "Tipo de gas": "GLP",
+      "Tipo de montaje": "De pie",
+      "Tipo de encendido": "Manual",
+      "Es industrial": "No",
+      "Con horno doble": "No",
+      "Con cajón parilla": "No",
+      "Con tapa": "No",
+      "Con temporizador": "No",
+      "Con válvulas de seguridad": "No",
+      "Eficiencia energética": "A",
+      "Eficiencia energética de las hornallas": "A",
+      "Es convertible a GN": "Sí",
+      "Es convertible a GLP": "Sí",
+      "Altura": "1.055 m",
+      "Ancho": "50 cm",
+      "Profundidad": "67.4 cm",
+      "Peso": "52.95 kg",
+      "Capacidad en volumen del horno": "76.455 L",
+      "Color principal": "Gris",
+      "Eficiencia energética del horno": "A",
+      "Material de las rejillas": "Alambrón",
+      "Cantidad de parrillas": "1",
+      "Con plancha": "No",
+      "Con freidora": "No",
+      "Con horno autolimpiante": "Sí",
+      "Con grill en el horno": "No",
+      "Tipo de grill": "4 Quemadores",
+      "Con luz en el horno": "No",
+      "Con display digital": "No",
+      "Con termostato": "Sí",
+      "Con ladrillos refractarios": "No",
+      "Con comando táctil": "No",
+      "Con tostador": "No",
+      "Con baño María": "No",
+      "Con botón abre fácil": "No",
+      "Con patas": "Sí",
+      "Con impacto positivo": "Sí",
+      "MPN": "225"
+     },
+     "obligatoriasFaltantes": [
+      "tipo"
+     ],
+     "recomendadasFaltantes": [
+      "energia",
+      "valvulas",
+      "gas"
+     ],
+     "posibleDuplicadoDe": {
+      "id": "estufa-mlm8046238",
+      "nombre": "Estufa Acros a Gas de Pie con 4 Quemadores y Horno de 76.455 L en Acero Inoxidable"
+     },
+     "termino": "más vendidos MLM158434",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:40.919Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
+    },
+    {
+     "id": "MLM17799570",
+     "catalogId": "MLM17799570",
+     "categoria": "estufas",
+     "estado": "new_unpublished",
+     "nombre": "Cocina Mabe Diseño EM7620BAP glp color negro con puerta con visor",
+     "marca": "Mabe",
+     "modelo": "EM7620BAP",
+     "dominio": "MLM-RANGES",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_956921-MLA109755777617_032026-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_956921-MLA109755777617_032026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_767456-MLA85637890900_062025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_815346-MLA84557687812_052025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_871281-MLA84557619938_052025-F.jpg"
+     ],
+     "descripcion": "",
+     "caracteristicas": [
+      "Estufa  de pie.",
+      "Posee  6 quemadores.",
+      "Capacidad:  126.6L.",
+      "Tipo de encendido:  manual.",
+      "Dimensiones:  76.6cm de ancho,  1.085m de alto y  71.7cm de profundidad."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Negro",
+       "id": "MLM17799570"
+      },
+      {
+       "picker": "Tipo de puerta del horno",
+       "etiqueta": "Con visor",
+       "id": "MLM17799570"
+      },
+      {
+       "picker": "Cantidad de hornallas",
+       "etiqueta": "6",
+       "id": "MLM17799570"
+      },
+      {
+       "picker": "Tipo de gas",
+       "etiqueta": "GLP",
+       "id": "MLM17799570"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM17799570",
+     "actualizadoML": "2026-10-15T15:08:14Z",
+     "especs": {
+      "quemadores": 6,
+      "encendido": "Manual",
+      "ancho": 76.6,
+      "alto": 108.5,
+      "profundidad": 71.7,
+      "parrillas": "Alambrón",
+      "hornoLitros": 127,
+      "modelo": "EM7620BAP"
+     },
+     "_mlAtributos": {
+      "Marca": "Mabe",
+      "Línea": "Diseño",
+      "Modelo": "EM7620BAP",
+      "Tipo de alimentación": "Gas",
+      "Cantidad de hornallas": "6",
+      "Color": "Negro",
+      "Tipo de puerta del horno": "Con visor",
+      "Tipo de gas": "GLP",
+      "Tipo de montaje": "De pie",
+      "Tipo de encendido": "Manual",
+      "Es industrial": "No",
+      "Con horno doble": "No",
+      "Con cajón parilla": "No",
+      "Con tapa": "No",
+      "Con temporizador": "No",
+      "Con válvulas de seguridad": "Sí",
+      "Eficiencia energética": "A",
+      "Eficiencia energética de las hornallas": "B",
+      "Es convertible a GN": "Sí",
+      "Es convertible a GLP": "Sí",
+      "Modelo detallado": "EM7620BAPN",
+      "Altura": "1.085 m",
+      "Ancho": "76.6 cm",
+      "Profundidad": "71.7 cm",
+      "Peso": "36.5 kg",
+      "Capacidad en volumen del horno": "126.6 L",
+      "Color principal": "Negro",
+      "Eficiencia energética del horno": "A",
+      "Material de las perillas": "Vaquelita",
+      "Material de las rejillas": "Alambrón",
+      "Cantidad de parrillas": "1",
+      "Con plancha": "No",
+      "Con freidora": "No",
+      "Con horno autolimpiante": "No",
+      "Con grill en el horno": "No",
+      "Tipo de grill": "Gas",
+      "Con luz en el horno": "No",
+      "Incluye lámpara": "No",
+      "Con display digital": "No",
+      "Con termostato": "Sí",
+      "Con ladrillos refractarios": "No",
+      "Con comando táctil": "No",
+      "Con horno pizzero": "No",
+      "Con tostador": "No",
+      "Con baño María": "No",
+      "Con botón abre fácil": "No",
+      "Con patas": "Sí",
+      "Con impacto positivo": "Sí",
+      "MPN": "EM7620BAPN1"
+     },
+     "obligatoriasFaltantes": [
+      "tipo"
+     ],
+     "recomendadasFaltantes": [
+      "energia",
+      "valvulas",
+      "gas"
+     ],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM158434",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:40.919Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
+    },
+    {
+     "id": "MLM23998796",
+     "catalogId": "MLM23998796",
+     "categoria": "estufas",
+     "estado": "new_unpublished",
+     "nombre": "Estufa Parrilla De Gabinete A Gas Lp De 4q Acero Inox Garell Color Negro",
+     "marca": "Garell",
+     "modelo": "PG4Q-IG",
+     "dominio": "MLM-COOKTOPS",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_937596-MLA113722634525_062026-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_937596-MLA113722634525_062026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_903812-MLA113722455409_062026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_840941-MLA113722425667_062026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_923808-MLA113722276399_062026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_971550-MLA113722425689_062026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_628116-MLA113722188785_062026-F.jpg"
+     ],
+     "descripcion": "Esta estufa de gabinete opera mediante combustión a gas licuado de petróleo (L.P.) y cuenta con una configuración de cuatro quemadores porcelanizados, optimizados para la resistencia térmica y la durabilidad estructural. La superficie de cocción está compuesta por acero inoxidable, material seleccionado por su alta resistencia a la corrosión y facilidad de higienización. El sistema de control consta de perillas individuales equipadas con mecanismos de seguridad de accionamiento por presión y giro.\n\nEl equipo integra una estructura de gabinete con una capacidad de almacenamiento de 7 pies cúbicos. Las rejillas de soporte, fabricadas en acero con acabado porcelanizado, garantizan la estabilidad de los recipientes durante el proceso de cocción. El encendido de los quemadores se realiza de forma manual. El diseño del conjunto, con una profundidad de 51 cm, está concebido para una instalación de tipo de pie en entornos domésticos, cumpliendo con estándares de estabilidad y distribución térmica constante.",
+     "caracteristicas": [
+      "Cuatro hornallas operadas por perillas con válvulas de seguridad individuales que interrumpen el flujo de gas.",
+      "Gabinete inferior con capacidad de 7 pies cúbicos que permite organizar utensilios y suministros de cocina.",
+      "Cubierta de acero inoxidable con 51 cm de profundidad que facilita el uso de múltiples recipientes simultáneamente.",
+      "Sistema de cierre con imanes en la puerta del gabinete que mantiene el compartimiento sellado durante el uso.",
+      "Parrillas de alambre porcelanizadas removibles que permiten el acceso directo a la superficie para su limpieza.",
+      "Conexión de gas mediante niple de 3/8 que asegura una instalación directa al suministro de gas licuado."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Blanco",
+       "id": "MLM19373052"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Gris",
+       "id": "MLM19373053"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Negro",
+       "id": "MLM23998796"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM23998796",
+     "actualizadoML": "2025-10-22T22:09:19Z",
+     "especs": {
+      "quemadores": 4,
+      "encendido": "Manual",
+      "energia": "Gas",
+      "gas": "LP",
+      "ancho": 51,
+      "alto": 107,
+      "profundidad": 51,
+      "parrillas": "Acero",
+      "valvulas": true,
+      "modelo": "PG4Q-IG"
+     },
+     "_mlAtributos": {
+      "Marca": "Garell",
+      "Línea": "Gabinete Inoxidable",
+      "Modelo": "PG4Q-IG",
+      "Color": "Negro",
+      "Color principal": "Negro",
+      "Tipos de alimentación": "Gas",
+      "Tipo de gas": "Licuado (GLP/LP)",
+      "Tipo de encendido": "Manual",
+      "Tipo de control": "Perillas",
+      "Materiales de la superficie": "Acero inoxidable",
+      "Es convertible a gas natural": "No",
+      "Es convertible a gas envasado": "No",
+      "Con válvulas de seguridad": "Sí",
+      "Tipo de montaje": "De pie",
+      "Con traba de seguridad": "No",
+      "Con protección contra sobrecalentamiento": "No",
+      "Con temporizador": "No",
+      "Altura": "107 cm",
+      "Ancho": "51 cm",
+      "Profundidad": "51 cm",
+      "Cantidad de hornallas": "4",
+      "Peso": "22 kg",
+      "Es industrial": "No",
+      "Con función de calentamiento rápido": "No",
+      "Con indicador de calor residual": "No",
+      "Material de las rejillas": "Acero"
+     },
+     "obligatoriasFaltantes": [
+      "tipo"
+     ],
+     "recomendadasFaltantes": [],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM158434",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:40.919Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
+    },
+    {
+     "id": "MLM18526149",
+     "catalogId": "MLM18526149",
+     "categoria": "estufas",
+     "estado": "new_unpublished",
+     "nombre": "Parrilla/estufa De Mesa 4 Quemadores Gas L.p. Garell Color Tinto",
+     "marca": "Garell",
+     "modelo": "PM4Q",
+     "dominio": "MLM-COOKTOPS",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_658050-MLA99501263720_112025-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_658050-MLA99501263720_112025-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_853092-MLA47890119527_102021-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_994520-MLU74135773938_012024-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_833380-MLU72700412905_112023-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_936754-MLU72903233561_112023-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_742596-MLU72903262509_112023-F.jpg"
+     ],
+     "descripcion": "Descubre la Parrilla de mesa 4 quemadores GARELL, diseñada para ofrecerte una experiencia de cocción excepcional. Con su superficie de porcelana fácil de limpiar, disfrutarás de una cocina ordenada y sin complicaciones. Sus quemadores grandes permiten un calentamiento más rápido, ideal para preparar tus platillos favoritos en menos tiempo. Equipado con 4 válvulas de seguridad, este modelo garantiza un uso seguro y confiable. Su diseño de apoyo y montaje de pie se adapta a cualquier espacio, mientras que las perillas de control te brindan un manejo sencillo y preciso. La parrilla es compatible con gas multigas, lo que la hace versátil para diferentes entornos. Con un acabado en inox, la línea PM4Q no solo es funcional, sino que también aporta un toque moderno a tu cocina. Recuerda que el color puede variar, añadiendo un elemento único a tu compra. ¡Haz de tus asados una experiencia inolvidable!",
+     "caracteristicas": [
+      "Cuatro quemadores de gran tamaño que permiten distribuir el calor de manera pareja en recipientes de diversos diámetros.",
+      "Superficie fabricada en acero inoxidable que facilita la limpieza de residuos sólidos tras el proceso de cocción.",
+      "Cuatro válvulas de seguridad individuales que interrumpen el flujo de gas ante una posible fuga en cada quemador.",
+      "Diseño de mesa con medidas de 51 cm de ancho y 51 cm de profundidad que permite su instalación en espacios reducidos.",
+      "Rejillas de alambre porcelanizado que soportan el peso de ollas y sartenes manteniendo su posición durante el uso.",
+      "Control de flama mediante perillas integradas que permiten graduar la intensidad del fuego de forma manual."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Blanco",
+       "id": "MLM18526150"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Gris",
+       "id": "MLM18526152"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Negro",
+       "id": "MLM18526151"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Plateado/Blanco",
+       "id": "MLM15749805"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Plateado/Gris",
+       "id": "MLM15749807"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Plateado/Negro",
+       "id": "MLM15749806"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Plateado/Tinta",
+       "id": "MLM15749804"
+      },
+      {
+       "picker": "Color",
+       "etiqueta": "Tinta",
+       "id": "MLM18526149"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM18526149",
+     "actualizadoML": "2026-10-02T01:54:36Z",
+     "especs": {
+      "quemadores": 4,
+      "encendido": "Manual",
+      "energia": "Gas",
+      "gas": "LP",
+      "ancho": 51,
+      "alto": 17,
+      "profundidad": 51,
+      "parrillas": "Alambre porcelanizado",
+      "valvulas": true,
+      "modelo": "PM4Q"
+     },
+     "_mlAtributos": {
+      "Marca": "Garell",
+      "Línea": "Inox",
+      "Modelo": "PM4Q",
+      "Color": "Tinta",
+      "Modelo detallado": "PM4Q-T",
+      "Color principal": "Rojo",
+      "Tipos de alimentación": "Gas",
+      "Tipo de gas": "Licuado (GLP/LP)",
+      "Tipo de encendido": "Manual",
+      "Tipo de control": "Perillas",
+      "Materiales de la superficie": "Acero inoxidable",
+      "Es convertible a gas natural": "Sí",
+      "Es convertible a gas envasado": "Sí",
+      "Con válvulas de seguridad": "Sí",
+      "Tipo de montaje": "De pie",
+      "Con traba de seguridad": "No",
+      "Con temporizador": "No",
+      "Altura": "17 cm",
+      "Ancho": "51 cm",
+      "Profundidad": "51 cm",
+      "Cantidad de hornallas": "4",
+      "Orígen del dato del paquete de fábrica": "CERTIFIED_MEASUREMENT",
+      "MPN": "PM4Q-T",
+      "Es industrial": "No",
+      "Con función de calentamiento rápido": "No",
+      "Con indicador de calor residual": "No",
+      "Material de las rejillas": "Alambre porcelanizado"
+     },
+     "obligatoriasFaltantes": [
+      "tipo"
+     ],
+     "recomendadasFaltantes": [],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM158540",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:40.919Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
+    },
+    {
+     "id": "MLM27217433",
+     "catalogId": "MLM27217433",
+     "categoria": "estufas",
+     "estado": "new_unpublished",
+     "nombre": "Estufa De Mesa/parrilla A Gas 4 Quemadores, Cristal Templado Color Negro",
+     "marca": "Raganet",
+     "modelo": "EL012",
+     "dominio": "MLM-COOKTOPS",
+     "statusML": "active",
+     "gtin": [],
+     "imagen": "https://http2.mlstatic.com/D_NQ_NP_983451-MLA106278341981_012026-F.jpg",
+     "imagenes": [
+      "https://http2.mlstatic.com/D_NQ_NP_983451-MLA106278341981_012026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_974279-MLA105672969224_012026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_750162-MLA105673203126_012026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_622235-MLA106278631435_012026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_841467-MLA105673058920_012026-F.jpg",
+      "https://http2.mlstatic.com/D_NQ_NP_915932-MLA105673464444_012026-F.jpg"
+     ],
+     "descripcion": "Estufa De Mesa/parrilla A Gas 4 Quemadores, Negra\n\nDisfruta de tus comidas favoritas con esta parrilla de Gas Empotrable fabricada con materiales de alta calidad. Los soportes de hierro fundido y las perillas metálicas permiten una gran durabilidad. Su funcionamiento es sencillo gracias a su encendido electrónico. Está acondicionada para Gas LP y Gas Natural. Cada quemador de la parrilla tiene una perilla de control para ajustar la temperatura.",
+     "caracteristicas": [
+      "La superficie de vidrio templado permite retirar residuos de comida mediante el uso de paños húmedos tras cada cocción.",
+      "Las cuatro hornallas integradas admiten el uso simultáneo de recipientes para preparar distintas preparaciones a la vez.",
+      "El encendido electrónico elimina el uso de fósforos o encendedores externos al girar las perillas de control directo.",
+      "Las rejillas de hierro soportan el peso de ollas grandes manteniendo la estabilidad de los recipientes sobre el fuego.",
+      "La configuración dual permite conectar la unidad tanto a la red de gas natural como a cilindros de gas LP domésticos.",
+      "Las dimensiones de empotre de 55 cm de ancho por 48 cm de profundidad facilitan la instalación en mesadas estándar."
+     ],
+     "variantes": [
+      {
+       "picker": "Color",
+       "etiqueta": "Negro",
+       "id": "MLM27217433"
+      }
+     ],
+     "urlML": "https://www.mercadolibre.com.mx/p/MLM27217433",
+     "actualizadoML": "2026-10-02T01:38:11Z",
+     "especs": {
+      "quemadores": 4,
+      "encendido": "Electrónico",
+      "energia": "Gas",
+      "ancho": 58,
+      "alto": 11,
+      "profundidad": 51,
+      "parrillas": "Hierro",
+      "potenciaW": 67000,
+      "modelo": "EL012"
+     },
+     "_mlAtributos": {
+      "Marca": "Raganet",
+      "Línea": "Estufa-Parrilla",
+      "Modelo": "EL012",
+      "Color": "Negro",
+      "Potencia total": "67 kW",
+      "Modelo detallado": "EL012",
+      "Color principal": "Negro",
+      "Tipos de alimentación": "Gas",
+      "Tipo de gas": "Natural y LP",
+      "Tipo de encendido": "Electrónico",
+      "Tipo de control": "Perillas",
+      "Materiales de la superficie": "Vidrio, Acero inoxidable",
+      "Es convertible a gas natural": "Sí",
+      "Es convertible a gas envasado": "Sí",
+      "Tipo de montaje": "Empotrable",
+      "Altura": "11 cm",
+      "Ancho": "58 cm",
+      "Profundidad": "51 cm",
+      "Cantidad de hornallas": "4",
+      "Peso": "10 kg",
+      "Orígen del dato del paquete de fábrica": "CERTIFIED_MEASUREMENT",
+      "Es industrial": "No",
+      "Material de las rejillas": "Hierro"
+     },
+     "obligatoriasFaltantes": [
+      "tipo"
+     ],
+     "recomendadasFaltantes": [
+      "valvulas",
+      "gas"
+     ],
+     "posibleDuplicadoDe": null,
+     "termino": "más vendidos MLM158540",
+     "fuente": "ranking",
+     "seVende": true,
+     "detectadoEn": "2026-12-09T02:50:40.919Z",
+     "linkML": null,
+     "linkAmz": null,
+     "precioML": null
     }
    ],
    "ultimaBusqueda": {
@@ -436020,7 +437751,7 @@
      "clase": 0
     },
     "ejemplosDescarte": [],
-    "duplicados": 6,
+    "duplicados": 5,
     "duplicadosDetalle": [
      {
       "id": "MLM37044680",
@@ -436029,22 +437760,16 @@
       "base": "estufa-mlm37044680"
      },
      {
-      "id": "MLM8046238",
-      "nombre": "Estufa Acros a Gas de Pie con 4 Quemadores y Horno de 76.455 L en Acero Inoxidable",
+      "id": "MLM19786977",
+      "nombre": "Cocina WhirlpoolWF7419D color gris con puerta con visor",
       "motivo": "mlId",
-      "base": "estufa-mlm8046238"
+      "base": "estufa-mlm19786977"
      },
      {
       "id": "MLM14964134",
       "nombre": "Estufa de Piso Acros NAW1001B de Gas 4 Quemadores Negro 50 cm",
       "motivo": "mlId",
       "base": "estufa-mlm14964134"
-     },
-     {
-      "id": "MLM19786977",
-      "nombre": "Cocina WhirlpoolWF7419D color gris con puerta con visor",
-      "motivo": "mlId",
-      "base": "estufa-mlm19786977"
      },
      {
       "id": "MLM48936395",
@@ -436060,24 +437785,24 @@
      }
     ],
     "duplicadosPorMotivo": {
-     "mlId": 6
+     "mlId": 5
     },
     "posiblesDuplicados": 6,
-    "nuevos": 6,
+    "nuevos": 4,
     "rankings": [
      {
       "categoria": "MLM158434",
-      "productos": 19
+      "productos": 18
      },
      {
       "categoria": "MLM158540",
-      "productos": 19
+      "productos": 20
      }
     ],
-    "delRanking": 9,
-    "guardados": 9,
-    "candidatos": 32,
-    "yaEnBandeja": 23,
+    "delRanking": 5,
+    "guardados": 5,
+    "candidatos": 33,
+    "yaEnBandeja": 28,
     "errores": 0
    }
   }
