@@ -45,9 +45,12 @@ const REPORTE = path.join(DIR, 'indexnow-report.json');
 
 const HOST = 'comparalo.mx';
 const BASE = `https://${HOST}`;
-// Generada el 2-dic-2026. Para cambiarla: nueva cadena hexadecimal de 8 a 128 caracteres,
-// este valor y el nombre Y el contenido del archivo <llave>.txt de la raíz, los tres a la vez.
-const LLAVE = '207b98a8eb8cd5199bbf78bd969bddf5';
+// Rotada el 9-dic-2026: Bing cacheó en negativo el fallo de validación de la llave anterior
+// (207b98a8…, creada el 2-dic) y devolvía 403 UserForbiddedToAccessSite aunque el archivo .txt
+// se sirviera 200; la única salida es una llave nueva. Para cambiarla: nueva cadena hexadecimal
+// de 8 a 128 caracteres, este valor y el nombre Y el contenido del archivo <llave>.txt de la
+// raíz, los tres a la vez.
+const LLAVE = 'cc92a711c286339ecea1878cac14773a';
 const ARCHIVO_LLAVE = path.join(RAIZ, `${LLAVE}.txt`);
 // api.indexnow.org reparte el aviso entre Bing, Yandex, Seznam y Naver. Un solo POST.
 const ENDPOINT = 'https://api.indexnow.org/IndexNow';
