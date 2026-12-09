@@ -1,14 +1,76 @@
 {
-  "generado": "2026-12-08T22:16:49.317Z",
+  "generado": "2026-12-09T07:21:10.210Z",
   "aplicado": true,
   "seguidos": 182,
-  "conBajada": 85,
+  "conBajada": 76,
   "envio": {
     "ok": true,
-    "personas": 2,
-    "mandados": 2,
+    "personas": 0,
+    "mandados": 0,
     "fallos": 0
   },
+  "personas": [
+    {
+      "m": "i***@gmail.com",
+      "estado": "pendiente",
+      "origen": "tarjeta",
+      "creado": "2026-12-05T20:41:20.038478+00:00",
+      "confirmado": null,
+      "ultimoEnvio": null,
+      "envios": 0,
+      "productos": 1,
+      "notificados": 0,
+      "bajadaHoy": 1
+    },
+    {
+      "m": "c***@gmail.com",
+      "estado": "activo",
+      "origen": "tarjeta",
+      "creado": "2026-12-04T23:20:22.145243+00:00",
+      "confirmado": "2026-12-04T23:20:44.268+00:00",
+      "ultimoEnvio": "2026-12-08T01:13:48.183+00:00",
+      "envios": 2,
+      "productos": 180,
+      "notificados": 16,
+      "bajadaHoy": 76
+    },
+    {
+      "m": "a***@gmail.com",
+      "estado": "activo",
+      "origen": "tarjeta",
+      "creado": "2026-12-04T05:30:12.18136+00:00",
+      "confirmado": "2026-12-04T05:30:51.017+00:00",
+      "ultimoEnvio": "2026-12-08T22:16:48.912+00:00",
+      "envios": 2,
+      "productos": 3,
+      "notificados": 3,
+      "bajadaHoy": 2
+    },
+    {
+      "m": "d***@resend.dev",
+      "estado": "pendiente",
+      "origen": "tarjeta",
+      "creado": "2026-12-04T05:27:57.106389+00:00",
+      "confirmado": null,
+      "ultimoEnvio": null,
+      "envios": 0,
+      "productos": 1,
+      "notificados": 0,
+      "bajadaHoy": 0
+    },
+    {
+      "m": "m***@gmail.com",
+      "estado": "activo",
+      "origen": "panel_guardados",
+      "creado": "2026-12-04T04:55:35.087933+00:00",
+      "confirmado": "2026-12-04T05:04:40.32+00:00",
+      "ultimoEnvio": "2026-12-08T22:16:48.58+00:00",
+      "envios": 2,
+      "productos": 2,
+      "notificados": 2,
+      "bajadaHoy": 0
+    }
+  ],
   "suscriptores": {
     "pendiente": 2,
     "activo": 3

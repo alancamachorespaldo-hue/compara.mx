@@ -1,22 +1,22 @@
 {
-  "fecha": "2026-12-08",
+  "fecha": "2026-12-09",
   "desde": "2026-11-25",
-  "hasta": "2026-12-08",
-  "dias": 13,
+  "hasta": "2026-12-09",
+  "dias": 14,
   "aplicado": true,
   "paginas": [
     {
       "archivo": "laptops/index.html",
       "clave": "laptops",
-      "seguidos": 119,
-      "conDatos": 64,
-      "bajaron": 10,
+      "seguidos": 123,
+      "conDatos": 77,
+      "bajaron": 14,
       "faq": false
     },
     {
       "archivo": "electrodomesticos/freidoras/index.html",
       "clave": "freidoras",
-      "seguidos": 103,
+      "seguidos": 104,
       "conDatos": 72,
       "bajaron": 18,
       "faq": true
@@ -25,31 +25,47 @@
       "archivo": "electrodomesticos/microondas/index.html",
       "clave": "microondas",
       "seguidos": 47,
-      "conDatos": 38,
-      "bajaron": 16,
+      "conDatos": 40,
+      "bajaron": 19,
       "faq": false
     },
     {
       "archivo": "electrodomesticos/cafeteras/index.html",
       "clave": "cafeteras",
-      "seguidos": 131,
+      "seguidos": 132,
       "conDatos": 122,
       "bajaron": 37,
       "faq": false
     },
     {
+      "archivo": "electrodomesticos/estufas/index.html",
+      "clave": "estufas",
+      "seguidos": 54,
+      "conDatos": 16,
+      "bajaron": 5,
+      "faq": false
+    },
+    {
+      "archivo": "electrodomesticos/refrigeradores/index.html",
+      "clave": "refrigeradores",
+      "seguidos": 99,
+      "conDatos": 87,
+      "bajaron": 15,
+      "faq": false
+    },
+    {
       "archivo": "electrodomesticos/lavadoras/index.html",
       "clave": "lavadoras",
-      "seguidos": 98,
-      "conDatos": 87,
+      "seguidos": 100,
+      "conDatos": 88,
       "bajaron": 22,
       "faq": false
     },
     {
       "archivo": "electrodomesticos/ollas/index.html",
       "clave": "ollas",
-      "seguidos": 76,
-      "conDatos": 64,
+      "seguidos": 77,
+      "conDatos": 66,
       "bajaron": 15,
       "faq": false
     },
@@ -58,21 +74,29 @@
       "clave": "proteina",
       "seguidos": 132,
       "conDatos": 104,
-      "bajaron": 14,
+      "bajaron": 17,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/omega3/index.html",
+      "clave": "omega3",
+      "seguidos": 43,
+      "conDatos": 38,
+      "bajaron": 2,
       "faq": true
     },
     {
       "archivo": "suplementos/magnesio/index.html",
       "clave": "magnesio",
       "seguidos": 53,
-      "conDatos": 19,
-      "bajaron": 5,
+      "conDatos": 38,
+      "bajaron": 4,
       "faq": false
     },
     {
       "archivo": "suplementos/creatina/index.html",
       "clave": "creatina",
-      "seguidos": 58,
+      "seguidos": 59,
       "conDatos": 51,
       "bajaron": 9,
       "faq": true
@@ -86,17 +110,25 @@
       "faq": true
     },
     {
+      "archivo": "suplementos/vitamina-d/index.html",
+      "clave": "vitamina_d",
+      "seguidos": 5,
+      "conDatos": 5,
+      "bajaron": 0,
+      "faq": true
+    },
+    {
       "archivo": "videojuegos/consolas/index.html",
       "clave": "videojuegos_consolas",
-      "seguidos": 79,
-      "conDatos": 61,
+      "seguidos": 80,
+      "conDatos": 70,
       "bajaron": 10,
       "faq": true
     },
     {
       "archivo": "videojuegos/controles/index.html",
       "clave": "videojuegos_controles",
-      "seguidos": 62,
+      "seguidos": 66,
       "conDatos": 19,
       "bajaron": 5,
       "faq": true
@@ -104,15 +136,15 @@
     {
       "archivo": "videojuegos/juegos/index.html",
       "clave": "videojuegos_juegos",
-      "seguidos": 120,
-      "conDatos": 69,
-      "bajaron": 17,
+      "seguidos": 123,
+      "conDatos": 117,
+      "bajaron": 26,
       "faq": true
     },
     {
       "archivo": "tecnologia/bocinas/index.html",
       "clave": "tecnologia_bocinas",
-      "seguidos": 79,
+      "seguidos": 80,
       "conDatos": 28,
       "bajaron": 6,
       "faq": false
@@ -120,47 +152,55 @@
     {
       "archivo": "tecnologia/audifonos/index.html",
       "clave": "tecnologia_audifonos",
-      "seguidos": 72,
-      "conDatos": 61,
-      "bajaron": 21,
+      "seguidos": 73,
+      "conDatos": 64,
+      "bajaron": 24,
       "faq": false
     },
     {
       "archivo": "tecnologia/smartwatches/index.html",
       "clave": "tecnologia_smartwatches",
-      "seguidos": 150,
+      "seguidos": 151,
       "conDatos": 143,
-      "bajaron": 44,
+      "bajaron": 42,
       "faq": false
     },
     {
       "archivo": "tecnologia/lentes-inteligentes/index.html",
       "clave": "tecnologia_lentes",
       "seguidos": 56,
-      "conDatos": 25,
-      "bajaron": 5,
+      "conDatos": 52,
+      "bajaron": 11,
       "faq": true
     },
     {
       "archivo": "entretenimiento/streaming/index.html",
       "clave": "streaming",
-      "seguidos": 63,
-      "conDatos": 44,
-      "bajaron": 12,
+      "seguidos": 64,
+      "conDatos": 57,
+      "bajaron": 14,
       "faq": true
     },
     {
       "archivo": "entretenimiento/televisiones/index.html",
       "clave": "televisiones",
-      "seguidos": 155,
+      "seguidos": 156,
       "conDatos": 144,
-      "bajaron": 34,
+      "bajaron": 32,
       "faq": true
     },
     {
       "archivo": "bicis/index.html",
       "clave": "bicis",
-      "seguidos": 93,
+      "seguidos": 94,
+      "conDatos": 23,
+      "bajaron": 5,
+      "faq": false
+    },
+    {
+      "archivo": "bicicletas/bici-electricas/index.html",
+      "clave": "bicis",
+      "seguidos": 94,
       "conDatos": 23,
       "bajaron": 5,
       "faq": false
@@ -169,7 +209,7 @@
       "archivo": "bicis/index.html",
       "clave": "bicisMontana",
       "seguidos": 59,
-      "conDatos": 38,
+      "conDatos": 42,
       "bajaron": 7,
       "faq": false
     },
@@ -177,7 +217,7 @@
       "archivo": "bicicletas/bici-montana/index.html",
       "clave": "bicisMontana",
       "seguidos": 59,
-      "conDatos": 38,
+      "conDatos": 42,
       "bajaron": 7,
       "faq": false
     },
@@ -186,7 +226,23 @@
       "clave": "bicisGravelRuta",
       "seguidos": 30,
       "conDatos": 29,
-      "bajaron": 5,
+      "bajaron": 4,
+      "faq": false
+    },
+    {
+      "archivo": "bicicletas/bici-gravel/index.html",
+      "clave": "bicisGravelRuta",
+      "seguidos": 30,
+      "conDatos": 29,
+      "bajaron": 4,
+      "faq": false
+    },
+    {
+      "archivo": "hogar/salas/index.html",
+      "clave": "hogar_salas",
+      "seguidos": 65,
+      "conDatos": 53,
+      "bajaron": 6,
       "faq": false
     },
     {
@@ -194,7 +250,7 @@
       "clave": "celulares_android",
       "seguidos": 114,
       "conDatos": 107,
-      "bajaron": 26,
+      "bajaron": 24,
       "faq": false
     },
     {
@@ -209,10 +265,6 @@
   "quitadas": [],
   "sin": [
     {
-      "clave": "estufas",
-      "motivo": "ninguna serie llega a 7 días"
-    },
-    {
       "clave": "bicisElectricasDed",
       "motivo": "sin series en el histórico"
     },
@@ -223,10 +275,6 @@
     {
       "clave": "bicisGravelDed",
       "motivo": "sin series en el histórico"
-    },
-    {
-      "clave": "hogar_salas",
-      "motivo": "ninguna serie llega a 7 días"
     }
   ]
 }

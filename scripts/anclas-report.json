@@ -1,15 +1,52 @@
 {
-  "fecha": "2026-12-08",
-  "generado": "2026-12-08T22:16:42.152Z",
+  "fecha": "2026-12-09",
+  "generado": "2026-12-09T07:21:04.598Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 823,
-    "soltadas": 0,
+    "bajadasVigentes": 779,
+    "soltadas": 3,
     "sinSerie": 0,
-    "pocosDatos": 183
+    "pocosDatos": 154
   },
-  "soltadas": []
+  "soltadas": [
+    {
+      "categoria": "freidoras",
+      "id": "ml_MLM60403327",
+      "nombre": "Freidora De Aire Flex 2 Zonas De Cocción 11 Litros CKSTAF11MCDDF Oster",
+      "mlId": "MLM60403327",
+      "anclaSoltada": 4400,
+      "precioHoy": 2303,
+      "mediana30": 2619,
+      "pctQueAnunciaba": 48,
+      "vecesSobreLaMediana": 1.68,
+      "dias": 30
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "id": "JUE-006",
+      "nombre": "Resident Evil: Origins Collection Capcom Ps4 Físico",
+      "mlId": "MLM6162905",
+      "anclaSoltada": 399,
+      "precioHoy": 254,
+      "mediana30": 254,
+      "pctQueAnunciaba": 36,
+      "vecesSobreLaMediana": 1.57,
+      "dias": 30
+    },
+    {
+      "categoria": "televisiones",
+      "id": 23,
+      "nombre": "Smart Tv Pantalla 50 50q5k Tcl Google Qled 4k Voice Control",
+      "mlId": "MLM45426099",
+      "anclaSoltada": 8395,
+      "precioHoy": 5919,
+      "mediana30": 5499,
+      "pctQueAnunciaba": 29,
+      "vecesSobreLaMediana": 1.53,
+      "dias": 19
+    }
+  ]
 }
