@@ -1,31 +1,42 @@
 {
   "fecha": "2026-12-09",
-  "generado": "2026-12-09T05:53:55.589Z",
+  "generado": "2026-12-09T05:55:34.802Z",
   "aplicado": true,
   "categorias": [
-    "bicis"
+    "estufas"
   ],
   "totales": {
-    "revisados": 36,
+    "revisados": 52,
     "con_relleno": 0,
     "campos": 0,
-    "atributos": 689,
+    "atributos": 1436,
     "sembradas": 0,
     "imagenes": 0,
-    "con_diferencias": 0,
+    "con_diferencias": 48,
     "errores": 0,
     "no_existen": 0
   },
   "productos": [
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "honeywhale-b20",
-      "nombre": "HONEYWHALE B20",
-      "mlId": "MLM53624671",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm19786977",
+      "nombre": "Cocina WhirlpoolWF7419D color gris con puerta con visor",
+      "mlId": "MLM19786977",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 76,
+          "ml": "76 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 63,
+          "ml": "63 cm"
+        }
+      ],
+      "atributos": 38,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -34,13 +45,175 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "pop-shoppe-s6-negro",
-      "nombre": "POP SHOPPE S6",
-      "mlId": "MLM62044154",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm37044680",
+      "nombre": "Cocina Acros AFR2000G color gris",
+      "mlId": "MLM37044680",
       "rellenadas": [],
       "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm14964134",
+      "nombre": "Estufa de Piso Acros NAW1001B de Gas 4 Quemadores Negro 50 cm",
+      "mlId": "MLM14964134",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 50,
+          "ml": "50 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 66,
+          "ml": "66 cm"
+        }
+      ],
+      "atributos": 41,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm8046238",
+      "nombre": "Estufa Acros a Gas de Pie con 4 Quemadores y Horno de 76.455 L en Acero Inoxidable",
+      "mlId": "MLM8046238",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 50,
+          "ml": "50 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 66,
+          "ml": "66 cm"
+        }
+      ],
+      "atributos": 45,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm45005836",
+      "nombre": "Estufa Parrilla Gabinete Alfamex,gas Lp 4q, Cubierta De Acero Inox. Color Negro",
+      "mlId": "MLM45005836",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 47,
+          "ml": "47 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 53,
+          "ml": "53 cm"
+        }
+      ],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm43940319",
+      "nombre": "Estufa Alfamex Parrilla 4 Quemadores Acero Inoxidable Gas Lp Color Negro",
+      "mlId": "MLM43940319",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 50,
+          "ml": "50 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 47,
+          "ml": "47 cm"
+        }
+      ],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm43906665",
+      "nombre": "Estufa Alfamex Parrilla 4 Quemadores Acero Inoxidable Gas Lp Color Blanco",
+      "mlId": "MLM43906665",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 50,
+          "ml": "50 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 47,
+          "ml": "47 cm"
+        }
+      ],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm67607376",
+      "nombre": "Estufa Parrilla De Anaquel A Gas De 4 Quemadores Garell Tinto",
+      "mlId": "MLM67607376",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 49,
+          "ml": "49 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 49,
+          "ml": "49 cm"
+        }
+      ],
       "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -50,29 +223,24 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "moboss-prince-negro",
-      "nombre": "Moboss Prince",
-      "mlId": "MLM61776907",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm24207318",
+      "nombre": "Supra Parrilla Empotrable A Gas De 76 Cm Con 5 Quemadores. Color Negro",
+      "mlId": "MLM24207318",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 14,
-      "atributosNuevos": 2,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "neon-ex-1r-12ah",
-      "nombre": "NEON EX-1R 12Ah",
-      "mlId": "MLM45743895",
-      "rellenadas": [],
-      "difieren": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 76,
+          "ml": "76 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 52,
+          "ml": "52 cm"
+        }
+      ],
       "atributos": 20,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -82,13 +250,186 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "honeywhale-s6-pro-s-v2",
-      "nombre": "HONEYWHALE S6 PRO-S",
-      "mlId": "MLM26917327",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm61699045",
+      "nombre": "Luver Parrilla Estufa Empotrable 5 Quemadores Gas Inox NG/LPG Convertible",
+      "mlId": "MLM61699045",
       "rellenadas": [],
-      "difieren": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 86,
+          "ml": "86 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 50,
+          "ml": "50 cm"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm48936395",
+      "nombre": "Xiudeen Parrilla Empotrable A Gas 4 Quemadores Estufa De Gas Mesa Vidrio Templado Color Negro",
+      "mlId": "MLM48936395",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 59,
+          "ml": "59 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 51,
+          "ml": "51 cm"
+        }
+      ],
+      "atributos": 33,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm61699055",
+      "nombre": "Parrilla/estufa Mesa De Gas 4 Quemadores Compacta Portátil Color Negro",
+      "mlId": "MLM61699055",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 48,
+          "ml": "48 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 48,
+          "ml": "48 cm"
+        }
+      ],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm18642310",
+      "nombre": "Parrilla/estufa De 2 Quemadores De Gas Garell Envío Gratis Color Negro",
+      "mlId": "MLM18642310",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 49,
+          "ml": "49 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 27,
+          "ml": "27 cm"
+        }
+      ],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm43796239",
+      "nombre": "Alfamex - Parrilla A Gas Lp 2 Quemadores Negro",
+      "mlId": "MLM43796239",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 47,
+          "ml": "47 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 29,
+          "ml": "26 cm"
+        }
+      ],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm66762479",
+      "nombre": "Parrilla eléctrica de inducción magnética con placa vitrocerámica duradera, 8 modos de cocción, 1200W, temporizador LED, Estufa De Mesa Moderna XIUDEEN Negra",
+      "mlId": "MLM66762479",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 28,
+          "ml": "28 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 35,
+          "ml": "35 cm"
+        }
+      ],
+      "atributos": 35,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm54095902",
+      "nombre": "Parrilla Estufa Portátil Gas Butano Para Acampar 1 Quemador",
+      "mlId": "MLM54095902",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "tipo",
+          "tuyo": "portatil",
+          "ml": "A gas"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 29,
+          "ml": "29 cm"
+        }
+      ],
       "atributos": 19,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -98,14 +439,25 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "neon-ebike500-verde",
-      "nombre": "NEON EBIKE500",
-      "mlId": "MLM46957968",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "estufa-mlm51916428",
+      "nombre": "Parrilla Estufa Portátil Para Acampar 1 Quemador Gas Butano",
+      "mlId": "MLM51916428",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 18,
+      "difieren": [
+        {
+          "campo": "tipo",
+          "tuyo": "portatil",
+          "ml": "A gas"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 29,
+          "ml": "29 cm"
+        }
+      ],
+      "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -114,13 +466,186 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "honeywhale-bw02",
-      "nombre": "HONEYWHALE BW02",
-      "mlId": "MLM40681806",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "1",
+      "nombre": "Estufa Al Piso A Gas Acros 30 Tittanio Afr2110g Gris Titanio",
+      "mlId": "MLM37173217",
       "rellenadas": [],
-      "difieren": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 83,
+          "ml": "83 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 68,
+          "ml": "68 cm"
+        }
+      ],
+      "atributos": 33,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "2",
+      "nombre": "Parrilla Eléctrica Rca Rc2000n Negro 2 hornallas",
+      "mlId": "MLM17471884",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 27,
+          "ml": "27 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 46,
+          "ml": "46 cm"
+        }
+      ],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "3",
+      "nombre": "Estufa Al Piso A Gas Acros 30 Negro",
+      "mlId": "MLM36461383",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 76.2,
+          "ml": "76.2 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 139.7,
+          "ml": "1.397 m"
+        }
+      ],
+      "atributos": 36,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "4",
+      "nombre": "Parrilla Eléctrica Dos Quemadores Doble Termostato Estufa Color Blanco",
+      "mlId": "MLM47720181",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 14,
+          "ml": "14 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 14,
+          "ml": "14 cm"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "5",
+      "nombre": "Parrilla/estufa Mesa De Gas 4 Quemadores Compacta Portátil Color Blanco",
+      "mlId": "MLM61698957",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 48,
+          "ml": "48 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 48,
+          "ml": "48 cm"
+        }
+      ],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "6",
+      "nombre": "Parrilla Empotrable Gas 5 Quemadores Vidrio Templado Negro AROKEE",
+      "mlId": "MLM75366890",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 76,
+          "ml": "76 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 50,
+          "ml": "50 cm"
+        }
+      ],
+      "atributos": 34,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "7",
+      "nombre": "Estufa Mabe Em5032baps1 A Gas 4 Quemadores Plateada Puerta Con Visor",
+      "mlId": "MLM35729403",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 50,
+          "ml": "50 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 68,
+          "ml": "68 cm"
+        }
+      ],
       "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -130,14 +655,25 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "honeywhale-f6",
-      "nombre": "HONEYWHALE F6",
-      "mlId": "MLM47173849",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "8",
+      "nombre": "Parrilla De Gas Empotrable de mesa XIUDEEN XD5001G 5 quemadores de gas GN GLP aplicables cristal templado color negro",
+      "mlId": "MLM48940915",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 17,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 77,
+          "ml": "77 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 51,
+          "ml": "51 cm"
+        }
+      ],
+      "atributos": 35,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -146,13 +682,51 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "neon-ex-1r-verde",
-      "nombre": "NEON EX-1R 12Ah",
-      "mlId": "MLM62104962",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "9",
+      "nombre": "Parrilla/estufa Mesa De Gas De 4 Quemadores Envio Gratis Color Negro",
+      "mlId": "MLM18592834",
       "rellenadas": [],
-      "difieren": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 49,
+          "ml": "49 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 49,
+          "ml": "49 cm"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "10",
+      "nombre": "Parrilla Eléctrica De Inducción Quemador Cristal Portátil Y Compacta",
+      "mlId": "MLM68377194",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 30,
+          "ml": "30 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 25,
+          "ml": "25 cm"
+        }
+      ],
       "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -162,14 +736,68 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "moboss-prince-blanco",
-      "nombre": "Moboss Prince",
-      "mlId": "MLM61780496",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "11",
+      "nombre": "Parrilla Estufa 4 Quemadores Empotrable De Cristal Templado 3 Potencias Diferentes Facil De Limpiar Color Negro",
+      "mlId": "MLM79181542",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 60,
+          "ml": "60 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 51,
+          "ml": "51 cm"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "12",
+      "nombre": "Cocina Mabe EM7641BAIS2 glp color plata con puerta con visor",
+      "mlId": "MLM29732876",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 14,
+      "atributos": 44,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "13",
+      "nombre": "Parrilla Eléctrica Raga 2 Quemadores Acero Inoxidable 2000w Color Negro",
+      "mlId": "MLM45498420",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 22,
+          "ml": "22 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 45,
+          "ml": "45 cm"
+        }
+      ],
+      "atributos": 21,
       "atributosNuevos": 2,
       "sembrada": false,
       "imagen": false,
@@ -178,14 +806,25 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "honeywhale-k6",
-      "nombre": "Bicicleta Eléctrica HONEY WHALE K6S de 20\" y 1080W, con Batería de 48V y 15.6Ah",
-      "mlId": "MLM26917329",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "14",
+      "nombre": "Parrilla Eléctrica De Disco 1 Quemador 5 Niveles 1000W De Potencia Portatil Práctica Color Negro",
+      "mlId": "MLM78825986",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 16,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 21,
+          "ml": "21 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 21,
+          "ml": "21 cm"
+        }
+      ],
+      "atributos": 29,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -194,14 +833,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "honeywhale-s8",
-      "nombre": "Bicicleta Eléctrica HONEY WHALE S8 de Montaña, 450 W, Rodado 26\", Batería Extraíble De 15Ah, Hasta 50 km de Autonomía, Ideal para Trayectos Largos",
-      "mlId": "MLM50661201",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "15",
+      "nombre": "Estufa Mabe De Piso 30 Con 6 Quemadores Lp Emh7602jbs0",
+      "mlId": "MLM22839779",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 19,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 76,
+          "ml": "76 cm"
+        }
+      ],
+      "atributos": 38,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -210,14 +855,25 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "402",
-      "nombre": "Bicicleta Eléctrica HONEY WHALE S8 450W-35KM/H-50KM Montaña Adultos Batería Extraíble 15AH, 7 Velocidades y Ruedas de 26 Pulgadas para Mayor Comodidad Gris",
-      "mlId": "MLM50420026",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "16",
+      "nombre": "Estufa De Mesa/parrilla De Gas 5 Quemadores Cristal Templado Color Negro",
+      "mlId": "MLM27217435",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 18,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 51,
+          "ml": "51 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 76,
+          "ml": "76 cm"
+        }
+      ],
+      "atributos": 20,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -226,109 +882,24 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "403",
-      "nombre": "Bicicleta Eléctrica Honey Whale S6-S Plegable de 750W con Rueda de 14\" y Batería de 10.4Ah",
-      "mlId": "MLM26983891",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "17",
+      "nombre": "Parrilla Estufa Empotrable 4 Quemadores Gas Acero Inoxidable Plateado",
+      "mlId": "MLM41823535",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "405",
-      "nombre": "Bicicleta Eléctrica Neon EX-1R, Rodado 14, con Motor 350W y Pantalla LCD",
-      "mlId": "MLM45916312",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "406",
-      "nombre": "Bicicleta Eléctrica HONEY WHALE K6 Pro 850W 55KM/H 62KM Batería Extraíble 48V 15.6Ah 7 Velocidades Desbloqueo NFC Inteligente Blanco",
-      "mlId": "MLM45264092",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "408",
-      "nombre": "Bicicleta Eléctrica HONEY WHALE S8 450W-35KM/H-50KM Montaña Adultos Batería Extraíble 15AH, 7 Velocidades y Ruedas de 26 Pulgadas para Mayor Comodidad Negro",
-      "mlId": "MLM50802532",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "409",
-      "nombre": "Bicicleta Electrica HONEY WHALE S6-S 750W-35KM/H-40KM Plegable Adultos Batería Extraíble 48V 10.4Ah y Diseño Plegable, con 3 Modos de Conducción, Suspensión y Frenos de Disco，Rojo",
-      "mlId": "MLM26983890",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 17,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "410",
-      "nombre": "Bicicleta Eléctrica HONEY WHALE K6 Pro 850W 55KM/H 62KM Batería Extraíble 48V 15.6Ah 7 Velocidades Desbloqueo NFC Inteligente Negro",
-      "mlId": "MLM45265599",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "412",
-      "nombre": "Bicicleta Electrica De Montaña Amyet K10 1000W Fat Tire 20 Electrobike Bicimoto Electrica Moto Electrica Bici Adulto Bicicletas Electricas Urbana Off Road Trabajo Doble Suspension 50km/h Shimano 7v",
-      "mlId": "MLM70324505",
-      "rellenadas": [],
-      "difieren": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 58,
+          "ml": "58 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 50,
+          "ml": "50 cm"
+        }
+      ],
       "atributos": 23,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -338,11 +909,11 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "413",
-      "nombre": "Bicicleta Eléctrica Montaña Adultos HONEY WHALE S150 720W 35KM/H 120KM Batería Extraíble 21 Velocidades Neumáticos 29\" Negro Gris",
-      "mlId": "MLM75231897",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "18",
+      "nombre": "Estufa Al Piso A Gas Acros 30 Tittanio Afr7122g Gris Titanio",
+      "mlId": "MLM40758478",
       "rellenadas": [],
       "difieren": [],
       "atributos": 24,
@@ -354,30 +925,25 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "414",
-      "nombre": "Bicicleta Electrica 350 W 48 V 13 Ah Moto Bici Moboss Rojo",
-      "mlId": "MLM62130044",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "19",
+      "nombre": "Estufa Mabe Em7630bapn2 A Gas/eléctrica Negra Puerta Con Visor 126.6l",
+      "mlId": "MLM35349276",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 14,
-      "atributosNuevos": 2,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "417",
-      "nombre": "Bicicleta Eléctrica Plegable AMYET ARES Para Adultos Batería 52V 20Ah Doble Motor 2000W Pico 3000W Suspensión Frenos Hidráulicos Llantas 24x4 Shimano 7 Velocidades Autonomía Hasta 104.6 km Todoterreno",
-      "mlId": "MLM80319765",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 23,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 76.6,
+          "ml": "76.6 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 71.7,
+          "ml": "71.7 cm"
+        }
+      ],
+      "atributos": 33,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -386,14 +952,25 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "550",
-      "nombre": "Bicicleta Electrica Hikari Blanco/Gris 14",
-      "mlId": "MLM79424092",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "20",
+      "nombre": "Parrilla A Gas 5 Quemadores Acero Inoxidable Empotrable Plateado",
+      "mlId": "MLM65494883",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 23,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 76,
+          "ml": "76 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 51,
+          "ml": "51 cm"
+        }
+      ],
+      "atributos": 24,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -402,14 +979,25 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "551",
-      "nombre": "Pop Shope S6 Bicicleta Eléctrica Plegable 35km/h Max. 750w Color Rojo",
-      "mlId": "MLM61645920",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "21",
+      "nombre": "Estufa Whirlpool WFR3400 a gas/eléctrica 6 quemadores acero inoxidable puerta acabado espejo 5.1ft³",
+      "mlId": "MLM11243232",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 20,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 76,
+          "ml": "76 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 58,
+          "ml": "58 cm"
+        }
+      ],
+      "atributos": 42,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -418,109 +1006,24 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "552",
-      "nombre": "Bicicleta Eléctrica HONEYWHALE S6-S Plegable de 14\" para Adultos con Motor de 750W y Batería Extraíble de 48V",
-      "mlId": "MLM26983889",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "22",
+      "nombre": "Estufa De Piso Midea Con Copete 20 Mastercook Negra",
+      "mlId": "MLM54107107",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 17,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "553",
-      "nombre": "Bicicleta Electrica Infantil Moboss Motor 180w 24v K01 Rojo",
-      "mlId": "MLM63071600",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 18,
-      "atributosNuevos": 2,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "554",
-      "nombre": "Bicicleta Eléctrica Isinwheel EB3S 15.6 Ah 35km/h Rodado 26 con Motor de 1000W Batería bici electrica Con APP",
-      "mlId": "MLM52512968",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 20,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "555",
-      "nombre": "Bicicleta Eléctrica Plegable HONEYWHALE F6 Pro-S con Motor de 900W y Ruedas de 20\"",
-      "mlId": "MLM45259792",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "556",
-      "nombre": "Bicicleta Eléctrica isinwheel UcityS con Motor de 1000 W y Batería de 13 Ah",
-      "mlId": "MLM53876569",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "557",
-      "nombre": "Bicicleta Electrica 350 W 48 V 12 Ah Moto Bici Moboss Blanco",
-      "mlId": "MLM62074496",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 12,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "558",
-      "nombre": "Bicicleta Electrica Hikari Naranja 14",
-      "mlId": "MLM75869058",
-      "rellenadas": [],
-      "difieren": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 55.6,
+          "ml": "55.6 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 49.3,
+          "ml": "49.3 cm"
+        }
+      ],
       "atributos": 25,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -530,14 +1033,25 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "559",
-      "nombre": "Bicicleta Eléctrica Plegable Honey Whale S6 Pro-S con NFC, de 14\" y 35 Km/h",
-      "mlId": "MLM27179599",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "23",
+      "nombre": "Estufa De Piso 50 Cm Plata Mercury Iem Ei5020baps1",
+      "mlId": "MLM51037321",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 21,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 50,
+          "ml": "50 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 68,
+          "ml": "68 cm"
+        }
+      ],
+      "atributos": 26,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -546,14 +1060,25 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "560",
-      "nombre": "Bicicleta Eléctrica Pop Shoppe S6 Plegable con 750W y 35 km/h en Blanco",
-      "mlId": "MLM61965314",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "24",
+      "nombre": "Parrilla De Gas Empotrable Estufa Gas De Mesa 5 Quemadores Acero Inoxidable Plateado 10.8kw Xiudeen",
+      "mlId": "MLM45152526",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 21,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 76,
+          "ml": "76 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 51,
+          "ml": "51 cm"
+        }
+      ],
+      "atributos": 33,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -562,14 +1087,25 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "561",
-      "nombre": "Bicicleta Eléctrica Amyet K10 de 1000W y 48V con Doble Suspensión Fat Tire",
-      "mlId": "MLM72071440",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "25",
+      "nombre": "Estufa De Mesa/parrilla A Gas 4 Quemadores, Acero Inoxidable Plateado",
+      "mlId": "MLM27217431",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 23,
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 58,
+          "ml": "58 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 51,
+          "ml": "51 cm"
+        }
+      ],
+      "atributos": 19,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -578,14 +1114,257 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "bicis",
-      "titulo": "Bicis eléctricas",
-      "id": "562",
-      "nombre": "Bicicleta Eléctrica Plegable S6 Pro-s 750w 50km Honey Whale Color Negro",
-      "mlId": "MLM27179603",
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "26",
+      "nombre": "Estufa De Piso Midea Con Copete 30¨ Master Cook Plus Silver",
+      "mlId": "MLM62172729",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 80.7,
+          "ml": "80.7 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 71,
+          "ml": "71 cm"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "27",
+      "nombre": "Parrilla Gas 2 Quemadores Empotrable Estufa Mesa Acero Inoxidable Blick Negro 2q",
+      "mlId": "MLM47437890",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 32,
+          "ml": "32 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 58,
+          "ml": "58 cm"
+        }
+      ],
+      "atributos": 35,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "28",
+      "nombre": "Estufa Al Piso Gas Lp Whirlpool 30 Gris Wfr3400d",
+      "mlId": "MLM11243233",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 76,
+          "ml": "76 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 58,
+          "ml": "58 cm"
+        }
+      ],
+      "atributos": 40,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "29",
+      "nombre": "Parrilla Estufa Empotrable 4 Quemadores Gas De Flama Regulable Acero Inoxidable Color Plateado",
+      "mlId": "MLM79796647",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 58,
+          "ml": "58 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 50,
+          "ml": "50 cm"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "30",
+      "nombre": "Parrilla Eléctrica Acero Inoxidable 1 Quemador L251 Gyk Blanco",
+      "mlId": "MLM74456363",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 21,
+          "ml": "21 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 21,
+          "ml": "21 cm"
+        }
+      ],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "31",
+      "nombre": "Estufa De Piso 50 Cm (20 Pulgadas) Negra Mabe - Em5022bapn1 Color Negro",
+      "mlId": "MLM37044684",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 50,
+          "ml": "50 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 68,
+          "ml": "68 cm"
+        }
+      ],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "32",
+      "nombre": "Parrilla/estufa De 2 Quemadores De Gas Garell Gris",
+      "mlId": "MLM67483424",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 49,
+          "ml": "49 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 27,
+          "ml": "27 cm"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "33",
+      "nombre": "Parrilla Estufa De Mesa Gas De 4 Quemadores Acero Inoxidable Color Plateado/Tinta",
+      "mlId": "MLM15749804",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 51,
+          "ml": "51 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 51,
+          "ml": "51 cm"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "34",
+      "nombre": "Estufa Al Piso A Gas 30 Negro Afr2000b",
+      "mlId": "MLM36510888",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 21,
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "estufas",
+      "titulo": "Estufas",
+      "id": "35",
+      "nombre": "Estufa De Piso Iem 76 Cm Iem- Ei3020baps1 Color Plata mercury",
+      "mlId": "MLM45911727",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "ancho",
+          "tuyo": 76.6,
+          "ml": "76.6 cm"
+        },
+        {
+          "campo": "profundidad",
+          "tuyo": 71.7,
+          "ml": "71.7 cm"
+        }
+      ],
+      "atributos": 24,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
