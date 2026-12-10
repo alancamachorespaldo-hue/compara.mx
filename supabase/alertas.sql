@@ -73,7 +73,7 @@ create index if not exists alertas_sus_activos on public.alertas_suscriptores (e
 create table if not exists public.alertas_envios (
   id            uuid primary key default gen_random_uuid(),
   suscriptor_id uuid references public.alertas_suscriptores(id) on delete set null,
-  tipo          text not null,               -- 'confirmacion' | 'bajada' | 'semanal'
+  tipo          text not null,               -- 'confirmacion' | 'bajada' | 'semanal' | 'prueba'
   asunto        text,
   productos     integer,
   proveedor_id  text,                        -- id que devuelve Resend

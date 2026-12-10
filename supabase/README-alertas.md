@@ -137,6 +137,31 @@ arriba de `assets/js/cmx-alertas.js`.
 
 Si algo falla, la consola del navegador y **Edge Functions → Logs** dicen qué.
 
+### Ver el correo de bajada sin esperar a la corrida de las 6:00
+
+```
+$env:ALERTAS_CRON_SECRET="<la clave>"
+node scripts/alertas-enviar.mjs --prueba=tu@correo.com
+```
+
+Manda **un** correo a esa dirección y a ninguna otra, con la misma plantilla y
+las mismas fichas que el envío de verdad —si fuera una maqueta aparte, lo que
+revisas no sería lo que luego llega—. El asunto va con `[prueba]` delante.
+
+No gasta el aviso de nadie: la acción `prueba` de la función no escribe
+`ultimo_aviso_precio` ni `ultimo_envio`, así que el correo real de ese producto
+sigue pendiente y el tope de 48 h no se mueve. Sí queda la fila en
+`alertas_envios` con `tipo = 'prueba'`, porque un correo que salió y no aparece
+en ninguna parte es el que luego nadie sabe explicar.
+
+Se arma con lo que de verdad sigue la gente; solo si hoy nadie tiene una bajada
+se cae a las mejores del sitio, para que la prueba no llegue vacía. Si esa
+dirección no está suscrita, los dos enlaces del pie dirán que el token no
+existe: es lo correcto, el token solo vive dentro de un correo real.
+
+Sin `--prueba` y sin `--aplicar` el script sigue siendo el ensayo en seco de
+siempre: dice a cuántas personas escribiría y no manda nada.
+
 ## 4. Lo que queda para la fase 2
 
 - El envío diario: un paso al final de `precios-por-link.yml` que cruce

@@ -19,6 +19,8 @@
  * Uso:
  *   node scripts/alertas-enviar.mjs            # en seco: dice a cuántos escribiría
  *   node scripts/alertas-enviar.mjs --aplicar  # manda de verdad
+ *   node scripts/alertas-enviar.mjs --prueba=tu@correo.com   # un correo de prueba
+ *                                                            # a esa direccion y nada mas
  *
  * Variables: ALERTAS_CRON_SECRET (obligatoria), ALERTAS_FN_URL (opcional).
  */
@@ -34,6 +36,7 @@ const RAIZ = join(AQUI, '..');
 const FN = process.env.ALERTAS_FN_URL || 'https://rrmojaeophhprkhrgevl.supabase.co/functions/v1/alertas';
 const CLAVE = process.env.ALERTAS_CRON_SECRET || '';
 const APLICAR = process.argv.includes('--aplicar');
+const PRUEBA = (process.argv.find((a) => a.startsWith('--prueba=')) || '').slice(9).trim().toLowerCase();
 const DIAS = 30;
 
 const p = (...x) => join(RAIZ, ...x);
@@ -130,6 +133,30 @@ function main() {
     if (!archivos.length) console.log('⚠ No hay catálogos en assets/data/avisos: los correos irán sin foto.');
   }
 
+  // Las mejores bajadas del sitio, para el correo de prueba cuando hoy nadie
+  // sigue nada que haya bajado. Se prefieren las que tienen foto: la prueba
+  // existe justo para mirar la foto.
+  const mejoresDelSitio = () => {
+    const info = new Map(entradas());
+    const out = [];
+    for (const [clave, lista] of Object.entries(bajadas.categorias)) {
+      const e = info.get(clave);
+      const url = e ? '/' + String(e.file || '').replace(/index\.html$/, '') : '/';
+      for (const b of lista || []) {
+        const id = String(b.id);
+        const serie = hist.series ? hist.series[clave + '|' + id] : null;
+        out.push({
+          categoria: clave, id, nombre: b.nombre || '', url,
+          antes: b.antes, ahora: b.ahora, pct: b.pct,
+          serie: serie ? expandir(serie, fechas) : [],
+          img: imagenDe(clave, url, id),
+        });
+      }
+    }
+    out.sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0) || (b.pct || 0) - (a.pct || 0));
+    return out.slice(0, 8);
+  };
+
   const imagenDe = (clave, url, id) => {
     const cands = [fotos.porClave.get(clave), ...(fotos.porUrl.get(norm(url)) || [])];
     for (const items of cands) {
@@ -175,8 +202,12 @@ function main() {
     const productos = seg.productos || [];
     if (!productos.length) {
       console.log('Nadie sigue ningún producto todavía: no hay a quién escribirle.');
-      reporte({ seguidos: 0, conBajada: 0, personas: await tablaPersonas() });
-      return;
+      // Con --prueba se sigue: la prueba no necesita suscriptores, se arma con
+      // las bajadas del sitio.
+      if (!PRUEBA) {
+        reporte({ seguidos: 0, conBajada: 0, personas: await tablaPersonas() });
+        return;
+      }
     }
 
     const bajas = [];
@@ -201,6 +232,23 @@ function main() {
     console.log(`Siguiendo: ${productos.length} productos · bajaron hoy: ${bajas.length}`);
     if (sinFoto) console.log(`  (${sinFoto} sin foto en el catálogo de /avisos/: su ficha va sin imagen)`);
     if (sinCruce.length) console.log(`  (${sinCruce.length} seguidos sin bajada hoy)`);
+
+    // Correo de prueba a UNA dirección, para ver cómo quedó. Se arma con lo que
+    // de verdad sigue la gente, que es lo que se quiere revisar; solo si hoy
+    // nadie tiene una bajada se cae a las mejores del sitio, para que la prueba
+    // nunca llegue vacía (un correo de prueba en blanco no prueba nada).
+    if (PRUEBA) {
+      let lista = bajas;
+      if (!lista.length) {
+        console.log('Hoy nadie tiene una bajada entre lo que sigue: la prueba va con las mejores del sitio.');
+        lista = mejoresDelSitio();
+      }
+      const r = await api('prueba', { email: PRUEBA, bajas: lista });
+      console.log(`✓ Prueba a ${PRUEBA}: ${r.fichas} ficha(s), ${r.conFoto} con foto.`);
+      console.log(`  Asunto con [prueba] delante. No se marcó ningún aviso como enviado: el correo de verdad sigue pendiente.`);
+      if (!r.suscrito) console.log('  (esa dirección no está suscrita: los enlaces del pie dirán que el token no existe)');
+      return;
+    }
 
     const r = await api('enviar', { bajas, aplicar: APLICAR });
     if (!APLICAR) {

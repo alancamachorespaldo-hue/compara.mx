@@ -13,6 +13,7 @@
  *   quitar     { email, producto }        → quitar un aviso desde la propia página
  *   seguidos   { clave }                  → qué productos sigue alguien (sin correos)
  *   enviar     { clave, bajas[], aplicar }→ manda los avisos de bajada
+ *   prueba     { clave, email, bajas[] } → un correo de prueba a UNA direccion
  *   resumen    { clave }                  → cifras para el Centro (sin correos)
  *   panel      { clave }                  → tabla por persona, CORREOS ENMASCARADOS (Centro)
  *   suscriptores { clave }                → tabla por persona, CORREOS COMPLETOS (reporte local)
@@ -513,6 +514,60 @@ async function enviar(bajas: Baja[], seco: boolean) {
   return { ok: true, personas: porPersona.size, mandados, fallos };
 }
 
+/**
+ * Un correo de prueba a UNA dirección, para ver cómo quedó antes de que salga
+ * de verdad. Es la misma plantilla y las mismas fichas que manda `enviar`: si
+ * fuera una maqueta aparte, lo que se revisa no sería lo que luego llega.
+ *
+ * Lo que NO hace, y por eso es seguro correrlo cuando quieras:
+ * · no mira la tabla de suscriptores para decidir a quién escribir — la
+ *   dirección la pone quien llama, y es una sola;
+ * · no escribe `ultimo_aviso_precio`, así que no "gasta" el aviso de nadie: el
+ *   correo de verdad de ese producto sigue pendiente;
+ * · no toca `ultimo_envio` ni el tope de 48 h.
+ * Sí queda registrado en `alertas_envios` con tipo `prueba`, porque un correo
+ * que salió y no aparece en ninguna parte es el que luego nadie sabe explicar.
+ *
+ * El asunto va con `[prueba]` delante: lo único que se cambia de la plantilla,
+ * y está para que un correo de prueba no se confunda nunca con uno real.
+ */
+async function prueba(email: string, bajas: Baja[]) {
+  if (!email || !/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(email)) return { ok: false, error: 'correo' };
+  const lista = (bajas || [])
+    .filter((b) => b && b.categoria && b.id && typeof b.ahora === 'number')
+    .sort((a, b) => (b.pct || 0) - (a.pct || 0))
+    .slice(0, TOPE_FICHAS);
+  if (!lista.length) return { ok: false, error: 'sin bajadas que enseñar' };
+
+  // El token del pie tiene que llevar a algún sitio. Si esa dirección ya está
+  // suscrita se usa el suyo —así se prueban de verdad /avisos/ y la baja—; si
+  // no, va uno de pega y esos dos enlaces dirán que el token no existe, que es
+  // justo lo que tienen que decir.
+  const sus = await db('alertas_suscriptores?email=eq.' + encodeURIComponent(email) + '&select=id,token') as Record<string, unknown>[];
+  const token = sus && sus[0] ? String(sus[0].token) : 'prueba-sin-token';
+
+  const t = plantillaBajada(token, lista);
+  const asunto = '[prueba] ' + t.asunto;
+
+  let envioId = '', err = '';
+  try { envioId = await mandar(email, asunto, t.html, t.texto, sus && sus[0] ? token : undefined); }
+  catch (e) { err = String(e).slice(0, 300); }
+
+  await db('alertas_envios', {
+    method: 'POST',
+    headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify({
+      suscriptor_id: sus && sus[0] ? sus[0].id : null,
+      tipo: 'prueba', asunto, productos: lista.length,
+      proveedor_id: envioId || null, error: err || null,
+    }),
+  });
+
+  return err
+    ? { ok: false, error: err, fichas: lista.length }
+    : { ok: true, fichas: lista.length, conFoto: lista.filter((b) => foto(b.img)).length, suscrito: !!(sus && sus[0]), id: envioId };
+}
+
 /** Cifras para el Centro. Ni un correo: solo cuántos. */
 async function resumen() {
   const sus = await db('alertas_suscriptores?select=estado') as Record<string, unknown>[];
@@ -856,6 +911,7 @@ Deno.serve(async (req) => {
       /* Las tres de abajo las llama el workflow de precios, no el navegador. */
       case 'seguidos':  return claveOk(b.clave) ? json(await seguidos(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       case 'enviar':    return claveOk(b.clave) ? json(await enviar((b.bajas as Baja[]) || [], !b.aplicar), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
+      case 'prueba':    return claveOk(b.clave) ? json(await prueba(limpio(b.email, 160).toLowerCase(), (b.bajas as Baja[]) || []), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       case 'resumen':   return claveOk(b.clave) ? json(await resumen(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       case 'panel':     return claveOk(b.clave) ? json(await panel(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       case 'suscriptores': return claveOk(b.clave) ? json(await suscriptores(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
