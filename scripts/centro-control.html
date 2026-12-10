@@ -143,7 +143,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}
 .av-det>td{background:var(--surface2);padding:10px 14px}
 .av-prods{display:flex;flex-direction:column;gap:6px}
 .av-prod{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.av-pn{font-weight:600}.av-pl{margin-left:auto;white-space:nowrap;color:var(--ac);font-weight:700;text-decoration:none}.av-pl:hover{text-decoration:underline}
+.av-pn{font-weight:600;color:var(--ac);text-decoration:none}.av-pn:hover{text-decoration:underline}
+.av-mlid{margin-left:auto;white-space:nowrap;color:var(--faint);font-variant-numeric:tabular-nums}
 th.srt{cursor:pointer;user-select:none;white-space:nowrap}th.srt:hover{color:var(--muted)}
 th.srt::after{content:' ↕';opacity:.35}th.srt[data-dir=asc]::after{content:' ↑';opacity:1}th.srt[data-dir=desc]::after{content:' ↓';opacity:1}
 th{text-align:left;font-family:var(--display);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);
@@ -7490,14 +7491,17 @@ function pintarAvisos(){
       // bajados primero
       its=its.slice().sort(function(a,b){return (b.bajo?1:0)-(a.bajo?1:0)});
       return '<div class="av-prods">'+its.map(function(i){
-        var u=urlAbs(i.url);
+        // El nombre ES el enlace: va a la ficha del catálogo de ML por su mlId (lo que pidió
+        // Alan, "verlo en el ID del catálogo"); si no hay mlId, cae a la página del sitio.
+        var cu=i.mlId?('https://www.mercadolibre.com.mx/p/'+encodeURIComponent(i.mlId)):urlAbs(i.url);
         var nom=esc(i.nombre||('#'+(i.id||'?')));
+        var nomHtml=cu?('<a class="av-pn" href="'+esc(cu)+'" target="_blank" rel="noopener">'+nom+' ↗</a>'):('<span class="av-pn">'+nom+'</span>');
         return '<div class="av-prod">'+
           '<span class="chip ac">'+esc(i.cat||'?')+'</span>'+
-          '<span class="av-pn">'+nom+'</span>'+
+          nomHtml+
           (i.precio!=null?'<span class="sm">$'+fmt(i.precio)+'</span>':'')+
           (i.bajo?'<span class="chip ok">↓ bajó hoy</span>':'')+
-          (u?'<a class="av-pl" href="'+esc(u)+'" target="_blank" rel="noopener">Abrir ↗</a>':'')+
+          (i.mlId?'<span class="sm av-mlid">'+esc(i.mlId)+'</span>':'')+
         '</div>';
       }).join('')+'</div>';
     }

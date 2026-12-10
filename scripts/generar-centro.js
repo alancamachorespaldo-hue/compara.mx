@@ -401,6 +401,37 @@ const salida = {
     const s = r.suscriptores || {};
     const pr = r.productos || {};
     const e = r.envio || {};
+    // Enriquecer cada producto seguido con su NOMBRE actual y su mlId desde la base, para
+    // enseñar el nombre (no la clave) y enlazarlo a la ficha del catálogo de ML. La base de
+    // alertas guarda el nombre que la persona vio al suscribirse (a veces vacío si se suscribió
+    // desde el histórico), así que el de la base manda. Se resuelve por PÁGINA (la url del
+    // item), no por id a secas: los ids se repiten entre categorías. item.cat es el favKey
+    // (suplementos_magnesio), que no siempre es la clave de la base (magnesio).
+    const normPag = (u) => String(u || '').replace(/^https?:\/\/[^/]+/, '').replace(/[#?].*$/, '').replace(/index\.html$/, '').replace(/^\/|\/$/g, '');
+    const idxProd = {};   // clave base → Map(id → {nombre, mlId})
+    const pag2clave = {}; // 'suplementos/magnesio' → clave base
+    for (const [clave, info] of Object.entries(CATEGORIAS)) {
+      const arr = Array.isArray(base[clave]) ? base[clave] : (base[clave] && base[clave].productos) || [];
+      const m = new Map();
+      for (const p of arr) if (p && p.id != null) m.set(String(p.id), { nombre: p.nombre || '', mlId: p.mlId || '' });
+      idxProd[clave] = m;
+      if (info && info.file) pag2clave[normPag(info.file)] = clave;
+    }
+    const resuelveProd = (it) => {
+      const clave = idxProd[it.cat] ? it.cat : pag2clave[normPag(it.url)];
+      const m = clave && idxProd[clave];
+      return (m && m.get(String(it.id))) || null;
+    };
+    const tablaEnriquecida = Array.isArray(r.personas)
+      ? r.personas.map((per) => {
+          if (!Array.isArray(per.items)) return per;
+          const items = per.items.map((it) => {
+            const p = resuelveProd(it);
+            return { ...it, nombre: (p && p.nombre) || it.nombre || '', mlId: (p && p.mlId) || null };
+          });
+          return { ...per, items };
+        })
+      : null;
     return {
       conectado: !!r.suscriptores,
       generado: r.generado || null,
@@ -418,7 +449,7 @@ const salida = {
       // el newsletter NO estan aqui: salen del reporte local alertas-personas.mjs.
       // OJO: no usar la clave `personas` aqui — ya existe abajo (e.personas, el conteo
       // de a cuantos se escribio en la ultima corrida) y una clave duplicada la pisaria.
-      tabla: Array.isArray(r.personas) ? r.personas : null,
+      tabla: tablaEnriquecida,
       // De la ultima corrida: cuantos productos seguidos bajaron y a cuantas personas se
       // escribio. `conBajada` por encima de `avisos` es lo normal: el tope de 48 h por
       // persona agrupa, y no se repite el aviso del mismo precio.
