@@ -273,24 +273,77 @@ type Baja = {
   categoria: string; id: string; nombre: string; url: string;
   antes: number; ahora: number; pct: number;
   serie?: { f: string; p: number }[];
+  img?: string;
 };
 
-function plantillaBajada(token: string, bajas: Baja[]) {
+/**
+ * La foto del producto, saneada y en el tamaño del correo.
+ *
+ * Tres cosas, y ninguna es de adorno:
+ * · **Solo mlstatic y Amazon.** La URL llega de fuera (la manda la corrida del
+ *   repo), y un `<img src>` en un correo es una llamada a un servidor ajeno con
+ *   la IP de quien lo abre. La lista blanca es la misma de donde salen nuestras
+ *   fotos; cualquier otra cosa se descarta y la ficha va sin imagen.
+ * · **Nunca webp.** Outlook de escritorio pinta con el motor de Word y no sabe
+ *   leer webp: la foto saldría como un hueco roto justo en el cliente que más
+ *   bloquea. En mlstatic la MISMA imagen se sirve en jpg cambiando la
+ *   extensión, igual que ya hace el Centro para Instagram.
+ * · **El tamaño chico lo pide el servidor**, no el atributo width. La foto de
+ *   la base es de ~1,170 px y 230 KB; `-I.jpg` es 180 px y 15 KB (Amazon,
+ *   `_AC_SX160_`). Ocho fichas con la grande son 1.8 MB que alguien se baja con
+ *   datos móviles para ver miniaturas de 72 px.
+ */
+function foto(u: unknown) {
+  const s = String(u || '').trim().split('?')[0].split('#')[0];
+  if (!/^https:\/\//i.test(s)) return '';
+  let host = '';
+  try { host = new URL(s).hostname.toLowerCase(); } catch { return ''; }
+  if (host === 'http2.mlstatic.com') {
+    const m = /^(.*)-[A-Z]\.(?:jpe?g|png|webp|avif)$/i.exec(s);
+    return m ? m[1] + '-I.jpg' : s.replace(/\.(?:webp|avif)$/i, '.jpg');
+  }
+  if (host === 'm.media-amazon.com') {
+    const m = /^(.*\/I\/[^./]+)\.(?:.*\.)?(?:jpe?g|png|webp)$/i.exec(s);
+    return m ? m[1] + '._AC_SX160_.jpg' : s;
+  }
+  return '';
+}
+
+export function plantillaBajada(token: string, bajas: Baja[]) {
   const n = bajas.length;
   const mejor = bajas[0];
   const asunto = n === 1
     ? `Bajó ${mejor.pct}%: ${(mejor.nombre || 'tu producto').slice(0, 60)}`
     : `${n} de tus productos bajaron de precio`;
 
+  /* La foto va a la IZQUIERDA del nombre, en una tabla de dos celdas: es lo
+     único que todos los clientes maquetan igual (nada de flex ni de columnas
+     que se apilen). Y la ficha tiene que leerse sin ella —Outlook bloquea las
+     imágenes de entrada—, así que el precio, la bajada y el botón nunca van
+     dentro de la imagen y la celda lleva ancho fijo para que el texto no salte
+     cuando no carga. `alt=""` porque el nombre del producto está justo al lado:
+     repetirlo sería leerlo dos veces. */
+  const retrato = (b: Baja) => {
+    const src = foto(b.img);
+    if (!src) return '';
+    return `<td width="86" valign="top" style="width:86px;padding-right:14px">
+<a href="${conUtm(b.url, b.id)}" style="text-decoration:none"><img src="${esc(src)}" alt="" width="72" height="72" style="display:block;width:72px;height:72px;border:1px solid #eef2f1;border-radius:8px;background:#fff;object-fit:contain"></a>
+</td>`;
+  };
+
   const ficha = (b: Baja, conGrafica: boolean) => {
     const ahorro = Math.max(0, Math.round((b.antes || 0) - (b.ahora || 0)));
     return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;border:1px solid #e3e9e7;border-radius:12px">
 <tr><td style="padding:16px 18px 18px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+${retrato(b)}
+<td valign="top">
 <p style="margin:0 0 4px;font:700 16px/1.35 ${FUENTE};color:#102a24">${esc(b.nombre || 'Producto')}</p>
 <p style="margin:0 0 2px;font:${FUENTE};font-size:15px;color:#33443f">
 <b style="font-size:22px;color:#006847">${esc(pesos(b.ahora))}</b>
 <span style="color:#8a9a95;text-decoration:line-through;margin-left:8px">${esc(pesos(b.antes))}</span></p>
 <p style="margin:0;font:13.5px ${FUENTE};color:#00843D;font-weight:700">&#8595; ${b.pct}% · ahorras ${esc(pesos(ahorro))}</p>
+</td></tr></table>
 ${conGrafica ? barras(b.serie || []) : ''}
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 0"><tr><td style="background:#006847;border-radius:9px">
 <a href="${conUtm(b.url, b.id)}" style="display:inline-block;padding:11px 20px;font:700 15px ${FUENTE};color:#fff;text-decoration:none">Ver el precio de hoy</a>

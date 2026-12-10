@@ -1020,6 +1020,20 @@ de eDreams que Alan recibió por un vuelo congelado.
   48 h por persona agrupando todos sus productos. Un correo que dice "sigue igual" es la receta para
   acabar en spam y arrastrar el dominio entero.
 - **La gráfica va en barras HTML, no en SVG**: Gmail borra el SVG en línea y no ejecuta JS.
+- **La foto del producto va en la ficha** (10-dic-2026), a la izquierda del nombre, en una tabla de
+  dos celdas —lo único que todos los clientes maquetan igual—. Sale de los catálogos de `/avisos/`
+  (`assets/data/avisos/<favKey>.json`), que el workflow escribe unos pasos antes: ahí la clave es la
+  de la página y el id es el del array del HTML, o sea el único sitio donde la pareja `(favKey, id)`
+  que llega con la alerta ya está resuelta. La imagen **no** se guarda en la base de alertas: viaja
+  en el mismo payload que el precio. Tres candados en `foto()` de la Edge Function: solo
+  `http2.mlstatic.com` y `m.media-amazon.com` (un `<img src>` en un correo es una llamada con la IP
+  de quien lo abre), **nunca webp** (Outlook de escritorio pinta con el motor de Word y no lo lee;
+  en mlstatic la misma foto se sirve en jpg cambiando la extensión), y **el tamaño chico se le pide
+  al servidor** (`-I.jpg`, 180 px y 15 KB, contra 1,170 px y 230 KB de la original; Amazon,
+  `_AC_SX160_`). La ficha tiene que leerse sin la foto, porque Outlook bloquea las imágenes de
+  entrada: celda de ancho fijo para que el texto no salte, `alt=""` —el nombre está justo al lado— y
+  nunca un dato que solo exista dentro de la imagen. Las 8 categorías sin catálogo en `/avisos/`
+  (bicis, streaming, juegos, controles) van sin foto: es degradación, no error.
 - **La marca del correo vive en `cabecera()` y `pie()`**, en la propia función: todo aviso
   nuevo las reutiliza en vez de volver a maquetar. La cabecera va en BLANCO con `logopng.png`,
   no sobre el verde — el logo lleva un chevron rojo que sobre `#006847` se apaga — y la franja

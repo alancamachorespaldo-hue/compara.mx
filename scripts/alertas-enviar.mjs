@@ -22,7 +22,7 @@
  *
  * Variables: ALERTAS_CRON_SECRET (obligatoria), ALERTAS_FN_URL (opcional).
  */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -105,6 +105,40 @@ function main() {
     for (const b of lista || []) indice.set(clave + '|' + String(b.id), { ...b, _cat: clave });
   }
 
+  // La FOTO del producto para el correo. Sale de los catálogos de `/avisos/`
+  // (assets/data/avisos/<favKey>.json), que el mismo workflow acaba de escribir
+  // unos pasos antes, y no de merged-admin.json: ahí la clave es la de la
+  // página —la misma favKey con la que viaja la alerta— y el id es el del
+  // array del HTML, que no siempre es el de la base. O sea, el único sitio
+  // donde la pareja (favKey, id) que nos llega ya está resuelta.
+  // La imagen NO se guarda en la base de alertas ni pasa por la Edge Function:
+  // viaja en el mismo payload que el precio y el histórico, y es un dato
+  // público del catálogo, no de la persona.
+  const fotos = { porClave: new Map(), porUrl: new Map() };
+  {
+    const dir = p('assets', 'data', 'avisos');
+    const archivos = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
+    for (const f of archivos) {
+      const d = leer(join(dir, f));
+      if (!d || !d.items) continue;
+      const clave = f.replace(/\.json$/, '');
+      fotos.porClave.set(clave, d.items);
+      const u = norm(d.url || '');
+      if (!fotos.porUrl.has(u)) fotos.porUrl.set(u, []);
+      fotos.porUrl.get(u).push(d.items);
+    }
+    if (!archivos.length) console.log('⚠ No hay catálogos en assets/data/avisos: los correos irán sin foto.');
+  }
+
+  const imagenDe = (clave, url, id) => {
+    const cands = [fotos.porClave.get(clave), ...(fotos.porUrl.get(norm(url)) || [])];
+    for (const items of cands) {
+      const it = items && items[String(id)];
+      if (it && it.i) return String(it.i);
+    }
+    return '';
+  };
+
   // ¿Alguno de los productos que sigue esta persona bajó hoy? Mismo cruce que
   // `seguidos`: por la clave propia (favKey) y por las claves de la página.
   const tieneBaja = (c, id, u) => {
@@ -159,10 +193,13 @@ function main() {
         nombre: b.nombre || '', url: s.url || '',
         antes: b.antes, ahora: b.ahora, pct: b.pct,
         serie: serie ? expandir(serie, fechas) : [],
+        img: imagenDe(s.categoria, s.url, id),
       });
     }
 
+    const sinFoto = bajas.filter((b) => !b.img).length;
     console.log(`Siguiendo: ${productos.length} productos · bajaron hoy: ${bajas.length}`);
+    if (sinFoto) console.log(`  (${sinFoto} sin foto en el catálogo de /avisos/: su ficha va sin imagen)`);
     if (sinCruce.length) console.log(`  (${sinCruce.length} seguidos sin bajada hoy)`);
 
     const r = await api('enviar', { bajas, aplicar: APLICAR });
