@@ -1,28 +1,40 @@
 {
-  "fecha": "2026-12-09",
-  "generado": "2026-12-09T23:37:16.584Z",
+  "fecha": "2026-12-10",
+  "generado": "2026-12-10T02:34:05.600Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 812,
-    "soltadas": 1,
+    "bajadasVigentes": 829,
+    "soltadas": 2,
     "sinSerie": 0,
-    "pocosDatos": 178
+    "pocosDatos": 148
   },
   "soltadas": [
     {
       "categoria": "bicisGravelRuta",
-      "id": "304",
-      "nombre": "Bicicleta Ruta R700 Turbo Strada 20v Aluminio Disco Rojo Negro M",
-      "mlId": "MLM26305780",
-      "anclaSoltada": 23549,
-      "precioHoy": 15189,
-      "mediana30": 15189,
-      "pctQueAnunciaba": 36,
-      "vecesSobreLaMediana": 1.55,
-      "dias": 22
+      "id": "311",
+      "nombre": "Bicicleta de Ruta Alubike Revel R700 para Gravel, Rodado 700",
+      "mlId": "MLM23988131",
+      "anclaSoltada": 24999,
+      "precioHoy": 15499,
+      "mediana30": 16499,
+      "pctQueAnunciaba": 38,
+      "vecesSobreLaMediana": 1.52,
+      "dias": 23
+    },
+    {
+      "categoria": "lavadoras",
+      "id": 74,
+      "nombre": "Lavadora semi-automática Acros hasta 15kg color gris",
+      "mlId": "MLM14576620",
+      "anclaSoltada": 5473,
+      "precioHoy": 3599,
+      "mediana30": 3599,
+      "pctQueAnunciaba": 34,
+      "vecesSobreLaMediana": 1.52,
+      "dias": 10
     }
   ]
 }
