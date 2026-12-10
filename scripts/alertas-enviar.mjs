@@ -113,18 +113,27 @@ function main() {
   };
 
   // La tabla por persona del Centro. Correos ENMASCARADOS: los enmascara la
-  // Edge Function, así que aquí nunca entra uno de verdad. Guardamos solo
-  // agregados (cuántos sigue, cuántos se le avisaron, cuántos bajaron hoy); las
-  // claves de producto que trae `panel` se usan para contar y se descartan.
+  // Edge Function, así que aquí nunca entra uno de verdad. Además de los
+  // agregados (cuántos sigue, cuántos se le avisaron, cuántos bajaron hoy),
+  // lleva `items`: la lista de lo que sigue cada quien (categoría, id, nombre,
+  // url y si bajó hoy), para que el Centro la enseñe al hacer clic en la
+  // persona. Son productos de catálogo público; el correo va enmascarado.
   async function tablaPersonas() {
     let pan = null;
     try { pan = await api('panel'); } catch (e) { console.log('  (sin tabla por persona: ' + e.message + ')'); return null; }
-    return (pan.personas || []).map((x) => ({
-      m: x.m, estado: x.estado, origen: x.origen || null,
-      creado: x.creado || null, confirmado: x.confirmado || null, ultimoEnvio: x.ultimoEnvio || null,
-      envios: x.envios || 0, productos: x.nProductos || 0, notificados: x.nNotificados || 0,
-      bajadaHoy: (x.activos || []).filter((a) => tieneBaja(a.c, a.id, a.u)).length,
-    }));
+    return (pan.personas || []).map((x) => {
+      const items = (x.activos || []).map((a) => ({
+        cat: a.c, id: a.id, nombre: a.n || '', url: a.u || '',
+        precio: a.pr == null ? null : Number(a.pr), bajo: tieneBaja(a.c, a.id, a.u),
+      }));
+      return {
+        m: x.m, estado: x.estado, origen: x.origen || null,
+        creado: x.creado || null, confirmado: x.confirmado || null, ultimoEnvio: x.ultimoEnvio || null,
+        envios: x.envios || 0, productos: x.nProductos || 0, notificados: x.nNotificados || 0,
+        bajadaHoy: items.filter((i) => i.bajo).length,
+        items,
+      };
+    });
   }
 
   return (async () => {

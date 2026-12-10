@@ -534,9 +534,11 @@ async function recolectarPersonas() {
   });
 }
 
-/** Tabla por persona con el correo ENMASCARADO, para el Centro. Lleva las claves
-    "categoria|id" de lo que sigue (con su url) SOLO para que el script cuente
-    cuántos bajaron hoy; el script las descarta antes de escribir el reporte. */
+/** Tabla por persona con el correo ENMASCARADO, para el Centro. Lleva lo que
+    sigue cada quien (categoria, id, url, nombre, precio de alta): el script lo
+    usa para contar cuántos bajaron hoy Y para enseñar la lista al hacer clic en
+    la persona. Son productos de catálogo público; el único dato sensible, el
+    correo, va enmascarado. */
 async function panel() {
   const personas = await recolectarPersonas();
   return {
@@ -547,7 +549,7 @@ async function panel() {
       creado: p.creado, confirmado: p.confirmado, ultimoEnvio: p.ultimoEnvio,
       envios: p.envios, nProductos: p.nProductos, nNotificados: p.nNotificados,
       activos: p.productos.filter((x) => x.estado === 'activo')
-        .map((x) => ({ c: x.categoria, id: x.id, u: x.url })),
+        .map((x) => ({ c: x.categoria, id: x.id, u: x.url, n: x.nombre, pr: x.precio })),
     })),
   };
 }

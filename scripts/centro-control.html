@@ -139,6 +139,11 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:
 
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
 table{border-collapse:collapse;width:100%;font-size:13px}
+.av-row:hover{background:var(--surface2)}.av-ca{display:inline-block;width:1em;color:var(--faint)}
+.av-det>td{background:var(--surface2);padding:10px 14px}
+.av-prods{display:flex;flex-direction:column;gap:6px}
+.av-prod{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.av-pn{font-weight:600}.av-pl{margin-left:auto;white-space:nowrap;color:var(--ac);font-weight:700;text-decoration:none}.av-pl:hover{text-decoration:underline}
 th.srt{cursor:pointer;user-select:none;white-space:nowrap}th.srt:hover{color:var(--muted)}
 th.srt::after{content:' ↕';opacity:.35}th.srt[data-dir=asc]::after{content:' ↑';opacity:1}th.srt[data-dir=desc]::after{content:' ↓';opacity:1}
 th{text-align:left;font-family:var(--display);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);
@@ -7474,19 +7479,44 @@ function pintarAvisos(){
       ck.map(function(k){return '<span class="chip ac"><b>'+fmt(cats[k])+'</b> '+esc(k)+'</span>'}).join('')+'</div></div></div></div>';
   }
 
-  // La tabla por persona.
+  // La tabla por persona. Cada fila se abre al hacer clic y enseña QUÉ sigue esa
+  // persona: categoría, producto y enlace a su página. La lista viaja en `items`
+  // (la pone alertas-enviar.mjs desde la Edge Function); un reporte viejo no la
+  // trae, así que ahí se dice que hay que correr la corrida otra vez.
+  var urlAbs=function(u){u=String(u||'');if(!u)return '';if(/^https?:/i.test(u))return u;if(u.charAt(0)==='/')return 'https://comparalo.mx'+u;return u;};
+  var detalle=function(x){
+    var its=Array.isArray(x.items)?x.items:null;
+    if(its&&its.length){
+      // bajados primero
+      its=its.slice().sort(function(a,b){return (b.bajo?1:0)-(a.bajo?1:0)});
+      return '<div class="av-prods">'+its.map(function(i){
+        var u=urlAbs(i.url);
+        var nom=esc(i.nombre||('#'+(i.id||'?')));
+        return '<div class="av-prod">'+
+          '<span class="chip ac">'+esc(i.cat||'?')+'</span>'+
+          '<span class="av-pn">'+nom+'</span>'+
+          (i.precio!=null?'<span class="sm">$'+fmt(i.precio)+'</span>':'')+
+          (i.bajo?'<span class="chip ok">↓ bajó hoy</span>':'')+
+          (u?'<a class="av-pl" href="'+esc(u)+'" target="_blank" rel="noopener">Abrir ↗</a>':'')+
+        '</div>';
+      }).join('')+'</div>';
+    }
+    if((x.productos||0)>0)return '<p class="sm" style="margin:0">Sigue '+fmt(x.productos)+' producto(s), pero este reporte no trae el detalle. Vuelve a correr <code>precios-por-link.yml</code> (o deja que corra mañana) y republica el Centro para verlos.</p>';
+    return '<p class="sm" style="margin:0">No sigue ningún producto.</p>';
+  };
   var chip={activo:'ok',pendiente:'warn',baja:'mute'};
-  var filas=P.length?P.map(function(x){
+  var filas=P.length?P.map(function(x,i){
     var est=x.estado||'?';
-    return '<tr>'+
-      '<td><span class="nm">'+esc(x.m||'—')+'</span>'+(x.origen?'<span class="sm">'+esc(x.origen)+'</span>':'')+'</td>'+
+    return '<tr class="av-row" data-i="'+i+'" style="cursor:pointer">'+
+      '<td><span class="av-ca" data-i="'+i+'">▸</span> <span class="nm">'+esc(x.m||'—')+'</span>'+(x.origen?'<span class="sm">'+esc(x.origen)+'</span>':'')+'</td>'+
       '<td><span class="chip '+(chip[est]||'mute')+'">'+esc(est)+'</span></td>'+
       '<td class="tnum">'+fmt(x.productos||0)+'</td>'+
       '<td class="tnum">'+fmt(x.notificados||0)+'</td>'+
       '<td class="tnum">'+((x.bajadaHoy||0)?'<span class="chip ok">↓ '+fmt(x.bajadaHoy)+'</span>':'<span class="sm">—</span>')+'</td>'+
       '<td class="sm">'+esc(fecha(x.creado))+'</td>'+
       '<td class="sm">'+(x.ultimoEnvio?esc(fecha(x.ultimoEnvio))+' · '+fmt(x.envios||0):'nunca')+'</td>'+
-    '</tr>';
+    '</tr>'+
+    '<tr class="av-det" id="avd-'+i+'" hidden><td colspan="7">'+detalle(x)+'</td></tr>';
   }).join(''):'<tr><td colspan="7"><div class="empty">Todavía nadie ha dejado su correo.</div></td></tr>';
 
   h+='<div class="sec"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px"><h3 style="margin:0">Quién sigue qué <span class="sm">('+fmt(P.length)+')</span></h3>'+
@@ -7496,6 +7526,15 @@ function pintarAvisos(){
     '</tr></thead><tbody>'+filas+'</tbody></table></div></div>';
 
   v.innerHTML=h;
+  // Abrir/cerrar el detalle de cada persona al hacer clic en su fila.
+  var tb=v.querySelector('table tbody');
+  if(tb)tb.addEventListener('click',function(ev){
+    if(ev.target.closest('.av-pl'))return; // dejar que el enlace abra
+    var fila=ev.target.closest('.av-row'); if(!fila)return;
+    var i=fila.getAttribute('data-i'); var det=el('avd-'+i); if(!det)return;
+    var ab=det.hasAttribute('hidden'); if(ab)det.removeAttribute('hidden');else det.setAttribute('hidden','');
+    var ca=fila.querySelector('.av-ca'); if(ca)ca.textContent=ab?'▾':'▸';
+  });
   var bc=el('avCopiar');
   if(bc)bc.addEventListener('click',function(){
     var cab=['Correo','Estado','Sigue','Avisados','Bajo hoy','Alta','Ultimo aviso','Envios','Origen'].join('\t');
