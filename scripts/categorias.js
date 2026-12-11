@@ -1381,15 +1381,29 @@ export const CATEGORIAS = {
   },
 
   // ── Celulares (familias + variantes) ───────────────────────────────────────
-  /* ANDROID NO TIENE `descubrir`, Y NO ES UN OLVIDO (27-nov-2026). En esta página la variante no
-     es la capacidad sola, es (capacidad, RAM) —`{id:'android-samsung-a16-5g-128gb-4gb',
-     storage:128, ram:4}`— mientras iPhone guarda `{almacenamientoGB:512}`. Tres cosas dependen de
-     esa forma y hoy solo saben leer la de iPhone: el «ya lo tenemos» de `descubrir-catalogo.mjs`
-     (mira `v.almacenamientoGB`, así que en Android no encontraría ninguno y la bandeja saldría
-     con cientos de Galaxy ya publicados), `agregarVariantes()` de `_html-precios.js`, y
-     `altaVariante()` de `_familias-alta.js`, que escribe `apple-…` y `marca:'Apple'` a mano.
-     Darle descubrimiento a Android es escribir primero esa regla para su forma; mientras no esté,
-     un bloque aquí no ahorraría trabajo, lo crearía. */
+  /* ANDROID: DESCUBRIMIENTO SÍ, PUBLICACIÓN TODAVÍA NO (11-dic-2026, Alan: «que aparezcan celulares
+     nuevos cada búsqueda»). El catálogo de iPhone en ML ya está agotado —cada corrida reencuentra
+     los mismos ~136 candidatos, todos ya en la bandeja— así que la única fuente de celulares nuevos
+     es Android, que hasta hoy ni se buscaba. El bloque `descubrir` de abajo los TRAE a la bandeja;
+     la clase se decide por `OPERATING_SYSTEM_NAME=Android` (el iPhone es iOS), que separa marcas
+     limpio sin listar cada una.
+
+     LO QUE SIGUE SIN ESTAR, A PROPÓSITO: PUBLICAR un Android. En esta página la variante no es la
+     capacidad sola, es (capacidad, RAM) —`{id:'android-samsung-a16-5g-128gb-4gb', storage:128,
+     ram:4}`— mientras iPhone guarda `{almacenamientoGB:512}`. `agregarVariantes()` de
+     `_html-precios.js` y `altaVariante()` de `_familias-alta.js` escriben `apple-…`/`marca:'Apple'`
+     a mano y solo leen la forma de iPhone, y `resolverFamilia()` exige que el `MODEL` de la API
+     («A16») case EXACTO con el `nombre` de una familia («Samsung A16 5G»), cosa que casi nunca pasa.
+     Por eso los Android entran a la bandeja con `_familia: null` («hay que escribir su familia antes
+     de publicar»): sirven para verlos y decidir, no para publicar de un clic. Escribir esa regla de
+     alta es el siguiente paso, aparte.
+
+     DEDUPLICACIÓN. Los ya publicados se filtran por `mlId`/GTIN contra `merged-admin.json`
+     (94 de 107 Android tienen `mlId`) y por la bandeja entre corridas (`yaEnBandeja`). La dedup por
+     (familia, capacidad) que limpia iPhone NO aplica aquí —necesita que `resolverFamilia` acierte—,
+     así que pueden colarse fichas alternas del MISMO teléfono (la normal, la «solo eSIM», la del
+     distribuidor, cada una con su MLM). Es tolerable en una bandeja de revisión y se resolverá con
+     la regla de alta. */
   celulares_android: {
     titulo: 'Android', file: 'celulares/android/index.html', varName: 'familias',
     tipo: 'familias', prefix: 'android',
@@ -1397,6 +1411,48 @@ export const CATEGORIAS = {
     catalogMini: {
       salida: ['celulares', 'catalog-mini.json'],
       especs: ['pantalla', 'ram', 'almacenamiento', 'cam'],
+    },
+    descubrir: {
+      // Términos por marca y línea vigente. Como en iPhone, la cobertura real se gana con MÁS
+      // términos (la búsqueda se agota a 200 por término), y `/trends/MLM/MLM1055` suma los que la
+      // gente busca hoy y cambian solos con la temporada.
+      terminos: [
+        'samsung galaxy s25 ultra', 'samsung galaxy s25', 'samsung galaxy s24',
+        'samsung galaxy a56', 'samsung galaxy a36', 'samsung galaxy a16',
+        'samsung galaxy z flip', 'samsung galaxy z fold',
+        'motorola edge', 'motorola moto g', 'motorola razr',
+        'xiaomi 15', 'xiaomi redmi note 14', 'xiaomi poco x7',
+        'google pixel 9', 'google pixel 9a', 'google pixel 10',
+        'oppo reno', 'realme', 'honor magic', 'huawei nova',
+        'nothing phone', 'oneplus', 'tecno', 'vivo',
+      ],
+      // MLM1055 «Celulares y Smartphones»: su ranking de más vendidos da ~20 de todas las marcas y
+      // el filtro de clase deja solo los Android. Es la única señal de «se vende hoy» que queda.
+      categoriasML: ['MLM1055'],
+      // Los celulares son MLM-CELLPHONES; los accesorios tienen dominio propio
+      // (MLM-CELLPHONE_CASES_AND_COVERS, etc.), así que este filtro solo deja teléfonos.
+      dominios: ['MLM-CELLPHONES'],
+      // La clase se decide por el sistema operativo —`OPERATING_SYSTEM_NAME=Android`, que el iPhone
+      // nunca trae (es iOS)—, con las marcas como respaldo cuando la ficha no declara el SO.
+      clase: {
+        atributos: ['OPERATING_SYSTEM_NAME', 'BRAND', 'LINE', 'MODEL', 'MANUFACTURER'],
+        rx: /\bandroid\b|samsung|galaxy|motorola|\bmoto\b|xiaomi|redmi|\bpoco\b|pixel|\boppo\b|realme|infinix|honor|huawei|nothing|tecno|\bvivo\b|nubia|oneplus|\bzte\b/i,
+      },
+      // Atributos de ML → claves informativas de la bandeja. `almacenamiento` y `ram` son la LLAVE
+      // de la variante (storage, ram) de esta página, por eso son las obligatorias; el resto es
+      // para ver la ficha de un vistazo. `storage`/`ram` como número, como los guarda la variante.
+      mapa: {
+        INTERNAL_MEMORY: 'almacenamiento',
+        RAM: 'ram',
+        DISPLAY_SIZE: 'pantalla',
+        MAIN_REAR_CAMERA_RESOLUTION: 'camPrincipal',
+        PROCESSOR_MODEL: 'chip',
+        DISPLAY_REFRESH_RATE: 'hz',
+        COLOR: 'color',
+      },
+      tipos: { almacenamiento: 'numero', ram: 'numero' },
+      obligatorias: ['almacenamiento', 'ram'],
+      recomendadas: ['pantalla', 'camPrincipal', 'chip', 'hz', 'color'],
     },
   },
   celulares_iphone: {
