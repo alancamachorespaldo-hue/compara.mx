@@ -1,46 +1,31 @@
 {
   "fecha": "2026-12-11",
-  "generado": "2026-12-11T13:42:29.959Z",
+  "generado": "2026-12-11T13:48:24.148Z",
   "aplicado": true,
   "categorias": [
-    "freidoras"
+    "laptops"
   ],
   "totales": {
-    "revisados": 82,
-    "con_relleno": 1,
-    "campos": 1,
-    "atributos": 1413,
+    "revisados": 83,
+    "con_relleno": 0,
+    "campos": 0,
+    "atributos": 4217,
     "sembradas": 0,
     "imagenes": 0,
-    "con_diferencias": 71,
+    "con_diferencias": 12,
     "errores": 0,
     "no_existen": 0
   },
   "productos": [
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "1",
-      "nombre": "Oster CKSTAF40WDDF Freidora de Aire 4L DiamondForce",
-      "mlId": "MLM41514595",
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "exp_MLM65737068",
+      "nombre": "Laptop Hp 15-fc0217la AMD",
+      "mlId": "MLM65737068",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1300 W",
-          "ml": "1.3 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 25,
+      "difieren": [],
+      "atributos": 73,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -49,273 +34,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "2",
-      "nombre": "Ninja AF161 Freidora de Aire XL 5L Max Crisp",
-      "mlId": "MLM22374539",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1750 W",
-          "ml": "1.75 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "3",
-      "nombre": "Chefman RJ38-SS-6T-MX TurboFry Freidora 5.5L Plateada",
-      "mlId": "MLM63098614",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1500 W",
-          "ml": "1.5 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar"
-          ],
-          "ml": "Freír, Asar, Recalentar"
-        }
-      ],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "5",
-      "nombre": "Oster CKSTAF60WDDF Freidora de Aire 6L DiamondForce Ventana",
-      "mlId": "MLM42517479",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1600 W",
-          "ml": "1.6 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "recalentar",
-            "deshidratar",
-            "freir",
-            "hornear"
-          ],
-          "ml": "Calentar, Deshidratar, Freír, Hornear"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "7",
-      "nombre": "Oster CKSTAF75WDSSDF Freidora de Aire 7.5L DiamondForce",
-      "mlId": "MLM45024769",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1600 W",
-          "ml": "1.6 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar"
-          ],
-          "ml": "Freír, Asar, Recalentar"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "8",
-      "nombre": "Coriumae Freidora de Aire Digital 7.5L 2000W 7 Programas con Ventana",
-      "mlId": "MLM74339345",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "2000 W",
-          "ml": "2 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "recalentar",
-            "asar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Recalentar, Asar, Deshidratar"
-        }
-      ],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "9",
-      "nombre": "Welikera Freidora de Aire 7.5L Ventana 8 Funciones",
-      "mlId": "MLM50785767",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1500 W",
-          "ml": "1.5 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "recalentar",
-            "freir"
-          ],
-          "ml": "Asar, Calentamiento uniforme, Calentar, Cocción al vapor, Descongelación, Freír, Freír a alta temperatura"
-        }
-      ],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "10",
-      "nombre": "Ninja Crispi FN101GY Freidora de Aire Vidrio 4-en-1 3.8L",
-      "mlId": "MLM65808174",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir"
-          ],
-          "ml": "Freír"
-        }
-      ],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "12",
-      "nombre": "Welikera Freidora de Aire 8L Táctil 3-en-1 15 Accesorios 60-220°C",
-      "mlId": "MLM61443962",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1600 W",
-          "ml": "1.6 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar a la parrilla",
-            "descongelar"
-          ],
-          "ml": "Asar a la parrilla, Calentamiento Rápido, Cocción con poco aceite, Cocinar, Control de temperatura y tiempo, Descongelar"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "14",
-      "nombre": "MasterChef Hukën MK-AFO-12DT Horno Freidora de Aire 12L Táctil",
-      "mlId": "MLM21855677",
+      "nombre": "Apple MacBook Air 13 M5 16GB 512GB Azul Cielo",
+      "mlId": "MLM73080506",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 19,
+      "difieren": [],
+      "atributos": 30,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -324,30 +50,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "15",
-      "nombre": "MasterChef Huken 920163 Horno Freidora Aire Convección 12L Inox Digital",
-      "mlId": "MLM45477125",
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "22",
+      "nombre": "Apple MacBook Air 13 M5 16GB 512GB Blanco Estelar",
+      "mlId": "MLM1066159886",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "tostar",
-            "hornear",
-            "deshidratar"
-          ],
-          "ml": "Freír con aire, Tostar, Hornear, Mantener caliente, Deshidratar"
-        }
-      ],
-      "atributos": 21,
+      "difieren": [],
+      "atributos": 47,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -356,31 +66,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "16",
-      "nombre": "MasterChef MK-AFO-12SS Horno Freidora Aire Multifuncional 12L Inox 10-en-1",
-      "mlId": "MLM19631775",
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "23",
+      "nombre": "Apple MacBook Air 15 M5 16GB 512GB Azul Cielo",
+      "mlId": "MLM73080506",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "tostar",
-            "hornear",
-            "deshidratar",
-            "recalentar"
-          ],
-          "ml": "Freír, Tostar, Hornear, Deshidratar, Recalentar"
-        }
-      ],
-      "atributos": 23,
+      "difieren": [],
+      "atributos": 30,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -389,116 +82,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "18",
-      "nombre": "Oster Diamondforce CKSTAF401MDF Freidora de Aire Manual 4L",
-      "mlId": "MLM44586784",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1300 W",
-          "ml": "1.3 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir"
-          ],
-          "ml": "Freír"
-        }
-      ],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "20",
-      "nombre": "Oster CKSTAFOV3 Super Freidora de Aire 10L con Ventana",
-      "mlId": "MLM22313925",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "deshidratar",
-            "freir"
-          ],
-          "ml": "Deshidratar, Freír"
-        }
-      ],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "24",
-      "nombre": "RCA RC-110 Freidora de Aire Digital 5L con Ventana",
-      "mlId": "MLM44230015",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1350 W",
-          "ml": "1.35 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "hornear",
-            "recalentar",
-            "tostar"
-          ],
-          "ml": "Cocinar, Freír, Hornear, Recalentar, Tostar"
-        }
-      ],
-      "atributos": 21,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "30",
-      "nombre": "Ninja DoubleStack SL401LAA Freidora de Aire Doble XL 9.5L",
-      "mlId": "MLM56570065",
+      "nombre": "Acer Nitro V 16S Ryzen 7 260 32GB 1TB RTX 5060 Gaming",
+      "mlId": "MLM80298100",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "deshidratar",
-            "asar",
-            "recalentar"
-          ],
-          "ml": "Freír, Deshidratar, Asar, Recalentar"
-        }
-      ],
-      "atributos": 11,
+      "difieren": [],
+      "atributos": 43,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -507,78 +98,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "31",
-      "nombre": "Ninja Foodi DualZone DZ201 Freidora Doble 6-en-1 7.5L Gris Oscuro",
-      "mlId": "MLM44452194",
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "53",
+      "nombre": "HP OmniBook 17 Core Ultra 7-258V 32GB 1TB Touch FHD",
+      "mlId": "MLM69741169",
       "rellenadas": [],
       "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1690 W",
-          "ml": "1.69 kW"
-        }
-      ],
-      "atributos": 17,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "33",
-      "nombre": "Chefman TurboFry RJ38-10-RDO-V2-MX Freidora Horno Aire 10L 1700W",
-      "mlId": "MLM27957540",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        }
-      ],
-      "atributos": 12,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "35",
-      "nombre": "NutriChef NCAF539TB Freidora de Aire Vidrio 5.8L 8-en-1 Táctil LED Blanco",
-      "mlId": "MLM44870804",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1200 W",
-          "ml": "1.2 kW"
-        },
         {
           "campo": "peso",
-          "tuyo": "6.58 kg",
-          "ml": "6.577 kg"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "recalentar",
-            "asar",
-            "descongelar"
-          ],
-          "ml": "Recalentar, Asar, Cocinar camarones, Cocinar bistec, Cocinar papas fritas, Cocinar alas, Cocinar pescado, Cocinar pollo, Descongelar"
+          "tuyo": "2 kg",
+          "ml": "2.35 kg"
         }
       ],
-      "atributos": 20,
+      "atributos": 65,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -587,14 +120,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM65260017",
-      "nombre": "Freidora De Aire Multifunción Horno De Aire,15L Extra Gran Capacidad,1500W Freidora De Aire Digital Touch Pantalla Con Parrilla, Freidora Horno Para Barbacoa, Fritura, Deshidratación y Horneado",
-      "mlId": "MLM65260017",
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "54",
+      "nombre": "Lenovo Legion Pro 7 Ryzen 9 9955HX3D 32GB 1TB RTX 5080 OLED Gaming",
+      "mlId": "MLM66602144",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 16,
+      "atributos": 74,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -603,46 +136,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM63227959",
-      "nombre": "Ninja Freidora de Aire Pro 4 en 1 Air Fry, Rostizar, Recalentar y Deshidratar 75% Menos Grasa Canasta de 5 Qt Antiadherente para Alitas y Papas Crujientes Sin Aceite AF141LAA",
-      "mlId": "MLM63227959",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1750 W",
-          "ml": "1.75 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 19,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM75225121",
-      "nombre": "Ninja Crispi Pro Freidora de Aire con Vidrio 6 en 1 | 1800W | Contenedor CleanCrisp 5.7L Sin Tóxicos | Cocina hasta 10 Personas | Max Crisp, Hornear y Deshidratar Color Azul AS101LAABL",
-      "mlId": "MLM75225121",
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "59",
+      "nombre": "HP Pavilion 15 Intel N200 4GB 128GB",
+      "mlId": "MLM63240659",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 6,
+      "atributos": 63,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -651,232 +152,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM77374176",
-      "nombre": "Oster Freidora de Aire UltraCrisp XL 8 en 1, 10 L, DiamondForce, con Separador y Molde para Pan, para Hornear, Rostizar y Deshidratar, Negro, CKSTAF10UW120",
-      "mlId": "MLM77374176",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "hornear",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír con aire, Hornear, Rostizar, Calentar, Deshidratar"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM68912297",
-      "nombre": "Bogner Horno Freidora De Aire Acero Inox 25l Baf25 Plateado",
-      "mlId": "MLM68912297",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "hornear",
-            "tostar",
-            "freir",
-            "deshidratar"
-          ],
-          "ml": "Asar, Hornear, Rostizar, Tostar, freír con aire y  deshidratar."
-        }
-      ],
-      "atributos": 20,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM53338064",
-      "nombre": "Bogner Horno Freidora De Aire Acero Inox 30l Baf300",
-      "mlId": "MLM53338064",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "deshidratar",
-            "hornear",
-            "tostar"
-          ],
-          "ml": "Asar, Deshidratar, Freír al Aire, Hornear, Rostizar, Tostar"
-        }
-      ],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM65478432",
-      "nombre": "Freidora de Aire Tesmotor ZG10L 10L con Pantalla Táctil y Ventana",
-      "mlId": "MLM65478432",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1350 W",
-          "ml": "1.35 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "deshidratar",
-            "freir",
-            "recalentar",
-            "tostar"
-          ],
-          "ml": "Asar, Deshidratar, Freír, Recalentar, Tostar"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM68361026",
-      "nombre": "Freidora De Aire 12l Multifuncional Doble Canasta 1700w",
-      "mlId": "MLM68361026",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 25,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM63364500",
-      "nombre": "Freidora De Aire Sin Aceite 5 Litros Antiadherente Bm-068b Negro",
-      "mlId": "MLM63364500",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1400 W",
-          "ml": "1.4 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "recalentar",
-            "asar"
-          ],
-          "ml": "Freír, Recalentar, Asar"
-        }
-      ],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM39291988",
-      "nombre": "Freidora De Aire Philips Serie 1000 De 6.2 L -na130/00 Negro",
-      "mlId": "MLM39291988",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir"
-          ],
-          "ml": "Freír y Hornear sin aceite"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM69243415",
-      "nombre": "Cecotec Freidora De Aire Cecofry&grill Duoheat 10000 Negro",
-      "mlId": "MLM69243415",
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "63",
+      "nombre": "HP 15 Pentium N200 4GB 128GB Azul FD0082",
+      "mlId": "MLM63081442",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 8,
+      "atributos": 64,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -885,729 +168,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM80533143",
-      "nombre": "Horno Freidora De Aire Gaabor 12L Nueva Generación AF-120T02S Con 12 Programas Preestablecidos Panel Táctil Y Control De Temperatura 1700W",
-      "mlId": "MLM80533143",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM51532624",
-      "nombre": "Freidora Xiaomi Essential Air 6lts blanca",
-      "mlId": "MLM51532624",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "freir",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Asar, Freír, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 17,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM29239767",
-      "nombre": "Freidora de aire MasterChef MK-AF-6BLACK de 6L color negro",
-      "mlId": "MLM29239767",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1500 W",
-          "ml": "1.5 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "hornear",
-            "deshidratar"
-          ],
-          "ml": "Freír con aire, hornear, Deshidratar, Mantener caliente"
-        }
-      ],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM27962655",
-      "nombre": "Freidora de Aire Digital Huken Masterchef MK-AF-8WT 8L Acero Inoxidable",
-      "mlId": "MLM27962655",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "tostar",
-            "hornear",
-            "asar"
-          ],
-          "ml": "Freir, Tostar, Hornear, Rostizar"
-        }
-      ],
-      "atributos": 18,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM60403327",
-      "nombre": "Freidora De Aire Flex 2 Zonas De Cocción 11 Litros CKSTAF11MCDDF Oster",
-      "mlId": "MLM60403327",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "hornear",
-            "recalentar"
-          ],
-          "ml": "Asar, Rostizar, Hornear, Calentar, Air Fry, Turbo Crisp"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM73643773",
-      "nombre": "Ninja Foodi Freidora De Aire Dualzone 8qt Doble Canasta4en1 Dove",
-      "mlId": "MLM73643773",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1690 W",
-          "ml": "1.69 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "deshidratar",
-            "freir",
-            "recalentar"
-          ],
-          "ml": "Asar, Deshidratar, Freír, Recalentar"
-        }
-      ],
-      "atributos": 25,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM80714854",
-      "nombre": "Freidora De Aire Digital Touch 12L,Control holográfico inteligente,Menú inteligente integrado,Control preciso de temperatura,Revestimiento antiadherente,Para sabrosos pollos asados",
-      "mlId": "MLM80714854",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 17,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM24235860",
-      "nombre": "Freidora De Aire Ufesa Phantom 5 Litros 1500w Color Blanco",
-      "mlId": "MLM24235860",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1500 W",
-          "ml": "1.5 kW"
-        }
-      ],
-      "atributos": 10,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM42797680",
-      "nombre": "Horno Eléctrico 12l Multifunción 2000w Con Temporizador Y Control De Temperatura Cocción Rápida Y Uniforme Ideal Para Pan Pizza Pollo Carne Diseño Compacto Fácil De Usar Gaabor AF-120T01S Negro",
-      "mlId": "MLM42797680",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "2000 W",
-          "ml": "2 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "descongelar",
-            "deshidratar",
-            "freir",
-            "recalentar"
-          ],
-          "ml": "Asar, Descongelar, Deshidratar, Freír, Recalentar"
-        }
-      ],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM48359628",
-      "nombre": "Freidora De Aire Daewoo Daf-1886 Cesto De Vidrio Templado Blanco",
-      "mlId": "MLM48359628",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1200 W",
-          "ml": "1.2 kW"
-        }
-      ],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM74548913",
-      "nombre": "Freidora de Aire Shanben 8 en 1 1500W Multifuncional Pantalla Táctil Negra",
-      "mlId": "MLM74548913",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1500 W",
-          "ml": "1.5 kW"
-        }
-      ],
-      "atributos": 8,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM41931058",
-      "nombre": "Ninja Sl401 Doublestack Xl Freidora De Aire De Dos Cestas Color Gris Oscuro",
-      "mlId": "MLM41931058",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir"
-          ],
-          "ml": "Freír"
-        }
-      ],
-      "atributos": 11,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM75781649",
-      "nombre": "Freidora De Aire CUALLIBIONICS YXMXO33, Pantalla Tactil LED Digital, Ventana De Visualizacion, 4 Programas, Temporizable, Recubrimiento Libre De Adherencia Color Blanco",
-      "mlId": "MLM75781649",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "2400 W",
-          "ml": "2.4 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "deshidratar",
-            "freir",
-            "recalentar"
-          ],
-          "ml": "Asar, Deshidratar, Freír, Recalentar"
-        }
-      ],
-      "atributos": 25,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM47590693",
-      "nombre": "Freidora De Aire Pro 4 En 1 De 4.7 Litros Ninja Color Negro",
-      "mlId": "MLM47590693",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1750 W",
-          "ml": "1.75 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM51978168",
-      "nombre": "Horno Freidora Xl Surface Fw401hx0mxm25 +set Cuchillos T-fal Negro",
-      "mlId": "MLM51978168",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "2200 W",
-          "ml": "2.2 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "descongelar",
-            "deshidratar",
-            "freir",
-            "hornear",
-            "tostar"
-          ],
-          "ml": "Asar, Descongelar, Deshidratar, Freír, Grill, Hornear, Tostar"
-        }
-      ],
-      "atributos": 24,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM68360907",
-      "nombre": "Freidoras Aire Digital Multifuncional Freidora De Aire 10L With Double Cestas XL With 2 Cestas 1700w Patbrela Af309",
-      "mlId": "MLM68360907",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 1,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM44123764",
-      "nombre": "Freidora de aire Lagom Air Airfryer de 7.5L color blanco",
-      "mlId": "MLM44123764",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1400 W",
-          "ml": "1.4 kW"
-        }
-      ],
-      "atributos": 11,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM59311671",
-      "nombre": "Freidora De Aire Hamilton Beach Horno Eléctrico, Tostador Plateado",
-      "mlId": "MLM59311671",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1400 W",
-          "ml": "1.4 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "hornear",
-            "tostar"
-          ],
-          "ml": "Asar, Freidora de aire, Hornear, Tostar"
-        }
-      ],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "ml_MLM65973775",
-      "nombre": "Freidoras Aire 8l Digital Led Pantalla Táctil Extra Grande,Freidora De Aire CUALLIBIONICS,4 Programas Electrodomesticos Diamondforce Temporizable, Blanco, Ventana De Visualización, Recubrimiento Libre",
-      "mlId": "MLM65973775",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "2400 W",
-          "ml": "2.4 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "freir",
-            "tostar"
-          ],
-          "ml": "Asar, Freír, Gratinar"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "61",
-      "nombre": "Freidora De Aire Digital 6lt Oster 10 Programas Ckstaf60wddf Color Negro",
-      "mlId": "MLM42092742",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 26,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "62",
-      "nombre": "Freidora Aire Oster 7.5L DiamondForce 10 Programas",
-      "mlId": "MLM45051966",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "64",
-      "nombre": "Freidora de Aire Ninja con 2 Cestas para Freír y Asar, Negra",
-      "mlId": "MLM51915146",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1690 W",
-          "ml": "1.69 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "65",
-      "nombre": "Freidora de Aire Digital Chefman TurboFry de 1.7 L para Cocinar sin Aceite",
-      "mlId": "MLM62829444",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1000 W",
-          "ml": "1 kW"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "66",
-      "nombre": "Freidora Aire Digital Gourmia 8qt 7.5lts Negro",
-      "mlId": "MLM23034399",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 8,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "67",
-      "nombre": "Freidora Aire Gourmia GAF685 5.7L 1.7kW Plata",
-      "mlId": "MLM19763226",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        }
-      ],
-      "atributos": 12,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "68",
-      "nombre": "Horno Freidora De Aire 12l Multifuncional Smartfinish 8progs - Negro",
-      "mlId": "MLM34744574",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1600 W",
-          "ml": "1.6 kW"
-        }
-      ],
-      "atributos": 11,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "69",
-      "nombre": "Freidora Aire Oster 7.5L DiamondForce 10 Programas",
-      "mlId": "MLM69273670",
+      "nombre": "Lenovo IdeaPad Slim 3 Ryzen 5 7520U 8GB 256GB Azul",
+      "mlId": "MLM70394812",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "deshidratar",
-            "hornear"
-          ],
-          "ml": "Freír, Deshidratar, Hornear"
-        }
-      ],
-      "atributos": 17,
+      "difieren": [],
+      "atributos": 46,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1616,20 +184,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "70",
-      "nombre": "Combo Atvio Freidora Aire 5L Tostador Sandwichera Negro 1500W",
-      "mlId": "MLM62463749",
+      "nombre": "HP Stream 14 Celeron N150 4GB 128GB Rosa",
+      "mlId": "MLM64150731",
       "rellenadas": [],
       "difieren": [
         {
-          "campo": "potencia",
-          "tuyo": "1500 W",
-          "ml": "1.5 kW"
+          "campo": "peso",
+          "tuyo": "1.5 kg",
+          "ml": "4.684 kg"
         }
       ],
-      "atributos": 14,
+      "atributos": 46,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1638,20 +206,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "71",
-      "nombre": "Freidora de aire Chefman Electrodomesticos RJ38-4T-BLACK-DS-MX de 3.7L color negro",
-      "mlId": "MLM44565405",
+      "nombre": "HP 14 Celeron N150 4GB 128GB Rosa Dorado 14-dq6015dx",
+      "mlId": "MLM58343227",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        }
-      ],
-      "atributos": 16,
+      "difieren": [],
+      "atributos": 50,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1660,60 +222,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "72",
-      "nombre": "Freidora de Aire Lagom MD339D-PRO Digital de 8 L, Negra",
-      "mlId": "MLM44143734",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "2400 W",
-          "ml": "2.4 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "descongelar",
-            "freir"
-          ],
-          "ml": "Asar, Descongelar, Freír"
-        }
-      ],
-      "atributos": 23,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "73",
-      "nombre": "Freidora De Aire Lagom Af335 Sin Aceite Electrica Digital Air Fryer 7.5l Con Ventana Visible 1400w 10 Programas De Cocción 200°c Temperatura Ajustable Calentamiento De Circulación 360° Pantalla Táctil",
-      "mlId": "MLM44120347",
+      "nombre": "Apple MacBook Pro 14\" M5 10CPU 10GPU 16GB 1TB Negro Espacial (2025)",
+      "mlId": "MLM1054139854",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1400 W",
-          "ml": "1.4 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "descongelar",
-            "freir"
-          ],
-          "ml": "Asar, Descongelar, Freír"
-        }
-      ],
-      "atributos": 19,
+      "difieren": [],
+      "atributos": 33,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1722,20 +238,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "74",
-      "nombre": "Horno Freidora de Aire 20L Smart-Cook Hukën MasterChef",
-      "mlId": "MLM25595872",
+      "nombre": "Apple MacBook Neo 13\" A18 Pro 6CPU 5GPU 8GB 512GB Rosa Rubor (2026)",
+      "mlId": "MLM66172744",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1600 W",
-          "ml": "1.6 kW"
-        }
-      ],
-      "atributos": 11,
+      "difieren": [],
+      "atributos": 49,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1744,137 +254,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "75",
-      "nombre": "Horno Freidora De Aire Multifuncional Premium Negro 12 Lt Hukën",
-      "mlId": "MLM64636522",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "deshidratar",
-            "freir",
-            "hornear",
-            "recalentar",
-            "tostar"
-          ],
-          "ml": "Asar, Deshidratar, Freír, Hornear, Mantener caliente, Recalentar, Rostizar, Tostar"
-        }
-      ],
-      "atributos": 22,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "76",
-      "nombre": "Emeril Lagasse Freidora Aire Horno Tostador Convección 26 Qt Inoxidable",
-      "mlId": "MLM34725712",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": "freir,asar,recalentar,deshidratar",
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 12,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "77",
-      "nombre": "Freidora de Aire Aroma con Ventana, Blanco",
-      "mlId": "MLM28865386",
-      "rellenadas": [
-        "funciones"
-      ],
-      "difieren": [],
-      "atributos": 9,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "78",
-      "nombre": "Freidora Aire Powerxl Airmax 6l 4 Funciones Af4062-0bpla",
-      "mlId": "MLM67784237",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "funciones",
-          "tuyo": "freir,asar,recalentar",
-          "ml": "Freír, Asar, Recalentar"
-        }
-      ],
-      "atributos": 13,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "79",
-      "nombre": "Freidora Aire PowerXL Plateada 6L Digital Freír Asar Recalentar",
-      "mlId": "MLM44812868",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "funciones",
-          "tuyo": "freir,asar,recalentar",
-          "ml": "Freír, Asar, Recalentar"
-        }
-      ],
-      "atributos": 7,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "80",
-      "nombre": "Horno Freidora de Aire West Bend Digital con Capacidad XL",
-      "mlId": "MLM27039224",
+      "nombre": "Apple MacBook Neo 13\" A18 Pro 6CPU 5GPU 8GB 256GB Índigo (2026)",
+      "mlId": "MLM1066172678",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 5,
+      "atributos": 48,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1883,30 +270,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "81",
-      "nombre": "Freidora Aire Gourmia GAF734 6.6L Digital Negra Pantalla Táctil",
-      "mlId": "MLM36617425",
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM72665234",
+      "nombre": "Laptop Gamer LOQ 32gb Ram 512gb Ssd Rtx 5050 Gris Lenovo",
+      "mlId": "MLM72665234",
       "rellenadas": [],
       "difieren": [
         {
-          "campo": "potencia",
-          "tuyo": "1500 W",
-          "ml": "1.5 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Gris Luna"
         }
       ],
-      "atributos": 19,
+      "atributos": 76,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -1915,99 +292,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "82",
-      "nombre": "Horno Freidora De Aire Tfal 6l Tamaño Familiar Infra Head Negro",
-      "mlId": "MLM68709568",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1800 W",
-          "ml": "1.8 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar",
-            "deshidratar"
-          ],
-          "ml": "Freír, Asar, Recalentar, Deshidratar"
-        }
-      ],
-      "atributos": 14,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "83",
-      "nombre": "Horno Freidora De Aire 10 En 1 Para Cocina Familiar",
-      "mlId": "MLM65740014",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "funciones",
-          "tuyo": "freir,asar,recalentar",
-          "ml": "Freír, Asar, Recalentar"
-        }
-      ],
-      "atributos": 10,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "84",
-      "nombre": "Freidora Aire Holstein Housewares 9L Digital Doble Cesta Negro 1500W",
-      "mlId": "MLM62877849",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1500 W",
-          "ml": "1.5 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "asar",
-            "recalentar"
-          ],
-          "ml": "Freír, Asar, Recalentar"
-        }
-      ],
-      "atributos": 16,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "85",
-      "nombre": "Powerxl Smartsynx Horno Freidora De Aire De Doble Puerta",
-      "mlId": "MLM38325254",
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM53516976",
+      "nombre": "Laptop Lenovo Ideapad 15,3 Snapdragon X 24gb + 512gb Con IA",
+      "mlId": "MLM53516976",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 6,
+      "atributos": 63,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -2016,30 +308,36 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "86",
-      "nombre": "Horno freidora de aire Ninja Flip FT405CO 10 en 1 plateado",
-      "mlId": "MLM75683422",
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM51480509",
+      "nombre": "Notebook N150 14 4gb De Ram - 128gb Ssd - Intel Processor",
+      "mlId": "MLM51480509",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 60,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM1066172675",
+      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Rosa Rubor - Distribuidor Autorizado",
+      "mlId": "MLM1066172675",
       "rellenadas": [],
       "difieren": [
         {
-          "campo": "potencia",
-          "tuyo": "1800 W",
-          "ml": "1.8 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "deshidratar",
-            "freir",
-            "recalentar"
-          ],
-          "ml": "Asar, Deshidratar, Freír, Recalentar"
+          "campo": "color",
+          "tuyo": "Rosa",
+          "ml": "Rosa rubor"
         }
       ],
-      "atributos": 24,
+      "atributos": 48,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -2048,24 +346,462 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM1066172676",
+      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Color Plata - Distribuidor Autorizado",
+      "mlId": "MLM1066172676",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Plata"
+        }
+      ],
+      "atributos": 48,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM1066172746",
+      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 512 gb) - Color Plata - Distribuidor Autorizado",
+      "mlId": "MLM1066172746",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Gris",
+          "ml": "Plata"
+        }
+      ],
+      "atributos": 49,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM76403131",
+      "nombre": "Laptops 2 en 1 Android 16 2026 Matepad IPS 11.6 Pulgadas 22GB RAM 1024GB ROM Ampliablehasta 2TB por Tarjeta TF WidevineL1 Netflix HD WiFi Doble Banda8800mAh Incluye Funda TecladoDiuetoouir y Raton",
+      "mlId": "MLM76403131",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 48,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM75474152",
+      "nombre": "HP Intel N250 4GB DDR5 128GB UFS Screen 15.6 HD Windows 11 Intel Graphics Laptop 15-FD0092 With Gift",
+      "mlId": "MLM75474152",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 55,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM54098986",
+      "nombre": "Hp Pavilion Core I5 1334u 512gb Ssd 8gb Ram Pantalla Fhd 1920 Px X 1080 Px Intel Iris Xe Graphics Incluye Windows Instalado Laptop 15-fd0152 Con Regalo",
+      "mlId": "MLM54098986",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 67,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM80023002",
+      "nombre": "Notebook Gamer HP OmniBook de 16\" WUXGA con Intel Core Ultra 7 355 24 GB RAM y 1 TB SSD Intel Graphics",
+      "mlId": "MLM80023002",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 53,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM1066172677",
+      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Amarillo Cítrico - Distribuidor Autorizado",
+      "mlId": "MLM1066172677",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Amarillo",
+          "ml": "Amarillo cítrico"
+        }
+      ],
+      "atributos": 48,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM50283172",
+      "nombre": "Laptop Gamer HP Victus NVIDIA GeForce RTX 3050 Intel Core i5 8GB RAM 512GB SSD Windows 11 Home",
+      "mlId": "MLM50283172",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Negro",
+          "ml": "Mica silver"
+        }
+      ],
+      "atributos": 60,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM75109711",
+      "nombre": "Laptop Asus Gaming Tuf R7 16gb 512ssd RTX3050",
+      "mlId": "MLM75109711",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Negro",
+          "ml": "Negro grafito"
+        }
+      ],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM69533291",
+      "nombre": "Laptop Asus Zenbook 14 Ultra5225H 16gb 512gb + Sleeve",
+      "mlId": "MLM69533291",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Plateado",
+          "ml": "Foggy Silver"
+        }
+      ],
+      "atributos": 76,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM69612379",
+      "nombre": "HP Ryzen 5 7520U 8GB RAM 1TB SSD Pantalla 15,6 FHD 1920 x 1080 AMD Radeon Graphics Windows 11 Instalado Laptop 15-FC0025 Con Regalo",
+      "mlId": "MLM69612379",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 62,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM77673866",
+      "nombre": "Laptop ACEMAGICIAN LX15 Pro de 15.6\" Full HD con Ryzen 5 7430U, 16 GB RAM y 512 GB SSD",
+      "mlId": "MLM77673866",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 40,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM73943613",
+      "nombre": "Asus 2 en 1 Core I5 8gb Ram 512gb Ssd Pantalla Táctil 16 Wuxga 1920 Px X 1200 Px Incluye Windows Instalado Intel Iris Xe Graphics Laptop Gamer Tp3604va Con Regalo",
+      "mlId": "MLM73943613",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Plateado",
+          "ml": "Silver"
+        }
+      ],
+      "atributos": 66,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM64287866",
+      "nombre": "Notebook QaelixNote Win 11 Pro de 14\" Full HD con Intel Pentium Gold 6500Y, 8 GB de RAM y 256 GB SSD",
+      "mlId": "MLM64287866",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 70,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM67134843",
+      "nombre": "Laptop Asus Vivobook 15 Ci5 120 16GB 512GB SSD+ Mochila y Mouse",
+      "mlId": "MLM67134843",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "color",
+          "tuyo": "Plateado",
+          "ml": "Cool silver"
+        }
+      ],
+      "atributos": 74,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM80256211",
+      "nombre": "Laptop ASUS Vivobook 15 D1502NAQ AMD Ryzen 5 150 16GB DDR5 SSD 512GB Pantalla 15.6\" IPS FHD Windows 11 Teclado Español",
+      "mlId": "MLM80256211",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 39,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM54489352",
+      "nombre": "Notebook Asus Vivobook Wuxga 16 Fhd 1tb / 16gb Ram I9-13900h W11 - Silver",
+      "mlId": "MLM54489352",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 40,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM53983379",
+      "nombre": "Notebook 2en1 Dell Core Ultra7 Serie2 16gb 1tb Arc Aluminio Ice Blue",
+      "mlId": "MLM53983379",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 70,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM69968498",
+      "nombre": "Dell Intel Core 7 150U 16GB Ram 1 TB SSD Pantalla Táctil 16 Intel Graphics Incluye Windows Instalado Laptop Gamer LDC16250 Con Regalo",
+      "mlId": "MLM69968498",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 64,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM78875805",
+      "nombre": "Laptop Aspire Lite 16 15.6 Fhd Amd Ryzen 5 40 16gb 512gb Plateado",
+      "mlId": "MLM78875805",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 55,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM80198233",
+      "nombre": "Tablet 2 en 1 Yinber S11 Ultra con Android 16, Gemini AI, Teclado y Lápiz Táctil",
+      "mlId": "MLM80198233",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 48,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM80264590",
+      "nombre": "Laptops 2 en 1 BIDIAN S12PLUS 12.8\", HP Android 15, 10Core, 16GB RAM +1TB ROM, Batería 8800mAh, Dual SIM, Gemini AI, Netflix Widevine L1 GMS Certificada Incluye Teclado Ratón, Funda Negro",
+      "mlId": "MLM80264590",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 48,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "ml_MLM80236761",
+      "nombre": "Laptops 2 en 1 BIDIAN MatePad WiFi Android 16, 22GB RAM +1024GB ROM, Pantalla IPS 11.6 Pulgadas Hp Procesador MTK6799, Batería 8800mAh, Bluetooth 5.4, Kit Completo Teclado, Funda y Ratón Negro",
+      "mlId": "MLM80236761",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 45,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "52",
+      "nombre": "HP Pavilion 17 Core 5-120U 16GB 1TB Touch HD+",
+      "mlId": "MLM56952040",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 65,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "75",
+      "nombre": "Apple MacBook Air 13\" M5 10CPU 10GPU 24GB 1TB Plateado (2026)",
+      "mlId": "MLM1066159885",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 47,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "87",
-      "nombre": "Horno Freidora De Aire Digital Gourmia Gtf7530 35 Litros Color Plateado",
-      "mlId": "MLM45643998",
+      "nombre": "Laptop Lenovo Ideapad Slim 3 IA PC Intel C3 Serie 3 304 (2026) 14\" 8GB 512GB Menta Oled",
+      "mlId": "MLM80132048",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "asar",
-            "hornear",
-            "tostar"
-          ],
-          "ml": "Asar, Freidora de aire, Hornear, Tostar"
-        }
-      ],
-      "atributos": 19,
+      "difieren": [],
+      "atributos": 59,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -2074,29 +810,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "88",
-      "nombre": "Horno Freidora De Aire Gourmia Digital Con Puertas Francesas Color Gris GTF7660",
-      "mlId": "MLM24842072",
+      "nombre": "Laptop Hp 255 G10 15.6 Fhd Amd Ryzen 3 7335u | 8gb Ddr5 | Ssd 512gb Nvme | Radeon 660m | Windows 11 Home | Wi-fi 6 | Teclado Retroiluminado En Español.",
+      "mlId": "MLM64969830",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        },
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir",
-            "recalentar",
-            "asar"
-          ],
-          "ml": "Freír, Cocción, r, Recalentar, Asar"
-        }
-      ],
-      "atributos": 17,
+      "difieren": [],
+      "atributos": 54,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -2105,44 +826,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "89",
-      "nombre": "Horno Freidora De Aire Oster 11 Litros 6 Funciones Doble Coc",
-      "mlId": "MLM50529208",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1700 W",
-          "ml": "1.7 kW"
-        }
-      ],
-      "atributos": 12,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "90",
-      "nombre": "Horno Freidora De Aire Elite Gourmet EAF1055D Doble Zona 11 Cuartos Negro",
-      "mlId": "MLM44820322",
+      "nombre": "Laptop Intel G6500y Ram 8gb Ssd 256gb Win11 Pro 15.6in Gris",
+      "mlId": "MLM69013800",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "funciones",
-          "tuyo": [
-            "freir"
-          ],
-          "ml": "Freír"
-        }
-      ],
-      "atributos": 21,
+      "difieren": [],
+      "atributos": 36,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -2151,14 +842,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "91",
-      "nombre": "Horno Freidora de Aire Oster con 10 Funciones y 26 Cuartos",
-      "mlId": "MLM53026526",
+      "nombre": "Laptop Gamer Lenovo LOQ 15.6\" FHD AMD Ryzen 7 170 16 GB RAM 512 GB SSD NVIDIA GeForce RTX 4050 6 GB",
+      "mlId": "MLM78830231",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 9,
+      "atributos": 61,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -2167,14 +858,14 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "92",
-      "nombre": "Horno Freidora De Aire Philips. Serie 5000 De 12l - Ai551/06 Negro",
-      "mlId": "MLM63482341",
+      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Rosa Rubor",
+      "mlId": "MLM66172675",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 8,
+      "atributos": 48,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -2183,42 +874,542 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
-      "id": "93",
-      "nombre": "Cosori Horno Freidora De Aire Pequeño De 2,1 Cuartos, Mini F",
-      "mlId": "MLM42172861",
-      "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "funciones",
-          "tuyo": "freir",
-          "ml": "Freír"
-        }
-      ],
-      "atributos": 9,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "freidoras",
-      "titulo": "Freidoras de aire",
+      "categoria": "laptops",
+      "titulo": "Laptops",
       "id": "94",
-      "nombre": "Freidora Aire Master Pro Rocket MP 3.6L Pantalla Táctil 1500W Gris",
-      "mlId": "MLM29016804",
+      "nombre": "Laptop HP 245 AMD Ryzen 3 7330U 16GB 512GB SSD 14\" W11 Teclado Español para Estudiante y Oficina",
+      "mlId": "MLM27440340",
       "rellenadas": [],
-      "difieren": [
-        {
-          "campo": "potencia",
-          "tuyo": "1500 W",
-          "ml": "1.5 kW"
-        }
-      ],
+      "difieren": [],
+      "atributos": 64,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "95",
+      "nombre": "Laptop Hyjoy 15.6 Intel Celeron N5095 16+512g 1920*1080p Windows 11 Notebook Gris",
+      "mlId": "MLM52065813",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 34,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "96",
+      "nombre": "Laptop HP 15-fc0287la AMD Ryzen 7 8GB RAM 512GB SSD 15.6\" FHD",
+      "mlId": "MLM65697857",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 76,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "97",
+      "nombre": "Laptop Vsap intel Celeron N5100 Ddr4 16gb Ram 512gb Ssd 15.6in",
+      "mlId": "MLM75901050",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 37,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "99",
+      "nombre": "Laptop i7 13620h 16gb Ram 1tb Ssd Win11 Pro DDR4 Notebook 15.6in",
+      "mlId": "MLM67333795",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 49,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "100",
+      "nombre": "Laptop I7 10750h 16 Gb Ram 1 Tb Ssd Ddr4 Win11 15.6inch",
+      "mlId": "MLM67333373",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 43,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "101",
+      "nombre": "Laptop Lenovo Ideapad 2en1 Ryzen AI 7 16GB 512GB",
+      "mlId": "MLM78960359",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 52,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "102",
+      "nombre": "Laptop HP N150 4GB RAM 128GB UFS 14” 14-ep2112wm Azul",
+      "mlId": "MLM80736381",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 44,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "103",
+      "nombre": "Laptop HP N150 4GB RAM 128GB UFS 14” 14-ep2111wm Rosa",
+      "mlId": "MLM80736382",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 42,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "104",
+      "nombre": "Laptop HP 14 14-dq6103dx Intel N150 4 GB RAM 128 GB UFS pantalla 14 HD antirreflejo Windows 11 Home color Verde sauce (Willow Green)",
+      "mlId": "MLM73886109",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 71,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "105",
+      "nombre": "Notebook Lenovo Ideapad Slim 3i 15,6 Fhd 256gb / 16gb Ram Core I5-1355u - Gray",
+      "mlId": "MLM71570920",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 34,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "106",
+      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Color Plata",
+      "mlId": "MLM66172676",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 48,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "107",
+      "nombre": "Laptop Asus Vivobook S16 M3607 16gb 512gb Salvia Green",
+      "mlId": "MLM67135049",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 61,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "108",
+      "nombre": "Laptop Intel Pentium Gold 6500Y 16GB Ram 256GB Ssd 15.6inch 1920X1080px Computadoras Notebook",
+      "mlId": "MLM54956346",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 45,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "109",
+      "nombre": "Laptop Intel Core I3 Notebook 8Gb Ram Ssd 256Gb Pantalla 15.6 Pulgadas 1920*1080 Px Color Plata Windows 11 Pro",
+      "mlId": "MLM66764952",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 65,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "110",
+      "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Índigo",
+      "mlId": "MLM66172678",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 48,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "111",
+      "nombre": "Laptop Intel Core I3 Notebook 8Gb Ram Ssd 256Gb Pantalla 15.6 Pulgadas 1920*1080 Px Color Gris Windows 11 Pro",
+      "mlId": "MLM66128919",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 73,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "112",
+      "nombre": "Laptop Gamer Victus 15-fb3011la Amd Ryzen 5 Rtx 4050",
+      "mlId": "MLM65522809",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 74,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "113",
+      "nombre": "Laptop Gamer Acer Nitro V15 Ryzen 16gb 512gb Nvidia Rtx305 Negro",
+      "mlId": "MLM74348049",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 42,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "114",
+      "nombre": "Laptop Lenovo Thinkpad E14 Gen 7 Amd Ryzen 7 16gb 512gb 14",
+      "mlId": "MLM62917586",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 50,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "115",
+      "nombre": "Laptop Lenovo Ideapad 5 14akp10, 14 1920x1200 Wuxga Táctil, Amd Ryzen Ai 7 350, 16gb, 512gb Ssd, Windows 11 Home, Español - Laptop 2 En 1.",
+      "mlId": "MLM75723396",
+      "rellenadas": [],
+      "difieren": [],
       "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "116",
+      "nombre": "2 en 1 Yinber MatePad 11.6\" Laptop 2 en 1 Portátil Yinber MatePad, MediaTek MTK6799, 22GB RAM, 1024GB, Android 16, Gemini AI Cámara Dual, GPS, WiFi, Kit Completo Funda Teclado y Ratón",
+      "mlId": "MLM76800466",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 50,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "117",
+      "nombre": "Laptop 2 en 1 Dell de 14\" Intel Core Ultra 7 con 16GB RAM y 1TB SSD",
+      "mlId": "MLM73139212",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 48,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "118",
+      "nombre": "Laptop Huawei Matebook D16 Core I5 16gb Ram +1tb Ssd Gris",
+      "mlId": "MLM30929046",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 60,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "119",
+      "nombre": "Laptop 2 en 1 BIDIAN Pro12 de 11.6\" con Android 15, 16GB RAM y 1TB, Kit Completo",
+      "mlId": "MLM80835621",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 33,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "120",
+      "nombre": "Laptop Asus Vivobook S16 Ryzen 5 16gb 512gb Verde",
+      "mlId": "MLM79094709",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 45,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "121",
+      "nombre": "Laptop Gamer Lenovo Legion 5 16 Core I7 Rtx4060 16gb 512gb Gris",
+      "mlId": "MLM63267178",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 48,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "122",
+      "nombre": "Laptop Asus VivoBook F1504FA R5 8GB 512GB Gris/Verde",
+      "mlId": "MLM28743235",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "123",
+      "nombre": "Laptop 2 en 1 Portátil HANCDON Pro12 Pantalla 11.6 Pulgadas HD, Sistema Operativo Android 15, Soporte para Doble Tarjeta SIM 5G y Conexión WiFi, 16GB RAM y 1024GB ROM, Expansión de Almacenamiento",
+      "mlId": "MLM81066163",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 37,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "124",
+      "nombre": "Laptop Asus Chromebook Kompanio 520 8GB 128SSD",
+      "mlId": "MLM59416379",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "125",
+      "nombre": "Laptop 2 en 1 BIDIAN Pro12 Android 15, 11.6\" HD con 16 GB RAM y 1 TB Almacenamiento, Kit Completo",
+      "mlId": "MLM80835617",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 33,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "126",
+      "nombre": "Laptop Gamer Alienware M15 R6 Ci7-11va 16gb 1tb Rtx3070 Ref Negro",
+      "mlId": "MLM24602637",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 56,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "127",
+      "nombre": "Laptop Lenovo Gaming Rtx3050 R5 8gb 512ssd Color Negro",
+      "mlId": "MLM24622322",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "laptops",
+      "titulo": "Laptops",
+      "id": "128",
+      "nombre": "Laptop Dell Vostro 1wt5q93 14 Ci5 8gb 256sd",
+      "mlId": "MLM23216878",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 24,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
