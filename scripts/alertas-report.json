@@ -1,12 +1,12 @@
 {
-  "generado": "2026-12-10T19:17:53.017Z",
+  "generado": "2026-12-11T05:27:40.601Z",
   "aplicado": true,
   "seguidos": 183,
-  "conBajada": 78,
+  "conBajada": 77,
   "envio": {
     "ok": true,
-    "personas": 0,
-    "mandados": 0,
+    "personas": 2,
+    "mandados": 2,
     "fallos": 0
   },
   "personas": [
@@ -64,7 +64,7 @@
       "envios": 3,
       "productos": 180,
       "notificados": 20,
-      "bajadaHoy": 75,
+      "bajadaHoy": 74,
       "items": [
         {
           "cat": "microondas",
@@ -88,7 +88,7 @@
           "nombre": "Whirlpool WM1811D 31L Silver Espejo",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 3071,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "microondas",
@@ -128,7 +128,7 @@
           "nombre": "Panasonic NN-SU64MBRUH 36L Negro",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 3199,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "microondas",
@@ -968,7 +968,7 @@
           "nombre": "Easy Fit Proteína + Colágeno Premium",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 729,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1080,7 +1080,7 @@
           "nombre": "Birdman Falcon Protein Proteína Vegetal Chocolate 480 g",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 574,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "proteina",
@@ -1280,7 +1280,7 @@
           "nombre": "Proteína Hidrolizada Iso100 Chocolate Gourmet 650g Dymatize",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 999,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1514,12 +1514,20 @@
       "origen": "tarjeta",
       "creado": "2026-12-04T05:30:12.18136+00:00",
       "confirmado": "2026-12-04T05:30:51.017+00:00",
-      "ultimoEnvio": "2026-12-08T22:16:48.912+00:00",
-      "envios": 2,
+      "ultimoEnvio": "2026-12-11T05:27:39.891+00:00",
+      "envios": 3,
       "productos": 3,
       "notificados": 3,
       "bajadaHoy": 3,
       "items": [
+        {
+          "cat": "suplementos_magnesio",
+          "id": "6",
+          "nombre": "OBY Magnesio Complex 5 – Citrato, Gluconato, Bisglicinato, L-Treonato y Taurato – 60 Cápsulas",
+          "url": "https://comparalo.mx/suplementos/magnesio/",
+          "precio": 198,
+          "bajo": true
+        },
         {
           "cat": "microondas",
           "id": "4",
@@ -1534,14 +1542,6 @@
           "nombre": "Proteína 100% Whey Empower N con Creatina Choco Avellana 2.2 kg",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 389,
-          "bajo": true
-        },
-        {
-          "cat": "suplementos_magnesio",
-          "id": "6",
-          "nombre": "OBY Magnesio Complex 5 – Citrato, Gluconato, Bisglicinato, L-Treonato y Taurato – 60 Cápsulas",
-          "url": "https://comparalo.mx/suplementos/magnesio/",
-          "precio": 198,
           "bajo": true
         }
       ]
@@ -1574,8 +1574,8 @@
       "origen": "panel_guardados",
       "creado": "2026-12-04T04:55:35.087933+00:00",
       "confirmado": "2026-12-04T05:04:40.32+00:00",
-      "ultimoEnvio": "2026-12-08T22:16:48.58+00:00",
-      "envios": 2,
+      "ultimoEnvio": "2026-12-11T05:27:39.478+00:00",
+      "envios": 3,
       "productos": 2,
       "notificados": 2,
       "bajadaHoy": 2,
@@ -1617,11 +1617,11 @@
     "videojuegos_consolas": 1
   },
   "envios": {
-    "total": 14,
+    "total": 16,
     "conError": 0,
-    "ultimo": "2026-12-10T02:34:12.135882+00:00",
+    "ultimo": "2026-12-11T05:27:39.862248+00:00",
     "porTipo": {
-      "bajada": 8,
+      "bajada": 10,
       "confirmacion": 6
     }
   }
