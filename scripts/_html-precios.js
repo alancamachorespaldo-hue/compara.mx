@@ -640,10 +640,17 @@ export function agregarVariantes(abs, varName, items, opts = {}) {
      que son el mismo teléfono y el mismo hueco. Sin esto, las seis pasaban el filtro (cada una
      comparada contra la página original, donde no había ninguna) y la familia acababa con seis
      variantes de 128 GB. Visto el 27-nov-2026 en la primera tanda de verdad, 46 enlaces. */
+  /* La LLAVE de una variante y su ORDEN dentro de la familia dependen de la página: en iPhone la
+     variante es la capacidad sola (`almacenamientoGB`) y en Android es (capacidad, RAM). El
+     llamador los pasa en `opts.clave` (qué hace única a una variante: el candado de duplicados) y
+     `opts.pos` (el número por el que se ordena al insertarla). Sin opciones, el comportamiento de
+     iPhone: capacidad. `clave` devuelve null cuando falta la llave, y entonces no se coloca. */
+  const clave = opts.clave ?? (v => (v && v.almacenamientoGB > 0 ? v.almacenamientoGB : null));
+  const posDe = opts.pos ?? (v => (v && v.almacenamientoGB) || 0);
   const ocupadas = new Map();
   const capsDe = i => {
     if (!ocupadas.has(i)) {
-      ocupadas.set(i, new Set((familias[i].variantes ?? []).map(x => x && x.almacenamientoGB).filter(Boolean)));
+      ocupadas.set(i, new Set((familias[i].variantes ?? []).map(x => clave(x)).filter(x => x != null)));
     }
     return ocupadas.get(i);
   };
@@ -652,15 +659,15 @@ export function agregarVariantes(abs, varName, items, opts = {}) {
     const nota = m => fallos.push({ modeloBase: it.modeloBase, mlId: v.mlId ?? null, motivo: m });
     const i = familias.findIndex(f => f.modeloBase === it.modeloBase);
     if (i === -1) { nota(`no hay ninguna familia con modeloBase "${it.modeloBase}" en la página`); continue; }
-    const gb = v.almacenamientoGB;
-    if (!(gb > 0)) { nota('la variante no trae almacenamientoGB: no hay dónde colocarla'); continue; }
-    if (capsDe(i).has(gb)) {
-      nota(`la familia ${it.modeloBase} ya tiene la variante de ${gb} GB`); continue;
+    const k = clave(v);
+    if (k == null) { nota('la variante no trae su llave (capacidad/RAM): no hay dónde colocarla'); continue; }
+    if (capsDe(i).has(k)) {
+      nota(`la familia ${it.modeloBase} ya tiene esa variante (${k})`); continue;
     }
     if (v.mlId && mlIds.has(v.mlId)) { nota(`el catálogo ${v.mlId} ya está en otra variante de la página`); continue; }
     if (v.linkML && links.has(v.linkML)) { nota('ese enlace ya está en otra variante de la página'); continue; }
     if (v.id && ids.has(v.id)) { nota(`el id "${v.id}" ya está en la página`); continue; }
-    capsDe(i).add(gb);
+    capsDe(i).add(k);
     if (v.mlId) mlIds.add(v.mlId);
     if (v.linkML) links.add(v.linkML);
     if (v.id) ids.add(v.id);
@@ -701,14 +708,15 @@ export function agregarVariantes(abs, varName, items, opts = {}) {
     const rica = existentes.reduce((a, b) => (Object.keys(b).length > Object.keys(a || {}).length ? b : a), existentes[0]);
     const esquema = Object.keys(rica ?? {});
     for (const k of esquemaGlobal) if (!esquema.includes(k)) esquema.push(k);
-    const orden = (familias[i].variantes ?? []).map(v => (v && v.almacenamientoGB) || 0);
+    const posiciones = (familias[i].variantes ?? []).map(v => posDe(v));
 
-    for (const v of nuevas.sort((a, b) => a.almacenamientoGB - b.almacenamientoGB)) {
+    for (const v of nuevas.sort((a, b) => posDe(a) - posDe(b))) {
       const texto = objEnLinea(v, esquema.length ? esquema : (esquemaGlobal.length ? esquemaGlobal : Object.keys(v)));
-      let pos = orden.findIndex(gb => gb > v.almacenamientoGB);
+      const pv = posDe(v);
+      let pos = posiciones.findIndex(x => x > pv);
       if (pos === -1) pos = partes.length;
       partes.splice(pos, 0, texto);
-      orden.splice(pos, 0, v.almacenamientoGB);
+      posiciones.splice(pos, 0, pv);
     }
 
     // La sangría se copia del propio archivo; no se da por hecha.

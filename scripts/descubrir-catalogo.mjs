@@ -526,7 +526,7 @@ async function descubrir(cat, base, bandejaPrevia) {
   /** (familia, capacidad) de un candidato, o null si no se puede saber. */
   const sitioEnPagina = (attrs, esp) => {
     if (!familiasPagina) return null;
-    const fam = resolverFamilia(familiasPagina, { modelo: attrs.MODEL });
+    const fam = resolverFamilia(familiasPagina, { modelo: attrs.MODEL, marca: attrs.BRAND, linea: attrs.LINE });
     const gb = gbDeTexto(esp.almacenamiento ?? attrs.INTERNAL_MEMORY);
     return { modeloBase: fam.ok ? fam.familia.modeloBase : null, gb, motivo: fam.ok ? null : fam.motivo };
   };

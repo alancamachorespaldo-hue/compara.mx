@@ -79,18 +79,29 @@ const textoGb = gb => `${gb} GB`;
  * @param {{modelo?:string, modeloBase?:string}} datos
  * @returns {{ok:true, familia:object}|{ok:false, motivo:string}}
  */
-export function resolverFamilia(familias, { modelo, modeloBase } = {}) {
+export function resolverFamilia(familias, { modelo, modeloBase, marca, linea } = {}) {
   if (modeloBase) {
     const f = familias.find(x => x.modeloBase === modeloBase);
     return f ? { ok: true, familia: f }
       : { ok: false, motivo: `se pidió la familia "${modeloBase}" y no está en la página` };
   }
-  const clave = normalizarModelo(modelo);
-  if (!clave) {
+  /* Candidatos de nombre, todos comparados EXACTO (nunca por prefijo ni parecido). En iPhone el
+     `MODEL` ya trae el modelo completo —«iPhone 17 Pro»—, así que basta con él. En Android el
+     `MODEL` suele ser solo «A16» o «Galaxy S26 Ultra», y el nombre de la familia lleva la marca
+     («Samsung A16 5G»): por eso se prueba también `marca + modelo`. Los candidatos de más no
+     relajan nada —un nombre que no case exacto con una familia no resuelve— y por eso iPhone no
+     cambia: «Apple iPhone 17 Pro» normaliza igual que «iPhone 17 Pro» (apple se quita). */
+  const claves = [...new Set([
+    modelo,
+    marca && modelo ? `${marca} ${modelo}` : null,
+    marca && linea && modelo ? `${marca} ${linea} ${modelo}` : null,
+    linea && modelo ? `${linea} ${modelo}` : null,
+  ].map(normalizarModelo).filter(Boolean))];
+  if (!claves.length) {
     return { ok: false, motivo: 'la API no dio el modelo (atributo MODEL): no se puede saber de qué familia es' };
   }
-  const iguales = familias.filter(f => normalizarModelo(f.nombre) === clave
-    || normalizarModelo(f.modeloBase) === clave);
+  const iguales = familias.filter(f => claves.includes(normalizarModelo(f.nombre))
+    || claves.includes(normalizarModelo(f.modeloBase)));
   if (!iguales.length) {
     return { ok: false, motivo: `no hay familia para "${modelo}" en la página (hay: ${familias.map(f => f.nombre).join(', ')})` };
   }
@@ -177,6 +188,88 @@ export function altaVariante({ familia, mlId, especs = {}, precio, linkML, linkA
       zoom: num(familia.zoom) != null ? `${familia.zoom}x` : null,
       almacenamiento: textoGb(gb),
       serie: familia.serie ?? null,
+    },
+    _modeloBase: familia.modeloBase,
+  };
+
+  return { ok: true, variante, producto, avisos };
+}
+
+/**
+ * La hermana de `altaVariante` para Android. La diferencia que obliga a tener dos: en iPhone la
+ * variante es la capacidad sola (`almacenamientoGB`), y en Android es (capacidad, RAM) —
+ * `{storage:128, ram:4}`—, con otro esquema de variante, otro id (`android-…`, no `apple-…`) y la
+ * marca que diga la familia (Samsung, Motorola…), no «Apple». El reparto de datos es el mismo que
+ * en iPhone: lo del MODELO (chip, pantalla, Hz, cámara, batería, NFC) sale de la FAMILIA curada —la
+ * API ni siquiera da varios de esos campos en el formato que pinta la página— y lo de la VARIANTE
+ * (capacidad, RAM, precio, enlace, imagen) sale del catálogo y del enlace de afiliado.
+ *
+ * @returns {{ok:true, variante:object, producto:object, avisos:string[]}|{ok:false, motivo:string}}
+ */
+export function altaVarianteAndroid({ familia, mlId, especs = {}, precio, linkML, linkAmz = null, imagen = null, idsUsados = new Set() }) {
+  const storage = gbDeTexto(especs.almacenamiento);
+  const ram = gbDeTexto(especs.ram);
+  if (!storage) return { ok: false, motivo: 'no se pudo leer el almacenamiento (`almacenamiento`): sin eso no hay variante' };
+  if (!ram) return { ok: false, motivo: 'no se pudo leer la RAM (`ram`): es la otra mitad de la llave de variante en Android' };
+  if (!(precio > 0)) return { ok: false, motivo: 'sin precio' };
+
+  // Id en el estilo de los que ya están: android-samsung-a16-5g-128gb-4gb. Con sufijo si chocara.
+  const raiz = `android-${familia.modeloBase}-${storage}gb-${ram}gb`;
+  let id = raiz;
+  for (let n = 2; idsUsados.has(id); n++) id = `${raiz}-${n}`;
+
+  const num = v => (typeof v === 'number' && isFinite(v) ? v : null);
+  const pulgadas = num(familia.pantalla) ?? num(especs.pantalla);
+  const hz = num(familia.hz) ?? num(especs.hz);
+  const cam = num(familia.camPrincipal) ?? num(especs.camPrincipal);
+  const bateriaMah = num(familia.bateriaMah);
+  const avisos = [];
+  if (!familia.chip && !especs.chip) avisos.push('sin chip: la ficha de la familia lo tiene vacío y la API no lo dio');
+
+  const variante = {
+    id,
+    storage,
+    ram,
+    precio,
+    precioML: precio,
+    precioAmz: null,
+    linkML,
+    linkAmz,
+    img: imagen,
+    estrellas: null,
+    resenas: null,
+    vendidos: null,
+    mlId,
+  };
+
+  const producto = {
+    id,
+    nombre: `${familia.nombre} ${storage}GB/${ram}GB RAM`,
+    marca: familia.marca ?? especs.marcaML ?? null,
+    mlId,
+    mlIdFuente: 'descubrimiento-catalogo',
+    linkML,
+    linkAmz,
+    precioML: precio,
+    precioAmz: null,
+    precio,
+    imagen,
+    activo: true,
+    estadoML: 'ok',
+    estrellas: null,
+    resenas: null,
+    /* La base de Android guarda estas características como TEXTO con su unidad ("6.7\"", "5k mAh",
+       "50 MP", "Sí") mientras la familia de la página las guarda como números y booleanos. La
+       conversión va aquí, en un solo sitio, y con lo que la familia no tenga se queda en null. */
+    especs: {
+      chip: familia.chip ?? especs.chip ?? null,
+      pantalla: pulgadas != null ? `${pulgadas}"` : null,
+      hz: hz != null ? `${hz} Hz` : null,
+      bateria: bateriaMah != null ? `${bateriaMah}k mAh` : null,
+      nfc: familia.nfc === true ? 'Sí' : familia.nfc === false ? 'No' : null,
+      almacenamiento: `${storage} GB`,
+      ram: `${ram} GB`,
+      cam: cam != null ? `${cam} MP` : null,
     },
     _modeloBase: familia.modeloBase,
   };

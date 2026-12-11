@@ -46,7 +46,7 @@ import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve } from 'path';
 import { entradas } from './categorias.js';
 import { agregarProductos, agregarVariantes, leerArray } from './_html-precios.js';
-import { resolverFamilia, altaVariante } from './_familias-alta.js';
+import { resolverFamilia, altaVariante, altaVarianteAndroid } from './_familias-alta.js';
 import { resolverAfiliado } from './resolver-afiliado.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -92,6 +92,18 @@ const porId = new Map(enBandeja.map(p => [p.id, p]));
 const prods = base[cat.datos] ?? (base[cat.datos] = []);
 const obligatorias = cat.descubrir?.obligatorias ?? [];
 const ES_FAMILIAS = (cat.tipo ?? 'plano') === 'familias';
+/* iPhone y Android son los dos de familias, pero su variante tiene forma distinta: iPhone la
+   identifica por capacidad y Android por (capacidad, RAM). `ES_ANDROID` elige el constructor de
+   variante, la llave de «hueco» (para que no entren dos fichas del mismo teléfono) y el orden que
+   se le pasa a `agregarVariantes`. */
+const ES_ANDROID = ES_FAMILIAS && cat.prefix === 'android';
+const altaFamilia = ES_ANDROID ? altaVarianteAndroid : altaVariante;
+const claveHueco = v => (ES_ANDROID ? `${v.storage}|${v.ram}` : v.almacenamientoGB);
+const capGB = v => (ES_ANDROID ? v.storage : v.almacenamientoGB);
+const opcionesVar = ES_ANDROID
+  ? { clave: v => (v && v.storage > 0 && v.ram > 0 ? `${v.storage}|${v.ram}` : null),
+      pos: v => (v ? (v.storage || 0) * 1000 + (v.ram || 0) : 0) }
+  : {};
 const PAGINA = resolve(ROOT, cat.file);
 
 /* En una página de familias hay que LEER la página antes de decidir: la familia a la que
@@ -194,12 +206,17 @@ for (const item of cambios.publicar ?? []) {
        `LINE` de un iPhone 17 Pro es «iPhone 17» — justo el dato que metería la variante en la
        familia de al lado. Si no hay MODEL, se reporta y no se publica. */
     const fam = resolverFamilia(familiasPagina, {
-      modelo: item.modeloML ?? especs.modeloML ?? null,
+      modelo: especs.modeloML ?? item.modeloML ?? item.modelo ?? enB.modelo ?? null,
+      // En Android el nombre de la familia lleva la marca («Samsung A16 5G»), así que se pasa para
+      // formar el candidato `marca + modelo`. En iPhone no cambia nada: «Apple iPhone 17 Pro»
+      // normaliza igual que «iPhone 17 Pro». Como siempre, solo cuenta una coincidencia EXACTA.
+      marca: item.marca ?? enB.marca ?? null,
+      linea: especs.lineaML ?? null,
       modeloBase: item.modeloBase ?? enB.modeloBase ?? null,
     });
     if (!fam.ok) { nota(fam.motivo); continue; }
 
-    const alta = altaVariante({
+    const alta = altaFamilia({
       familia: fam.familia,
       mlId: item.id,
       especs,
@@ -337,16 +354,17 @@ function deshacerAlta(mlId, motivo) {
 if (ES_FAMILIAS && paraPagina.length) {
   const porHueco = new Map();
   for (const x of paraPagina) {
-    const k = x.modeloBase + '|' + x.variante.almacenamientoGB;
+    const k = x.modeloBase + '|' + claveHueco(x.variante);
     if (!porHueco.has(k)) porHueco.set(k, []);
     porHueco.get(k).push(x);
   }
-  for (const [hueco, grupo] of porHueco) {
+  for (const [, grupo] of porHueco) {
     if (grupo.length < 2) continue;
     const gana = grupo.reduce((a, b) => (b.variante.precio < a.variante.precio ? b : a));
     for (const x of grupo) {
       if (x === gana) continue;
-      const donde = hueco.replace('|', ' de ') + ' GB';
+      const v = x.variante;
+      const donde = `${x.modeloBase} de ${capGB(v)} GB${ES_ANDROID ? `/${v.ram} GB RAM` : ''}`;
       deshacerAlta(x.variante.mlId, gana.variante.precio < x.variante.precio
         ? `otra ficha del mismo ${donde} entró más barata ($${gana.variante.precio} contra $${x.variante.precio}): en la página solo cabe una por capacidad`
         : `otra ficha del mismo ${donde} entró al mismo precio ($${x.variante.precio}): en la página solo cabe una por capacidad`);
@@ -361,7 +379,7 @@ if (ES_FAMILIAS && paraPagina.length) {
    diría que el producto está publicado y la página no lo tendría: justo la clase de desparejo
    que obliga después a averiguar a mano por qué falta una tarjeta. */
 if (ES_FAMILIAS && paraPagina.length) {
-  const prueba = agregarVariantes(PAGINA, cat.varName, paraPagina, { dryRun: true });
+  const prueba = agregarVariantes(PAGINA, cat.varName, paraPagina, { dryRun: true, ...opcionesVar });
   if (!prueba.ok) {
     console.error(`\n⛔ ${cat.file} no se puede tocar: ${prueba.motivo}`);
     console.error('   No se escribe nada, ni en la base ni en la bandeja.');
@@ -379,9 +397,9 @@ if (ES_FAMILIAS && paraPagina.length) {
   for (const x of paraPagina) {
     if (!porFam.has(x.modeloBase)) {
       const f = familiasPagina.find(y => y.modeloBase === x.modeloBase);
-      porFam.set(x.modeloBase, (f?.variantes ?? []).map(v => ({ gb: v.almacenamientoGB, precio: v.precioML ?? v.precio, nuevo: null })));
+      porFam.set(x.modeloBase, (f?.variantes ?? []).map(v => ({ gb: capGB(v), precio: v.precioML ?? v.precio, nuevo: null })));
     }
-    porFam.get(x.modeloBase).push({ gb: x.variante.almacenamientoGB, precio: x.variante.precio, nuevo: x.variante.mlId });
+    porFam.get(x.modeloBase).push({ gb: capGB(x.variante), precio: x.variante.precio, nuevo: x.variante.mlId });
   }
   for (const [modeloBase, vs] of porFam) {
     const orden = vs.filter(v => v.gb > 0 && v.precio > 0).sort((a, b) => a.gb - b.gb);
@@ -420,7 +438,7 @@ const guardarBandeja = () => {
 
 if (paraPagina.length) {
   const res = ES_FAMILIAS
-    ? agregarVariantes(PAGINA, cat.varName, paraPagina)
+    ? agregarVariantes(PAGINA, cat.varName, paraPagina, opcionesVar)
     : agregarProductos(PAGINA, cat.varName, cat.tipo ?? 'plano', paraPagina);
   if (!res.ok) {
     console.error(`\n⛔ la página NO se tocó: ${res.motivo}`);

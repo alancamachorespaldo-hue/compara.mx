@@ -1381,29 +1381,33 @@ export const CATEGORIAS = {
   },
 
   // ── Celulares (familias + variantes) ───────────────────────────────────────
-  /* ANDROID: DESCUBRIMIENTO SÍ, PUBLICACIÓN TODAVÍA NO (11-dic-2026, Alan: «que aparezcan celulares
-     nuevos cada búsqueda»). El catálogo de iPhone en ML ya está agotado —cada corrida reencuentra
-     los mismos ~136 candidatos, todos ya en la bandeja— así que la única fuente de celulares nuevos
-     es Android, que hasta hoy ni se buscaba. El bloque `descubrir` de abajo los TRAE a la bandeja;
-     la clase se decide por `OPERATING_SYSTEM_NAME=Android` (el iPhone es iOS), que separa marcas
-     limpio sin listar cada una.
+  /* ANDROID: DESCUBRIMIENTO Y ALTA (11-dic-2026, Alan: «que aparezcan celulares nuevos cada
+     búsqueda»). El catálogo de iPhone en ML ya está agotado —cada corrida reencuentra los mismos
+     ~136 candidatos, todos ya en la bandeja— así que la única fuente de celulares nuevos es Android,
+     que hasta hoy ni se buscaba. El bloque `descubrir` de abajo los trae a la bandeja; la clase se
+     decide por `OPERATING_SYSTEM_NAME=Android` (el iPhone es iOS), que separa marcas limpio sin
+     listar cada una.
 
-     LO QUE SIGUE SIN ESTAR, A PROPÓSITO: PUBLICAR un Android. En esta página la variante no es la
-     capacidad sola, es (capacidad, RAM) —`{id:'android-samsung-a16-5g-128gb-4gb', storage:128,
-     ram:4}`— mientras iPhone guarda `{almacenamientoGB:512}`. `agregarVariantes()` de
-     `_html-precios.js` y `altaVariante()` de `_familias-alta.js` escriben `apple-…`/`marca:'Apple'`
-     a mano y solo leen la forma de iPhone, y `resolverFamilia()` exige que el `MODEL` de la API
-     («A16») case EXACTO con el `nombre` de una familia («Samsung A16 5G»), cosa que casi nunca pasa.
-     Por eso los Android entran a la bandeja con `_familia: null` («hay que escribir su familia antes
-     de publicar»): sirven para verlos y decidir, no para publicar de un clic. Escribir esa regla de
-     alta es el siguiente paso, aparte.
+     CÓMO SE PUBLICA, QUE ES LO QUE CAMBIÓ HOY. En esta página la variante no es la capacidad sola,
+     es (capacidad, RAM) —`{id:'android-samsung-a16-5g-128gb-4gb', storage:128, ram:4}`— mientras
+     iPhone guarda `{almacenamientoGB:512}`. Para eso, `_familias-alta.js` tiene `altaVarianteAndroid`
+     (escribe `android-…`, la marca de la familia y la variante storage/ram), `agregarVariantes` de
+     `_html-precios.js` acepta por qué llave deduplica y ordena (`opts.clave`/`opts.pos`), y
+     `resolverFamilia` prueba el candidato `marca + modelo` —porque el `MODEL` de la API es solo
+     «A16» y la familia se llama «Samsung A16 5G»—, siempre con coincidencia EXACTA.
 
-     DEDUPLICACIÓN. Los ya publicados se filtran por `mlId`/GTIN contra `merged-admin.json`
-     (94 de 107 Android tienen `mlId`) y por la bandeja entre corridas (`yaEnBandeja`). La dedup por
-     (familia, capacidad) que limpia iPhone NO aplica aquí —necesita que `resolverFamilia` acierte—,
-     así que pueden colarse fichas alternas del MISMO teléfono (la normal, la «solo eSIM», la del
-     distribuidor, cada una con su MLM). Es tolerable en una bandeja de revisión y se resolverá con
-     la regla de alta. */
+     LO QUE SIGUE IGUAL QUE EN iPHONE, A PROPÓSITO: no se crea una familia nueva sola. La familia es
+     la ficha editorial del modelo (chip, pantalla, Hz, cámara, batería, colores), y la API no da
+     todo eso. Un Android cuyo modelo no case con ninguna familia entra con `_familia: null` y no se
+     publica hasta que Alan escriba su familia (o fije `modeloBase` a mano en el JSON): sus variantes
+     entran solas después.
+
+     DEDUPLICACIÓN. Los ya publicados se filtran por `mlId`/GTIN contra `merged-admin.json` (94 de
+     107 Android tienen `mlId`) y por la bandeja entre corridas (`yaEnBandeja`); al publicar,
+     `agregarVariantes` rechaza una variante cuya (capacidad, RAM) ya esté en la familia o cuyo
+     enlace ya exista. La dedup por (familia, capacidad) al DESCUBRIR es más floja que en iPhone
+     —depende de que `resolverFamilia` acierte sobre el array de la página—, así que en la bandeja
+     pueden aparecer fichas alternas del mismo teléfono; el candado de arriba las frena al publicar. */
   celulares_android: {
     titulo: 'Android', file: 'celulares/android/index.html', varName: 'familias',
     tipo: 'familias', prefix: 'android',
@@ -1449,6 +1453,10 @@ export const CATEGORIAS = {
         PROCESSOR_MODEL: 'chip',
         DISPLAY_REFRESH_RATE: 'hz',
         COLOR: 'color',
+        // `modeloML` es el MODEL limpio de la API («A16», «Galaxy S26 Ultra»): lo lee el alta para
+        // resolver la familia (marca + modelo), nunca el campo `modelo` de la bandeja, que cae en
+        // LINE/TRADE_NAME cuando falta MODEL. No es una característica que pinte la página.
+        MODEL: 'modeloML',
       },
       tipos: { almacenamiento: 'numero', ram: 'numero' },
       obligatorias: ['almacenamiento', 'ram'],
