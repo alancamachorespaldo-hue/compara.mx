@@ -1276,10 +1276,14 @@ function pEditadosHTML(){
     '</div>':'');
 }
 function llenarSelects(){
-  var opts='<option value="">Todas las categorías</option>'+D.categorias.map(function(c){
+  // Los selectores van en orden ALFABÉTICO por nombre (pedido de Alan), no en el de registro de
+  // categorias.js: así se busca una categoría de un vistazo. Se ordena una copia para no tocar
+  // D.categorias, que otras partes recorren por clave. localeCompare en español por los acentos.
+  var cats=(D.categorias||[]).slice().sort(function(a,b){return (a.titulo||a.clave).localeCompare(b.titulo||b.clave,'es',{sensitivity:'base'})});
+  var opts='<option value="">Todas las categorías</option>'+cats.map(function(c){
     return '<option value="'+esc(c.clave)+'">'+esc(c.titulo)+' ('+c.total+')</option>'}).join('');
   el('pcat').innerHTML=opts;
-  el('idcat').innerHTML='<option value="">Todas las categorías</option>'+D.categorias.filter(function(c){return c.sinMlId>0})
+  el('idcat').innerHTML='<option value="">Todas las categorías</option>'+cats.filter(function(c){return c.sinMlId>0})
     .map(function(c){return '<option value="'+esc(c.clave)+'">'+esc(c.titulo)+' ('+c.sinMlId+')</option>'}).join('');
 }
 var pTab='resumen';
