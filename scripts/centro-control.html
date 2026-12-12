@@ -1605,11 +1605,10 @@ function banResumen(){
   var idx=banIndice(), claves=Object.keys(idx).filter(function(c){return (idx[c].nuevos||0)+(idx[c].revisar||0)>0});
   var q=el('pq').value.trim().toLowerCase();
   if(q)claves=claves.filter(function(c){return (idx[c].titulo+' '+c).toLowerCase().indexOf(q)>=0});
-  /* Se ordena por lo que QUEDA por trabajar, no por lo que trajo la búsqueda: una categoría
-     que ya vaciaste a mano no tiene por qué encabezar la tabla (iPhone salía arriba con 0
-     pendientes y 208 quitados). */
-  var pendDe=function(c){return Math.max(0,(idx[c].nuevos||0)+(idx[c].revisar||0)-banQuitados(c))};
-  claves.sort(function(a,b){return pendDe(b)-pendDe(a)});
+  /* En orden ALFABÉTICO por nombre de categoría (pedido de Alan): el listado es para encontrar
+     una categoría concreta, y buscarla alfabéticamente es más rápido que recordar cuántos
+     pendientes tenía. `localeCompare` en español para que los acentos no manden al final. */
+  claves.sort(function(a,b){return (idx[a].titulo||a).localeCompare(idx[b].titulo||b,'es',{sensitivity:'base'})});
   var totPend=0,totQuit=0;
   el('pHead').innerHTML='<tr><th>Categoría</th><th class="num">Pendientes</th><th class="num">Se venden hoy</th>'+
     '<th class="num">Falta enlace</th><th class="num">Requieren atención</th><th class="num">Quitados aquí</th><th></th></tr>';
