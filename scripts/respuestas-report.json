@@ -1,32 +1,25 @@
 {
-  "fecha": "2026-12-11",
+  "fecha": "2026-12-12",
   "aplicado": true,
   "paginas": [
     {
       "archivo": "laptops/index.html",
       "clave": "laptops",
-      "n": 60,
+      "n": 79,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "electrodomesticos/freidoras/index.html",
       "clave": "freidoras",
-      "n": 52,
-      "conContraste": false,
+      "n": 73,
+      "conContraste": true,
       "faq": true
     },
     {
       "archivo": "electrodomesticos/microondas/index.html",
       "clave": "microondas",
       "n": 40,
-      "conContraste": true,
-      "faq": true
-    },
-    {
-      "archivo": "electrodomesticos/cafeteras/index.html",
-      "clave": "cafeteras",
-      "n": 132,
       "conContraste": true,
       "faq": true
     },
@@ -40,7 +33,7 @@
     {
       "archivo": "electrodomesticos/refrigeradores/index.html",
       "clave": "refrigeradores",
-      "n": 72,
+      "n": 136,
       "conContraste": true,
       "faq": true
     },
@@ -52,23 +45,30 @@
       "faq": true
     },
     {
-      "archivo": "suplementos/omega3/index.html",
-      "clave": "omega3",
-      "n": 24,
-      "conContraste": false,
+      "archivo": "suplementos/proteina/index.html",
+      "clave": "proteina",
+      "n": 81,
+      "conContraste": true,
       "faq": true
     },
     {
-      "archivo": "suplementos/complejo-b/index.html",
-      "clave": "complejo_b",
+      "archivo": "suplementos/omega3/index.html",
+      "clave": "omega3",
       "n": 23,
       "conContraste": true,
       "faq": true
     },
     {
+      "archivo": "suplementos/creatina/index.html",
+      "clave": "creatina",
+      "n": 30,
+      "conContraste": false,
+      "faq": true
+    },
+    {
       "archivo": "videojuegos/consolas/index.html",
       "clave": "videojuegos_consolas",
-      "n": 39,
+      "n": 67,
       "conContraste": true,
       "faq": true
     },
@@ -87,27 +87,6 @@
       "faq": true
     },
     {
-      "archivo": "tecnologia/audifonos/index.html",
-      "clave": "tecnologia_audifonos",
-      "n": 61,
-      "conContraste": true,
-      "faq": true
-    },
-    {
-      "archivo": "tecnologia/smartwatches/index.html",
-      "clave": "tecnologia_smartwatches",
-      "n": 144,
-      "conContraste": true,
-      "faq": true
-    },
-    {
-      "archivo": "tecnologia/lentes-inteligentes/index.html",
-      "clave": "tecnologia_lentes",
-      "n": 47,
-      "conContraste": false,
-      "faq": true
-    },
-    {
       "archivo": "entretenimiento/streaming/index.html",
       "clave": "streaming",
       "n": 39,
@@ -117,7 +96,7 @@
     {
       "archivo": "entretenimiento/televisiones/index.html",
       "clave": "televisiones",
-      "n": 150,
+      "n": 149,
       "conContraste": true,
       "faq": true
     },
@@ -131,14 +110,14 @@
     {
       "archivo": "bicis/index.html",
       "clave": "bicisMontana",
-      "n": 40,
+      "n": 44,
       "conContraste": false,
       "faq": true
     },
     {
       "archivo": "bicicletas/bici-montana/index.html",
       "clave": "bicisMontana",
-      "n": 40,
+      "n": 44,
       "conContraste": false,
       "faq": true
     },
@@ -146,6 +125,13 @@
       "archivo": "hogar/salas/index.html",
       "clave": "hogar_salas",
       "n": 58,
+      "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "celulares/android/index.html",
+      "clave": "celulares_android",
+      "n": 71,
       "conContraste": true,
       "faq": true
     },
@@ -172,7 +158,7 @@
     },
     {
       "clave": "bicisGravelRuta",
-      "motivo": "solo 9 producto(s) vendibles"
+      "motivo": "solo 10 producto(s) vendibles"
     },
     {
       "clave": "bicisGravelDed",
