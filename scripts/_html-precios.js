@@ -843,12 +843,15 @@ export function quitarVariantes(abs, varName, ids, opts = {}) {
  * `agregarVariantes` mete una capacidad dentro de un modelo que ya está; esto crea el modelo.
  * Son dos cosas distintas a propósito: una variante se deduce del catálogo —capacidad, precio,
  * enlace— mientras que una familia es la ficha editorial del teléfono (chip, pulgadas, Hz,
- * versión de USB, zoom, colores), y de eso la API solo da una parte. Por eso ninguna corrida
- * crea familias sola: las escribe quien sabe, y esta función solo las coloca bien.
+ * versión de USB, zoom, colores). En iPhone la API solo da una parte de eso, así que ahí las
+ * familias las escribe quien sabe y esta función solo las coloca. En Android (dic-2026, a pedido
+ * del usuario) la API SÍ da lo que una familia pinta, así que `aplicar-nuevos.mjs` las crea sola
+ * con `crearFamiliaAndroid` y las pasa aquí ya con su variante dentro.
  *
- * La familia nueva nace con `variantes: []`. Queda invisible en la página —sin variantes no hay
- * nada que comprar— hasta que `aplicar-nuevos.mjs` le meta la primera con su enlace, que es el
- * orden correcto: primero el modelo, después sus capacidades.
+ * Cada familia se coloca AGRUPADA con las de su misma marca (Honor con Honor, Xiaomi con Xiaomi):
+ * se inserta tras el último bloque de esa marca, o al final si la marca aún no está. Puede nacer
+ * con `variantes: []` (iPhone: primero el modelo, luego sus capacidades) o con variantes dentro
+ * (Android: el `lit` serializa los objetos anidados).
  *
  * El esquema de campos se copia de la familia MÁS COMPLETA que ya esté en la página, para que
  * todas tengan las mismas claves y los filtros no se encuentren con una a medias; lo que no se
@@ -900,15 +903,34 @@ export function agregarFamilias(abs, varName, nuevas, opts = {}) {
     if (typeof v === 'object') return '{ ' + Object.entries(v).map(([k, x]) => `${k}: ${lit(x)}`).join(', ') + ' }';
     return JSON.stringify(String(v));
   };
-  const bloques = entran.map(f => '  {' + EOL + esquema.map(k => {
+  const textoDe = f => '  {' + EOL + esquema.map(k => {
     const v = k === 'variantes' || k === 'saltos' ? (f[k] ?? []) : f[k];
     return `    ${k}: ${Array.isArray(v) && !v.length ? '[]' : lit(v)},`;
-  }).join(EOL) + EOL + '  }');
+  }).join(EOL) + EOL + '  }';
 
-  const cierre = arrayText.lastIndexOf(']');
-  let antes = arrayText.slice(0, cierre).replace(/\s*$/, '');
-  if (!antes.replace(/\s/g, '').endsWith('[')) antes += antes.endsWith(',') ? '' : ',';
-  const text = `${antes}${EOL}${bloques.join(',' + EOL)},${EOL}]`;
+  /* Cada familia nueva se coloca DESPUÉS del último bloque de su misma marca (Honor con Honor,
+     Xiaomi con Xiaomi), no al final de todo: así la lista queda agrupada por marca. Si la marca
+     no está todavía en la página, se añade al final. Los límites de cada bloque salen de
+     `topBlocks`, que van en el mismo orden que el array ya parseado, así que `familias[i]` es el
+     bloque `topo[i]`. Se inserta de atrás hacia adelante para que los offsets no se corran. */
+  const topo = topBlocks(arrayText);
+  const marcaDe = i => String((familias[i] || {}).marca || '').toLowerCase();
+  const finBloque = topo.length ? topo[topo.length - 1].e : arrayText.lastIndexOf(']');
+  const porOffset = new Map(); // offset tras un '}' → textos de familias a insertar ahí, en orden
+  for (const f of entran) {
+    const brand = String(f.marca || '').toLowerCase();
+    let off = null;
+    if (brand) for (let i = familias.length - 1; i >= 0; i--) { if (marcaDe(i) === brand) { off = topo[i].e; break; } }
+    if (off == null) off = finBloque;
+    if (!porOffset.has(off)) porOffset.set(off, []);
+    porOffset.get(off).push(textoDe(f));
+  }
+
+  let text = arrayText;
+  for (const off of [...porOffset.keys()].sort((a, b) => b - a)) {
+    const ins = ',' + EOL + porOffset.get(off).join(',' + EOL);
+    text = text.slice(0, off) + ins + text.slice(off);
+  }
 
   try {
     const arr = new Function('return ' + text)();

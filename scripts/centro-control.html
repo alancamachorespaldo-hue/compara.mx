@@ -1575,7 +1575,8 @@ function banValida(p){
      familia escrita, publicarlo es imposible —`aplicar-nuevos.mjs` lo rechaza— así que se
      bloquea aquí y no después de pegar el enlace y mandar el workflow. */
   if(BAN&&BAN[p.cat]&&BAN[p.cat].familias){
-    r.push([!!p.familia,'Familia donde entra en la página'+(p.familia?': '+p.familia
+    r.push([!!p.familia,'Familia donde entra en la página'+(p.familia
+      ?(p.familiaNueva?': se creará «'+p.familia+'» al publicar (Android, con datos de la API)':': '+p.familia)
       :' — '+(p.familiaMotivo||'su modelo todavía no está en la página; hay que escribir su familia antes'))]);
   }
   if(v.linkAmz)r.push([v.linkAmz.indexOf('tag='+TAG_AMZ)>=0,'El enlace de Amazon lleva tag='+TAG_AMZ]);
@@ -1878,9 +1879,11 @@ function banDetalle(p){
       : '<div class="why" style="border-color:var(--warn)"><b>De este no sabemos si se vende</b>Salió de la búsqueda por términos, que no dice nada sobre el stock. Ábrelo con <b>Abrir ↗</b> y marca en su fila <b>✓ Sí</b> o <b>✗ No</b>: eso es la comprobación, y el que marcas como no disponible no vuelve a aparecer. No se puede automatizar —el endpoint de ofertas responde 403, <code>buy_box_winner</code> viene vacío hasta para el nº1 en ventas, ningún campo del catálogo separa 21 pausados de 199 vivos y la ficha pública contesta con el muro antibots—.</div>')+
     (p.posibleDuplicadoDe?'<div class="why" style="border-color:var(--warn)"><b>Posible duplicado</b>Se parece a <b>'+esc(p.posibleDuplicadoDe.nombre)+'</b> (id '+esc(p.posibleDuplicadoDe.id)+') por marca, contenido y sabor. No se descartó solo: un sabor o un tamaño distinto es otro producto. Compruébalo antes de publicar.</div>':'')+
     (BAN&&BAN[p.cat]&&BAN[p.cat].familias
-      ? (p.familia
+      ? (p.familiaNueva
+        ? '<div class="why" style="border-color:var(--ok)"><b>Se creará la familia <code>'+esc(p.familia)+'</code> al publicar</b>Su modelo todavía no está en la página. En Android la ficha de familia (pantalla, cámara, batería, NFC, colores y casi siempre el chip) se arma sola con los datos de la API al publicar, y queda agrupada con las de su marca. El USB, el zoom y algún editorial quedan en blanco y se pulen después. Esta capacidad entra como su primera variante.</div>'
+        : p.familia
         ? '<div class="why" style="border-color:var(--ok)"><b>Entra en la familia <code>'+esc(p.familia)+'</code></b>En esta página los productos van agrupados por modelo, y este catálogo es una variante de almacenamiento de ese modelo. Al publicarlo se mete ahí dentro, en su sitio por capacidad, sin tocar las demás familias. Si la familia ya tiene mensajes de «por $X más duplicas el almacenamiento», revísalos después: esos se escriben a mano.</div>'
-        : '<div class="why" style="border-color:var(--bad)"><b>Su modelo no está en la página</b>'+esc(p.familiaMotivo||'No se pudo saber a qué familia pertenece.')+' En esta página cada modelo es una familia con sus variantes de almacenamiento dentro, y una familia no es solo un contenedor: lleva el chip, las pulgadas, los Hz, la versión de USB, el zoom y los colores, que la API no da. Así que este producto no se publica hasta que la familia de su modelo exista. No se crea sola a propósito: saldría media vacía y la página la pintaría igual que a las curadas.</div>')
+        : '<div class="why" style="border-color:var(--bad)"><b>Su modelo no está en la página</b>'+esc(p.familiaMotivo||'No se pudo saber a qué familia pertenece.')+' En esta página cada modelo es una familia con sus variantes de almacenamiento dentro, y una familia no es solo un contenedor: lleva el chip, las pulgadas, los Hz, la versión de USB, el zoom y los colores, que la API no da. Así que este producto no se publica hasta que la familia de su modelo exista.</div>')
       : '')+
     (p.descripcion?'<div class="why"><b>Descripción de Mercado Libre</b>'+esc(p.descripcion)+'</div>':'')+
     // ✓/✗ vivían en la fila; al quitar esa columna se vienen aquí, junto al botón que abre la

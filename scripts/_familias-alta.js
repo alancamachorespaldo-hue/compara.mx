@@ -83,7 +83,7 @@ export function resolverFamilia(familias, { modelo, modeloBase, marca, linea } =
   if (modeloBase) {
     const f = familias.find(x => x.modeloBase === modeloBase);
     return f ? { ok: true, familia: f }
-      : { ok: false, motivo: `se pidió la familia "${modeloBase}" y no está en la página` };
+      : { ok: false, codigo: 'pedida_no_esta', motivo: `se pidió la familia "${modeloBase}" y no está en la página` };
   }
   /* Candidatos de nombre, todos comparados EXACTO (nunca por prefijo ni parecido). En iPhone el
      `MODEL` ya trae el modelo completo —«iPhone 17 Pro»—, así que basta con él. En Android el
@@ -98,19 +98,19 @@ export function resolverFamilia(familias, { modelo, modeloBase, marca, linea } =
     linea && modelo ? `${linea} ${modelo}` : null,
   ].map(normalizarModelo).filter(Boolean))];
   if (!claves.length) {
-    return { ok: false, motivo: 'la API no dio el modelo (atributo MODEL): no se puede saber de qué familia es' };
+    return { ok: false, codigo: 'sin_modelo', motivo: 'la API no dio el modelo (atributo MODEL): no se puede saber de qué familia es' };
   }
   const iguales = familias.filter(f => claves.includes(normalizarModelo(f.nombre))
     || claves.includes(normalizarModelo(f.modeloBase)));
   if (!iguales.length) {
-    return { ok: false, motivo: `no hay familia para "${modelo}" en la página (hay: ${familias.map(f => f.nombre).join(', ')})` };
+    return { ok: false, codigo: 'no_existe', motivo: `no hay familia para "${modelo}" en la página (hay: ${familias.map(f => f.nombre).join(', ')})` };
   }
   // Varias familias con el mismo nombre: pasa cuando el modelo tiene ficha nueva y
   // reacondicionada. Gana la de equipo nuevo; si ni eso desempata, se reporta.
   const nuevas = iguales.filter(f => !f.reacondicionado);
   const cand = nuevas.length ? nuevas : iguales;
   if (cand.length > 1) {
-    return { ok: false, motivo: `hay ${cand.length} familias llamadas "${modelo}": dime cuál con modeloBase` };
+    return { ok: false, codigo: 'ambigua', motivo: `hay ${cand.length} familias llamadas "${modelo}": dime cuál con modeloBase` };
   }
   return { ok: true, familia: cand[0] };
 }
@@ -275,4 +275,76 @@ export function altaVarianteAndroid({ familia, mlId, especs = {}, precio, linkML
   };
 
   return { ok: true, variante, producto, avisos };
+}
+
+/* "5 Ah" → 5 · "5000 mAh" → 5 · "4500 mAh" → 4.5. El campo `bateriaMah` de la familia guarda
+   los miles de mAh (5 se pinta "5k mAh"), igual que las familias ya escritas a mano. */
+function bateriaMahDe(txt) {
+  const m = String(txt ?? '').replace(',', '.').match(/([\d.]+)\s*(m)?ah\b/i);
+  if (!m) return null;
+  let n = parseFloat(m[1]);
+  if (!isFinite(n) || n <= 0) return null;
+  if ((m[2] || '').toLowerCase() === 'm') n = n / 1000; // mAh → Ah
+  return Math.round(n * 10) / 10;
+}
+const siNoABool = v => {
+  const s = String(v ?? '').trim();
+  if (/^s[ií]$/i.test(s)) return true;
+  if (/^no$/i.test(s)) return false;
+  return null;
+};
+
+/**
+ * Identidad de la familia Android que le corresponde a un catálogo: nombre y `modeloBase`. El
+ * nombre es `marca + modelo` (así, al publicar OTRA capacidad del mismo teléfono, `resolverFamilia`
+ * reconstruye el mismo candidato y cae en esta familia), y el `modeloBase` su slug. null si falta
+ * marca o modelo: sin eso no hay cómo nombrarla.
+ */
+export function identidadFamiliaAndroid(marca, modelo) {
+  const m = String(marca ?? '').trim();
+  const mo = String(modelo ?? '').trim();
+  if (!m || !mo) return null;
+  const nombre = `${m} ${mo}`.replace(/\s+/g, ' ').trim();
+  const modeloBase = nombre
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return modeloBase ? { modeloBase, nombre } : null;
+}
+
+/**
+ * Crea la ficha de familia de un modelo Android que todavía no está en la página, con lo que da la
+ * API. A DIFERENCIA de iPhone, aquí SÍ se crea de oficio: el usuario lo pidió (dic-2026) y la API
+ * de celulares da pantalla, cámara, batería, NFC, colores y casi siempre el chip —todo lo que una
+ * familia Android pinta—. El USB y el zoom quedan en null, que es como ya están en las familias
+ * Android escritas a mano (son editoriales y la API no los da), así que no se pierde nada. `chip`,
+ * `hz` y demás editoriales se pulen después. Devuelve la familia con `variantes: []`: las llena el
+ * llamador con `altaVarianteAndroid`, una por capacidad publicada. `colores` junta los colores de
+ * todas las fichas del mismo modelo (cada catálogo de ML es un color).
+ */
+export function crearFamiliaAndroid({ marca, modelo, especs = {}, mlAtributos = {}, imagen = null, colores = [] }) {
+  const id = identidadFamiliaAndroid(marca, modelo);
+  if (!id) return { ok: false, motivo: 'sin marca o modelo: no se puede nombrar la familia' };
+  const num = v => {
+    if (typeof v === 'number' && isFinite(v)) return v;
+    const n = parseFloat(String(v ?? '').replace(',', '.'));
+    return isFinite(n) ? n : null;
+  };
+  const cols = [...new Set([...(colores || []), especs.color, mlAtributos['Color']].filter(Boolean))];
+  const familia = {
+    modeloBase: id.modeloBase,
+    nombre: id.nombre,
+    marca: String(marca).toLowerCase(),
+    chip: especs.chip ?? mlAtributos['Modelo del procesador'] ?? null,
+    camPrincipal: num(especs.camPrincipal) ?? num(mlAtributos['Resolución de la cámara trasera principal']),
+    pantalla: num(especs.pantalla) ?? num(mlAtributos['Tamaño de la pantalla']),
+    hz: num(especs.hz) ?? num(mlAtributos['Frecuencia de actualización de la pantalla']),
+    usb: null,
+    zoom: null,
+    bateriaMah: bateriaMahDe(mlAtributos['Capacidad de la batería']),
+    nfc: siNoABool(mlAtributos['Con NFC']),
+    colores: cols,
+    img: imagen,
+    variantes: [],
+  };
+  return { ok: true, familia };
 }

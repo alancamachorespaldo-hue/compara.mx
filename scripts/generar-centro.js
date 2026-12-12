@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIAS } from './categorias.js';
 import { leerArray } from './_html-precios.js';
-import { resolverFamilia } from './_familias-alta.js';
+import { resolverFamilia, identidadFamiliaAndroid } from './_familias-alta.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..');
@@ -266,8 +266,23 @@ for (const clave of Object.keys(bandejaRaw.categorias || {})) {
 const familiaDe = (clave, p) => {
   const fams = familiasDe[clave];
   if (!fams) return { familia: undefined, motivo: null };
-  const r = resolverFamilia(fams, { modelo: (p.especs || {}).modeloML || null });
-  return r.ok ? { familia: r.familia.modeloBase, motivo: null } : { familia: null, motivo: r.motivo };
+  /* Se prueba el candidato `marca + modelo`, no solo el modelo: el `MODEL` de la API suele ser
+     «A16» o «Galaxy S26 Ultra» y la familia se llama «Samsung A16 5G», así que sin la marca no
+     casa ninguna (iPhone no cambia: «Apple iPhone 17 Pro» normaliza igual que «iPhone 17 Pro»).
+     `modeloML` solo existe en lo descubierto después de mapearlo; para lo anterior se cae al
+     `modelo` de la ficha. Siempre con coincidencia EXACTA, igual que al publicar. */
+  const marca = p.marca || null;
+  const modelo = (p.especs || {}).modeloML || p.modelo || null;
+  const r = resolverFamilia(fams, { modelo, marca, linea: (p._mlAtributos || {})['Línea'] || null });
+  if (r.ok) return { familia: r.familia.modeloBase, motivo: null, nueva: false };
+  /* Android crea la familia al publicar, desde los datos de la API (dic-2026), así que «no existe»
+     NO bloquea: se avisa de que se creará y el Centro deja publicar. Ambigua (la familia existe y
+     hay que elegir cuál) o sin modelo sí quedan pendientes. */
+  if (CATEGORIAS[clave]?.prefix === 'android' && r.codigo === 'no_existe') {
+    const idf = identidadFamiliaAndroid(marca, modelo);
+    if (idf) return { familia: idf.modeloBase, motivo: null, nueva: true };
+  }
+  return { familia: null, motivo: r.motivo, nueva: false };
 };
 /* Las faltantes se RECALCULAN aquí, no se copian de la bandeja: la lista de obligatorias de la
    categoría cambia (en nov-2026 proteinaPorPorcion pasó de bloquear a solo avisar) y las fichas
@@ -340,7 +355,7 @@ for (const [clave, info] of Object.entries(bandejaRaw.categorias || {})) {
       posibleDuplicadoDe: p.posibleDuplicadoDe || null,
       termino: p.termino, detectadoEn: p.detectadoEn, actualizadoML: p.actualizadoML || null,
       fuente: p.fuente || 'busqueda', seVende: p.seVende === true,
-      ...(() => { const f = familiaDe(clave, p); return f.familia === undefined ? {} : { familia: f.familia, familiaMotivo: f.motivo }; })(),
+      ...(() => { const f = familiaDe(clave, p); return f.familia === undefined ? {} : { familia: f.familia, familiaMotivo: f.motivo, ...(f.nueva ? { familiaNueva: true } : {}) }; })(),
       linkML: p.linkML || null, linkAmz: p.linkAmz || null,
     })),
   };

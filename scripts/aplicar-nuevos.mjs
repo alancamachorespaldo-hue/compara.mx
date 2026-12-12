@@ -45,8 +45,8 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve } from 'path';
 import { entradas } from './categorias.js';
-import { agregarProductos, agregarVariantes, leerArray } from './_html-precios.js';
-import { resolverFamilia, altaVariante, altaVarianteAndroid } from './_familias-alta.js';
+import { agregarProductos, agregarVariantes, agregarFamilias, leerArray } from './_html-precios.js';
+import { resolverFamilia, altaVariante, altaVarianteAndroid, crearFamiliaAndroid, identidadFamiliaAndroid } from './_familias-alta.js';
 import { resolverAfiliado } from './resolver-afiliado.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -153,6 +153,11 @@ const hechos = [], fallos = [], avisos = [];
 /* mlId → lo que se apuntó para publicar, por si la página lo rechaza y hay que deshacerlo. */
 const altas = new Map();
 const paraPagina = [];
+/* Variantes cuya familia TODAVÍA no está en la página (Android). Cada una lleva su `modeloBase`,
+   su `marca`, la `variante` y la `semilla` con la que se arma la ficha de familia (especs, atributos
+   crudos, imagen, color). Después del bucle se deduplican igual que `paraPagina` y se agrupan por
+   `modeloBase` en una familia nueva cada una, que `agregarFamilias` coloca junto a las de su marca. */
+const nuevosFamilia = [];
 
 for (const item of cambios.publicar ?? []) {
   const nota = m => { fallos.push({ id: item.id, motivo: m }); };
@@ -205,19 +210,40 @@ for (const item of cambios.publicar ?? []) {
        campo `modelo` de la bandeja: ese cae en `TRADE_NAME` o en `LINE` cuando falta MODEL, y
        `LINE` de un iPhone 17 Pro es «iPhone 17» — justo el dato que metería la variante en la
        familia de al lado. Si no hay MODEL, se reporta y no se publica. */
+    const marcaFam = item.marca ?? enB.marca ?? null;
+    const modeloFam = especs.modeloML ?? item.modeloML ?? item.modelo ?? enB.modelo ?? null;
     const fam = resolverFamilia(familiasPagina, {
-      modelo: especs.modeloML ?? item.modeloML ?? item.modelo ?? enB.modelo ?? null,
+      modelo: modeloFam,
       // En Android el nombre de la familia lleva la marca («Samsung A16 5G»), así que se pasa para
       // formar el candidato `marca + modelo`. En iPhone no cambia nada: «Apple iPhone 17 Pro»
       // normaliza igual que «iPhone 17 Pro». Como siempre, solo cuenta una coincidencia EXACTA.
-      marca: item.marca ?? enB.marca ?? null,
+      marca: marcaFam,
       linea: especs.lineaML ?? null,
       modeloBase: item.modeloBase ?? enB.modeloBase ?? null,
     });
-    if (!fam.ok) { nota(fam.motivo); continue; }
+
+    /* La familia no está en la página. En iPhone eso bloquea (la ficha es editorial y la API no da
+       USB ni zoom). En Android (dic-2026, a pedido del usuario) se CREA sola con lo que da la API:
+       solo cuando de verdad no existe —no si el modelo es ambiguo (ahí la familia existe y hay que
+       elegir cuál) ni si falta el MODEL—. Se arma una semilla por `modeloBase` y la variante cuelga
+       de ella; el ensamblado final va después del bucle. */
+    let destino = fam.ok ? fam.familia : null;
+    let esNueva = false;
+    if (!fam.ok) {
+      if (!(ES_ANDROID && fam.codigo === 'no_existe')) { nota(fam.motivo); continue; }
+      const idf = identidadFamiliaAndroid(marcaFam, modeloFam);
+      if (!idf) { nota('no se pudo nombrar la familia nueva: falta marca o modelo'); continue; }
+      const cf = crearFamiliaAndroid({
+        marca: marcaFam, modelo: modeloFam, especs,
+        mlAtributos: enB._mlAtributos ?? {}, imagen: item.imagen ?? enB.imagen ?? null,
+      });
+      if (!cf.ok) { nota(cf.motivo); continue; }
+      destino = cf.familia;
+      esNueva = true;
+    }
 
     const alta = altaFamilia({
-      familia: fam.familia,
+      familia: destino,
       mlId: item.id,
       especs,
       precio: r.precio,
@@ -242,7 +268,14 @@ for (const item of cambios.publicar ?? []) {
       _updatedAt: ahora,
     };
     prods.push(nuevo);
-    paraPagina.push({ modeloBase: fam.familia.modeloBase, variante: alta.variante });
+    if (esNueva) {
+      nuevosFamilia.push({
+        modeloBase: destino.modeloBase, marca: destino.marca, variante: alta.variante,
+        semilla: destino, color: especs.color ?? (enB._mlAtributos ?? {})['Color'] ?? null,
+      });
+    } else {
+      paraPagina.push({ modeloBase: destino.modeloBase, variante: alta.variante });
+    }
     altas.set(item.id, { enB, estadoPrevio, nuevo });
     for (const a of alta.avisos) avisos.push({ id: item.id, aviso: a });
   } else {
@@ -331,6 +364,8 @@ function deshacerAlta(mlId, motivo) {
   fallos.push({ id: mlId, motivo });
   const i = paraPagina.findIndex(x => x.variante && x.variante.mlId === mlId);
   if (i >= 0) paraPagina.splice(i, 1);
+  const n = nuevosFamilia.findIndex(x => x.variante && x.variante.mlId === mlId);
+  if (n >= 0) nuevosFamilia.splice(n, 1);
   const reg = altas.get(mlId);
   if (!reg) return;
   const j = prods.indexOf(reg.nuevo);
@@ -340,6 +375,24 @@ function deshacerAlta(mlId, motivo) {
   delete reg.enB.publicadoEn;
   const k = hechos.findIndex(h => h.id === mlId);
   if (k >= 0) hechos.splice(k, 1);
+}
+
+/* Agrupa las variantes de familias nuevas por `modeloBase` y arma una familia por modelo: la ficha
+   editorial sale de la semilla (lo que dio la API), los colores se juntan de todas sus fichas y las
+   variantes son las que sobrevivieron al desempate. */
+function armarFamiliasNuevas() {
+  const porMB = new Map();
+  for (const x of nuevosFamilia) {
+    if (!porMB.has(x.modeloBase)) porMB.set(x.modeloBase, { semilla: x.semilla, colores: new Set(), variantes: [] });
+    const g = porMB.get(x.modeloBase);
+    if (x.color) g.colores.add(x.color);
+    g.variantes.push(x.variante);
+  }
+  return [...porMB.values()].map(g => ({
+    ...g.semilla,
+    colores: [...new Set([...(g.semilla.colores || []), ...g.colores])],
+    variantes: g.variantes,
+  }));
 }
 
 /* ── Varias fichas para un mismo hueco: gana la más barata ───────────────────────────────────
@@ -368,6 +421,30 @@ if (ES_FAMILIAS && paraPagina.length) {
       deshacerAlta(x.variante.mlId, gana.variante.precio < x.variante.precio
         ? `otra ficha del mismo ${donde} entró más barata ($${gana.variante.precio} contra $${x.variante.precio}): en la página solo cabe una por capacidad`
         : `otra ficha del mismo ${donde} entró al mismo precio ($${x.variante.precio}): en la página solo cabe una por capacidad`);
+    }
+  }
+}
+
+/* Mismo desempate para las variantes de familias NUEVAS: de una tanda del mismo modelo salen varios
+   colores con la misma capacidad y solo cabe uno, el más barato. Igual que arriba pero sobre
+   `nuevosFamilia`, porque esas no pasan por `paraPagina`. */
+if (ES_ANDROID && nuevosFamilia.length) {
+  const porHueco = new Map();
+  for (const x of nuevosFamilia) {
+    const k = x.modeloBase + '|' + claveHueco(x.variante);
+    if (!porHueco.has(k)) porHueco.set(k, []);
+    porHueco.get(k).push(x);
+  }
+  for (const [, grupo] of porHueco) {
+    if (grupo.length < 2) continue;
+    const gana = grupo.reduce((a, b) => (b.variante.precio < a.variante.precio ? b : a));
+    for (const x of grupo) {
+      if (x === gana) continue;
+      const v = x.variante;
+      const donde = `${x.modeloBase} de ${capGB(v)} GB/${v.ram} GB RAM`;
+      deshacerAlta(v.mlId, gana.variante.precio < v.precio
+        ? `otra ficha del mismo ${donde} entró más barata ($${gana.variante.precio} contra $${v.precio}): en la página solo cabe una por capacidad`
+        : `otra ficha del mismo ${donde} entró al mismo precio ($${v.precio}): en la página solo cabe una por capacidad`);
     }
   }
 }
@@ -410,6 +487,20 @@ if (ES_FAMILIAS && paraPagina.length) {
       avisos.push({ id: culpable, aviso: `en ${modeloBase}, ${orden[i].gb} GB queda a $${orden[i].precio} y ${orden[i - 1].gb} GB a $${orden[i - 1].precio}: los dos enlaces están vivos, pero la tarjeta se va a leer rara` });
     }
   }
+}
+
+/* Familias nuevas: se le pregunta EN SECO a `agregarFamilias` si caben (que el modeloBase no choque
+   con uno de la página, que el array no se rompa). Lo que rechace se deshace también en la base. */
+if (ES_ANDROID && nuevosFamilia.length) {
+  const prueba = agregarFamilias(PAGINA, cat.varName, armarFamiliasNuevas(), { dryRun: true });
+  if (!prueba.ok) {
+    console.error(`\n⛔ ${cat.file} no se puede tocar (familias nuevas): ${prueba.motivo}`);
+    console.error('   No se escribe nada, ni en la base ni en la bandeja.');
+    process.exit(1);
+  }
+  for (const f of prueba.fallos)
+    for (const x of [...nuevosFamilia].filter(y => y.modeloBase === f.modeloBase))
+      deshacerAlta(x.variante.mlId, `no se pudo crear su familia "${f.modeloBase}": ${f.motivo}`);
 }
 
 // ── informe ──
@@ -468,6 +559,19 @@ if (paraPagina.length) {
       console.log(r2.ok ? `✓ espejo ${esp.file}: ${r2.agregados} producto(s)` : `  ⚠ espejo ${esp.file}: ${r2.motivo}`);
     }
   }
+}
+
+if (ES_ANDROID && nuevosFamilia.length) {
+  /* Lee la página tal como la dejó `agregarVariantes` (si corrió) y mete las familias nuevas, cada
+     una junto a las de su marca, ya con su(s) variante(s) dentro. */
+  const res = agregarFamilias(PAGINA, cat.varName, armarFamiliasNuevas());
+  if (!res.ok) {
+    console.error(`\n⛔ la página NO se tocó (familias nuevas): ${res.motivo}`);
+    console.error('   Tampoco se escribe la base, para que no queden desparejas.');
+    guardarBandeja();
+    process.exit(1);
+  }
+  console.log(`✓ ${cat.file}: ${res.agregadas} familia(s) nueva(s) creada(s) en ${cat.varName}`);
 }
 
 writeFileSync(ADMIN_PATH, JSON.stringify(base, null, 2), 'utf8');
