@@ -1,28 +1,72 @@
 {
   "fecha": "2026-12-13",
-  "generado": "2026-12-13T14:57:01.545Z",
+  "generado": "2026-12-13T15:57:43.430Z",
   "aplicado": true,
   "categorias": [
-    "streaming"
+    "videojuegos_juegos"
   ],
   "totales": {
-    "revisados": 65,
-    "con_relleno": 0,
-    "campos": 0,
-    "atributos": 1901,
+    "revisados": 241,
+    "con_relleno": 82,
+    "campos": 82,
+    "atributos": 5241,
     "sembradas": 0,
     "imagenes": 0,
-    "con_diferencias": 0,
-    "errores": 3,
-    "no_existen": 3
+    "con_diferencias": 122,
+    "errores": 1,
+    "no_existen": 1
   },
   "productos": [
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-1",
-      "nombre": "Xiaomi Tv Stick 4k (2nd Gen) Negro",
-      "mlId": "MLM78712965",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-001",
+      "nombre": "The Legend Of Zelda Breath Of The Wild Nintendo Switch 2",
+      "mlId": "MLM52858284",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-002",
+      "nombre": "Resident Evil Requiem Nintendo Switch 2 Eur Físico",
+      "mlId": "MLM80273818",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-003",
+      "nombre": "Resident Evil 3 Remake Ps5 Eur Físico",
+      "mlId": "MLM80318454",
       "rellenadas": [],
       "difieren": [],
       "atributos": 0,
@@ -34,30 +78,20 @@
       "noExiste": true
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-2",
-      "nombre": "Dispositivo de Streaming Roku Streaming Stick 4K con Control de Voz",
-      "mlId": "MLM78543309",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-004",
+      "nombre": "Videojuego The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "mlId": "MLM79125357",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 0,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": "el catálogo ya no existe (404)",
-      "noExiste": true
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-3",
-      "nombre": "Onn Tv Stick 4k - Google Tv - Modelo 2026",
-      "mlId": "MLM74872790",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 36,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -66,14 +100,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-4",
-      "nombre": "Xiaomi Tv Stick 2k Con Google Tv Wifi Bt",
-      "mlId": "MLM70368801",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-006",
+      "nombre": "Resident Evil: Origins Collection Capcom Ps4 Físico",
+      "mlId": "MLM6162905",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 30,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 32,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -82,14 +122,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-5",
-      "nombre": "Dispositivo de Streaming Xiaomi TV Box S 3ra Generación con Android TV 4K",
-      "mlId": "MLM70170007",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-007",
+      "nombre": "Resident Evil 6 Ps4 Formato Fisico - Zonagamerchile",
+      "mlId": "MLM20890459",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 34,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 28,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -98,14 +144,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-6",
-      "nombre": "Amazon Fire Tv Stick Hd 2026",
-      "mlId": "MLM69616538",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-008",
+      "nombre": "Super Mario Party Jamboree Nsw 2 Edition + Jamboree Tv",
+      "mlId": "MLM54452896",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 35,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -114,14 +166,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-7",
-      "nombre": "Fire Tv Stick Hd de segunda generación (modelo 2026)",
-      "mlId": "MLM69328828",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-009",
+      "nombre": "Star Fox Nintendo Switch 2 Físico",
+      "mlId": "MLM69446233",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 31,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -130,14 +188,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-8",
-      "nombre": "Tv Stick Xiaomi Hd 2nd Gen, Google Tv, Full Hd 1080p, 1.5gb Ram 8gb, Color Negro",
-      "mlId": "MLM69121414",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-010",
+      "nombre": "Videojuego Konami Silent Hill: Townfall para PlayStation",
+      "mlId": "MLM67412190",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 39,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 14,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -146,14 +210,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-9",
-      "nombre": "Mi Tv Box S Xiaomi Black, control de voz 4k de tercera generación, voz negra",
-      "mlId": "MLM68271138",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-011",
+      "nombre": "The Last Of Us Remastered Hits Ps4 Físico",
+      "mlId": "MLM6084032",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 31,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 32,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -162,171 +232,11 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-10",
-      "nombre": "Watch Onn Tv Streaming 4k 2gb Ram 8gb Rom Activado Mexico Azul De Voz",
-      "mlId": "MLM64203785",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 31,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-11",
-      "nombre": "Google Chromecast Ultra 4K negro",
-      "mlId": "MLM6304839",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 31,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-13",
-      "nombre": "Roku Streaming Stick Hd 2025 Tv Box Reproductor Streaming Control De Voz Para Tv 3840r Hdmi Wifi 2,4 Y 5ghz",
-      "mlId": "MLM61654517",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 27,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-14",
-      "nombre": "Onn. On Tv FHD Streaming Stick 2a generación",
-      "mlId": "MLM59121128",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 39,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-15",
-      "nombre": "Internet Streaming Tv Box Android 13.0 8k 4+32gb",
-      "mlId": "MLM56680191",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 33,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-16",
-      "nombre": "Xiaomi Tv Box S 4k 3rd Generación 32gb 2gb",
-      "mlId": "MLM56348232",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 37,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-17",
-      "nombre": "Google 4k 2024 32gb Tv Streamer Control Hdr Blanco",
-      "mlId": "MLM54342433",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 27,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-18",
-      "nombre": "Roku Streaming Stick 3840br 2025 para TV HD y modo de auriculares con control de voz completo",
-      "mlId": "MLM54014512",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 39,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-19",
-      "nombre": "Chromecast Tv Box Watch Onn 4k Todo Mg Color Negro",
-      "mlId": "MLM53300025",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 39,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-20",
-      "nombre": "Sjrohe Internet Streaming Tv Box 8k 4+64gb Android Tv Android 14.0 Tv Stick Full Hd Wifi 6 Con Bluetooth Google Assistant Incluye Cable Hdmi 2.1 Usb2.0-3.0",
-      "mlId": "MLM53162653",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 34,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-21",
-      "nombre": "Roku Streaming Stick Plus 4K con Control con Comando de Voz",
-      "mlId": "MLM52897968",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-012",
+      "nombre": "Resident Evil 3 Xbox One",
+      "mlId": "MLM25211190",
       "rellenadas": [],
       "difieren": [],
       "atributos": 29,
@@ -338,14 +248,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-23",
-      "nombre": "Google Chromecast 4 Generación Con Google Tv Blanco Hd Blanco De Voz",
-      "mlId": "MLM47354226",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-013",
+      "nombre": "Wwe 2k25 Xbox Series X | Xbox One Físico",
+      "mlId": "MLM46318951",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 36,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox Series X"
+        }
+      ],
+      "atributos": 23,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -354,14 +270,42 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-24",
-      "nombre": "Google TV Streamer 4K Color Hazel",
-      "mlId": "MLM47307231",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-014",
+      "nombre": "Ea Sports Fc 27 Nintendo Switch 1 Estándar Físico",
+      "mlId": "MLM77515508",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 36,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 1,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-015",
+      "nombre": "Mario Kart World",
+      "mlId": "MLM48926357",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -370,14 +314,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-25",
-      "nombre": "Amazon Fire TV Stick 2025 HD con Alexa Control de Voz y Full HD 1080p",
-      "mlId": "MLM45424692",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-016",
+      "nombre": "Video Juego HMC-P-BPDPA Super Mario Galaxy + Super Mario Galaxy 2 Nintendo Switch",
+      "mlId": "MLM66533157",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 39,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -386,14 +336,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-26",
-      "nombre": "Convertidor A Smart Tv Onn Google Tv Streaming Hd Color Negro Tipo De Control Remoto Si",
-      "mlId": "MLM42615803",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-017",
+      "nombre": "Super Mario Party Jamboree para Nintendo Switch",
+      "mlId": "MLM61495764",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 39,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -402,14 +358,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-28",
-      "nombre": "Amazon Fire Tv Stick 4k 8gb con Pilas, Control Remoto, Adaptador, Cable y HDMI - Negro",
-      "mlId": "MLM42248736",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-018",
+      "nombre": "Grand Theft Auto V Premium Edition Ps4 EUR Físico",
+      "mlId": "MLM80271090",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 37,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 22,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -418,30 +380,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-29",
-      "nombre": "Google Chromecast 4k Control remoto por voz GA-05662us Streamer 32 GB 4 GB de RAM color blanco 2025",
-      "mlId": "MLM41947159",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-019",
+      "nombre": "Rockstar Games Video Juego Red Dead Redemption 2 PlayStation 4 Físico +18",
+      "mlId": "MLM14807280",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 0,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": "el catálogo ya no existe (404)",
-      "noExiste": true
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-30",
-      "nombre": "Amazon Fire Stick Ultra 4k Wi-fi6 Con Alexa De Smart Voice C Color Negro Tipo de control remoto De voz",
-      "mlId": "MLM30068620",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 41,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 34,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -450,14 +402,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-31",
-      "nombre": "Onn Tv Stick Full HD Google Tv",
-      "mlId": "MLM59121128",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-020",
+      "nombre": "Hyrule Warriors: Age Of Imprisonment",
+      "mlId": "MLM61058489",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 39,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 24,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -466,14 +424,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-32",
-      "nombre": "Xiaomi Tv Box S 2nd Gen streaming tv Media Reproductor multimedia 4K Ultra HD, Google TV Box con 2GB RAM 8GB ROM, 2.4G/5G Dual WiFi, Bluetooth 5.2 y Dolby Audio y DTS-HD, Dolby Vision, HDR10+",
-      "mlId": "MLM24219631",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-021",
+      "nombre": "Ea Sports Fc 27 Xbox Series X/ Xbox One Estándar Físico",
+      "mlId": "MLM77515504",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 38,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox"
+        }
+      ],
+      "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -482,13 +446,117 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-33",
-      "nombre": "Apple TV 4K (Wi‑Fi) A2737 de voz 3.ª generación 2022 4K 64GB negro",
-      "mlId": "MLM21459431",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-022",
+      "nombre": "Red Dead Redemption 2 Xbox One Físico",
+      "mlId": "MLM14807282",
       "rellenadas": [],
       "difieren": [],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-023",
+      "nombre": "Dead Or Alive Xtreme 3 Scarlet - Playstation 4 Fisico",
+      "mlId": "MLM25891185",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-024",
+      "nombre": "Digimon Survive Para Xbox One (Físico)",
+      "mlId": "MLM19518391",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox One",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-025",
+      "nombre": "BioShock The Collection Xbox One (Físico)",
+      "mlId": "MLM6244239",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-026",
+      "nombre": "Assassin's Creed Mirage Físico Ubisoft Xbox Series X One",
+      "mlId": "MLM26882384",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-029",
+      "nombre": "Videojuego Marvel's Wolverine Ps5 Físico Playstation 5",
+      "mlId": "MLM66764100",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
       "atributos": 25,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -498,14 +566,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-34",
-      "nombre": "Q* Dispositivo De Transmisión Gtfr Onn 4k Uhd 2410a $so",
-      "mlId": "MLM2124867366",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-030",
+      "nombre": "Grand Theft Auto VI GTA VI Caja física con código de descarga para Xbox Series X",
+      "mlId": "MLM74151710",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 11,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox"
+        }
+      ],
+      "atributos": 18,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -514,14 +588,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-35",
-      "nombre": "*onn Google Tv Box 2gb+16gb Dual Band Wi-fi Remote Control -",
-      "mlId": "MLM2108624374",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-031",
+      "nombre": "Gears Of War: E-day - Xbox Series X",
+      "mlId": "MLM73134263",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 27,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 23,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -530,14 +610,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-36",
-      "nombre": "@@///dispositivo De Transmisión Gtfr Onn 4k Uhd 2410a Neg Ew 7563276470852",
-      "mlId": "MLM2108517006",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-032",
+      "nombre": "Ea Sports Fc 27 Playstation 5 Estándar Físico",
+      "mlId": "MLM77515512",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 12,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -546,27 +632,11 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-37",
-      "nombre": "Onn 4k Streaming Device Google Tv Con Gemini Modelo 2026",
-      "mlId": "MLM2106976037",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 11,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-38",
-      "nombre": "View Transmission Device On Google Tv 4k 8gb ~..",
-      "mlId": "MLM2106027939",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-033",
+      "nombre": "Assassin's Creed Odyssey Xbox One Juego Físico Aventura Ubisoft",
+      "mlId": "MLM22827998",
       "rellenadas": [],
       "difieren": [],
       "atributos": 26,
@@ -578,13 +648,57 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-39",
-      "nombre": "Onn 4k Plus Google Tv Box 2+16 Wifi6 Voice Remote",
-      "mlId": "MLM2099185941",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-034",
+      "nombre": "Pokémon Pokopia Nintendo Switch 2 Eur Físico",
+      "mlId": "MLM80271377",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-035",
+      "nombre": "Fifa 17 Para Xbox One",
+      "mlId": "MLM22914541",
       "rellenadas": [],
       "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-036",
+      "nombre": "Dark Souls 3 The Fire Fades Edition XBOX ONE Edición Física The Fire Fades Edition PlayStation 5 (Físico)",
+      "mlId": "MLM9835319",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
       "atributos": 32,
       "atributosNuevos": 0,
       "sembrada": false,
@@ -594,14 +708,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-41",
-      "nombre": "Amazon Fire Tv Stick 4k Plus Fire Tv Stick 4k Plus 2nd Gener Black Voice Control",
-      "mlId": "MLM2079978966",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-037",
+      "nombre": "Paw Patrol: Championship Ed. Estándar - Switch Físico",
+      "mlId": "MLM65705152",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 35,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 17,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -610,14 +730,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-42",
-      "nombre": "Watch Onn 4k Google Tv Box Streaming Device",
-      "mlId": "MLM2070571240",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-038",
+      "nombre": "Videojuego Konami Metal Gear Solid Master Collection Ps5",
+      "mlId": "MLM66910108",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 10,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 20,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -626,14 +752,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-43",
-      "nombre": "Roku Express 4k+ 3941r De Voz 4k Negro Con 1gb De Memoria",
-      "mlId": "MLM2064292950",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-039",
+      "nombre": "Lego Dc Super Villanos Nintendo Switch 1 Eur Físico",
+      "mlId": "MLM80274101",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 32,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 21,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -642,14 +774,20 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-44",
-      "nombre": "Mi Box S Tv Xiaomi 3a Geração 4k Google Tv Streaming  V2.0",
-      "mlId": "MLM2055300725",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-041",
+      "nombre": "LEGO Batman Legacy of the Dark Knight - Nintendo Switch 2",
+      "mlId": "MLM75434376",
       "rellenadas": [],
-      "difieren": [],
-      "atributos": 38,
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 20,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
@@ -658,379 +796,11 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-45",
-      "nombre": "Roku Streambar Se Barra Sonido Tv Con 4k Hd Hdr Streaming Black",
-      "mlId": "MLM2039622790",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 10,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-46",
-      "nombre": "Onn. Onn Google Tv Fhd Streaming Stick 2nd Generation Black 8 Gb 1.5 Gb Voice Control",
-      "mlId": "MLM2026483463",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 46,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-47",
-      "nombre": "Roku Streaming Stick 4k Modelo 3820 Color Negro",
-      "mlId": "MLM19682828",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 38,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "streaming-48",
-      "nombre": "Amazon Fire TV Stick 3.ª Control de voz Alexa Full HD",
-      "mlId": "MLM18593745",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 40,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "49",
-      "nombre": "Amazon Fire Tv Stick 4k Select 8gb Control Con Alexa Negro De Voz Sistema VEGA OS - No Android.",
-      "mlId": "MLM62234964",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 40,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "50",
-      "nombre": "Roku 3840s2 Streaming Stick Hd Con Control Remoto Por Voz Negro De Voz",
-      "mlId": "MLM66269256",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 33,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "51",
-      "nombre": "Control de voz Fire Stick Tv Lite, transmisión, Full HD, color negro, tipo control remoto de voz",
-      "mlId": "MLM47312005",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 39,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "52",
-      "nombre": "Amazon Fire TV Stick 4K Max Wifi 6 Dolby Vision Atmos UltraHD",
-      "mlId": "MLM24557209",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 33,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "53",
-      "nombre": "Roku Ultra LT 4801 de voz 4K negro con 2GB de memoria RAM",
-      "mlId": "MLM22765771",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 33,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "54",
-      "nombre": "Roku Streaming Stick+ 3810 de voz 4K 1GB Negro",
-      "mlId": "MLM14540820",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 31,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "55",
-      "nombre": "Fire Tv Cube Completamente , Dispositivo De Transmisio",
-      "mlId": "MLM24837010",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 32,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "56",
-      "nombre": "Roku Streaming Stick Hd 2025 Con Control De Voz Para Tv Negro Estándar",
-      "mlId": "MLM66471731",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "57",
-      "nombre": "Kit 2 Roku Streaming Stick 2025 para TV HD/FHD con voz",
-      "mlId": "MLM64880697",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 25,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "58",
-      "nombre": "Reproductor de Streaming Fosi Audio S3 Lite Hi-Res Audio con AirPlay 2 y Bluetooth",
-      "mlId": "MLM80302483",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 28,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "59",
-      "nombre": "Reproductor Sonos Port Con 3 Meses De Apple Music Color Negro",
-      "mlId": "MLM42834546",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 14,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "60",
-      "nombre": "Google Chromecast 3rd Generation Full Hd Google Home Mini Smart TV Kit Carbón",
-      "mlId": "MLM20053803",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 27,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "62",
-      "nombre": "Convertidor Xiaomi Tv Stick 4k (2nd Gen)",
-      "mlId": "MLM55999560",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 15,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "63",
-      "nombre": "Amazon Fire Tv Stick 4k Plus Wifi6 Hdr10+ Pa38ca Negro De Voz",
-      "mlId": "MLM62219936",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 30,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "64",
-      "nombre": "Wifi Inalámbrico Convertidor De Pantalla Misma Empujador Hdm Negro Estándar",
-      "mlId": "MLM74614007",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 28,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "65",
-      "nombre": "Amazon Fire TV Stick 4K Select Convertidor a Smart TV con Alexa Negro",
-      "mlId": "MLM62572243",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 40,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "66",
-      "nombre": "Roku 3840 Streaming Stick Control de Voz Tienda oficial",
-      "mlId": "MLM52237341",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 37,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "67",
-      "nombre": "Reproductor Multimedia Amazon Fire TV Stick 4K con Alexa por Voz y Wi-Fi",
-      "mlId": "MLM26809063",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 39,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "68",
-      "nombre": "Sjrohe Internet Streaming Tv Box Android 13.0 4k Full Hd 4+32gb 3840x2160 Android Tv Box Game Box Tv Stick Para Google App Cable Usb Color Negro",
-      "mlId": "MLM70090585",
-      "rellenadas": [],
-      "difieren": [],
-      "atributos": 32,
-      "atributosNuevos": 0,
-      "sembrada": false,
-      "imagen": false,
-      "marca": false,
-      "error": null,
-      "estadoCatalogo": "active"
-    },
-    {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "69",
-      "nombre": "Dispositivo de transmisión Roku 3940 White Standard Express 4k con controlador",
-      "mlId": "MLM39993416",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-042",
+      "nombre": "Bandai namco de jump force, standard edition (Físico)",
+      "mlId": "MLM14141441",
       "rellenadas": [],
       "difieren": [],
       "atributos": 29,
@@ -1042,14 +812,3956 @@
       "estadoCatalogo": "active"
     },
     {
-      "categoria": "streaming",
-      "titulo": "Streaming",
-      "id": "70",
-      "nombre": "Optisigns Android Stick 4K Streaming Stick",
-      "mlId": "MLM29077145",
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-043",
+      "nombre": "Minecraft Nintendo Switch Standard Físico",
+      "mlId": "MLM22619571",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-044",
+      "nombre": "EA SPORTS FC 26 - Nintendo Switch 2",
+      "mlId": "MLM57015563",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-045",
+      "nombre": "Captain Tsubasa II World Fighters Estándar (Físico)",
+      "mlId": "MLM71513168",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-046",
+      "nombre": "Dragon Ball Z: Kakarot Xbox One Físico",
+      "mlId": "MLM15393901",
       "rellenadas": [],
       "difieren": [],
-      "atributos": 1,
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-047",
+      "nombre": "Videojuego Battlefield 2042 Xbox Series X Español Físico",
+      "mlId": "MLM18616305",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-049",
+      "nombre": "Capcom Fighting Collection 2 Switch",
+      "mlId": "MLM50240114",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PC",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-050",
+      "nombre": "Red Dead Redemption Ps4",
+      "mlId": "MLM27823721",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-051",
+      "nombre": "Metal Gear Solid: Master Collection Vol 2 - Nintendo Switch",
+      "mlId": "MLM74344570",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-052",
+      "nombre": "Ea Sports Fc 27 Nintendo Switch 2 Estándar Físico",
+      "mlId": "MLM77515506",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-053",
+      "nombre": "Pokémon Legends: Arceus",
+      "mlId": "MLM18758238",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 2,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-054",
+      "nombre": "Videojuego Fifa 22 Standard Xbox Series X Español Físico",
+      "mlId": "MLM18437550",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox Series X"
+        }
+      ],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-055",
+      "nombre": "Fifa 23 Xbox Series X Eur Físico",
+      "mlId": "MLM80271561",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-056",
+      "nombre": "EA Sports FC 24 Xbox Juego Físico",
+      "mlId": "MLM26103564",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-057",
+      "nombre": "FC 26 Standard para PS4 Sony",
+      "mlId": "MLM75630401",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-058",
+      "nombre": "Fc 25 Fifa Easports PS4",
+      "mlId": "MLM43537279",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox"
+        }
+      ],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-059",
+      "nombre": "Ea Sports Fc 26 Fifa Soccer 2026 -- Nintendo Switch 2",
+      "mlId": "MLM59417784",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-060",
+      "nombre": "Videojuego Fifa 23 Estándar Ps5 Físico Español",
+      "mlId": "MLM19540152",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 35,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-061",
+      "nombre": "FIFA 20 De lanzamiento (Físico)",
+      "mlId": "MLM15246346",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-062",
+      "nombre": "Videojuego FIFA 21 Legacy Edition para Nintendo Switch Físico",
+      "mlId": "MLM16142550",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-063",
+      "nombre": "Fifa 22 Xbox One",
+      "mlId": "MLM18437543",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-064",
+      "nombre": "Ea Sports Madden Nfl 27 - Playstation 5",
+      "mlId": "MLM74430324",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-065",
+      "nombre": "Grand Theft Auto: The Trilogy Edición Definitiva (Físico)",
+      "mlId": "MLM19176614",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-067",
+      "nombre": "Grand Theft Auto VI PS5 Formato Físico con Código",
+      "mlId": "MLM79181988",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-068",
+      "nombre": "Grand Theft Auto V Nueva Generación PS5 (Físico)",
+      "mlId": "MLM80271209",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "JUE-069",
+      "nombre": "Grand Theft Auto VI PS5 Edición Estándar (Preventa)",
+      "mlId": "MLM2097193552",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "1",
+      "nombre": "Grand Theft Auto VI GTA VI Caja física con código de descarga para Ps5",
+      "mlId": "MLM74108173",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "2",
+      "nombre": "Super Smash Bros. Ultimate Nintendo Switch Físico",
+      "mlId": "MLM13876383",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "3",
+      "nombre": "Donkey Kong Bananza Nintendo Switch 2",
+      "mlId": "MLM50667117",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "4",
+      "nombre": "Gta Grand Theft Auto Trilogy Definitive Ed ::.. Switch",
+      "mlId": "MLM19176606",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "5",
+      "nombre": "Sports Resort",
+      "mlId": "MLM75495385",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "6",
+      "nombre": "Tomodachi Life: Living The Dream - Nintendo Switch",
+      "mlId": "MLM65196728",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "7",
+      "nombre": "Minecraft Nintendo Switch Standard Edition Físico Mojang",
+      "mlId": "MLM15256378",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "8",
+      "nombre": "Super Mario Galaxy + Super Mario Galaxy 2 Nintendo Switch Físico",
+      "mlId": "MLM57063825",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "9",
+      "nombre": "Videojuego Metroid Prime 4 Beyond 15+ Nintendo Switch",
+      "mlId": "MLM56728351",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "10",
+      "nombre": "The Legend Of Zelda: Tears Of The Kingdom Nintendo Switch Físico",
+      "mlId": "MLM22384557",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "11",
+      "nombre": "Videojuego Nintendo Switch Super Mario Bros. Wonder Físico",
+      "mlId": "MLM27826560",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "12",
+      "nombre": "Saros - Juego Ps5",
+      "mlId": "MLM67130511",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "13",
+      "nombre": "Juego Ps4 Farpoint",
+      "mlId": "MLM21770307",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "14",
+      "nombre": "Monopoly Juego Xbox Series X",
+      "mlId": "MLM80595345",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox"
+        }
+      ],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "15",
+      "nombre": "Avatar Frontiers Of Pandora Juego Xbox Series X",
+      "mlId": "MLM29033209",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "16",
+      "nombre": "Pokemon Scarlet Nintendo Switch",
+      "mlId": "MLM28929038",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "17",
+      "nombre": "Pokémon Shield Nintendo Switch",
+      "mlId": "MLM15246112",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "18",
+      "nombre": "Juego Ps4 Awesomenauts Assemble",
+      "mlId": "MLM29284758",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "19",
+      "nombre": "Turok Trilogy Bundle Juego Nintendo Switch",
+      "mlId": "MLM61640919",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "20",
+      "nombre": "MySims Cozy Bundle Juego PS5",
+      "mlId": "MLM62773574",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "21",
+      "nombre": "Juego Ps4 South Park",
+      "mlId": "MLM21253735",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 12,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "22",
+      "nombre": "Gran Turismo Psp",
+      "mlId": "MLM34101254",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "23",
+      "nombre": "Jagged Alliance: ¡Furia! juego Ps4",
+      "mlId": "MLM30113840",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "24",
+      "nombre": "EA Sports FC 26 Juego Xbox Series X One Multijugador Física Español",
+      "mlId": "MLM53395341",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "25",
+      "nombre": "Ea Sports Fc 26 - Playstation 4",
+      "mlId": "MLM53897849",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "26",
+      "nombre": "Juego Nintendo Switch Princess Peach Showtime",
+      "mlId": "MLM32487605",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "27",
+      "nombre": "Juego Nintendo World Championships NES Edition para Nintendo Switch Físico",
+      "mlId": "MLM44134309",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "28",
+      "nombre": "Juego Ps5 The Calígula Effect 2 Fisico",
+      "mlId": "MLM28689037",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 8,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "29",
+      "nombre": "Ea Sports Fc 26 - Nintendo Switch",
+      "mlId": "MLM54118461",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "30",
+      "nombre": "Juego Ps5 Playstation God Of War Ragnarok Ss",
+      "mlId": "MLM35959995",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "31",
+      "nombre": "Nintendo Juego Pokémon Violet Switch",
+      "mlId": "MLM40902770",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "32",
+      "nombre": "Juego Ps4 Injustice 2 Físico",
+      "mlId": "MLM28685593",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "33",
+      "nombre": "Juego Xbox 360 Lego The Movie Sellado",
+      "mlId": "MLM21703102",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 11,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "34",
+      "nombre": "Pokémon Pokopia - Nintendo Switch 2",
+      "mlId": "MLM63980306",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "35",
+      "nombre": "Juego Ps5 Regresa a Monkey Island Midia Fisica",
+      "mlId": "MLM36220657",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 8,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "36",
+      "nombre": "Juego Nintendo Switch Super Mario Party Jamboree",
+      "mlId": "MLM47224089",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "37",
+      "nombre": "Pokemon Scarlet Nintendo Switch (digital)",
+      "mlId": "MLM56628258",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 10,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "38",
+      "nombre": "Pokémon Scarlet Nintendo Switch Físico",
+      "mlId": "MLM19711677",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "39",
+      "nombre": "Juego Ps5 Gear Club Unlimited 2 Ultimate Edition // Físico",
+      "mlId": "MLM22294413",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "40",
+      "nombre": "Dead Rising Deluxe Remaster Juego PS5 Físico Acción Capcom",
+      "mlId": "MLM41518982",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "42",
+      "nombre": "Sega Rise Of Nightmares - Juego Xbox 360 Fisico",
+      "mlId": "MLM39172691",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "43",
+      "nombre": "Call Of Duty: Ghosts - Ps3",
+      "mlId": "MLM24577461",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "44",
+      "nombre": "Pokémon Shining Pearl Nintendo Switch Latam",
+      "mlId": "MLM50751308",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "45",
+      "nombre": "Ride 2 Juego Ps4 - Motos - Express - Zonagamerchile",
+      "mlId": "MLM36288225",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 12,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "46",
+      "nombre": "Pokemon Legends Arceus Nintendo Switch (Digital)",
+      "mlId": "MLM56737891",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 10,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "48",
+      "nombre": "The Legend Of Zelda: Link's Awakening",
+      "mlId": "MLM15249449",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "49",
+      "nombre": "Ps5 Ea Sports Fc 24",
+      "mlId": "MLM28296454",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "50",
+      "nombre": "Dark Souls 2 Juego Ps4 Y Sellado",
+      "mlId": "MLM21337802",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 30,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "51",
+      "nombre": "Nintendo Switch 2 Metroid Prime 4: Beyond Estandar",
+      "mlId": "MLM56728307",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "52",
+      "nombre": "Videojuego Grand Theft Auto V Rockstar Games Ps4 Físico +17",
+      "mlId": "MLM21726660",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "53",
+      "nombre": "Yoshi and the Mysterious Book - Nintendo Switch 2",
+      "mlId": "MLM67975233",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 1,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "54",
+      "nombre": "Street Fighter 30th Anniversary Collection - Juego Ps4",
+      "mlId": "MLM73980696",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "55",
+      "nombre": "Juego Ps4 Tom Clancy's Ghost Recon Breakpoint",
+      "mlId": "MLM39958511",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "56",
+      "nombre": "Juego Ps4 The Walking Dead Destinies Fisico",
+      "mlId": "MLM28757926",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "57",
+      "nombre": "Pokémon Legends: Z-a Nintendo Switch",
+      "mlId": "MLM53205796",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "58",
+      "nombre": "Gran Turismo Sport Para Ps4",
+      "mlId": "MLM49675782",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "59",
+      "nombre": "Gran Turismo 6 - Playstation 3",
+      "mlId": "MLM37517941",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 4,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "60",
+      "nombre": "Juego Saints Row Standard Xbox Series X|S Xbox One (Digital)",
+      "mlId": "MLM56720452",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 11,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "61",
+      "nombre": "Juego Nintendo Switch Paper Mario: The Thousand-year Door",
+      "mlId": "MLM36868361",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "62",
+      "nombre": "EA Sports FC 24 - PS5",
+      "mlId": "MLM25940439",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "63",
+      "nombre": "Video juego PS4 Outriders Day One Edition Fisico",
+      "mlId": "MLM31108801",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "64",
+      "nombre": "Juego Nintendo Switch Kirby Return To Dream Land Deluxe",
+      "mlId": "MLM24525470",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 33,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "65",
+      "nombre": "Outriders Xbox One/Xbox Series X Juego Físico Multijugador Online Square Enix",
+      "mlId": "MLM19750904",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "66",
+      "nombre": "Super Dungeon Bros Juego PS4 Multijugador Acción Aventura Sony",
+      "mlId": "MLM40911301",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 10,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "67",
+      "nombre": "Juego Concord para PS5",
+      "mlId": "MLM43073310",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "68",
+      "nombre": "Pokemon Shining Pearl Para Nintendo Switch Fisico",
+      "mlId": "MLM26646678",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "69",
+      "nombre": "Videojuego Pokémon Sword Nintendo Switch Standard Edition",
+      "mlId": "MLM14805014",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "70",
+      "nombre": "Mario Kart World Nintendo Switch 2 Físico",
+      "mlId": "MLM49537584",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "71",
+      "nombre": "Video Juego Nintendo Switch Dc Super Hero Girls: Teen Power",
+      "mlId": "MLM30957732",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 11,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "72",
+      "nombre": "Pokemon Legends: Z- A Nintendo Switch Físico",
+      "mlId": "MLM53220256",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "73",
+      "nombre": "Juego Ps4 Psycho Pass Mandatory Happiness Físico NIS America",
+      "mlId": "MLM25473874",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "74",
+      "nombre": "Mario Kart World Nintendo Switch 2 Físico",
+      "mlId": "MLM51929491",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "75",
+      "nombre": "Pokémon Legends: Z-a - Nintendo Switch 2",
+      "mlId": "MLM77225994",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 10,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "76",
+      "nombre": "Extinction Juego PS4 Físico Acción de Modus Standard Edition",
+      "mlId": "MLM20884842",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 13,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "77",
+      "nombre": "Hot Wheels Let's Race Ultimate Speed Juego Nintendo Switch Físico Multijugador",
+      "mlId": "MLM55768976",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "78",
+      "nombre": "Metro Exodus Aurora Limited Edition Juego Xbox One Acción FPS",
+      "mlId": "MLM44697069",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "79",
+      "nombre": "Gran Turismo 7 Físico Estándar PS4",
+      "mlId": "MLM19031842",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 33,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "80",
+      "nombre": "EA Sports FC 26 Playstation 5 Físico Internacional",
+      "mlId": "MLM56261984",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "81",
+      "nombre": "Juego Hells Kitchen El juego Nintendo Wii Midia Fisica",
+      "mlId": "MLM25473881",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "82",
+      "nombre": "Pokemon Omega Ruby Juego Nintendo 3ds/ Mipowerdestiny",
+      "mlId": "MLM21189091",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "83",
+      "nombre": "Juego Nba 2k 21 para Xbox Series X",
+      "mlId": "MLM64176757",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Xbox One"
+        }
+      ],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "84",
+      "nombre": "Juego Para Ps5. Dungeon Munchies",
+      "mlId": "MLM36306831",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "85",
+      "nombre": "Blasphemous Ii / Xbox Series X / Juego Fisico N",
+      "mlId": "MLM27952593",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "86",
+      "nombre": "Ea Sports Fc 26 Nintendo Switch 2 Eur Físico",
+      "mlId": "MLM80273926",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "87",
+      "nombre": "Mario Kart 7 Nintendo 3ds",
+      "mlId": "MLM22730793",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "88",
+      "nombre": "Pokemon Scarlet Y Violet ::.. Pack Doble Switch",
+      "mlId": "MLM19884286",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "89",
+      "nombre": "Tales of Graces F Remasterizado Juego PS4 RPG Físico 40GB",
+      "mlId": "MLM47355054",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "90",
+      "nombre": "Juego Transformers Battlegrounds para Xbox One E Series X",
+      "mlId": "MLM37750027",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "91",
+      "nombre": "Pokémon Legends: Z-a Nintendo Switch 2 Edition",
+      "mlId": "MLM53213766",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "92",
+      "nombre": "Hades Xbox Series X Juego Físico Roguelike Supergiant Games",
+      "mlId": "MLM20657304",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "93",
+      "nombre": "Gran Turismo Sport Ps4 Juego Fisico Sellado",
+      "mlId": "MLM23788513",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "94",
+      "nombre": "Aragami 2 Ps5 / Juego Físico",
+      "mlId": "MLM19848537",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 12,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "95",
+      "nombre": "Owlboy Nintendo Switch Juego En",
+      "mlId": "MLM20624169",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "96",
+      "nombre": "Pokemon Violet Nintendo Switch Código Juego México (Digital)",
+      "mlId": "MLM56624572",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 10,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "97",
+      "nombre": "Juego Mindseye Categoria C Fisico Para Xbox Series X",
+      "mlId": "MLM52101312",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "98",
+      "nombre": "Videojuego Ea Sports Fc 26 Ps4 Formato Físico Playstation 4",
+      "mlId": "MLM57765791",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "99",
+      "nombre": "Call Of Duty: Fantasmas - Xbox 360",
+      "mlId": "MLM38603360",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 12,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "100",
+      "nombre": "Harvest Moon 3d The Lost Valley Juego Nintendo 3ds",
+      "mlId": "MLM23436999",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "101",
+      "nombre": "Ea Sports Fc 26 Formato Físico Nintendo Switch 2 2025",
+      "mlId": "MLM54281012",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "102",
+      "nombre": "Pokemon Scarlet + Hidden Treasure Area Zero Fisico Switch",
+      "mlId": "MLM34587410",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "103",
+      "nombre": "Videojuego Ps5 Gran Turismo 7 Edición Estándar Físico",
+      "mlId": "MLM19031840",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 33,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "104",
+      "nombre": "Juego Lego Horizon Adventures Ps5",
+      "mlId": "MLM49200292",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "105",
+      "nombre": "Pokémon Brilliant Diamond Físico para Nintendo Switch Edición Estándar",
+      "mlId": "MLM51341661",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "106",
+      "nombre": "Juego Everybody 1-2 Switch para Nintendo Switch Edición Normal",
+      "mlId": "MLM24525469",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "107",
+      "nombre": "Ea Sports Fc 24 Playstation 4 Físico",
+      "mlId": "MLM26809065",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "108",
+      "nombre": "Juego Forspoken - Ps5 Square Enix",
+      "mlId": "MLM32465676",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "109",
+      "nombre": "Juego Snow Bros 2 Special Para Nintendo Switch",
+      "mlId": "MLM65025564",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "110",
+      "nombre": "The Legend Of Zelda Echoes Of Wisdom Switch Físico",
+      "mlId": "MLM41301000",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "111",
+      "nombre": "Barbie Project Friendship Juego Físico Xbox Series X One Microsoft",
+      "mlId": "MLM54341687",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 7,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "112",
+      "nombre": "Session Skate Sim Xbox Series X One Juego Skateboarding Físico",
+      "mlId": "MLM41951597",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "113",
+      "nombre": "Ea Sports Fc 25 ::.. 2025 Nintendo Switch",
+      "mlId": "MLM39425834",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "114",
+      "nombre": "NBA 2K26 Xbox Series X Juego Físico Multijugador Deportes 2K",
+      "mlId": "MLM57714932",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "115",
+      "nombre": "Legend of Zelda Echoes of Wisdom Nintendo Switch (Digital)",
+      "mlId": "MLM56694503",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 10,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "116",
+      "nombre": "Gran Turismo 5 Xl (soporte físico en portugués) - Ps3",
+      "mlId": "MLM24547499",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "117",
+      "nombre": "The Legend Of Zelda: Echoes Of Wisdom Nintendo Switch",
+      "mlId": "MLM38660133",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "118",
+      "nombre": "Edición Estándar De Gran Turismo 7 Para Playstation 5",
+      "mlId": "MLM28560829",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "119",
+      "nombre": "Juego multimedia físico Ps5 Overpass 2",
+      "mlId": "MLM28197393",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "120",
+      "nombre": "Call of Duty: Infinite Warfare - PS4",
+      "mlId": "MLM39126051",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "121",
+      "nombre": "Dolmen Xbox One y Xbox Series X",
+      "mlId": "MLM28560432",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "122",
+      "nombre": "Sonic Superstars ::.. Xbox Series X | Xbox One",
+      "mlId": "MLM27783277",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "123",
+      "nombre": "Juego Outriders - Latam Ps4",
+      "mlId": "MLM29560161",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "124",
+      "nombre": "Marsupilami Hoobadventure Nintendo Switch Juego Fisico",
+      "mlId": "MLM20601578",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 5,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "125",
+      "nombre": "Ea Sports Fc 27 Playstation 4 Estándar Físico",
+      "mlId": "MLM77515509",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "126",
+      "nombre": "Juego europeo Dracula's Legacy para PS5",
+      "mlId": "MLM45484663",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 11,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "127",
+      "nombre": "Xbox One / Series X Juego Crisis Core: Final Fantasy Vii Reu",
+      "mlId": "MLM21275421",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "128",
+      "nombre": "Impossible Mission Nintendo Switch Codigo Juego",
+      "mlId": "MLM32638444",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 8,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "129",
+      "nombre": "Unicorn Overlord para Xbox Series X - Juego Físico RPG de Atlus",
+      "mlId": "MLM36210051",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "130",
+      "nombre": "Hogwarts Legacy Deluxe Edition Xbox Series X Juego Físico Warner Bros",
+      "mlId": "MLM22705884",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "131",
+      "nombre": "Mario Kart 8 Standard Edition (Físico)",
+      "mlId": "MLM6103291",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "132",
+      "nombre": "EA Sports UFC 5 - PS5 Colección EA",
+      "mlId": "MLM34783093",
+      "rellenadas": [],
+      "difieren": [],
+      "atributos": 11,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "133",
+      "nombre": "Mario Kart 64 Standard Edition (Físico)",
+      "mlId": "MLM15265981",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "134",
+      "nombre": "Juego Batman The Telltale Series para Xbox 360",
+      "mlId": "MLM45424520",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "135",
+      "nombre": "Far Cry 6 ::.. Xbox Series X Xbox One",
+      "mlId": "MLM35591731",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "136",
+      "nombre": "Observer: System Redux Xbox One-xbox Series X",
+      "mlId": "MLM29474079",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 12,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "137",
+      "nombre": "Videojuego Stray Para Xbox Series X, Xbox One",
+      "mlId": "MLM37986080",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "138",
+      "nombre": "Pokemon Legends Z-A NS2 Físico Nintendo Switch 2 Español Multijugador",
+      "mlId": "MLM53551702",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "139",
+      "nombre": "Amiibo Link The Legend Of Zelda Majora's Mask",
+      "mlId": "MLM34074244",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "140",
+      "nombre": "The Legend Of Zelda: Triforce Heroes - 3ds Nintendo",
+      "mlId": "MLM22958284",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "141",
+      "nombre": "Madden 21 NXT LVL Edition Xbox Series X Juego Físico Multijugador Online",
+      "mlId": "MLM19923378",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 18,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "142",
+      "nombre": "Cadence Of Hyrule Ft The Legend Of Zelda - Nintendo Switch",
+      "mlId": "MLM23277231",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "143",
+      "nombre": "Mario Kart 8 Deluxe Nintendo Switch Físico",
+      "mlId": "MLM83528888",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "144",
+      "nombre": "Lords of the Fallen para Xbox Series X, Juego Físico de Aventura",
+      "mlId": "MLM27952674",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 17,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "145",
+      "nombre": "Ea Sports FC 25 Standard Edition Playstation 5 Juego Fisico",
+      "mlId": "MLM39425056",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "146",
+      "nombre": "Juego seminuevo de Mario Kart - Nintendo DS",
+      "mlId": "MLM38616996",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "147",
+      "nombre": "Juego Físico Crime Boss: Rockay City Xbox Series X 505 Games Global",
+      "mlId": "MLM46432703",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 8,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "148",
+      "nombre": "Call of Duty: Black Ops Collection (Físico)",
+      "mlId": "MLM15800647",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "149",
+      "nombre": "Forza Motorsport Juego Físico Para Xbox Series X Versión en Español México",
+      "mlId": "MLM26862281",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 25,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "150",
+      "nombre": "Star Wars Outlaws Edición Gold Xbox Series X Juego Mundo Abierto 2024",
+      "mlId": "MLM46992203",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 14,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "151",
+      "nombre": "Mario Kart 8 Deluxe Nintendo Switch Físico",
+      "mlId": "MLM6407334",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "152",
+      "nombre": "Among Us. Crewmate Edition - Xbox One Xbox Series X",
+      "mlId": "MLM22981845",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "153",
+      "nombre": "Juego Ea Sports Madden Nfl 26 - Nintendo Switch 2",
+      "mlId": "MLM51400360",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Switch 2",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "154",
+      "nombre": "The Legend Of Zelda: Ocarina Of Time Nintendo Switch 2",
+      "mlId": "MLM80703750",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "155",
+      "nombre": "Ea Sports Formula 1 24 Ps5",
+      "mlId": "MLM37340265",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "156",
+      "nombre": "Ea Sports Ufc 5 - Xbox S",
+      "mlId": "MLM29348439",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 20,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "157",
+      "nombre": "Gotham Knightspara Xbox Series X I Xbox One Físico",
+      "mlId": "MLM24000817",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "158",
+      "nombre": "Samurai Shodown Edicion Especial Xbox One Xbox Series X",
+      "mlId": "MLM23579435",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 11,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "159",
+      "nombre": "Nintendo Mario Kart Wii Standard Edition Físico",
+      "mlId": "MLM21629237",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "160",
+      "nombre": "Mario Kart Live: Home Circuit -luigi Set",
+      "mlId": "MLM16225417",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 31,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "161",
+      "nombre": "Ea Sports Ufc 6 Playstation 5",
+      "mlId": "MLM69648976",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "162",
+      "nombre": "Call of Duty: Ghosts Standard Edition (Físico)",
+      "mlId": "MLM6098145",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 29,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "163",
+      "nombre": "Steelrising- Xbox Series X",
+      "mlId": "MLM27242357",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "164",
+      "nombre": "Nintendo Mario Kart 8 Deluxe + Super Mario Galaxy 2 Físico",
+      "mlId": "MLM70052933",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Nintendo Switch",
+          "ml": "Nintendo"
+        }
+      ],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "165",
+      "nombre": "EA Sports FC 24 Nintendo Switch Físico Juego de Deportes 2023",
+      "mlId": "MLM25364722",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 27,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "166",
+      "nombre": "Elden Ring Nightreign Xbox Series X | Xbox One Físico",
+      "mlId": "MLM50391606",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox One",
+          "ml": "Xbox series X/Xbox One"
+        }
+      ],
+      "atributos": 28,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "167",
+      "nombre": "VideoJuego FC 25 Físico Xbox Series X & One EA Sports Standard",
+      "mlId": "MLM39477295",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox One",
+          "ml": "Microsoft"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "168",
+      "nombre": "Madden Nfl 25 ::.. 2025 Xbox One/xbox Series X",
+      "mlId": "MLM39393563",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 22,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "169",
+      "nombre": "Undisputed Xbox Series X",
+      "mlId": "MLM41942072",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "170",
+      "nombre": "EA Sports FC 25 Nintendo Switch Juego Físico Deportes Multijugador Global",
+      "mlId": "MLM40002977",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "171",
+      "nombre": "Madden NFL 26 PS5 EA Sports Juego Físico Deportes Multijugador",
+      "mlId": "MLM52760430",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS5",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 24,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "172",
+      "nombre": "Video Juego EA SPORTS Madden NFL 26 Serie XlS Xbox",
+      "mlId": "MLM53201317",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 15,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "173",
+      "nombre": "Ea Sports Ufc 6 Xbox Series X",
+      "mlId": "MLM73935259",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "Xbox Series X|S",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 21,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "174",
+      "nombre": "Call Of Duty Ghosts Ps4 Physical Media",
+      "mlId": "MLM20814453",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "175",
+      "nombre": "Call Of Duty: Modern Warfare Iii - Ps4",
+      "mlId": "MLM29542466",
+      "rellenadas": [],
+      "difieren": [
+        {
+          "campo": "plataforma",
+          "tuyo": "PS4",
+          "ml": "Sony"
+        }
+      ],
+      "atributos": 23,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "176",
+      "nombre": "Ea Sports Ufc 5 ::.. Ps5 Playstation 5",
+      "mlId": "MLM27866439",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 32,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "177",
+      "nombre": "Peaky Blinders Mastermind - Xbox One/xbox Series X - Xb1/xbx",
+      "mlId": "MLM41711974",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 19,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "178",
+      "nombre": "Ea Sports Fc 25 Xbox Series X Xbox One Físico Standard Edition",
+      "mlId": "MLM39425059",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 26,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "179",
+      "nombre": "Tokyo 2020 Olympic Games - Xbox Series X - S | Xbox One",
+      "mlId": "MLM19809028",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 16,
+      "atributosNuevos": 0,
+      "sembrada": false,
+      "imagen": false,
+      "marca": false,
+      "error": null,
+      "estadoCatalogo": "active"
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "titulo": "Juegos",
+      "id": "180",
+      "nombre": "The Legend of Zelda: Majora's Mask Edición estándar (Físico)",
+      "mlId": "MLM21275425",
+      "rellenadas": [
+        "plataforma"
+      ],
+      "difieren": [],
+      "atributos": 28,
       "atributosNuevos": 0,
       "sembrada": false,
       "imagen": false,
