@@ -1,12 +1,12 @@
 {
-  "generado": "2026-12-13T16:11:53.849Z",
+  "generado": "2026-12-14T03:28:29.498Z",
   "aplicado": true,
-  "seguidos": 183,
-  "conBajada": 76,
+  "seguidos": 188,
+  "conBajada": 80,
   "envio": {
     "ok": true,
-    "personas": 0,
-    "mandados": 0,
+    "personas": 1,
+    "mandados": 1,
     "fallos": 0
   },
   "personas": [
@@ -62,9 +62,9 @@
       "confirmado": "2026-12-04T23:20:44.268+00:00",
       "ultimoEnvio": "2026-12-12T05:17:44.443+00:00",
       "envios": 4,
-      "productos": 180,
+      "productos": 181,
       "notificados": 27,
-      "bajadaHoy": 74,
+      "bajadaHoy": 76,
       "items": [
         {
           "cat": "microondas",
@@ -352,7 +352,7 @@
           "nombre": "Horno Microondas Oster 0.7 Pies",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 2390,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "microondas",
@@ -392,7 +392,7 @@
           "nombre": "OBY Magnesio Complex 5 – Citrato, Gluconato, Bisglicinato, L-Treonato y Taurato – 60 Cápsulas",
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 198,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "suplementos_magnesio",
@@ -936,7 +936,7 @@
           "nombre": "Black Fusion Proteína Chocolate 336 g",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 420,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "proteina",
@@ -1505,6 +1505,14 @@
           "url": "https://comparalo.mx/entretenimiento/streaming/",
           "precio": 638,
           "bajo": false
+        },
+        {
+          "cat": "freidoras",
+          "id": "9",
+          "nombre": "Welikera Freidora de Aire 7.5L Ventana 8 Funciones",
+          "url": "https://comparalo.mx/electrodomesticos/freidoras/",
+          "precio": 907,
+          "bajo": true
         }
       ]
     },
@@ -1514,11 +1522,11 @@
       "origen": "tarjeta",
       "creado": "2026-12-04T05:30:12.18136+00:00",
       "confirmado": "2026-12-04T05:30:51.017+00:00",
-      "ultimoEnvio": "2026-12-11T05:27:39.891+00:00",
-      "envios": 3,
-      "productos": 3,
-      "notificados": 3,
-      "bajadaHoy": 2,
+      "ultimoEnvio": "2026-12-14T03:28:27.179+00:00",
+      "envios": 4,
+      "productos": 8,
+      "notificados": 6,
+      "bajadaHoy": 6,
       "items": [
         {
           "cat": "suplementos_magnesio",
@@ -1526,7 +1534,7 @@
           "nombre": "OBY Magnesio Complex 5 – Citrato, Gluconato, Bisglicinato, L-Treonato y Taurato – 60 Cápsulas",
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 198,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "microondas",
@@ -1542,6 +1550,46 @@
           "nombre": "Proteína 100% Whey Empower N con Creatina Choco Avellana 2.2 kg",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 389,
+          "bajo": true
+        },
+        {
+          "cat": "freidoras",
+          "id": "72",
+          "nombre": "Freidora de Aire Lagom MD339D-PRO Digital de 8 L, Negra",
+          "url": "https://comparalo.mx/electrodomesticos/freidoras/",
+          "precio": 809,
+          "bajo": false
+        },
+        {
+          "cat": "electrodomesticos_ollas",
+          "id": "48",
+          "nombre": "Olla Eléctrica Vapor Cocción Lenta 4qt 3.5lt Acero Inox 120v Color Plata Frecuencia 60 Hz",
+          "url": "https://comparalo.mx/electrodomesticos/ollas/",
+          "precio": 479,
+          "bajo": false
+        },
+        {
+          "cat": "electrodomesticos_ollas",
+          "id": "1",
+          "nombre": "Olla Eléctrica de Cocción Lenta Chefman con Función Mantener Caliente de 4.7 L",
+          "url": "https://comparalo.mx/electrodomesticos/ollas/",
+          "precio": 689,
+          "bajo": true
+        },
+        {
+          "cat": "freidoras",
+          "id": "73",
+          "nombre": "Freidora De Aire Lagom Af335 Sin Aceite Electrica Digital Air Fryer 7.5l Con Ventana Visible 1400w 10 Programas De Cocción 200°c Temperatura Ajustable Calentamiento De Circulación ",
+          "url": "https://comparalo.mx/electrodomesticos/freidoras/",
+          "precio": 744,
+          "bajo": true
+        },
+        {
+          "cat": "freidoras",
+          "id": "9",
+          "nombre": "Welikera Freidora de Aire 7.5L Ventana 8 Funciones",
+          "url": "https://comparalo.mx/electrodomesticos/freidoras/",
+          "precio": 907,
           "bajo": true
         }
       ]
@@ -1604,7 +1652,7 @@
     "activo": 4
   },
   "productos": {
-    "activo": 188,
+    "activo": 194,
     "baja": 1
   },
   "porCategoria": {
@@ -1614,14 +1662,16 @@
     "proteina": 84,
     "entretenimiento_televisiones": 18,
     "entretenimiento_streaming": 1,
-    "videojuegos_consolas": 1
+    "videojuegos_consolas": 1,
+    "freidoras": 4,
+    "electrodomesticos_ollas": 2
   },
   "envios": {
-    "total": 17,
+    "total": 18,
     "conError": 0,
-    "ultimo": "2026-12-12T05:17:44.365278+00:00",
+    "ultimo": "2026-12-14T03:28:27.105879+00:00",
     "porTipo": {
-      "bajada": 11,
+      "bajada": 12,
       "confirmacion": 6
     }
   }
