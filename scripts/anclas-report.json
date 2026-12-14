@@ -1,40 +1,76 @@
 {
   "fecha": "2026-12-14",
-  "generado": "2026-12-14T03:28:20.557Z",
+  "generado": "2026-12-14T19:32:13.220Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 908,
-    "soltadas": 2,
+    "bajadasVigentes": 1015,
+    "soltadas": 5,
     "sinSerie": 0,
-    "pocosDatos": 94
+    "pocosDatos": 160
   },
   "soltadas": [
     {
-      "categoria": "bicis",
-      "id": 561,
-      "nombre": "Bicicleta Eléctrica Amyet K10 de 1000W y 48V con Doble Suspensión Fat Tire",
-      "mlId": "MLM72071440",
-      "anclaSoltada": 23354,
-      "precioHoy": 12844,
-      "mediana30": 12844,
-      "pctQueAnunciaba": 45,
-      "vecesSobreLaMediana": 1.82,
+      "categoria": "tecnologia_smartwatches",
+      "id": 126,
+      "nombre": "Smartwatch HUAWEI Watch Fit 5 Blanco",
+      "mlId": "MLM67714382",
+      "anclaSoltada": 4165,
+      "precioHoy": 2699,
+      "mediana30": 2368,
+      "pctQueAnunciaba": 35,
+      "vecesSobreLaMediana": 1.76,
+      "dias": 15
+    },
+    {
+      "categoria": "videojuegos_controles",
+      "id": 2,
+      "nombre": "Control joystick inalámbrico Sony PlayStation Dualshock 4 Wireless controller blue",
+      "mlId": "MLM14966923",
+      "anclaSoltada": 799,
+      "precioHoy": 530,
+      "mediana30": 474,
+      "pctQueAnunciaba": 34,
+      "vecesSobreLaMediana": 1.69,
       "dias": 11
     },
     {
-      "categoria": "ollas",
-      "id": 75,
-      "nombre": "Hamilton Beach Olla Presión Eléctrica 6 Cuartos Ews",
-      "mlId": "MLM47982052",
-      "anclaSoltada": 2999,
-      "precioHoy": 1999,
-      "mediana30": 1999,
-      "pctQueAnunciaba": 33,
-      "vecesSobreLaMediana": 1.5,
-      "dias": 11
+      "categoria": "hogar_salas",
+      "id": "7",
+      "nombre": "Sala Esquinero De 3 Plazas Con Chaise Integrado Bossa Lisboa Color Gris Oscuro",
+      "mlId": "MLM53338968",
+      "anclaSoltada": 10599,
+      "precioHoy": 6999,
+      "mediana30": 6999,
+      "pctQueAnunciaba": 34,
+      "vecesSobreLaMediana": 1.51,
+      "dias": 12
+    },
+    {
+      "categoria": "bicisMontana",
+      "id": "517",
+      "nombre": "Bicicleta De Montaña Bluelander Rodada 26 Freno De Disco",
+      "mlId": "MLM23140215",
+      "anclaSoltada": 6649,
+      "precioHoy": 4499,
+      "mediana30": 3999,
+      "pctQueAnunciaba": 32,
+      "vecesSobreLaMediana": 1.66,
+      "dias": 30
+    },
+    {
+      "categoria": "tecnologia_smartwatches",
+      "id": "36",
+      "nombre": "Reloj Redmi Watch Lite 6 1,96\" gris",
+      "mlId": "MLM78934693",
+      "anclaSoltada": 1499,
+      "precioHoy": 1099,
+      "mediana30": 978,
+      "pctQueAnunciaba": 27,
+      "vecesSobreLaMediana": 1.53,
+      "dias": 30
     }
   ]
 }

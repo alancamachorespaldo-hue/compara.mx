@@ -1,8 +1,8 @@
 {
-  "generado": "2026-12-14T03:28:29.498Z",
+  "generado": "2026-12-14T19:32:20.995Z",
   "aplicado": true,
   "seguidos": 188,
-  "conBajada": 80,
+  "conBajada": 90,
   "envio": {
     "ok": true,
     "personas": 1,
@@ -60,11 +60,11 @@
       "origen": "tarjeta",
       "creado": "2026-12-04T23:20:22.145243+00:00",
       "confirmado": "2026-12-04T23:20:44.268+00:00",
-      "ultimoEnvio": "2026-12-12T05:17:44.443+00:00",
-      "envios": 4,
+      "ultimoEnvio": "2026-12-14T19:32:19.451+00:00",
+      "envios": 5,
       "productos": 181,
-      "notificados": 27,
-      "bajadaHoy": 76,
+      "notificados": 33,
+      "bajadaHoy": 85,
       "items": [
         {
           "cat": "microondas",
@@ -320,7 +320,7 @@
           "nombre": "Horno De Microondas Whirlpool WM1211D 1.1p3 30lts Capacidad Electrico Silver De Mesa Estante Plato",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 2649,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "microondas",
@@ -392,7 +392,7 @@
           "nombre": "OBY Magnesio Complex 5 – Citrato, Gluconato, Bisglicinato, L-Treonato y Taurato – 60 Cápsulas",
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 198,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "suplementos_magnesio",
@@ -544,7 +544,7 @@
           "nombre": "Magnesio Complex 5: Citrato, Glicinato, Treonato, Taurato, Gluconato, Vitamina C y D3 Complejo Magnesium Oby 180 cápsulas",
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 348,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "suplementos_magnesio",
@@ -576,14 +576,6 @@
           "nombre": "ElfLeaf Complejo de Magnesio 8 Formas – 1000 mg – 90 Cápsulas",
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 189,
-          "bajo": true
-        },
-        {
-          "cat": "suplementos_magnesio",
-          "id": "109",
-          "nombre": "Horbäach Premium Bisglicinato de Magnesio Cápsulas",
-          "url": "https://comparalo.mx/suplementos/magnesio/",
-          "precio": 799,
           "bajo": true
         },
         {
@@ -644,14 +636,6 @@
         },
         {
           "cat": "proteina",
-          "id": "13",
-          "nombre": "Oby Protein Complex",
-          "url": "https://comparalo.mx/suplementos/proteina/",
-          "precio": 349,
-          "bajo": false
-        },
-        {
-          "cat": "proteina",
           "id": "17",
           "nombre": "EUPHORIC 100% Whey Protein",
           "url": "https://comparalo.mx/suplementos/proteina/",
@@ -696,7 +680,7 @@
           "nombre": "BHP Nutrition Whey Ultra Cookies and Cream 5 lb",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1047,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -776,6 +760,22 @@
           "nombre": "Birdman Falcon Protein Proteína Vegetal Chocolate 1.8 kg",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1299,
+          "bajo": true
+        },
+        {
+          "cat": "suplementos_magnesio",
+          "id": "109",
+          "nombre": "Horbäach Premium Bisglicinato de Magnesio Cápsulas",
+          "url": "https://comparalo.mx/suplementos/magnesio/",
+          "precio": 799,
+          "bajo": true
+        },
+        {
+          "cat": "proteina",
+          "id": "13",
+          "nombre": "Oby Protein Complex",
+          "url": "https://comparalo.mx/suplementos/proteina/",
+          "precio": 349,
           "bajo": true
         },
         {
@@ -876,14 +876,6 @@
         },
         {
           "cat": "proteina",
-          "id": "108",
-          "nombre": "BHP Nutrition Whey Ultra Café Caramel Macchiato 5 lb",
-          "url": "https://comparalo.mx/suplementos/proteina/",
-          "precio": 860,
-          "bajo": false
-        },
-        {
-          "cat": "proteina",
           "id": "111",
           "nombre": "Birdman Falcon Performance Proteína Vegana Choco Bronze 1.9 kg",
           "url": "https://comparalo.mx/suplementos/proteina/",
@@ -920,14 +912,6 @@
           "nombre": "Evolution WP60 Whey Vainilla 800 g",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 639,
-          "bajo": false
-        },
-        {
-          "cat": "proteina",
-          "id": "140",
-          "nombre": "She Fit Women Protein Fresas con Crema 1.36 kg",
-          "url": "https://comparalo.mx/suplementos/proteina/",
-          "precio": 847,
           "bajo": false
         },
         {
@@ -984,7 +968,7 @@
           "nombre": "Isopure Proteína Iso Pure 1.25 Kg Aislada 20g Porción Ponchetropical Ponche",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1600,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "proteina",
@@ -1016,7 +1000,7 @@
           "nombre": "BHP Nutrition Bhp Bag Whey Ultra 5lb Vainilla + Creatina Alta Purez 450 Gr Sabor Vainilla + Sin sabor",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1379,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1084,11 +1068,27 @@
         },
         {
           "cat": "proteina",
+          "id": "140",
+          "nombre": "She Fit Women Protein Fresas con Crema 1.36 kg",
+          "url": "https://comparalo.mx/suplementos/proteina/",
+          "precio": 847,
+          "bajo": true
+        },
+        {
+          "cat": "proteina",
+          "id": "108",
+          "nombre": "BHP Nutrition Whey Ultra Café Caramel Macchiato 5 lb",
+          "url": "https://comparalo.mx/suplementos/proteina/",
+          "precio": 860,
+          "bajo": true
+        },
+        {
+          "cat": "proteina",
           "id": "168",
           "nombre": "BHP Nutrition Bhp Bag Whey Ultra 5lbs Cookies And Cream + Creatina 450 Gr Sabor COOKIES AN CREAM/ SIN SABOR",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1379,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1096,7 +1096,7 @@
           "nombre": "Unique Nutrition Unique Nutrition Whey Protein proteína 2.27 Kg sabor chocolate suizo + Creatina 1Kg Unique",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 827,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1112,7 +1112,7 @@
           "nombre": "BHP Nutrition BHP PACK BAG JUST WHEY 500 G + CREATINA MONOHIDRATADA 250 G",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 747,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1136,7 +1136,7 @@
           "nombre": "Empower Nutrition Proteína Empower Nutrition Whey Pro en polvo sabor Chocolate con avellana x 2.27kg",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 827,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1176,7 +1176,7 @@
           "nombre": "Nutricost Proteína Whey Isolate Chocolate 5 Libras",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 2184,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "proteina",
@@ -1224,7 +1224,7 @@
           "nombre": "Unique Nutrition Proteína Suero de leche Unique Nutrition 100% whey en polvo sabor Brownie de chocolate x 2.27kg",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 827,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1281,14 +1281,6 @@
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 999,
           "bajo": true
-        },
-        {
-          "cat": "proteina",
-          "id": "181",
-          "nombre": "Proteina Isolate 35 Porciones Sabor Chocolate 1kg",
-          "url": "https://comparalo.mx/suplementos/proteina/",
-          "precio": 2040,
-          "bajo": false
         },
         {
           "cat": "proteina",
@@ -1428,14 +1420,6 @@
         },
         {
           "cat": "entretenimiento_televisiones",
-          "id": "52",
-          "nombre": "Pantalla Tcl 55 Pulgadas Q Series 4k Qled Smart Google Tv",
-          "url": "https://comparalo.mx/entretenimiento/televisiones/",
-          "precio": 6426,
-          "bajo": true
-        },
-        {
-          "cat": "entretenimiento_televisiones",
           "id": "84",
           "nombre": "Pantalla Smart Tv HD 50 Pulgadas 4k Extra Slim Sin Marco QLED WI-FI Bluetooh UHD Adir 17302 Color Negro",
           "url": "https://comparalo.mx/entretenimiento/televisiones/",
@@ -1452,19 +1436,27 @@
         },
         {
           "cat": "entretenimiento_televisiones",
-          "id": "60",
-          "nombre": "Hisense 50QD8SV Pantalla de 50\" negro Mini-led Tv Sistema operativo Vidaa 4K 100/240V",
-          "url": "https://comparalo.mx/entretenimiento/televisiones/",
-          "precio": 7039,
-          "bajo": true
-        },
-        {
-          "cat": "entretenimiento_televisiones",
           "id": "51",
           "nombre": "Pantalla LG Mini Led 55 Pulgadas Ai Qned75 4k Smart Tv 2026",
           "url": "https://comparalo.mx/entretenimiento/televisiones/",
           "precio": 12999,
           "bajo": false
+        },
+        {
+          "cat": "proteina",
+          "id": "181",
+          "nombre": "Proteina Isolate 35 Porciones Sabor Chocolate 1kg",
+          "url": "https://comparalo.mx/suplementos/proteina/",
+          "precio": 2040,
+          "bajo": true
+        },
+        {
+          "cat": "entretenimiento_televisiones",
+          "id": "52",
+          "nombre": "Pantalla Tcl 55 Pulgadas Q Series 4k Qled Smart Google Tv",
+          "url": "https://comparalo.mx/entretenimiento/televisiones/",
+          "precio": 6426,
+          "bajo": true
         },
         {
           "cat": "entretenimiento_televisiones",
@@ -1476,11 +1468,19 @@
         },
         {
           "cat": "entretenimiento_televisiones",
+          "id": "60",
+          "nombre": "Hisense 50QD8SV Pantalla de 50\" negro Mini-led Tv Sistema operativo Vidaa 4K 100/240V",
+          "url": "https://comparalo.mx/entretenimiento/televisiones/",
+          "precio": 7039,
+          "bajo": true
+        },
+        {
+          "cat": "entretenimiento_televisiones",
           "id": "28",
           "nombre": "Pantalla Smart TV TFL 50 Pulgadas Google Tv 4k Ultra Hd Qled Frameless Bluetooth Dolby Audio",
           "url": "https://comparalo.mx/entretenimiento/televisiones/",
           "precio": 4599,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "suplementos_magnesio",
@@ -1526,7 +1526,7 @@
       "envios": 4,
       "productos": 8,
       "notificados": 6,
-      "bajadaHoy": 6,
+      "bajadaHoy": 5,
       "items": [
         {
           "cat": "suplementos_magnesio",
@@ -1534,7 +1534,7 @@
           "nombre": "OBY Magnesio Complex 5 – Citrato, Gluconato, Bisglicinato, L-Treonato y Taurato – 60 Cápsulas",
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 198,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "microondas",
@@ -1558,7 +1558,7 @@
           "nombre": "Freidora de Aire Lagom MD339D-PRO Digital de 8 L, Negra",
           "url": "https://comparalo.mx/electrodomesticos/freidoras/",
           "precio": 809,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "electrodomesticos_ollas",
@@ -1582,7 +1582,7 @@
           "nombre": "Freidora De Aire Lagom Af335 Sin Aceite Electrica Digital Air Fryer 7.5l Con Ventana Visible 1400w 10 Programas De Cocción 200°c Temperatura Ajustable Calentamiento De Circulación ",
           "url": "https://comparalo.mx/electrodomesticos/freidoras/",
           "precio": 744,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "freidoras",
@@ -1626,7 +1626,7 @@
       "envios": 3,
       "productos": 2,
       "notificados": 2,
-      "bajadaHoy": 1,
+      "bajadaHoy": 2,
       "items": [
         {
           "cat": "laptops",
@@ -1642,7 +1642,7 @@
           "nombre": "HP 15 Pentium N200 4GB 128GB Azul FD0082",
           "url": "https://comparalo.mx/laptops/",
           "precio": 6403,
-          "bajo": false
+          "bajo": true
         }
       ]
     }
@@ -1667,11 +1667,11 @@
     "electrodomesticos_ollas": 2
   },
   "envios": {
-    "total": 18,
+    "total": 19,
     "conError": 0,
-    "ultimo": "2026-12-14T03:28:27.105879+00:00",
+    "ultimo": "2026-12-14T19:32:19.396942+00:00",
     "porTipo": {
-      "bajada": 12,
+      "bajada": 13,
       "confirmacion": 6
     }
   }
