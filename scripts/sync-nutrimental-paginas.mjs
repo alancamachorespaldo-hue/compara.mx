@@ -1,20 +1,18 @@
 #!/usr/bin/env node
 /**
  * sync-nutrimental-paginas.mjs — lleva la ETIQUETA NUTRIMENTAL verificada de la base
- * (merged-admin.json, bloque `nutri`) a las páginas de suplementos, escrita INLINE entre
- * marcadores como `var CMX_NUTRI = {...}`.
+ * (merged-admin.json, bloque `nutri`) a las páginas de suplementos. Hace tres cosas:
  *
- * Por qué inline y no un fetch: así los valores por porción quedan como TEXTO en el HTML
- * (indexable por buscadores y por ChatGPT — es la base de la Fase 4 de SEO) y la tarjeta los
- * pinta sin esperar a la red. La tarjeta los consume con los hooks `badge`/`extra` de cmx-list.
+ *  1. FASE 3 — escribe INLINE, entre marcadores, `var CMX_NUTRI = {...}` con los valores de los
+ *     VERIFICADOS, que la tarjeta (cmx-list, hooks badge/extra) pinta: distintivo, foto y tabla.
+ *  2. FASE 4 (SEO/GEO) — escribe un bloque HTML estático <!-- cmx-nutri --> en el área editorial
+ *     con los valores por porción como TEXTO indexable, y añade al FAQPage una pregunta con datos
+ *     («¿Qué … tiene más EPA y DHA por porción?»). Así lo leen buscadores y asistentes sin ejecutar
+ *     JS. La foto/tabla interactiva ya la da la Fase 3.
  *
- * SOLO se publican los VERIFICADOS (`nutri.verificado === true`): es el candado de la casa —
- * «solo lo que tiene etiqueta legible y tu visto bueno se enseña». Los incompletos y los
- * «sin etiqueta» no entran, así que la página no cambia para ellos.
- *
- * NO toca el array de productos, ni precios, ni enlaces: solo reescribe el bloque CMX_NUTRI.
- * Empareja la página con la base por `id` y, si no coincide, por `linkML` (el id de la página
- * no siempre es el de la base), igual que _html-precios.js.
+ * SOLO se publican los VERIFICADOS (`nutri.verificado === true`): es el candado de la casa.
+ * NO toca el array de productos, ni precios, ni enlaces. Empareja página↔base por `id` y, si no
+ * coincide, por `linkML` (igual que _html-precios.js).
  *
  *   node scripts/sync-nutrimental-paginas.mjs [--categoria=omega3,creatina | --todas] [--aplicar]
  *
@@ -25,6 +23,8 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIAS } from './categorias.js';
 import { leerArray } from './_html-precios.js';
+import { ponerFaqLd } from './_faq-ld.js';
+import { articuloPlural } from './_articulos.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const RAIZ = resolve(__dirname, '..');
@@ -32,31 +32,74 @@ const BASE = JSON.parse(readFileSync(join(__dirname, 'merged-admin.json'), 'utf8
 
 const args = process.argv.slice(2);
 const aplicar = args.includes('--aplicar');
-const todas = args.includes('--todas');
 const catArg = (args.find(a => a.startsWith('--categoria=')) || '').split('=')[1];
 
 const INI = '/*NUTRI:inicio*/', FIN = '/*NUTRI:fin*/';
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escHtml = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const num = v => { const n = Number(String(v == null ? '' : v).replace(/[^\d.]/g, '')); return isFinite(n) && n > 0 ? n : null; };
+const edDe = val => { const t = (num(val && val.epa_mg) || 0) + (num(val && val.dha_mg) || 0); return t > 0 ? t : null; };
+const miles = n => n.toLocaleString('es-MX');
 
-/** Lo que viaja a la página: sin `observaciones` (son notas internas de revisión). */
+/** Lo que viaja inline a la tarjeta: sin `observaciones` (son notas internas de revisión). */
 function publico(nutri) {
   return {
-    etiquetaImg: nutri.etiquetaImg || '',
-    porcion: nutri.porcion || '',
-    unidades: nutri.unidades || '',
-    valores: nutri.valores || {},
-    vitaminas: nutri.vitaminas || [],
-    ingredientes: nutri.ingredientes || [],
+    etiquetaImg: nutri.etiquetaImg || '', porcion: nutri.porcion || '', unidades: nutri.unidades || '',
+    valores: nutri.valores || {}, vitaminas: nutri.vitaminas || [], ingredientes: nutri.ingredientes || [],
+  };
+}
+
+/** Una línea de datos por producto, como texto indexable. */
+function lineaSeo(v) {
+  const n = v.nutri, val = n.valores || {};
+  const epa = num(val.epa_mg), dha = num(val.dha_mg), ed = (epa || 0) + (dha || 0), o3 = num(val.omega3_mg);
+  const datos = [];
+  if (epa) datos.push('EPA ' + miles(epa) + ' mg');
+  if (dha) datos.push('DHA ' + miles(dha) + ' mg');
+  if (ed > 0) datos.push('EPA+DHA ' + miles(ed) + ' mg'); else if (o3) datos.push('omega 3 ' + miles(o3) + ' mg');
+  const porc = n.porcion ? ' por porción de ' + escHtml(n.porcion) + ' cápsula(s)' : '';
+  const serv = (num(n.unidades) && num(n.porcion)) ? Math.round(num(n.unidades) / num(n.porcion)) : null;
+  const envase = serv ? '; ' + serv + ' porciones por envase' : (num(n.unidades) ? '; ' + miles(num(n.unidades)) + ' por envase' : '');
+  const cuerpo = datos.length ? datos.join(', ') + porc + envase + '.' : 'etiqueta nutrimental verificada.';
+  return '<li><strong>' + escHtml(v.nombre) + ':</strong> ' + cuerpo + '</li>';
+}
+
+/** Bloque SEO estático para el área editorial. */
+function seoSection(clave, titulo, verif) {
+  const noun = titulo.toLowerCase();
+  let art = 'los'; try { art = articuloPlural(clave, noun) || 'los'; } catch (e) { /* default */ }
+  const eds = verif.map(v => edDe(v.nutri.valores)).filter(x => x != null).sort((a, b) => a - b);
+  const rango = eds.length ? ' El EPA+DHA por porción va de <strong>' + miles(eds[0]) + ' mg</strong> a <strong>' + miles(eds[eds.length - 1]) + ' mg</strong>.' : '';
+  const intro = 'De ' + art + ' ' + noun + ' que comparamos, <strong>' + verif.length + '</strong> traen su etiqueta nutrimental verificada a mano desde la foto del bote.' + rango + ' Estos son sus valores por porción:';
+  const items = verif.map(lineaSeo).join('');
+  return '<section class="cmx-histxt cmx-nutri-seo" aria-labelledby="cmx-nutri-h">' +
+    '<h2 id="cmx-nutri-h">Datos nutrimentales de ' + art + ' ' + noun + ' (etiqueta verificada)</h2>' +
+    '<p>' + intro + '</p><ul class="cmx-nutri-list">' + items + '</ul>' +
+    '<p class="cmx-nutri-nota">Valores por porción tomados de la etiqueta del producto en Mercado Libre y verificados a mano. No sustituyen la información del empaque ni son consejo médico.</p>' +
+    '</section>';
+}
+
+/** Pregunta de FAQ con datos (concentración, que no cambia con el precio). */
+function faqDatos(clave, titulo, verif) {
+  const noun = titulo.toLowerCase();
+  let art = 'los'; try { art = articuloPlural(clave, noun) || 'los'; } catch (e) { /* default */ }
+  const top = verif.map(v => ({ v, ed: edDe(v.nutri.valores) })).filter(x => x.ed > 0).sort((a, b) => b.ed - a.ed)[0];
+  if (!top) return null;
+  const val = top.v.nutri.valores || {};
+  return {
+    pregunta: '¿Qué ' + noun + ' tiene más EPA y DHA por porción?',
+    respuesta: 'Entre ' + art + ' ' + noun + ' con etiqueta nutrimental verificada, el de más EPA+DHA por porción es ' +
+      top.v.nombre + ', con ' + miles(top.ed) + ' mg' +
+      (num(val.epa_mg) && num(val.dha_mg) ? ' (EPA ' + miles(num(val.epa_mg)) + ' mg + DHA ' + miles(num(val.dha_mg)) + ' mg)' : '') +
+      '. Es un dato tomado de la etiqueta del producto, no un consejo médico.',
   };
 }
 
 const cats = Object.entries(CATEGORIAS).filter(([clave, c]) => {
   if (!c.nutrimental) return false;
   if (catArg) return catArg.split(',').map(s => s.trim()).includes(clave);
-  return true; // por defecto, todas las nutrimental
+  return true;
 });
-void todas;
-
 if (!cats.length) { console.log('Nada que hacer: ninguna categoría nutrimental coincide.'); process.exit(0); }
 
 let huboCambio = false, fallo = false;
@@ -69,33 +112,48 @@ for (const [clave, c] of cats) {
   const porId = {}, porLink = {};
   baseArr.forEach(b => { porId[String(b.id)] = b; if (b.linkML) porLink[b.linkML] = b; });
 
-  const NUTRI = {};
-  let n = 0, saltados = 0;
+  const NUTRI = {}, verif = [];
+  let saltados = 0;
   r.datos.forEach(p => {
     const b = porId[String(p.id)] || (p.linkML && porLink[p.linkML]);
     if (!b || !b.nutri) return;
-    if (!b.nutri.verificado) { saltados++; return; } // solo lo verificado se publica
+    if (!b.nutri.verificado) { saltados++; return; }
     NUTRI[p.id] = publico(b.nutri);
-    n++;
+    verif.push({ id: p.id, nombre: p.nombre || b.nombre || String(p.id), nutri: b.nutri });
   });
 
-  const html = readFileSync(abs, 'utf8');
+  let html = readFileSync(abs, 'utf8');
+  const original = html;
+
+  // 1) CMX_NUTRI inline (Fase 3)
   if (html.indexOf(INI) < 0 || html.indexOf(FIN) < 0) {
     console.log('⚠ ' + clave + ': faltan los marcadores ' + INI + ' … ' + FIN + ' en ' + c.file);
     fallo = true; continue;
   }
-  const bloque = INI + 'var CMX_NUTRI=' + JSON.stringify(NUTRI) + ';' + FIN;
-  const re = new RegExp(escapeRe(INI) + '[\\s\\S]*?' + escapeRe(FIN));
-  const out = html.replace(re, () => bloque); // función: evita que $ de la data se interprete
+  const reJs = new RegExp(escapeRe(INI) + '[\\s\\S]*?' + escapeRe(FIN));
+  html = html.replace(reJs, () => INI + 'var CMX_NUTRI=' + JSON.stringify(NUTRI) + ';' + FIN);
 
-  if (out === html) { console.log('= ' + clave + ': sin cambios (' + n + ' verificados, ' + saltados + ' sin verificar)'); continue; }
-  huboCambio = true;
-  if (aplicar) {
-    writeFileSync(abs, out);
-    console.log('✓ ' + clave + ': ' + n + ' productos verificados escritos (' + saltados + ' sin verificar fuera)');
+  // 2) Bloque SEO estático (Fase 4)
+  const reSeo = /<!-- cmx-nutri:start[\s\S]*?cmx-nutri:end -->/;
+  if (reSeo.test(html)) {
+    const cuerpo = verif.length ? '\n      ' + seoSection(clave, c.titulo, verif) + '\n      ' : '\n      ';
+    const nuevo = '<!-- cmx-nutri:start (lo escribe scripts/sync-nutrimental-paginas.mjs; no editar a mano) -->' +
+      cuerpo + '<!-- cmx-nutri:end -->';
+    html = html.replace(reSeo, () => nuevo);
   } else {
-    console.log('• ' + clave + ': ' + n + ' verificados listos para escribir (dry-run)');
+    console.log('  (' + clave + ': sin marcador cmx-nutri en el HTML; me salto el bloque SEO)');
   }
+
+  // 3) FAQ con datos (Fase 4)
+  if (verif.length) {
+    const f = faqDatos(clave, c.titulo, verif);
+    if (f) { try { html = ponerFaqLd(html, f.pregunta, f.respuesta); } catch (e) { console.log('  (' + clave + ': FAQ no aplicado: ' + e.message + ')'); } }
+  }
+
+  if (html === original) { console.log('= ' + clave + ': sin cambios (' + verif.length + ' verificados, ' + saltados + ' sin verificar)'); continue; }
+  huboCambio = true;
+  if (aplicar) { writeFileSync(abs, html); console.log('✓ ' + clave + ': ' + verif.length + ' verificados (JS + SEO + FAQ) · ' + saltados + ' sin verificar fuera'); }
+  else console.log('• ' + clave + ': ' + verif.length + ' verificados listos (dry-run)');
 }
 
 if (!aplicar && huboCambio) console.log('\nDry-run. Vuelve a correr con --aplicar para escribir.');

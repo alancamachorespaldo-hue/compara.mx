@@ -694,6 +694,9 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-nutov-box img { max-width: 100%; max-height: 82vh; object-fit: contain; border-radius: 12px; background: #fff; }
 .cl-nutov-x { position: absolute; top: -14px; right: -14px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #fff; color: #111; font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
 .cl-nutov-cap { color: #fff; font-size: 13px; font-weight: 600; text-align: center; margin-top: 10px; }
+.cmx-nutri-list { margin: 8px 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+.cmx-nutri-list li { margin: 3px 0; }
+.cmx-nutri-nota { font-size: 12px; color: var(--cl-text2); font-style: italic; margin-top: 6px; }
 .cl-nutri-data { flex: 1; min-width: 210px; }
 .cl-nutri-porc { margin: 6px 0; font-size: 12.5px; font-weight: 700; color: var(--cl-text); }
 .cl-nutri-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
