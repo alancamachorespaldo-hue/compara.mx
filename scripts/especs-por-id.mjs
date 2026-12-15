@@ -115,6 +115,12 @@ function atributos(d) {
 }
 
 const imagenDe = d => (d?.pictures ?? [])[0]?.url ?? (d?.pictures ?? [])[0]?.secure_url ?? null;
+/* Toda la galería de la ficha, no solo la primera. La usa el ciclo nutrimental del Centro: la
+   etiqueta nutrimental es UNA de estas fotos (la decisión del 14-dic-2026 fue tomarla solo de la
+   galería de ML, nunca hospedar imágenes de terceros), así que al exportar hay que ofrecer entre
+   cuáles elegir, y `aplicar-nutrimental.mjs` comprueba que la URL elegida sea de verdad una foto
+   de ESTE producto. Es metadato de la API, como `_mlAtributos`: se refresca en cada corrida. */
+const fotosDe = d => [...new Set((d?.pictures ?? []).map(x => x.secure_url || x.url).filter(Boolean))];
 
 /**
  * Vuelca la ficha en el producto sin pisar nada puesto a mano.
@@ -162,6 +168,11 @@ function aplicarFicha(p, d, fila) {
   if (img && (FORZAR_IMAGEN || vacio(p.imagen))) {
     if (p.imagen !== img) { p.imagen = img; fila.imagen = true; }
   }
+  // La galería completa es metadato de la API: se refresca siempre (como `_mlAtributos`). No es la
+  // imagen principal del producto, que sí respeta lo tuyo arriba; esto es la lista de dónde puede
+  // salir la etiqueta nutrimental.
+  const fotos = fotosDe(d);
+  if (fotos.length) { p._mlFotos = fotos; fila.fotos = fotos.length; }
   if (vacio(p.nombre) && d?.name) { p.nombre = d.name; fila.nombre = true; }
   if (vacio(p.marca) && attrs.Marca) { p.marca = attrs.Marca; fila.marca = true; }
   p._especsFecha = HOY;

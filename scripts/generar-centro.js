@@ -46,7 +46,7 @@ const porDatos = {};
 for (const [clave, c] of Object.entries(CATEGORIAS)) {
   const k = c.datos || clave;
   if (!porDatos[k] || c.principal !== false) {
-    porDatos[k] = { titulo: c.titulo, file: c.file, varName: c.varName, clavePagina: clave };
+    porDatos[k] = { titulo: c.titulo, file: c.file, varName: c.varName, clavePagina: clave, nutrimental: !!c.nutrimental };
   }
 }
 
@@ -102,6 +102,10 @@ for (const [clave, lista] of Object.entries(base)) {
   if (!Array.isArray(lista)) continue;
   const meta = porDatos[clave];
   if (!meta) sinRegistrar.push(clave);
+  // Las categorías de suplementos llevan ciclo nutrimental (categorias.js: nutrimental:true). Solo
+  // en ellas viaja la galería de fotos (`fotos`), que es de donde el Centro deja elegir la etiqueta:
+  // meterla en las 29 categorías engordaría datos.json sin que nadie la use.
+  const esNutri = !!meta?.nutrimental;
 
   const filas = lista.map((p) => {
     const [visible, motivo] = visibilidad(p);
@@ -138,6 +142,10 @@ for (const [clave, lista] of Object.entries(base)) {
     visible,
     motivo,
     especs: p.especs && typeof p.especs === 'object' && Object.keys(p.especs).length ? p.especs : null,
+    // Ciclo nutrimental (14-dic-2026). `nutri` es el bloque revisado (null si nunca se tocó);
+    // `fotos` es la galería de ML de donde se elige la etiqueta, solo en suplementos.
+    nutri: p.nutri || null,
+    ...(esNutri ? { nutrimental: true, fotos: Array.isArray(p._mlFotos) ? p._mlFotos : [] } : {}),
     estrellas: p.estrellas ?? null,
     resenas: p.resenas ?? null,
     mlCatalogo: p._mlCatalogo || null,
@@ -166,6 +174,7 @@ for (const [clave, lista] of Object.entries(base)) {
     url: meta ? urlDe(meta.file) : null,
     varName: meta?.varName || null,
     registrada: !!meta,
+    nutrimental: esNutri,
     total: filas.length,
     activos: cuenta((f) => f.activo),
     visibles: cuenta((f) => f.visible),

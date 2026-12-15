@@ -1,0 +1,114 @@
+name: Aplicar información nutrimental (Centro)
+
+# Lleva a la base la información nutrimental que Alan revisó en el Centro de Control: la foto de
+# la etiqueta del suplemento (elegida de la galería de Mercado Libre del propio producto) y sus
+# valores por porción, leídos en el análisis externo con ChatGPT.
+#
+# Cómo se usa: Centro → Gestor de un suplemento → «Cargar información nutrimental» (pegas el JSON
+# que devolvió ChatGPT) → revisas y apruebas → «Copiar para publicar (nutrimental)» → Run workflow
+# y lo pegas en `nutrimental`.
+#
+# Qué NO hace: no toca precios, enlaces, la imagen principal ni la visibilidad del producto. La
+# compuerta de publicación (que un suplemento solo se vea con etiqueta verificada) y el distintivo
+# en la página pública son otras fases; esto solo escribe el bloque `nutri` en la base.
+#
+# Candados (los pone scripts/aplicar-nutrimental.mjs, no este archivo): la etiqueta tiene que ser
+# una foto de la galería del propio producto (si no, se rechaza), y un producto ya verificado no se
+# pisa sin `forzar`. No se integra ninguna API de IA al sitio.
+
+on:
+  workflow_dispatch:
+    inputs:
+      nutrimental:
+        description: 'El JSON del botón «Copiar para publicar (nutrimental)» del Centro'
+        required: true
+        type: string
+      aplicar:
+        description: '¿Aplicar de verdad? (si no, solo dice qué haría)'
+        type: boolean
+        default: true
+      forzar:
+        description: 'Pisar una etiqueta ya aprobada (solo si de verdad hay que corregirla)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: datos-comparalo
+  cancel-in-progress: false
+
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm install
+
+      - name: Guardar lo pegado en un archivo
+        env:
+          NUTRIMENTAL: ${{ inputs.nutrimental }}
+        # Por variable de entorno y no interpolado en el `run`: lo que se pega es texto libre y no
+        # tiene por qué acabar dentro de un comando de shell.
+        run: |
+          printf '%s' "$NUTRIMENTAL" > nutrimental.json
+          node -e "
+            const c = JSON.parse(require('fs').readFileSync('nutrimental.json','utf8'));
+            const l = Array.isArray(c.nutrimental) ? c.nutrimental : [];
+            console.log((c.categoria||'?') + ' · ' + l.length + ' ficha(s):');
+            for (const x of l) console.log('  · ' + (x.id||x.mlId) + (x.verificado ? ' ✓ verificado' : ' · ' + (x.estado||'')));
+          "
+
+      - name: Aplicar la información nutrimental a la base
+        env:
+          APLICAR: ${{ inputs.aplicar && '--aplicar' || '' }}
+          FORZAR: ${{ inputs.forzar && '--forzar' || '' }}
+        run: node scripts/aplicar-nutrimental.mjs nutrimental.json $APLICAR $FORZAR
+
+      - name: Resumir todo para el Centro de Control
+        if: ${{ inputs.aplicar }}
+        run: node scripts/generar-centro.js
+
+      - name: Revisar el sitio
+        if: ${{ inputs.aplicar }}
+        run: node scripts/check-site.js
+
+      - name: Revisar que los datos estén sanos
+        if: ${{ inputs.aplicar }}
+        run: node scripts/validar-datos.js
+
+      - name: Commit y push si hay cambios
+        if: ${{ inputs.aplicar }}
+        run: |
+          rm -f nutrimental.json
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # -u y no -A: solo lo ya versionado que esta corrida tocó (la base y los JSON del Centro).
+          git add -u
+          git add scripts/centro-bandeja 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "Sin cambios: ninguna etiqueta se movió (puede que el candado de «ya verificado» las frenara; mira el paso de arriba)."
+            exit 0
+          fi
+          git commit -m "feat(nutrimental): etiquetas revisadas en el Centro $(date +'%Y-%m-%d')"
+          for intento in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::El rebase chocó con otro commit del remoto. No se publica nada; revísalo a mano."
+              exit 1
+            fi
+            node scripts/validar-datos.js || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push rechazado (intento $intento de 3); vuelvo a traer el remoto."
+          done
+          exit 1

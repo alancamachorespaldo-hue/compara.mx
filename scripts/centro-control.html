@@ -782,6 +782,7 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('.copy');if(!b)return;
   var t=b.getAttribute('data-copy');
   if(b.id==='nc_copy')t=el('nc_text').value;
+  if(b.id==='nutCopyText'){var ne=el('nutExpText');t=ne?ne.value:'';}
   if(t)copiar(t);
 });
 
@@ -1124,13 +1125,15 @@ function pintarProductos(){
   if(modoBandeja()){pintarBandeja();return}
   if(BSEL){BSEL=null; el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>'}
   document.querySelector('#v-productos .split').classList.remove('solo','ban');
-  el('pHead').innerHTML='<tr><th>Producto</th><th>Categoría</th><th class="num">ML</th><th class="num">Amazon</th><th>En la web</th></tr>';
+  // La columna «Nutrimental» solo aparece en las categorías de suplementos (nutrimental:true),
+  // para que el estado de la etiqueta viva en el MISMO listado y no en una tabla aparte.
+  var cat=el('pcat').value, nutCol=nutEsCat(cat);
+  el('pHead').innerHTML='<tr><th>Producto</th><th>Categoría</th><th class="num">ML</th><th class="num">Amazon</th><th>En la web</th>'+(nutCol?'<th>Nutrimental</th>':'')+'</tr>';
   var lista=filtrados();
   // El panorama se cuenta SIN el desplegable de estado: elegir "pausados" no debe hacer que el
   // resto de las cifras se desplomen, que es justo cuando uno las quiere comparar.
-  var cat=el('pcat').value;
   var donde=cat?(D.categorias.filter(function(c){return c.clave===cat})[0]||{}).titulo||cat:'todas las categorías';
-  el('pcount').innerHTML=pDesgloseHTML(donde,lista.length);
+  el('pcount').innerHTML=pDesgloseHTML(donde,lista.length)+nutBarra(cat);
   var vis=lista.slice(0,pTope);
   el('pRows').innerHTML=vis.length?vis.map(function(p,i){
     var k=p.cat+'|'+p.id;
@@ -1140,10 +1143,242 @@ function pintarProductos(){
       (p.mlId?' · '+esc(p.mlId):' · <b>sin ID</b>')+'</span></span></div></td>'+
       '<td class="sm">'+esc(p.catTitulo)+'</td>'+
       '<td class="num">'+money(p.precioML)+'</td><td class="num">'+money(p.precioAmz)+'</td>'+
-      '<td>'+chipWeb(p)+(p.bajada?' <span class="chip ok">↓</span>':'')+'</td></tr>';
-  }).join(''):'<tr><td colspan="5"><div class="empty">Nada coincide con esos filtros.</div></td></tr>';
+      '<td>'+chipWeb(p)+(p.bajada?' <span class="chip ok">↓</span>':'')+'</td>'+
+      (nutCol?'<td>'+nutCelda(p)+'</td>':'')+'</tr>';
+  }).join(''):'<tr><td colspan="'+(nutCol?6:5)+'"><div class="empty">Nada coincide con esos filtros.</div></td></tr>';
   el('pMore').hidden=lista.length<=pTope;
   el('pMore').textContent='Mostrar más ('+fmt(lista.length-vis.length)+' restantes)';
+}
+
+/* ───────── Ciclo nutrimental de suplementos (14-dic-2026) ─────────
+   Las categorías de suplementos (categorias.js: nutrimental:true) llevan un paso más: la ETIQUETA
+   del bote y sus valores por porción, que la API de Mercado Libre no da. El ciclo: exportar las
+   fotos de cada producto → ChatGPT identifica cuál es la tabla nutrimental y lee sus números →
+   se pega la respuesta aquí → se revisa y se copia al workflow «Aplicar información nutrimental»,
+   que es el ÚNICO que escribe la base (scripts/aplicar-nutrimental.mjs). Aquí no se publica nada:
+   lo revisado vive en la colección `nutrimental` del artifact, igual que las ediciones del Gestor.
+   La etiqueta sale SOLO de la galería del propio producto; si la respuesta trae otra imagen, se
+   avisa (y el workflow la rechaza). */
+var NUT={}, nutPanel=null, nutMsg='';
+/* El id estable de una foto, igual pese al tamaño/formato — el mismo criterio que
+   aplicar-nutrimental.mjs, para que lo que el Centro da por bueno no lo rechace el workflow. */
+function nutClaveImg(url){
+  if(!url)return null; var s=String(url);
+  var ml=s.match(/(\d+-ML[A-Z]\d+_\d+)/); if(ml)return 'ml:'+ml[1];
+  var az=s.match(/\/I\/([A-Za-z0-9+-]{6,})\./); if(az)return 'amz:'+az[1].replace(/\._.*/,'');
+  return null;
+}
+/* etiquetaImg puede llegar como NOMBRE de archivo del exportador de fotos (p. ej.
+   "omega3_1_8.jpg"): el nombre lleva <cat>_<id>_<n>, así que aquí se traduce a la URL real
+   de esa foto de la galería (mismo criterio que aplicar-nutrimental.mjs). Si ya es una URL,
+   o el id del archivo no es el de este producto, se deja igual (y la validación la avisa). */
+function nutResolverEtq(v,p){
+  if(!v)return v; var m=String(v).match(/^[a-z0-9]+_(\d+)_(\d+)\.(?:jpe?g|png|webp)$/i);
+  if(!m||!p||String(p.id)!==m[1])return v;
+  var g=p.fotos||[], i=parseInt(m[2],10)-1;
+  return (i>=0&&i<g.length)?g[i]:v;
+}
+function nutCatMeta(cat){ return (D&&D.categorias&&D.categorias.filter(function(c){return c.clave===cat})[0])||null; }
+function nutEsCat(cat){ var m=nutCatMeta(cat); return !!(m&&m.nutrimental); }
+function nutProductosCat(cat){ return (D&&D.productos||[]).filter(function(p){return p.cat===cat}); }
+/* El bloque nutri que manda hoy: lo revisado en el Centro (NUT) por encima de lo que ya está en la base. */
+function nutEfectivo(p){ var r=NUT[p.cat+'__'+p.id]; return (r&&r.nutri)||p.nutri||null; }
+function nutEstado(p){
+  var n=nutEfectivo(p);
+  if(!n)return 'pendiente';
+  if(n.verificado)return 'verificado';
+  if(n.estado==='sin_etiqueta')return 'sin_etiqueta';
+  if(n.estado==='completo'||n.estado==='incompleto')return n.estado;
+  return 'pendiente';
+}
+function nutContar(cat){
+  var c={verificado:0,completo:0,incompleto:0,sin_etiqueta:0,pendiente:0,total:0,galeria:0};
+  nutProductosCat(cat).forEach(function(p){ c.total++; c[nutEstado(p)]++; if(p.fotos&&p.fotos.length)c.galeria++; });
+  return c;
+}
+/* Lo guardado en el Centro para esta categoría que todavía NO está igual en la base: lo que viajaría
+   al workflow. Comparar contra la base evita que el contador se quede clavado tras aplicar. */
+function nutCola(cat){
+  return Object.keys(NUT).filter(function(k){return NUT[k]&&NUT[k].cat===cat}).map(function(k){return NUT[k]})
+    .filter(function(r){
+      var p=nutProductosCat(cat).filter(function(x){return String(x.id)===String(r.id)})[0];
+      return !p || JSON.stringify(p.nutri||null)!==JSON.stringify(r.nutri||null);
+    });
+}
+function nutGuardar(rec){
+  var k=rec.cat+'__'+rec.id; NUT[k]=rec;
+  if(PDB)PDB.collection('nutrimental').doc(k).set(rec).then(function(){},function(){toast('No se pudo guardar '+rec.id)});
+}
+function nutExportJSON(cat){
+  var prods=nutProductosCat(cat).filter(function(p){return p.mlId});
+  return {
+    categoria:cat, sitio:'comparalo.mx',
+    instrucciones:'Para CADA producto, encuentra en su arreglo «fotos» la URL de la foto que es la TABLA o ETIQUETA NUTRIMENTAL (Información Nutrimental / Supplement Facts / Datos de nutrición) y lee sus valores POR PORCIÓN. Responde SOLO con un JSON {"categoria":"'+cat+'","nutrimental":[{"id","mlId","estado":"completo|incompleto|sin_etiqueta","etiquetaImg":"<una URL EXACTA copiada de fotos>","porcion","unidades","valores":{clave:valor},"vitaminas":[{"nombre","cantidad"}],"ingredientes":[...],"observaciones"}]}. etiquetaImg TIENE que ser una de las URLs de «fotos» del mismo producto, copiada tal cual (si no hay foto de etiqueta: estado "sin_etiqueta" y etiquetaImg ""). No inventes números: lo que no se lea claro, déjalo fuera y dilo en observaciones. No des consejos de consumo ni dosis.',
+    productos:prods.map(function(p){return {id:p.id,mlId:p.mlId,nombre:p.nombre,marca:p.marca||null,imagenPrincipal:p.imagen||null,fotos:(p.fotos||[])}})
+  };
+}
+function nutNormaliza(it){
+  var e=String(it.estado||'').trim(); if(['completo','incompleto','sin_etiqueta','pendiente'].indexOf(e)<0)e='incompleto';
+  return {
+    estado:e, verificado:it.verificado===true,
+    etiquetaImg:it.etiquetaImg?String(it.etiquetaImg).trim():null,
+    porcion:it.porcion?String(it.porcion).trim():null,
+    unidades:it.unidades?String(it.unidades).trim():null,
+    valores:(it.valores&&typeof it.valores==='object'&&!Array.isArray(it.valores))?it.valores:{},
+    vitaminas:Array.isArray(it.vitaminas)?it.vitaminas:[],
+    ingredientes:Array.isArray(it.ingredientes)?it.ingredientes.map(String):[],
+    observaciones:it.observaciones?String(it.observaciones).trim():null
+  };
+}
+function nutProcesar(cat,texto){
+  var j; try{j=JSON.parse(texto)}catch(e){nutMsg='El texto pegado no es JSON válido.';pintarProductos();return}
+  var arr=Array.isArray(j)?j:(Array.isArray(j.nutrimental)?j.nutrimental:null);
+  if(!arr){nutMsg='El JSON debe ser {"categoria","nutrimental":[…]} o un arreglo.';pintarProductos();return}
+  var prods=nutProductosCat(cat), casa=0, nocasa=[], avisoImg=0;
+  arr.forEach(function(it){
+    var p=(it.mlId&&prods.filter(function(x){return x.mlId===it.mlId})[0])||prods.filter(function(x){return String(x.id)===String(it.id)})[0];
+    if(!p){nocasa.push(it.mlId||it.id||'?');return}
+    var nutri=nutNormaliza(it);
+    if(nutri.etiquetaImg)nutri.etiquetaImg=nutResolverEtq(nutri.etiquetaImg,p);
+    if(nutri.etiquetaImg&&p.fotos&&p.fotos.length){
+      var set={}; p.fotos.forEach(function(u){var kk=nutClaveImg(u);if(kk)set[kk]=1});
+      var k=nutClaveImg(nutri.etiquetaImg);
+      if(!k||!set[k]){nutri._avisoImg=true;avisoImg++}
+    }
+    nutGuardar({cat:cat,id:String(p.id),mlId:p.mlId||null,nombre:p.nombre,nutri:nutri,ts:new Date().toISOString()});
+    casa++;
+  });
+  nutMsg=casa+' producto(s) relacionados'+
+    (nocasa.length?' · '+nocasa.length+' sin coincidencia ('+nocasa.slice(0,5).join(', ')+(nocasa.length>5?'…':'')+')':'')+
+    (avisoImg?' · ⚠ '+avisoImg+' con imagen fuera de la galería (el workflow las rechaza)':'');
+  nutPanel=null; pintarProductos();   // ya no hay tabla aparte: lo cargado se ve en la columna del listado
+}
+function nutToggleVerif(k){
+  var r=NUT[k]; if(!r||!r.nutri)return;
+  if(!r.nutri.verificado){
+    if(r.nutri.estado==='sin_etiqueta'){toast('No se puede verificar un producto sin etiqueta');return}
+    if(!r.nutri.etiquetaImg){toast('Falta la imagen de la etiqueta');return}
+  }
+  r.nutri.verificado=!r.nutri.verificado; r.ts=new Date().toISOString();
+  nutGuardar(r); pintarProductos();
+}
+function nutQuitar(k){
+  delete NUT[k];
+  if(PDB)try{PDB.collection('nutrimental').doc(k).delete()}catch(_){}
+  pintarProductos();
+}
+function nutCopiarPub(cat){
+  var items=nutCola(cat).map(function(r){var n=r.nutri;return {id:r.id,mlId:r.mlId,estado:n.estado,verificado:!!n.verificado,etiquetaImg:n.etiquetaImg||'',porcion:n.porcion||'',unidades:n.unidades||'',valores:n.valores||{},vitaminas:n.vitaminas||[],ingredientes:n.ingredientes||[],observaciones:n.observaciones||''}});
+  if(!items.length){toast('No hay información nutrimental nueva que publicar en esta categoría');return}
+  copiar(JSON.stringify({categoria:cat,nutrimental:items}));
+  toast('Copiados '+items.length+' · pégalo en el workflow «Aplicar información nutrimental»');
+}
+var NUT_ETQ={verificado:['ok','✓ verificado'],completo:['warn','completo'],incompleto:['warn','incompleto'],sin_etiqueta:['bad','sin etiqueta'],pendiente:['mute','sin revisar']};
+function nutEtqSrc(p){ var n=nutEfectivo(p); return (n&&n.etiquetaImg)||'' }
+/* La celda nutrimental del listado: estado + etiqueta + (si está cargado en el Centro) los
+   botones Verificar/Quitar. Así todo vive en UNA tabla, sin el panel «Revisar» de antes. */
+function nutCelda(p){
+  var n=nutEfectivo(p), st=nutEstado(p), tono=NUT_ETQ[st]||['mute',st], k=p.cat+'__'+p.id, etq=nutEtqSrc(p);
+  var out='<span class="chip '+tono[0]+'">'+esc(tono[1])+'</span>'+
+    (n&&n._avisoImg?' <span class="chip bad" title="La imagen no está en la galería del producto">⚠</span>':'');
+  if(etq)out+=' <a class="btn sm" href="'+esc(etq)+'" target="_blank" rel="noopener" title="Abrir la foto de la etiqueta">Etiqueta ↗</a>';
+  if(NUT[k])out+=' <button class="btn sm '+(n&&n.verificado?'':'pri')+'" type="button" data-nutver="'+esc(k)+'">'+(n&&n.verificado?'Quitar ✓':'Verificar')+'</button>'+
+    ' <button class="btn sm" type="button" data-nutdel="'+esc(k)+'" title="Quita lo cargado de este producto (no toca la base)">✕</button>';
+  return out;
+}
+/* El desglose de la etiqueta en la ficha (pestaña Características): porción, valores por porción,
+   vitaminas, ingredientes y notas que sacó ChatGPT de la foto de la tabla nutrimental. */
+function nutFichaHTML(p){
+  if(!nutEsCat(p.cat))return '';
+  var n=nutEfectivo(p);
+  if(!n)return '<div class="why"><b>Etiqueta nutrimental</b>Todavía sin cargar. Usa «Cargar información nutrimental» en la barra de arriba.</div>';
+  var st=nutEstado(p), tono=NUT_ETQ[st]||['mute',st];
+  var vals=(n.valores&&typeof n.valores==='object')?Object.keys(n.valores):[];
+  var h='<div class="why"><b>Etiqueta nutrimental</b> <span class="chip '+tono[0]+'">'+esc(tono[1])+'</span>'+
+    (n.etiquetaImg?' <a class="btn sm" href="'+esc(n.etiquetaImg)+'" target="_blank" rel="noopener">Ver etiqueta ↗</a>':'');
+  if(n.porcion||n.unidades)h+='<div class="sm" style="margin-top:4px">'+(n.porcion?'Porción: '+esc(n.porcion):'')+(n.unidades?((n.porcion?' · ':'')+esc(n.unidades)+' por envase'):'')+'</div>';
+  if(vals.length)h+='<dl class="kv" style="margin-top:6px">'+vals.map(function(key){return '<dt>'+esc(key.replace(/_/g,' '))+'</dt><dd>'+esc(String(n.valores[key]))+'</dd>'}).join('')+'</dl>';
+  if(n.vitaminas&&n.vitaminas.length)h+='<div class="sm" style="margin-top:6px"><b>Vitaminas:</b> '+n.vitaminas.map(function(v){return esc((v.nombre||'')+(v.cantidad?' ('+v.cantidad+')':''))}).join(' · ')+'</div>';
+  if(n.ingredientes&&n.ingredientes.length)h+='<div class="sm" style="margin-top:4px"><b>Ingredientes:</b> '+esc(n.ingredientes.join(', '))+'</div>';
+  if(n.observaciones)h+='<div class="sm" style="margin-top:4px"><b>Notas:</b> '+esc(n.observaciones)+'</div>';
+  return h+'</div>';
+}
+/* Portada + etiqueta lado a lado, para cotejar los números con la foto. La etiqueta es una foto
+   de la galería (http2.mlstatic.com) y la CSP del artifact no la pinta en línea; si no hay
+   miniatura horneada (clave etq:<cat>:<id>) se ofrece abrirla en grande. La portada sí es data: URI. */
+function nutImgsHTML(p){
+  var port=imgSrc(p), etq=nutEtqSrc(p), etqData=(IMGS&&IMGS['etq:'+p.cat+':'+p.id])||'';
+  if(!nutEsCat(p.cat)||!etq)return port?'<img src="'+esc(port)+'" alt="" style="max-height:120px;align-self:flex-start;border-radius:10px;border:1px solid var(--line)">':'';
+  var imgPort=port?'<img src="'+esc(port)+'" alt="" style="max-height:140px;border-radius:10px;border:1px solid var(--line)">':'<span class="sm">sin imagen</span>';
+  var cajaEtq=etqData
+    ?'<a href="'+esc(etq)+'" target="_blank" rel="noopener" title="Abrir la etiqueta en grande"><img src="'+esc(etqData)+'" alt="" style="max-height:140px;border-radius:10px;border:1px solid var(--line)"></a>'
+    :'<a class="btn sm" href="'+esc(etq)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:120px;height:140px;border-radius:10px;border:1px dashed var(--line);text-align:center;padding:6px">Ver etiqueta ↗</a>';
+  return '<div class="row" style="gap:10px;align-items:flex-start">'+
+    '<figure style="margin:0;text-align:center"><figcaption class="sm">Portada</figcaption>'+imgPort+'</figure>'+
+    '<figure style="margin:0;text-align:center"><figcaption class="sm">Etiqueta</figcaption>'+cajaEtq+'</figure>'+
+  '</div>';
+}
+function nutBarra(cat){
+  if(!nutEsCat(cat)){
+    if(!cat&&D&&D.categorias&&D.categorias.some(function(c){return c.nutrimental}))
+      return '<div class="pbar"><span class="lb">Nutrimental</span><span class="sm">Elige arriba una categoría de suplementos para exportar sus imágenes o cargar la información nutrimental.</span></div>';
+    return '';
+  }
+  var c=nutContar(cat), pend=nutCola(cat).length, guardados=Object.keys(NUT).filter(function(k){return NUT[k]&&NUT[k].cat===cat}).length;
+  return '<div class="pbar"><span class="lb">Nutrimental</span>'+
+    '<span class="chip ok" title="Productos con etiqueta nutrimental verificada">✓ '+fmt(c.verificado)+' verificados</span>'+
+    (c.completo?'<span class="chip warn" title="Con datos pero sin tu visto bueno">'+fmt(c.completo)+' sin verificar</span>':'')+
+    (c.incompleto?'<span class="chip warn">'+fmt(c.incompleto)+' incompletos</span>':'')+
+    (c.sin_etiqueta?'<span class="chip bad" title="No se halló foto de etiqueta">'+fmt(c.sin_etiqueta)+' sin etiqueta</span>':'')+
+    '<span class="chip mute">'+fmt(c.pendiente)+' sin revisar</span>'+
+    '<span class="sep">·</span>'+
+    '<button class="btn sm" id="nutExport" type="button" title="Arma el JSON con las fotos de estos productos para llevarlo a ChatGPT">Exportar imágenes JSON</button>'+
+    '<button class="btn sm" id="nutImport" type="button" title="Pega el JSON que te devolvió ChatGPT con los valores de la etiqueta">Cargar información nutrimental</button>'+
+    (pend?'<button class="btn sm pri" id="nutCopiarPub" type="button" title="Copia el JSON para el workflow «Aplicar información nutrimental»">Copiar para publicar (nutrimental) ('+fmt(pend)+')</button>':'')+
+    (c.galeria<c.total?'<span class="sm" title="Sin galería no hay fotos entre las que elegir la etiqueta: corre especs-por-id.mjs de esta categoría">⚠ '+fmt(c.total-c.galeria)+' sin galería</span>':'')+
+    '</div>'+
+    (nutMsg?'<div class="pbar"><span class="lb"></span><span class="sm">'+esc(nutMsg)+'</span></div>':'')+
+    nutPanelHTML(cat);
+}
+function nutPanelHTML(cat){
+  if(nutPanel==='export'){
+    var j=JSON.stringify(nutExportJSON(cat),null,1);
+    return '<div class="pbar" style="display:block">'+
+      '<div class="why"><b>Exportar imágenes para ChatGPT</b>Cópialo y pégalo en ChatGPT: que identifique la foto de la tabla nutrimental de cada producto y devuelva el JSON de respuesta. Luego pega esa respuesta en «Cargar información nutrimental». Las fotos son de Mercado Libre; la etiqueta se elige de entre ellas, no se sube ninguna imagen nueva.</div>'+
+      '<textarea class="inp" id="nutExpText" readonly rows="8" style="width:100%;font-family:monospace;font-size:11px">'+esc(j)+'</textarea>'+
+      '<div class="row" style="margin-top:6px"><button class="btn sm pri copy" id="nutCopyText" type="button">Copiar JSON</button>'+
+      '<button class="btn sm" id="nutCerrar" type="button">Cerrar</button></div></div>';
+  }
+  if(nutPanel==='import'){
+    return '<div class="pbar" style="display:block">'+
+      '<div class="why"><b>Cargar información nutrimental</b>Pega el JSON que devolvió ChatGPT ({"categoria","nutrimental":[…]}). Se relaciona por ID de catálogo (MLM). La etiqueta tiene que ser una de las fotos del propio producto; si no, se avisa. Nada se publica aquí: se guarda en el Centro y después se copia al workflow.</div>'+
+      '<textarea class="inp" id="nutImpText" rows="8" style="width:100%;font-family:monospace;font-size:11px" placeholder="Pega aquí el JSON de ChatGPT"></textarea>'+
+      '<div class="row" style="margin-top:6px"><button class="btn sm pri" id="nutProcesar" type="button">Procesar</button>'+
+      '<button class="btn sm" id="nutCerrar" type="button">Cerrar</button></div></div>';
+  }
+  if(nutPanel==='revisar'){
+    var rows=Object.keys(NUT).filter(function(k){return NUT[k]&&NUT[k].cat===cat}).map(function(k){return [k,NUT[k]]});
+    if(!rows.length)return '<div class="pbar" style="display:block"><div class="why">Nada cargado todavía en esta categoría. Usa «Cargar información nutrimental».</div></div>';
+    var cuerpo=rows.slice(0,80).map(function(par){
+      var k=par[0], r=par[1], n=r.nutri||{}, st=n.verificado?'verificado':(n.estado||'pendiente');
+      var tono=(NUT_ETQ[st]||['mute',st]);
+      var nvals=n.valores?Object.keys(n.valores).length:0;
+      return '<tr>'+
+        '<td><span class="nm">'+esc(r.nombre||r.id)+'</span><span class="sm"> · '+esc(r.mlId||r.id)+'</span></td>'+
+        '<td><span class="chip '+tono[0]+'">'+esc(tono[1])+'</span>'+(n._avisoImg?' <span class="chip bad" title="La imagen no está en la galería del producto: el workflow la rechaza">⚠ img</span>':'')+'</td>'+
+        '<td class="sm">'+(n.porcion?esc(n.porcion)+' · ':'')+nvals+' valor(es)'+(n.ingredientes&&n.ingredientes.length?' · '+n.ingredientes.length+' ingr.':'')+'</td>'+
+        '<td>'+(n.etiquetaImg?'<a class="btn sm" href="'+esc(n.etiquetaImg)+'" target="_blank" rel="noopener">Etiqueta ↗</a>':'<span class="sm">sin etiqueta</span>')+'</td>'+
+        '<td><button class="btn sm '+(n.verificado?'':'pri')+'" type="button" data-nutver="'+esc(k)+'">'+(n.verificado?'Quitar ✓':'Verificar')+'</button></td>'+
+        '<td><button class="btn sm" type="button" data-nutdel="'+esc(k)+'" title="Quita lo cargado de este producto (no toca la base)">✕</button></td>'+
+      '</tr>';
+    }).join('');
+    return '<div class="pbar" style="display:block">'+
+      '<div class="why"><b>Revisar y aprobar</b>«Verificar» es tu visto bueno a lo que dice la etiqueta (no certifica calidad ni eficacia). Solo lo verificado lleva el distintivo en la página. Un producto sin etiqueta no se puede verificar. Cuando estén listos, «Copiar para publicar (nutrimental)».</div>'+
+      '<table class="tbl"><thead><tr><th>Producto</th><th>Estado</th><th>Datos</th><th>Etiqueta</th><th>Aprobar</th><th></th></tr></thead><tbody>'+cuerpo+'</tbody></table>'+
+      (rows.length>80?'<div class="sm">Mostrando 80 de '+fmt(rows.length)+'.</div>':'')+
+      '<div class="row" style="margin-top:6px"><button class="btn sm" id="nutCerrar" type="button">Cerrar</button></div></div>';
+  }
+  return '';
 }
 /* «Televisiones 144, pero 129 publicados: los otros 15 donde estan?» (9-dic-2026, Alan).
    La barra daba tres cifras sueltas —en la web, pausados, eliminados— que se solapan entre si y
@@ -1290,7 +1525,7 @@ var pTab='resumen';
 function pMLBusca(p){return 'https://listado.mercadolibre.com.mx/'+encodeURIComponent(p.nombre).replace(/%20/g,'-')}
 function pResumenHTML(p){
   var pendC=ediDe(p), pendLink=!!(pendC&&Object.prototype.hasOwnProperty.call(pendC,'linkML'));
-  return (imgSrc(p)?'<img src="'+esc(imgSrc(p))+'" alt="" style="max-height:120px;align-self:flex-start;border-radius:10px;border:1px solid var(--line)">':'')+
+  return nutImgsHTML(p)+
   '<dl class="kv">'+
     '<dt>Categoría</dt><dd>'+esc(p.catTitulo)+' <span class="sm">('+esc(p.cat)+')</span></dd>'+
     '<dt>Marca</dt><dd>'+esc(p.marca||'—')+'</dd>'+
@@ -2514,6 +2749,7 @@ function pEspecsHTML(p){
     (ks.length?'<dl class="kv">'+ks.map(function(k){
       return '<dt>'+esc(k.replace(/_/g,' '))+'</dt><dd>'+esc(e[k])+'</dd>'}).join('')+'</dl>':
       '<div class="why"><b>Este producto no tiene características en la base</b>Las que se ven en la página salen de <code>especs</code> en <code>merged-admin.json</code>. Se llenan a mano en el gestor de precios o, en bicis, con <code>ml-bicis.js especs</code>, que las copia de la ficha de ML sin sobrescribir lo que ya esté escrito.</div>')+
+    nutFichaHTML(p)+
     '<dl class="kv">'+
       '<dt>Calificación</dt><dd>'+(p.estrellas?esc(p.estrellas)+(p.resenas?' · '+fmt(p.resenas)+' reseñas':''):'—')+'</dd>'+
       '<dt>Imagen</dt><dd>'+(p.imagen?'<a href="'+esc(p.imagen)+'" target="_blank" rel="noopener">abrir ↗</a>':'—')+'</dd>'+
@@ -2834,6 +3070,18 @@ el('pcount').addEventListener('click',function(e){
     return;
   }
 });
+// Ciclo nutrimental: exportar imágenes, cargar la respuesta de ChatGPT, revisar y copiar al workflow.
+el('pcount').addEventListener('click',function(e){
+  var cat=el('pcat').value, id=e.target.id;
+  var ver=e.target.closest('[data-nutver]'); if(ver){nutToggleVerif(ver.getAttribute('data-nutver'));return}
+  var del=e.target.closest('[data-nutdel]'); if(del){nutQuitar(del.getAttribute('data-nutdel'));return}
+  if(id==='nutExport'){nutPanel=(nutPanel==='export'?null:'export');nutMsg='';pintarProductos();return}
+  if(id==='nutImport'){nutPanel=(nutPanel==='import'?null:'import');nutMsg='';pintarProductos();return}
+  if(id==='nutRevisar'){nutPanel=(nutPanel==='revisar'?null:'revisar');pintarProductos();return}
+  if(id==='nutCerrar'){nutPanel=null;pintarProductos();return}
+  if(id==='nutProcesar'){var ta=el('nutImpText');nutProcesar(cat,ta?ta.value:'');return}
+  if(id==='nutCopiarPub'){nutCopiarPub(cat);return}
+});
 // Los indicadores de arriba filtran igual que los contadores de la lista.
 el('pKpis').addEventListener('click',function(e){
   var b=e.target.closest('[data-est]');if(!b)return;
@@ -2906,6 +3154,9 @@ el('pRows').addEventListener('click',function(e){
     banDetalle(pb);
     return;
   }
+  // Nutrimental: los botones Verificar/Quitar de la columna del listado.
+  var nv=e.target.closest('[data-nutver]'); if(nv){nutToggleVerif(nv.getAttribute('data-nutver'));return}
+  var nd=e.target.closest('[data-nutdel]'); if(nd){nutQuitar(nd.getAttribute('data-nutdel'));return}
   var tr=e.target.closest('tr[data-k]');if(!tr)return;
   var k=tr.getAttribute('data-k').split('|');
   var p=D.productos.filter(function(x){return x.cat===k[0]&&x.id===k[1]})[0];
@@ -4728,6 +4979,12 @@ function iniciarPlan(){
       BEDI={}; s2.docs.forEach(function(d2){var o=pCopia(d2.data());BEDI[d2.id]=o});
       if(VIEW==='productos'&&modoBandeja())pintarBandeja();
     },function(){});
+    // Lo cargado del análisis nutrimental (etiqueta + valores por porción), revisado aquí y pendiente
+    // de aplicar con el workflow. Vive en el artifact, nunca en el repo, hasta que se copia y aplica.
+    db.collection('nutrimental').onSnapshot(function(s2){
+      NUT={}; s2.docs.forEach(function(d2){var o=pCopia(d2.data());NUT[d2.id]=o});
+      if(VIEW==='productos'&&!modoBandeja())pintarProductos();
+    },function(){});
     engancha('objetivos',function(v){POBJ=v});
     // metas de la sección Analítica (KPI contra objetivo)
     db.collection('kpis').onSnapshot(function(s2){
@@ -4792,7 +5049,7 @@ function pCopia(x){try{return x?JSON.parse(JSON.stringify(x)):{}}catch(e){return
 function pMigrarLocal(db){
   var K='cmx-centro-plan-local', d;
   try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return}
-  var cols=['tareas','objetivos','kpis','semanas','bandeja','productos','especs'], pend=0, n=0;
+  var cols=['tareas','objetivos','kpis','semanas','bandeja','productos','especs','nutrimental'], pend=0, n=0;
   var fin=function(){
     if(--pend>0)return;
     if(n)toast(n+(n===1?' cosa guardada':' cosas guardadas')+' solo en este navegador se subieron a tu cuenta');

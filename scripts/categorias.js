@@ -515,7 +515,7 @@ export const CATEGORIAS = {
 
   // ── Suplementos ────────────────────────────────────────────────────────────
   proteina: {
-    titulo: 'Proteína', file: 'suplementos/proteina/index.html', varName: 'productos',
+    titulo: 'Proteína', file: 'suplementos/proteina/index.html', varName: 'productos', nutrimental: true,
     descuentos: 'suplementos/proteina/descuentos.json',
     // Lo que una guía de proteína necesita para hablar de costo real: el precio no basta, porque
     // el argumento es «cuánto cuestan 25 g de proteína» y eso sale de las porciones y de los
@@ -590,7 +590,7 @@ export const CATEGORIAS = {
      INGREDIENTS la primera corrida metió tres proteínas en la bandeja de creatina. El filtro usa
      lo que dice QUÉ ES el producto (MAIN_SUPPLEMENT, SUPPLEMENT_CLASS, TRADE_NAME, LINE). */
   omega3: {
-    titulo: 'Omega 3', file: 'suplementos/omega3/index.html', varName: 'productos',
+    titulo: 'Omega 3', file: 'suplementos/omega3/index.html', varName: 'productos', nutrimental: true,
     descuentos: 'suplementos/omega3/descuentos.json',
     descubrir: {
       terminos: [
@@ -612,7 +612,7 @@ export const CATEGORIAS = {
     },
   },
   magnesio: {
-    titulo: 'Magnesio', file: 'suplementos/magnesio/index.html', varName: 'productos',
+    titulo: 'Magnesio', file: 'suplementos/magnesio/index.html', varName: 'productos', nutrimental: true,
     descuentos: 'suplementos/magnesio/descuentos.json',
     descubrir: {
       terminos: [
@@ -643,7 +643,7 @@ export const CATEGORIAS = {
     },
   },
   creatina: {
-    titulo: 'Creatina', file: 'suplementos/creatina/index.html', varName: 'productos',
+    titulo: 'Creatina', file: 'suplementos/creatina/index.html', varName: 'productos', nutrimental: true,
     descuentos: 'suplementos/creatina/descuentos.json',
     catalogMini: {
       salida: ['suplementos', 'creatina', 'catalog-mini.json'],
@@ -696,7 +696,7 @@ export const CATEGORIAS = {
     },
   },
   complejo_b: {
-    titulo: 'Complejo B', file: 'suplementos/complejo-b/index.html', varName: 'PRODUCTOS',
+    titulo: 'Complejo B', file: 'suplementos/complejo-b/index.html', varName: 'PRODUCTOS', nutrimental: true,
     descuentos: 'suplementos/complejo-b/descuentos.json',
     descubrir: {
       terminos: [
@@ -716,7 +716,7 @@ export const CATEGORIAS = {
     },
   },
   vitamina_d: {
-    titulo: 'Vitamina D', file: 'suplementos/vitamina-d/index.html', varName: 'PRODUCTOS',
+    titulo: 'Vitamina D', file: 'suplementos/vitamina-d/index.html', varName: 'PRODUCTOS', nutrimental: true,
     descuentos: 'suplementos/vitamina-d/descuentos.json',
     descubrir: {
       terminos: [

@@ -60,3 +60,9 @@ scripts/print-proteina-sidebar.js
 # Reporte de IndexNow: se escribe DESPUES del commit del workflow, asi que nunca puede
 # entrar en el. Queda como rastro local de la ultima corrida.
 scripts/indexnow-report.json
+
+# Fotos de galeria bajadas para leer la etiqueta nutrimental con ChatGPT
+# (scripts/exportar-fotos-nutrimental.mjs). Son las imagenes de ML redescargadas a disco
+# para adjuntarlas a ChatGPT; no las necesita el sitio y, como el repo es el sitio,
+# commitearlas las publicaria en comparalo.mx. Se rehacen corriendo el script.
+scripts/fotos-nutrimental/
