@@ -23,7 +23,7 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIAS } from './categorias.js';
 import { leerArray } from './_html-precios.js';
-import { ponerFaqLd } from './_faq-ld.js';
+import { ponerFaqLd, quitarFaqLd } from './_faq-ld.js';
 import { articuloPlural } from './_articulos.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -79,6 +79,9 @@ function seoSection(clave, titulo, verif) {
     '</section>';
 }
 
+/** El texto exacto de la pregunta de FAQ (para ponerla y para quitarla cuando el candado se apaga). */
+function faqPregunta(clave, titulo) { return '¿Qué ' + titulo.toLowerCase() + ' tiene más EPA y DHA por porción?'; }
+
 /** Pregunta de FAQ con datos (concentración, que no cambia con el precio). */
 function faqDatos(clave, titulo, verif) {
   const noun = titulo.toLowerCase();
@@ -87,7 +90,7 @@ function faqDatos(clave, titulo, verif) {
   if (!top) return null;
   const val = top.v.nutri.valores || {};
   return {
-    pregunta: '¿Qué ' + noun + ' tiene más EPA y DHA por porción?',
+    pregunta: faqPregunta(clave, titulo),
     respuesta: 'Entre ' + art + ' ' + noun + ' con etiqueta nutrimental verificada, el de más EPA+DHA por porción es ' +
       top.v.nombre + ', con ' + miles(top.ed) + ' mg' +
       (num(val.epa_mg) && num(val.dha_mg) ? ' (EPA ' + miles(num(val.epa_mg)) + ' mg + DHA ' + miles(num(val.dha_mg)) + ' mg)' : '') +
@@ -122,21 +125,25 @@ for (const [clave, c] of cats) {
     verif.push({ id: p.id, nombre: p.nombre || b.nombre || String(p.id), nutri: b.nutri });
   });
 
+  // Candado de publicación (Fase 5). Apagado = la PÁGINA no muestra nada nutrimental; la base y sus
+  // datos verificados se conservan intactos. Encender/apagar es decisión de Alan, en categorias.js.
+  const publicar = !!c.nutriPublicar;
+
   let html = readFileSync(abs, 'utf8');
   const original = html;
 
-  // 1) CMX_NUTRI inline (Fase 3)
+  // 1) CMX_NUTRI inline (Fase 3): vacío si el candado está apagado
   if (html.indexOf(INI) < 0 || html.indexOf(FIN) < 0) {
     console.log('⚠ ' + clave + ': faltan los marcadores ' + INI + ' … ' + FIN + ' en ' + c.file);
     fallo = true; continue;
   }
   const reJs = new RegExp(escapeRe(INI) + '[\\s\\S]*?' + escapeRe(FIN));
-  html = html.replace(reJs, () => INI + 'var CMX_NUTRI=' + JSON.stringify(NUTRI) + ';' + FIN);
+  html = html.replace(reJs, () => INI + 'var CMX_NUTRI=' + JSON.stringify(publicar ? NUTRI : {}) + ';' + FIN);
 
-  // 2) Bloque SEO estático (Fase 4)
+  // 2) Bloque SEO estático (Fase 4): vacío si no se publica
   const reSeo = /<!-- cmx-nutri:start[\s\S]*?cmx-nutri:end -->/;
   if (reSeo.test(html)) {
-    const cuerpo = verif.length ? '\n      ' + seoSection(clave, c.titulo, verif) + '\n      ' : '\n      ';
+    const cuerpo = (publicar && verif.length) ? '\n      ' + seoSection(clave, c.titulo, verif) + '\n      ' : '\n      ';
     const nuevo = '<!-- cmx-nutri:start (lo escribe scripts/sync-nutrimental-paginas.mjs; no editar a mano) -->' +
       cuerpo + '<!-- cmx-nutri:end -->';
     html = html.replace(reSeo, () => nuevo);
@@ -144,16 +151,19 @@ for (const [clave, c] of cats) {
     console.log('  (' + clave + ': sin marcador cmx-nutri en el HTML; me salto el bloque SEO)');
   }
 
-  // 3) FAQ con datos (Fase 4)
-  if (verif.length) {
+  // 3) FAQ (Fase 4): se pone si se publica y hay datos; si no, se QUITA la que hubiera (candado apagado)
+  if (publicar && verif.length) {
     const f = faqDatos(clave, c.titulo, verif);
-    if (f) { try { html = ponerFaqLd(html, f.pregunta, f.respuesta); } catch (e) { console.log('  (' + clave + ': FAQ no aplicado: ' + e.message + ')'); } }
+    if (f) { const r = ponerFaqLd(html, f.pregunta, f.respuesta); if (r) html = r; }
+  } else {
+    const r = quitarFaqLd(html, faqPregunta(clave, c.titulo)); if (r) html = r;
   }
 
-  if (html === original) { console.log('= ' + clave + ': sin cambios (' + verif.length + ' verificados, ' + saltados + ' sin verificar)'); continue; }
+  const estado = publicar ? (verif.length + ' verificados publicados (JS + SEO + FAQ)') : ('CANDADO APAGADO — nada en la página (' + verif.length + ' verificados conservados en la base)');
+  if (html === original) { console.log('= ' + clave + ': sin cambios · ' + estado); continue; }
   huboCambio = true;
-  if (aplicar) { writeFileSync(abs, html); console.log('✓ ' + clave + ': ' + verif.length + ' verificados (JS + SEO + FAQ) · ' + saltados + ' sin verificar fuera'); }
-  else console.log('• ' + clave + ': ' + verif.length + ' verificados listos (dry-run)');
+  if (aplicar) { writeFileSync(abs, html); console.log('✓ ' + clave + ': ' + estado + ' · ' + saltados + ' sin verificar fuera'); }
+  else console.log('• ' + clave + ': ' + estado + ' (dry-run)');
 }
 
 if (!aplicar && huboCambio) console.log('\nDry-run. Vuelve a correr con --aplicar para escribir.');

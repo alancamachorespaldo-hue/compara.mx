@@ -591,6 +591,10 @@ export const CATEGORIAS = {
      lo que dice QUÉ ES el producto (MAIN_SUPPLEMENT, SUPPLEMENT_CLASS, TRADE_NAME, LINE). */
   omega3: {
     titulo: 'Omega 3', file: 'suplementos/omega3/index.html', varName: 'productos', nutrimental: true,
+    // Candado de publicación de la etiqueta nutrimental (Fase 5): la página solo muestra el bloque
+    // nutrimental si está en true. Las demás categorías de suplementos entran sin él —apagadas— hasta
+    // que Alan apruebe cada una. Apagarlo NO borra la base: solo deja de pintarse en la página.
+    nutriPublicar: true,
     descuentos: 'suplementos/omega3/descuentos.json',
     descubrir: {
       terminos: [
