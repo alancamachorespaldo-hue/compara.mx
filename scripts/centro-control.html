@@ -1179,6 +1179,25 @@ function nutResolverEtq(v,p){
   return (i>=0&&i<g.length)?g[i]:v;
 }
 function nutCatMeta(cat){ return (D&&D.categorias&&D.categorias.filter(function(c){return c.clave===cat})[0])||null; }
+/* La fila de AUDITORÍA de una categoría (Fase 5): la escribe generar-centro.js en D.nutrimental, con
+   el estado del candado de publicación (publicado) que no vive en D.categorias. */
+function nutAudit(cat){ return (D&&D.nutrimental&&D.nutrimental.filter(function(n){return n.clave===cat})[0])||null; }
+/* Panorama de todas las categorías de suplementos: cobertura + candado. Se enseña cuando no hay una
+   categoría elegida, para decidir cuál encender. El candado lo enciende Claude en categorias.js. */
+function nutAuditTabla(){
+  var rows=(D&&D.nutrimental)||[]; if(!rows.length)return '';
+  return '<div class="pbar"><span class="lb">Nutrimental</span><span class="sm">Cobertura por categoría. Elige una arriba para trabajarla. «En la web» es el candado de publicación: lo enciende Claude al aprobar la categoría.</span></div>'+
+    '<table style="width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px"><thead><tr style="text-align:left;color:var(--muted)">'+
+    '<th style="padding:4px 8px">Categoría</th><th style="padding:4px 8px;text-align:right">Verificados</th><th style="padding:4px 8px;text-align:right">Incompletos</th><th style="padding:4px 8px;text-align:right">Sin etiqueta</th><th style="padding:4px 8px;text-align:right">Sin revisar</th><th style="padding:4px 8px">En la web</th></tr></thead><tbody>'+
+    rows.map(function(n){return '<tr style="border-top:1px solid var(--line)">'+
+      '<td style="padding:4px 8px"><b>'+esc(n.titulo)+'</b></td>'+
+      '<td style="padding:4px 8px;text-align:right">'+fmt(n.verificado)+' / '+fmt(n.total)+'</td>'+
+      '<td style="padding:4px 8px;text-align:right">'+(n.incompleto?fmt(n.incompleto):'—')+'</td>'+
+      '<td style="padding:4px 8px;text-align:right">'+(n.sin_etiqueta?fmt(n.sin_etiqueta):'—')+'</td>'+
+      '<td style="padding:4px 8px;text-align:right">'+fmt(n.sinTocar)+'</td>'+
+      '<td style="padding:4px 8px">'+(n.publicado?'<span class="chip ok">● Sí</span>':'<span class="chip mute">○ No (candado)</span>')+'</td></tr>'}).join('')+
+    '</tbody></table>';
+}
 function nutEsCat(cat){ var m=nutCatMeta(cat); return !!(m&&m.nutrimental); }
 function nutProductosCat(cat){ return (D&&D.productos||[]).filter(function(p){return p.cat===cat}); }
 /* El bloque nutri que manda hoy: lo revisado en el Centro (NUT) por encima de lo que ya está en la base. */
@@ -1321,7 +1340,7 @@ function nutImgsHTML(p){
 function nutBarra(cat){
   if(!nutEsCat(cat)){
     if(!cat&&D&&D.categorias&&D.categorias.some(function(c){return c.nutrimental}))
-      return '<div class="pbar"><span class="lb">Nutrimental</span><span class="sm">Elige arriba una categoría de suplementos para exportar sus imágenes o cargar la información nutrimental.</span></div>';
+      return nutAuditTabla()||'<div class="pbar"><span class="lb">Nutrimental</span><span class="sm">Elige arriba una categoría de suplementos para exportar sus imágenes o cargar la información nutrimental.</span></div>';
     return '';
   }
   var c=nutContar(cat), pend=nutCola(cat).length, guardados=Object.keys(NUT).filter(function(k){return NUT[k]&&NUT[k].cat===cat}).length;
@@ -1331,6 +1350,9 @@ function nutBarra(cat){
     (c.incompleto?'<span class="chip warn">'+fmt(c.incompleto)+' incompletos</span>':'')+
     (c.sin_etiqueta?'<span class="chip bad" title="No se halló foto de etiqueta">'+fmt(c.sin_etiqueta)+' sin etiqueta</span>':'')+
     '<span class="chip mute">'+fmt(c.pendiente)+' sin revisar</span>'+
+    (function(){var g=nutAudit(cat);if(!g)return '';return g.publicado
+      ?'<span class="chip ok" title="La etiqueta verificada se muestra en la página pública">● Se publica en la web</span>'
+      :'<span class="chip mute" title="Candado apagado: la etiqueta NO se muestra en la página hasta aprobar la categoría. Lo enciende Claude en categorias.js (nutriPublicar).">○ No se publica (candado)</span>';})()+
     '<span class="sep">·</span>'+
     '<button class="btn sm" id="nutExport" type="button" title="Arma el JSON con las fotos de estos productos para llevarlo a ChatGPT">Exportar imágenes JSON</button>'+
     '<button class="btn sm" id="nutImport" type="button" title="Pega el JSON que te devolvió ChatGPT con los valores de la etiqueta">Cargar información nutrimental</button>'+
