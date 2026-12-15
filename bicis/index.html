@@ -1239,7 +1239,8 @@ const ELECTRICAS = [
         c: "b-color"
       }
     ],
-    precioML: 6899, vendidos: 25,
+    precioML: 6899,
+    vendidos: 25,
     batV: 48,
     plegable: false,
     mlId: "MLM61776907"
@@ -1249,7 +1250,7 @@ const ELECTRICAS = [
     nombre: "NEON EX-1R 12Ah",
     marca: "NEON",
     tipo: "urbana",
-    precio: 8499,
+    precio: 10499,
     linkML: "https://meli.la/31H3i6U",
     linkAmz: null,
     img: "https://http2.mlstatic.com/D_NQ_NP_2X_977750-MLA99483339476_112025-F.webp",
@@ -1360,7 +1361,7 @@ const ELECTRICAS = [
     nombre: "NEON EBIKE500",
     marca: "NEON",
     tipo: "urbana",
-    precio: 9893,
+    precio: 12999,
     precioML: 12999,
     vendidos: 100,
     precioAmz: 9999,
@@ -1532,7 +1533,7 @@ const ELECTRICAS = [
     nombre: "NEON EX-1R 12Ah",
     marca: "NEON",
     tipo: "urbana",
-    precio: 8244,
+    precio: 10499,
     linkML: "https://meli.la/1NWtToB",
     linkAmz: null,
     img: "https://http2.mlstatic.com/D_NQ_NP_2X_882525-MLA117209889871_092026-F.webp",
@@ -1803,7 +1804,6 @@ const ELECTRICAS = [
     ],
     mlId: "MLM26983891"
   },
-  
   {
     id: 406,
     nombre: "Bicicleta Eléctrica HONEY WHALE K6 Pro 850W 55KM/H 62KM Batería Extraíble 48V 15.6Ah 7 Velocidades Desbloqueo NFC Inteligente Blanco",
@@ -2259,7 +2259,6 @@ const ELECTRICAS = [
     luces: true,
     mlId: null
   },
-  
   {
     id: 554,
     nombre: "Bicicleta Eléctrica Isinwheel EB3S 15.6 Ah 35km/h Rodado 26 con Motor de 1000W Batería bici electrica Con APP",
@@ -2424,7 +2423,6 @@ const ELECTRICAS = [
     luces: null,
     mlId: null
   },
-  
   {
     id: 559,
     nombre: "Bicicleta Eléctrica Plegable Honey Whale S6 Pro-S con NFC, de 14\" y 35 Km/h",
@@ -2587,7 +2585,7 @@ const ELECTRICAS = [
     batV: 48,
     plegable: false,
     luces: true,
-    mlId: null,
+    mlId: null
   },
   {
     id: 579,
@@ -2628,7 +2626,7 @@ const ELECTRICAS = [
     batV: 48,
     plegable: false,
     luces: null,
-    mlId: null,
+    mlId: null
   },
   {
     id: 580,
@@ -2669,7 +2667,7 @@ const ELECTRICAS = [
     batV: 60,
     plegable: false,
     luces: null,
-    mlId: null,
+    mlId: null
   },
   {
     id: 581,
@@ -2710,7 +2708,7 @@ const ELECTRICAS = [
     batV: 48,
     plegable: false,
     luces: null,
-    mlId: null,
+    mlId: null
   },
   {
     id: 582,
@@ -2751,7 +2749,7 @@ const ELECTRICAS = [
     batV: 48,
     plegable: false,
     luces: null,
-    mlId: null,
+    mlId: null
   },
   {
     id: 583,
@@ -2792,7 +2790,7 @@ const ELECTRICAS = [
     batV: 60,
     plegable: false,
     luces: null,
-    mlId: null,
+    mlId: null
   },
   {
     id: 584,
@@ -2833,7 +2831,7 @@ const ELECTRICAS = [
     batV: 60,
     plegable: false,
     luces: null,
-    mlId: null,
+    mlId: null
   },
   {
     id: 585,
@@ -2874,7 +2872,7 @@ const ELECTRICAS = [
     batV: 48,
     plegable: false,
     luces: true,
-    mlId: null,
+    mlId: null
   },
   {
     id: 586,
@@ -2915,8 +2913,8 @@ const ELECTRICAS = [
     batV: 12,
     plegable: false,
     luces: true,
-    mlId: null,
-  },
+    mlId: null
+  }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=ELECTRICAS.length-1;_i>=0;_i--){var _p=ELECTRICAS[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)ELECTRICAS.splice(_i,1);}}catch(e){}
 
