@@ -234,6 +234,11 @@
       }).join('');
       if (!specs) specs = '<li class="is-none">Especificaciones no disponibles</li>';
       var name = esc(cfg.name(p));
+      // Hooks opcionales (los usa hoy el ciclo nutrimental de suplementos). Aditivos: una página
+      // que no define badge/extra no cambia en nada.
+      var bdg = cfg.badge ? cfg.badge(p) : null;
+      var bdgHtml = bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : '';
+      var extraHtml = cfg.extra ? (cfg.extra(p) || '') : '';
       var vopt = vmap ? vopts(p) : [];
       var chips = vopt.length > 1 ? '<div class="cl-vars" role="group" aria-label="Elige la capacidad">' + vopt.map(function (o) { var act = vmap.chip(vv) === o.label; return '<button type="button" class="cl-var' + (act ? ' is-on' : '') + '" data-var="' + esc(o.label) + '" aria-pressed="' + act + '">' + esc(o.label) + '</button>'; }).join('') + '</div>' : '';
       return '<article class="cl-card' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
@@ -242,11 +247,11 @@
         + svg(fav ? IC.check : IC.mail, 15, 2.4) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si baja') + '</span></button></div>'
         + (d ? '<span class="cl-drop">&#8722;' + d.pct + '% · Bajó ' + money(d.ahorro).replace(' MXN', '') + '</span>' : '')
         + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
-        + '<h3 class="cl-card-name">' + name + '</h3>' + social(p) + chips
+        + '<h3 class="cl-card-name">' + name + '</h3>' + bdgHtml + social(p) + chips
         + '<ul class="cl-specs">' + specs + '</ul>'
         + '<div class="cl-price"><div class="cl-price-store">' + ML_IC + '<span>Mercado<br>Libre</span></div>'
         + '<div class="cl-price-row">' + (typeof v === 'number' ? '<strong>' + money(v) + '</strong>' : '<strong>Consulta el precio</strong>') + (d ? '<s>' + money(d.antes) + '</s>' : '') + '</div>'
-        + buy(p, v, vv) + '</div>' + histBtn(p, vv) + '</article>';
+        + buy(p, v, vv) + '</div>' + histBtn(p, vv) + extraHtml + '</article>';
     }
     /* Histórico de precio: una sola línea al pie de la tarjeta. NO expande la tarjeta: abre una
        ventana superpuesta (cmx-historico.js), donde sí caben las fechas, los precios y el registro. */
@@ -448,6 +453,30 @@
     }
 
     /* ── Eventos ── */
+    /* Visor de la etiqueta nutrimental DENTRO del sitio (no abre pestaña): overlay con la foto
+       grande y botón de cerrar. Reutiliza un solo nodo; se cierra con la ✕, el fondo o Esc. */
+    function nutLightbox(url, name) {
+      if (!url) return;
+      var ov = document.getElementById('cl-nutov');
+      if (!ov) {
+        ov = document.createElement('div');
+        ov.id = 'cl-nutov'; ov.className = 'cl-nutov';
+        ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Etiqueta nutrimental');
+        ov.innerHTML = '<div class="cl-nutov-box"><button type="button" class="cl-nutov-x" aria-label="Cerrar">&#215;</button><img alt=""><div class="cl-nutov-cap"></div></div>';
+        document.body.appendChild(ov);
+        ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('.cl-nutov-x')) nutLightClose(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') nutLightClose(); });
+      }
+      var im = ov.querySelector('img');
+      im.src = url; im.alt = 'Etiqueta nutrimental' + (name ? ' de ' + name : '');
+      ov.querySelector('.cl-nutov-cap').textContent = name || '';
+      ov.classList.add('is-on');
+      try { document.body.style.overflow = 'hidden'; } catch (e) {}
+    }
+    function nutLightClose() {
+      var ov = document.getElementById('cl-nutov'); if (ov) ov.classList.remove('is-on');
+      try { document.body.style.overflow = ''; } catch (e) {}
+    }
     document.addEventListener('click', function (e) {
       var t = e.target, el;
       if (t.closest('[data-cmp-guia]')) { ga('comparativa_volver_guia', { page_section: cfg.section }); return; }
@@ -489,6 +518,8 @@
         if (A) A.pedir(ficha(), 'tarjeta').then(function (ok) { if (!ok) marca(false); });
         return;
       }
+      if ((el = t.closest('[data-nutimg]'))) { nutLightbox(el.getAttribute('data-nutimg'), el.getAttribute('data-nutname') || ''); return; }
+      if (t.closest('.cl-nutri')) return; // el <details> nutrimental se abre/cierra solo; no seleccionar la tarjeta
       if ((el = t.closest('.cl-card')) && !t.closest('a')) pick(el.getAttribute('data-id'));
     });
     var on = function (id, ev, fn) { var el = $(id); if (el) el.addEventListener(ev, fn); };
