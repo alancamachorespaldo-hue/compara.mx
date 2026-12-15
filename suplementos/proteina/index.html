@@ -234,6 +234,8 @@
 
   <div class="cl-below">
     <div class="cl-below-main">
+      <!-- cmx-nutri:start (lo escribe scripts/sync-nutrimental-paginas.mjs; no editar a mano) -->
+      <!-- cmx-nutri:end -->
       <!-- cmx-resp:start (lo escribe scripts/sync-respuestas.mjs; no editar a mano) -->
       <section class="cmx-histxt cmx-resp" aria-labelledby="cmx-resp-h">
         <h2 id="cmx-resp-h">¿Cuánto cuesta una proteína en México?</h2>
@@ -380,6 +382,7 @@
 
 <script src="/assets/js/cmx-historico.js"></script>
 <script src="/assets/js/cmx-list.js"></script>
+<script src="/assets/js/cmx-nutri.js"></script>
 <script type="application/json" id="pausas">{"6":{"amz":1},"15":{"amz":1},"104":{"amz":1},"107":{"amz":1},"119":{"amz":1},"136":{"ml":1,"amz":1},"141":{"ml":1},"145":{"ml":1},"150":{"ml":1,"amz":1},"163":{"ml":1},"169":{"ml":1,"amz":1}}</script>
 <script>
 const productos = [
@@ -3558,6 +3561,7 @@ const productos = [
   },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
+/*NUTRI:inicio*/var CMX_NUTRI={};/*NUTRI:fin*/
 
 /* ── Configuración del listado (plantilla cmx-list) ──
    Solo Mercado Libre. Todo lo derivado (costo por porción, costo por 25 g, etc.) se calcula aquí a partir
@@ -3636,6 +3640,8 @@ const productos = [
   };
 
   CmxList.init({
+    badge: function (p) { return window.cmxNutri ? window.cmxNutri.badge(p) : null; },
+    extra: function (p) { return window.cmxNutri ? window.cmxNutri.extra(p, precio) : ''; },
     items: items,
     section: 'suplementos_proteina',
     /* histórico de precio de 30 días */

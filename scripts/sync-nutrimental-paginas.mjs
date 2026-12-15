@@ -132,10 +132,11 @@ for (const [clave, c] of cats) {
   let html = readFileSync(abs, 'utf8');
   const original = html;
 
-  // 1) CMX_NUTRI inline (Fase 3): vacío si el candado está apagado
+  // 1) CMX_NUTRI inline (Fase 3): vacío si el candado está apagado. Sin marcadores, la categoría aún
+  // no está cableada (p. ej. vitamina D sigue en la plantilla vieja): se salta sin fallar.
   if (html.indexOf(INI) < 0 || html.indexOf(FIN) < 0) {
-    console.log('⚠ ' + clave + ': faltan los marcadores ' + INI + ' … ' + FIN + ' en ' + c.file);
-    fallo = true; continue;
+    console.log('· ' + clave + ': sin marcadores nutrimentales (no cableada aún), la salto');
+    continue;
   }
   const reJs = new RegExp(escapeRe(INI) + '[\\s\\S]*?' + escapeRe(FIN));
   html = html.replace(reJs, () => INI + 'var CMX_NUTRI=' + JSON.stringify(publicar ? NUTRI : {}) + ';' + FIN);

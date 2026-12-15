@@ -337,6 +337,7 @@
 
 <script src="/assets/js/cmx-historico.js"></script>
 <script src="/assets/js/cmx-list.js"></script>
+<script src="/assets/js/cmx-nutri.js"></script>
 <script type="application/json" id="pausas">{}</script>
 <script>
 const productos = [
@@ -1382,51 +1383,15 @@ const productos = [
   };
 
   /* ── Etiqueta nutrimental verificada ──
-     Los datos los escribe scripts/sync-nutrimental-paginas.mjs en CMX_NUTRI (arriba), SOLO para
-     los productos con etiqueta verificada. Aquí se arma el distintivo y el desglose de la tarjeta. */
-  var esc2 = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var NLAB = { energia_kcal: 'Energía (kcal)', energia_kj: 'Energía (kJ)', proteinas_g: 'Proteínas (g)', grasas_g: 'Grasas totales (g)', grasas_saturadas_g: 'Grasas saturadas (g)', grasas_monoinsaturadas_g: 'Grasas monoinsaturadas (g)', grasas_poliinsaturadas_g: 'Grasas poliinsaturadas (g)', grasas_trans_g: 'Grasas trans (g)', colesterol_mg: 'Colesterol (mg)', carbohidratos_g: 'Carbohidratos (g)', fibra_g: 'Fibra (g)', azucares_g: 'Azúcares (g)', sodio_mg: 'Sodio (mg)', aceite_pescado_mg: 'Aceite de pescado (mg)', aceite_salmon_mg: 'Aceite de salmón (mg)', aceite_krill_mg: 'Aceite de krill (mg)', aceite_linaza_mg: 'Aceite de linaza (mg)', aceite_oregano_mg: 'Aceite de orégano (mg)', aceite_semilla_negra_mg: 'Aceite de semilla negra (mg)', epa_mg: 'EPA (mg)', dha_mg: 'DHA (mg)', epa_dha_mg: 'EPA + DHA (mg)', otros_omega3_mg: 'Otros omega 3 (mg)', otros_acidos_grasos_mg: 'Otros ácidos grasos (mg)', omega3_mg: 'Omega 3 (mg)', omega6_mg: 'Omega 6 (mg)', omega9_mg: 'Omega 9 (mg)', ala_mg: 'ALA (mg)', fosfolipidos_mg: 'Fosfolípidos (mg)', astaxantina_mg: 'Astaxantina (mg)', coenzima_q10_mg: 'Coenzima Q10 (mg)', colina_mg: 'Colina (mg)', esteres_esteroles_vegetales_mg: 'Ésteres de esteroles vegetales (mg)', beta_sitosterol_mg: 'Beta-sitosterol (mg)', epa_krill_mg: 'EPA de krill (mg)', dha_krill_mg: 'DHA de krill (mg)', epa_pescado_mg: 'EPA de pescado (mg)', dha_pescado_mg: 'DHA de pescado (mg)' };
-  var nlabel = function (k) { return NLAB[k] || k.replace(/_/g, ' '); };
-  var nutDe = function (p) { return (typeof CMX_NUTRI !== 'undefined' && CMX_NUTRI) ? CMX_NUTRI[p.id] : null; };
-  var nutExtra = function (p) {
-    var n = nutDe(p); if (!n) return '';
-    var rows = '';
-    Object.keys(n.valores || {}).forEach(function (k) { var v = n.valores[k]; if (v === '' || v == null) return; rows += '<tr><th>' + esc2(nlabel(k)) + '</th><td>' + esc2(v) + '</td></tr>'; });
-    var serv = (n.unidades && n.porcion) ? Math.round(Number(n.unidades) / Number(n.porcion)) : null;
-    var pr = precio(p);
-    var epadha = (Number(n.valores && n.valores.epa_mg) || 0) + (Number(n.valores && n.valores.dha_mg) || 0);
-    var cps = (pr && serv) ? pr / serv : null;
-    var cpg = (cps != null && epadha > 0) ? cps / epadha * 1000 : null;
-    var eco = '';
-    if (cps != null) eco += '<li><b>Costo por porción:</b> ' + peso(cps) + '</li>';
-    if (cpg != null) eco += '<li><b>Costo por 1 g de EPA+DHA:</b> ' + peso(cpg) + '</li>';
-    var porcTxt = (n.porcion ? 'Porción: ' + esc2(n.porcion) + ' cápsula(s)' : '') + (n.unidades ? ((n.porcion ? ' · ' : '') + esc2(n.unidades) + ' por envase' + (serv ? ' (' + serv + ' porciones)' : '')) : '');
-    var vit = (n.vitaminas || []).map(function (v) { return esc2((v.nombre || '') + (v.cantidad ? ' (' + v.cantidad + ')' : '')); }).filter(Boolean).join(', ');
-    var ing = (n.ingredientes || []).map(esc2).filter(Boolean).join(', ');
-    var img = n.etiquetaImg ? '<button type="button" class="cl-nutri-img" data-nutimg="' + esc2(n.etiquetaImg) + '" data-nutname="' + esc2(p.nombre) + '"><img src="' + esc2(n.etiquetaImg) + '" alt="Etiqueta nutrimental de ' + esc2(p.nombre) + '" loading="lazy" referrerpolicy="no-referrer"><span>Ampliar etiqueta</span></button>' : '';
-    // Un botón que abre un recuadro emergente (no expande la tarjeta): el contenido viaja en un
-    // div oculto dentro de la tarjeta y cmx-list lo muestra en el overlay al hacer clic.
-    return '<button type="button" class="cl-nutri-trigger" data-nutri-open>Datos de la etiqueta nutrimental</button>' +
-      '<div class="cl-nutri-src" hidden>' +
-        '<h4 class="cl-nutri-h">Etiqueta nutrimental · ' + esc2(p.nombre) + '</h4>' +
-        '<div class="cl-nutri-bd">' + img +
-          '<div class="cl-nutri-data">' +
-            (porcTxt ? '<p class="cl-nutri-porc">' + porcTxt + '</p>' : '') +
-            (rows ? '<table class="cl-nutri-tbl"><caption>Por porción</caption><tbody>' + rows + '</tbody></table>' : '') +
-            (eco ? '<ul class="cl-nutri-eco">' + eco + '</ul>' : '') +
-            (vit ? '<p class="cl-nutri-x"><b>Vitaminas:</b> ' + vit + '</p>' : '') +
-            (ing ? '<p class="cl-nutri-x"><b>Ingredientes:</b> ' + ing + '</p>' : '') +
-            '<p class="cl-nutri-note">Tomado de la etiqueta del producto en Mercado Libre y verificado a mano. No sustituye la información del empaque ni es consejo médico.</p>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-  };
+     El distintivo y el recuadro de datos los arma assets/js/cmx-nutri.js (fuente única de todas las
+     categorías de suplementos), a partir de CMX_NUTRI (arriba) que escribe
+     scripts/sync-nutrimental-paginas.mjs solo para los verificados. */
 
   CmxList.init({
     items: items,
     section: 'suplementos_omega3',
-    badge: function (p) { return nutDe(p) ? 'Etiqueta nutrimental verificada' : null; },
-    extra: nutExtra,
+    badge: function (p) { return window.cmxNutri ? window.cmxNutri.badge(p) : null; },
+    extra: function (p) { return window.cmxNutri ? window.cmxNutri.extra(p, precio) : ''; },
     /* histórico de precio de 30 días */
     historico: 'omega3',
     favKey: 'suplementos_omega3',
