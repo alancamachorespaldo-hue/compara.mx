@@ -1404,17 +1404,22 @@ const productos = [
     var vit = (n.vitaminas || []).map(function (v) { return esc2((v.nombre || '') + (v.cantidad ? ' (' + v.cantidad + ')' : '')); }).filter(Boolean).join(', ');
     var ing = (n.ingredientes || []).map(esc2).filter(Boolean).join(', ');
     var img = n.etiquetaImg ? '<button type="button" class="cl-nutri-img" data-nutimg="' + esc2(n.etiquetaImg) + '" data-nutname="' + esc2(p.nombre) + '"><img src="' + esc2(n.etiquetaImg) + '" alt="Etiqueta nutrimental de ' + esc2(p.nombre) + '" loading="lazy" referrerpolicy="no-referrer"><span>Ampliar etiqueta</span></button>' : '';
-    return '<details class="cl-nutri"><summary><span class="cl-nutri-sum">Datos de la etiqueta nutrimental</span></summary>' +
-      '<div class="cl-nutri-bd">' + img +
-        '<div class="cl-nutri-data">' +
-          (porcTxt ? '<p class="cl-nutri-porc">' + porcTxt + '</p>' : '') +
-          (rows ? '<table class="cl-nutri-tbl"><caption>Por porción</caption><tbody>' + rows + '</tbody></table>' : '') +
-          (eco ? '<ul class="cl-nutri-eco">' + eco + '</ul>' : '') +
-          (vit ? '<p class="cl-nutri-x"><b>Vitaminas:</b> ' + vit + '</p>' : '') +
-          (ing ? '<p class="cl-nutri-x"><b>Ingredientes:</b> ' + ing + '</p>' : '') +
-          '<p class="cl-nutri-note">Tomado de la etiqueta del producto en Mercado Libre y verificado a mano. No sustituye la información del empaque ni es consejo médico.</p>' +
+    // Un botón que abre un recuadro emergente (no expande la tarjeta): el contenido viaja en un
+    // div oculto dentro de la tarjeta y cmx-list lo muestra en el overlay al hacer clic.
+    return '<button type="button" class="cl-nutri-trigger" data-nutri-open>Datos de la etiqueta nutrimental</button>' +
+      '<div class="cl-nutri-src" hidden>' +
+        '<h4 class="cl-nutri-h">Etiqueta nutrimental · ' + esc2(p.nombre) + '</h4>' +
+        '<div class="cl-nutri-bd">' + img +
+          '<div class="cl-nutri-data">' +
+            (porcTxt ? '<p class="cl-nutri-porc">' + porcTxt + '</p>' : '') +
+            (rows ? '<table class="cl-nutri-tbl"><caption>Por porción</caption><tbody>' + rows + '</tbody></table>' : '') +
+            (eco ? '<ul class="cl-nutri-eco">' + eco + '</ul>' : '') +
+            (vit ? '<p class="cl-nutri-x"><b>Vitaminas:</b> ' + vit + '</p>' : '') +
+            (ing ? '<p class="cl-nutri-x"><b>Ingredientes:</b> ' + ing + '</p>' : '') +
+            '<p class="cl-nutri-note">Tomado de la etiqueta del producto en Mercado Libre y verificado a mano. No sustituye la información del empaque ni es consejo médico.</p>' +
+          '</div>' +
         '</div>' +
-      '</div></details>';
+      '</div>';
   };
 
   CmxList.init({

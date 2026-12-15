@@ -678,12 +678,17 @@ body.cmx-hm-open { overflow: hidden; }
 /* ── Etiqueta nutrimental verificada (ciclo de suplementos) ── */
 .cl-nutri-badge { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 6px; padding: 3px 9px; font-size: 12px; font-weight: 800; color: var(--cl-green); background: var(--cl-green-soft, #E7F3EE); border-radius: 999px; }
 .cl-nutri-badge svg { flex-shrink: 0; }
-.cl-nutri { margin: 8px 0 0; border: 1px solid var(--cl-border); border-radius: 12px; overflow: hidden; background: #fff; }
-.cl-nutri > summary { cursor: pointer; list-style: none; padding: 9px 12px; font-size: 13px; font-weight: 800; color: var(--cl-green); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.cl-nutri > summary::-webkit-details-marker { display: none; }
-.cl-nutri > summary::after { content: '▾'; font-size: 12px; color: var(--cl-text2); transition: transform .15s; }
-.cl-nutri[open] > summary::after { transform: rotate(180deg); }
-.cl-nutri-bd { padding: 0 12px 12px; display: flex; gap: 12px; flex-wrap: wrap; }
+.cl-nutri-trigger { margin: 8px 0 0; width: 100%; cursor: pointer; padding: 9px 12px; font-size: 13px; font-weight: 800; color: var(--cl-green); background: #fff; border: 1px solid var(--cl-border); border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: inherit; text-align: left; }
+.cl-nutri-trigger::after { content: '＋'; font-size: 14px; color: var(--cl-text2); font-weight: 700; }
+.cl-nutri-trigger:hover { border-color: var(--cl-green); background: var(--cl-green-soft, #E7F3EE); }
+/* Recuadro emergente de los datos de la etiqueta (no expande la tarjeta) */
+.cl-nutmodal { position: fixed; inset: 0; z-index: 9998; display: none; align-items: center; justify-content: center; background: rgba(2,16,11,.82); padding: 20px; }
+.cl-nutmodal.is-on { display: flex; }
+.cl-nutmodal-box { position: relative; width: min(94vw, 460px); max-height: 88vh; overflow: auto; background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+.cl-nutmodal-x { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #F1F5F4; color: #111; font-size: 20px; line-height: 1; cursor: pointer; }
+.cl-nutmodal-x:hover { background: #E2E8E6; }
+.cl-nutri-h { margin: 0 34px 10px 0; font-size: 14px; font-weight: 800; color: var(--cl-text); line-height: 1.3; }
+.cl-nutri-bd { padding: 0; display: flex; gap: 12px; flex-wrap: wrap; }
 .cl-nutri-img { flex: 0 0 120px; display: block; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--cl-green); text-decoration: none; border: 0; background: none; padding: 0; cursor: pointer; font-family: inherit; }
 .cl-nutri-img img { width: 120px; height: 120px; object-fit: cover; border-radius: 10px; border: 1px solid var(--cl-border); display: block; margin-bottom: 4px; }
 .cl-nutri-img span { display: inline-flex; align-items: center; gap: 3px; }

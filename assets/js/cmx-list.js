@@ -475,6 +475,35 @@
     }
     function nutLightClose() {
       var ov = document.getElementById('cl-nutov'); if (ov) ov.classList.remove('is-on');
+      if (!document.getElementById('cl-nutmodal') || !document.getElementById('cl-nutmodal').classList.contains('is-on')) {
+        try { document.body.style.overflow = ''; } catch (e) {}
+      }
+    }
+    /* Recuadro emergente con los datos de la etiqueta (Fase 3, ajuste): el botón de la tarjeta lo
+       abre en vez de expandir la tarjeta hacia abajo. Recibe el HTML ya armado por la página. */
+    function nutModal(html) {
+      if (!html) return;
+      var ov = document.getElementById('cl-nutmodal');
+      if (!ov) {
+        ov = document.createElement('div');
+        ov.id = 'cl-nutmodal'; ov.className = 'cl-nutmodal';
+        ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Datos de la etiqueta nutrimental');
+        ov.innerHTML = '<div class="cl-nutmodal-box"><button type="button" class="cl-nutmodal-x" aria-label="Cerrar">&#215;</button><div class="cl-nutmodal-bd"></div></div>';
+        document.body.appendChild(ov);
+        ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('.cl-nutmodal-x')) nutModalClose(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          var lb = document.getElementById('cl-nutov');
+          if (lb && lb.classList.contains('is-on')) return; // Esc cierra primero la foto ampliada
+          nutModalClose();
+        });
+      }
+      ov.querySelector('.cl-nutmodal-bd').innerHTML = html;
+      ov.classList.add('is-on');
+      try { document.body.style.overflow = 'hidden'; } catch (e) {}
+    }
+    function nutModalClose() {
+      var ov = document.getElementById('cl-nutmodal'); if (ov) ov.classList.remove('is-on');
       try { document.body.style.overflow = ''; } catch (e) {}
     }
     document.addEventListener('click', function (e) {
@@ -519,7 +548,7 @@
         return;
       }
       if ((el = t.closest('[data-nutimg]'))) { nutLightbox(el.getAttribute('data-nutimg'), el.getAttribute('data-nutname') || ''); return; }
-      if (t.closest('.cl-nutri')) return; // el <details> nutrimental se abre/cierra solo; no seleccionar la tarjeta
+      if ((el = t.closest('[data-nutri-open]'))) { var cc = el.closest('.cl-card'), sc = cc && cc.querySelector('.cl-nutri-src'); if (sc) nutModal(sc.innerHTML); return; }
       if ((el = t.closest('.cl-card')) && !t.closest('a')) pick(el.getAttribute('data-id'));
     });
     var on = function (id, ev, fn) { var el = $(id); if (el) el.addEventListener(ev, fn); };
