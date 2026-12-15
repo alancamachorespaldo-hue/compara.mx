@@ -398,6 +398,31 @@ for (const f of fs.readdirSync(BANDEJA_DIR)) {
 const viejo = path.join(RAIZ, 'scripts', 'centro-bandeja.json');
 if (fs.existsSync(viejo)) fs.unlinkSync(viejo);
 
+// Auditoría del ciclo nutrimental (Fase 5): por categoría de suplementos, cuántos están verificados
+// (los que se publican), cuántos revisados sin poder publicar y cuántos sin tocar, más el estado del
+// CANDADO de publicación (categorias.js: nutriPublicar). Es lo que el Centro enseña para decidir
+// cuándo encender una categoría.
+const nutriResumen = [];
+for (const [clave, c] of Object.entries(CATEGORIAS)) {
+  if (!c.nutrimental) continue;
+  const arr = base[clave] || [];
+  let verificado = 0, completo = 0, incompleto = 0, sin_etiqueta = 0, pendiente = 0, sinTocar = 0;
+  for (const p of arr) {
+    const n = p.nutri;
+    if (!n) { sinTocar++; continue; }
+    if (n.verificado) verificado++;
+    const e = n.estado;
+    if (e === 'completo') completo++;
+    else if (e === 'incompleto') incompleto++;
+    else if (e === 'sin_etiqueta') sin_etiqueta++;
+    else if (e === 'pendiente') pendiente++;
+  }
+  nutriResumen.push({
+    clave, titulo: c.titulo, url: urlDe(c.file), total: arr.length,
+    publicado: !!c.nutriPublicar, verificado, completo, incompleto, sin_etiqueta, pendiente, sinTocar,
+  });
+}
+
 const salida = {
   generado: new Date().toISOString(),
   fuente: {
@@ -568,6 +593,7 @@ const salida = {
     rechazadas: (redesRep.rechazadas || []).slice(0, 100),
     ids: redesRep.ids || [],
   } : null,
+  nutrimental: nutriResumen,
   categoriasSinRegistrar: sinRegistrar,
   categorias,
   colas,
