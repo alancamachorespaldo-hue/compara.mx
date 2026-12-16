@@ -36,6 +36,9 @@ const cats = opt('categoria', 'omega3').split(',').map(s => s.trim()).filter(Boo
 const salida = path.resolve(DIR, '..', opt('salida', 'scripts/fotos-nutrimental'));
 const conc = Math.max(1, parseInt(opt('concurrencia', '6'), 10) || 6);
 const max = parseInt(opt('max', '0'), 10) || 0;
+// --pendientes: solo los que faltan (sin etiqueta verificada), que es lo que exporta el Centro en
+// «Solo los que faltan». Evita re-bajar y re-mandar a ChatGPT los que ya tienen visto bueno.
+const soloPend = args.includes('--pendientes');
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
 
@@ -78,6 +81,7 @@ for (const cat of cats) {
     continue;
   }
   let conFotos = lista.filter(p => Array.isArray(p._mlFotos) && p._mlFotos.length);
+  if (soloPend) conFotos = conFotos.filter(p => !(p.nutri && p.nutri.verificado));
   if (max) conFotos = conFotos.slice(0, max);
 
   const raizCat = path.join(salida, cat);

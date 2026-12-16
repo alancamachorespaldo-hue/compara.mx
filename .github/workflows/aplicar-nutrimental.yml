@@ -74,6 +74,21 @@ jobs:
           FORZAR: ${{ inputs.forzar && '--forzar' || '' }}
         run: node scripts/aplicar-nutrimental.mjs nutrimental.json $APLICAR $FORZAR
 
+      # Escribir la etiqueta en la PÁGINA pública: la base ya la tiene, pero la tarjeta la pinta
+      # desde `var CMX_NUTRI` (inline) y el bloque SEO/FAQ, que escribe este script. Solo toca las
+      # categorías con la compuerta abierta (nutriPublicar); en las demás no cambia nada. Sin esto
+      # lo aplicado se queda en la base y nunca sale en el sitio.
+      - name: Pintar la etiqueta en la página pública
+        if: ${{ inputs.aplicar }}
+        run: |
+          CAT=$(node -e "try{const c=JSON.parse(require('fs').readFileSync('nutrimental.json','utf8'));process.stdout.write(c.categoria||'')}catch(e){}")
+          if [ -n "$CAT" ]; then
+            echo "Sincronizando la página de: $CAT"
+            node scripts/sync-nutrimental-paginas.mjs --categoria="$CAT" --aplicar
+          else
+            echo "Sin categoría en el JSON; no se toca ninguna página."
+          fi
+
       - name: Resumir todo para el Centro de Control
         if: ${{ inputs.aplicar }}
         run: node scripts/generar-centro.js
