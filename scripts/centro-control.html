@@ -1374,7 +1374,11 @@ function nutPanelHTML(cat){
     var todosN=conGal.length;
     var sinGal=nutProductosCat(cat).filter(function(p){return p.mlId&&!(p.fotos&&p.fotos.length)}).length;
     return '<div class="pbar" style="display:block">'+
-      '<div class="why"><b>Exportar imágenes para ChatGPT</b>Cópialo y pégalo en ChatGPT: que identifique la foto de la tabla nutrimental de cada producto y devuelva el JSON de respuesta. Luego pega esa respuesta en «Cargar información nutrimental». Las fotos son de Mercado Libre; la etiqueta se elige de entre ellas, no se sube ninguna imagen nueva.</div>'+
+      '<div class="why"><b>Sacar las etiquetas con ChatGPT</b>ChatGPT no puede abrir las URLs de Mercado Libre, así que necesita las fotos en un ZIP. <b>Genera el ZIP</b> (botón de abajo), descárgalo de la corrida de GitHub y súbelo a ChatGPT: adentro trae un _LEEME con las instrucciones y un _PLANTILLA para que llene la respuesta. Esa respuesta la pegas en «Cargar información nutrimental». El JSON de aquí abajo es solo el mapa de fotos por si lo necesitas; ChatGPT no lee las URLs.</div>'+
+      '<div class="row" style="margin-bottom:6px">'+
+        '<a class="btn sm pri" id="nutZip" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/exportar-fotos-nutrimental.yml" target="_blank" rel="noopener" title="Abre el workflow que baja las fotos de esta categoría y las deja en un ZIP descargable">📦 Generar ZIP de fotos (GitHub) ↗</a>'+
+        '<span class="sm">· categoría: <b>'+esc(cat)+'</b>'+(nutExportTodos?'':' · solo los que faltan')+' (pégala en el campo «categoria» del workflow)</span>'+
+      '</div>'+
       '<div class="row" style="margin-bottom:6px">'+
         '<button class="btn sm '+(nutExportTodos?'':'pri')+'" id="nutExpPend" type="button" title="Los que aún no tienen tu visto bueno: la tanda nueva">Solo los que faltan ('+fmt(pendN)+')</button>'+
         '<button class="btn sm '+(nutExportTodos?'pri':'')+'" id="nutExpTodos" type="button" title="Incluye también los ya verificados, por si quieres volver a analizarlos">Todos con galería ('+fmt(todosN)+')</button>'+

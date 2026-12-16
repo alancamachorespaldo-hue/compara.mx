@@ -1,0 +1,78 @@
+name: Exportar fotos para etiqueta nutrimental (ZIP)
+
+# Baja a disco las fotos de galería de los suplementos de una categoría y las deja en un ZIP
+# descargable, para SUBIRLAS a ChatGPT y que lea la tabla nutrimental. Existe porque ChatGPT no
+# puede abrir las URLs de http2.mlstatic.com (ML le bloquea la descarga) y el Centro —que es un
+# artifact— tampoco puede bajarlas (su CSP bloquea toda imagen externa). Así que la descarga corre
+# aquí, igual que la búsqueda de catálogo.
+#
+# Cómo se usa: Centro → Gestor de un suplemento → panel «Exportar imágenes JSON» → botón
+# «Generar ZIP de fotos (GitHub)» → Run workflow con la categoría → al terminar, en la propia
+# corrida, sección «Artifacts», descargas «fotos-nutrimental-<categoria>» (GitHub te lo da como ZIP)
+# → lo subes a ChatGPT → te devuelve el JSON → lo pegas en «Cargar información nutrimental».
+#
+# NO toca merged-admin.json ni ninguna página ni hace commit: solo baja imágenes y las publica como
+# artifact de la corrida. Las galerías se rellenan al vuelo con especs-por-id (sin escribir en el
+# repo), para que el ZIP salga completo aunque la categoría aún no tuviera `_mlFotos` en la base.
+
+on:
+  workflow_dispatch:
+    inputs:
+      categoria:
+        description: 'Categoría de suplemento (omega3, proteina, magnesio, creatina, complejo_b, vitamina_d)'
+        required: true
+        type: string
+      pendientes:
+        description: 'Solo los que faltan (sin etiqueta ya verificada)'
+        type: boolean
+        default: true
+      max:
+        description: 'Tope de productos (0 = todos)'
+        type: string
+        default: '0'
+
+# No comparte el concurrency de los workflows de datos: no escribe en el repo, así que no choca
+# con ellos y puede correr en paralelo.
+
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm install
+
+      # Rellena las galerías (_mlFotos) de la categoría desde /products/{id}, EN EL RUNNER, sin
+      # commit: así el ZIP sale completo aunque la base no tuviera las fotos todavía. Si la API
+      # falla, se sigue con lo que ya haya en la base.
+      - name: Traer galerías de la categoría (sin escribir en el repo)
+        env:
+          CAT: ${{ inputs.categoria }}
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
+        run: node scripts/especs-por-id.mjs --categoria="$CAT" --aplicar || echo "::warning::especs-por-id no completó; uso las galerías que ya estén en la base"
+
+      - name: Bajar las fotos a un ZIP
+        env:
+          CAT: ${{ inputs.categoria }}
+          PEND: ${{ inputs.pendientes && '--pendientes' || '' }}
+          MAX: ${{ inputs.max }}
+        run: |
+          node scripts/exportar-fotos-nutrimental.mjs --categoria="$CAT" $PEND --max="$MAX" --salida=salida-fotos
+          echo "Contenido:"
+          ls -la "salida-fotos/$CAT" | head -5
+          echo "… ($(ls "salida-fotos/$CAT" | wc -l) archivos en total)"
+
+      - name: Publicar el ZIP de la corrida
+        uses: actions/upload-artifact@v4
+        with:
+          name: fotos-nutrimental-${{ inputs.categoria }}
+          path: salida-fotos/${{ inputs.categoria }}
+          if-no-files-found: error
+          retention-days: 7
