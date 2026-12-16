@@ -516,6 +516,7 @@ export const CATEGORIAS = {
   // ── Suplementos ────────────────────────────────────────────────────────────
   proteina: {
     titulo: 'Proteína', file: 'suplementos/proteina/index.html', varName: 'productos', nutrimental: true,
+    nutriPublicar: true, // compuerta de la etiqueta nutrimental abierta (ver omega3)
     descuentos: 'suplementos/proteina/descuentos.json',
     // Lo que una guía de proteína necesita para hablar de costo real: el precio no basta, porque
     // el argumento es «cuánto cuestan 25 g de proteína» y eso sale de las porciones y de los
