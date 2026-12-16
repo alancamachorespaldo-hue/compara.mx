@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-14",
+  "fecha": "2026-12-16",
   "aplicado": true,
   "paginas": [
     {
@@ -19,14 +19,14 @@
     {
       "archivo": "electrodomesticos/microondas/index.html",
       "clave": "microondas",
-      "n": 39,
+      "n": 156,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "electrodomesticos/cafeteras/index.html",
       "clave": "cafeteras",
-      "n": 168,
+      "n": 165,
       "conContraste": true,
       "faq": true
     },
@@ -40,14 +40,14 @@
     {
       "archivo": "electrodomesticos/refrigeradores/index.html",
       "clave": "refrigeradores",
-      "n": 160,
+      "n": 158,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "electrodomesticos/ollas/index.html",
       "clave": "ollas",
-      "n": 98,
+      "n": 96,
       "conContraste": true,
       "faq": true
     },
@@ -59,10 +59,17 @@
       "faq": true
     },
     {
-      "archivo": "suplementos/creatina/index.html",
-      "clave": "creatina",
-      "n": 31,
+      "archivo": "suplementos/omega3/index.html",
+      "clave": "omega3",
+      "n": 46,
       "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/magnesio/index.html",
+      "clave": "magnesio",
+      "n": 37,
+      "conContraste": true,
       "faq": true
     },
     {
@@ -75,43 +82,36 @@
     {
       "archivo": "videojuegos/consolas/index.html",
       "clave": "videojuegos_consolas",
-      "n": 63,
+      "n": 61,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "videojuegos/controles/index.html",
       "clave": "videojuegos_controles",
-      "n": 116,
+      "n": 111,
       "conContraste": false,
       "faq": true
     },
     {
       "archivo": "videojuegos/juegos/index.html",
       "clave": "videojuegos_juegos",
-      "n": 229,
+      "n": 210,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "tecnologia/bocinas/index.html",
       "clave": "tecnologia_bocinas",
-      "n": 106,
+      "n": 104,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "tecnologia/audifonos/index.html",
       "clave": "tecnologia_audifonos",
-      "n": 172,
+      "n": 169,
       "conContraste": false,
-      "faq": true
-    },
-    {
-      "archivo": "tecnologia/smartwatches/index.html",
-      "clave": "tecnologia_smartwatches",
-      "n": 131,
-      "conContraste": true,
       "faq": true
     },
     {
@@ -124,28 +124,28 @@
     {
       "archivo": "entretenimiento/streaming/index.html",
       "clave": "streaming",
-      "n": 43,
+      "n": 38,
       "conContraste": false,
       "faq": true
     },
     {
       "archivo": "entretenimiento/televisiones/index.html",
       "clave": "televisiones",
-      "n": 227,
+      "n": 222,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "bicis/index.html",
       "clave": "bicis",
-      "n": 37,
+      "n": 34,
       "conContraste": false,
       "faq": true
     },
     {
       "archivo": "bicicletas/bici-electricas/index.html",
       "clave": "bicis",
-      "n": 37,
+      "n": 34,
       "conContraste": false,
       "faq": true
     },
@@ -157,16 +157,37 @@
       "faq": false
     },
     {
+      "archivo": "bicis/index.html",
+      "clave": "bicisGravelRuta",
+      "n": 26,
+      "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "bicicletas/bici-gravel/index.html",
+      "clave": "bicisGravelRuta",
+      "n": 26,
+      "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "hogar/salas/index.html",
+      "clave": "hogar_salas",
+      "n": 55,
+      "conContraste": true,
+      "faq": true
+    },
+    {
       "archivo": "celulares/android/index.html",
       "clave": "celulares_android",
-      "n": 80,
-      "conContraste": false,
+      "n": 105,
+      "conContraste": true,
       "faq": true
     },
     {
       "archivo": "celulares/iphone/index.html",
       "clave": "celulares_iphone",
-      "n": 16,
+      "n": 14,
       "conContraste": true,
       "faq": true
     }
@@ -183,10 +204,6 @@
     {
       "clave": "bicisMontanaDed",
       "motivo": "solo 0 producto(s) vendibles"
-    },
-    {
-      "clave": "bicisGravelRuta",
-      "motivo": "solo 10 producto(s) vendibles"
     },
     {
       "clave": "bicisGravelDed",
