@@ -967,6 +967,36 @@ export const CATEGORIAS = {
       recomendadas: ['compatibilidad', 'bateria', 'gps', 'nfc', 'tieneIA'],
     },
   },
+  tecnologia_tablets: {
+    titulo: 'Tablets', file: 'tecnologia/tablets/index.html', varName: 'productos',
+    descuentos: 'tecnologia/tablets/descuentos.json',
+    descubrir: {
+      terminos: [
+        'tablet', 'tableta', 'ipad', 'galaxy tab', 'lenovo tab', 'huawei matepad',
+        'tablet android', 'tablet con teclado', 'tablet 11 pulgadas', 'xiaomi pad',
+        'tablet para niños', 'tablet con lapiz',
+      ],
+      // El ranking de /highlights necesita el id de categoría de Tablets; aún sin confirmar,
+      // así que de momento el descubrimiento va por términos (fuente=busqueda). Al confirmarlo,
+      // agregar aquí categoriasML: ['MLM…'].
+      dominios: ['MLM-TABLETS'],
+      mapa: {
+        OS_NAME: 'so',
+        DISPLAY_SIZE: 'pantalla',
+        RAM_MEMORY_MODULE_TOTAL_CAPACITY: 'ram',
+        INTERNAL_MEMORY: 'almacenamiento',
+        BATTERY_CAPACITY: 'bateria',
+        PROCESSORS: 'procesador',
+      },
+      // `pantalla` como texto ('11 "'), igual que en el resto de la base.
+      tipos: { pantalla: 'texto', ram: 'texto', almacenamiento: 'texto', bateria: 'texto', procesador: 'texto', so: 'texto' },
+      valores: {
+        so: { android: 'Android', ipados: 'iPadOS', ios: 'iPadOS', harmonyos: 'HarmonyOS', windows: 'Windows' },
+      },
+      obligatorias: ['pantalla'],
+      recomendadas: ['so', 'ram', 'almacenamiento', 'bateria', 'marca'],
+    },
+  },
   tecnologia_lentes: {
     titulo: 'Lentes inteligentes', file: 'tecnologia/lentes-inteligentes/index.html', varName: 'productos',
     descuentos: 'tecnologia/lentes-inteligentes/descuentos.json',
