@@ -987,14 +987,26 @@ export const CATEGORIAS = {
         INTERNAL_MEMORY: 'almacenamiento',
         BATTERY_CAPACITY: 'bateria',
         PROCESSORS: 'procesador',
+        COLOR: 'color',
+        MAX_SCREEN_RESOLUTION: 'resolucionPantalla',
+        WITH_FACIAL_UNLOCK: 'desbloqueoFacial',
+        TABLET_REAR_CAMERAS_RESOLUTIONS: 'camaraTrasera',
+        REAR_CAMERAS_RESOLUTION: 'camaraTrasera',
+        FRONT_CAMERAS_RESOLUTION: 'camaraFrontal',
+        ACCESSORIES_INCLUDED: 'accesorios',
       },
-      // `pantalla` como texto ('11 "'), igual que en el resto de la base.
-      tipos: { pantalla: 'texto', ram: 'texto', almacenamiento: 'texto', bateria: 'texto', procesador: 'texto', so: 'texto' },
+      // `pantalla` como texto ('11 "'), igual que en el resto de la base. Las opciones de variante
+      // (capacidad, color, tamaño) salen de los `pickers` del catálogo → `_opcCapacidad` /
+      // `_opcColor` / `_opcPantalla`, que escribe el alta/enriquecimiento, no este mapa.
+      tipos: {
+        pantalla: 'texto', ram: 'texto', almacenamiento: 'texto', bateria: 'texto', procesador: 'texto', so: 'texto',
+        color: 'texto', resolucionPantalla: 'texto', desbloqueoFacial: 'texto', camaraTrasera: 'texto', camaraFrontal: 'texto', accesorios: 'texto',
+      },
       valores: {
         so: { android: 'Android', ipados: 'iPadOS', ios: 'iPadOS', harmonyos: 'HarmonyOS', windows: 'Windows' },
       },
       obligatorias: ['pantalla'],
-      recomendadas: ['so', 'ram', 'almacenamiento', 'bateria', 'marca'],
+      recomendadas: ['so', 'ram', 'almacenamiento', 'bateria', 'marca', 'color'],
     },
   },
   tecnologia_lentes: {
