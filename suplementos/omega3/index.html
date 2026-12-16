@@ -1361,10 +1361,13 @@ const productos = [
   /* La página guarda el precio de Mercado Libre en `precio` (ml-update.js lo actualiza ahí) */
   var precio = function (p) { if (!p.linkML) return null; var v = num(p.precioML); return v != null ? v : num(p.precio); };
   var porc = function (p) { var n = num(p.porciones); return n && n > 0 ? Math.round(n) : null; };
-  /* EPA+DHA por porción: suma de EPA y DHA. La linaza trae 0/0 (su omega 3 es ALA): se oculta, no se pone "0 mg" */
-  var epa = function (p) { var v = num(p.epa); return v && v > 0 ? v : null; };
-  var dha = function (p) { var v = num(p.dha); return v && v > 0 ? v : null; };
-  var omega = function (p) { var t = (epa(p) || 0) + (dha(p) || 0); return t > 0 ? t : null; };
+  /* EPA+DHA por porción: suma de EPA y DHA. La linaza trae 0/0 (su omega 3 es ALA): se oculta, no se pone "0 mg".
+     Si el producto no trae el campo pero SÍ tiene etiqueta nutrimental verificada (p. ej. los krill), se cae
+     en la etiqueta (cmxNutri.val), para que tabla, orden, costos y comparativa usen el dato real. */
+  var nv = function (p, k) { return window.cmxNutri ? window.cmxNutri.val(p, k) : null; };
+  var epa = function (p) { var v = num(p.epa); if (v && v > 0) return v; var n = nv(p, 'epa_mg'); return n && n > 0 ? n : null; };
+  var dha = function (p) { var v = num(p.dha); if (v && v > 0) return v; var n = nv(p, 'dha_mg'); return n && n > 0 ? n : null; };
+  var omega = function (p) { var t = (epa(p) || 0) + (dha(p) || 0); if (t > 0) return t; var c = nv(p, 'epa_dha_mg'); return c && c > 0 ? c : null; };
   var costo = function (p) { var pr = precio(p), n = porc(p); return pr && n ? pr / n : null; };
   var costoG = function (p) { var c = costo(p), o = omega(p); return c != null && o ? c / o * 1000 : null; };
   var FUENTES = { salmon: 'Salmón', anchoa: 'Anchoa', krill: 'Krill', linaza: 'Linaza' };

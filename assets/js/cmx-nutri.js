@@ -94,5 +94,11 @@
       '</div>';
   }
 
-  window.cmxNutri = { de: de, badge: badge, extra: extra, nlabel: nlabel };
+  /* Un valor por porción de la etiqueta VERIFICADA, como número, o null. Para que la tabla, el orden
+     y la comparativa de cada página puedan caer en la etiqueta cuando el campo del producto está
+     vacío (p. ej. los krill traen EPA/DHA en la etiqueta pero no en `p.epa`). No inventa nada: solo
+     lee lo verificado. Uso: cmxNutri.val(p, 'epa_mg'). */
+  function val(p, clave) { var n = de(p); var v = n && n.valores ? n.valores[clave] : null; return num(v); }
+
+  window.cmxNutri = { de: de, badge: badge, extra: extra, nlabel: nlabel, val: val };
 })();
