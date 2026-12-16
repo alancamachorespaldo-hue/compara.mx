@@ -251,6 +251,22 @@ body{background:var(--bg);color:var(--tx);font-family:'Satoshi',sans-serif;font-
 .seo-block strong{color:var(--tx);font-weight:700}
 </style>
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
+<!-- Histórico de precio: la ventana y el botón (.cl-hm*, .cl-hist-b) viven en cmx-list.css,
+     todo con prefijo cl-/.list-page, así que no tocan las clases propias de esta página.
+     Sus variables --cl-* solo se definen sobre .list-page; esta página no la usa, así que se
+     repiten aquí en :root para que la ventana tenga los colores de la casa. -->
+<link rel="stylesheet" href="/assets/css/cmx-list.css">
+<style>
+:root{--cl-green:#006847;--cl-green-dark:#004D38;--cl-green-deep:#013A2B;--cl-green-action:#00843D;
+  --cl-green-soft:#EAF7EF;--cl-ml:#F0C000;--cl-ml-soft:#FFF9E6;--cl-red:#EF1B24;--cl-text:#111827;
+  --cl-text2:#64748B;--cl-border:#E5E7EB;--cl-bg:#F8F9FA;}
+.cl-hm,.cl-hm *{box-sizing:border-box}
+.card-hist{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:8px;
+  padding:8px 10px;font:600 13px 'Satoshi',system-ui,sans-serif;color:var(--cl-text);background:#fff;
+  border:1px solid var(--cl-border);border-radius:10px;cursor:pointer}
+.card-hist:hover{background:var(--cl-green-soft);border-color:#BFE3CC}
+.card-hist svg{color:var(--cl-green-action);flex:none}
+</style>
 </head>
 <body data-category="bicis_gravel">
 
@@ -753,6 +769,7 @@ function render() {
             </a>
           </div>
         </div>
+        <button type="button" class="card-hist" data-hist-id="${p.id}" onclick="window.cmxGravelHist&&cmxGravelHist(this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="12" width="3.5" height="7"/><rect x="10.2" y="7" width="3.5" height="12"/><rect x="15.4" y="14" width="3.5" height="5"/></svg> Histórico de precio · 30 días</button>
       </div>
     </article>`;
   }).join('');
@@ -882,6 +899,30 @@ render();
 </script>
 <script src="/assets/js/favorites.js" defer></script>
 <script src="/assets/js/filters-panel.js" defer></script>
+<script src="/assets/js/cmx-historico.js" defer></script>
+<script>
+/* Histórico de precio en las tarjetas de gravel. Una sola categoría, así que no hay colisión de
+   ids; aun así se pasa `cat` para resolver contra su propio archivo. La llama el onclick del
+   botón; la tarjeta ya ignora los clics en a/button, así que no hace falta stopPropagation. */
+(function () {
+  var CAT = 'bicisGravelRuta';
+  function initHist() { if (window.cmxHist) window.cmxHist.init([CAT]); }
+  if (window.cmxHist) initHist(); else window.addEventListener('load', initHist);
+  window.cmxGravelHist = function (h) {
+    if (!h || !window.cmxHist) return;
+    window.cmxHist.init([CAT]);
+    var id = h.getAttribute('data-hist-id');
+    var list = (typeof GRAVEL !== 'undefined' && GRAVEL) || [], b = null;
+    for (var i = 0; i < list.length; i++) { if (String(list[i].id) === String(id)) { b = list[i]; break; } }
+    if (!b) return;
+    window.cmxHist.abrir(id, {
+      nombre: b.nombre, nombreFull: b.nombre, img: b.img || '', chip: b.marca || '',
+      precio: (typeof b.precioML === 'number' ? b.precioML : b.precio),
+      link: b.linkML || '', section: 'bicis_gravel', origen: 'tarjeta', cat: CAT,
+    });
+  };
+})();
+</script>
 <script src="/assets/js/price-drops.js" defer></script>
 <script src="/assets/js/filters-scroll.js" defer></script>
 <script src="/assets/js/cards-enhance.js" defer></script>

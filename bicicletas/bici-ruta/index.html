@@ -262,6 +262,7 @@
 <div class="cl-toast" id="cl-toast" role="status" aria-live="polite"></div>
 <div class="cl cl-cmp-view" id="cl-cmp-view" role="dialog" aria-modal="true" aria-label="Comparativa completa"></div>
 
+<script src="/assets/js/cmx-historico.js"></script>
 <script src="/assets/js/cmx-list.js"></script>
 <script>
 const RUTA = [
@@ -442,6 +443,7 @@ const RUTA = [
   CmxList.init({
     items: RUTA,
     section: 'bicis_ruta',
+    historico: 'bicisGravelRuta',
     favKey: 'bici-ruta',
     title: 'Bicicletas de ruta',
     noun: { one: 'bicicleta', many: 'bicicletas', all: 'Ver todas las bicicletas' },

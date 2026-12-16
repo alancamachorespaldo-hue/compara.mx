@@ -60,7 +60,7 @@
       + ML_IC + '<span>Ver en Mercado Libre</span> <span aria-hidden="true">&#8599;</span></a>';
   }
 
-  var CATS = [], datos = null, pendiente = null;
+  var CATS = [], datos = null, pendiente = null, porCat = {};
 
   /**
    * Declara de qué categoría (o categorías) es esta página. No baja nada todavía.
@@ -77,7 +77,12 @@
     pendiente = Promise.all(CATS.map(function (c) {
       return fetch('/assets/data/historico/' + c + '.json', { cache: 'no-cache' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; });
+        .catch(function () { return null; })
+        // Se guarda cada archivo por su categoría, además de fundirlos: cuando una página
+        // mezcla varias categorías cuyos ids SE REPITEN (bicis: el id 414 es un producto en
+        // eléctricas y otro distinto en gravel), la fusión global devolvería la serie
+        // equivocada. Pasando ctx.cat a de()/abrir() la búsqueda es contra el archivo dueño.
+        .then(function (j) { if (j) porCat[c] = j; return j; });
     })).then(function (lista) {
       var ok = lista.filter(Boolean);
       if (!ok.length) return null;
@@ -99,7 +104,10 @@
     return pendiente;
   }
 
-  function de(id) { return (datos && datos.productos && datos.productos[String(id)]) || null; }
+  function de(id, cat) {
+    if (cat && porCat[cat] && porCat[cat].productos) return porCat[cat].productos[String(id)] || null;
+    return (datos && datos.productos && datos.productos[String(id)]) || null;
+  }
   /** ¿Se puede dibujar? Con menos de 7 registros, no. */
   function graficable(d) { return !!(d && d.p && d.p.length && d.estado !== 'nuevo' && d.estado !== 'insuficiente'); }
 
@@ -314,7 +322,10 @@
 
     cargar().then(function () {
       if (!modal) return;
-      var d = de(id), fechas = (datos && datos.fechas) || [], hay = graficable(d);
+      var cat = ctx.cat;
+      var d = de(id, cat);
+      var fechas = (cat && porCat[cat] && porCat[cat].fechas) || (datos && datos.fechas) || [];
+      var hay = graficable(d);
       modal.querySelector('.cl-hm-box').innerHTML = cuerpo(d, fechas, ctx, hay);
       var x = modal.querySelector('.cl-hm-x'); if (x) x.focus();
       /* "Avísame si baja": lo pinta /assets/js/cmx-alertas.js. Aquí solo se
@@ -405,7 +416,7 @@
      que un producto sea mejor compra. */
   function comparativa(lista) {
     if (!datos) return '';
-    var items = lista.map(function (it) { return { it: it, d: de(it.id) }; });
+    var items = lista.map(function (it) { return { it: it, d: de(it.id, it.cat) }; });
     var conDatos = items.filter(function (x) { return graficable(x.d); });
     if (!conDatos.length) return '';
 
