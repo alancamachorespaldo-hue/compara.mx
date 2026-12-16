@@ -1159,7 +1159,7 @@ function pintarProductos(){
    lo revisado vive en la colección `nutrimental` del artifact, igual que las ediciones del Gestor.
    La etiqueta sale SOLO de la galería del propio producto; si la respuesta trae otra imagen, se
    avisa (y el workflow la rechaza). */
-var NUT={}, nutPanel=null, nutMsg='';
+var NUT={}, nutPanel=null, nutMsg='', nutExportTodos=false;
 /* El id estable de una foto, igual pese al tamaño/formato — el mismo criterio que
    aplicar-nutrimental.mjs, para que lo que el Centro da por bueno no lo rechace el workflow. */
 function nutClaveImg(url){
@@ -1228,8 +1228,11 @@ function nutGuardar(rec){
   var k=rec.cat+'__'+rec.id; NUT[k]=rec;
   if(PDB)PDB.collection('nutrimental').doc(k).set(rec).then(function(){},function(){toast('No se pudo guardar '+rec.id)});
 }
-function nutExportJSON(cat){
-  var prods=nutProductosCat(cat).filter(function(p){return p.mlId});
+function nutExportJSON(cat,todos){
+  // Solo los que de verdad se pueden analizar: con ID y con galería (sin fotos no hay de dónde leer
+  // la etiqueta). Por defecto, solo LOS QUE FALTAN (no verificados): así la copia para ChatGPT es la
+  // tanda nueva y no re-manda los que ya tienen su visto bueno. `todos` incluye también los verificados.
+  var prods=nutProductosCat(cat).filter(function(p){return p.mlId&&p.fotos&&p.fotos.length&&(todos||nutEstado(p)!=='verificado')});
   return {
     categoria:cat, sitio:'comparalo.mx',
     instrucciones:'Para CADA producto, encuentra en su arreglo «fotos» la URL de la foto que es la TABLA o ETIQUETA NUTRIMENTAL (Información Nutrimental / Supplement Facts / Datos de nutrición) y lee sus valores POR PORCIÓN. Responde SOLO con un JSON {"categoria":"'+cat+'","nutrimental":[{"id","mlId","estado":"completo|incompleto|sin_etiqueta","etiquetaImg":"<una URL EXACTA copiada de fotos>","porcion","unidades","valores":{clave:valor},"vitaminas":[{"nombre","cantidad"}],"ingredientes":[...],"observaciones"}]}. etiquetaImg TIENE que ser una de las URLs de «fotos» del mismo producto, copiada tal cual (si no hay foto de etiqueta: estado "sin_etiqueta" y etiquetaImg ""). No inventes números: lo que no se lea claro, déjalo fuera y dilo en observaciones. No des consejos de consumo ni dosis.',
@@ -1364,9 +1367,20 @@ function nutBarra(cat){
 }
 function nutPanelHTML(cat){
   if(nutPanel==='export'){
-    var j=JSON.stringify(nutExportJSON(cat),null,1);
+    var ex=nutExportJSON(cat,nutExportTodos);
+    var j=JSON.stringify(ex,null,1);
+    var conGal=nutProductosCat(cat).filter(function(p){return p.mlId&&p.fotos&&p.fotos.length});
+    var pendN=conGal.filter(function(p){return nutEstado(p)!=='verificado'}).length;
+    var todosN=conGal.length;
+    var sinGal=nutProductosCat(cat).filter(function(p){return p.mlId&&!(p.fotos&&p.fotos.length)}).length;
     return '<div class="pbar" style="display:block">'+
       '<div class="why"><b>Exportar imágenes para ChatGPT</b>Cópialo y pégalo en ChatGPT: que identifique la foto de la tabla nutrimental de cada producto y devuelva el JSON de respuesta. Luego pega esa respuesta en «Cargar información nutrimental». Las fotos son de Mercado Libre; la etiqueta se elige de entre ellas, no se sube ninguna imagen nueva.</div>'+
+      '<div class="row" style="margin-bottom:6px">'+
+        '<button class="btn sm '+(nutExportTodos?'':'pri')+'" id="nutExpPend" type="button" title="Los que aún no tienen tu visto bueno: la tanda nueva">Solo los que faltan ('+fmt(pendN)+')</button>'+
+        '<button class="btn sm '+(nutExportTodos?'pri':'')+'" id="nutExpTodos" type="button" title="Incluye también los ya verificados, por si quieres volver a analizarlos">Todos con galería ('+fmt(todosN)+')</button>'+
+        '<span class="sm">· '+fmt(ex.productos.length)+' en la copia'+(sinGal?' · ⚠ '+fmt(sinGal)+' sin galería no entran (corre especs-por-id de esta categoría)':'')+'</span>'+
+      '</div>'+
+      (ex.productos.length?'':'<div class="why" style="margin-bottom:6px">No hay productos que exportar con este filtro. '+(pendN?'':'Ya están todos verificados — usa «Todos con galería» para re-analizar.')+'</div>')+
       '<textarea class="inp" id="nutExpText" readonly rows="8" style="width:100%;font-family:monospace;font-size:11px">'+esc(j)+'</textarea>'+
       '<div class="row" style="margin-top:6px"><button class="btn sm pri copy" id="nutCopyText" type="button">Copiar JSON</button>'+
       '<button class="btn sm" id="nutCerrar" type="button">Cerrar</button></div></div>';
@@ -3098,6 +3112,8 @@ el('pcount').addEventListener('click',function(e){
   var ver=e.target.closest('[data-nutver]'); if(ver){nutToggleVerif(ver.getAttribute('data-nutver'));return}
   var del=e.target.closest('[data-nutdel]'); if(del){nutQuitar(del.getAttribute('data-nutdel'));return}
   if(id==='nutExport'){nutPanel=(nutPanel==='export'?null:'export');nutMsg='';pintarProductos();return}
+  if(id==='nutExpPend'){nutExportTodos=false;pintarProductos();return}
+  if(id==='nutExpTodos'){nutExportTodos=true;pintarProductos();return}
   if(id==='nutImport'){nutPanel=(nutPanel==='import'?null:'import');nutMsg='';pintarProductos();return}
   if(id==='nutRevisar'){nutPanel=(nutPanel==='revisar'?null:'revisar');pintarProductos();return}
   if(id==='nutCerrar'){nutPanel=null;pintarProductos();return}
