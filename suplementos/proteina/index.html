@@ -6561,9 +6561,13 @@ const productos = [
     if (c && c >= 100 && g && g >= 15 && c / g <= 200) return { n: Math.round(c / g), est: true };
     return null;
   };
-  /* Proteína por porción: se oculta si supera el tamaño de la porción (dato incoherente) */
+  /* Proteína por porción: se oculta si supera el tamaño de la porción (dato incoherente).
+     Si el producto no trae el campo pero SÍ tiene etiqueta nutrimental verificada, se cae en la
+     etiqueta (cmxNutri.val), para que tabla, orden y comparativa usen el dato real. La etiqueta la
+     guarda como `proteina_g` (suplemento) o `proteinas_g` (tabla nutricional): se cubren las dos. */
+  var nv = function (p, k) { return window.cmxNutri ? window.cmxNutri.val(p, k) : null; };
   var protBad = function (p) { var v = num(p.proteinaPorPorcion), g = num(p.gramosPorPorcion); return v != null && (v <= 0 || (g != null && v > g + 0.5)); };
-  var prot = function (p) { var v = num(p.proteinaPorPorcion); return v != null && !protBad(p) ? v : null; };
+  var prot = function (p) { var v = num(p.proteinaPorPorcion); if (v != null && !protBad(p)) return v; var n = nv(p, 'proteina_g'); if (n == null) n = nv(p, 'proteinas_g'); return n && n > 0 ? n : null; };
   var conc = function (p) { var v = num(p.concentracionProteina); return v != null && v > 0 && v <= 100 && !protBad(p) ? v : null; };
   var costo = function (p) { var pr = precio(p), n = porc(p); return pr && n ? pr / n.n : null; };
   var costo25 = function (p) { var c = costo(p), v = prot(p); return c != null && v ? c / v * 25 : null; };
