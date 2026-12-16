@@ -294,96 +294,1009 @@
 <script src="/assets/js/cmx-list.js"></script>
 <script type="application/json" id="pausas">{"8":{"ml":1,"amz":1}}</script>
 <script>
-const productos = [
-  {"id":"1","nombre":"Tablet Idea Tab Plus Rosa 12,1 8gb 256gb Pluma + Teclado Rosa Arena","marca":"Lenovo","linkML":"https://meli.la/2YEPzvU","linkAmz":"","precioML":8058,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_888808-MLA108663071329_032026-F.jpg","especs":{"so":"Android","pantalla":"12.1 \"","ram":"8 GB","almacenamiento":"256 GB","bateria":"10200 mAh","procesador":"MediaTek Dimensity 6400","color":"Rosa arena","resolucionPantalla":"2560 px x 1600 px","camaraTrasera":"13 Mpx","camaraFrontal":"8 MP","accesorios":"Pluma Teclado"},"estrellas":4.9,"vendidos":500,"activo":true,"mlId":"MLM65632058","estadoML":"nuevo"},
-  {"id":"2","nombre":"Tablet Lenovo Idea Tab 11\" 4GB 128GB Lápiz Funda Gris","marca":"Lenovo","linkML":"https://meli.la/11hmeMG","linkAmz":"","precioML":5376,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_601522-MLA109317236036_042026-F.jpg","especs":{"so":"Android","pantalla":"11 \"","ram":"4 GB","almacenamiento":"128 GB","bateria":"7040 mAh","procesador":"MediaTek Dimensity 6300","color":"Luna Grey","desbloqueoFacial":"Sí","accesorios":"Funda, Lápiz"},"estrellas":4.9,"vendidos":100,"activo":true,"mlId":"MLM65629464","estadoML":"nuevo","_opcCapacidad":["128 GB","256 GB"],"_opcColor":["Luna Grey","Polar blue"]},
-  {"id":"3","nombre":"Samsung Galaxy Tab S10+ Gris 12gb Ram 256gb + Pen","marca":"Samsung","linkML":"https://meli.la/2XT66wX","linkAmz":"","precioML":13490,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_657954-MLA99504074442_112025-F.jpg","especs":{"so":"Android","pantalla":"12.4 \"","ram":"12 GB","almacenamiento":"256 GB","procesador":"MediaTek MT6989 (AI)","color":"Gris","desbloqueoFacial":"Sí","resolucionPantalla":"2800 px x 1752 px","accesorios":"Cable de datos (C a C 1.8 m) S Pen"},"estrellas":4.9,"vendidos":1000,"activo":true,"mlId":"MLM41010015","estadoML":"nuevo","_opcCapacidad":["256 GB","512 GB"],"_opcColor":["Gris","Gris claro","Gris oscuro","Moonstone Gray","Plata"]},
-  {"id":"4","nombre":"Tablet SM-X620NLBAMXO Galaxy Tab S10 FE+ 128Gb Azul Samsung","marca":"Samsung","linkML":"https://meli.la/1CE6Nuv","linkAmz":"","precioML":9469,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_885150-MLA111508628804_062026-F.jpg","especs":{"so":"Android","pantalla":"13.1 \"","ram":"8 GB","almacenamiento":"128 GB","bateria":"9800 mAh","procesador":"Exynos 1580","color":"Azul","desbloqueoFacial":"No","resolucionPantalla":"2880 px x 1800 px","camaraTrasera":"13 Mpx","camaraFrontal":"12 MP","accesorios":"S Pen"},"estrellas":4.9,"vendidos":1000,"activo":true,"mlId":"MLM61497414","estadoML":"nuevo","_opcCapacidad":["128 GB","256 GB"],"_opcColor":["Azul","Gris"]},
-  {"id":"5","nombre":"Tablet Galaxy Tab S10 Fe Color Plata 128gb 8gb 10.9 Samsung","marca":"Samsung","linkML":"https://meli.la/12X2fX7","linkAmz":"","precioML":8999,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_796073-MLA115662546309_082026-F.jpg","especs":{"so":"Android","pantalla":"10.9 \"","ram":"8 GB","almacenamiento":"128 GB","bateria":"8000 mAh","procesador":"Exynos 1580","color":"Plata","desbloqueoFacial":"Sí","resolucionPantalla":"2304 px x 1440 px","camaraTrasera":"13 Mpx","camaraFrontal":"12 Mpx","accesorios":"Lápiz S Pen, Guía rápida, Cable USB Tipo-C"},"estrellas":4.9,"vendidos":1000,"activo":true,"mlId":"MLM61497525","estadoML":"nuevo","_opcCapacidad":["128 GB","256 GB","384 GB"],"_opcColor":["Azul","Blanco","Blue","Caqui","Gray","Gris","Negro","Plata","Plateado","Silver"]},
-  {"id":"6","nombre":"Tablet SM-X520NZAAMXO Galaxy Tab S10 FE Color Gris Samsung","marca":"Samsung","linkML":"https://meli.la/2nXSSpG","linkAmz":"","precioML":6599,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_857524-MLA111871417014_062026-F.jpg","especs":{"so":"Android","pantalla":"10.9 \"","ram":"8 GB","almacenamiento":"128 GB","bateria":"7760 mAh","procesador":"Exynos 1580","color":"Gris","desbloqueoFacial":"No","resolucionPantalla":"2880 px x 1800 px","camaraTrasera":"13 Mpx","camaraFrontal":"12 Mpx","accesorios":"S Pen"},"estrellas":4.9,"vendidos":1000,"activo":true,"mlId":"MLM61497732","estadoML":"nuevo"},
-  {"id":"7","nombre":"Tablet Huawei Matepad 11.5 Papermatte 8gb+256gb+teclado Morado","marca":"Huawei","linkML":"https://meli.la/33mMTYi","linkAmz":"","precioML":7353,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_827364-MLA113216044166_072026-F.jpg","especs":{"so":"HarmonyOS","pantalla":"11.5 \"","ram":"8 GB","almacenamiento":"256 GB","bateria":"10100 mAh","color":"Morado","accesorios":"Teclado Cargador Cable Tipo-C"},"estrellas":4.9,"vendidos":1000,"activo":true,"mlId":"MLM53398308","estadoML":"nuevo","_opcColor":["Gris","Morado"]},
-  {"id":"8","nombre":"Apple iPad 11 con chip A16, WiFi de 256 GB - Distribuidor Autorizado","marca":"Apple","linkML":"https://meli.la/1jaQE3F","linkAmz":"","precioML":null,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_665655-MLA85347135866_062025-F.jpg","especs":{"so":"iPadOS","pantalla":"11 \"","almacenamiento":"256 GB","color":"Plateado"},"activo":true,"mlId":"MLM1050912377","estadoML":"nuevo","_opcCapacidad":["64 GB","128 GB","256 GB"],"_opcColor":["Amarillo","Gris claro","Plata","Plateado","Silver"],"_opcPantalla":["10.9 \"","11 \""]},
-  {"id":"9","nombre":"Apple iPad 11 A16 Wi-Fi 128 GB Color Plata (Nueva sin abrir empaque)","marca":"Apple","linkML":"https://meli.la/1HULr7M","linkAmz":"","precioML":10399,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_784646-MLA95657522420_102025-F.jpg","especs":{"so":"iPadOS","pantalla":"11 \"","almacenamiento":"128 GB","color":"Plateado"},"estrellas":4.9,"vendidos":10000,"activo":true,"mlId":"MLM50912464","estadoML":"nuevo","_opcCapacidad":["64 GB","128 GB","256 GB"],"_opcColor":["Amarillo","Gris claro","Plata","Plateado","Silver"],"_opcPantalla":["10.9 \"","11 \""]},
-  {"id":"10","nombre":"Tablet 11'' Hd Pad6spro Rom 16gb+1024gb Wifi Android15","marca":"Tablet","linkML":"https://meli.la/2w6fdag","linkAmz":"","precioML":2098,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_904630-MLA104254460674_012026-F.jpg","especs":{"so":"Android","pantalla":"11 \"","ram":"16 GB","almacenamiento":"1.024 TB","bateria":"8000 mAh","color":"Negro","desbloqueoFacial":"Sí","resolucionPantalla":"1920 px x 1200 px","camaraFrontal":"24 Mp","accesorios":"Cable USB, Cargador, Funda, Teclado"},"vendidos":50,"activo":true,"mlId":"MLM64289129","estadoML":"nuevo"},
-  {"id":"11","nombre":"Tablet Cubot Tab Kingkong S 10.1\" con 16 GB RAM y 256 GB Almacenamiento Android 15 Dual SIM Resistente al Agua Tableta Militar Negro","marca":"Cubot","linkML":"https://meli.la/2CeUgnn","linkAmz":"","precioML":4331,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_791619-MLA99904952681_112025-F.jpg","especs":{"so":"Android","pantalla":"10.1 \"","ram":"16 GB","almacenamiento":"256 GB","bateria":"15300 mAh","procesador":"SC T616 Octa core","color":"Negro","desbloqueoFacial":"No","resolucionPantalla":"800 px x 1280 px","camaraTrasera":"48 Mpx","camaraFrontal":"16 Mpx","accesorios":"Cable OTG, Cable USB, Cargador, Manual"},"estrellas":4.9,"vendidos":10000,"activo":true,"mlId":"MLM57589015","estadoML":"nuevo"},
-  {"id":"12","nombre":"Tablet Lenovo Idea Tab Pro 8GB + 256GB Teclado y pluma Verde","marca":"Lenovo","linkML":"https://meli.la/1PYcs64","linkAmz":"","precioML":12999,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_709691-MLA116365117930_092026-F.jpg","especs":{"so":"Android","pantalla":"12.7 \"","ram":"8 GB","almacenamiento":"256 GB","bateria":"10200 mAh","color":"Verde","accesorios":"Teclado, Funda"},"estrellas":4.9,"vendidos":1000,"activo":true,"mlId":"MLM48596531","estadoML":"nuevo","_opcColor":["Grey","Gris","Luna Grey","Negro","Verde"],"_opcPantalla":["12.7 \"","13 \""]},
-  {"id":"13","nombre":"Tablet Galaxy Tab S12 Ultra Sm-x940nzsamxo 256gb Plateado","marca":"Samsung","linkML":"https://meli.la/236Y3DH","linkAmz":"","precioML":21999,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_797909-MLA116379455543_082026-F.jpg","especs":{"so":"Android","pantalla":"14.6 \"","ram":"12 GB","almacenamiento":"256 GB","bateria":"11600 mAh","color":"Plateado","desbloqueoFacial":"Sí"},"estrellas":5,"vendidos":50,"activo":true,"mlId":"MLM77598428","estadoML":"nuevo","_opcColor":["Gris","Plateado"]},
-  {"id":"14","nombre":"Tablets Cubot Tab Kingkong Mini RAM 16GB ROM 128GB 8.7'' Android 15 Dual SIM Llamada Militar MIL-STD-810H Negro","marca":"Cubot","linkML":"https://meli.la/1oygAqK","linkAmz":"","precioML":3593,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_938613-MLA99949629929_112025-F.jpg","especs":{"so":"Android","pantalla":"8.68 \"","ram":"16 GB","almacenamiento":"128 GB","bateria":"10200 mAh","procesador":"SC T615 Octa core","color":"Negro","desbloqueoFacial":"No","resolucionPantalla":"800 px x 1340 px","camaraTrasera":"48 Mpx","camaraFrontal":"16 Mpx","accesorios":"Cable OTG, Cable USB, Cargador, Manual"},"estrellas":4.9,"vendidos":1000,"activo":true,"mlId":"MLM57560397","estadoML":"nuevo"},
-  {"id":"15","nombre":"Tablet BIDIAN Galaxy Pro12 Dual SIM Android 15 16gb Ram +1tb Rom,11.6\" Con Gemini AI, Oficina Movil Tableta 2 En 1 Con Teclado Y Ratón lapiz, 2560x1600 Ips Hd, 8800mah Batería,24+48mp, Teclado y Ratón","marca":"BIDIAN","linkML":"https://meli.la/1ufwkTX","linkAmz":"","precioML":3600,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_702456-MLA122271201329_112026-F.jpg","especs":{"so":"Android","pantalla":"11.6 \"","ram":"16 GB","almacenamiento":"1.024 TB","bateria":"8800 mAh","procesador":"Deca-Core","color":"Gris oscuro","desbloqueoFacial":"No","resolucionPantalla":"2560 px x 1600 px","camaraTrasera":"48 Mpx","accesorios":"Teclado, Funda"},"estrellas":4.4,"vendidos":100,"activo":true,"mlId":"MLM83637371","estadoML":"nuevo"},
-  {"id":"16","nombre":"Tablet Feonal K110 Android 15 de 10.1\" con 512 GB y 16 GB RAM para Hogar y Oficina","marca":"Feonal","linkML":"https://meli.la/2prsTfy","linkAmz":"","precioML":1934,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_778822-MLA109914372096_042026-F.jpg","especs":{"so":"Android","pantalla":"10.1 \"","ram":"16 GB","almacenamiento":"512 GB","bateria":"7000 mAh","procesador":"Octa-Core Cortex-A55","color":"Gris","desbloqueoFacial":"No","resolucionPantalla":"1920 px x 1200 px","accesorios":"Funda, Teclado, Mouse, changer"},"estrellas":4.9,"vendidos":100,"activo":true,"mlId":"MLM68564905","estadoML":"nuevo"},
-  {"id":"17","nombre":"Tablet BIDIAN Pad S12 11.6\" 16GB RAM 1024GB ROM 2SIM Android 15 Certificado GMS Batería 8800mAh para Llamadas, Kit Completo con Funda Teclado y Lápiz Óptico para Estudio y Oficina","marca":"BIDIAN","linkML":"https://meli.la/12XyiKu","linkAmz":"","precioML":3600,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_735940-MLA123021857707_122026-F.jpg","especs":{"so":"Android","pantalla":"11.6 \"","ram":"16 GB","almacenamiento":"1.024 TB","bateria":"8800 mAh","procesador":"Deca-Core","color":"Azul acero","desbloqueoFacial":"No","resolucionPantalla":"2560 px x 1600 px","camaraTrasera":"48 Mpx","accesorios":"Funda, Teclado"},"activo":true,"mlId":"MLM78374182","estadoML":"nuevo"},
-  {"id":"18","nombre":"Tablet 30GB+128GB TF (MAX2TB) Android 15 WIFI 5G Incluye teclado y ratón WiFi 5g Gemini AI OTG GPS Tablets","marca":"UJJ","linkML":"https://meli.la/31ET7Ba","linkAmz":"","precioML":1762,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_823468-MLA108346908055_032026-F.jpg","especs":{"so":"Android","pantalla":"10.1 \"","ram":"30 GB","almacenamiento":"128 GB","bateria":"8000 mAh","procesador":"Octa-Core","color":"Azul","desbloqueoFacial":"Sí","resolucionPantalla":"1280 px x 800 px","camaraTrasera":"8 Mpx","camaraFrontal":"5 Mpx","accesorios":"Cable C, Estuche, Mouse, Película protectora, Teclado, Cargador"},"estrellas":4.6,"vendidos":1000,"activo":true,"mlId":"MLM61764668","estadoML":"nuevo","_opcColor":["Azul","Azul marino","Café","Dorado","Gris","Gris oscuro","Negro","Plateado","Rojo","Silver"],"_opcPantalla":["10 \"","10.1 \""]},
-  {"id":"19","nombre":"2026 Tablet 10.1'' Android 15 con Gemini Ai 22gb Ram Y 128gb Rom Tf1tb Economicas 2.4g 5g Wifi Octa-core 2.0 Ghz Fhd Widevine L1 8000mah Bt5.0 Con Funda Mouse Teclado Camara Dual Face Id","marca":"UJJ","linkML":"https://meli.la/32sySjB","linkAmz":"","precioML":1762,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_822842-MLA105254173657_012026-F.jpg","especs":{"so":"Android","pantalla":"10.1 \"","ram":"22 GB","almacenamiento":"128 GB","bateria":"8000 mAh","procesador":"Octa-Core","color":"Negro","desbloqueoFacial":"Sí","resolucionPantalla":"1280 px x 800 px","camaraTrasera":"8 Mpx","camaraFrontal":"5 Mpx","accesorios":"Cable C, Estuche, Manual, Mouse, Película protectora, Teclado, Cargador"},"estrellas":4.6,"vendidos":5000,"activo":true,"mlId":"MLM43889874","estadoML":"nuevo","_opcColor":["Azul","Azul marino","Café","Dorado","Gris","Gris oscuro","Negro","Plateado","Rojo","Silver"],"_opcPantalla":["10 \"","10.1 \""]},
-  {"id":"20","nombre":"2026 Android 15 con Gemini Ai IPS Tableta 10.1 Hd Tablet 22gb+128gb Rom/2TB TF Wifi 2.4g/5g Octacore 2.0ghz Wifi 6 Bluetooth 5.0 Tablet Widevine L1,8000mah 5mp+8mp Con Teclado Y Mouse Funda","marca":"YESTEL","linkML":"https://meli.la/1cJL5VH","linkAmz":"","precioML":1769,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_784579-MLA123093683195_122026-F.jpg","especs":{"so":"Android","pantalla":"10.1 \"","ram":"30 GB","almacenamiento":"128 GB","bateria":"8000 mAh","color":"Plateado","desbloqueoFacial":"Sí","resolucionPantalla":"1280 px x 800 px","camaraTrasera":"5 Mpx","camaraFrontal":"5 MP","accesorios":"Teclado, Funda, Mouse"},"estrellas":4.8,"vendidos":100,"activo":true,"mlId":"MLM86053747","estadoML":"nuevo","_opcColor":["Azul","Dorado","Negro","Plateado","Violeta"]},
-  {"id":"21","nombre":"Tablet 10.1 Inch Tablet Tablet S 10.1 256gb Color Plateado 16gb De Memoria Ram","marca":"QUEKNK","linkML":"https://meli.la/2E8TYkT","linkAmz":"","precioML":1664,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_653451-MLA105407097122_012026-F.jpg","especs":{"so":"Android","pantalla":"10.1 \"","ram":"16 GB","almacenamiento":"256 GB","color":"Plateado","desbloqueoFacial":"No"},"estrellas":5,"vendidos":100,"activo":true,"mlId":"MLM65009819","estadoML":"nuevo"},
-  {"id":"22","nombre":"Tablet Cubot Tab 70 Ram 16 Gb 128 Gb 10.95'' Android 14 Gris","marca":"Cubot","linkML":"https://meli.la/1e5XBHQ","linkAmz":"","precioML":2929,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_953748-MLA84607190217_052025-F.jpg","especs":{"so":"Android","pantalla":"10.95 \"","ram":"16 GB","almacenamiento":"128 GB","bateria":"8200 mAh","procesador":"SC T616 Octa core","color":"Gris","desbloqueoFacial":"Sí","resolucionPantalla":"1280 px x 880 px","camaraTrasera":"16 Mpx, 2 Mpx","camaraFrontal":"8 Mpx","accesorios":"Alfiler, Cable USB, Cargador, Funda protectora, Manual de usuario, Ratón, Tarjeta de referencia, Teclado"},"estrellas":4.7,"vendidos":10000,"activo":true,"mlId":"MLM49689007","estadoML":"nuevo"},
-  {"id":"23","nombre":"2026 Tablet ipad Con Gemini Ai, PRO12 Android 15 11.6 Pulgadas 16GB+1024GB, 5G Wi-fi, 2.0ghz, Widevine L1, 8800mah, 10-Core Bt5.0, 2 En 1 Tablet Con Teclado,Ratón Y Funda","marca":"Hancdon","linkML":"https://meli.la/2E3TqqD","linkAmz":"","precioML":2958,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_628095-MLA121297750096_122026-F.jpg","especs":{"so":"Android","pantalla":"11.6 \"","ram":"16 GB","almacenamiento":"1.024 TB","bateria":"8800 mAh","color":"Gris"},"estrellas":3.8,"vendidos":25,"activo":true,"mlId":"MLM86100242","estadoML":"nuevo"},
-  {"id":"24","nombre":"iPad air De 11 pulgadas Wi-fi 256 gb - Blanco Estelar (m4) - Distribuidor Autorizado","marca":"Apple","linkML":"https://meli.la/1NqJDFj","linkAmz":"","precioML":20089,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_612995-MLA107969366221_032026-F.jpg","especs":{"so":"iPadOS","pantalla":"11 \"","almacenamiento":"256 GB","color":"Blanco estelar","desbloqueoFacial":"No","resolucionPantalla":"2732 px x 2048 px","camaraFrontal":"12mp","accesorios":"Cable de carga USB‑C (1 m), Adaptador de corriente USB‑C de 20 W"},"activo":true,"mlId":"MLM1066131239","estadoML":"nuevo","_opcCapacidad":["128 GB","256 GB","512 GB","1 TB"],"_opcColor":["Azul","Blanco estelar","Gris espacial","Morado"],"_opcPantalla":["11 \"","13 \""]},
-  {"id":"25","nombre":"iPad air De 11 pulgadas Wi-fi 128 gb - Gris Espacial (m4) - Distribuidor Autorizado","marca":"Apple","linkML":"https://meli.la/31uYMTj","linkAmz":"","precioML":18799,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_914901-MLA107971180727_032026-F.jpg","especs":{"so":"iPadOS","pantalla":"11 \"","almacenamiento":"128 GB","color":"Gris espacial","desbloqueoFacial":"No","resolucionPantalla":"2732 px x 2048 px","camaraFrontal":"12mp","accesorios":"Cable de carga USB‑C (1 m), Adaptador de corriente USB‑C de 20 W"},"estrellas":4.8,"vendidos":100,"activo":true,"mlId":"MLM1066131237","estadoML":"nuevo","_opcCapacidad":["128 GB","256 GB","512 GB","1 TB"],"_opcColor":["Azul","Blanco estelar","Gris espacial","Morado"],"_opcPantalla":["11 \"","13 \""]},
-  {"id":"26","nombre":"iPad air De 11 pulgadas Wi-fi 128 gb - Azul (m4)","marca":"Apple","linkML":"https://meli.la/19Hjcok","linkAmz":"","precioML":15713,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_946544-MLA107970859303_032026-F.jpg","especs":{"so":"iPadOS","pantalla":"11 \"","almacenamiento":"128 GB","color":"Azul","desbloqueoFacial":"No","resolucionPantalla":"2732 px x 2048 px","camaraFrontal":"12mp","accesorios":"Cable de carga USB‑C (1 m), Adaptador de corriente USB‑C de 20 W"},"activo":true,"mlId":"MLM66131261","estadoML":"nuevo","_opcCapacidad":["128 GB","256 GB","512 GB","1 TB"],"_opcColor":["Azul","Blanco estelar","Gris espacial","Morado"],"_opcPantalla":["11 \"","13 \""]},
-  {"id":"27","nombre":"Tablet Apple iPad Air M4 11-inch 256gb Wi-fi 7 + 5g Blue","marca":"Apple","linkML":"https://meli.la/1FX6QQv","linkAmz":"","precioML":25892,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_630926-CBT109891595947_032026-F.jpg","especs":{},"activo":true,"mlId":"MLM2072330465","estadoML":"nuevo"},
-  {"id":"28","nombre":"Apple iPad 11 A16 Wi-Fi 128 GB Color Plata (Nueva sin abrir empaque) - Distribuidor Autorizado","marca":"Apple","linkML":"https://meli.la/14smMaJ","linkAmz":"","precioML":10709,"precioAmz":null,"imagen":"https://http2.mlstatic.com/D_NQ_NP_784646-MLA95657522420_102025-F.jpg","especs":{"so":"iPadOS","pantalla":"11 \"","almacenamiento":"128 GB","color":"Plateado"},"estrellas":4.9,"vendidos":5000,"activo":true,"mlId":"MLM1050912464","estadoML":"nuevo","_opcCapacidad":["64 GB","128 GB","256 GB"],"_opcColor":["Amarillo","Gris claro","Plata","Plateado","Silver"],"_opcPantalla":["10.9 \"","11 \""]}
+const familias = [
+  {
+    modeloBase: "tablet-idea-tab-plus-rosa-12-1-8gb-2-1",
+    nombre: "Tablet Idea Tab Plus Rosa 12,1 8gb 256gb Pluma + Teclado Rosa Arena",
+    marca: "Lenovo",
+    img: "https://http2.mlstatic.com/D_NQ_NP_888808-MLA108663071329_032026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "12.1 \"",
+      ram: "8 GB",
+      almacenamiento: "256 GB",
+      bateria: "10200 mAh",
+      procesador: "MediaTek Dimensity 6400",
+      color: "Rosa arena",
+      resolucionPantalla: "2560 px x 1600 px",
+      camaraTrasera: "13 Mpx",
+      camaraFrontal: "8 MP",
+      accesorios: "Pluma Teclado"
+    },
+    variantes: [
+      {
+        id: "1",
+        etiqueta: "256 GB",
+        storage: 256,
+        color: "Rosa arena",
+        precio: 8058,
+        linkML: "https://meli.la/2YEPzvU",
+        mlId: "MLM65632058",
+        estrellas: 4.9,
+        vendidos: 500
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-lenovo-idea-tab-11-4gb-128gb-2",
+    nombre: "Tablet Lenovo Idea Tab 11\" 4GB 128GB Lápiz Funda Gris",
+    marca: "Lenovo",
+    img: "https://http2.mlstatic.com/D_NQ_NP_601522-MLA109317236036_042026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "11 \"",
+      ram: "4 GB",
+      almacenamiento: "128 GB",
+      bateria: "7040 mAh",
+      procesador: "MediaTek Dimensity 6300",
+      color: "Luna Grey",
+      desbloqueoFacial: "Sí",
+      accesorios: "Funda, Lápiz"
+    },
+    _opcCapacidad: [
+      "128 GB",
+      "256 GB"
+    ],
+    _opcColor: [
+      "Luna Grey",
+      "Polar blue"
+    ],
+    variantes: [
+      {
+        id: "2",
+        etiqueta: "128 GB",
+        storage: 128,
+        color: "Luna Grey",
+        precio: 5376,
+        linkML: "https://meli.la/11hmeMG",
+        mlId: "MLM65629464",
+        estrellas: 4.9,
+        vendidos: 100
+      }
+    ]
+  },
+  {
+    modeloBase: "samsung-galaxy-tab-s10-gris-12gb-ram-3",
+    nombre: "Samsung Galaxy Tab S10+ Gris 12gb Ram 256gb + Pen",
+    marca: "Samsung",
+    img: "https://http2.mlstatic.com/D_NQ_NP_657954-MLA99504074442_112025-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "12.4 \"",
+      ram: "12 GB",
+      almacenamiento: "256 GB",
+      procesador: "MediaTek MT6989 (AI)",
+      color: "Gris",
+      desbloqueoFacial: "Sí",
+      resolucionPantalla: "2800 px x 1752 px",
+      accesorios: "Cable de datos (C a C 1.8 m) S Pen"
+    },
+    _opcCapacidad: [
+      "256 GB",
+      "512 GB"
+    ],
+    _opcColor: [
+      "Gris",
+      "Gris claro",
+      "Gris oscuro",
+      "Moonstone Gray",
+      "Plata"
+    ],
+    variantes: [
+      {
+        id: "3",
+        etiqueta: "256 GB",
+        storage: 256,
+        color: "Gris",
+        precio: 13490,
+        linkML: "https://meli.la/2XT66wX",
+        mlId: "MLM41010015",
+        estrellas: 4.9,
+        vendidos: 1000
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-sm-x620nlbamxo-galaxy-tab-s10-4",
+    nombre: "Tablet SM-X620NLBAMXO Galaxy Tab S10 FE+ 128Gb Azul Samsung",
+    marca: "Samsung",
+    img: "https://http2.mlstatic.com/D_NQ_NP_885150-MLA111508628804_062026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "13.1 \"",
+      ram: "8 GB",
+      almacenamiento: "128 GB",
+      bateria: "9800 mAh",
+      procesador: "Exynos 1580",
+      color: "Azul",
+      desbloqueoFacial: "No",
+      resolucionPantalla: "2880 px x 1800 px",
+      camaraTrasera: "13 Mpx",
+      camaraFrontal: "12 MP",
+      accesorios: "S Pen"
+    },
+    _opcCapacidad: [
+      "128 GB",
+      "256 GB"
+    ],
+    _opcColor: [
+      "Azul",
+      "Gris"
+    ],
+    variantes: [
+      {
+        id: "4",
+        etiqueta: "128 GB",
+        storage: 128,
+        color: "Azul",
+        precio: 9469,
+        linkML: "https://meli.la/1CE6Nuv",
+        mlId: "MLM61497414",
+        estrellas: 4.9,
+        vendidos: 1000
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-galaxy-tab-s10-fe-color-plata-5",
+    nombre: "Tablet Galaxy Tab S10 Fe Color Plata 128gb 8gb 10.9 Samsung",
+    marca: "Samsung",
+    img: "https://http2.mlstatic.com/D_NQ_NP_796073-MLA115662546309_082026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "10.9 \"",
+      ram: "8 GB",
+      almacenamiento: "128 GB",
+      bateria: "8000 mAh",
+      procesador: "Exynos 1580",
+      color: "Plata",
+      desbloqueoFacial: "Sí",
+      resolucionPantalla: "2304 px x 1440 px",
+      camaraTrasera: "13 Mpx",
+      camaraFrontal: "12 Mpx",
+      accesorios: "Lápiz S Pen, Guía rápida, Cable USB Tipo-C"
+    },
+    _opcCapacidad: [
+      "128 GB",
+      "256 GB",
+      "384 GB"
+    ],
+    _opcColor: [
+      "Azul",
+      "Blanco",
+      "Blue",
+      "Caqui",
+      "Gray",
+      "Gris",
+      "Negro",
+      "Plata",
+      "Plateado",
+      "Silver"
+    ],
+    variantes: [
+      {
+        id: "5",
+        etiqueta: "128 GB",
+        storage: 128,
+        color: "Plata",
+        precio: 8999,
+        linkML: "https://meli.la/12X2fX7",
+        mlId: "MLM61497525",
+        estrellas: 4.9,
+        vendidos: 1000
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-sm-x520nzaamxo-galaxy-tab-s10-6",
+    nombre: "Tablet SM-X520NZAAMXO Galaxy Tab S10 FE Color Gris Samsung",
+    marca: "Samsung",
+    img: "https://http2.mlstatic.com/D_NQ_NP_857524-MLA111871417014_062026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "10.9 \"",
+      ram: "8 GB",
+      almacenamiento: "128 GB",
+      bateria: "7760 mAh",
+      procesador: "Exynos 1580",
+      color: "Gris",
+      desbloqueoFacial: "No",
+      resolucionPantalla: "2880 px x 1800 px",
+      camaraTrasera: "13 Mpx",
+      camaraFrontal: "12 Mpx",
+      accesorios: "S Pen"
+    },
+    variantes: [
+      {
+        id: "6",
+        etiqueta: "128 GB",
+        storage: 128,
+        color: "Gris",
+        precio: 6599,
+        linkML: "https://meli.la/2nXSSpG",
+        mlId: "MLM61497732",
+        estrellas: 4.9,
+        vendidos: 1000
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-huawei-matepad-11-5-papermatt-7",
+    nombre: "Tablet Huawei Matepad 11.5 Papermatte 8gb+256gb+teclado Morado",
+    marca: "Huawei",
+    img: "https://http2.mlstatic.com/D_NQ_NP_827364-MLA113216044166_072026-F.jpg",
+    especs: {
+      so: "HarmonyOS",
+      pantalla: "11.5 \"",
+      ram: "8 GB",
+      almacenamiento: "256 GB",
+      bateria: "10100 mAh",
+      color: "Morado",
+      accesorios: "Teclado Cargador Cable Tipo-C"
+    },
+    _opcColor: [
+      "Gris",
+      "Morado"
+    ],
+    variantes: [
+      {
+        id: "7",
+        etiqueta: "256 GB",
+        storage: 256,
+        color: "Morado",
+        precio: 7353,
+        linkML: "https://meli.la/33mMTYi",
+        mlId: "MLM53398308",
+        estrellas: 4.9,
+        vendidos: 1000
+      }
+    ]
+  },
+  {
+    modeloBase: "apple-ipad-11-con-chip-a16-wifi-de-2-8",
+    nombre: "Apple iPad 11 con chip A16, WiFi de 256 GB - Distribuidor Autorizado",
+    marca: "Apple",
+    img: "https://http2.mlstatic.com/D_NQ_NP_665655-MLA85347135866_062025-F.jpg",
+    especs: {
+      so: "iPadOS",
+      pantalla: "11 \"",
+      almacenamiento: "256 GB",
+      color: "Plateado"
+    },
+    _opcCapacidad: [
+      "64 GB",
+      "128 GB",
+      "256 GB"
+    ],
+    _opcColor: [
+      "Amarillo",
+      "Gris claro",
+      "Plata",
+      "Plateado",
+      "Silver"
+    ],
+    _opcPantalla: [
+      "10.9 \"",
+      "11 \""
+    ],
+    variantes: [
+      {
+        id: "8",
+        etiqueta: "256 GB",
+        storage: 256,
+        color: "Plateado",
+        linkML: "https://meli.la/1jaQE3F",
+        mlId: "MLM1050912377"
+      }
+    ]
+  },
+  {
+    modeloBase: "apple-ipad-11-a16-wi-fi-128-gb-color-9",
+    nombre: "Apple iPad 11 A16 Wi-Fi 128 GB Color Plata (Nueva sin abrir empaque)",
+    marca: "Apple",
+    img: "https://http2.mlstatic.com/D_NQ_NP_784646-MLA95657522420_102025-F.jpg",
+    especs: {
+      so: "iPadOS",
+      pantalla: "11 \"",
+      almacenamiento: "128 GB",
+      color: "Plateado"
+    },
+    _opcCapacidad: [
+      "64 GB",
+      "128 GB",
+      "256 GB"
+    ],
+    _opcColor: [
+      "Amarillo",
+      "Gris claro",
+      "Plata",
+      "Plateado",
+      "Silver"
+    ],
+    _opcPantalla: [
+      "10.9 \"",
+      "11 \""
+    ],
+    variantes: [
+      {
+        id: "9",
+        etiqueta: "128 GB",
+        storage: 128,
+        color: "Plateado",
+        precio: 10399,
+        linkML: "https://meli.la/1HULr7M",
+        mlId: "MLM50912464",
+        estrellas: 4.9,
+        vendidos: 10000
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-11-hd-pad6spro-rom-16gb-1024g-10",
+    nombre: "Tablet 11'' Hd Pad6spro Rom 16gb+1024gb Wifi Android15",
+    marca: "Tablet",
+    img: "https://http2.mlstatic.com/D_NQ_NP_904630-MLA104254460674_012026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "11 \"",
+      ram: "16 GB",
+      almacenamiento: "1.024 TB",
+      bateria: "8000 mAh",
+      color: "Negro",
+      desbloqueoFacial: "Sí",
+      resolucionPantalla: "1920 px x 1200 px",
+      camaraFrontal: "24 Mp",
+      accesorios: "Cable USB, Cargador, Funda, Teclado"
+    },
+    variantes: [
+      {
+        id: "10",
+        etiqueta: "1.024 TB",
+        storage: 1024,
+        color: "Negro",
+        precio: 2098,
+        linkML: "https://meli.la/2w6fdag",
+        mlId: "MLM64289129",
+        vendidos: 50
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-cubot-tab-kingkong-s-10-1-con-11",
+    nombre: "Tablet Cubot Tab Kingkong S 10.1\" con 16 GB RAM y 256 GB Almacenamiento Android 15 Dual SIM Resistente al Agua Tableta Militar Negro",
+    marca: "Cubot",
+    img: "https://http2.mlstatic.com/D_NQ_NP_791619-MLA99904952681_112025-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "10.1 \"",
+      ram: "16 GB",
+      almacenamiento: "256 GB",
+      bateria: "15300 mAh",
+      procesador: "SC T616 Octa core",
+      color: "Negro",
+      desbloqueoFacial: "No",
+      resolucionPantalla: "800 px x 1280 px",
+      camaraTrasera: "48 Mpx",
+      camaraFrontal: "16 Mpx",
+      accesorios: "Cable OTG, Cable USB, Cargador, Manual"
+    },
+    variantes: [
+      {
+        id: "11",
+        etiqueta: "256 GB",
+        storage: 256,
+        color: "Negro",
+        precio: 4331,
+        linkML: "https://meli.la/2CeUgnn",
+        mlId: "MLM57589015",
+        estrellas: 4.9,
+        vendidos: 10000
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-lenovo-idea-tab-pro-8gb-256gb-12",
+    nombre: "Tablet Lenovo Idea Tab Pro 8GB + 256GB Teclado y pluma Verde",
+    marca: "Lenovo",
+    img: "https://http2.mlstatic.com/D_NQ_NP_709691-MLA116365117930_092026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "12.7 \"",
+      ram: "8 GB",
+      almacenamiento: "256 GB",
+      bateria: "10200 mAh",
+      color: "Verde",
+      accesorios: "Teclado, Funda"
+    },
+    _opcColor: [
+      "Grey",
+      "Gris",
+      "Luna Grey",
+      "Negro",
+      "Verde"
+    ],
+    _opcPantalla: [
+      "12.7 \"",
+      "13 \""
+    ],
+    variantes: [
+      {
+        id: "12",
+        etiqueta: "256 GB",
+        storage: 256,
+        color: "Verde",
+        precio: 12999,
+        linkML: "https://meli.la/1PYcs64",
+        mlId: "MLM48596531",
+        estrellas: 4.9,
+        vendidos: 1000
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-galaxy-tab-s12-ultra-sm-x940n-13",
+    nombre: "Tablet Galaxy Tab S12 Ultra Sm-x940nzsamxo 256gb Plateado",
+    marca: "Samsung",
+    img: "https://http2.mlstatic.com/D_NQ_NP_797909-MLA116379455543_082026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "14.6 \"",
+      ram: "12 GB",
+      almacenamiento: "256 GB",
+      bateria: "11600 mAh",
+      color: "Plateado",
+      desbloqueoFacial: "Sí"
+    },
+    _opcColor: [
+      "Gris",
+      "Plateado"
+    ],
+    variantes: [
+      {
+        id: "13",
+        etiqueta: "256 GB",
+        storage: 256,
+        color: "Plateado",
+        precio: 21999,
+        linkML: "https://meli.la/236Y3DH",
+        mlId: "MLM77598428",
+        estrellas: 5,
+        vendidos: 50
+      }
+    ]
+  },
+  {
+    modeloBase: "tablets-cubot-tab-kingkong-mini-ram-14",
+    nombre: "Tablets Cubot Tab Kingkong Mini RAM 16GB ROM 128GB 8.7'' Android 15 Dual SIM Llamada Militar MIL-STD-810H Negro",
+    marca: "Cubot",
+    img: "https://http2.mlstatic.com/D_NQ_NP_938613-MLA99949629929_112025-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "8.68 \"",
+      ram: "16 GB",
+      almacenamiento: "128 GB",
+      bateria: "10200 mAh",
+      procesador: "SC T615 Octa core",
+      color: "Negro",
+      desbloqueoFacial: "No",
+      resolucionPantalla: "800 px x 1340 px",
+      camaraTrasera: "48 Mpx",
+      camaraFrontal: "16 Mpx",
+      accesorios: "Cable OTG, Cable USB, Cargador, Manual"
+    },
+    variantes: [
+      {
+        id: "14",
+        etiqueta: "128 GB",
+        storage: 128,
+        color: "Negro",
+        precio: 3593,
+        linkML: "https://meli.la/1oygAqK",
+        mlId: "MLM57560397",
+        estrellas: 4.9,
+        vendidos: 1000
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-bidian-galaxy-pro12-dual-sim-15",
+    nombre: "Tablet BIDIAN Galaxy Pro12 Dual SIM Android 15 16gb Ram +1tb Rom,11.6\" Con Gemini AI, Oficina Movil Tableta 2 En 1 Con Teclado Y Ratón lapiz, 2560x1600 Ips Hd, 8800mah Batería,24+48mp, Teclado y Ratón",
+    marca: "BIDIAN",
+    img: "https://http2.mlstatic.com/D_NQ_NP_702456-MLA122271201329_112026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "11.6 \"",
+      ram: "16 GB",
+      almacenamiento: "1.024 TB",
+      bateria: "8800 mAh",
+      procesador: "Deca-Core",
+      color: "Gris oscuro",
+      desbloqueoFacial: "No",
+      resolucionPantalla: "2560 px x 1600 px",
+      camaraTrasera: "48 Mpx",
+      accesorios: "Teclado, Funda"
+    },
+    variantes: [
+      {
+        id: "15",
+        etiqueta: "1.024 TB",
+        storage: 1024,
+        color: "Gris oscuro",
+        precio: 3600,
+        linkML: "https://meli.la/1ufwkTX",
+        mlId: "MLM83637371",
+        estrellas: 4.4,
+        vendidos: 100
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-feonal-k110-android-15-de-10-16",
+    nombre: "Tablet Feonal K110 Android 15 de 10.1\" con 512 GB y 16 GB RAM para Hogar y Oficina",
+    marca: "Feonal",
+    img: "https://http2.mlstatic.com/D_NQ_NP_778822-MLA109914372096_042026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "10.1 \"",
+      ram: "16 GB",
+      almacenamiento: "512 GB",
+      bateria: "7000 mAh",
+      procesador: "Octa-Core Cortex-A55",
+      color: "Gris",
+      desbloqueoFacial: "No",
+      resolucionPantalla: "1920 px x 1200 px",
+      accesorios: "Funda, Teclado, Mouse, changer"
+    },
+    variantes: [
+      {
+        id: "16",
+        etiqueta: "512 GB",
+        storage: 512,
+        color: "Gris",
+        precio: 1934,
+        linkML: "https://meli.la/2prsTfy",
+        mlId: "MLM68564905",
+        estrellas: 4.9,
+        vendidos: 100
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-bidian-pad-s12-11-6-16gb-ram-17",
+    nombre: "Tablet BIDIAN Pad S12 11.6\" 16GB RAM 1024GB ROM 2SIM Android 15 Certificado GMS Batería 8800mAh para Llamadas, Kit Completo con Funda Teclado y Lápiz Óptico para Estudio y Oficina",
+    marca: "BIDIAN",
+    img: "https://http2.mlstatic.com/D_NQ_NP_735940-MLA123021857707_122026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "11.6 \"",
+      ram: "16 GB",
+      almacenamiento: "1.024 TB",
+      bateria: "8800 mAh",
+      procesador: "Deca-Core",
+      color: "Azul acero",
+      desbloqueoFacial: "No",
+      resolucionPantalla: "2560 px x 1600 px",
+      camaraTrasera: "48 Mpx",
+      accesorios: "Funda, Teclado"
+    },
+    variantes: [
+      {
+        id: "17",
+        etiqueta: "1.024 TB",
+        storage: 1024,
+        color: "Azul acero",
+        precio: 3600,
+        linkML: "https://meli.la/12XyiKu",
+        mlId: "MLM78374182"
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-30gb-128gb-tf-max2tb-android-18",
+    nombre: "Tablet 30GB+128GB TF (MAX2TB) Android 15 WIFI 5G Incluye teclado y ratón WiFi 5g Gemini AI OTG GPS Tablets",
+    marca: "UJJ",
+    img: "https://http2.mlstatic.com/D_NQ_NP_823468-MLA108346908055_032026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "10.1 \"",
+      ram: "30 GB",
+      almacenamiento: "128 GB",
+      bateria: "8000 mAh",
+      procesador: "Octa-Core",
+      color: "Azul",
+      desbloqueoFacial: "Sí",
+      resolucionPantalla: "1280 px x 800 px",
+      camaraTrasera: "8 Mpx",
+      camaraFrontal: "5 Mpx",
+      accesorios: "Cable C, Estuche, Mouse, Película protectora, Teclado, Cargador"
+    },
+    _opcColor: [
+      "Azul",
+      "Azul marino",
+      "Café",
+      "Dorado",
+      "Gris",
+      "Gris oscuro",
+      "Negro",
+      "Plateado",
+      "Rojo",
+      "Silver"
+    ],
+    _opcPantalla: [
+      "10 \"",
+      "10.1 \""
+    ],
+    variantes: [
+      {
+        id: "18",
+        etiqueta: "128 GB",
+        storage: 128,
+        color: "Azul",
+        precio: 1762,
+        linkML: "https://meli.la/31ET7Ba",
+        mlId: "MLM61764668",
+        estrellas: 4.6,
+        vendidos: 1000
+      }
+    ]
+  },
+  {
+    modeloBase: "2026-tablet-10-1-android-15-con-gemi-19",
+    nombre: "2026 Tablet 10.1'' Android 15 con Gemini Ai 22gb Ram Y 128gb Rom Tf1tb Economicas 2.4g 5g Wifi Octa-core 2.0 Ghz Fhd Widevine L1 8000mah Bt5.0 Con Funda Mouse Teclado Camara Dual Face Id",
+    marca: "UJJ",
+    img: "https://http2.mlstatic.com/D_NQ_NP_822842-MLA105254173657_012026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "10.1 \"",
+      ram: "22 GB",
+      almacenamiento: "128 GB",
+      bateria: "8000 mAh",
+      procesador: "Octa-Core",
+      color: "Negro",
+      desbloqueoFacial: "Sí",
+      resolucionPantalla: "1280 px x 800 px",
+      camaraTrasera: "8 Mpx",
+      camaraFrontal: "5 Mpx",
+      accesorios: "Cable C, Estuche, Manual, Mouse, Película protectora, Teclado, Cargador"
+    },
+    _opcColor: [
+      "Azul",
+      "Azul marino",
+      "Café",
+      "Dorado",
+      "Gris",
+      "Gris oscuro",
+      "Negro",
+      "Plateado",
+      "Rojo",
+      "Silver"
+    ],
+    _opcPantalla: [
+      "10 \"",
+      "10.1 \""
+    ],
+    variantes: [
+      {
+        id: "19",
+        etiqueta: "128 GB",
+        storage: 128,
+        color: "Negro",
+        precio: 1762,
+        linkML: "https://meli.la/32sySjB",
+        mlId: "MLM43889874",
+        estrellas: 4.6,
+        vendidos: 5000
+      }
+    ]
+  },
+  {
+    modeloBase: "2026-android-15-con-gemini-ai-ips-ta-20",
+    nombre: "2026 Android 15 con Gemini Ai IPS Tableta 10.1 Hd Tablet 22gb+128gb Rom/2TB TF Wifi 2.4g/5g Octacore 2.0ghz Wifi 6 Bluetooth 5.0 Tablet Widevine L1,8000mah 5mp+8mp Con Teclado Y Mouse Funda",
+    marca: "YESTEL",
+    img: "https://http2.mlstatic.com/D_NQ_NP_784579-MLA123093683195_122026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "10.1 \"",
+      ram: "30 GB",
+      almacenamiento: "128 GB",
+      bateria: "8000 mAh",
+      color: "Plateado",
+      desbloqueoFacial: "Sí",
+      resolucionPantalla: "1280 px x 800 px",
+      camaraTrasera: "5 Mpx",
+      camaraFrontal: "5 MP",
+      accesorios: "Teclado, Funda, Mouse"
+    },
+    _opcColor: [
+      "Azul",
+      "Dorado",
+      "Negro",
+      "Plateado",
+      "Violeta"
+    ],
+    variantes: [
+      {
+        id: "20",
+        etiqueta: "128 GB",
+        storage: 128,
+        color: "Plateado",
+        precio: 1769,
+        linkML: "https://meli.la/1cJL5VH",
+        mlId: "MLM86053747",
+        estrellas: 4.8,
+        vendidos: 100
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-10-1-inch-tablet-tablet-s-10-21",
+    nombre: "Tablet 10.1 Inch Tablet Tablet S 10.1 256gb Color Plateado 16gb De Memoria Ram",
+    marca: "QUEKNK",
+    img: "https://http2.mlstatic.com/D_NQ_NP_653451-MLA105407097122_012026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "10.1 \"",
+      ram: "16 GB",
+      almacenamiento: "256 GB",
+      color: "Plateado",
+      desbloqueoFacial: "No"
+    },
+    variantes: [
+      {
+        id: "21",
+        etiqueta: "256 GB",
+        storage: 256,
+        color: "Plateado",
+        precio: 1664,
+        linkML: "https://meli.la/2E8TYkT",
+        mlId: "MLM65009819",
+        estrellas: 5,
+        vendidos: 100
+      }
+    ]
+  },
+  {
+    modeloBase: "tablet-cubot-tab-70-ram-16-gb-128-gb-22",
+    nombre: "Tablet Cubot Tab 70 Ram 16 Gb 128 Gb 10.95'' Android 14 Gris",
+    marca: "Cubot",
+    img: "https://http2.mlstatic.com/D_NQ_NP_953748-MLA84607190217_052025-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "10.95 \"",
+      ram: "16 GB",
+      almacenamiento: "128 GB",
+      bateria: "8200 mAh",
+      procesador: "SC T616 Octa core",
+      color: "Gris",
+      desbloqueoFacial: "Sí",
+      resolucionPantalla: "1280 px x 880 px",
+      camaraTrasera: "16 Mpx, 2 Mpx",
+      camaraFrontal: "8 Mpx",
+      accesorios: "Alfiler, Cable USB, Cargador, Funda protectora, Manual de usuario, Ratón, Tarjeta de referencia, Teclado"
+    },
+    variantes: [
+      {
+        id: "22",
+        etiqueta: "128 GB",
+        storage: 128,
+        color: "Gris",
+        precio: 2929,
+        linkML: "https://meli.la/1e5XBHQ",
+        mlId: "MLM49689007",
+        estrellas: 4.7,
+        vendidos: 10000
+      }
+    ]
+  },
+  {
+    modeloBase: "2026-tablet-ipad-con-gemini-ai-pro12-23",
+    nombre: "2026 Tablet ipad Con Gemini Ai, PRO12 Android 15 11.6 Pulgadas 16GB+1024GB, 5G Wi-fi, 2.0ghz, Widevine L1, 8800mah, 10-Core Bt5.0, 2 En 1 Tablet Con Teclado,Ratón Y Funda",
+    marca: "Hancdon",
+    img: "https://http2.mlstatic.com/D_NQ_NP_628095-MLA121297750096_122026-F.jpg",
+    especs: {
+      so: "Android",
+      pantalla: "11.6 \"",
+      ram: "16 GB",
+      almacenamiento: "1.024 TB",
+      bateria: "8800 mAh",
+      color: "Gris"
+    },
+    variantes: [
+      {
+        id: "23",
+        etiqueta: "1.024 TB",
+        storage: 1024,
+        color: "Gris",
+        precio: 2958,
+        linkML: "https://meli.la/2E3TqqD",
+        mlId: "MLM86100242",
+        estrellas: 3.8,
+        vendidos: 25
+      }
+    ]
+  },
+  {
+    modeloBase: "ipad-air-m4-11",
+    nombre: "Apple iPad Air M4 de 11\"",
+    marca: "Apple",
+    img: "https://http2.mlstatic.com/D_NQ_NP_612995-MLA107969366221_032026-F.jpg",
+    especs: {
+      so: "iPadOS",
+      pantalla: "11 \"",
+      desbloqueoFacial: "No",
+      resolucionPantalla: "2732 px x 2048 px",
+      camaraFrontal: "12mp",
+      accesorios: "Cable de carga USB‑C (1 m), Adaptador de corriente USB‑C de 20 W",
+      procesador: "Apple M4"
+    },
+    variantes: [
+      {
+        id: "26",
+        etiqueta: "128 GB · Azul",
+        storage: 128,
+        color: "Azul",
+        precio: 15713,
+        linkML: "https://meli.la/19Hjcok",
+        mlId: "MLM66131261"
+      },
+      {
+        id: "25",
+        etiqueta: "128 GB · Gris",
+        storage: 128,
+        color: "Gris espacial",
+        precio: 18799,
+        linkML: "https://meli.la/31uYMTj",
+        mlId: "MLM1066131237",
+        estrellas: 4.8,
+        vendidos: 100
+      },
+      {
+        id: "24",
+        etiqueta: "256 GB · Blanco",
+        storage: 256,
+        color: "Blanco estelar",
+        precio: 20089,
+        linkML: "https://meli.la/1NqJDFj",
+        mlId: "MLM1066131239"
+      },
+      {
+        id: "27",
+        etiqueta: "256 GB · 5G",
+        storage: 256,
+        color: "Azul (5G)",
+        precio: 25892,
+        linkML: "https://meli.la/1FX6QQv",
+        mlId: "MLM2072330465"
+      }
+    ]
+  },
+  {
+    modeloBase: "apple-ipad-11-a16-wi-fi-128-gb-color-28",
+    nombre: "Apple iPad 11 A16 Wi-Fi 128 GB Color Plata (Nueva sin abrir empaque) - Distribuidor Autorizado",
+    marca: "Apple",
+    img: "https://http2.mlstatic.com/D_NQ_NP_784646-MLA95657522420_102025-F.jpg",
+    especs: {
+      so: "iPadOS",
+      pantalla: "11 \"",
+      almacenamiento: "128 GB",
+      color: "Plateado"
+    },
+    _opcCapacidad: [
+      "64 GB",
+      "128 GB",
+      "256 GB"
+    ],
+    _opcColor: [
+      "Amarillo",
+      "Gris claro",
+      "Plata",
+      "Plateado",
+      "Silver"
+    ],
+    _opcPantalla: [
+      "10.9 \"",
+      "11 \""
+    ],
+    variantes: [
+      {
+        id: "28",
+        etiqueta: "128 GB",
+        storage: 128,
+        color: "Plateado",
+        precio: 10709,
+        linkML: "https://meli.la/14smMaJ",
+        mlId: "MLM1050912464",
+        estrellas: 4.9,
+        vendidos: 5000
+      }
+    ]
+  }
 ];
-/*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
+/*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _fi=familias.length-1;_fi>=0;_fi--){var _f=familias[_fi];for(var _vi=(_f.variantes||[]).length-1;_vi>=0;_vi--){var _v=_f.variantes[_vi];var _z=_PZ[_v.id];if(!_z)continue;if(_z.ml){_v.linkML=null;_v.precio=null;_v.precioML=null;_v.pausaML=true;}if(_z.amz){_v.linkAmz=null;_v.precioAmz=null;_v.pausaAmz=true;}}_f.variantes=(_f.variantes||[]).filter(function(vv){return vv.linkML||vv.linkAmz;});if(!_f.variantes.length)familias.splice(_fi,1);}}catch(e){}
 
-/* ── Configuración del listado (plantilla cmx-list) ── */
+familias.forEach(function(f){f.variantes.forEach(function(v){v.precioML=v.precio;});});
+window.productos = familias.flatMap(function(f){return f.variantes.map(function(v){return {id:v.id,nombre:f.nombre,precioML:v.precioML};});});
+
+/* ── Configuración del listado (plantilla cmx-list) ──
+   Una tarjeta por familia (modelo); en el iPad Air los chips eligen la variante (capacidad·color):
+   cambian precio, enlace y botón. Las demás tablets son familias de una sola variante.
+   Filtros y orden usan la variante más barata con enlace. */
 (function () {
   var e = function (p) { return p.especs || {}; };
   var num = function (s) { var m = /([\d.,]+)/.exec(String(s == null ? '' : s)); return m ? parseFloat(m[1].replace(/,/g, '')) : null; };
-  var pulgadas = function (p) { var m = /([\d.]+)/.exec(String(e(p).pantalla || '')); return m ? parseFloat(m[1]) : null; };
-  var gb = function (s) { if (!s) return null; var m = /([\d.,]+)\s*(TB|GB)/i.exec(String(s)); if (!m) return null; var n = parseFloat(m[1].replace(/,/g, '.')); return /tb/i.test(m[2]) ? Math.round(n * 1024) : n; };
+  var num2 = function (n) { return Number(n).toLocaleString('es-MX'); };
+  var usable = function (v) { return !!v.linkML && typeof v.precio === 'number'; };
+  var cheapest = function (p) { var b = null; p.variantes.forEach(function (v) { if (usable(v) && (b == null || v.precio < b.precio)) b = v; }); return b; };
+  var pick = function (p, v) { return v || cheapest(p); };
+  var gbTxt = function (n) { return n >= 1024 ? (n / 1024) + ' TB' : n + ' GB'; };
+  var pulgNum = function (p) { var m = /([\d.]+)/.exec(String(e(p).pantalla || '')); return m ? parseFloat(m[1]) : null; };
   var ramNum = function (p) { var m = /([\d.]+)/.exec(String(e(p).ram || '')); return m ? parseFloat(m[1]) : null; };
-  /* Las tablets económicas inflan la RAM sumando "RAM virtual" al disco (22, 30 GB): por encima de 16 GB no es creíble, se deja Sin dato. */
+  /* RAM inflada ("RAM virtual") por encima de 16 GB no es creíble: se deja Sin dato. */
   var ramOk = function (p) { var n = ramNum(p); return (n != null && n <= 16) ? n : null; };
   var sistema = function (p) { return e(p).so || null; };
   var pantalla = function (p) { var v = e(p).pantalla; return v ? String(v).replace(/\s*"/, '″') : null; };
-  var almTxt = function (p) { var v = e(p).almacenamiento; if (!v) return null; return String(v).replace(/^1\.024\s*TB$/i, '1 TB'); };
+  var resol = function (p) { var v = e(p).resolucionPantalla; return v ? String(v).replace(/px/gi, '').replace(/\s+/g, ' ').trim().replace(/\s*x\s*/i, ' × ') : null; };
+  var resPx = function (p) { var v = e(p).resolucionPantalla; if (!v) return null; var m = /(\d+)\s*px\s*x\s*(\d+)/i.exec(v); return m ? (+m[1]) * (+m[2]) : null; };
   var ramTxt = function (p) { var n = ramOk(p); return n != null ? (n + ' GB') : null; };
   var bateria = function (p) { return e(p).bateria || null; };
   var proc = function (p) { return e(p).procesador || null; };
-  var color = function (p) { return e(p).color || null; };
   var accesorios = function (p) { return e(p).accesorios || null; };
   var facial = function (p) { return e(p).desbloqueoFacial || null; };
   var facialScore = function (p) { var v = e(p).desbloqueoFacial; return v === 'Sí' ? 1 : (v === 'No' ? 0 : null); };
-  var resol = function (p) { var v = e(p).resolucionPantalla; return v ? String(v).replace(/px/gi, '').replace(/\s+/g, ' ').trim().replace(/\s*x\s*/i, ' × ') : null; };
-  var resPx = function (p) { var v = e(p).resolucionPantalla; if (!v) return null; var m = /(\d+)\s*px\s*x\s*(\d+)/i.exec(v); return m ? (+m[1]) * (+m[2]) : null; };
   var camTras = function (p) { return e(p).camaraTrasera || null; };
   var camFront = function (p) { return e(p).camaraFrontal || null; };
-  /* Cámaras en una sola línea de la tarjeta; en la comparativa van separadas trasera/frontal. */
   var camaras = function (p) { var a = []; if (e(p).camaraTrasera) a.push(e(p).camaraTrasera + ' atrás'); if (e(p).camaraFrontal) a.push(e(p).camaraFrontal + ' frontal'); return a.length ? a.join(' · ') : null; };
-  /* Opciones de variante (de los pickers del catálogo): informativas, sin enlace propio por variante. */
-  var capsTxt = function (p) { return (p._opcCapacidad && p._opcCapacidad.length > 1) ? p._opcCapacidad.join(' · ') : null; };
-  var pulg = function (s) { return String(s).replace(/\s*"/, '″'); };
-  var opcRow = function (lbl, arr, fmt, cap) {
-    if (!arr || arr.length < 2) return '';
-    var xs = arr.slice(); var extra = ''; if (cap && xs.length > cap) { extra = ' +' + (xs.length - cap); xs = xs.slice(0, cap); }
-    return '<div class="cl-opc-row"><span class="cl-opc-k">' + lbl + '</span><span class="cl-opc-cs">'
-      + xs.map(function (x) { return '<span class="cl-opc-c">' + (fmt ? fmt(x) : x) + '</span>'; }).join('')
-      + (extra ? '<span class="cl-opc-m">' + extra + '</span>' : '') + '</span></div>';
-  };
-  var opciones = function (p) {
-    var cap = opcRow('Capacidad', p._opcCapacidad, null, 5);
-    var pan = opcRow('Pantalla', p._opcPantalla, pulg, 4);
-    var col = opcRow('Color', p._opcColor, null, 6);
-    if (!cap && !pan && !col) return '';
-    return '<div class="cl-opc"><div class="cl-opc-t">También disponible en:</div>' + cap + pan + col + '</div>';
-  };
+  /* Almacenamiento y color salen de la variante elegida. */
+  var stNum = function (p, v) { v = pick(p, v); return v && typeof v.storage === 'number' ? v.storage : null; };
+  var almTxt = function (p, v) { var n = stNum(p, v); return n != null ? gbTxt(n) : null; };
+  var color = function (p, v) { v = pick(p, v); return (v && v.color) || e(p).color || null; };
+  var any = function (p, fn) { return p.variantes.some(function (v) { return usable(v) && fn(v); }); };
+  var stars = function (v) { return v && v.estrellas ? v.estrellas : null; };
+  var califica = function (v) { return stars(v) ? stars(v).toFixed(1) + (v.resenas ? ' (' + num2(v.resenas) + ')' : '') : null; };
+  var vendidos = function (v) { return v && v.vendidos ? num2(v.vendidos) + ' vendidos' : null; };
+  var califV = function (p, v) { return califica(pick(p, v)); };
+  var vendV = function (p, v) { return vendidos(pick(p, v)); };
+  /* "También disponible en" solo para familias de UNA variante (con chips, sobra). */
+  var pulgFmt = function (s) { return String(s).replace(/\s*"/, '″'); };
+  var opcRow = function (lbl, arr, fmt, cap) { if (!arr || arr.length < 2) return ''; var xs = arr.slice(), ex = ''; if (cap && xs.length > cap) { ex = ' +' + (xs.length - cap); xs = xs.slice(0, cap); } return '<div class="cl-opc-row"><span class="cl-opc-k">' + lbl + '</span><span class="cl-opc-cs">' + xs.map(function (x) { return '<span class="cl-opc-c">' + (fmt ? fmt(x) : x) + '</span>'; }).join('') + (ex ? '<span class="cl-opc-m">' + ex + '</span>' : '') + '</span></div>'; };
+  var opciones = function (p) { if (p.variantes && p.variantes.length > 1) return ''; var cap = opcRow('Capacidad', p._opcCapacidad, null, 5), pan = opcRow('Pantalla', p._opcPantalla, pulgFmt, 4), col = opcRow('Color', p._opcColor, null, 6); if (!cap && !pan && !col) return ''; return '<div class="cl-opc"><div class="cl-opc-t">También disponible en:</div>' + cap + pan + col + '</div>'; };
+
+  familias.forEach(function (f) { f.id = f.modeloBase; });
 
   CmxList.init({
-    items: productos,
+    items: familias,
     section: 'tecnologia_tablets',
-    /* histórico de precio de 30 días */
     historico: 'tecnologia_tablets',
     favKey: 'tecnologia_tablets',
     title: 'Tablets',
     noun: { one: 'tablet', many: 'tablets', all: 'Ver todas las tablets' },
     name: function (p) { return p.nombre; },
-    img: function (p) { return p.imagen || ''; },
-    link: function (p) { return p.linkML; },
-    price: function (p) { return p.linkML ? (p.precioML == null ? null : p.precioML) : null; },
-    text: function (p) { return p.nombre + ' ' + (p.marca || '') + ' ' + (sistema(p) || ''); },
-    rank: function (p) { var x = e(p); return (x.so ? 1 : 0) + (x.pantalla ? 1 : 0) + (x.ram ? 1 : 0) + (x.almacenamiento ? 1 : 0) + (x.bateria ? 1 : 0); },
+    img: function (p) { return p.img || ''; },
+    link: function (p, v) { var x = pick(p, v); return x ? x.linkML : ''; },
+    price: function (p, v) { var x = pick(p, v); return x && usable(x) ? x.precio : null; },
+    text: function (p) { return p.nombre + ' ' + (p.marca || '') + ' ' + (sistema(p) || '') + ' ' + p.variantes.map(function (v) { return (v.storage || '') + 'gb ' + (v.color || ''); }).join(' '); },
+    rank: function (p) { var x = e(p); return (x.so ? 1 : 0) + (x.pantalla ? 1 : 0) + (ramOk(p) ? 1 : 0) + (p.variantes.some(usable) ? 1 : 0) + (p.variantes.some(function (v) { return usable(v) && v.estrellas; }) ? 2 : 0); },
+    variants: {
+      list: function (p) { return p.variantes; },
+      usable: usable,
+      chip: function (v) { return v.etiqueta || ''; }
+    },
+    drop: function (p, v) { return v && v.id && window.cmxGetDrop ? window.cmxGetDrop({ id: v.id, nombre: p.nombre, precioML: v.precio }) : null; },
+    histId: function (p, v) { var x = pick(p, v); return x && x.id; },
+    extra: opciones,
     specs: [
+      { label: 'Calificación', icon: 'star', get: califV },
+      { label: 'Vendidos', icon: 'cart', get: vendV },
       { label: 'Sistema', icon: 'phone', get: sistema },
       { label: 'Pantalla', icon: 'screen', get: pantalla },
       { label: 'Resolución', icon: 'screen', get: resol },
@@ -395,38 +1308,35 @@ const productos = [
       { label: 'Color', icon: 'tag', get: color },
       { label: 'Accesorios', icon: 'spark', get: accesorios }
     ],
-    /* Opciones de variante (capacidad, pantalla, color) de la misma publicación, informativas.
-       No son enlaces por variante: solo tenemos el enlace de afiliado de la que mostramos. */
-    extra: opciones,
     facets: [
       { id: 'marca', title: 'Marca', limit: 8, get: function (p) { return p.marca; } },
       { id: 'so', title: 'Sistema', get: sistema },
       { id: 'pantalla', title: 'Pantalla', options: [
-        ['s', 'Hasta 9″', function (p) { var n = pulgadas(p); return n != null && n < 9; }],
-        ['m', 'De 9″ a 11″', function (p) { var n = pulgadas(p); return n != null && n >= 9 && n <= 11; }],
-        ['l', 'Más de 11″', function (p) { var n = pulgadas(p); return n != null && n > 11; }]] },
+        ['s', 'Hasta 9″', function (p) { var n = pulgNum(p); return n != null && n < 9; }],
+        ['m', 'De 9″ a 11″', function (p) { var n = pulgNum(p); return n != null && n >= 9 && n <= 11; }],
+        ['l', 'Más de 11″', function (p) { var n = pulgNum(p); return n != null && n > 11; }]] },
       { id: 'alm', title: 'Almacenamiento', options: [
-        ['a', '64–128 GB', function (p) { var n = gb(e(p).almacenamiento); return n != null && n <= 128; }],
-        ['b', '256 GB', function (p) { var n = gb(e(p).almacenamiento); return n != null && n > 128 && n <= 256; }],
-        ['c', '512 GB o más', function (p) { var n = gb(e(p).almacenamiento); return n != null && n > 256; }]] },
+        ['a', '64–128 GB', function (p) { return any(p, function (v) { return v.storage != null && v.storage <= 128; }); }],
+        ['b', '256 GB', function (p) { return any(p, function (v) { return v.storage === 256; }); }],
+        ['c', '512 GB o más', function (p) { return any(p, function (v) { return v.storage != null && v.storage > 256; }); }]] },
       { id: 'ram', title: 'Memoria RAM', options: [
         ['r1', 'Hasta 4 GB', function (p) { var n = ramOk(p); return n != null && n <= 4; }],
         ['r2', '6–8 GB', function (p) { var n = ramOk(p); return n != null && n > 4 && n <= 8; }],
         ['r3', '12 GB o más', function (p) { var n = ramOk(p); return n != null && n > 8; }]] }
     ],
     compare: { rows: [
+      { label: 'Calificación', icon: 'star', get: califV, score: function (p, v) { v = pick(p, v); return stars(v) && v.resenas >= 30 ? stars(v) : null; }, why: 'mejor calificación de los compradores', pick: 'Priorizas la opinión de quienes ya lo compraron' },
+      { label: 'Vendidos', icon: 'cart', get: vendV, score: function (p, v) { v = pick(p, v); return v && v.vendidos ? v.vendidos : null; }, why: 'más unidades vendidas', pick: 'Prefieres el que más gente ya compró' },
       { label: 'Sistema', icon: 'phone', get: sistema },
-      { label: 'Pantalla', icon: 'screen', get: pantalla, score: pulgadas, why: 'pantalla más grande', pick: 'Quieres más espacio para ver y trabajar' },
+      { label: 'Pantalla', icon: 'screen', get: pantalla, score: pulgNum, why: 'pantalla más grande', pick: 'Quieres más espacio para ver y trabajar' },
       { label: 'Resolución', icon: 'screen', get: resol, score: resPx, why: 'pantalla de mayor resolución', pick: 'Quieres la imagen más nítida' },
       { label: 'Memoria RAM', icon: 'spark', get: ramTxt, score: ramOk, why: 'más memoria RAM', pick: 'Abres muchas apps a la vez' },
-      { label: 'Almacenamiento', icon: 'tag', get: almTxt, score: function (p) { return gb(e(p).almacenamiento); }, why: 'más almacenamiento', pick: 'Guardas muchos archivos, apps o juegos' },
+      { label: 'Almacenamiento', icon: 'tag', get: almTxt, score: stNum, why: 'más almacenamiento', pick: 'Guardas muchos archivos, apps o juegos' },
       { label: 'Cámara trasera', icon: 'phone', get: camTras },
       { label: 'Cámara frontal', icon: 'phone', get: camFront },
       { label: 'Batería', icon: 'battery', get: bateria, score: function (p) { return num(e(p).bateria); }, why: 'batería de mayor capacidad', pick: 'Priorizas que dure más sin cargar' },
       { label: 'Desbloqueo facial', icon: 'nfc', get: facial, score: facialScore, why: 'desbloqueo facial', pick: 'Quieres desbloquear con el rostro' },
       { label: 'Color', icon: 'tag', get: color },
-      { label: 'Disponible en', icon: 'tag', get: capsTxt },
-      { label: 'Accesorios', icon: 'spark', get: accesorios },
       { label: 'Procesador', icon: 'spark', get: proc }
     ] }
   });

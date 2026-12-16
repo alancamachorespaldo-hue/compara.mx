@@ -968,7 +968,11 @@ export const CATEGORIAS = {
     },
   },
   tecnologia_tablets: {
-    titulo: 'Tablets', file: 'tecnologia/tablets/index.html', varName: 'productos',
+    titulo: 'Tablets', file: 'tecnologia/tablets/index.html', varName: 'familias',
+    // Modelo de familias (como /celulares/android/): una tarjeta por modelo con variantes
+    // (capacidad·color) dentro; el precio se escribe en la variante por su linkML. El iPad Air
+    // M4 tiene 4 variantes comprables; las demás tablets son familias de una sola variante.
+    tipo: 'familias',
     descuentos: 'tecnologia/tablets/descuentos.json',
     descubrir: {
       terminos: [
