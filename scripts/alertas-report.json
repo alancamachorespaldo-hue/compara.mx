@@ -1,12 +1,12 @@
 {
-  "generado": "2026-12-16T16:15:29.694Z",
+  "generado": "2026-12-16T20:56:34.980Z",
   "aplicado": true,
   "seguidos": 189,
-  "conBajada": 89,
+  "conBajada": 90,
   "envio": {
     "ok": true,
-    "personas": 0,
-    "mandados": 0,
+    "personas": 1,
+    "mandados": 1,
     "fallos": 0
   },
   "personas": [
@@ -20,7 +20,7 @@
       "envios": 2,
       "productos": 1,
       "notificados": 1,
-      "bajadaHoy": 0,
+      "bajadaHoy": 1,
       "items": [
         {
           "cat": "videojuegos_consolas",
@@ -28,7 +28,7 @@
           "nombre": "Consola Xbox Series X Digital Robot White 1TB",
           "url": "https://comparalo.mx/videojuegos/consolas/",
           "precio": 21499,
-          "bajo": false
+          "bajo": true
         }
       ]
     },
@@ -60,10 +60,10 @@
       "origen": "tarjeta",
       "creado": "2026-12-04T23:20:22.145243+00:00",
       "confirmado": "2026-12-04T23:20:44.268+00:00",
-      "ultimoEnvio": "2026-12-14T19:32:19.451+00:00",
-      "envios": 5,
+      "ultimoEnvio": "2026-12-16T20:56:33.581+00:00",
+      "envios": 6,
       "productos": 181,
-      "notificados": 33,
+      "notificados": 37,
       "bajadaHoy": 84,
       "items": [
         {
@@ -88,14 +88,6 @@
           "nombre": "Whirlpool WM1811D 31L Silver Espejo",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 3071,
-          "bajo": true
-        },
-        {
-          "cat": "microondas",
-          "id": "3",
-          "nombre": "Mabe HMM70SEJ 20L Silver Espejo",
-          "url": "https://comparalo.mx/electrodomesticos/microondas/",
-          "precio": 1849,
           "bajo": true
         },
         {
@@ -228,10 +220,10 @@
         },
         {
           "cat": "microondas",
-          "id": "15",
-          "nombre": "Acros AM1807D 20L Silver Espejo",
+          "id": "1",
+          "nombre": "SHTARK SHT20L01 20L Espejo",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
-          "precio": 3969,
+          "precio": 2750,
           "bajo": true
         },
         {
@@ -244,10 +236,18 @@
         },
         {
           "cat": "microondas",
-          "id": "1",
-          "nombre": "SHTARK SHT20L01 20L Espejo",
+          "id": "15",
+          "nombre": "Acros AM1807D 20L Silver Espejo",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
-          "precio": 2750,
+          "precio": 3969,
+          "bajo": true
+        },
+        {
+          "cat": "microondas",
+          "id": "3",
+          "nombre": "Mabe HMM70SEJ 20L Silver Espejo",
+          "url": "https://comparalo.mx/electrodomesticos/microondas/",
+          "precio": 1849,
           "bajo": true
         },
         {
@@ -544,7 +544,7 @@
           "nombre": "Magnesio Complex 5: Citrato, Glicinato, Treonato, Taurato, Gluconato, Vitamina C y D3 Complejo Magnesium Oby 180 cápsulas",
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 348,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "suplementos_magnesio",
@@ -728,7 +728,7 @@
           "nombre": "MDN Sports Wheyner Mass Triple Chocolate 4.5 kg",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 973,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "proteina",
@@ -996,14 +996,6 @@
         },
         {
           "cat": "proteina",
-          "id": "158",
-          "nombre": "BHP Nutrition Bhp Bag Whey Ultra 5lb Vainilla + Creatina Alta Purez 450 Gr Sabor Vainilla + Sin sabor",
-          "url": "https://comparalo.mx/suplementos/proteina/",
-          "precio": 1379,
-          "bajo": true
-        },
-        {
-          "cat": "proteina",
           "id": "156",
           "nombre": "Naíma Proteina de Soya. Naíma en polvo Sin sabor x 1kg",
           "url": "https://comparalo.mx/suplementos/proteina/",
@@ -1084,8 +1076,8 @@
         },
         {
           "cat": "proteina",
-          "id": "168",
-          "nombre": "BHP Nutrition Bhp Bag Whey Ultra 5lbs Cookies And Cream + Creatina 450 Gr Sabor COOKIES AN CREAM/ SIN SABOR",
+          "id": "158",
+          "nombre": "BHP Nutrition Bhp Bag Whey Ultra 5lb Vainilla + Creatina Alta Purez 450 Gr Sabor Vainilla + Sin sabor",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1379,
           "bajo": true
@@ -1208,6 +1200,14 @@
           "nombre": "Immunocal Proteína Immunocal Original MX en polvo Sin sabor x 12.9g de 30 un",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1959,
+          "bajo": true
+        },
+        {
+          "cat": "proteina",
+          "id": "168",
+          "nombre": "BHP Nutrition Bhp Bag Whey Ultra 5lbs Cookies And Cream + Creatina 450 Gr Sabor COOKIES AN CREAM/ SIN SABOR",
+          "url": "https://comparalo.mx/suplementos/proteina/",
+          "precio": 1379,
           "bajo": true
         },
         {
@@ -1436,6 +1436,14 @@
         },
         {
           "cat": "entretenimiento_televisiones",
+          "id": "42",
+          "nombre": "Samsung Pantalla 55\" Crystal UHD U8200HF 4K Vision AI Smart TV (2026)",
+          "url": "https://comparalo.mx/entretenimiento/televisiones/",
+          "precio": 7459,
+          "bajo": true
+        },
+        {
+          "cat": "entretenimiento_televisiones",
           "id": "51",
           "nombre": "Pantalla LG Mini Led 55 Pulgadas Ai Qned75 4k Smart Tv 2026",
           "url": "https://comparalo.mx/entretenimiento/televisiones/",
@@ -1457,14 +1465,6 @@
           "url": "https://comparalo.mx/entretenimiento/televisiones/",
           "precio": 6426,
           "bajo": false
-        },
-        {
-          "cat": "entretenimiento_televisiones",
-          "id": "42",
-          "nombre": "Samsung Pantalla 55\" Crystal UHD U8200HF 4K Vision AI Smart TV (2026)",
-          "url": "https://comparalo.mx/entretenimiento/televisiones/",
-          "precio": 7459,
-          "bajo": true
         },
         {
           "cat": "entretenimiento_televisiones",
@@ -1675,11 +1675,11 @@
     "videojuegos_consolas": 1
   },
   "envios": {
-    "total": 22,
+    "total": 23,
     "conError": 0,
-    "ultimo": "2026-12-16T05:45:10.58927+00:00",
+    "ultimo": "2026-12-16T20:56:33.540596+00:00",
     "porTipo": {
-      "bajada": 16,
+      "bajada": 17,
       "confirmacion": 6
     }
   }
