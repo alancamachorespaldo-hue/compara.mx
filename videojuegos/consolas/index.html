@@ -1358,6 +1358,32 @@ const productos = [
     precioAmz: null,
     linkAmz: null,
   },
+  {
+    id: 41,
+    nombre: "Consola De Juego Con Mango De Joystick Compatible Con",
+    marca: "Xi.cai",
+    img: "https://http2.mlstatic.com/D_NQ_NP_923473-MLA95464673777_102025-F.jpg",
+    linkML: "https://meli.la/1aHp3DF",
+    precioML: 490,
+    vendidos: 1000,
+    estrellas: 4.5,
+    especs: { accesorios: "Cable HDMI, Cargador", lectorDiscos: "No", formatoJuegos: "Solo digital" },
+    precioAmz: null,
+    linkAmz: null,
+  },
+  {
+    id: 42,
+    nombre: "Consola Nintendo Switch Lite Azul",
+    marca: "Nintendo",
+    img: "https://http2.mlstatic.com/D_NQ_NP_918366-MLA99963509485_112025-F.jpg",
+    linkML: "https://meli.la/2Aj6CCW",
+    precioML: 6570,
+    vendidos: 10000,
+    estrellas: 4.9,
+    especs: { almacenamiento: "32 GB", tipoConsola: "Portátil", accesorios: "1 adaptador de corriente" },
+    precioAmz: null,
+    linkAmz: null,
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
 
