@@ -76,6 +76,19 @@ jobs:
           if [ "$CATEGORIA" = "all" ]; then AMBITO="--todas"; else AMBITO="--categoria=$CATEGORIA"; fi
           node scripts/precios-por-link.mjs $AMBITO --max-salto="$MAX_SALTO" $APLICAR
 
+      # Segunda tienda: HONOR. La MISMA corrida revisa los enlaces de HONOR (aw_deep_link), lee de
+      # honor.com el precio y la disponibilidad por SKU y marca lo agotado. Es secundario: si HONOR
+      # cambia su página o no hay ninguna oferta, no debe tumbar la corrida de precios de ML.
+      - name: Precio y disponibilidad de las ofertas de HONOR
+        continue-on-error: true
+        env:
+          CATEGORIA: ${{ inputs.categoria || 'all' }}
+          APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
+          MAX_SALTO: ${{ inputs.max_salto || '25' }}
+        run: |
+          if [ "$CATEGORIA" = "all" ]; then AMBITO=""; else AMBITO="--categoria=$CATEGORIA"; fi
+          node scripts/precios-honor.mjs $AMBITO --max-salto="$MAX_SALTO" $APLICAR
+
       - name: Anotar qué productos están publicados en cada página
         run: node scripts/marcar-publicados.js
 

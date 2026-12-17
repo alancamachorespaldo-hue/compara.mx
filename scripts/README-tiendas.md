@@ -120,14 +120,27 @@ node scripts/cruzar-honor.mjs [--dry-run]
   añade la oferta al `ofertas[]` de la ficha de ML (aditivo); `decision:'nuevo'` crea ficha solo-HONOR
   en categorías PLANAS (smartwatches, audífonos, laptops). En FAMILIAS (celulares, tablets) una ficha
   nueva es una variante de un modelo: se reporta para alta manual (regla de `_familias-alta.js`), no
-  se crea sola. Escribe solo la base, no la tarjeta de la página (ver abajo).
-- **Siguientes (lo que falta para que se VEA en el sitio):**
-  1. **Tarjeta con segunda caja HONOR** en `cmx-list.js` (hoy pinta solo Mercado Libre) + escribir la
-     oferta en el array JS de la página. Sin esto, una oferta en la base no se ve, y una ficha
-     solo-HONOR saldría sin precio ni botón.
-  2. Alta de variantes de HONOR en celulares/tablets (familias).
-  3. Precios y disponibilidad en el workflow (abrir el `aw_deep_link`, detectar «Notifícame»).
-  4. Histórico y alertas por tienda.
+  se crea sola. Para 'link' escribe la oferta TAMBIÉN en el array de la página con `anotarOfertas`.
+- **Fase 6 (hecha): tarjeta con la caja de HONOR.** `cmx-list.js` pinta una segunda caja (logo oficial
+  `assets/img/tiendas/honor.svg`, botón BLANCO de letras negras, **dos columnas ML | HONOR**) cuando el
+  objeto trae una oferta de HONOR vendible en `ofertas[]`; en familias lee la oferta de la VARIANTE
+  seleccionada. `anotarOfertas()` de `_html-precios.js` lleva la oferta al array de la página (producto
+  o variante, por `linkML`), validando que el array no se rompa.
+- **Fase 7 (hecha): precio y disponibilidad en la corrida de precios.** `scripts/resolver-honor.mjs`
+  abre el `aw_deep_link`, llega a honor.com y lee el JSON-LD (`price`/`priceCurrency`/`availability`)
+  de la variante EXACTA por el `skucode` del enlace (sin navegador; sin secretos).
+  `scripts/precios-honor.mjs [--categoria=a,b] [--aplicar] [--concurrencia] [--max-salto=25]
+  [--umbral=2] [--forzar]` recorre las ofertas de HONOR de la base, actualiza precio y marca `agotado`
+  (OutOfStock → la tarjeta la esconde como una pausa), con los candados por tienda: tope de salto 25%,
+  `agotado` confirmado en DOS corridas (`_fallos`/`umbral`), freno si casi ninguna lectura sale bien, y
+  un error de red nunca toca nada. Escribe base + página (`anotarOfertas`) y `precios-honor-report.json`.
+  Corre en `precios-por-link.yml` justo después del paso de ML (`continue-on-error`: es secundario).
+- **Siguientes:**
+  1. Alta de variantes de HONOR en celulares/tablets (familias) para las fichas `nuevo`.
+  2. Escribir en la página las fichas NUEVAS solo-HONOR de categorías planas (extender el esquema del
+     array + relajar el filtro `items = productos.filter(p => !!p.linkML)` de cada página).
+  3. Histórico y alertas por tienda.
+  4. `git push` para desplegar.
   Ver `PROPUESTA_HONOR_MULTITIENDA.md`.
 
 ### Al republicar el Centro
