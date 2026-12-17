@@ -1,18 +1,25 @@
 {
-  "fecha": "2026-12-16",
+  "fecha": "2026-12-17",
   "aplicado": true,
   "paginas": [
     {
       "archivo": "laptops/index.html",
       "clave": "laptops",
-      "n": 117,
+      "n": 131,
       "conContraste": false,
       "faq": true
     },
     {
       "archivo": "electrodomesticos/microondas/index.html",
       "clave": "microondas",
-      "n": 156,
+      "n": 158,
+      "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "electrodomesticos/cafeteras/index.html",
+      "clave": "cafeteras",
+      "n": 162,
       "conContraste": true,
       "faq": true
     },
@@ -26,56 +33,98 @@
     {
       "archivo": "electrodomesticos/refrigeradores/index.html",
       "clave": "refrigeradores",
-      "n": 157,
+      "n": 152,
       "conContraste": true,
       "faq": true
     },
     {
-      "archivo": "suplementos/creatina/index.html",
-      "clave": "creatina",
-      "n": 31,
+      "archivo": "electrodomesticos/lavadoras/index.html",
+      "clave": "lavadoras",
+      "n": 106,
+      "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "electrodomesticos/ollas/index.html",
+      "clave": "ollas",
+      "n": 95,
+      "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/proteina/index.html",
+      "clave": "proteina",
+      "n": 156,
+      "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/omega3/index.html",
+      "clave": "omega3",
+      "n": 44,
       "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/magnesio/index.html",
+      "clave": "magnesio",
+      "n": 37,
+      "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/complejo-b/index.html",
+      "clave": "complejo_b",
+      "n": 21,
+      "conContraste": true,
       "faq": true
     },
     {
       "archivo": "videojuegos/consolas/index.html",
       "clave": "videojuegos_consolas",
-      "n": 60,
+      "n": 62,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "videojuegos/juegos/index.html",
       "clave": "videojuegos_juegos",
-      "n": 208,
+      "n": 207,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "tecnologia/bocinas/index.html",
       "clave": "tecnologia_bocinas",
-      "n": 102,
+      "n": 96,
       "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "tecnologia/audifonos/index.html",
+      "clave": "tecnologia_audifonos",
+      "n": 181,
+      "conContraste": false,
       "faq": true
     },
     {
       "archivo": "tecnologia/smartwatches/index.html",
       "clave": "tecnologia_smartwatches",
-      "n": 135,
+      "n": 133,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "tecnologia/tablets/index.html",
       "clave": "tecnologia_tablets",
-      "n": 27,
+      "n": 26,
       "conContraste": false,
       "faq": false
     },
     {
       "archivo": "tecnologia/lentes-inteligentes/index.html",
       "clave": "tecnologia_lentes",
-      "n": 45,
+      "n": 46,
       "conContraste": false,
       "faq": true
     },
@@ -103,22 +152,36 @@
     {
       "archivo": "bicis/index.html",
       "clave": "bicisMontana",
-      "n": 41,
+      "n": 43,
       "conContraste": false,
-      "faq": false
+      "faq": true
+    },
+    {
+      "archivo": "bicicletas/bici-montana/index.html",
+      "clave": "bicisMontana",
+      "n": 43,
+      "conContraste": false,
+      "faq": true
     },
     {
       "archivo": "bicis/index.html",
       "clave": "bicisGravelRuta",
       "n": 21,
       "conContraste": false,
+      "faq": false
+    },
+    {
+      "archivo": "hogar/salas/index.html",
+      "clave": "hogar_salas",
+      "n": 53,
+      "conContraste": true,
       "faq": true
     },
     {
-      "archivo": "bicicletas/bici-gravel/index.html",
-      "clave": "bicisGravelRuta",
-      "n": 21,
-      "conContraste": false,
+      "archivo": "celulares/android/index.html",
+      "clave": "celulares_android",
+      "n": 137,
+      "conContraste": true,
       "faq": true
     }
   ],
