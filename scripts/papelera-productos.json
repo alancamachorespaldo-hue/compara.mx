@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T20:56:25.465Z",
+  "actualizado": "2026-12-17",
   "nota": "Productos borrados de merged-admin.json por precios-por-link.mjs. Están completos: para revivir uno, vuelve a pegarlo en su categoría.",
   "productos": [
     {
@@ -35983,6 +35983,76 @@
         "_linkMuertoPagina": "https://meli.la/1GurZ7z",
         "_noPublicarMotivo": "su enlace caía en la tarjeta por defecto del perfil de afiliado (MLM2051584545)",
         "_noPublicarFecha": "2026-11-26"
+      }
+    },
+    {
+      "fecha": "2026-12-17",
+      "categoria": "tecnologia_tablets",
+      "motivo": "duplicado",
+      "detalle": "iPad 11 A16 128 GB Plata duplicado (mismo config que id 9, más caro); fusionado en la familia ipad-11-a16",
+      "producto": {
+        "id": "28",
+        "nombre": "Apple iPad 11 A16 Wi-Fi 128 GB Color Plata (Nueva sin abrir empaque) - Distribuidor Autorizado",
+        "marca": "Apple",
+        "linkML": "https://meli.la/14smMaJ",
+        "linkAmz": "",
+        "precioML": 10709,
+        "precioAmz": null,
+        "imagen": "https://http2.mlstatic.com/D_NQ_NP_784646-MLA95657522420_102025-F.jpg",
+        "especs": {
+          "so": "iPadOS",
+          "pantalla": "11 \"",
+          "almacenamiento": "128 GB",
+          "color": "Plateado"
+        },
+        "activo": true,
+        "_publicar": true,
+        "mlId": "MLM1050912464",
+        "estadoML": "nuevo",
+        "_mlAtributos": {
+          "Marca": "Apple",
+          "Línea": "iPad",
+          "Modelo": "iPad 11ª generación",
+          "Modelo alfanumérico": "MD3Y4BZ/A",
+          "Color": "Plateado",
+          "Capacidad": "128 GB",
+          "Tamaño de la pantalla": "11 \"",
+          "Nombre del sistema operativo": "iPadOS",
+          "Cantidad de cámaras traseras": "1",
+          "Homologación Anatel Nº": "108142401993",
+          "Color principal": "Plateado"
+        },
+        "_mlFotos": [
+          "https://http2.mlstatic.com/D_NQ_NP_784646-MLA95657522420_102025-F.jpg",
+          "https://http2.mlstatic.com/D_NQ_NP_949215-MLA85347133930_062025-F.jpg",
+          "https://http2.mlstatic.com/D_NQ_NP_683836-MLA85652951633_062025-F.jpg"
+        ],
+        "_altaFecha": "2026-12-16",
+        "_especsFecha": "2026-12-16",
+        "_especsFuente": "api",
+        "_dispEstado": "ok",
+        "_dispFecha": "2026-12-16",
+        "estrellas": 4.9,
+        "vendidos": 5000,
+        "_precioFicha": 10709,
+        "_precioFichaFecha": "2026-12-16",
+        "_precioLinkFecha": "2026-12-16",
+        "_opcCapacidad": [
+          "64 GB",
+          "128 GB",
+          "256 GB"
+        ],
+        "_opcColor": [
+          "Amarillo",
+          "Gris claro",
+          "Plata",
+          "Plateado",
+          "Silver"
+        ],
+        "_opcPantalla": [
+          "10.9 \"",
+          "11 \""
+        ]
       }
     }
   ]
