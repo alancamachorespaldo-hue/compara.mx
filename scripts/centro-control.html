@@ -190,6 +190,11 @@ tbody tr.sel:hover{background:var(--ac-soft)}
 tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
 .thumb{width:38px;height:38px;flex:none;border-radius:8px;border:1px solid var(--line);object-fit:contain;background:var(--surface2)}
 .thumb.ph{display:grid;place-items:center;color:var(--faint);font-size:16px}
+/* Panel HONOR: casilla «publicar» como pastilla (se ve marcada) y resalte de la tarjeta elegida. */
+.hpub{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--fg);user-select:none}
+.hpub input{accent-color:var(--ac);margin:0}
+.hpub.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.card.hsel{box-shadow:0 0 0 2px var(--ac) inset}
 .cel{display:flex;gap:10px;align-items:center}
 .tbl-wrap.tall{max-height:calc(100vh - 330px);min-height:280px;overflow:auto}
 .tbl-wrap.tall th{z-index:2;box-shadow:0 1px 0 var(--line)}
@@ -1079,6 +1084,7 @@ function pedirImgs(){
       if(!j)return; delete j.__fuentes; IMGS=j;
       if(VIEW==='productos'){pintarProductos(); if(pSel)detalle(pSel);}
       if(VIEW==='captura')pintarCaptura();
+      if(VIEW==='honor')pintarHonor();
     });
 }
 var ESTADO={ok:['ok','Sin problema'],'sin-id':['warn','Sin ID'],'pausado-ml':['warn','Pausado en ML'],'pausado-amz':['warn','Pausado en Amazon'],pausado:['bad','Pausado'],'sin-tienda':['bad','Sin tienda'],inactivo:['mute','Inactivo']};
@@ -7909,12 +7915,24 @@ el('themeBtn').addEventListener('click',function(){
 var HONOR=null, HONORCARGA=false, HONORDEC={}, HF={cat:'',estado:''};
 function hMoney(n){return (n==null||n==='')?'—':'$'+Number(n).toLocaleString('es-MX')}
 function honorDec(p){
-  var d=HONORDEC[p.id];
-  if(d&&d.decision)return d;
   var cr=p._cruce||{};
-  if(cr.estado==='seguro'&&cr.mlId)return {decision:'link',mlId:cr.mlId,incluir:true};
-  if(cr.estado==='sin_match')return {decision:'nuevo',mlId:null,incluir:false};
-  return {decision:'omitir',mlId:null,incluir:false};
+  // Decisión por defecto según el cruce. Un 'candidato' arranca ya vinculado al mejor candidato
+  // (pero sin marcar), para que SOLO con dar la casilla quede listo para publicar.
+  var def;
+  if(cr.estado==='seguro'&&cr.mlId) def={decision:'link',mlId:cr.mlId,incluir:true};
+  else if(cr.estado==='candidato'&&cr.candidatos&&cr.candidatos[0]) def={decision:'link',mlId:cr.candidatos[0].mlId,incluir:false};
+  else if(cr.estado==='sin_match') def={decision:'nuevo',mlId:null,incluir:false};
+  else def={decision:'omitir',mlId:null,incluir:false};
+  var d=HONORDEC[p.id];
+  if(!d)return def;
+  // MERGE sobre el defecto: antes, marcar la casilla guardaba {incluir:true} SIN decisión y este
+  // return la descartaba (pedía d.decision), así que la casilla se revertía. Ahora se fusiona.
+  var m={decision:def.decision,mlId:def.mlId,incluir:def.incluir};
+  if(d.decision)m.decision=d.decision;
+  if('mlId' in d)m.mlId=d.mlId;
+  if('incluir' in d)m.incluir=d.incluir;
+  if(m.decision!=='link')m.mlId=null;
+  return m;
 }
 function honorSet(id,patch){
   var d=HONORDEC[id]||{}; for(var k in patch)d[k]=patch[k]; HONORDEC[id]=d;
@@ -7939,8 +7957,10 @@ function honorCopiar(){
 }
 var HBADGE={seguro:['#0a7','Seguro'],candidato:['#c80','Candidato'],sin_match:['#777','Ficha nueva']};
 function honorEstado(p){return (p._cruce&&p._cruce.estado)||'sin_match'}
+function honorImg(p){return (IMGS&&p&&IMGS['honor:'+p.id])||''}
 function pintarHonor(){
   var c=el('v-honor'); if(!c)return;
+  pedirImgs(); // las fotos del feed (clave honor:<id>) llegan en imagenes.json; repinta al cargar
   var H=D&&D.honor;
   if(!H){c.innerHTML='<div class="card"><div class="h">HONOR</div><p class="sm">Aún no hay feed importado. Corre <code>node scripts/importar-honor.mjs --feed=…</code>, luego <code>node scripts/cruzar-honor.mjs</code> y <code>node scripts/generar-centro.js</code>, y vuelve a publicar el Centro.</p></div>';return;}
   if(!HONOR&&!HONORCARGA){
@@ -7966,9 +7986,10 @@ function pintarHonor(){
   if(HF.cat)prods=prods.filter(function(p){return p.categoria===HF.cat});
   if(HF.estado)prods=prods.filter(function(p){return honorEstado(p)===HF.estado});
 
-  html+='<div class="card"><div class="row" style="justify-content:space-between;align-items:center">'+
+  html+='<div class="card" style="position:sticky;top:0;z-index:5"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+
     '<div class="sm"><b id="hN">'+honorElegidos().length+'</b> marcados para publicar</div>'+
-    '<button class="btn" type="button" id="hCopiar">Copiar para publicar</button></div></div>';
+    '<button class="btn" type="button" id="hCopiar">Copiar para publicar</button></div>'+
+    '<p class="sm" style="margin:6px 0 0;color:var(--faint)">Pega el JSON en el workflow <b>«Publicar ofertas de HONOR»</b> (<code>publicar-honor.yml</code>), no en el de productos nuevos de ML.</p></div>';
 
   html+='<div style="display:flex;flex-direction:column;gap:10px">';
   prods.forEach(function(p){
@@ -7982,20 +8003,26 @@ function pintarHonor(){
     });
     opts+='<option value="nuevo"'+(d.decision==='nuevo'?' selected':'')+'>Crear ficha nueva (solo HONOR)</option>';
     opts+='<option value="omitir"'+(d.decision==='omitir'?' selected':'')+'>Omitir por ahora</option>';
-    html+='<div class="card" style="border-left:3px solid '+b[0]+'">'+
-      '<div class="row" style="justify-content:space-between;gap:8px;align-items:flex-start">'+
-        '<div style="min-width:0"><div style="font-weight:700">'+esc(p.nombre)+'</div>'+
-          '<div class="sm">'+esc(specs)+'</div>'+
-          '<div class="sm">'+hMoney(p.oferta&&p.oferta.precio)+antes+' · EAN '+esc(p.ean||'—')+'</div></div>'+
-        '<span class="pill" style="background:'+b[0]+';color:#fff;white-space:nowrap">'+b[1]+'</span>'+
+    var im=honorImg(p);
+    html+='<div class="card'+(d.incluir?' hsel':'')+'" style="border-left:3px solid '+b[0]+'">'+
+      '<div style="display:flex;gap:12px;align-items:flex-start">'+
+        (im?'<img class="thumb" src="'+esc(im)+'" alt="" loading="lazy" style="width:56px;height:56px">':'<span class="thumb ph" style="width:56px;height:56px">▢</span>')+
+        '<div style="flex:1;min-width:0">'+
+          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">'+
+            '<div style="min-width:0"><div style="font-weight:700">'+esc(p.nombre)+'</div>'+
+              '<div class="sm">'+esc(specs)+'</div>'+
+              '<div class="sm"><b>'+hMoney(p.oferta&&p.oferta.precio)+'</b>'+antes+' · EAN '+esc(p.ean||'—')+'</div></div>'+
+            '<span class="pill" style="background:'+b[0]+';color:#fff;white-space:nowrap">'+b[1]+'</span>'+
+          '</div>'+
+          '<div class="row" style="gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap">'+
+            '<select class="inp sm" data-hid="'+esc(p.id)+'" style="max-width:340px">'+opts+'</select>'+
+            '<label class="hpub'+(d.incluir?' on':'')+'"><input type="checkbox" data-hinc="'+esc(p.id)+'"'+(d.incluir?' checked':'')+'>'+(d.incluir?'✓ se publica':'publicar')+'</label>'+
+            (p.fichaUrl?'<a class="sm" href="'+esc(p.fichaUrl)+'" target="_blank" rel="noopener">ficha HONOR ↗</a>':'')+
+            (p.oferta&&p.oferta.link?'<a class="sm" href="'+esc(p.oferta.link)+'" target="_blank" rel="noopener">enlace afiliado ↗</a>':'')+
+          '</div>'+
+          (cr.motivo?'<div class="sm" style="color:#999;margin-top:4px">'+esc(cr.motivo)+'</div>':'')+
+        '</div>'+
       '</div>'+
-      '<div class="row" style="gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap">'+
-        '<select class="inp sm" data-hid="'+esc(p.id)+'" style="max-width:360px">'+opts+'</select>'+
-        '<label class="sm" style="display:flex;align-items:center;gap:5px"><input type="checkbox" data-hinc="'+esc(p.id)+'"'+(d.incluir?' checked':'')+'> publicar</label>'+
-        (p.fichaUrl?'<a class="sm" href="'+esc(p.fichaUrl)+'" target="_blank" rel="noopener">ficha HONOR ↗</a>':'')+
-        (p.oferta&&p.oferta.link?'<a class="sm" href="'+esc(p.oferta.link)+'" target="_blank" rel="noopener">enlace afiliado ↗</a>':'')+
-      '</div>'+
-      (cr.motivo?'<div class="sm" style="color:#999;margin-top:4px">'+esc(cr.motivo)+'</div>':'')+
     '</div>';
   });
   html+='</div>';
@@ -8010,10 +8037,11 @@ function pintarHonor(){
     if(s){var id=s.getAttribute('data-hid'),v=s.value;
       if(v.indexOf('link:')===0)honorSet(id,{decision:'link',mlId:v.slice(5)});
       else honorSet(id,{decision:v,mlId:null});
-      return;}
+      pintarHonor(); return;}
     var ck=e.target.closest('input[data-hinc]');
-    if(ck){honorSet(ck.getAttribute('data-hinc'),{incluir:ck.checked});
-      var n=el('hN');if(n)n.textContent=honorElegidos().length; return;}
+    // Repintar y no solo actualizar el contador: la pastilla «publicar» y el resalte de la tarjeta
+    // dependen del estado, y si PDB es el respaldo local el onSnapshot de la colección no dispara.
+    if(ck){honorSet(ck.getAttribute('data-hinc'),{incluir:ck.checked}); pintarHonor(); return;}
   };
 }
 

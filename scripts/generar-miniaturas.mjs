@@ -58,6 +58,13 @@ export function urlMiniatura(url) {
     const m = url.match(/^(.*\/I\/[^.]+)\.(?:.*\.)?(jpg|jpeg|png|webp)(\?.*)?$/i);
     return m ? `${m[1]}._AC_SX90_.${m[2]}` : url;
   }
+  if (/honorfile\.com/.test(url)) {
+    // El feed de HONOR sirve la foto en /800_800_<hash>mp.jpg. El ÚNICO tamaño chico que honorfile
+    // devuelve de verdad es 100_100 (~12 KB, imagen); cualquier otro (160, 180, 200…) responde 200
+    // con una página HTML, que bajar() rechaza, y la original de 800 px (~0.6 MB) no cabe en
+    // MAX_BYTES. Así que se pide 100_100 explícito.
+    return url.replace(/\/\d+_\d+_/, '/100_100_');
+  }
   return url;
 }
 
@@ -133,6 +140,25 @@ if (fs.existsSync(BANDEJA)) {
       pendientes.push({ k, url: p.imagen });
     }
   }
+}
+
+// HONOR: las fotos del feed (honorfile.com) para el panel HONOR del Centro. Clave `honor:<id>`,
+// que es como las pide el panel. La CSP del artifact bloquea la imagen externa igual que las de ML,
+// así que sin esto el panel enseñaba las fichas sin foto justo donde hay que decidir qué publicar.
+const HONOR_MINI = path.join(DIR, 'centro-honor.json');
+if (!CATS && fs.existsSync(HONOR_MINI)) {
+  const h = JSON.parse(fs.readFileSync(HONOR_MINI, 'utf8'));
+  for (const p of h.productos || []) {
+    if (p.tipo !== 'producto') continue;
+    const k = `honor:${p.id}`;
+    vigentes.add(k);
+    if (!p.imagen) continue;
+    if (imagenes[k] && fuentes[k] === p.imagen && !FORZAR) continue;
+    pendientes.push({ k, url: p.imagen });
+  }
+} else {
+  // En una corrida por categoría (o sin el archivo) no se tocan: se conservan las que ya estén.
+  for (const k of Object.keys(imagenes)) if (k.startsWith('honor:')) vigentes.add(k);
 }
 
 // Lo capturado a mano en «Captura Amazon» (del botón «Exportar JSON» del Centro). Vive en el
