@@ -42,6 +42,7 @@
     tecnologia_audifonos: 'Encuentra tus audífonos ideales'
   };
   var ML_IC = '<img class="cl-ml-ic" src="/logomercado-ic.png" alt="">';
+  var HONOR_IC = '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">';
   var EMPTY_ART = '<svg width="180" height="120" viewBox="0 0 180 120" fill="none" aria-hidden="true"><ellipse cx="86" cy="62" rx="74" ry="46" fill="#EAF7EF"/><rect x="58" y="6" width="40" height="18" rx="5" fill="#00843D"/><rect x="58" y="94" width="40" height="20" rx="5" fill="#00843D"/><rect x="48" y="20" width="60" height="78" rx="14" fill="#fff" stroke="#111827" stroke-width="5"/><polyline points="68 60 76 68 90 52" stroke="#00843D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="122" cy="80" r="19" fill="#fff" stroke="#111827" stroke-width="6"/><line x1="136" y1="94" x2="152" y2="110" stroke="#111827" stroke-width="8" stroke-linecap="round"/><line x1="128" y1="14" x2="134" y2="26" stroke="#F6D94A" stroke-width="5" stroke-linecap="round"/><line x1="146" y1="18" x2="140" y2="30" stroke="#F6D94A" stroke-width="5" stroke-linecap="round"/></svg>';
 
   function init(cfg) {
@@ -251,7 +252,25 @@
         + '<ul class="cl-specs">' + specs + '</ul>'
         + '<div class="cl-price"><div class="cl-price-store">' + ML_IC + '<span>Mercado<br>Libre</span></div>'
         + '<div class="cl-price-row">' + (typeof v === 'number' ? '<strong>' + money(v) + '</strong>' : '<strong>Consulta el precio</strong>') + (d ? '<s>' + money(d.antes) + '</s>' : '') + '</div>'
-        + buy(p, v, vv) + '</div>' + histBtn(p, vv) + extraHtml + '</article>';
+        + buy(p, v, vv) + '</div>' + honorBox(p) + histBtn(p, vv) + extraHtml + '</article>';
+    }
+    /* Segunda tienda: HONOR. Caja aparte bajo la de Mercado Libre, con el logo oficial y un botón
+       BLANCO de letras negras (identidad de la marca). Solo se pinta si el producto trae una oferta
+       de HONOR vendible en su `ofertas[]` (link + precio y no pausada/agotada). No inventa nada: sin
+       oferta de HONOR, la tarjeta queda igual que siempre (solo Mercado Libre). */
+    function honorOf(p) {
+      if (!p || !Array.isArray(p.ofertas)) return null;
+      var malos = { pausada: 1, agotado: 1, omitida: 1, no_existe: 1 };
+      return p.ofertas.filter(function (o) {
+        return o && o.tienda === 'honor' && o.link && typeof o.precio === 'number' && !malos[o.estado];
+      })[0] || null;
+    }
+    function honorBox(p) {
+      var o = honorOf(p); if (!o) return '';
+      var antes = (typeof o.precioAntes === 'number' && o.precioAntes > o.precio) ? '<s>' + money(o.precioAntes) + '</s>' : '';
+      return '<div class="cl-price cl-price--honor"><div class="cl-price-store">' + HONOR_IC + '</div>'
+        + '<div class="cl-price-row"><strong>' + money(o.precio) + '</strong>' + antes + '</div>'
+        + '<a class="cl-btn-honor" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '"><span>Ver en</span> ' + HONOR_IC + ' <span aria-hidden="true">&#8599;</span></a></div>';
     }
     /* Histórico de precio: una sola línea al pie de la tarjeta. NO expande la tarjeta: abre una
        ventana superpuesta (cmx-historico.js), donde sí caben las fechas, los precios y el registro. */
@@ -510,6 +529,7 @@
       var t = e.target, el;
       if (t.closest('[data-cmp-guia]')) { ga('comparativa_volver_guia', { page_section: cfg.section }); return; }
       if ((el = t.closest('.cl-btn-ml[data-n]'))) { ga('affiliate_click_ml', { platform: 'mercado_libre', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
+      if ((el = t.closest('.cl-btn-honor[data-n]'))) { ga('affiliate_click_honor', { platform: 'honor', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
       if ((el = t.closest('[data-hist]'))) { abrirHist(el); return; }
       if ((el = t.closest('[data-var]'))) { st.vsel[String(el.closest('.cl-card').getAttribute('data-id'))] = el.getAttribute('data-var'); render(); return; }
       if ((el = t.closest('[data-chip]'))) { removeChip(el.getAttribute('data-chip')); return; }
