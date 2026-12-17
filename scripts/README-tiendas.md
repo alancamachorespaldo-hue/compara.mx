@@ -116,9 +116,19 @@ node scripts/cruzar-honor.mjs [--dry-run]
   lleva el resumen a `datos.json` (`honor`) y escribe el detalle en `scripts/centro-honor.json`.
   El panel deja revisar, vincular con una ficha de ML (o marcar ficha nueva), elegir qué publicar
   y «Copiar para publicar». Las decisiones viven en la colección `honor` del artifact.
-- **Siguientes:** `aplicar-honor.mjs` (el motor de publicación: añade la oferta a la ficha de ML o
-  crea ficha nueva, escribe base + página), tarjeta con segunda caja HONOR, precios/disponibilidad
-  en el workflow (abrir el `aw_deep_link`), histórico y alertas por tienda. Ver `PROPUESTA_HONOR_MULTITIENDA.md`.
+- **Fase 5 (hecha):** `aplicar-honor.mjs` aplica lo aprobado a `merged-admin.json`: `decision:'link'`
+  añade la oferta al `ofertas[]` de la ficha de ML (aditivo); `decision:'nuevo'` crea ficha solo-HONOR
+  en categorías PLANAS (smartwatches, audífonos, laptops). En FAMILIAS (celulares, tablets) una ficha
+  nueva es una variante de un modelo: se reporta para alta manual (regla de `_familias-alta.js`), no
+  se crea sola. Escribe solo la base, no la tarjeta de la página (ver abajo).
+- **Siguientes (lo que falta para que se VEA en el sitio):**
+  1. **Tarjeta con segunda caja HONOR** en `cmx-list.js` (hoy pinta solo Mercado Libre) + escribir la
+     oferta en el array JS de la página. Sin esto, una oferta en la base no se ve, y una ficha
+     solo-HONOR saldría sin precio ni botón.
+  2. Alta de variantes de HONOR en celulares/tablets (familias).
+  3. Precios y disponibilidad en el workflow (abrir el `aw_deep_link`, detectar «Notifícame»).
+  4. Histórico y alertas por tienda.
+  Ver `PROPUESTA_HONOR_MULTITIENDA.md`.
 
 ### Al republicar el Centro
 Hay que incluir `honor.json` en el mapa de archivos, junto a los fijos (`datos.json`,
