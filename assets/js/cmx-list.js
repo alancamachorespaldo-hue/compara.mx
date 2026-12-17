@@ -257,6 +257,9 @@
     function stores(p, v, vv, d) {
       var hb = honorBox(p);
       if (!hb) return mlBox(p, v, vv, d);
+      var mlLink = cfg.link ? cfg.link(p, vv) : '';
+      var mlHas = !!(mlLink && mlLink !== 'null' && mlLink !== 'undefined');
+      if (!mlHas) return '<div class="cl-stores cl-stores--solo">' + hb + '</div>'; // producto solo-HONOR
       return '<div class="cl-stores">' + mlBox(p, v, vv, d) + hb + '</div>';
     }
     function mlBox(p, v, vv, d) {

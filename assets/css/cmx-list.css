@@ -151,6 +151,7 @@
 /* Dos tiendas, lado a lado. El contenedor baja al pie de la tarjeta (antes lo hacía cada .cl-price). */
 .cl-stores { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
 .cl-stores .cl-price { margin-top: 0; grid-template-rows: auto 1fr auto; }
+.cl-stores--solo { grid-template-columns: 1fr; }
 /* Segunda tienda: HONOR. Caja neutra, con el logo oficial y botón BLANCO de letras negras. */
 .cl-price--honor { margin-top: 8px; background: #F7F8FA; border-color: #E4E7EC; }
 .cl-stores .cl-price--honor { margin-top: 0; }
