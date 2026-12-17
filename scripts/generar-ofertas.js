@@ -345,7 +345,7 @@ function tarjetaSuelta(o, cfg) {
     : '<li class="is-none">Especificaciones no disponibles</li>';
   const histBtn = o.hist
     ? `<button type="button" class="cl-hist-b" data-hist="${esc(o.cat + ':' + o.id)}">${ic('chart', 16)}<span class="lg">Histórico de precio · 30 días</span><span class="sm">Histórico · 30 días</span>${ic('arrow', 15)}</button>`
-    : '';
+    : `<p class="of-hist-none">${ic('chart', 14)} Lo seguimos desde hace pocos días: aún no hay gráfica</p>`;
   return `<article class="cl-card" data-id="${esc(o.id)}" data-cat="${esc(o.cat)}">`
     + `<div class="cl-card-top">${cfg.badge}`
     + `<button type="button" class="cl-fav" data-fav aria-pressed="false" aria-label="Avisarme por correo si baja de precio: ${name}">${ic('mail', 15)}<span>Avísame si baja</span></button></div>`
