@@ -27,13 +27,19 @@ import { planas, familias as familiasCats } from './categorias.js';
 const ROOT = resolve(import.meta.dirname, '..');
 const db = JSON.parse(readFileSync(resolve(ROOT, 'scripts/merged-admin.json'), 'utf8'));
 
+// "Tiene alguna tienda" = ML, Amazon, o una oferta de OTRA tienda (HONOR) vendible: con enlace,
+// precio y no pausada/agotada. Un producto solo-HONOR no tiene linkML ni linkAmz, así que sin esto
+// el loop de pausas lo borraba de la página aunque tuviera una oferta viva. Es el gemelo, en las
+// páginas, del filtro `items` de cada listado: lo que no tiene ninguna tienda no se ve.
+const HON = `var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};`;
+
 // Loop para arrays planos. Quita el producto si al aplicar la pausa se queda SIN NINGUNA tienda:
 // desde la baja de la cuenta de Amazon casi ningún producto tiene linkAmz, así que pausar ML
 // dejaba la tarjeta en la página sin precio y sin botón.
-const loopFor = v => `\n/*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=${v}.length-1;_i>=0;_i--){var _p=${v}[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)${v}.splice(_i,1);}}catch(e){}\n`;
+const loopFor = v => `\n/*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');${HON}for(var _i=${v}.length-1;_i>=0;_i--){var _p=${v}[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))${v}.splice(_i,1);}}catch(e){}\n`;
 
 // Loop para familias+variantes (celulares). Cada variante trae su propio id desde nov-2026.
-const loopForCel = v => `\n/*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _fi=${v}.length-1;_fi>=0;_fi--){var _f=${v}[_fi];for(var _vi=(_f.variantes||[]).length-1;_vi>=0;_vi--){var _v=_f.variantes[_vi];var _z=_PZ[_v.id];if(!_z)continue;if(_z.ml){_v.linkML=null;_v.precio=null;_v.precioML=null;_v.pausaML=true;}if(_z.amz){_v.linkAmz=null;_v.precioAmz=null;_v.pausaAmz=true;}}_f.variantes=(_f.variantes||[]).filter(function(vv){return vv.linkML||vv.linkAmz;});if(!_f.variantes.length)${v}.splice(_fi,1);}}catch(e){}\n`;
+const loopForCel = v => `\n/*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');${HON}for(var _fi=${v}.length-1;_fi>=0;_fi--){var _f=${v}[_fi];for(var _vi=(_f.variantes||[]).length-1;_vi>=0;_vi--){var _v=_f.variantes[_vi];var _z=_PZ[_v.id];if(!_z)continue;if(_z.ml){_v.linkML=null;_v.precio=null;_v.precioML=null;_v.pausaML=true;}if(_z.amz){_v.linkAmz=null;_v.precioAmz=null;_v.pausaAmz=true;}}_f.variantes=(_f.variantes||[]).filter(function(vv){return vv.linkML||vv.linkAmz||_hon(vv);});if(!_f.variantes.length)${v}.splice(_fi,1);}}catch(e){}\n`;
 
 /** Texto del array JS `varName` dentro del HTML (con los corchetes). */
 function textoArray(html, varName) {
