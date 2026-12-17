@@ -88,10 +88,30 @@ Qué hace con cada fila (medido sobre las 90 reales):
 
 Cada producto entra como `estado:'pendiente'` y `mlId:null`: nada está vinculado ni publicado.
 
+## El cruce ML↔HONOR: `scripts/cruzar-honor.mjs`
+
+Anota en cada producto de la bandeja un `_cruce` con los candidatos de ML. **No fusiona nada, no
+toca `merged-admin.json`, no asigna `mlId` definitivo: solo propone.** La vinculación real es manual
+en el Centro (fase siguiente).
+
+```bash
+node scripts/cruzar-honor.mjs [--dry-run]
+```
+
+- **La base de ML no guarda GTIN** de forma general (0 de 146 celulares en `_mlAtributos`), aunque
+  algunas fichas sí traen el campo top-level `gtin`: cuando coincide con el EAN de HONOR, es
+  `seguro`. El resto se cruza por **marca + modelo (normalizado) + RAM + almacenamiento**.
+- Estados: `seguro` (GTIN igual, o modelo exacto + RAM + almacenamiento únicos),
+  `candidato` (parecido pero no inequívoco: varios, o `600` vs `600e`, o relojes/audio sin RAM),
+  `sin_match` (ficha nueva solo-HONOR). Nunca fusiona por nombre parecido.
+- Medido el 16-dic-2026: **5 seguros, 19 candidatos, 59 sin match** (tablets, laptops y audio no
+  existen aún en ML).
+
 ## Fases
 
 - **Fase 1 (hecha):** `tiendas.js` + esquema `ofertas[]` + validación en `check-site.js` + este doc.
 - **Fase 2 (hecha):** `importar-honor.mjs` → `bandeja-honor.json`. Nada visible, nada publicado.
-- **Siguientes:** cruzar ML↔HONOR por EAN/modelo + vinculación manual en el Centro, tarjeta con
-  segunda caja, precios/disponibilidad en el workflow, histórico y alertas por tienda. Ver
+- **Fase 3 (hecha):** `cruzar-honor.mjs` anota `_cruce` (seguro/candidato/sin_match). Solo propone.
+- **Siguientes:** vinculación manual + alta en el Centro, tarjeta con segunda caja (`aplicar-honor.mjs`),
+  precios/disponibilidad en el workflow, histórico y alertas por tienda. Ver
   `PROPUESTA_HONOR_MULTITIENDA.md`.
