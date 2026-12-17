@@ -1010,7 +1010,18 @@ const productos = [
     imagen: "https://http2.mlstatic.com/D_NQ_NP_847332-MLA116048397408_092026-F.jpg",
     especs: { forma: "Rectangular", compatibilidad: "Android e iOS", intercambiables: "Sí", armazon: "Plástico" },
   },
-  
+  {
+    id: 67,
+    nombre: "Ray-Ban Gafas Con Meta IA RW4012 601SSB 50-22 Wayfarer Gen 2 Negro",
+    marca: "Ray-Ban",
+    mlId: null,
+    linkML: "https://meli.la/21mkyZV",
+    precioML: 9999,
+    vendidos: 1000,
+    estrellas: 4.9,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_793576-MLA105021344493_012026-F.jpg",
+    especs: { forma: "Cuadrada", compatibilidad: "Solo Android", intercambiables: "No", armazon: "Inyectado", micas: "Filtro de luz azul" },
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz)productos.splice(_i,1);}}catch(e){}
 
