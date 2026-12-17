@@ -335,9 +335,10 @@ function seccion(sec) {
     + `</section>`;
 }
 
-/* ── Mínimos históricos: tarjeta sin comparador (hereda histórico y favoritos por
-   delegación en cmx-ofertas.js; el pick de comparar se omite vía .of-sec-min). ── */
-function tarjetaMin(o) {
+/* ── Tarjeta sin comparador (la usan mínimos y mayores descuentos): hereda histórico
+   y favoritos por delegación en cmx-ofertas.js; el pick de comparar se omite porque
+   el clic de tarjeta ignora .of-sec-min y .of-sec-top. `cfg` pone badge, drop y nota. */
+function tarjetaSuelta(o, cfg) {
   const name = esc(o.nombre);
   const specs = o.especs.length
     ? o.especs.map(([l, v]) => `<li>${ic(IC[ICONOS[l]] ? ICONOS[l] : 'tag', 15)}<span><b>${esc(l)}:</b> ${esc(v)}</span></li>`).join('')
@@ -345,19 +346,35 @@ function tarjetaMin(o) {
   const histBtn = o.hist
     ? `<button type="button" class="cl-hist-b" data-hist="${esc(o.cat + ':' + o.id)}">${ic('chart', 16)}<span class="lg">Histórico de precio · 30 días</span><span class="sm">Histórico · 30 días</span>${ic('arrow', 15)}</button>`
     : '';
-  const desde = o.desde ? ` desde el ${esc(fechaLarga(o.desde))}` : '';
   return `<article class="cl-card" data-id="${esc(o.id)}" data-cat="${esc(o.cat)}">`
-    + `<div class="cl-card-top"><span class="of-minbadge">${ic('chart', 14)} En su mínimo</span>`
+    + `<div class="cl-card-top">${cfg.badge}`
     + `<button type="button" class="cl-fav" data-fav aria-pressed="false" aria-label="Avisarme por correo si baja de precio: ${name}">${ic('mail', 15)}<span>Avísame si baja</span></button></div>`
-    + `<span class="cl-drop">&#8722;${o.pct}% vs. su máximo</span>`
+    + `<span class="cl-drop">${cfg.drop}</span>`
     + `<div class="cl-card-img"><img src="${esc(o.imagen)}" alt="${name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`
     + `<h3 class="cl-card-name">${name}</h3>`
     + `<ul class="cl-specs">${specs}</ul>`
     + `<div class="cl-price"><div class="cl-price-store"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span>Mercado<br>Libre</span></div>`
     + `<div class="cl-price-row"><strong>${esc(money(o.precio))} MXN</strong><s>${esc(money(o.antes))} MXN</s></div>`
-    + `<p class="of-note">Su precio más bajo registrado${desde}</p>`
+    + `<p class="of-note">${cfg.nota}</p>`
     + `<a class="cl-btn-ml" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener" data-n="${name}" data-v="${o.precio}"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a></div>`
     + `${histBtn}</article>`;
+}
+
+function tarjetaMin(o) {
+  const desde = o.desde ? ` desde el ${esc(fechaLarga(o.desde))}` : '';
+  return tarjetaSuelta(o, {
+    badge: `<span class="of-minbadge">${ic('chart', 14)} En su mínimo</span>`,
+    drop: `&#8722;${o.pct}% vs. su máximo`,
+    nota: `Su precio más bajo registrado${desde}`,
+  });
+}
+
+function tarjetaTop(o) {
+  return tarjetaSuelta(o, {
+    badge: `<span class="of-topbadge">${ic('tag', 14)} Mayor descuento</span>`,
+    drop: `&#8722;${o.pct}% · Bajó ${esc(money(o.ahorro))}`,
+    nota: `Antes ${esc(money(o.antes))}${o.catTitulo ? ' · ' + esc(o.catTitulo) : ''}`,
+  });
 }
 
 function seccionMinimos(items) {
@@ -375,6 +392,36 @@ function seccionMinimos(items) {
     + `</section>`;
 }
 
+/** Las bajadas más grandes de TODO el sitio, de cualquier categoría. */
+const TOPE_TOP = 16;
+function recolectarTop(grupos) {
+  const items = [];
+  for (const g of grupos) for (const s of g.secciones) {
+    for (const o of s.items) {
+      if (o.atipico) continue;                         // un salto atípico no es un descuento real
+      if (!(o.pct > 0) || !(o.ahorro > 0)) continue;
+      items.push({ ...o, cat: s.cat, catTitulo: s.titulo });
+    }
+  }
+  items.sort((a, b) => b.pct - a.pct || b.ahorro - a.ahorro);
+  return items.slice(0, TOPE_TOP);
+}
+
+function seccionTop(items) {
+  if (!items.length) return '';
+  const n = items.length;
+  const pctMax = Math.max(...items.map((o) => o.pct));
+  const lead = `Las ${n === 1 ? 'bajada' : n + ' bajadas'} de precio más ${n === 1 ? 'grande' : 'grandes'} de todo el sitio ahora mismo, de cualquier categoría`
+    + `: la mayor es de ${pctMax} %. El "antes" es el precio más alto de la racha reciente, no una promoción que nos manden; los revisamos a diario.`;
+  return `<section class="of-sec of-sec-top" id="of-top" aria-labelledby="of-h-top">`
+    + `<header class="of-sec-hd"><div><h2 id="of-h-top">Los mayores descuentos de hoy <em>${n} ${n === 1 ? 'oferta' : 'ofertas'}</em></h2>`
+    + `<p class="of-sec-lead">${esc(lead)}</p></div></header>`
+    + `<div class="of-row-wrap"><button type="button" class="of-nav of-prev" data-nav="-1" aria-label="Ver descuentos anteriores">‹</button>`
+    + `<div class="of-row" role="list">${items.map(tarjetaTop).join('')}</div>`
+    + `<button type="button" class="of-nav of-next" data-nav="1" aria-label="Ver más descuentos">›</button></div>`
+    + `</section>`;
+}
+
 function indice(grupos) {
   return grupos.map((g) => `<div class="of-ix-g"><h3><span aria-hidden="true">${g.icono}</span> ${esc(g.titulo)}</h3><ul>`
     + g.secciones.map((s) => `<li><a href="#of-${esc(s.cat)}" data-ix="of-${esc(s.cat)}">${esc(s.titulo)} <em>${s.total}</em></a></li>`).join('')
@@ -382,7 +429,7 @@ function indice(grupos) {
 }
 
 /* ── Histórico recortado ─────────────────────────────────────────────────────── */
-function historicoOfertas(grupos, minimos) {
+function historicoOfertas(grupos, minimos, top) {
   const cats = grupos.flatMap((g) => g.secciones.map((s) => s.cat));
   const base = cats.map(historico).filter(Boolean)
     .slice().sort((a, b) => (b.fechas || []).length - (a.fechas || []).length)[0];
@@ -398,7 +445,7 @@ function historicoOfertas(grupos, minimos) {
       if (graficable(d)) productos[s.cat + ':' + o.id] = d;
     }
   }
-  for (const o of minimos || []) {
+  for (const o of [...(minimos || []), ...(top || [])]) {
     const h = historico(o.cat);
     if (!h || (h.fechas || []).join() !== clave) continue;
     const d = h.productos[o.id];
@@ -411,6 +458,7 @@ function historicoOfertas(grupos, minimos) {
 /* ── Salida ──────────────────────────────────────────────────────────────────── */
 const grupos = recolectar();
 const minimos = recolectarMinimos();
+const top = recolectarTop(grupos);
 const secciones = grupos.flatMap((g) => g.secciones);
 const totalProd = secciones.reduce((n, s) => n + s.total, 0);
 const totalEnPagina = secciones.reduce((n, s) => n + Math.min(s.total, TOPE), 0);
@@ -418,7 +466,7 @@ const ahorroMax = secciones.length ? Math.max(...secciones.flatMap((s) => s.item
 const pctMax = secciones.length ? Math.max(...secciones.flatMap((s) => s.items.map((o) => o.pct))) : 0;
 const hoy = new Date().toISOString().slice(0, 10);
 
-const hist = historicoOfertas(grupos, minimos);
+const hist = historicoOfertas(grupos, minimos, top);
 
 const resumen = `<p class="of-sum">`
   + `<span><b>${totalProd}</b> productos bajaron de precio</span>`
@@ -449,6 +497,7 @@ let html = readFileSync(pagina, 'utf8');
 html = bloque(html, 'resumen', resumen);
 html = bloque(html, 'indice', indice(grupos));
 html = bloque(html, 'secciones', sprite() + '\n' + secciones.map(seccion).join('\n'));
+html = bloque(html, 'top', seccionTop(top));
 html = bloque(html, 'minimos', seccionMinimos(minimos));
 html = bloque(html, 'datos', datos);
 
@@ -464,5 +513,6 @@ for (const g of grupos) {
   console.log(`  ${g.titulo}`);
   for (const s of g.secciones) console.log('    ' + s.cat.padEnd(24) + String(s.total).padStart(4) + '  ' + s.url);
 }
+console.log(`  mayores descuentos: ${top.length} productos`);
 console.log(`  mínimos históricos: ${minimos.length} productos`);
 if (hist) console.log(`  histórico recortado: ${Object.keys(hist.productos).length} productos`);
