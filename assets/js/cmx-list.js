@@ -51,7 +51,30 @@
     var st = { sel: {}, max: null, drop: false, favOnly: false, q: '', ver: '', sort: 'default', shown: PAGE, picked: [], vsel: {} };
     var favKey = 'comparalo:fav:' + (cfg.favKey || cfg.section);
     var favs = (function () { try { return new Set(JSON.parse(localStorage.getItem(favKey) || '[]')); } catch (e) { return new Set(); } })();
-    var price = cfg.price, byId = {};
+    var byId = {};
+    /* La oferta de HONOR vendible de un objeto (variante o producto): con enlace, precio y no
+       pausada/agotada. Única fuente de verdad para "¿tiene tienda HONOR usable?" y para su precio. */
+    var MALOS_OF = { pausada: 1, agotado: 1, omitida: 1, no_existe: 1 };
+    var hvend = function (src) {
+      if (!src || !Array.isArray(src.ofertas)) return null;
+      for (var i = 0; i < src.ofertas.length; i++) {
+        var o = src.ofertas[i];
+        if (o && o.tienda === 'honor' && o.link && typeof o.precio === 'number' && !MALOS_OF[o.estado]) return o;
+      }
+      return null;
+    };
+    /* El precio para orden, filtros y rango. Toma el de ML (cfg.price); si no hay —una variante o
+       un producto solo-HONOR—, cae al precio de la oferta de HONOR vendible. Sin `v` y con variantes,
+       la más barata entre ellas. No usa V() a propósito: esto corre antes de definir V (rango, L57). */
+    var price = function (p, v) {
+      var n = cfg.price(p, v);
+      if (typeof n === 'number') return n;
+      if (v !== undefined) { var o = hvend(v); return o ? o.precio : n; }
+      var best = null, list = cfg.variants ? cfg.variants.list(p) : [p];
+      for (var i = 0; i < list.length; i++) { var oo = hvend(list[i]); if (oo && (best == null || oo.precio < best)) best = oo.precio; }
+      if (best == null) { var op = hvend(p); if (op) best = op.precio; }
+      return best == null ? n : best;
+    };
     if (cfg.historico && window.cmxHist) window.cmxHist.init(cfg.historico);
     items.forEach(function (p) { byId[String(p.id)] = p; });
     var prices = items.map(function (p) { return price(p); }).filter(function (v) { return typeof v === 'number'; });
@@ -68,7 +91,7 @@
       if (!vmap) return [];
       var seen = {}, out = [];
       vmap.list(p).forEach(function (v) {
-        if (vmap.usable && !vmap.usable(v)) return;
+        if (vmap.usable && !vmap.usable(v) && !hvend(v)) return;
         var l = vmap.chip(v); if (seen[l]) return; seen[l] = 1; out.push({ v: v, label: l });
       });
       return out;
@@ -273,12 +296,7 @@
        igual que siempre (solo Mercado Libre). */
     function honorOf(p, vv) {
       // La oferta vive en el producto (páginas planas) o en la VARIANTE seleccionada (familias).
-      var src = (vv && typeof vv === 'object' && Array.isArray(vv.ofertas)) ? vv : p;
-      if (!src || !Array.isArray(src.ofertas)) return null;
-      var malos = { pausada: 1, agotado: 1, omitida: 1, no_existe: 1 };
-      return src.ofertas.filter(function (o) {
-        return o && o.tienda === 'honor' && o.link && typeof o.precio === 'number' && !malos[o.estado];
-      })[0] || null;
+      return hvend((vv && typeof vv === 'object' && Array.isArray(vv.ofertas)) ? vv : p);
     }
     function honorBox(p, vv) {
       var o = honorOf(p, vv); if (!o) return '';

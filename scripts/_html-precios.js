@@ -636,7 +636,14 @@ function objEnLinea(obj, esquema) {
     if (v === undefined || v === null) return 'null';
     if (typeof v === 'number') return Number.isFinite(v) ? String(+v.toFixed(2)) : 'null';
     if (typeof v === 'boolean') return String(v);
-    if (Array.isArray(v)) return '[' + v.map(lit).join(', ') + ']';
+    // Un array de PRIMITIVOS mantiene el estilo con espacios (`["a", "b"]`). Un array de objetos
+    // —como `ofertas: [{tienda:'honor', …}]`— o un objeto suelto se vuelca con JSON.stringify, que
+    // es JS válido (comillas dobles en las claves) y no pierde los campos anidados, que es justo lo
+    // que pasaba al mapear lit sobre cada objeto (quedaba "[object Object]").
+    if (Array.isArray(v)) {
+      return v.every(x => x === null || typeof x !== 'object') ? '[' + v.map(lit).join(', ') + ']' : JSON.stringify(v);
+    }
+    if (typeof v === 'object') return JSON.stringify(v);
     return JSON.stringify(String(v));
   };
   return '{ ' + esquema.map(k => `${k}: ${lit(obj[k])}`).join(', ') + ' }';
@@ -778,6 +785,10 @@ export function agregarVariantes(abs, varName, items, opts = {}) {
     const rica = existentes.reduce((a, b) => (Object.keys(b).length > Object.keys(a || {}).length ? b : a), existentes[0]);
     const esquema = Object.keys(rica ?? {});
     for (const k of esquemaGlobal) if (!esquema.includes(k)) esquema.push(k);
+    // Claves que trae la variante NUEVA y no está en ninguna de las que ya hay: así una variante
+    // solo-HONOR mete su `ofertas` aunque las variantes de ML de la familia no lo tengan. Sin esto
+    // objEnLinea escribiría solo el esquema viejo y la oferta se perdería (la tarjeta no la vería).
+    for (const v of nuevas) for (const k of Object.keys(v)) if (!esquema.includes(k)) esquema.push(k);
     const posiciones = (familias[i].variantes ?? []).map(v => posDe(v));
 
     for (const v of nuevas.sort((a, b) => posDe(a) - posDe(b))) {
