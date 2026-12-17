@@ -753,6 +753,7 @@ node scripts/check-site.js" type="button">Copiar</button></div></div></li>
       <section class="view" id="v-plan" hidden></section>
       <section class="view" id="v-redes" hidden></section>
       <section class="view" id="v-avisos" hidden></section>
+      <section class="view" id="v-honor" hidden></section>
     </div>
   </div>
 </div>
@@ -800,7 +801,8 @@ var MODULOS=[
   {id:'visitantes',ico:'⊙',nombre:'Historial de visitantes',titulo:'Historial de visitantes',sub:'Quién llegó, por dónde pasó y a qué le dio clic, visitante por visitante',grupo:'Crecimiento'},
   {id:'plan',ico:'◎',nombre:'Planificador',titulo:'Planificador',sub:'Tareas de la semana, objetivos y avances, guardados en tu cuenta',grupo:'Crecimiento'},
   {id:'redes',ico:'◉',nombre:'Redes sociales',titulo:'Redes sociales',sub:'Arma la publicación, guárdala y publícala en Facebook e Instagram',grupo:'Crecimiento'},
-  {id:'avisos',ico:'✉',nombre:'Avisos de precio',titulo:'Avisos de precio',sub:'Quién dejó su correo, qué sigue y si ya se le avisó',grupo:'Crecimiento'}
+  {id:'avisos',ico:'✉',nombre:'Avisos de precio',titulo:'Avisos de precio',sub:'Quién dejó su correo, qué sigue y si ya se le avisó',grupo:'Crecimiento'},
+  {id:'honor',ico:'✦',nombre:'HONOR',titulo:'HONOR (tienda)',sub:'Revisa el feed de HONOR, vincula con fichas de ML y elige qué publicar',grupo:'Tiendas'}
 ];
 /* Nada pendiente por ahora: Redes sociales se construyó el 1-dic-2026. Se queda la
    maquinaria porque es la forma de anunciar un módulo a medias sin fingir que existe. */
@@ -841,6 +843,7 @@ function ir(id){
   if(id==='analitica')pintarAnalitica();
   if(id==='visitantes')pintarVisitantes();
   if(id==='avisos')pintarAvisos();
+  if(id==='honor')pintarHonor();
   if(PENDIENTES[id])pintarPendiente(id);
   window.scrollTo({top:0,behavior:'auto'});
 }
@@ -5055,6 +5058,13 @@ function iniciarPlan(){
       if(VIEW==='redes')rRefrescar(); else rBadge();
       if(VIEW==='plan')pRefrescar();
     },function(){});
+    // Decisiones de HONOR: con qué ficha de ML se vincula cada producto del feed, cuál se crea
+    // nuevo y cuál se publica. Vive en el artifact, nunca en el repo, hasta que se copia y aplica
+    // con aplicar-honor.mjs.
+    db.collection('honor').onSnapshot(function(s2){
+      HONORDEC={}; s2.docs.forEach(function(d2){var o=pCopia(d2.data());HONORDEC[d2.id]=o});
+      if(VIEW==='honor')pintarHonor();
+    },function(){});
     // Analítica al día sin republicar: la tarea programada «Centro · analítica al día» sube cada
     // mañana analitica.json partido en trozos (scripts/analitica-db.js). Se usa si es más nuevo
     // que el analitica.json publicado al lado de la página.
@@ -5105,7 +5115,7 @@ function pCopia(x){try{return x?JSON.parse(JSON.stringify(x)):{}}catch(e){return
 function pMigrarLocal(db){
   var K='cmx-centro-plan-local', d;
   try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return}
-  var cols=['tareas','objetivos','kpis','semanas','bandeja','productos','especs','nutrimental'], pend=0, n=0;
+  var cols=['tareas','objetivos','kpis','semanas','bandeja','productos','especs','nutrimental','honor'], pend=0, n=0;
   var fin=function(){
     if(--pend>0)return;
     if(n)toast(n+(n===1?' cosa guardada':' cosas guardadas')+' solo en este navegador se subieron a tu cuenta');
@@ -7889,6 +7899,123 @@ el('themeBtn').addEventListener('click',function(){
   store('tema',oscuro?'light':'dark');
 });
 (function(){var t=store('tema');if(t)document.documentElement.setAttribute('data-theme',t)})();
+
+/* ───────── HONOR (tienda del feed de Awin) ─────────
+   Revisar el feed, vincular cada producto con una ficha de ML (o marcarlo ficha nueva) y elegir
+   qué publicar. El resumen (conteos y cruce) viene en D.honor desde datos.json; el detalle, en
+   honor.json, que se pide aparte (como la bandeja de ML). Las decisiones se guardan en la
+   colección `honor` del artifact, nunca en el repo, hasta que se copian y se aplican con
+   aplicar-honor.mjs. Accesorios y garantías quedan FUERA del piloto. */
+var HONOR=null, HONORCARGA=false, HONORDEC={}, HF={cat:'',estado:''};
+function hMoney(n){return (n==null||n==='')?'—':'$'+Number(n).toLocaleString('es-MX')}
+function honorDec(p){
+  var d=HONORDEC[p.id];
+  if(d&&d.decision)return d;
+  var cr=p._cruce||{};
+  if(cr.estado==='seguro'&&cr.mlId)return {decision:'link',mlId:cr.mlId,incluir:true};
+  if(cr.estado==='sin_match')return {decision:'nuevo',mlId:null,incluir:false};
+  return {decision:'omitir',mlId:null,incluir:false};
+}
+function honorSet(id,patch){
+  var d=HONORDEC[id]||{}; for(var k in patch)d[k]=patch[k]; HONORDEC[id]=d;
+  if(PDB)try{PDB.collection('honor').doc(id).set(d)}catch(e){}
+}
+function honorElegidos(){
+  if(!HONOR)return [];
+  return (HONOR.productos||[]).filter(function(p){
+    if(p.tipo!=='producto'||!p.categoria)return false;
+    var d=honorDec(p); return d.incluir&&d.decision!=='omitir';
+  });
+}
+function honorCopiar(){
+  var out=honorElegidos().map(function(p){
+    var d=honorDec(p);
+    return {id:p.id,ean:p.ean,categoria:p.categoria,decision:d.decision,mlId:d.decision==='link'?(d.mlId||null):null,
+      nombre:p.nombre,modelo:p.modelo,marca:'honor',ram:p.ram,ramVirtual:p.ramVirtual,almacenamiento:p.almacenamiento,
+      colorCrudo:p.colorCrudo,oferta:p.oferta,imagen:p.imagen,fichaUrl:p.fichaUrl};
+  });
+  if(!out.length){toast('No hay productos marcados para publicar');return;}
+  copiar(JSON.stringify({tienda:'honor',publicar:out}));
+}
+var HBADGE={seguro:['#0a7','Seguro'],candidato:['#c80','Candidato'],sin_match:['#777','Ficha nueva']};
+function honorEstado(p){return (p._cruce&&p._cruce.estado)||'sin_match'}
+function pintarHonor(){
+  var c=el('v-honor'); if(!c)return;
+  var H=D&&D.honor;
+  if(!H){c.innerHTML='<div class="card"><div class="h">HONOR</div><p class="sm">Aún no hay feed importado. Corre <code>node scripts/importar-honor.mjs --feed=…</code>, luego <code>node scripts/cruzar-honor.mjs</code> y <code>node scripts/generar-centro.js</code>, y vuelve a publicar el Centro.</p></div>';return;}
+  if(!HONOR&&!HONORCARGA){
+    HONORCARGA=true;
+    fetch('honor.json').then(function(r){return r.ok?r.json():null}).then(function(j){HONORCARGA=false;HONOR=j||{productos:[]};if(VIEW==='honor')pintarHonor()}).catch(function(){HONORCARGA=false;HONOR={productos:[]};if(VIEW==='honor')pintarHonor()});
+  }
+  var html='';
+  // resumen
+  html+='<div class="card"><div class="h">Feed de HONOR</div>'+
+    '<p class="sm">'+H.productos+' productos · '+H.cruce.seguro+' seguros · '+H.cruce.candidato+' candidatos · '+H.cruce.sin_match+' fichas nuevas. '+
+    '<b>'+H.accesorios+'</b> accesorios y <b>'+H.garantias+'</b> garantías quedan fuera del piloto. '+
+    'Nada se publica al elegir aquí: se copia el JSON y lo aplica el workflow.</p>'+
+    '<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">';
+  html+='<select id="hCat" class="inp sm"><option value="">Todas las categorías ('+H.productos+')</option>'+
+    H.categorias.map(function(x){return '<option value="'+esc(x.clave)+'"'+(HF.cat===x.clave?' selected':'')+'>'+esc(x.titulo)+' ('+x.total+')</option>'}).join('')+'</select>';
+  html+='<select id="hEst" class="inp sm"><option value="">Cualquier estado</option>'+
+    ['seguro','candidato','sin_match'].map(function(e){return '<option value="'+e+'"'+(HF.estado===e?' selected':'')+'>'+HBADGE[e][1]+'</option>'}).join('')+'</select>';
+  html+='</div></div>';
+
+  if(!HONOR){c.innerHTML=html+'<div class="card"><p class="sm">Cargando fichas de HONOR…</p></div>';return;}
+
+  var prods=(HONOR.productos||[]).filter(function(p){return p.tipo==='producto'&&p.categoria;});
+  if(HF.cat)prods=prods.filter(function(p){return p.categoria===HF.cat});
+  if(HF.estado)prods=prods.filter(function(p){return honorEstado(p)===HF.estado});
+
+  html+='<div class="card"><div class="row" style="justify-content:space-between;align-items:center">'+
+    '<div class="sm"><b id="hN">'+honorElegidos().length+'</b> marcados para publicar</div>'+
+    '<button class="btn" type="button" id="hCopiar">Copiar para publicar</button></div></div>';
+
+  html+='<div style="display:flex;flex-direction:column;gap:10px">';
+  prods.forEach(function(p){
+    var est=honorEstado(p), b=HBADGE[est], d=honorDec(p), cr=p._cruce||{};
+    var specs=[p.ram?p.ram+'+'+(p.ramVirtual?p.ramVirtual+' ':'')+'GB':'', p.almacenamiento?p.almacenamiento+' GB':'', p.colorCrudo||''].filter(Boolean).join(' · ');
+    var antes=p.oferta&&p.oferta.precioAntes?' <s class="sm" style="color:#999">'+hMoney(p.oferta.precioAntes)+'</s>':'';
+    // selector de decisión
+    var opts='';
+    (cr.candidatos||[]).forEach(function(cand){
+      opts+='<option value="link:'+esc(cand.mlId)+'"'+(d.decision==='link'&&d.mlId===cand.mlId?' selected':'')+'>Vincular: '+esc((cand.nombre||'').slice(0,46))+'</option>';
+    });
+    opts+='<option value="nuevo"'+(d.decision==='nuevo'?' selected':'')+'>Crear ficha nueva (solo HONOR)</option>';
+    opts+='<option value="omitir"'+(d.decision==='omitir'?' selected':'')+'>Omitir por ahora</option>';
+    html+='<div class="card" style="border-left:3px solid '+b[0]+'">'+
+      '<div class="row" style="justify-content:space-between;gap:8px;align-items:flex-start">'+
+        '<div style="min-width:0"><div style="font-weight:700">'+esc(p.nombre)+'</div>'+
+          '<div class="sm">'+esc(specs)+'</div>'+
+          '<div class="sm">'+hMoney(p.oferta&&p.oferta.precio)+antes+' · EAN '+esc(p.ean||'—')+'</div></div>'+
+        '<span class="pill" style="background:'+b[0]+';color:#fff;white-space:nowrap">'+b[1]+'</span>'+
+      '</div>'+
+      '<div class="row" style="gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap">'+
+        '<select class="inp sm" data-hid="'+esc(p.id)+'" style="max-width:360px">'+opts+'</select>'+
+        '<label class="sm" style="display:flex;align-items:center;gap:5px"><input type="checkbox" data-hinc="'+esc(p.id)+'"'+(d.incluir?' checked':'')+'> publicar</label>'+
+        (p.fichaUrl?'<a class="sm" href="'+esc(p.fichaUrl)+'" target="_blank" rel="noopener">ficha HONOR ↗</a>':'')+
+        (p.oferta&&p.oferta.link?'<a class="sm" href="'+esc(p.oferta.link)+'" target="_blank" rel="noopener">enlace afiliado ↗</a>':'')+
+      '</div>'+
+      (cr.motivo?'<div class="sm" style="color:#999;margin-top:4px">'+esc(cr.motivo)+'</div>':'')+
+    '</div>';
+  });
+  html+='</div>';
+  if(!prods.length)html+='<div class="card"><p class="sm">Ningún producto con estos filtros.</p></div>';
+  c.innerHTML=html;
+
+  el('hCat').onchange=function(){HF.cat=this.value;pintarHonor()};
+  el('hEst').onchange=function(){HF.estado=this.value;pintarHonor()};
+  el('hCopiar').onclick=honorCopiar;
+  c.onchange=function(e){
+    var s=e.target.closest('select[data-hid]');
+    if(s){var id=s.getAttribute('data-hid'),v=s.value;
+      if(v.indexOf('link:')===0)honorSet(id,{decision:'link',mlId:v.slice(5)});
+      else honorSet(id,{decision:v,mlId:null});
+      return;}
+    var ck=e.target.closest('input[data-hinc]');
+    if(ck){honorSet(ck.getAttribute('data-hinc'),{incluir:ck.checked});
+      var n=el('hN');if(n)n.textContent=honorElegidos().length; return;}
+  };
+}
 
 /* ───────── arranque ───────── */
 fetch('datos.json').then(function(r){

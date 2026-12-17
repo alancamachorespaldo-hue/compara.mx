@@ -34,6 +34,7 @@ const especsRep = leer('scripts/especs-report.json', {});
 const redesRep = leer('scripts/redes-report.json', null);
 const bandejaRaw = leer('scripts/bandeja-nuevos.json', { categorias: {} });
 const historialRaw = leer('scripts/busquedas-catalogo.json', { busquedas: [] });
+const bandejaHonor = leer('scripts/bandeja-honor.json', null);
 
 const DIAS_OFERTA_AMZ = 7;
 const hoy = new Date();
@@ -398,6 +399,37 @@ for (const f of fs.readdirSync(BANDEJA_DIR)) {
 const viejo = path.join(RAIZ, 'scripts', 'centro-bandeja.json');
 if (fs.existsSync(viejo)) fs.unlinkSync(viejo);
 
+/* ── HONOR (tienda del feed de Awin) ─────────────────────────────────────────
+   Paralelo a la bandeja de ML pero en UN archivo (83 productos, ~95 KB): la de ML se partió por
+   peso (miles de fichas); HONOR cabe entero. Se publica al lado del Centro como honor.json. Los
+   accesorios y garantías quedan FUERA del piloto (decisión de Alan, 16-dic-2026): se cuentan
+   aparte y no se publican. El `_cruce` (seguro/candidato/sin_match) lo anotó cruzar-honor.mjs. */
+let honorSalida = null;
+if (bandejaHonor && Array.isArray(bandejaHonor.productos)) {
+  const prods = bandejaHonor.productos;
+  const tituloCat = (clave) => (porDatos[clave]?.titulo) || CATEGORIAS[clave]?.titulo || clave;
+  const porCat = {};
+  const cruce = { seguro: 0, candidato: 0, sin_match: 0 };
+  let accesorios = 0, garantias = 0, productosN = 0;
+  for (const p of prods) {
+    if (p.tipo === 'garantia') { garantias++; continue; }
+    if (p.tipo === 'accesorio') { accesorios++; continue; }
+    productosN++;
+    const est = (p._cruce && p._cruce.estado) || 'sin_match';
+    if (cruce[est] != null) cruce[est]++;
+    const c = p.categoria || 'sin_categoria';
+    const r = porCat[c] || (porCat[c] = { clave: c, titulo: tituloCat(c), total: 0, seguro: 0, candidato: 0, sin_match: 0 });
+    r.total++; if (r[est] != null) r[est]++;
+  }
+  fs.writeFileSync(path.join(RAIZ, 'scripts', 'centro-honor.json'), JSON.stringify({ generado: bandejaHonor.generado, origen: bandejaHonor.origen || null, productos: prods }));
+  honorSalida = {
+    generado: bandejaHonor.generado || null,
+    total: prods.length, productos: productosN, accesorios, garantias,
+    categorias: Object.values(porCat).sort((a, b) => b.total - a.total),
+    cruce,
+  };
+}
+
 // Auditoría del ciclo nutrimental (Fase 5): por categoría de suplementos, cuántos están verificados
 // (los que se publican), cuántos revisados sin poder publicar y cuántos sin tocar, más el estado del
 // CANDADO de publicación (categorias.js: nutriPublicar). Es lo que el Centro enseña para decidir
@@ -582,6 +614,9 @@ const salida = {
     seVenden: bandejaCats.reduce((n, c) => n + c.seVenden, 0),
     historial: (historialRaw.busquedas || []).slice(0, 20),
   },
+  // HONOR: solo el resumen (conteos y cruce). Las fichas van en honor.json, que el Centro pide
+  // aparte, igual que la bandeja de ML. null si aún no se ha corrido importar-honor.mjs.
+  honor: honorSalida,
   // Lo que salió en redes la última vez que corrió publicar-redes.yml. El Centro lo
   // usa para marcar como publicadas las fichas que el workflow sacó: el workflow no
   // puede escribir en la base del artifact, así que el reporte es el acuse de recibo.
@@ -611,4 +646,5 @@ console.log(`  sin mlId: ${totales.sinMlId} (con link: ${totales.sinMlIdConLink}
 console.log(`  problemas de disponibilidad: ${totales.problemas} · nunca revisados: ${totales.nuncaRevisado}`);
 console.log(`  bandeja: ${salida.bandeja.pendientes} sin publicar en ${bandejaCats.length} categoría(s) → scripts/centro-bandeja/<clave>.json (${bandejaKB.toFixed(0)} KB en total)`);
 console.log('  al republicar el Centro van como bandeja-<clave>.json, uno por categoría');
+if (honorSalida) console.log(`  HONOR: ${honorSalida.productos} productos (${honorSalida.cruce.seguro} seguros, ${honorSalida.cruce.candidato} candidatos, ${honorSalida.cruce.sin_match} nuevos) + ${honorSalida.accesorios} accesorios + ${honorSalida.garantias} garantías → scripts/centro-honor.json`);
 if (sinRegistrar.length) console.log(`  OJO categorías sin registrar en categorias.js: ${sinRegistrar.join(', ')}`);

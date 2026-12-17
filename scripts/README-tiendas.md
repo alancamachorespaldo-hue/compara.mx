@@ -112,6 +112,21 @@ node scripts/cruzar-honor.mjs [--dry-run]
 - **Fase 1 (hecha):** `tiendas.js` + esquema `ofertas[]` + validación en `check-site.js` + este doc.
 - **Fase 2 (hecha):** `importar-honor.mjs` → `bandeja-honor.json`. Nada visible, nada publicado.
 - **Fase 3 (hecha):** `cruzar-honor.mjs` anota `_cruce` (seguro/candidato/sin_match). Solo propone.
-- **Siguientes:** vinculación manual + alta en el Centro, tarjeta con segunda caja (`aplicar-honor.mjs`),
-  precios/disponibilidad en el workflow, histórico y alertas por tienda. Ver
-  `PROPUESTA_HONOR_MULTITIENDA.md`.
+- **Fase 4 (hecha):** panel **HONOR** en el Centro (módulo del grupo «Tiendas»). `generar-centro.js`
+  lleva el resumen a `datos.json` (`honor`) y escribe el detalle en `scripts/centro-honor.json`.
+  El panel deja revisar, vincular con una ficha de ML (o marcar ficha nueva), elegir qué publicar
+  y «Copiar para publicar». Las decisiones viven en la colección `honor` del artifact.
+- **Siguientes:** `aplicar-honor.mjs` (el motor de publicación: añade la oferta a la ficha de ML o
+  crea ficha nueva, escribe base + página), tarjeta con segunda caja HONOR, precios/disponibilidad
+  en el workflow (abrir el `aw_deep_link`), histórico y alertas por tienda. Ver `PROPUESTA_HONOR_MULTITIENDA.md`.
+
+### Al republicar el Centro
+Hay que incluir `honor.json` en el mapa de archivos, junto a los fijos (`datos.json`,
+`imagenes.json`, `analitica.json`) y los `bandeja-<clave>.json`:
+`files: {"datos.json":"scripts/centro-datos.json", …, "honor.json":"scripts/centro-honor.json"}`.
+Sin él, el panel HONOR carga el resumen pero no las fichas.
+
+### El JSON de «Copiar para publicar» (contrato para aplicar-honor.mjs)
+`{ tienda:'honor', publicar:[ { id, ean, categoria, decision:'link'|'nuevo', mlId, nombre, modelo,
+marca, ram, ramVirtual, almacenamiento, colorCrudo, oferta, imagen, fichaUrl } ] }`. `decision:'link'`
+añade la `oferta` al `ofertas[]` de la ficha `mlId`; `decision:'nuevo'` crea ficha solo-HONOR.
