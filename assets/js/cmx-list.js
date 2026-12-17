@@ -250,14 +250,24 @@
         + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
         + '<h3 class="cl-card-name">' + name + '</h3>' + bdgHtml + social(p) + chips
         + '<ul class="cl-specs">' + specs + '</ul>'
-        + '<div class="cl-price"><div class="cl-price-store">' + ML_IC + '<span>Mercado<br>Libre</span></div>'
-        + '<div class="cl-price-row">' + (typeof v === 'number' ? '<strong>' + money(v) + '</strong>' : '<strong>Consulta el precio</strong>') + (d ? '<s>' + money(d.antes) + '</s>' : '') + '</div>'
-        + buy(p, v, vv) + '</div>' + honorBox(p) + histBtn(p, vv) + extraHtml + '</article>';
+        + stores(p, v, vv, d) + histBtn(p, vv) + extraHtml + '</article>';
     }
-    /* Segunda tienda: HONOR. Caja aparte bajo la de Mercado Libre, con el logo oficial y un botón
-       BLANCO de letras negras (identidad de la marca). Solo se pinta si el producto trae una oferta
-       de HONOR vendible en su `ofertas[]` (link + precio y no pausada/agotada). No inventa nada: sin
-       oferta de HONOR, la tarjeta queda igual que siempre (solo Mercado Libre). */
+    /* Las tiendas de la tarjeta. Con solo Mercado Libre, su caja va a todo lo ancho (como siempre).
+       Cuando hay oferta de HONOR, las dos cajas van LADO A LADO en dos columnas. */
+    function stores(p, v, vv, d) {
+      var hb = honorBox(p);
+      if (!hb) return mlBox(p, v, vv, d);
+      return '<div class="cl-stores">' + mlBox(p, v, vv, d) + hb + '</div>';
+    }
+    function mlBox(p, v, vv, d) {
+      return '<div class="cl-price"><div class="cl-price-store">' + ML_IC + '<span>Mercado<br>Libre</span></div>'
+        + '<div class="cl-price-row">' + (typeof v === 'number' ? '<strong>' + money(v) + '</strong>' : '<strong>Consulta el precio</strong>') + (d ? '<s>' + money(d.antes) + '</s>' : '') + '</div>'
+        + buy(p, v, vv) + '</div>';
+    }
+    /* Segunda tienda: HONOR. Caja con el logo oficial y un botón BLANCO de letras negras (identidad
+       de la marca). Solo se pinta si el producto trae una oferta de HONOR vendible en su `ofertas[]`
+       (link + precio y no pausada/agotada). No inventa nada: sin oferta de HONOR, la tarjeta queda
+       igual que siempre (solo Mercado Libre). */
     function honorOf(p) {
       if (!p || !Array.isArray(p.ofertas)) return null;
       var malos = { pausada: 1, agotado: 1, omitida: 1, no_existe: 1 };
