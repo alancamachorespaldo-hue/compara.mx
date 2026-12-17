@@ -65,6 +65,17 @@ const cambios = JSON.parse(readFileSync(resolve(archivo), 'utf8'));
    «Categoría "undefined" no registrada en categorias.js», que no dice nada—. Aquí se reconoce
    el formato ajeno y se dice a dónde va. El de la BANDEJA es {categoria, publicar:[…]}; el de
    «Editado aquí» es [{cat, id, cambios:{…}}]. */
+// El panel HONOR tiene su propio «Copiar para publicar»: { tienda:'honor', publicar:[…] }. Va por
+// aplicar-honor.mjs / publicar-honor.yml, no por aquí. Sin esto el JSON de HONOR caía en el error
+// genérico «Categoría "undefined"…» (pasó el 17-dic-2026 al pegarlo en «Publicar productos nuevos»).
+if (cambios && !Array.isArray(cambios) && cambios.tienda === 'honor') {
+  console.error('Este JSON es del panel HONOR del Centro ({ tienda: "honor", publicar: […] }):');
+  console.error('son ofertas de HONOR, no altas de la bandeja de Mercado Libre.');
+  console.error('Va en el workflow «Publicar ofertas de HONOR» (publicar-honor.yml),');
+  console.error('o en la máquina:  node scripts/aplicar-honor.mjs ' + archivo + ' --aplicar');
+  process.exit(1);
+}
+
 const pareceEdiciones = Array.isArray(cambios)
   ? cambios.some(x => x && x.cambios && (x.cat || x.id))
   : Object.values(cambios || {}).some(x => x && x.cambios);

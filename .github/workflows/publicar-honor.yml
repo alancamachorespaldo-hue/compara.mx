@@ -1,0 +1,117 @@
+name: Publicar ofertas de HONOR
+
+# Publica en el sitio lo que Alan aprobó en el panel HONOR del Centro de Control.
+#
+# Cómo se usa: Centro → panel HONOR → marcas las ofertas → «Copiar para publicar» → aquí, Run
+# workflow, y pegas eso en `publicaciones`. Es el GEMELO de «Publicar productos nuevos», pero para
+# la segunda tienda (HONOR, feed de Awin): el JSON es { tienda: "honor", publicar: [ … ] }.
+#
+# Qué hace (scripts/aplicar-honor.mjs):
+#   · decision 'link'  → añade la oferta de HONOR al ofertas[] de la ficha de ML (aditivo, no toca ML)
+#     y la escribe también en la tarjeta de la página;
+#   · decision 'nuevo' → en celulares Android, da de alta la VARIANTE (capacidad, RAM) si el modelo
+#     ya es familia de la página; en categorías planas, crea la ficha solo-HONOR en la base.
+# Después corre el pipeline de siempre para que el sitio quede coherente (pausas, contadores, Centro).
+
+on:
+  workflow_dispatch:
+    inputs:
+      publicaciones:
+        description: 'El JSON del botón «Copiar para publicar» del panel HONOR'
+        required: true
+        type: string
+      aplicar:
+        description: '¿Publicar de verdad? (si no, solo dice qué haría)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: datos-comparalo
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm install
+
+      - name: Guardar lo pegado en un archivo
+        env:
+          PUBLICACIONES: ${{ inputs.publicaciones }}
+        # Por variable de entorno y no interpolado en el `run`: lo pegado es texto libre y no tiene
+        # por qué acabar dentro de un comando de shell.
+        run: |
+          printf '%s' "$PUBLICACIONES" > honor.json
+          node -e "
+            const c = JSON.parse(require('fs').readFileSync('honor.json','utf8'));
+            if (!c || c.tienda !== 'honor' || !Array.isArray(c.publicar)) {
+              console.error('Esto no es el JSON del panel HONOR (se esperaba { tienda:\"honor\", publicar:[…] }).');
+              process.exit(1);
+            }
+            console.log(c.publicar.length + ' publicacion(es) de HONOR a aplicar');
+          "
+
+      - name: Publicar lo aprobado
+        env:
+          APLICAR: ${{ inputs.aplicar && '--aplicar' || '' }}
+        run: node scripts/aplicar-honor.mjs honor.json $APLICAR
+
+      - name: Aplicar pausas a las páginas
+        if: ${{ inputs.aplicar }}
+        run: node scripts/sync-pausas.js
+
+      - name: Cuadrar los contadores de los hubs
+        if: ${{ inputs.aplicar }}
+        run: node scripts/sync-hub-counts.js
+
+      - name: Resumir todo para el Centro de Control
+        if: ${{ inputs.aplicar }}
+        run: node scripts/generar-centro.js
+
+      - name: Revisar el sitio
+        if: ${{ inputs.aplicar }}
+        run: node scripts/check-site.js
+
+      - name: Revisar que los datos estén sanos
+        if: ${{ inputs.aplicar }}
+        run: node scripts/validar-datos.js
+
+      - name: Commit y push si hay cambios
+        if: ${{ inputs.aplicar }}
+        run: |
+          rm -f honor.json
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # -u y no -A: solo lo ya versionado que esta corrida tocó (la base, las páginas y los
+          # JSON del Centro). Nada de archivos sueltos.
+          git add -u
+          git add scripts/centro-bandeja 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "Sin cambios: ninguna oferta de HONOR entró."
+            exit 0
+          fi
+          git commit -m "feat(tiendas): publicar ofertas de HONOR desde el Centro $(date +'%Y-%m-%d')"
+          for intento in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::El rebase chocó con otro commit del remoto. No se publica nada; revísalo a mano."
+              exit 1
+            fi
+            node scripts/validar-datos.js || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push rechazado (intento $intento de 3); vuelvo a traer el remoto."
+          done
+          exit 1
