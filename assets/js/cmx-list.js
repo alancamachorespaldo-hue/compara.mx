@@ -255,7 +255,7 @@
     /* Las tiendas de la tarjeta. Con solo Mercado Libre, su caja va a todo lo ancho (como siempre).
        Cuando hay oferta de HONOR, las dos cajas van LADO A LADO en dos columnas. */
     function stores(p, v, vv, d) {
-      var hb = honorBox(p);
+      var hb = honorBox(p, vv);
       if (!hb) return mlBox(p, v, vv, d);
       var mlLink = cfg.link ? cfg.link(p, vv) : '';
       var mlHas = !!(mlLink && mlLink !== 'null' && mlLink !== 'undefined');
@@ -271,15 +271,17 @@
        de la marca). Solo se pinta si el producto trae una oferta de HONOR vendible en su `ofertas[]`
        (link + precio y no pausada/agotada). No inventa nada: sin oferta de HONOR, la tarjeta queda
        igual que siempre (solo Mercado Libre). */
-    function honorOf(p) {
-      if (!p || !Array.isArray(p.ofertas)) return null;
+    function honorOf(p, vv) {
+      // La oferta vive en el producto (páginas planas) o en la VARIANTE seleccionada (familias).
+      var src = (vv && typeof vv === 'object' && Array.isArray(vv.ofertas)) ? vv : p;
+      if (!src || !Array.isArray(src.ofertas)) return null;
       var malos = { pausada: 1, agotado: 1, omitida: 1, no_existe: 1 };
-      return p.ofertas.filter(function (o) {
+      return src.ofertas.filter(function (o) {
         return o && o.tienda === 'honor' && o.link && typeof o.precio === 'number' && !malos[o.estado];
       })[0] || null;
     }
-    function honorBox(p) {
-      var o = honorOf(p); if (!o) return '';
+    function honorBox(p, vv) {
+      var o = honorOf(p, vv); if (!o) return '';
       var antes = (typeof o.precioAntes === 'number' && o.precioAntes > o.precio) ? '<s>' + money(o.precioAntes) + '</s>' : '';
       return '<div class="cl-price cl-price--honor"><div class="cl-price-store">' + HONOR_IC + '</div>'
         + '<div class="cl-price-row"><strong>' + money(o.precio) + '</strong>' + antes + '</div>'

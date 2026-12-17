@@ -16,10 +16,12 @@
  *                 variante de un modelo (como iPhone), así que se REPORTA para darla de alta a mano
  *                 con la regla de familias. Darle de alta de oficio metería una tarjeta a medias.
  *
- * QUÉ **NO** HACE (todavía): escribir la tarjeta de HONOR en el array JS de la página. Hoy la
- * tarjeta de los listados pinta SOLO Mercado Libre; hasta que aprenda a pintar la caja de HONOR
- * (fase «tarjeta con segunda caja»), una oferta escrita aquí queda en la base pero no se ve. Por eso
- * este script escribe solo merged-admin.json (la fuente de verdad) y lo dice en el reporte.
+ * LA PÁGINA. Para 'link' escribe la oferta TAMBIÉN en el array JS de la página (anotarOfertas de
+ * _html-precios.js), emparejando por linkML: en planas sobre el producto, en familias sobre la
+ * variante. La tarjeta (cmx-list.js) ya pinta la caja de HONOR cuando el objeto trae `ofertas`.
+ * Pendiente: escribir en la página las fichas NUEVAS solo-HONOR de categorías planas (necesita
+ * extender el esquema del array y relajar el filtro `items` de cada página); por ahora esas quedan
+ * en la base y se publican a la página en esa fase.
  *
  * Uso:
  *   node scripts/aplicar-honor.mjs cambios.json            # simulacro (no escribe)
@@ -30,8 +32,10 @@
  */
 
 import { readFileSync, writeFileSync } from 'fs';
+import { resolve } from 'path';
 import { CATEGORIAS } from './categorias.js';
 import { tiendaRegistrada, ponerOferta, nuevaOferta, validarOferta } from './tiendas.js';
+import { anotarOfertas } from './_html-precios.js';
 
 const args = process.argv.slice(2);
 const APLICAR = args.includes('--aplicar');
@@ -57,6 +61,8 @@ const hoy = new Date().toISOString().slice(0, 10);
 const esFamilias = (cat) => (CATEGORIAS[cat] && CATEGORIAS[cat].tipo === 'familias');
 const rep = { link: 0, nuevo: 0, familiaManual: 0, saltados: [] };
 const salto = (p, motivo) => rep.saltados.push({ id: p && p.id, motivo });
+// Lo que hay que llevar también al array JS de cada página (la oferta que verá el visitante).
+const paginaLinks = {}; // categoria -> [{ match:{linkML,id}, ofertas }]
 
 for (const p of entrada.publicar) {
   if (!p || !p.categoria) { salto(p, 'sin categoría'); continue; }
@@ -78,6 +84,10 @@ for (const p of entrada.publicar) {
     if (!ml) { salto(p, `no hay ficha ${p.mlId} en ${p.categoria}`); continue; }
     ponerOferta(ml, o);           // aditivo: no toca ML
     ml._honorFecha = hoy;
+    // La misma oferta, a la tarjeta de la página: empareja por linkML (y si no, por id). Vale para
+    // planas (producto) y familias (variante): anotarOfertas escribe el objeto que ya existe.
+    const soloHonor = (ml.ofertas || []).filter((x) => x && x.tienda === 'honor');
+    (paginaLinks[p.categoria] = paginaLinks[p.categoria] || []).push({ match: { linkML: ml.linkML, id: ml.id }, ofertas: soloHonor });
     rep.link++;
     continue;
   }
@@ -124,12 +134,24 @@ if (rep.saltados.length) {
   console.log(`  saltados: ${rep.saltados.length}`);
   for (const s of rep.saltados.slice(0, 40)) console.log(`     · ${s.id}: ${s.motivo}`);
 }
-console.log('\n  NOTA: esto escribe la BASE, no la tarjeta de la página. La oferta de HONOR no se');
-console.log('  verá en el sitio hasta la fase «tarjeta con segunda caja» (la tarjeta hoy pinta solo ML).');
-
 if (APLICAR) {
   writeFileSync(BASE, JSON.stringify(base, null, 2));
-  console.log(`\n  Escrito ${BASE}. Después: sync-pausas.js · sync-hub-counts.js · generar-centro.js · check-site.js`);
+  // La oferta a la tarjeta de cada página (lo que ve el visitante). Las fichas nuevas solo-HONOR de
+  // categorías planas todavía no se escriben en la página (pendiente: esquema + filtro `items`).
+  let pagOk = 0; const pagFallos = [];
+  for (const [cat, items] of Object.entries(paginaLinks)) {
+    const e = CATEGORIAS[cat];
+    if (!e || !e.file || !e.varName) { pagFallos.push(`${cat}: sin file/varName en categorias.js`); continue; }
+    const r = anotarOfertas(resolve(e.file), e.varName, items);
+    if (!r.ok) { pagFallos.push(`${cat}: ${r.motivo}`); continue; }
+    pagOk += r.escritos;
+    (r.fallos || []).forEach((f) => pagFallos.push(`${cat}: ${f.match.linkML || f.match.id} → ${f.motivo}`));
+  }
+  console.log(`\n  Escrito ${BASE}.`);
+  console.log(`  ofertas escritas en la página (tarjeta visible): ${pagOk}`);
+  if (pagFallos.length) { console.log('  avisos de página:'); pagFallos.slice(0, 40).forEach((m) => console.log('     · ' + m)); }
+  console.log('\n  Después: sync-pausas.js · sync-hub-counts.js · generar-centro.js · check-site.js');
 } else {
-  console.log('\n  Simulacro: nada escrito. Repite con --aplicar.');
+  const n = Object.values(paginaLinks).reduce((a, x) => a + x.length, 0);
+  console.log(`\n  Simulacro: nada escrito. Con --aplicar se escribirían ${n} ofertas en las tarjetas de las páginas.`);
 }

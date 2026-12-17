@@ -560,6 +560,76 @@ function cierreDe(txt, i) {
   return -1;
 }
 
+/** El `{…}` más interno que contiene la posición `idx`. En un array plano es el producto; en uno
+ *  de familias, la variante. Devuelve [start,end] (incluye las llaves) o null. */
+function objetoQueContiene(text, idx) {
+  let depth = 0, start = -1;
+  for (let i = idx; i >= 0; i--) {
+    const c = text[i];
+    if (c === '}') depth++;
+    else if (c === '{') { if (depth === 0) { start = i; break; } depth--; }
+  }
+  if (start < 0) return null;
+  const end = cierreDe(text, start);
+  return end < 0 ? null : [start, end];
+}
+
+/**
+ * Anota el campo `ofertas` en un objeto YA EXISTENTE del array de una página, SIN crear nada ni tocar
+ * otros campos. Empareja por `linkML` (y si no, por `id`) y escribe sobre el `{…}` más interno que
+ * contiene la coincidencia: en una página plana es el producto, en una de familias es la variante.
+ * Es como se lleva a la página una oferta de otra tienda (HONOR) de un producto que ya está listado.
+ * Valida que el array siga parseando; si quedara roto, no escribe nada (igual que los demás escritores).
+ *
+ * @param {Array<{match:{linkML?:string,id?:string}, ofertas:Array<object>}>} items
+ * @returns {{ok:boolean, motivo?:string, escritos:number, pedidos:number, fallos:Array}}
+ */
+export function anotarOfertas(abs, varName, items, opts = {}) {
+  const base = { escritos: 0, pedidos: items.length, fallos: [] };
+  if (!existsSync(abs)) return { ok: false, motivo: 'no existe el archivo', ...base };
+  const html = readFileSync(abs, 'utf8');
+  const loc = locateArray(html, varName);
+  if (!loc) return { ok: false, motivo: `sin array ${varName}`, ...base };
+
+  let text = html.slice(loc.start, loc.end);
+  let escritos = 0; const fallos = [];
+  for (const it of items) {
+    const m = it.match || {};
+    let idx = -1;
+    if (m.linkML) idx = text.indexOf(m.linkML);
+    if (idx < 0 && m.id != null) {
+      const rx = new RegExp('["\']?id["\']?\\s*:\\s*["\'`]?' + String(m.id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const mm = rx.exec(text); if (mm) idx = mm.index;
+    }
+    if (idx < 0) { fallos.push({ match: m, motivo: 'no está en la página' }); continue; }
+    const obj = objetoQueContiene(text, idx);
+    if (!obj) { fallos.push({ match: m, motivo: 'objeto no delimitado' }); continue; }
+    const [s, e] = obj;
+    const antes = text.slice(s, e + 1);
+    const litArr = JSON.stringify(it.ofertas || []);
+    let despues;
+    if (/\bofertas\s*:/.test(antes)) {
+      despues = antes.replace(/ofertas\s*:\s*\[[^\]]*\]/, 'ofertas: ' + litArr);
+    } else {
+      const cab = antes.slice(0, antes.lastIndexOf('}')).replace(/\s+$/, '');
+      const sep = cab.endsWith('{') ? ' ' : (cab.endsWith(',') ? ' ' : ', ');
+      despues = cab + sep + 'ofertas: ' + litArr + ' }';
+    }
+    text = text.slice(0, s) + despues + text.slice(e + 1);
+    escritos++;
+  }
+
+  try {
+    const arr = new Function('return ' + text)();
+    if (!Array.isArray(arr)) throw new Error('no es un array');
+  } catch (e) {
+    return { ok: false, motivo: `el array quedaría roto (${e.message}): no se tocó la página`, escritos: 0, pedidos: items.length, fallos };
+  }
+  if (opts.dryRun) return { ok: true, escritos, pedidos: items.length, fallos };
+  writeFileSync(abs, html.slice(0, loc.start) + text + html.slice(loc.end), 'utf8');
+  return { ok: true, escritos, pedidos: items.length, fallos };
+}
+
 /** Un objeto plano en una línea, con el estilo del archivo: { id: "x", almacenamientoGB: 256 }. */
 function objEnLinea(obj, esquema) {
   const lit = v => {
