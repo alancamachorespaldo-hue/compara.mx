@@ -1,0 +1,97 @@
+# Tiendas y el arreglo de ofertas (multitienda)
+
+El sitio compara el mismo producto en varias tiendas. Hasta nov-2026 eran dos (Mercado Libre y
+Amazon), guardadas como campos planos y paralelos dentro de cada producto. A partir de HONOR
+(dic-2026) las tiendas **nuevas** viven en un arreglo `ofertas` **aditivo**, servido por el
+registro único `scripts/tiendas.js`. Mercado Libre y Amazon **no cambian**.
+
+## El registro: `scripts/tiendas.js`
+
+Cada tienda se declara **una vez**. De ahí salen su nombre, logo, color, texto del botón,
+plataforma de afiliación, moneda, frecuencia y reglas de validación. Dar de alta una marca nueva
+(EarFun, LG, Xiaomi, iHerb, Súper Naturista…) es **agregar una entrada**, no rediseñar la página.
+**Awin no aparece nunca en público**: es solo el valor de `afiliacion` (el proveedor interno).
+
+Ayudantes (todos de solo lectura salvo `ponerOferta`):
+
+| Función | Qué hace |
+|---|---|
+| `ofertasDe(producto)` | Vista **unificada**: sintetiza ML y Amazon desde sus campos planos y añade las del arreglo. El único punto por el que la tarjeta, las bajadas y el histórico deben leer ofertas. |
+| `ofertasVendibles(p)` | Solo las que se compran hoy, con precio y enlace. |
+| `mejorOferta(p)` | La más barata vendible (la del chip «Más barato»). |
+| `nuevaOferta(tienda, datos)` | Constructor normalizado (precioAntes solo si es recorte real). |
+| `ponerOferta(p, oferta)` | **Única** escritura aditiva al arreglo; reemplaza por `tienda` o agrega. No toca ML/Amazon. |
+| `validarOferta(oferta)` | Lista de problemas; la usa `check-site.js`. |
+
+## El arreglo `ofertas`
+
+```jsonc
+producto.ofertas = [
+  {
+    "tienda": "honor",          // clave registrada en tiendas.js
+    "precio": 9999,             // MXN, o null
+    "precioAntes": 12999,       // SOLO si es un recorte real (> precio); si no, null
+    "link": "https://www.awin1.com/pclick.php?p=…&a=3148038&m=50221",  // enlace de afiliado
+    "idExterno": "6936520824663", // EAN/GTIN del feed (merchant_product_id)
+    "estado": "disponible",     // disponible | agotado | sin_verificar | pausada | sin_link
+    "fecha": "2026-12-16"       // última actualización
+  }
+]
+```
+
+Es **aditivo**: ML y Amazon siguen en sus campos planos (`linkML`/`precioML`/`mlId`/`pausaML`,
+`linkAmz`/`precioAmz`/`pausaAmz`). `ofertasDe()` los da unificados con las del arreglo.
+
+## El secret de Awin: `AWIN_FEED_API_KEY`
+
+El feed de HONOR se descarga de Awin con una **API key**. Reglas de manejo:
+
+- **La key está embebida en la URL de descarga** de cada feed, dentro de la lista maestra
+  `datafeeds.csv` de Awin:
+  `https://productdata.awin.com/datafeed/download/apikey/<KEY>/fid/110122/format/csv/…`.
+  Esa `<KEY>` **es el secreto**.
+- **NO subir `datafeeds.csv` al repo**, ni pegar esa URL completa en ningún log, issue, resumen de
+  workflow o archivo publicado. El repo es el sitio: lo que se commitea se publica en comparalo.mx.
+- En **GitHub Actions**: secret `AWIN_FEED_API_KEY` (solo la key, no la URL). El workflow arma la
+  URL con la key + el `feedId` de `tiendas.js`.
+- En **local**: en `.env.local` (ya en `.gitignore`), nunca en un archivo versionado.
+- El **frontend** solo recibe precios y el `aw_deep_link` ya armado (que lleva el publisher/
+  advertiser, no la key de descarga). Nunca ve la key ni la URL de descarga.
+
+Datos de conexión (no secretos): Publisher `3148038`, Advertiser `50221`, Feed `110122`.
+
+## El importador: `scripts/importar-honor.mjs`
+
+Lee el feed de Awin de HONOR y lo deja en la bandeja `scripts/bandeja-honor.json`. **No publica
+nada, no toca `merged-admin.json` ni ninguna página.** Es el gemelo de `descubrir-catalogo.mjs`
+pero para una tienda del feed de Awin en vez de la API de ML.
+
+```bash
+# local (feed ya descargado, .csv o .csv.gz):
+node scripts/importar-honor.mjs --feed=/ruta/al/50221-110122-es_MX-Honor_Feed_MX.csv.gz [--dry-run]
+
+# GitHub Actions (descarga con el secret; la key nunca se imprime ni se guarda):
+AWIN_FEED_API_KEY=… node scripts/importar-honor.mjs
+```
+
+Qué hace con cada fila (medido sobre las 90 reales):
+- **Clasifica** a una categoría que YA existe por el nombre (celulares 54, tablets 11, smartwatches
+  8, audífonos 5, laptops 5); garantías y accesorios quedan con `categoria:null` para que Alan
+  decida. Las palabras de tipo de producto ganan a las de accesorio (un paquete con «Charger» no
+  es un cargador).
+- **Parsea del nombre** (no hay specs estructuradas): modelo, RAM **física** (de `8+8` toma 8),
+  RAM virtual, almacenamiento y color (solo si trae una palabra de color conocida; si no, vacío).
+- **EAN** (`merchant_product_id`) como llave de cruce con ML; valida el dígito de control.
+- **Oferta** con el `aw_deep_link` (enlace de afiliado), precio, precio anterior **solo si es un
+  recorte real**, y `estado:'sin_verificar'` (el `in_stock` del feed es basura).
+- Deja `_avisos` por fila cuando algo quedó dudoso (p. ej. el modelo de las laptops trae el CPU).
+
+Cada producto entra como `estado:'pendiente'` y `mlId:null`: nada está vinculado ni publicado.
+
+## Fases
+
+- **Fase 1 (hecha):** `tiendas.js` + esquema `ofertas[]` + validación en `check-site.js` + este doc.
+- **Fase 2 (hecha):** `importar-honor.mjs` → `bandeja-honor.json`. Nada visible, nada publicado.
+- **Siguientes:** cruzar ML↔HONOR por EAN/modelo + vinculación manual en el Centro, tarjeta con
+  segunda caja, precios/disponibilidad en el workflow, histórico y alertas por tienda. Ver
+  `PROPUESTA_HONOR_MULTITIENDA.md`.

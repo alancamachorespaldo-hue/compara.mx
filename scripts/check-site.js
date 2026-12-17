@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import vm from 'vm';
 import { entradas, clavesDeDatos } from './categorias.js';
 import { leerArray } from './_html-precios.js';
+import { validarOferta } from './tiendas.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['node_modules', '_interno', 'scripts', '.git', '.github', '.claude', 'admin']);
@@ -213,6 +214,31 @@ if (existsSync(HIST_DIR)) {
       err(c.file, `${clave}: no se encontró el array ${c.varName} (lo necesitan ml-update.js y sync-pausas.js)`);
     else if (!html.includes('/*PAUSAS*/'))
       err(c.file, `${clave}: falta el bloque de pausas — corre "node scripts/sync-pausas.js"`);
+  }
+}
+
+// ── Registro de tiendas / arreglo de ofertas ────────────────────────────────
+// Red análoga a la de categorías, para el arreglo `ofertas` (HONOR y futuras marcas). Hoy no
+// hay ninguna oferta en la base, así que este bloque no dispara nada: es la red que atrapará,
+// en cuanto se publique la primera oferta, una tienda sin registrar en tiendas.js o una oferta
+// mal formada (precio sin enlace, estado desconocido, precioAntes que no es un recorte real).
+{
+  const ADMIN = join(ROOT, 'scripts/merged-admin.json');
+  if (existsSync(ADMIN)) {
+    let db = null;
+    try { db = JSON.parse(readFileSync(ADMIN, 'utf8')); } catch { /* lo valida validar-datos.js */ }
+    if (db) {
+      for (const [cat, arr] of Object.entries(db)) {
+        if (!Array.isArray(arr)) continue;
+        for (const p of arr) {
+          if (!Array.isArray(p && p.ofertas) || !p.ofertas.length) continue;
+          for (const o of p.ofertas) {
+            for (const problema of validarOferta(o))
+              err('scripts/merged-admin.json', `${cat}/${p.id}: oferta ${o && o.tienda}: ${problema}`);
+          }
+        }
+      }
+    }
   }
 }
 
