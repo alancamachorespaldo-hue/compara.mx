@@ -148,17 +148,12 @@
 .cl-btn-ml { display: flex; align-items: center; justify-content: center; gap: 7px; height: 38px; border-radius: 999px; background: var(--cl-ml); color: var(--cl-text); font-size: 14px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }
 .cl-btn-ml:hover { filter: brightness(.95); color: var(--cl-text); }
 .cl-btn-ml .sm { display: none; }
-/* Dos tiendas, lado a lado. El contenedor baja al pie de la tarjeta (antes lo hacía cada .cl-price). */
-.cl-stores { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
-/* `min-width: 0` es imprescindible: sin él los dos `1fr` no se reparten a la mitad, porque un item de
-   grid trae `min-width: auto` y no baja de su contenido (el botón «Ver en Mercado Libre»). En las
-   tarjetas angostas de las categorías (panel de filtros a la izquierda) eso hacía que la caja de ML se
-   quedara ancha y la de HONOR se desbordara por el lado, encimada tras la tarjeta de al lado. */
-.cl-stores .cl-price { margin-top: 0; min-width: 0; grid-template-rows: auto 1fr auto; }
-/* Con dos cajas, cada columna es la mitad: el botón de ML usa su texto corto («Ver en ML») en vez del
-   largo, que no cabe y se recortaba. El de una sola tienda sigue a todo lo ancho con el texto largo. */
-.cl-stores .cl-btn-ml .lg { display: none; }
-.cl-stores .cl-btn-ml .sm { display: inline; }
+/* Dos tiendas, UNA DEBAJO DE LA OTRA: cada tienda ocupa todo el ancho, con su propia caja ("su propia
+   tarjeta"). Antes iban lado a lado en dos columnas y quedaban apretadas —el botón de ML perdía su
+   texto largo y la caja de HONOR se veía estrecha—. Apiladas, cada una respira y el botón de ML
+   recupera «Ver en Mercado Libre». El contenedor baja al pie de la tarjeta (antes lo hacía cada .cl-price). */
+.cl-stores { margin-top: auto; display: grid; grid-template-columns: 1fr; gap: 8px; }
+.cl-stores .cl-price { margin-top: 0; min-width: 0; }
 .cl-stores--solo { grid-template-columns: 1fr; }
 /* Segunda tienda: HONOR. Caja neutra, con el logo oficial y botón BLANCO de letras negras. */
 .cl-price--honor { margin-top: 8px; background: #F7F8FA; border-color: #E4E7EC; }
