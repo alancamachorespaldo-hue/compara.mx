@@ -1,18 +1,18 @@
 {
-  "fecha": "2026-12-18",
+  "fecha": "2026-12-19",
   "aplicado": true,
   "paginas": [
     {
       "archivo": "laptops/index.html",
       "clave": "laptops",
-      "n": 131,
+      "n": 128,
       "conContraste": false,
       "faq": true
     },
     {
       "archivo": "electrodomesticos/freidoras/index.html",
       "clave": "freidoras",
-      "n": 67,
+      "n": 66,
       "conContraste": true,
       "faq": true
     },
@@ -26,21 +26,28 @@
     {
       "archivo": "electrodomesticos/cafeteras/index.html",
       "clave": "cafeteras",
-      "n": 161,
+      "n": 160,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "electrodomesticos/estufas/index.html",
       "clave": "estufas",
-      "n": 43,
+      "n": 42,
+      "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "electrodomesticos/refrigeradores/index.html",
+      "clave": "refrigeradores",
+      "n": 148,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "electrodomesticos/lavadoras/index.html",
       "clave": "lavadoras",
-      "n": 104,
+      "n": 105,
       "conContraste": true,
       "faq": true
     },
@@ -49,6 +56,20 @@
       "clave": "ollas",
       "n": 95,
       "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/proteina/index.html",
+      "clave": "proteina",
+      "n": 155,
+      "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/omega3/index.html",
+      "clave": "omega3",
+      "n": 44,
+      "conContraste": false,
       "faq": true
     },
     {
@@ -75,22 +96,29 @@
     {
       "archivo": "videojuegos/controles/index.html",
       "clave": "videojuegos_controles",
-      "n": 108,
+      "n": 106,
       "conContraste": false,
       "faq": true
     },
     {
       "archivo": "videojuegos/juegos/index.html",
       "clave": "videojuegos_juegos",
-      "n": 203,
+      "n": 202,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "tecnologia/bocinas/index.html",
       "clave": "tecnologia_bocinas",
-      "n": 91,
+      "n": 81,
       "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "tecnologia/audifonos/index.html",
+      "clave": "tecnologia_audifonos",
+      "n": 174,
+      "conContraste": false,
       "faq": true
     },
     {
@@ -103,14 +131,14 @@
     {
       "archivo": "tecnologia/tablets/index.html",
       "clave": "tecnologia_tablets",
-      "n": 24,
+      "n": 23,
       "conContraste": false,
       "faq": false
     },
     {
       "archivo": "tecnologia/lentes-inteligentes/index.html",
       "clave": "tecnologia_lentes",
-      "n": 45,
+      "n": 42,
       "conContraste": false,
       "faq": true
     },
@@ -124,30 +152,30 @@
     {
       "archivo": "entretenimiento/televisiones/index.html",
       "clave": "televisiones",
-      "n": 218,
+      "n": 216,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "bicis/index.html",
       "clave": "bicis",
-      "n": 32,
+      "n": 31,
       "conContraste": false,
-      "faq": false
+      "faq": true
+    },
+    {
+      "archivo": "bicicletas/bici-electricas/index.html",
+      "clave": "bicis",
+      "n": 31,
+      "conContraste": false,
+      "faq": true
     },
     {
       "archivo": "bicis/index.html",
       "clave": "bicisMontana",
       "n": 43,
       "conContraste": false,
-      "faq": true
-    },
-    {
-      "archivo": "bicicletas/bici-montana/index.html",
-      "clave": "bicisMontana",
-      "n": 43,
-      "conContraste": false,
-      "faq": true
+      "faq": false
     },
     {
       "archivo": "bicis/index.html",
@@ -166,7 +194,7 @@
     {
       "archivo": "celulares/android/index.html",
       "clave": "celulares_android",
-      "n": 137,
+      "n": 134,
       "conContraste": true,
       "faq": true
     }
@@ -187,6 +215,10 @@
     {
       "clave": "bicisGravelDed",
       "motivo": "solo 0 producto(s) vendibles"
+    },
+    {
+      "clave": "celulares_iphone",
+      "motivo": "solo 11 producto(s) vendibles"
     }
   ]
 }
