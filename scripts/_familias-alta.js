@@ -321,27 +321,50 @@ export function identidadFamiliaAndroid(marca, modelo) {
  * llamador con `altaVarianteAndroid`, una por capacidad publicada. `colores` junta los colores de
  * todas las fichas del mismo modelo (cada catálogo de ML es un color).
  */
-export function crearFamiliaAndroid({ marca, modelo, especs = {}, mlAtributos = {}, imagen = null, colores = [] }) {
-  const id = identidadFamiliaAndroid(marca, modelo);
-  if (!id) return { ok: false, motivo: 'sin marca o modelo: no se puede nombrar la familia' };
+/**
+ * Las características del MODELO que una familia Android pinta, sacadas de los atributos crudos de ML
+ * (`_mlAtributos`) con el `especs` ya mapeado por encima. ESTA es la única traducción atributo→campo
+ * de familia Android, y la comparten quien CREA una familia (`crearFamiliaAndroid`) y quien RELLENA
+ * las que ya están pero vacías (`sync-especs-familias.mjs`): si vivieran por separado una llenaría la
+ * «pantalla» desde un atributo que la otra no mira. `usb` y `zoom` no salen de aquí a propósito: en
+ * esta página son editoriales (versión de USB, aumento del tele) y la API no los da en ese formato.
+ * Devuelve solo las claves que se pudieron leer; lo que no, no viaja (así nunca pisa un valor puesto
+ * a mano con un null).
+ */
+export function camposFamiliaAndroid(mlAtributos = {}, especs = {}) {
   const num = v => {
     if (typeof v === 'number' && isFinite(v)) return v;
     const n = parseFloat(String(v ?? '').replace(',', '.'));
     return isFinite(n) ? n : null;
   };
+  const crudo = {
+    chip: especs.chip ?? mlAtributos['Modelo del procesador'] ?? null,
+    camPrincipal: num(especs.camPrincipal) ?? num(mlAtributos['Resolución de la cámara trasera principal']),
+    camFrontal: num(mlAtributos['Resolución de la cámara frontal principal']),
+    pantalla: num(especs.pantalla) ?? num(mlAtributos['Tamaño de la pantalla']),
+    hz: num(especs.hz) ?? num(mlAtributos['Frecuencia de actualización de la pantalla']),
+    bateriaMah: bateriaMahDe(mlAtributos['Capacidad de la batería']),
+    nfc: siNoABool(mlAtributos['Con NFC']),
+  };
+  const out = {};
+  for (const [k, v] of Object.entries(crudo)) if (v != null) out[k] = v;
+  return out;
+}
+
+export function crearFamiliaAndroid({ marca, modelo, especs = {}, mlAtributos = {}, imagen = null, colores = [] }) {
+  const id = identidadFamiliaAndroid(marca, modelo);
+  if (!id) return { ok: false, motivo: 'sin marca o modelo: no se puede nombrar la familia' };
   const cols = [...new Set([...(colores || []), especs.color, mlAtributos['Color']].filter(Boolean))];
   const familia = {
     modeloBase: id.modeloBase,
     nombre: id.nombre,
     marca: String(marca).toLowerCase(),
-    chip: especs.chip ?? mlAtributos['Modelo del procesador'] ?? null,
-    camPrincipal: num(especs.camPrincipal) ?? num(mlAtributos['Resolución de la cámara trasera principal']),
-    pantalla: num(especs.pantalla) ?? num(mlAtributos['Tamaño de la pantalla']),
-    hz: num(especs.hz) ?? num(mlAtributos['Frecuencia de actualización de la pantalla']),
+    chip: null, camPrincipal: null, pantalla: null, hz: null,
     usb: null,
     zoom: null,
-    bateriaMah: bateriaMahDe(mlAtributos['Capacidad de la batería']),
-    nfc: siNoABool(mlAtributos['Con NFC']),
+    bateriaMah: null,
+    nfc: null,
+    ...camposFamiliaAndroid(mlAtributos, especs),
     colores: cols,
     img: imagen,
     variantes: [],

@@ -379,6 +379,67 @@ export function escribirEspecs(abs, varName, tipo, productos, opts = {}) {
 }
 
 /**
+ * El hermano de `escribirEspecs` para páginas de FAMILIAS (celulares). En una página plana cada
+ * tarjeta es un producto y se empareja por id/linkML; aquí el bloque de nivel superior es una FAMILIA
+ * (un modelo con sus variantes dentro) y las características del modelo —chip, pantalla, cámara, Hz,
+ * NFC— viven en ese nivel, no en la variante. Se empareja por `modeloBase`, que es la llave de la
+ * familia, y se rellena SOLO lo que la familia tenga vacío (null/''), nunca lo puesto a mano y nunca
+ * una clave que la familia no tenga ya (la página solo pinta las claves que existen). Es lo que le
+ * faltaba a las ~79 familias Android que se crearon a mano sin specs (HONOR 600, etc.): la tarjeta
+ * pinta solo las características con valor, así que una familia con `chip:null, pantalla:null,
+ * camPrincipal:null` sale enseñando únicamente la RAM y el almacenamiento de su variante.
+ *
+ * Cada familia viaja como { modeloBase, campos: { clave: valor } }. Misma red de seguridad que sus
+ * hermanas: el array se re-parsea y, si quedara roto o con otra cuenta de familias, no se escribe nada.
+ *
+ * @returns {{ok:boolean, motivo?:string, cambios:number, campos:number, sinEncontrar:number, pedidos:number}}
+ */
+export function escribirEspecsFamilias(abs, varName, familias, opts = {}) {
+  const vacio = { cambios: 0, campos: 0, sinEncontrar: 0, pedidos: familias.length };
+  if (!existsSync(abs)) return { ok: false, motivo: 'no existe el archivo', ...vacio };
+  const html = readFileSync(abs, 'utf8');
+  const loc = locateArray(html, varName);
+  if (!loc) return { ok: false, motivo: `sin array ${varName}`, ...vacio };
+
+  const arrayText = html.slice(loc.start, loc.end);
+  const porMB = new Map(familias.filter(f => f.modeloBase).map(f => [String(f.modeloBase), f]));
+  const mbDe = block => (block.match(/[{,\s]["'`]?modeloBase["'`]?\s*:\s*["'`]([^"'`]+)["'`]/) || [])[1] ?? null;
+
+  const bloquesOrig = topBlocks(arrayText);
+  const blocks = [...bloquesOrig].sort((a, b) => b.s - a.s); // de atrás hacia adelante
+  let text = arrayText, cambios = 0, camposEsc = 0;
+  const hallados = new Set();
+  for (const b of blocks) {
+    let block = text.slice(b.s, b.e);
+    const mb = mbDe(block);
+    const f = mb ? porMB.get(mb) : null;
+    if (!f) continue;
+    hallados.add(f);
+    let tocado = false;
+    for (const [campo, valor] of Object.entries(f.campos || {})) {
+      if (_vacioValor(valor)) continue;
+      const r = _fijarCampoVacio(block, campo, valor);
+      if (r.changed) { block = r.block; camposEsc++; tocado = true; }
+    }
+    if (!tocado) continue;
+    text = text.slice(0, b.s) + block + text.slice(b.e);
+    cambios++;
+  }
+
+  const sinEncontrar = familias.length - hallados.size;
+  if (!cambios || opts.dryRun) return { ok: true, cambios, campos: camposEsc, sinEncontrar, pedidos: familias.length };
+
+  try {
+    const arr = new Function('return ' + text)();
+    if (!Array.isArray(arr) || arr.length !== bloquesOrig.length) throw new Error('cambió la cuenta de familias');
+  } catch (e) {
+    return { ok: false, motivo: `el array quedaría roto (${e.message}): no se tocó la página`, ...vacio };
+  }
+  writeFileSync(abs, html.slice(0, loc.start) + text + html.slice(loc.end), 'utf8');
+  return { ok: true, cambios, campos: camposEsc, sinEncontrar, pedidos: familias.length };
+}
+
+/**
  * Saca productos del array JS de una página, de verdad (no los oculta: los quita).
  *
  * POR QUÉ HACE FALTA. Mientras un producto retirado se marcaba en la base (`_eliminado`,
