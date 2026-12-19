@@ -126,7 +126,7 @@ for (const fila of filas) {
       else if (of.precioAntes != null && fila.nuevoPrecio >= of.precioAntes) of.precioAntes = null; // subió hasta el ancla
       of.precio = fila.nuevoPrecio;
     }
-    of.estado = 'ok';
+    of.estado = 'disponible';
   }
   of.fecha = HOY;
   // Para la página: todas las ofertas de HONOR de este producto, con los campos ya actualizados.
