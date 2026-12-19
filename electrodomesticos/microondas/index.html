@@ -654,7 +654,7 @@ const micros = [
     marca: "Acros",
     modelo: "AM1807W",
     tipo: "microondas",
-    precio: 1689,
+    precio: 2589,
     capacidad: 19.82,
     potencia: 700,
     nivelPotencia: 10,
@@ -702,7 +702,7 @@ const micros = [
     marca: "Whirlpool",
     modelo: "WM1811D",
     tipo: "microondas",
-    precio: 3029,
+    precio: 2999,
     capacidad: 31.15,
     potencia: 900,
     nivelPotencia: 7,
@@ -750,7 +750,7 @@ const micros = [
     marca: "Mabe",
     modelo: "HMM07BBW",
     tipo: "microondas",
-    precio: 1740,
+    precio: 1799,
     capacidad: 19.8,
     potencia: null,
     nivelPotencia: 10,
@@ -796,7 +796,7 @@ const micros = [
     marca: "Acros",
     modelo: "AM1807D",
     tipo: "microondas",
-    precio: 1899,
+    precio: 1999,
     capacidad: 19.82,
     potencia: 700,
     nivelPotencia: 10,
@@ -838,7 +838,6 @@ const micros = [
     precioML: 1999,
     vendidos: 1000
   },
-  
   {
     id: 18,
     nombre: "Koblenz MWKM-07BHA 20L Blanco",
@@ -2005,7 +2004,6 @@ const micros = [
     precioML: 1648,
     vendidos: 1000
   },
-  
   {
     id: 50,
     nombre: "Horno De Microondas Midea 1.1 Pies Cúbicos (30l) Blanco",
@@ -3034,7 +3032,6 @@ const micros = [
     precioML: 2094,
     vendidos: 1000
   },
-  
   {
     id: 78,
     nombre: "Horno De Microondas Con Grill Panasonic Modelo Nn-gf574mrph, capacidad 27L/ 1p3, cavidad Flat & Wide (sin plato giratorio)",
@@ -4945,7 +4942,6 @@ const micros = [
     precioML: 3895,
     vendidos: 100
   },
-  
   {
     id: 131,
     nombre: "Avanti Mt150v0w - Horno De Microondas, 1.4 Pies Cubicos, Col",
@@ -5050,7 +5046,6 @@ const micros = [
     precioML: 2249,
     vendidos: null
   },
-  
   {
     id: 135,
     nombre: "Horno Microondas Aurus 1.1 L Digital Mesa Blanco",
@@ -6197,7 +6192,7 @@ const micros = [
     linkML: "https://meli.la/1HkkZ44",
     img: "https://http2.mlstatic.com/D_NQ_NP_719981-MLU70654431532_072023-F.jpg",
     precioML: 3914,
-    vendidos: null,
+    vendidos: null
   },
   {
     id: 166,
@@ -6230,7 +6225,7 @@ const micros = [
     linkML: "https://meli.la/2YDkWsd",
     img: "https://http2.mlstatic.com/D_NQ_NP_622654-MLA99931778577_112025-F.jpg",
     precioML: 3005,
-    vendidos: null,
+    vendidos: null
   },
   {
     id: 167,
@@ -6244,11 +6239,21 @@ const micros = [
     nivelPotencia: 10,
     voltaje: "127V",
     peso: 12.3,
-    dimensiones: { ancho: 54.4, alto: 30.8, profundidad: 44 },
+    dimensiones: {
+      ancho: 54.4,
+      alto: 30.8,
+      profundidad: 44
+    },
     dimensionesInternas: null,
     platoDiametro: 36,
     timerMax: null,
-    funciones: ["descongelar-peso", "descongelar-tiempo", "descongelar-rapido", "seguridad-ninos", "mantener-caliente"],
+    funciones: [
+      "descongelar-peso",
+      "descongelar-tiempo",
+      "descongelar-rapido",
+      "seguridad-ninos",
+      "mantener-caliente"
+    ],
     programas: 23,
     acabado: null,
     interior: null,
@@ -6263,8 +6268,8 @@ const micros = [
     linkML: "https://meli.la/1xtJ3Fz",
     img: "https://http2.mlstatic.com/D_NQ_NP_704821-MLA99558117516_122025-F.jpg",
     precioML: 3443,
-    vendidos: 1000,
-  },
+    vendidos: 1000
+  }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=micros.length-1;_i>=0;_i--){var _p=micros[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))micros.splice(_i,1);}}catch(e){}
 
