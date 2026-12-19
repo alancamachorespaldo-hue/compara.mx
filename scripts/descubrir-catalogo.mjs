@@ -510,25 +510,43 @@ async function descubrir(cat, base, bandejaPrevia) {
       console.warn(`⚠ no se pudo leer ${cat.file} (${r.motivo}): no se podrá decir de qué familia es cada candidato`);
     } else familiasPagina = r.datos;
   }
+  /* La LLAVE del «hueco» (lo que de verdad identifica un teléfono dentro de su familia) no es la
+     misma en las dos páginas de familias, y tiene que coincidir letra por letra con la que usa
+     `aplicar-nuevos.mjs` al publicar: en iPhone la variante es la capacidad sola
+     (`almacenamientoGB`), y en Android es (capacidad, RAM) —la página guarda `{storage, ram}`—.
+     Hasta dic-2026 este dedup usaba SIEMPRE `almacenamientoGB`, que las variantes Android NO tienen,
+     así que para Android el conjunto `yaEnPagina` quedaba VACÍO y no descartaba nada: la bandeja se
+     llenaba de capacidades ya publicadas y la publicación las rechazaba una a una («ya está en la
+     base», «la familia ya tiene esa variante»). */
+  const ES_ANDROID = cat.prefix === 'android';
+  const huecoVar = v => (ES_ANDROID
+    ? (v?.storage > 0 && v?.ram > 0 ? `${v.storage}|${v.ram}` : null)
+    : (v?.almacenamientoGB ? `${v.almacenamientoGB}` : null));
+  const huecoDatos = ({ gb, ram }) => (ES_ANDROID
+    ? (gb > 0 && ram > 0 ? `${gb}|${ram}` : null)
+    : (gb ? `${gb}` : null));
+
   const yaEnPagina = new Set();
   if (familiasPagina) {
     for (const f of familiasPagina) {
-      for (const v of f.variantes ?? []) if (v?.almacenamientoGB) yaEnPagina.add(`${f.modeloBase}|${v.almacenamientoGB}`);
+      for (const v of f.variantes ?? []) { const h = huecoVar(v); if (h) yaEnPagina.add(`${f.modeloBase}|${h}`); }
     }
     // La base manda igual que la página: un producto puede estar en la base y oculto en la
     // página (pausado), y volver a descubrirlo no ayuda a nadie.
     for (const p of prods) {
-      const gb = gbDeTexto(p.especs?.almacenamiento);
       const mb = p._modeloBase ?? null;
-      if (mb && gb) yaEnPagina.add(`${mb}|${gb}`);
+      const h = huecoDatos({ gb: gbDeTexto(p.especs?.almacenamiento), ram: gbDeTexto(p.especs?.ram) });
+      if (mb && h) yaEnPagina.add(`${mb}|${h}`);
     }
   }
-  /** (familia, capacidad) de un candidato, o null si no se puede saber. */
+  /** (familia, hueco) de un candidato, o null si no se puede saber. `hueco` ya trae capacidad+RAM
+      en Android y capacidad sola en iPhone, listo para comparar con `yaEnPagina`. */
   const sitioEnPagina = (attrs, esp) => {
     if (!familiasPagina) return null;
     const fam = resolverFamilia(familiasPagina, { modelo: attrs.MODEL, marca: attrs.BRAND, linea: attrs.LINE });
     const gb = gbDeTexto(esp.almacenamiento ?? attrs.INTERNAL_MEMORY);
-    return { modeloBase: fam.ok ? fam.familia.modeloBase : null, gb, motivo: fam.ok ? null : fam.motivo };
+    const ram = gbDeTexto(esp.ram ?? attrs.RAM);
+    return { modeloBase: fam.ok ? fam.familia.modeloBase : null, gb, hueco: huecoDatos({ gb, ram }), motivo: fam.ok ? null : fam.motivo };
   };
 
   /* La firma marca+características es un AVISO de posible duplicado, no un descarte, y cada
@@ -554,8 +572,8 @@ async function descubrir(cat, base, bandejaPrevia) {
       continue;
     }
     const sitio = sitioEnPagina(a, mapearEspecs(a, cfg));
-    if (sitio && sitio.modeloBase && sitio.gb && yaEnPagina.has(`${sitio.modeloBase}|${sitio.gb}`)) {
-      duplicados.push({ id: it.id, nombre: it.name, motivo: 'modelo+capacidad', base: `${sitio.modeloBase} ${sitio.gb} GB` });
+    if (sitio && sitio.modeloBase && sitio.hueco && yaEnPagina.has(`${sitio.modeloBase}|${sitio.hueco}`)) {
+      duplicados.push({ id: it.id, nombre: it.name, motivo: 'modelo+capacidad', base: `${sitio.modeloBase} ${sitio.hueco.replace('|', ' GB / ')} GB` });
       continue;
     }
     // Firma marca+contenido+sabor: NO descarta, marca para revisión. Un sabor o un tamaño
