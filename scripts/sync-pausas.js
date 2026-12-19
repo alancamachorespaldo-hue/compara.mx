@@ -65,16 +65,21 @@ function textoArray(html, varName) {
  * muertos (un Galaxy S26 a $20,999, una Xbox Series X sin link de compra). Aquí se cubren TODAS
  * las páginas del registro, con el mismo emparejamiento por id o por link.
  */
+// Una oferta de OTRA tienda (HONOR) vendible: con enlace, precio y no pausada/agotada. Un producto
+// solo-HONOR no tiene linkML ni linkAmz pero SÍ tiene tienda, así que no está "sin tienda" ni retirado.
+const MALOS_OF = new Set(['pausada', 'agotado', 'omitida', 'no_existe']);
+const tieneHonor = p => Array.isArray(p.ofertas) && p.ofertas.some(o =>
+  o && o.tienda === 'honor' && o.link && typeof o.precio === 'number' && !MALOS_OF.has(o.estado));
 function ocultosDe(dato) {
   return (db[dato] || [])
     .filter(p => p.pausaML || p.pausaAmz || p._eliminado === true || p.activo === false ||
-                 p._publicar === false || (!p.linkML && !p.linkAmz))
+                 p._publicar === false || (!p.linkML && !p.linkAmz && !tieneHonor(p)))
     .map(p => {
       // Sin ninguna tienda en la base tampoco debe verse: el array del HTML puede seguir
       // llevando un link viejo (es lo que pasa con un link muerto retirado, que sale de la base
-      // pero sigue escrito en la página).
+      // pero sigue escrito en la página). Una oferta de HONOR cuenta como tienda.
       const retirado = p._eliminado === true || p.activo === false || p._publicar === false ||
-                       (!p.linkML && !p.linkAmz);
+                       (!p.linkML && !p.linkAmz && !tieneHonor(p));
       return {
         id: String(p.id), linkML: p.linkML || null, linkAmz: p.linkAmz || null,
         // El link retirado sirve para emparejar: en la página sigue escrito, y en categorías como

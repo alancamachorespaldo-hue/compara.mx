@@ -549,6 +549,12 @@ export function agregarProductos(abs, varName, tipo, productos, opts = {}) {
   }
 
   const esquema = Object.keys(actuales[0]);
+  /* Claves a FORZAR aunque el primer producto de la página no las tenga. Hace falta para la clave
+     `ofertas` de una ficha solo-HONOR (una tienda que no es ML): la tarjeta de cmx-list pinta la caja
+     de HONOR leyendo `ofertas`, pero el esquema se copia del primer producto —que no la tiene— así que
+     sin esto el campo se perdería y la tarjeta saldría sin precio ni botón. Se escriben tal cual
+     (`lit`), sin el ajuste de tipo de página, porque la página no tiene un tipo previo para ellas. */
+  const incluir = (opts.incluir || []).filter(k => !esquema.includes(k));
   const yaEstan = new Set(actuales.map(p => String(p.id)));
   const porLink = new Set(actuales.map(p => p.linkML).filter(Boolean));
   const nuevos = productos.filter(p => !yaEstan.has(String(p.id)) && !(p.linkML && porLink.has(p.linkML)));
@@ -567,9 +573,11 @@ export function agregarProductos(abs, varName, tipo, productos, opts = {}) {
      (null), que la tarjeta ya sabe esconder, en vez de un texto que la escondería igual. */
   const tipos = tiposDePagina(actuales);
   const comoPagina = (k, v) => { const r = aTipoDePagina(v, tipos[k], k); return r === undefined ? null : r; };
-  const bloques = nuevos.map(p => '  {\n' +
-    esquema.map(k => `    ${k}: ${lit(comoPagina(k, p[k]))},`).join('\n') +
-    '\n  }');
+  const bloques = nuevos.map(p => {
+    const campos = esquema.map(k => `    ${k}: ${lit(comoPagina(k, p[k]))},`);
+    for (const k of incluir) if (p[k] != null) campos.push(`    ${k}: ${lit(p[k])},`);
+    return '  {\n' + campos.join('\n') + '\n  }';
+  });
 
   const cierre = arrayText.lastIndexOf(']');
   let antes = arrayText.slice(0, cierre).replace(/\s*$/, '');
