@@ -1464,7 +1464,7 @@ const productos = [
   /* Favoritos previos: la plantilla los guarda como texto; la página vieja los guardaba como número */
   try { var fk = 'comparalo:fav:suplementos_magnesio', fa = JSON.parse(localStorage.getItem(fk) || '[]'); if (fa.some(function (x) { return typeof x !== 'string'; })) localStorage.setItem(fk, JSON.stringify(fa.map(String))); } catch (e) {}
 
-  var items = productos.filter(function (p) { return !!p.linkML; }); // sin enlace de Mercado Libre no hay qué mostrar
+  var items = productos.filter(function (p) { return !!p.linkML || (p.ofertas && p.ofertas.some(function (o) { return o && o.tienda === 'honor' && o.link && typeof o.precio === 'number' && o.estado !== 'pausada' && o.estado !== 'agotado' && o.estado !== 'omitida' && o.estado !== 'no_existe'; })); }); // enlace de ML, o una oferta de otra tienda (HONOR) sin equivalente en ML
   var num = function (v) { return typeof v === 'number' && isFinite(v) ? v : null; };
   var peso = function (n) { return '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var mg = function (n) { return n.toLocaleString('es-MX') + ' mg'; };
