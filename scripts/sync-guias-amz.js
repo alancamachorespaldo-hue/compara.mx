@@ -117,8 +117,10 @@ let tocados = 0, desincronizadas = 0, totalFuera = 0;
 
 for (const archivo of htmls) {
   const abs = path.join(RAIZ, archivo);
-  const html = fs.readFileSync(abs, 'utf8');
-  if (html.indexOf('window.CMX_GUIA_AMZ') < 0) continue;
+  const crudo = fs.readFileSync(abs, 'utf8');
+  if (crudo.indexOf('window.CMX_GUIA_AMZ') < 0) continue;
+  const crlf = /\r\n/.test(crudo);
+  const html = crlf ? crudo.replace(/\r\n/g, '\n') : crudo; // trabajamos en LF; respetamos el fin de línea del archivo al escribir
   const fuera = idsNoDisponibles(html, archivo);
   if (fuera == null) continue;
   totalFuera += fuera.size;
@@ -129,7 +131,7 @@ for (const archivo of htmls) {
     desincronizadas++;
     console.error(`  ✗ ${archivo}: ${cambios} bloque(s) sin sincronizar con disponible.`);
   } else {
-    fs.writeFileSync(abs, salida);
+    fs.writeFileSync(abs, crlf ? salida.replace(/\n/g, '\r\n') : salida);
     tocados++;
     console.log(`  ✓ ${archivo}: ${cambios} bloque(s) sincronizado(s) (${fuera.size} producto(s) no disponible(s)).`);
   }
