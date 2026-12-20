@@ -9,25 +9,6 @@
 <link rel="icon" type="image/png" href="/logopng.png">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&display=swap" rel="stylesheet">
-<script>
-(function() {
-  var path = window.location.pathname;
-  var routes = {
-    '/suplementos/magnesio/': '/magnesio.html',
-    '/suplementos/proteina/': '/proteina.html',
-    '/suplementos/Proteina/': '/proteina.html',
-    '/suplementos/creatina/': '/creatina.html'
-  };
-  if (routes[path]) {
-    window.location.replace(routes[path]);
-    return;
-  }
-  if (/^\/suplementos\//i.test(path)) {
-    sessionStorage.setItem('suplementos_redirect_path', path);
-    window.location.replace('/suplementos.html');
-  }
-})();
-</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--ac:#006847;--ac2:#004D34;--tx:#0F172A;--tx2:#64748B;--bg:#fff;--s1:#F2F4F7;--bd:#E2E8E4}
@@ -57,6 +38,56 @@ footer{border-top:1px solid var(--bd);padding:16px 24px;text-align:center;font-s
 <script>(function(){try{var s=null;try{s=localStorage}catch(e){}if(/[?&]bot=off/.test(location.search)){if(s)s.removeItem('cmx-bot');return}var b=/[?&]bot=claude/.test(location.search)||(s&&s.getItem('cmx-bot')==='1');if(b&&s)s.setItem('cmx-bot','1');if(b||location.protocol==="file:"||/^(localhost|127\.0\.0\.1|\[::1\]|::1)$|\.local$|\.test$/.test(location.hostname)){window['ga-disable-G-9TKZ4ER13X']=true;if(window.console&&console.info)console.info('[comparalo] GA4 apagado: revision o fuera de produccion')}}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TKZ4ER13X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9TKZ4ER13X');</script>
+<!-- rutas404:start -->
+<script>
+/* Rutas reales del sitio. Las escribe scripts/sync-404-rutas.js desde sitemap.xml:
+   no editar a mano. */
+var CMX404_OK=["/","/alertas/","/aviso-afiliados/","/bicicletas/bici-electricas/","/bicicletas/bici-gravel/","/bicicletas/bici-montana/","/bicicletas/bici-ruta/","/bicis/","/bicis/bicicleta-electrica-vale-la-pena/","/bicis/como-elegir-bicicleta-electrica/","/celulares/","/celulares/android/","/celulares/iphone/","/celulares/iphone/iphone-18-pro-precio/","/celulares/iphone/iphone-18-pro-vs-iphone-17-pro/","/celulares/iphone/iphone-18-pro-vs-samsung-s26-ultra/","/celulares/iphone/iphone-duo-plegable-precio/","/contacto/","/cuando-comprar-amazon-mercado-libre/","/electrodomesticos/","/electrodomesticos/cafeteras/","/electrodomesticos/estufas/","/electrodomesticos/freidoras/","/electrodomesticos/lavadoras/","/electrodomesticos/microondas/","/electrodomesticos/ollas/","/electrodomesticos/refrigeradores/","/entretenimiento/","/entretenimiento/streaming/","/entretenimiento/televisiones/","/guias-compra/","/guias-compra/celulares-android/","/guias-compra/celulares-iphone/","/guias-compra/freidoras/","/guias-compra/freidoras/oster-freidoras-vale-la-pena/","/guias-compra/laptops/","/guias-compra/smartwatches/","/guias-compra/smartwatches/mejores-smartwatches-xiaomi-en-mexico/","/guias/","/guias/cafeteras/espresso-menos-2000/","/guias/cafeteras/nespresso-vs-dolce-gusto/","/guias/cafeteras/superautomatica-vs-semiautomatica/","/guias/calendario-ofertas-amazon-mercado-libre-mexico-2026/","/guias/celulares/celulares-5000-10000-mexico/","/guias/celulares/celulares-buena-camara-economicos/","/guias/celulares/celulares-menos-3000-mexico/","/guias/celulares/celulares-segun-presupuesto/","/guias/celulares/como-detectar-ofertas-reales-celulares/","/guias/celulares/iphone-menos-20000-mexico/","/guias/celulares/mejores-celulares-calidad-precio/","/guias/celulares/mejores-celulares-menos-5000/","/guias/celulares/precios-iphone-mexico/","/guias/celulares/samsung-plegables/","/guias/electrodomesticos/cafeteras-mexico-2026/","/guias/laptops/lenovo-loq-gaming-rtx-4050-vs-rtx-5050/","/guias/laptops/macbook-reacondicionadas/","/guias/laptops/mejores-laptops-menos-10000/","/guias/streaming/que-es-xuper-tv/","/guias/suplementos/proteina-menos-700/","/guias/tecnologia/como-elegir-audifonos/","/guias/tecnologia/como-elegir-bocina-inteligente/","/guias/tecnologia/como-elegir-smartwatch/","/guias/tecnologia/ofertas-audifonos-como-comparar/","/guias/tecnologia/ofertas-bocinas-como-comparar/","/guias/tecnologia/ofertas-smartwatches-como-comparar/","/guias/televisiones/smart-tv-menos-3000/","/guias/televisiones/smart-tv-menos-5000/","/guias/videojuegos/como-elegir-controles-y-videojuegos/","/guias/videojuegos/gta-6-guia-completa/","/guias/videojuegos/gta-6-impacto-economico-industria/","/guias/videojuegos/mejores-consolas-videojuegos-mexico-2026/","/guias/videojuegos/ofertas-videojuegos-como-comparar/","/guias/videojuegos/que-consola-comprar-gta-6/","/hogar/","/hogar/salas/","/laptops/","/laptops/como-elegir-laptop/","/laptops/laptop-gamer-menos-20000-pesos/","/laptops/laptop-para-universidad/","/mascotas/perros/croquetas/","/ofertas/","/privacidad/","/sobre-nosotros/","/suplementos/","/suplementos/amazon-vs-mercado-libre-suplementos-mexico/","/suplementos/como-comprar-suplementos-originales/","/suplementos/complejo-b/","/suplementos/complejo-b/complejo-b-cual-comprar/","/suplementos/creatina/","/suplementos/creatina/creatina-mexico-cual-comprar/","/suplementos/creatina/creatina-monohidratada-guia-completa/","/suplementos/creatina/creatina-vs-proteina/","/suplementos/magnesio/","/suplementos/magnesio/magnesio-para-dormir-mexico/","/suplementos/magnesio/tipos-de-magnesio-cual-comprar/","/suplementos/omega3/","/suplementos/omega3/omega3-cual-comprar/","/suplementos/proteina-con-creatina/","/suplementos/proteina/","/suplementos/proteina/mejor-proteina-vegana/","/suplementos/proteina/proteina-concentrada-vs-aislada-vs-vegana/","/suplementos/proteina/proteina-para-mujeres-mexico/","/suplementos/proteina/proteina-por-precio-mexico-2026/","/suplementos/proteina/proteina-whey-cual-comprar/","/suplementos/suplementos-mas-comprados/","/suplementos/suplementos-por-edad/","/tecnologia/","/tecnologia/audifonos/","/tecnologia/bocinas/","/tecnologia/lentes-inteligentes/","/tecnologia/smartwatches/","/tecnologia/tablets/","/terminos/","/videojuegos/","/videojuegos/consolas/","/videojuegos/controles/","/videojuegos/juegos/"];
+</script>
+<!-- rutas404:end -->
+<script>
+/* Correcciones que NO son de forma: una URL vieja que hay que mandar a otra página.
+   Se escriben a mano con el informe de GA4 del evento `page_not_found` (parámetro
+   `ruta`), que es el que dice a qué direcciones se intenta entrar de verdad. */
+var CMX404_FIJAS={
+  /* vistas en enlaces viejos: falta la barra y el destino ya no es una página propia */
+  '/celularesalta-gama':'/celulares/android/',
+  '/celularesalta-gama/':'/celulares/android/',
+  '/celulares/smartphones':'/celulares/android/',
+  '/celularessmartphones':'/celulares/android/'
+};
+(function(){
+  var ruta=location.pathname, cola=location.search+location.hash;
+  var destino=null, motivo='';
+  if(CMX404_FIJAS[ruta]){ destino=CMX404_FIJAS[ruta]; motivo='tabla'; }
+  if(!destino && window.CMX404_OK){
+    /* errores de forma: falta la barra final o la de en medio, mayúsculas, un
+       guion de más o de menos. Se comparan sin nada que no sea letra o número. */
+    var n=function(s){return String(s).toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');};
+    var k=n(ruta);
+    if(k) for(var i=0;i<CMX404_OK.length;i++){
+      if(n(CMX404_OK[i])===k){ destino=CMX404_OK[i]; motivo='forma'; break; }
+    }
+  }
+  /* GA4: a qué dirección se intentaba entrar. Se manda SIEMPRE, también cuando hay
+     redirección, para poder ver qué corrige la tabla y qué sigue cayendo aquí. */
+  var ido=false, ir=function(){ if(ido||!destino)return; ido=true; location.replace(destino+cola); };
+  try{
+    if(typeof gtag==='function'){
+      gtag('event','page_not_found',{
+        ruta:ruta, ruta_completa:ruta+cola,
+        referido:document.referrer||'(directo)',
+        page_section:(ruta.split('/')[1]||'(raiz)'),
+        redirigida:destino?1:0, destino:destino||'', motivo:motivo||'ninguno',
+        event_callback:ir, event_timeout:600
+      });
+    }
+  }catch(e){}
+  /* red de seguridad: con GA4 apagado (revisión, local) el callback no llega */
+  if(destino) setTimeout(ir,600);
+})();
+</script>
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
 </head>
 <body>
