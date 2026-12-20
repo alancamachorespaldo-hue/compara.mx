@@ -3,6 +3,9 @@ Allow: /
 Disallow: /celulares/comparar/
 Disallow: /admin/
 Disallow: /admin.html
+# Paneles internos: el Centro de Control y el gestor se publican como artifacts,
+# pero sus fuentes quedan servidas en GitHub Pages. No son contenido del sitio.
+Disallow: /scripts/
 
 Sitemap: https://comparalo.mx/sitemap.xml
 
