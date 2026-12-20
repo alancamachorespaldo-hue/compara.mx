@@ -157,6 +157,11 @@ jobs:
       - name: Actualizar los precios escritos en las guías
         run: node scripts/sync-guias-precios.js --aplicar
 
+      # Guías de Amazon (plantilla cg): esconde del HTML el producto marcado disponible:false
+      # (agotado o pausado en Amazon) y restaura el que vuelva. Sin API, la bandera se pone a mano.
+      - name: Esconder de las guías de Amazon los productos no disponibles
+        run: node scripts/sync-guias-amz.js
+
       - name: Armar la página de ofertas (/ofertas/)
         run: node scripts/generar-ofertas.js
 

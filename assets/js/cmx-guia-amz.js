@@ -22,7 +22,22 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
+  /* Disponibilidad (Amazon, dic-2026): un producto con disponible:false no se vende hoy
+   * (agotado o publicación pausada). El generador sync-guias-amz.js ya quitó su tarjeta y su
+   * enlace /dp/ del HTML servido; aquí solo lo sacamos del comparador y limpiamos cualquier
+   * control suelto que haya quedado (la casilla "Comparar" de la tabla, que no vive en un
+   * bloque cg-prod). Sin la bandera = disponible, así que las guías viejas no cambian. */
+  C.productos = C.productos.filter(function (p) { return p.disponible !== false; });
+
   C.productos.forEach(function (p, i) { REG[p.id] = { id: p.id, nombre: p.nombre, corto: p.corto || p.nombre, img: p.img, link: p.link, especs: p.especs || [], pos: i + 1 }; });
+
+  $$('[data-cg-sel],[data-cg-prod],[data-cg-card]').forEach(function (el) {
+    var id = el.getAttribute('data-cg-sel') || el.getAttribute('data-cg-prod') || el.getAttribute('data-cg-card');
+    if (!id || REG[id] || id === 'comparativa-row') return;
+    var td = el.closest('td');
+    if (el.matches('input') && td) { td.textContent = '—'; return; }
+    el.setAttribute('hidden', ''); el.style.display = 'none'; if (el.matches('input,button')) el.disabled = true;
+  });
 
   /* ── Medición ── */
   function ev(name, p) {
