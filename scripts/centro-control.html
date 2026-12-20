@@ -5674,6 +5674,8 @@ function pEditor(id){
 var P_KPIS=[
   ['usuarios','Usuarios','ga4',true],
   ['clics','Clics a tienda','ga4',true],
+  ['altas','Avisos pedidos','ga4',true],
+  ['altasOk','Avisos confirmados','ga4',true],
   ['vistas','Páginas vistas','ga4',true],
   ['impresiones','Impresiones en Google','gsc',false],
   ['clicsBusqueda','Clics desde Google','gsc',false],
@@ -6542,7 +6544,8 @@ var AN_DIMS={
 var AN_FILTROS=['origen','canal','categoria','tipo','entrada','ciudad','estado','evento','pagina','dispositivo','fuente'];
 var AN_MEDS={usuarios:'Usuarios',sesiones:'Sesiones',vistas:'Vistas',clics:'Clics a tienda'};
 var AN_METAS={usuarios:'Usuarios',nuevos:'Usuarios nuevos',sesiones:'Sesiones',vistas:'Páginas vistas',
-  clics:'Clics a tienda',ml:'Clics a Mercado Libre',amz:'Clics a Amazon',eventos:'Eventos'};
+  clics:'Clics a tienda',ml:'Clics a Mercado Libre',amz:'Clics a Amazon',
+  altas:'Avisos pedidos',altasOk:'Avisos confirmados',eventos:'Eventos'};
 
 /* Mexico, contorno simplificado (lon, lat). Dibujado a mano a propósito: el
    artifact no carga mapas ni teselas de fuera, y para ubicar círculos por
@@ -6589,6 +6592,13 @@ function anPrep(){
   var d=h.dic, T={};
   (h.eventosTienda&&h.eventosTienda.ml||[]).forEach(function(e){T[e]='ml'});
   (h.eventosTienda&&h.eventosTienda.amazon||[]).forEach(function(e){T[e]='amz'});
+  /* los avisos de precio NO son clics a tienda: van a su propio contador, porque
+     son la única conversión que ocurre dentro del sitio y se puede atribuir a una
+     página. `alerta_alta` es el clic en «Avísame si baja»; `alerta_confirmada`, el
+     clic del correo de doble confirmación. */
+  var A={};
+  (h.eventosTienda&&h.eventosTienda.altas||[]).forEach(function(e){A[e]='altas'});
+  (h.eventosTienda&&h.eventosTienda.altasOk||[]).forEach(function(e){A[e]='altasOk'});
   var DEV={desktop:'Computadora',mobile:'Celular',tablet:'Tableta'};
   /* las visitas desde localhost son las pruebas de la copia local del sitio, no gente */
   var local={}; d.fuente.forEach(function(f,i){if(/localhost|127\.0\.0\.1/.test(f))local[i]=1});
@@ -6612,7 +6622,8 @@ function anPrep(){
     tipo:d.entrada.map(anTipo),
     ciudad:h.geo.map(function(g){return g.ciudad+' · '+g.estado}),
     dev:d.dispositivo.map(function(x){return DEV[x]||x}),
-    evT:d.evento.map(function(e){return T[e]||''})
+    evT:d.evento.map(function(e){return T[e]||''}),
+    evA:d.evento.map(function(e){return A[e]||''})
   };
 }
 /* el valor de texto de una dimensión en una fila */
@@ -6674,9 +6685,9 @@ function anFiltra(rows,esEv,excepto,rango,filtros){
   }
   return out;
 }
-function anVacio(){return {sesiones:0,usuarios:0,vistas:0,inter:0,nuevos:0,clics:0,ml:0,amz:0,eventos:0,evUsuarios:0}}
+function anVacio(){return {sesiones:0,usuarios:0,vistas:0,inter:0,nuevos:0,clics:0,ml:0,amz:0,altas:0,altasOk:0,eventos:0,evUsuarios:0}}
 function anSumaSes(o,r){o.sesiones+=r[7];o.usuarios+=r[8];o.vistas+=r[9];o.inter+=r[10];o.nuevos+=r[11]}
-function anSumaEv(o,r){o.eventos+=r[8];o.evUsuarios+=r[9];var t=AP.evT[r[6]];if(t){o.clics+=r[8];o[t]+=r[8]}}
+function anSumaEv(o,r){o.eventos+=r[8];o.evUsuarios+=r[9];var t=AP.evT[r[6]];if(t){o.clics+=r[8];o[t]+=r[8]}var a=AP.evA[r[6]];if(a)o[a]+=r[8]}
 function anSuma(ses,ev){var o=anVacio();ses.forEach(function(r){anSumaSes(o,r)});ev.forEach(function(r){anSumaEv(o,r)});return o}
 /* ── cifras de GA4 contra sumas por fila (28-nov-2026) ──
    Los usuarios no se pueden sumar fila por fila: quien vuelve otro día o entra por dos
@@ -6992,7 +7003,8 @@ function anMapaTip(raiz){
    «Usuarios que llegan por Bing, 10 esa semana». Cada meta guarda qué se mide, con qué
    filtro, el periodo exacto (desde/hasta) y la cifra; aquí se calcula cómo va, día a día. */
 var AN_MET_NOM={usuarios:'usuarios',nuevos:'usuarios nuevos',sesiones:'sesiones',vistas:'páginas vistas',
-  clics:'clics en enlaces de afiliado',ml:'clics a Mercado Libre',amz:'clics a Amazon',eventos:'eventos'};
+  clics:'clics en enlaces de afiliado',ml:'clics a Mercado Libre',amz:'clics a Amazon',
+  altas:'avisos de precio pedidos',altasOk:'avisos de precio confirmados',eventos:'eventos'};
 var AN_MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 var AN_MES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 var AN_META_DIMS=[['origen','Origen (ChatGPT, Bing, Google…)'],['canal','Canal'],['categoria','Categoría'],['tipo','Tipo de página'],
@@ -7277,7 +7289,8 @@ function anPop(dim,ancla){
    medianoche sale partida en dos. La tarjeta lo dice cuando pasa (varios
    «session_start» en la misma visita) en vez de presentarlo como un hecho. */
 var AR=null;          // recorridos preparados
-var AN_EV_NOM={page_view:'Vio la página',session_start:'Empezó la visita',first_visit:'Primera vez en el sitio',
+var AN_EV_NOM={alerta_alta:'Pidió un aviso de precio',alerta_confirmada:'Confirmó el aviso por correo',
+  page_view:'Vio la página',session_start:'Empezó la visita',first_visit:'Primera vez en el sitio',
   affiliate_click_ml:'Clic a Mercado Libre',click_ml:'Clic a Mercado Libre',affiliate_click_amazon:'Clic a Amazon',affiliate_click_amz:'Clic a Amazon',
   leads_form_submit:'Dejó sus datos',scroll:'Bajó la página',scroll_profundidad:'Bajó la página',
   select_product:'Eligió un producto',click_seleccionar_comparar:'Marcó para comparar',click_comparar_categoria:'Comparar desde la categoría',

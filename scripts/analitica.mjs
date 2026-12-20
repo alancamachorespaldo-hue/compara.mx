@@ -93,7 +93,15 @@ const HOSTS_LOCALES = ['localhost', '127.0.0.1', '::1'];
 const EV_ML = ['affiliate_click_ml', 'click_ml'];
 const EV_AMZ = ['affiliate_click_amazon', 'affiliate_click_amz'];
 const EV_LEAD = ['leads_form_submit'];
-const EV_CLAVE = [].concat(EV_ML, EV_AMZ, EV_LEAD, ['click_ofertas_cta', 'filtro_bajada_precio', 'guide_open', 'compare_start']);
+/* avisos de precio por correo: la única conversión que ocurre DENTRO del sitio, así
+   que es la que se puede atribuir a una página. `alerta_alta` es el clic en «Avísame
+   si baja» (lo manda assets/js/cmx-alertas.js) y `alerta_confirmada` es el clic del
+   correo de doble confirmación (/alertas/confirmar/). Van separadas a propósito: la
+   diferencia entre las dos es cuánta gente deja el correo y luego no confirma. */
+const EV_ALTA = ['alerta_alta'];
+const EV_ALTA_OK = ['alerta_confirmada'];
+const EV_CLAVE = [].concat(EV_ML, EV_AMZ, EV_LEAD, EV_ALTA, EV_ALTA_OK,
+  ['click_ofertas_cta', 'filtro_bajada_precio', 'guide_open', 'compare_start']);
 
 /* ───────── fechas ───────── */
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -454,7 +462,7 @@ async function hechosGA4(tk, prop, hoy) {
       columnas: ['fecha', 'canal', 'fuente', 'entrada', 'ciudad', 'estado', 'evento', 'pagina', 'conteo', 'usuarios'],
       filas: filasEv
     },
-    eventosTienda: { ml: EV_ML, amazon: EV_AMZ, leads: EV_LEAD }
+    eventosTienda: { ml: EV_ML, amazon: EV_AMZ, leads: EV_LEAD, altas: EV_ALTA, altasOk: EV_ALTA_OK }
   };
 }
 
@@ -481,6 +489,7 @@ async function totalesGA4(tk, prop, desde, hasta) {
     usuarios: m[0], sesiones: m[1], vistas: m[2], eventos: m[3],
     clicsML, clicsAmz, clicsTienda: clicsML + clicsAmz,
     leads: suma(EV_LEAD),
+    altas: suma(EV_ALTA), altasOk: suma(EV_ALTA_OK),
     porEvento
   };
 }
@@ -782,6 +791,8 @@ if (salida.ga4 || salida.gsc) {
     clicsTienda: g ? g.actual.clicsTienda : null,
     clicsML: g ? g.actual.clicsML : null,
     clicsAmz: g ? g.actual.clicsAmz : null,
+    altas: g ? g.actual.altas : null,
+    altasOk: g ? g.actual.altasOk : null,
     impresiones: s ? s.actual.impresiones : null,
     clicsBusqueda: s ? s.actual.clics : null,
     ctr: s ? s.actual.ctr : null,
@@ -789,6 +800,8 @@ if (salida.ga4 || salida.gsc) {
     cambio: {
       usuarios: g ? pct(g.actual.usuarios, g.previo.usuarios) : null,
       clicsTienda: g ? pct(g.actual.clicsTienda, g.previo.clicsTienda) : null,
+      altas: g ? pct(g.actual.altas, g.previo.altas) : null,
+      altasOk: g ? pct(g.actual.altasOk, g.previo.altasOk) : null,
       impresiones: s ? pct(s.actual.impresiones, s.previo.impresiones) : null,
       clicsBusqueda: s ? pct(s.actual.clics, s.previo.clics) : null
     }
