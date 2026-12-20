@@ -1352,6 +1352,55 @@ export const CATEGORIAS = {
   /* Sección nueva (30-nov-2026): muebles y equipo de casa. Salas es la primera; detrás vendrán
      comedores, recámara, baño y cocina, cada una con su clave `hogar_<sub>` y su página
      `hogar/<sub>/`. */
+  mascotas_perros_croquetas: {
+    titulo: 'Croquetas para perro', file: 'mascotas/perros/croquetas/index.html', varName: 'productos',
+    // Alta manual (dic-2026): 49 catálogos de ML, primer listado de /mascotas/. Precio por enlace
+    // (precios-por-link.mjs); características (peso, etapa de vida, tamaño de raza, sabor, proteína)
+    // desde /products/{id}.
+    // Descubrimiento (dic-2026). El dominio `MLM-CAT_AND_DOG_FOODS` es COMPARTIDO perros+gatos y
+    // mezcla comida seca y húmeda, así que `clase` exige las dos cosas a la vez con un lookahead:
+    // RECOMMENDED_PET contiene «perro» Y PET_FOOD_TYPE contiene «seca». Una comida de gato o una
+    // lata de perro no pasan. El ranking sale de MLM1077 (Alimentos de Perros; /highlights 200).
+    descubrir: {
+      terminos: [
+        'croquetas perro', 'croquetas para perro adulto', 'croquetas cachorro',
+        'alimento seco perro', 'alimento balanceado perro', 'comida para perro',
+        'croquetas razas pequeñas', 'croquetas razas grandes', 'croquetas premium perro',
+        'croquetas perro senior',
+      ],
+      categoriasML: ['MLM1077'],
+      dominios: ['MLM-CAT_AND_DOG_FOODS'],
+      // Lookahead: el texto unido de los dos atributos («Perro Seca») debe tener AMBAS palabras.
+      clase: { atributos: ['RECOMMENDED_PET', 'PET_FOOD_TYPE'], rx: /(?=.*perro)(?=.*seca)/i },
+      mapa: {
+        BRAND: 'marca',
+        NET_WEIGHT: 'peso',                       // kg, número (precio por kg = precioML/peso)
+        PET_LIFE_STAGE: 'etapa',                  // vocabulario cerrado (ver `valores`)
+        BREED_SIZE: 'raza',                       // texto crudo; el filtro de la página usa regex
+        FLAVOR: 'sabor',                          // texto crudo; el filtro usa regex (pollo/carne…)
+        CRUDE_PROTEIN_PERCENTAGE: 'proteinaPct',  // número («16 %» → 16)
+        IS_ORAL_HEALTH_PROTECTOR: 'saludOral',    // «Sí» / «No», tal cual
+      },
+      tipos: { peso: 'numero', proteinaPct: 'numero' },
+      // `etapa` se filtra con igualdad EXACTA (etapaIs) en la página, así que es vocabulario
+      // cerrado: lo que no caiga en estas cuatro se deja vacío (rojo en el Centro) en vez de
+      // escribir «Adulto Senior», que no entraría en ningún filtro.
+      valores: {
+        etapa: {
+          adulto: 'Adulto', cachorro: 'Cachorro', senior: 'Senior',
+          'todas las edades': 'Todas las edades',
+        },
+      },
+      // peso en kg: un «500 g» leído como 500 queda fuera de rango y NO se escribe (es el candado
+      // contra el bug de unidades). proteína bruta creíble: 10–60 %.
+      rangos: { peso: [0.5, 60], proteinaPct: [10, 60] },
+      // `peso` alimenta el precio por kg, el argumento de compra de la página: sin él no se publica.
+      obligatorias: ['marca', 'peso'],
+      recomendadas: ['etapa', 'raza', 'sabor', 'proteinaPct', 'saludOral'],
+      // Mismo catálogo si coinciden marca + peso + sabor; otro sabor o tamaño es otro producto.
+      firma: ['marca', 'peso', 'sabor'],
+    },
+  },
   hogar_salas: {
     titulo: 'Salas y sofás', file: 'hogar/salas/index.html', varName: 'productos',
     descuentos: 'hogar/salas/descuentos.json',
