@@ -2012,9 +2012,12 @@ function banBarra(){
   // botón «Copiar para publicar» copia exactamente las casillas seleccionadas, agrupadas por
   // categoría. banCambios() ya lee BMARCA; aquí solo se cuenta para enseñarlo y decidir si el
   // botón aparece (29-nov-2026, Alan).
-  var cambiosSel=banCambios(), selPub=0, selElim=0;
-  cambiosSel.forEach(function(c){selPub+=c.publicar.length;selElim+=c.eliminar.length});
-  var enCola=selPub+selElim;
+  var cambiosSel=banCambios(), selPub=0;
+  cambiosSel.forEach(function(c){selPub+=c.publicar.length});
+  var enCola=selPub;
+  // El borrado es un proceso APARTE: barre lo marcado como eliminado de ESTA categoría (no las
+  // casillas), para «Copiar para eliminar» y su propio workflow.
+  var elimJson=banCambiosEliminar(cat), elimN=elimJson?elimJson.eliminar.length:0;
   // Los filtros de la bandeja, a la vista y con su cuenta. Vivían solo dentro del desplegable de
   // estado y ahí no se encontraban: un <select> cerrado no se ve, y el buscador del navegador
   // tampoco lo mira (26-nov-2026).
@@ -2087,7 +2090,7 @@ function banBarra(){
           '<button class="btn sm" id="bBorra" type="button">Eliminar</button>'+
           '<button class="btn sm" id="bNada" type="button">Quitar marcas</button>'
         : '<span class="sm">Marca las casillas para dar de alta o eliminar varios de una vez.</span>')+
-      (enCola?'<span class="chip ok">'+fmt(selPub)+' a publicar'+(selElim?' · '+fmt(selElim)+' a quitar':'')+' · '+cambiosSel.length+(cambiosSel.length===1?' categoría':' categorías')+'</span>'+
+      (enCola?'<span class="chip ok">'+fmt(selPub)+' a publicar · '+cambiosSel.length+(cambiosSel.length===1?' categoría':' categorías')+'</span>'+
         '<button class="btn sm pri" id="bCopia" type="button">Copiar para publicar</button>'+
         '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/publicar-nuevos.yml" target="_blank" rel="noopener">Publicar en GitHub ↗</a>':'')+
       /* El aviso que faltaba: cuántos de los marcados NO viajan en «Copiar para publicar». Antes
@@ -2096,6 +2099,13 @@ function banBarra(){
         ? '<span class="chip bad" title="Estos están marcados pero no entrarían al workflow: o no les has dado de alta, o no pasan las validaciones.">⚠ '+fmt(marcados.length-enCola)+' marcados que NO van</span>'
         : '')+
     '</div>'+
+    (cat?'<div class="pbar"><span class="lb">Eliminar</span>'+
+      (elimN
+        ? '<b class="sm">'+fmt(elimN)+' marcados para eliminar</b>'+
+          '<button class="btn sm" id="bCopiaElim" type="button" title="Copia el JSON de los marcados como eliminados de esta categoría, para el workflow «Eliminar de la bandeja»">Copiar para eliminar ('+fmt(elimN)+')</button>'+
+          '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/eliminar-bandeja.yml" target="_blank" rel="noopener">Eliminar en GitHub ↗</a>'
+        : '<span class="sm">Marca fichas y dale «Eliminar» para apartarlas aquí; luego «Copiar para eliminar» y corre el workflow de borrado.</span>')+
+    '</div>':'')+
     banAvisoAlta();
 }
 /* El resultado del último «Dar de alta», a la vista y hasta que se dé otro. Dice cuántos
@@ -2332,13 +2342,13 @@ function banBorraLote(){
   var keys=Object.keys(BMARCA).filter(function(k){return BMARCA[k]}), n=0;
   keys.forEach(function(k){
     var kk=k.split('|'), p=banBuscar(kk[0],kk[1]);
-    if(p&&banGuardar(p,'eliminar'))n++;
+    if(p&&banGuardar(p,'eliminar')){n++; delete BMARCA[k];}   // desmarcar: pasan al proceso de Eliminar, que lee BEDI
   });
-  // Las marcas NO se borran: lo quitado sigue marcado para que «Copiar para publicar» lo lleve en
-  // su lista `eliminar` y el workflow lo borre del repo de verdad —si no, solo se ocultaría aquí y
-  // una búsqueda futura podría traerlo de vuelta (29-nov-2026, Alan). Para destildar: «Quitar marcas».
+  // El borrado es un proceso APARTE (banCambiosEliminar + «Copiar para eliminar»): queda apuntado
+  // como `eliminar` en la base del Centro —aunque la ficha se oculte de la lista— y la barra
+  // «Eliminar» lo cuenta por categoría, listo para mandarlo al repo por su propio workflow.
   if(BSEL&&keys.indexOf(BSEL.cat+'|'+BSEL.id)>=0)BSEL=null;
-  pintarBandeja(); toast(n+' quitados · usa «Copiar para publicar» y corre el workflow para borrarlos del repo');
+  pintarBandeja(); toast(n+' marcados para eliminar · usa «Copiar para eliminar» y corre el workflow de borrado');
 }
 /* Pegar enlaces en bloque. Por qué existe: comprobar si un producto se vende NO se puede
    automatizar (la API no lo dice y la ficha pública está tras el muro antibots de ML), pero el
@@ -2583,8 +2593,9 @@ function banOlvidarPublicados(){
    Copia SOLO lo que esté marcado ahora (BMARCA), no todo lo acumulado en la base: así «Copiar
    para publicar» respeta tu selección del momento en vez de arrastrar colas de otras categorías
    o de sesiones pasadas (29-nov-2026, Alan). Cada objeto lleva su `categoria`, para que el
-   workflow sepa en qué página va cada ID con su enlace. Una casilla marcada va a `publicar` si
-   está dada de alta y con enlace, o a `eliminar` si la marcaste como muerta; lo demás se ignora. */
+   workflow sepa en qué página va cada ID con su enlace. Una casilla marcada con enlace y dada de
+   alta va a `publicar`; ELIMINAR es un proceso aparte (banCambiosEliminar + «Copiar para
+   eliminar»), así que aquí ya no viaja (9-dic-2026, Alan). */
 function banCambios(){
   var porCat={};
   Object.keys(BMARCA).forEach(function(mk){
@@ -2593,9 +2604,7 @@ function banCambios(){
     var cat=mk.slice(0,i), id=mk.slice(i+1);
     var e=BEDI[banKey(cat,id)];
     if(!e||!banVigente(e))return;               // sin captura, o ya salió de la bandeja
-    if(e.accion!=='publicar'&&e.accion!=='eliminar')return;   // marcada pero sin dar de alta
-    var c=porCat[cat]||(porCat[cat]={categoria:cat,publicar:[],eliminar:[]});
-    if(e.accion==='eliminar'){c.eliminar.push(id);return}
+    if(e.accion!=='publicar')return;            // eliminar ya no va aquí: tiene su propio proceso
     if(!e.linkML)return;                        // dada de alta pero sin enlace: no se puede publicar
     // Sin el nombre: lo saca el script de la propia bandeja, y aquí el JSON se pega a mano en
     // un campo de GitHub, donde cada carácter de más es un problema.
@@ -2605,9 +2614,26 @@ function banCambios(){
     if(e.forzar)item.forzar=true;
     if(e.linkAmz)item.linkAmz=e.linkAmz;
     if(e.especs&&Object.keys(e.especs).length)item.especs=e.especs;
+    var c=porCat[cat]||(porCat[cat]={categoria:cat,publicar:[]});
     c.publicar.push(item);
   });
   return Object.keys(porCat).map(function(k){return porCat[k]});
+}
+/* El proceso de ELIMINAR, separado del de publicar (9-dic-2026, Alan). No mira las casillas:
+   barre TODO lo marcado como eliminado en ESTA categoría —incluidas las bajas de sesiones
+   pasadas que ya no se ven en la lista—, para mandarlas al repo de una vez por el workflow
+   «Eliminar de la bandeja». aplicar-nuevos.mjs las reduce a lápida (id + estado), así que ese
+   catálogo no se vuelve a pedir pero sin arrastrar la ficha entera. */
+function banCambiosEliminar(cat){
+  if(!cat)return null;
+  var ids=[];
+  Object.keys(BEDI).forEach(function(k){
+    var e=BEDI[k];
+    if(!e||e.cat!==cat||e.accion!=='eliminar')return;
+    if(!banVigente(e))return;
+    ids.push(e.id);
+  });
+  return ids.length?{categoria:cat,eliminar:ids}:null;
 }
 /* Los indicadores de arriba: lo que hay publicado, lo pausado y lo que espera en la bandeja.
    Cada uno es también un filtro, igual que los contadores de la lista. */
@@ -2918,8 +2944,8 @@ el('pDetail').addEventListener('click',function(e){
     if(bid==='ban_del_no'){ bPorBorrar=null; banDetalle(BSEL); return }
     if(bid==='ban_copy'){
       var cs=banCambios(), n=0;
-      cs.forEach(function(c){n+=c.publicar.length+c.eliminar.length});
-      copiar('Altas y bajas de la bandeja capturadas en el Centro de Control ('+n+')\n'+
+      cs.forEach(function(c){n+=c.publicar.length});
+      copiar('Altas de la bandeja capturadas en el Centro de Control ('+n+')\n'+
         'Guárdalo en un archivo y aplícalo con:\n'+
         '  node scripts/aplicar-nuevos.mjs cambios.json --aplicar\n'+
         '  node scripts/sync-pausas.js && node scripts/generar-centro.js\n\n'+
@@ -3112,7 +3138,7 @@ el('pcount').addEventListener('click',function(e){
   }
   if(id==='bCopia'){
     var cs=banCambios(), n=0;
-    cs.forEach(function(c){n+=c.publicar.length+c.eliminar.length});
+    cs.forEach(function(c){n+=c.publicar.length});
     copiar(JSON.stringify(cs.length===1?cs[0]:cs));
     /* Copiar menos de lo marcado era la pérdida silenciosa: el portapapeles no se ve y el
        workflow publica lo que le llega sin saber qué faltó (30-nov-2026, Alan). */
@@ -3120,6 +3146,13 @@ el('pcount').addEventListener('click',function(e){
     toast(marc>n
       ? 'Copiados '+n+' de '+marc+' marcados · faltan '+(marc-n)+': dales «Dar de alta» o mira el aviso'
       : 'Copiado: pégalo en el workflow «Publicar productos nuevos» ('+n+')');
+    return;
+  }
+  if(id==='bCopiaElim'){
+    var ce=banCambiosEliminar(el('pcat').value);
+    if(!ce){toast('No hay nada marcado para eliminar en esta categoría');return}
+    copiar(JSON.stringify(ce));
+    toast('Copiado: pégalo en el workflow «Eliminar de la bandeja» ('+ce.eliminar.length+')');
     return;
   }
 });

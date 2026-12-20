@@ -180,7 +180,7 @@ for (const item of cambios.publicar ?? []) {
   const baja = (m, motivoCorto) => {
     fallos.push({ id: item.id, motivo: m, baja: true });
     const reg = porId.get(item.id);
-    if (reg) { reg.estado = 'eliminado'; reg.eliminadoEn = new Date().toISOString(); reg._motivoBaja = motivoCorto; }
+    if (reg) adelgazarLapida(reg, motivoCorto);
   };
   const enB = porId.get(item.id);
   if (!enB) { nota('no está en la bandeja de esta categoría'); continue; }
@@ -361,11 +361,25 @@ for (const item of cambios.publicar ?? []) {
   hechos.push({ id: item.id, idBase: id, nombre, precio: r.precio });
 }
 
+/* Una ficha eliminada se reduce a LÁPIDA: deja solo lo que la identifica y por qué se fue, y
+   suelta la descripción, los atributos crudos, las imágenes y las variantes, que ya no sirven de
+   nada. El id basta para que `descubrir-catalogo.mjs` NO vuelva a pedir ese catálogo (lo salta por
+   estar ya en la bandeja) y para que `fundir()` conserve el estado al re-descubrir. Sin esto cada
+   baja dejaba una ficha de ~3 KB y el archivo crecía hacia el límite de GitHub. Muta EN EL SITIO
+   porque `porId` y el array comparten el mismo objeto y la bandeja se escribe desde el array. */
+function adelgazarLapida(enB, motivoCorto) {
+  const motivo = motivoCorto ?? enB._motivoBaja ?? null;
+  const slim = { id: enB.id, catalogId: enB.catalogId, categoria: enB.categoria,
+    estado: 'eliminado', eliminadoEn: new Date().toISOString() };
+  if (motivo) slim._motivoBaja = motivo;
+  for (const k of Object.keys(enB)) delete enB[k];
+  Object.assign(enB, slim);
+}
+
 for (const id of cambios.eliminar ?? []) {
   const enB = porId.get(id);
   if (!enB) { fallos.push({ id, motivo: 'no está en la bandeja' }); continue; }
-  enB.estado = 'eliminado';
-  enB.eliminadoEn = new Date().toISOString();
+  adelgazarLapida(enB, 'descartado');
   hechos.push({ id, accion: 'eliminado de la bandeja (papelera lógica)' });
 }
 

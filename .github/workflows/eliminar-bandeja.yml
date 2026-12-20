@@ -1,0 +1,114 @@
+name: Eliminar de la bandeja
+
+# Borra del repo los productos de la BANDEJA que Alan marcó como muertos en el Centro de Control.
+#
+# Es el GEMELO de «Publicar productos nuevos», pero para el otro lado: aquel da de alta, este da
+# de baja. Son procesos separados a propósito (9-dic-2026, Alan), para no mezclar en un mismo
+# pegado los que van con los que no van.
+#
+# Cómo se usa: en el Gestor → bandeja de una categoría → marcas fichas → «Eliminar» (las aparta) →
+# barra «Eliminar» → «Copiar para eliminar» → Run workflow y pegas eso en `cambios`.
+#
+# Qué hace scripts/aplicar-nuevos.mjs con la lista `eliminar`: reduce cada ficha a LÁPIDA en
+# scripts/bandeja-nuevos.json (solo id + estado:'eliminado' + motivo) y suelta la descripción, los
+# atributos crudos, las imágenes y las variantes. Así queda el historial de que ese catálogo ya se
+# consultó y está mal —`descubrir-catalogo.mjs` no lo vuelve a pedir—, pero sin que pese. NO toca
+# merged-admin.json ni ninguna página: un candidato de la bandeja nunca llegó al sitio.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cambios:
+        description: 'El JSON del botón «Copiar para eliminar» del Centro de Control'
+        required: true
+        type: string
+      aplicar:
+        description: '¿Eliminar de verdad? (si no, solo dice qué haría)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: datos-comparalo
+  cancel-in-progress: false
+
+jobs:
+  eliminar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm install
+
+      - name: Guardar lo pegado en un archivo
+        env:
+          CAMBIOS: ${{ inputs.cambios }}
+        # Por variable de entorno y no interpolado en el `run`: lo que se pega es texto libre y
+        # no tiene por qué acabar dentro de un comando de shell.
+        run: |
+          printf '%s' "$CAMBIOS" > cambios.json
+          # El Centro copia un objeto cuando es una sola categoría y un arreglo cuando son
+          # varias. Aquí se parte en un archivo por categoría, que es como lo quiere el script.
+          node -e "
+            const fs = require('fs');
+            const c = [].concat(JSON.parse(fs.readFileSync('cambios.json','utf8')));
+            c.forEach((x, i) => {
+              console.log(x.categoria + ': ' + (x.eliminar||[]).length + ' a eliminar');
+              fs.writeFileSync('cambios-' + i + '.json', JSON.stringify(x));
+            });
+          "
+
+      - name: Eliminar lo marcado
+        env:
+          APLICAR: ${{ inputs.aplicar && '--aplicar' || '' }}
+        run: |
+          for f in cambios-*.json; do
+            echo "── $f ──"
+            node scripts/aplicar-nuevos.mjs "$f" $APLICAR
+          done
+
+      - name: Resumir todo para el Centro de Control
+        if: ${{ inputs.aplicar }}
+        run: node scripts/generar-centro.js
+
+      - name: Revisar que los datos estén sanos
+        if: ${{ inputs.aplicar }}
+        run: node scripts/validar-datos.js
+
+      - name: Commit y push si hay cambios
+        if: ${{ inputs.aplicar }}
+        run: |
+          rm -f cambios.json cambios-*.json
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # -u y no -A: solo lo ya versionado que esta corrida tocó (la bandeja y los JSON del
+          # Centro). Nada de archivos sueltos.
+          git add -u
+          # Un archivo por categoría de la bandeja: `-u` solo ve los ya versionados.
+          git add scripts/centro-bandeja 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "Sin cambios: ningún producto salió de la bandeja."
+            exit 0
+          fi
+          git commit -m "chore(bandeja): elimina productos marcados desde el Centro $(date +'%Y-%m-%d')"
+          for intento in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::El rebase chocó con otro commit del remoto. No se elimina nada; revísalo a mano."
+              exit 1
+            fi
+            node scripts/validar-datos.js || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push rechazado (intento $intento de 3); vuelvo a traer el remoto."
+          done
+          exit 1
