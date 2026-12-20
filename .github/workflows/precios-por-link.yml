@@ -157,6 +157,12 @@ jobs:
       - name: Actualizar los precios escritos en las guías
         run: node scripts/sync-guias-precios.js --aplicar
 
+      # El minimo y el maximo de 30 dias que las guias de Reyes usan como argumento ("hoy esta
+      # en su minimo" / "ha costado el doble este mes"). Van despues del historico, que es de
+      # donde salen, y como los precios: una marca en el HTML y esta corrida que la rellena.
+      - name: Actualizar el minimo y el maximo de 30 dias de las guias
+        run: node scripts/sync-guias-minimos.mjs --aplicar
+
       # Guías de Amazon (plantilla cg): esconde del HTML el producto marcado disponible:false
       # (agotado o pausado en Amazon) y restaura el que vuelva. Sin API, la bandera se pone a mano.
       - name: Esconder de las guías de Amazon los productos no disponibles

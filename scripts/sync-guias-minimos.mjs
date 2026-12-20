@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Escribe en las guías el MÍNIMO DE 30 DÍAS de cada producto, igual que
+ * Escribe en las guías el MÍNIMO y el MÁXIMO DE 30 DÍAS de cada producto, igual que
  * `sync-guias-precios.js` escribe el precio de hoy.
  *
  * Por qué hace falta un script y no se teclea: el mínimo cambia solo. Una guía de
@@ -11,6 +11,12 @@
  *
  * La marca:
  *     <span data-cmx-min="CON-NS2-001" data-cmx-min-cat="videojuegos_consolas">$10,382</span>
+ *     <span data-cmx-max="CON-NS2-001" data-cmx-max-cat="videojuegos_consolas">$12,399</span>
+ *
+ * El máximo existe por la misma razón que el mínimo: el argumento de una guía de Reyes
+ * no es «cuesta X», es «cuesta X y ha costado de Y a Z este mes». Escrito a mano, Z se
+ * queda viejo igual de rápido que Y, y además es la cifra que hace que algo parezca una
+ * ganga, así que es la que menos puede mentir.
  *
  * `data-cmx-min` es el id de `merged-admin.json` (el mismo `dbId` de la guía) y
  * `data-cmx-min-cat` su categoría, porque los ids se repiten entre categorías: la clave
@@ -86,33 +92,37 @@ const serieDe = (cat, id) => {
 };
 
 const money = (n) => '$' + Math.round(n).toLocaleString('es-MX');
-const RE = /<([a-z]+)([^>]*\sdata-cmx-min="([^"]+)"[^>]*)>([\s\S]*?)<\/\1>/g;
+const reDe = (q) => new RegExp('<([a-z]+)([^>]*\\sdata-cmx-' + q + '="([^"]+)"[^>]*)>([\\s\\S]*?)<\\/\\1>', 'g');
 
 let tocados = 0, puestos = 0, sinDatos = 0, desfasados = 0;
 const aviso = [];
 
 for (const file of existsSync(GUIAS) ? htmls(GUIAS) : []) {
   const html = readFileSync(file, 'utf8');
-  if (!html.includes('data-cmx-min=')) continue;
+  if (!html.includes('data-cmx-min=') && !html.includes('data-cmx-max=')) continue;
   const rel = relative(ROOT, file).replace(/\\/g, '/');
 
-  const nuevo = html.replace(RE, (todo, tag, attrs, id, dentro) => {
-    const mc = attrs.match(/data-cmx-min-cat="([^"]+)"/);
-    if (!mc) { aviso.push(`${rel}: ${id} no declara data-cmx-min-cat`); return todo; }
+  /* mismo tratamiento para el mínimo y el máximo: cambia la marca y de qué extremo
+     de la serie sale la cifra. */
+  const pinta = (txt, q, extremo) => txt.replace(reDe(q), (todo, tag, attrs, id, dentro) => {
+    const mc = attrs.match(new RegExp('data-cmx-' + q + '-cat="([^"]+)"'));
+    if (!mc) { aviso.push(`${rel}: ${id} no declara data-cmx-${q}-cat`); return todo; }
     const serie = serieDe(mc[1], id);
     const precios = serie ? expandir(serie, ventana) : new Map();
     const n = precios.size;
 
-    let texto, dias = n;
+    let texto;
     if (n < MIN_DIAS) { texto = SIN; sinDatos++; }
-    else { texto = money(Math.min(...precios.values())); puestos++; }
+    else { texto = money(extremo([...precios.values()])); puestos++; }
 
-    let a = attrs.replace(/\s*data-cmx-min-dias="[^"]*"/, '');
-    a += ` data-cmx-min-dias="${dias}"`;
-    const salida = `<${tag}${a}>${texto}</${tag}>`;
+    let a = attrs.replace(new RegExp('\\s*data-cmx-' + q + '-dias="[^"]*"'), '');
+    a += ` data-cmx-${q}-dias="${n}"`;
     if (dentro.trim() !== texto) desfasados++;
-    return salida;
+    return `<${tag}${a}>${texto}</${tag}>`;
   });
+
+  let nuevo = pinta(html, 'min', (v) => Math.min(...v));
+  nuevo = pinta(nuevo, 'max', (v) => Math.max(...v));
 
   if (nuevo !== html) {
     tocados++;
@@ -121,6 +131,6 @@ for (const file of existsSync(GUIAS) ? htmls(GUIAS) : []) {
   }
 }
 
-console.log(`Mínimo de ${DIAS} días (${desde} → ${hasta}): ${puestos} cifras, ${sinDatos} sin histórico suficiente, ${tocados} guías${APLICAR ? ' escritas' : ' por escribir'}`);
+console.log(`Mínimo y máximo de ${DIAS} días (${desde} → ${hasta}): ${puestos} cifras, ${sinDatos} sin histórico suficiente, ${tocados} guías${APLICAR ? ' escritas' : ' por escribir'}`);
 aviso.slice(0, 20).forEach((a) => console.log('  · ' + a));
-if (CHECK && tocados) { console.error('Mínimos desactualizados: corre node scripts/sync-guias-minimos.mjs --aplicar'); process.exit(1); }
+if (CHECK && tocados) { console.error('Mínimos o máximos desactualizados: corre node scripts/sync-guias-minimos.mjs --aplicar'); process.exit(1); }
