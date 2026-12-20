@@ -352,6 +352,9 @@ body.cg{--cl-green:#006847;--cl-green-dark:#004D38;--cl-green-deep:#013A2B;--cl-
   .cg-h2{font-size:21px;padding-left:36px}
   .cg-h2::before{width:30px;height:30px}
   .cg-pcw{position:static}
+  /* la regla de arriba (.cg-model …256px) es posterior al @media de 760px y lo pisaba:
+     sin esto, en movil el texto quedaba en una columna de 77 px. */
+  .cg-model{grid-template-columns:1fr;gap:12px}
   .cg .cl-grid{grid-template-columns:1fr}
   .cg .cl-card-img{height:170px}
 }
