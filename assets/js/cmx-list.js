@@ -285,10 +285,61 @@
       if (!mlHas) return '<div class="cl-stores cl-stores--solo">' + hb + '</div>'; // producto solo-HONOR
       return '<div class="cl-stores">' + mlBox(p, v, vv, d) + hb + '</div>';
     }
+    /* EL MÍNIMO DE 30 DÍAS, EN LA TARJETA (fase 2, dic-2026).
+       El histórico vivía solo detrás de un clic y casi nadie lo daba: `historico_abrir`
+       llevaba 2 eventos en 28 días. Un precio suelto no dice nada («¿$24,899 es caro?»);
+       al lado de lo más barato del mes, sí. La cifra la escribe `sync-min30.mjs` en un
+       bloque JSON de la propia página, así que NO se baja nada: el histórico publicado
+       pesa 1.3 MB entre todas las categorías y el sitio lo pide a propósito solo al abrir
+       la primera ventana.
+       Sale de la MISMA fuente que esa ventana (`assets/data/historico/<cat>.json`), para
+       que las dos no puedan decir cifras distintas del mismo producto. Sin dato suficiente
+       (menos de 7 registros) no se pinta nada: no se interpola ni se rellena. */
+    var MIN30 = {}, MIN30_DIAS = 0, MIN30_DESDE = '';
+    (function () {
+      try {
+        var e = document.getElementById('cl-min30');
+        if (!e) return;
+        MIN30 = JSON.parse(e.textContent || '{}');
+        MIN30_DIAS = parseInt(e.getAttribute('data-dias'), 10) || 0;
+        MIN30_DESDE = e.getAttribute('data-desde') || '';
+      } catch (e) { MIN30 = {}; }
+    })();
+    /* «30 días» solo cuando de verdad son 30. Hasta el 25-dic-2026 la ventana
+       comparable es más corta, porque el 25-nov cambió de dónde sale el precio
+       (del catálogo al de nuestra publicación) y mezclar las dos reglas
+       fabricaría rebajas que no ocurrieron. El rótulo lo dice y se corrige solo. */
+    function rotulo30() {
+      return MIN30_DIAS >= 30 ? 'Mínimo de 30 días' : 'Mínimo desde el ' + dia(MIN30_DESDE);
+    }
+    function min30(p, v) {
+      var m = MIN30[p.id];
+      if (!m || typeof v !== 'number') return '';
+      var min = m[0], fecha = m[1];
+      if (typeof min !== 'number' || min <= 0) return '';
+      // Hoy ESTÁ en el mínimo: es la noticia, y se dice como noticia.
+      if (v <= min) {
+        return '<p class="cl-min30 is-low">' + (MIN30_DIAS >= 30
+          ? 'Está en su precio más bajo de 30 días'
+          : 'Es lo más barato que hemos visto desde el ' + dia(MIN30_DESDE)) + '</p>';
+      }
+      var dif = v - min;
+      var repetida = MIN30_DIAS < 30 && fecha === MIN30_DESDE;
+      return '<p class="cl-min30">' + rotulo30() + ': <b>' + money(min).replace(' MXN', '') + '</b>'
+        + (fecha && !repetida ? ' <span>(' + dia(fecha) + ')</span>' : '')
+        + ' · hoy está ' + money(dif).replace(' MXN', '') + ' arriba</p>';
+    }
+    /* 2026-11-17 → «17 nov». Se parte la cadena: `new Date('2026-11-17')` es UTC y en
+       México adelanta la fecha un día. */
+    var MES3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    function dia(iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+      return m ? (+m[3]) + ' ' + MES3[(+m[2]) - 1] : '';
+    }
     function mlBox(p, v, vv, d) {
       return '<div class="cl-price"><div class="cl-price-store">' + ML_IC + '<span>Mercado<br>Libre</span></div>'
         + '<div class="cl-price-row">' + (typeof v === 'number' ? '<strong>' + money(v) + '</strong>' : '<strong>Consulta el precio</strong>') + (d ? '<s>' + money(d.antes) + '</s>' : '') + '</div>'
-        + buy(p, v, vv) + '</div>';
+        + min30(p, v) + buy(p, v, vv) + '</div>';
     }
     /* Segunda tienda: HONOR. Caja con el logo oficial y un botón BLANCO de letras negras (identidad
        de la marca). Solo se pinta si el producto trae una oferta de HONOR vendible en su `ofertas[]`
