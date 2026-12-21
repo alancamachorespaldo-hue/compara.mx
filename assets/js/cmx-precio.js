@@ -83,16 +83,8 @@
     if (ya) pintaYaPedido(); else pintaForm();
   }
 
-  if (ml) {
-    ml.addEventListener('click', function () {
-      ga('affiliate_click_ml', {
-        platform: 'mercado_libre',
-        product_name: ml.getAttribute('data-n') || '',
-        price: parseFloat(ml.getAttribute('data-v')) || 0,
-        page_section: 'pagina_producto'
-      });
-    });
-  }
+  /* El clic del botón de compra ya no se engancha aquí: lo hace el bloque
+     delegado del final, que alcanza también a los comparables. */
 })();
 
 /* ── El tooltip de la gráfica ─────────────────────────────────────────────
@@ -276,25 +268,30 @@
   campo.addEventListener('input', pintar);
 })();
 
-/* ── Clic en el enlace de afiliado: «afiliado_ml_producto» ───────────────────
-   POR QUÉ UNO NUEVO Y NO UN RENOMBRE. `analytics.js` ya dispara solo
-   `affiliate_click_ml` en cualquier <a> que apunte a meli.la, y ese archivo no
-   se toca (CLAUDE.md). Además es el evento que `analitica.mjs` suma como
-   «clics a tienda» desde que hay medición: renombrarlo partiría la serie en
-   dos justo donde queremos ver si estas páginas sirven. Así que el canónico
-   sigue saliendo y este viaja AL LADO, solo desde las páginas de producto y
-   con el contexto que al otro le falta.
+/* ── Clic en el enlace de afiliado ───────────────────────────────────────────
+   DOS COSAS QUE ESTABAN MAL, las dos medidas en el navegador el 21-dic-2026.
 
-   Qué contexto le falta al canónico, medido el 21-dic-2026: el <a> no lleva
-   `data-ga-label` y el <body> declara `data-pp-cat`, no el `data-category` que
-   `analytics.js` busca. O sea que hoy, de los 240 clics del mes, no se puede
-   saber QUÉ producto se pulsó ni de qué categoría: solo la ruta. Eso es lo que
-   arregla este evento.
+   · En un COMPARABLE no se disparaba NINGÚN evento de afiliado. El manejador
+     que había aquí se ataba a un solo elemento —el botón de la cabecera— y la
+     captura automática de analytics.js tampoco saltaba, así que esos clics no
+     entraban en «clics a tienda»: el KPI venía corto y nadie lo sabía. Por eso
+     esto es delegado y cubre todos los `[data-pp-ml]`.
+   · Yo había inventado un vocabulario nuevo (`producto`, `precio`, `tienda`)
+     cuando el sitio ya tiene el suyo en cmx-list, cmx-guia, cmx-ofertas y en
+     este mismo archivo: `product_name`, `price`, `platform`, `page_section`.
+     Dos nombres para el mismo dato obligan a registrar dos dimensiones en GA4
+     y parten los informes en dos. Se usa el del sitio.
 
-   `origen` separa los dos sitios donde se puede pulsar, que no significan lo
-   mismo: `ficha` es «vine por este y me voy a comprarlo» y `comparable` es
-   «vine por otro y me llevé este», que es exactamente lo que queremos saber
-   para decidir si las páginas de producto valen la pena. */
+   Salen DOS eventos por clic, a propósito y sin solaparse:
+   · el canónico (`affiliate_click_ml` / `affiliate_click_honor`), que es el
+     que `analitica.mjs` suma como «clics a tienda» desde que hay medición;
+   · `afiliado_ml_producto`, el que pidió Alan para mirar estas páginas por
+     separado, con los MISMOS nombres de parámetro, así que una sola dimensión
+     «Producto» (`product_name`) sirve para los dos y para el resto del sitio.
+
+   `origen` es lo único que no existía en ningún sitio, y es la pregunta que
+   decide si estas páginas valen la pena: `ficha` es «vine por este y me lo
+   llevo» y `comparable` es «vine por otro y me llevé este». */
 (function () {
   var cuerpo = document.body;
   if (!cuerpo || cuerpo.className.indexOf('pp') === -1) return;
@@ -304,25 +301,31 @@
     if (typeof window.gtag === 'function') window.gtag('event', nombre, datos);
   }
 
+  /* Los nombres que usa el resto del sitio para cada tienda. Un botón de HONOR
+     manda `affiliate_click_honor`, como en los listados: si mandara el de ML,
+     el KPI de Mercado Libre contaría ventas que no son suyas. */
+  var CANON = { ml: ['affiliate_click_ml', 'mercado_libre'], honor: ['affiliate_click_honor', 'honor'] };
+
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('[data-pp-ml]') : null;
     if (!a) return;
-    /* De dónde salió el clic. El panel del móvil no tiene botón de tienda, así
-       que solo hay dos sitios; se mira el ancestro y no una clase del propio
-       botón, que es la misma en los dos. */
-    var origen = a.closest('.pp-hd') ? 'ficha' : (a.closest('.pp-v') ? 'comparable' : 'otro');
-    var precio = parseInt(a.getAttribute('data-v') || '', 10);
+    var clave = a.getAttribute('data-tienda') || 'ml';
+    var par = CANON[clave] || ['affiliate_click_' + clave, clave];
+    var precio = parseFloat(a.getAttribute('data-v'));
     var datos = {
-      producto: (a.getAttribute('data-n') || '').slice(0, 100),
-      categoria: cuerpo.getAttribute('data-pp-cat') || '',
-      tienda: a.getAttribute('data-tienda') || '',
-      origen: origen,
-      page_path: location.pathname,
+      platform: par[1],
+      product_name: (a.getAttribute('data-n') || '').slice(0, 100),
+      price: precio > 0 ? precio : 0,
+      page_section: 'pagina_producto',
+      /* De dónde salió el clic. Se mira el ancestro y no una clase del propio
+         botón, que es la misma en los dos sitios. */
+      origen: a.closest('.pp-hd') ? 'ficha' : (a.closest('.pp-v') ? 'comparable' : 'otro'),
+      category: cuerpo.getAttribute('data-pp-cat') || '',
+      /* El producto de la PÁGINA, siempre, también cuando el clic fue en un
+         comparable: sin esto no se sabe desde qué ficha salió la venta. */
+      pagina_producto: cuerpo.getAttribute('data-pp-id') || '',
     };
-    if (precio > 0) datos.precio = precio;
-    /* El producto de la página, siempre, también cuando el clic fue en un
-       comparable: sin esto no se puede saber desde qué ficha salió la venta. */
-    datos.pagina_producto = cuerpo.getAttribute('data-pp-id') || '';
-    manda('afiliado_ml_producto', datos);
+    manda(par[0], datos);
+    if (clave === 'ml') manda('afiliado_ml_producto', datos);
   }, true);
 }());
