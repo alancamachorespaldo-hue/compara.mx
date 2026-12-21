@@ -188,6 +188,12 @@ const LISTS_V2 = ['/hogar/salas/', '/tecnologia/lentes-inteligentes/', '/tecnolo
 const GUIAS_V2 = ['/guias/celulares/precios-iphone-mexico/', '/guias/celulares/iphone-menos-20000-mexico/', '/guias/celulares/mejores-celulares-menos-5000/', '/guias/celulares/celulares-menos-3000-mexico/', '/guias/celulares/mejores-celulares-calidad-precio/', '/guias/cafeteras/espresso-menos-2000/', '/suplementos/creatina/creatina-mexico-cual-comprar/', '/guias/videojuegos/que-consola-comprar-gta-6/', '/guias/videojuegos/consolas-reyes-presupuesto/', '/guias/tecnologia/regalos-tecnologia-reyes-presupuesto/', '/guias/videojuegos/gta-6-guia-completa/', '/guias/laptops/macbook-reacondicionadas/', '/guias/laptops/mejores-laptops-menos-10000/', '/guias/suplementos/proteina-menos-700/', '/guias-compra/freidoras/oster-freidoras-vale-la-pena/', '/guias-compra/smartwatches/mejores-smartwatches-xiaomi-en-mexico/', '/guias/televisiones/smart-tv-menos-5000/', '/guias/televisiones/smart-tv-menos-3000/'];
 /* Página de ofertas (/ofertas/): encabezado y pie del rediseño, y pie solo-Mercado Libre. */
 const OFERTAS_V2 = ['/ofertas/'];
+/* Páginas de producto (/precios/<seccion>/<slug>/), que escribe
+   `generar-paginas-producto.mjs`: llevan el mismo encabezado y pie que los
+   listados, y su pie es de solo Mercado Libre porque solo publican ese precio.
+   Van por PREFIJO y no por ruta: son cientos y crecen con cada corrida de
+   precios, así que una lista escrita a mano se desincronizaría en silencio. */
+const esPaginaProducto = (p) => /^\/precios\/[^/]+\/[^/]+\/$/.test(p);
 const HEADER_V2 = new Set(['/', ...HUBS_V2, ...LISTS_V2, ...GUIAS_V2, ...OFERTAS_V2]);
 /* Pie del rediseño (azul marino, 4 columnas; en móvil las listas son acordeones). */
 const FOOTER_V2 = new Set([...HUBS_V2, ...LISTS_V2, ...OFERTAS_V2]);
@@ -221,7 +227,7 @@ function headerV2Html(extra) {
 }
 
 function headerHtml(p, extra) {
-  if (HEADER_V2.has(p)) return headerV2Html(extra);
+  if (HEADER_V2.has(p) || esPaginaProducto(p)) return headerV2Html(extra);
   const [act, kind] = activeSection(p);
   const links = NAV_LINKS.map(([n, u]) => `<a href="${u}"${u === act ? ` aria-current="${kind}"` : ''}>${n}</a>`).join('\n      ');
   return `<!-- cmx-header:start -->
@@ -316,7 +322,7 @@ ${col('Legal', [['Aviso de afiliados', '/aviso-afiliados/'], ['Privacidad', '/pr
 }
 
 function footerHtml(p) {
-  if (FOOTER_V2.has(p)) return footerV2Html(ML_ONLY.has(p));
+  if (FOOTER_V2.has(p) || esPaginaProducto(p)) return footerV2Html(ML_ONLY.has(p) || esPaginaProducto(p));
   const li = (a) => a.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('');
   return `<!-- cmx-footer:start -->
 <div class="cmx-ft" role="contentinfo" id="cmx-ft"><div class="cmx-ft-in">
