@@ -2,15 +2,25 @@
    Prefijo `pp-`. Se enlaza, no se copia: la escribe `generar-paginas-producto.mjs`
    en cientos de páginas, así que cualquier cambio de estilo va aquí y nada más.
    Los colores y la tipografía salen de cmx-site.css, que carga antes. */
+.pp, .pp *, .pp *::before, .pp *::after { box-sizing: border-box; }
 .pp { margin: 0; background: #fff; color: #11271f; font-family: 'Satoshi', system-ui, -apple-system, sans-serif; }
-.pp-wrap { max-width: 760px; margin: 0 auto; padding: 18px 16px 56px; }
+.pp-wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 56px; }
+/* DOS COLUMNAS EN ESCRITORIO, con los comparables flotando a la derecha como en
+   las guias: la columna estrecha de 760px dejaba el «comparalo con» al final de
+   todo, donde casi nadie llega, y era justo lo que da sentido al sitio. En movil
+   se apilan y los comparables quedan debajo del contenido. */
+.pp-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (min-width: 1000px) { .pp-cols { grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; } }
+.pp-main { min-width: 0; }
+.pp-rail { min-width: 0; }
+@media (min-width: 1000px) { .pp-rail-in { position: sticky; top: 16px; } }
+.pp-rail-in { border: 1px solid #e3e9e6; border-radius: 14px; padding: 16px; background: #fafbfa; }
+.pp-rail-in h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
+.pp-rail-int { margin: 0 0 12px; font-size: 13px; color: #5d6b65; line-height: 1.5; }
 .pp-bc { font-size: 13px; color: #5d6b65; margin: 0 0 18px; font-weight: 500; }
 .pp-bc a { color: #006847; text-decoration: none; }
 .pp-bc a:hover { text-decoration: underline; }
 
-.pp-hd { display: flex; gap: 16px; align-items: flex-start; margin: 0 0 22px; }
-.pp-img { width: 120px; height: 120px; object-fit: contain; border: 1px solid #e3e9e6; border-radius: 12px; background: #fff; flex: none; }
-.pp-hd h1 { font-size: 26px; line-height: 1.22; font-weight: 800; margin: 0 0 8px; letter-spacing: -.01em; }
 .pp-sub { font-size: 14px; color: #5d6b65; margin: 0; font-weight: 500; }
 
 /* Las tres cifras son lo que la gente viene a ver: van juntas y grandes. */
@@ -26,21 +36,14 @@
 .pp-veredicto.is-low { background: #e7f3ec; color: #00543a; }
 .pp-veredicto strong { font-weight: 800; }
 
-.pp-fig { margin: 0 0 22px; }
-.pp-svg { width: 100%; height: auto; display: block; border: 1px solid #e3e9e6; border-radius: 12px; background: #fff; }
 .pp-g { fill: none; stroke: #006847; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .pp-pt { stroke: #fff; stroke-width: 2; }
 .pp-lo { fill: #006847; }
 .pp-hi { fill: #9aa8a2; }
 .pp-fig figcaption { font-size: 13px; color: #5d6b65; margin-top: 8px; line-height: 1.5; font-weight: 500; }
 
-.pp-cta { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
-.pp-ml, .pp-aviso { font: inherit; font-weight: 800; font-size: 15px; border-radius: 10px; padding: 13px 18px; cursor: pointer; border: 2px solid transparent; text-decoration: none; display: inline-block; }
 .pp-ml { background: #f0c000; color: #11271f; }
 .pp-ml:hover { filter: brightness(.95); }
-.pp-aviso { background: #fff; color: #006847; border-color: #006847; }
-.pp-aviso:hover { background: #e7f3ec; }
-.pp-aviso.is-on { background: #006847; color: #fff; }
 .pp-nota { font-size: 12px; color: #5d6b65; line-height: 1.55; margin: 0 0 28px; font-weight: 500; }
 
 .pp-tabla h2 { font-size: 17px; font-weight: 800; margin: 0 0 10px; }
@@ -54,13 +57,260 @@
 .pp-volver a:hover { text-decoration: underline; }
 
 @media (max-width: 560px) {
-  .pp-hd { gap: 12px; }
+  /* Las tres cifras en una fila, con las medidas del bloque de 760 px: con la
+     de hoy a todo lo ancho, la gráfica se iba fuera de la primera pantalla. */
+  .pp-cifras { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── Características (21-dic-2026) ─────────────────────────────────────────
+   Salen de la ficha de catálogo de ML, unidas por `cat|id`. Tabla de dos
+   columnas: es una lista de hechos, no prosa, y así la lee igual una persona
+   que un buscador (van también como additionalProperty en el JSON-LD). */
+.pp-especs { margin: 28px 0 0; }
+.pp-especs h2 { margin: 0 0 12px; font-size: 19px; font-weight: 800; }
+.pp-fuente { margin: 10px 0 0; font-size: 12.5px; color: #5d6b65; line-height: 1.5; }
+
+/* ── Compáralo con… ───────────────────────────────────────────────────────
+   Cinco de la misma sección, los más cercanos en precio. Es la comparación
+   que de verdad se hace, y además cruza estas páginas entre sí: nacieron
+   huérfanas, sin un solo enlace del sitio apuntándolas. */
+@media (max-width: 560px) {
+  .pp-v-p { grid-column: 2; text-align: left; font-size: 15px; }
+}
+
+
+/* ── Boton oficial de Mercado Libre ───────────────────────────────────────
+   El mismo de las tarjetas de categoria (`.cl-btn-ml`): pastilla amarilla con
+   el logotipo. Antes era un boton verde con texto a secas, que no se reconocia
+   como «esto te lleva a Mercado Libre». */
+.pp-ml { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; padding: 0 22px; border-radius: 999px; background: #f0c000; color: #11271f;
+  font-size: 15.5px; font-weight: 800; letter-spacing: -.3px; text-decoration: none; white-space: nowrap; }
+.pp-ml:hover { filter: brightness(.95); color: #11271f; }
+.pp-ml-ic { width: 32px; height: 22px; object-fit: contain; flex: none; }
+.pp-ml .sm { display: none; }
+
+/* ── El aviso, con el campo de correo a la vista ──────────────────────── */
+.pp-alerta { margin: 20px 0 0; }
+.pp-alerta .cmx-al { margin: 0; }
+/* El campo y el botón en la MISMA fila también en móvil (el modo compacto de
+   cmx-alertas los apila, que aquí sube el alto en vez de bajarlo) y el texto
+   legal al pie, pequeño: el bloque entra antes del precio sin taparlo. */
+.pp-alerta .cmx-al-row { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 8px; align-items: stretch; }
+.pp-alerta .cmx-al-in { flex: 1 1 auto; min-width: 0; width: auto; }
+.pp-alerta .cmx-al-go { flex: 0 0 auto; width: auto; white-space: nowrap; }
+.pp-alerta .cmx-al-tx { margin-bottom: 9px; }
+.pp-al-ok { border: 1px solid #BFE3CC; background: #eef6f1; border-radius: 14px; padding: 14px 16px; }
+.pp-al-ok b { display: block; font-size: 15px; color: #006847; margin-bottom: 4px; }
+.pp-al-ok p { margin: 0 0 10px; font-size: 13.5px; color: #5d6b65; line-height: 1.55; }
+.pp-al-quitar { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 700;
+  color: #5d6b65; text-decoration: underline; cursor: pointer; }
+.pp-al-quitar:hover { color: #11271f; }
+
+/* ── La tabla: un dia por fila, con su cambio ─────────────────────────── */
+.pp-tabla-int { margin: 0 0 12px; font-size: 13.5px; color: #5d6b65; line-height: 1.55; }
+.pp-tabla-sc { max-height: 480px; overflow: auto; border: 1px solid #e3e9e6; border-radius: 12px; }
+.pp-tabla table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pp-tabla thead th { position: sticky; top: 0; background: #fafbfa; z-index: 1;
+  text-align: left; font-size: 12px; font-weight: 700; color: #5d6b65; text-transform: uppercase;
+  letter-spacing: .04em; padding: 10px 12px; border-bottom: 1px solid #e3e9e6; }
+.pp-tabla tbody th { text-align: left; font-weight: 500; color: #5d6b65; text-transform: none; letter-spacing: 0; font-size: 13.5px; white-space: nowrap; }
+.pp-tabla td, .pp-tabla tbody th { padding: 9px 12px; border-bottom: 1px solid #eef1ef; }
+.pp-tabla tbody tr:last-child td, .pp-tabla tbody tr:last-child th { border-bottom: 0; }
+.pp-tabla td strong { font-weight: 800; font-size: 15px; }
+.pp-t-hoy { background: #eef6f1; }
+.pp-t-hoy th, .pp-t-hoy td { font-weight: 700; }
+.pp-t-hueco td { color: #97a39e; font-style: italic; }
+.pp-t-hueco td span { font-style: normal; font-size: 12.5px; }
+.pp-t-baja { color: #0b7a3b; font-weight: 800; }
+.pp-t-sube { color: #b4282d; font-weight: 800; }
+.pp-t-igual, .pp-t-sin { color: #97a39e; font-weight: 500; }
+.pp-t-mk { font-style: normal; font-size: 11px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .04em; background: #f1f4f2; color: #5d6b65; padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
+.pp-t-mk-min { background: #d9f0e2; color: #0b7a3b; }
+.pp-t-mk-hoy { background: #006847; color: #fff; }
+
+/* ── Caracteristicas en rejilla ───────────────────────────────────────────
+   Eran una tabla de dos columnas con la etiqueta ocupando casi la mitad del
+   ancho, asi que el dato —lo que se viene a leer— quedaba perdido a la derecha.
+   En rejilla, cada caracteristica es una ficha con la etiqueta pequeña arriba y
+   el valor grande debajo, que es como se leen de un vistazo. */
+.pp-esp-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; margin: 0 0 12px; }
+.pp-esp { border: 1px solid #e3e9e6; border-radius: 12px; padding: 11px 13px; background: #fafbfa; }
+.pp-esp dt { font-size: 11.5px; font-weight: 700; color: #5d6b65; text-transform: uppercase;
+  letter-spacing: .04em; margin: 0 0 3px; }
+.pp-esp dd { margin: 0; font-size: 15px; font-weight: 800; color: #11271f; line-height: 1.3; word-break: break-word; }
+
+@media (max-width: 560px) {
+  .pp-esp-g { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pp-esp { padding: 9px 11px; }
+  .pp-esp dd { font-size: 14px; }
+  /* En 375 px el boton con «Ver en Mercado Libre» medía 390 y desbordaba la
+     pantalla. Mismo arreglo que las tarjetas de categoria: texto corto. */
+  .pp-ml { width: 100%; max-width: 100%; padding: 0 14px; font-size: 14.5px; }
+  .pp-ml .lg { display: none; }
+  .pp-ml .sm { display: inline; }
+  .pp-ml-ic { width: 26px; height: 18px; }
+  .pp-tabla td, .pp-tabla tbody th { padding: 8px 9px; font-size: 13px; }
+  .pp-t-mk { display: none; }
+}
+
+
+/* ── ENCABEZADO COMPACTO ──────────────────────────────────────────────────
+   Foto, nombre, botón de compra y campo de correo en un bloque. Las dos cosas
+   que alguien viene a hacer —comprar o pedir aviso— quedan en la primera
+   pantalla, sin desplazar. En móvil se apilan: foto y nombre en una fila, y
+   cada acción a lo ancho debajo. */
+.pp-hd { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "img tx cta" "al al al";
+  gap: 12px 16px; align-items: center; border: 1px solid #e3e9e6; border-radius: 16px; padding: 16px; background: #fff; }
+.pp-img { grid-area: img; width: 112px; height: 112px; object-fit: contain; align-self: start; }
+.pp-hd-tx { grid-area: tx; min-width: 0; }
+.pp-hd-cta { grid-area: cta; }
+.pp-hd-al { grid-area: al; }
+.pp-hd h1 { margin: 0 0 4px; font-size: 25px; font-weight: 800; letter-spacing: -.7px; line-height: 1.15; }
+.pp-sub { margin: 0; font-size: 13.5px; color: #5d6b65; line-height: 1.5; }
+/* El aviso de afiliados va al FINAL de la página: tiene que estar y estar
+   legible, pero entre el encabezado y el precio se comía la primera pantalla
+   con algo que nadie vino a leer. */
+.pp-nota { margin: 26px 0 0; padding-top: 14px; border-top: 1px solid #e3e9e6;
+  font-size: 11.5px; color: #97a39e; line-height: 1.55; }
+
+/* ── LA GRAFICA ───────────────────────────────────────────────────────────
+   Los ejes son HTML (texto de tamaño fijo, legible a cualquier ancho) y el SVG
+   solo dibuja, estirado al hueco. */
+.pp-fig { margin: 18px 0 0; }
+.pp-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto;
+  gap: 6px 10px; border: 1px solid #e3e9e6; border-radius: 14px; padding: 14px 16px 10px; background: #fff; }
+.pp-ejeY { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between;
+  height: 172px; text-align: right; font-size: 11.5px; font-weight: 700; color: #97a39e; white-space: nowrap; }
+.pp-plot { grid-column: 2; grid-row: 1; position: relative; height: 172px; touch-action: pan-y; }
+.pp-ejeX { grid-column: 2; grid-row: 2; position: relative; height: 16px; font-size: 11.5px; font-weight: 700; color: #97a39e; }
+.pp-ejeX span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.pp-ejeX span:first-child { transform: none; }
+.pp-ejeX span:last-child { transform: translateX(-100%); }
+.pp-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pp-rej line { stroke: #eef1ef; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pp-g polyline { fill: none; stroke: #006847; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pp-mk { position: absolute; width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%, -50%);
+  border: 2px solid #fff; pointer-events: none; }
+.pp-lo { background: #0b7a3b; }
+.pp-hi { background: #97a39e; }
+.pp-cur { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #006847;
+  border: 2.5px solid #fff; transform: translate(-50%, -50%); pointer-events: none; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+/* Los puntos de contacto: columnas invisibles de lado a lado, para que
+   señalar cerca baste y no haya que acertar al pixel. */
+.pp-hit { position: absolute; top: 0; height: 100%; width: 26px; transform: translateX(-50%); cursor: pointer; }
+.pp-tip { position: absolute; transform: translate(-50%, calc(-100% - 12px)); background: #006847; color: #fff;
+  font-size: 12.5px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; padding: 6px 11px;
+  border-radius: 999px; pointer-events: none; z-index: 2; box-shadow: 0 3px 10px rgba(0,0,0,.18); }
+
+/* ── TARJETAS DE «COMPARALO CON…» ────────────────────────────────────────
+   Foto, nombre, precio, las dos características que deciden en esa categoría,
+   el botón de Compáralo (con el símbolo de la casa) y el de la tienda real. */
+.pp-vecinos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pp-v { border: 1px solid #e3e9e6; border-radius: 12px; background: #fff; padding: 10px; }
+.pp-v-tap { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: start;
+  text-decoration: none; color: inherit; }
+.pp-v-tap:hover .pp-v-n { text-decoration: underline; }
+.pp-v-tap img, .pp-sinfoto { width: 64px; height: 64px; object-fit: contain; border-radius: 8px; background: #fafbfa; }
+.pp-sinfoto { display: block; }
+.pp-v-tx { min-width: 0; display: block; }
+.pp-v-n { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.25; letter-spacing: -.2px; }
+.pp-v-p { display: block; font-size: 17px; font-weight: 800; color: #11271f; margin-top: 2px; }
+.pp-v-d { display: block; font-size: 11.5px; color: #97a39e; font-weight: 600; }
+.pp-v-esp { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 5px; }
+.pp-v-e { font-size: 11px; color: #5d6b65; }
+.pp-v-e b { font-weight: 700; color: #97a39e; }
+/* Los dos botones comparten la fila cuando caben y se apilan cuando no, en vez
+   de encogerse hasta recortar su texto («Compáral»): un botón con el nombre a
+   medias no dice a dónde lleva, y aquí lo que distingue a uno de otro ES el
+   nombre (Compáralo contra la tienda). */
+.pp-v-acc { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 9px; }
+.pp-v-cmp { display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 0;
+  min-width: 0; height: 32px; padding: 0 10px; border-radius: 999px; background: #eef6f1; border: 1px solid #BFE3CC;
+  color: #006847; font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.pp-v-cmp:hover { background: #d9f0e2; color: #006847; }
+.pp-v-cmp img { width: 18px; height: 12px; flex: none; }
+.pp-v-acc .pp-ml { flex: 1 1 0; min-width: 0; height: 32px; padding: 0 8px; font-size: 12.5px; gap: 5px; }
+.pp-v-acc .pp-ml-ic { width: 22px; height: 15px; }
+/* La flecha sobra en la tarjeta: el botón ya dice la tienda y cada pixel que
+   ocupa es uno que le falta al nombre. */
+.pp-v-acc .pp-ml [aria-hidden] { display: none; }
+.pp-v-acc .pp-ml .lg { display: none; }
+.pp-v-acc .pp-ml .sm { display: inline; }
+.pp-v-otra { display: block; margin-top: 7px; font-size: 12px; font-weight: 700; color: #006847; text-decoration: none;
+  border-top: 1px dashed #e3e9e6; padding-top: 7px; }
+.pp-v-otra:hover { text-decoration: underline; color: #006847; }
+
+@media (max-width: 760px) {
+  .pp-hd { grid-template-areas: "img tx" "cta cta" "al al"; grid-template-columns: auto minmax(0, 1fr); padding: 14px; }
   .pp-img { width: 84px; height: 84px; }
   .pp-hd h1 { font-size: 21px; }
-  /* Tres columnas no caben: la de hoy manda y las otras dos van debajo. */
-  .pp-cifras { grid-template-columns: 1fr 1fr; }
-  .pp-c-hoy { grid-column: 1 / -1; }
-  .pp-c strong { font-size: 19px; }
-  .pp-cta { flex-direction: column; }
-  .pp-ml, .pp-aviso { text-align: center; }
+  .pp-ejeY, .pp-plot { height: 148px; }
+  /* Las tres cifras en UNA fila, como en el móvil del diseño: apiladas
+     empujaban la gráfica fuera de la primera pantalla. */
+  .pp-cifras { gap: 7px; }
+  .pp-c { padding: 9px 10px; }
+  .pp-c span { font-size: 10.5px; margin-bottom: 2px; }
+  .pp-c strong { font-size: 17px; letter-spacing: -.5px; }
+  .pp-c em { font-size: 10.5px; }
+  .pp-chart { padding: 12px 12px 8px; gap: 6px 8px; }
+  .pp-ejeY { font-size: 10.5px; }
+  .pp-ejeX { font-size: 10.5px; }
 }
+
+/* ── BARRA INFERIOR Y PANEL «COMPARALO CON…» (solo móvil) ─────────────────
+   Debajo de 1000 px la columna de comparables deja de ir al lado y cae al
+   final de la página, que es donde no la ve nadie. La barra la enciende el JS
+   (`is-on`): sin JavaScript no se pinta, porque no abriría nada. */
+.pp-dock { display: none; }
+.pp-bd, .pp-sheet { display: none; }
+.pp-bd.is-open { display: block; position: fixed; inset: 0; background: rgba(10,15,20,.5); z-index: 75; }
+
+@media (max-width: 1000px) {
+  .pp-dock.is-on { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom)); background: #fff;
+    border-top: 1px solid #e3e9e6; box-shadow: 0 -4px 16px rgba(0,0,0,.10); }
+  /* El hueco para que la barra no tape el pie ni el último bloque. */
+  body.pp-dock-on { padding-bottom: 74px; }
+  .pp-sheet.is-open { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    flex-direction: column; max-height: 82vh; background: #fff; border-radius: 16px 16px 0 0;
+    box-shadow: 0 -8px 30px rgba(0,0,0,.25); }
+}
+.pp-dock-b { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  height: 46px; border: 0; border-radius: 999px; background: #006847; color: #fff;
+  font: inherit; font-size: 15px; font-weight: 800; letter-spacing: -.2px; cursor: pointer; }
+.pp-dock-b img { filter: brightness(0) invert(1); }
+
+.pp-sheet-h { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; background: #006847; color: #fff; border-radius: 16px 16px 0 0; }
+.pp-sheet-h b { font-size: 16px; font-weight: 800; }
+.pp-sheet-h button { min-width: 40px; min-height: 40px; border: 0; background: none; color: #fff;
+  font-size: 18px; cursor: pointer; }
+.pp-sheet-q { padding: 11px 12px; border-bottom: 1px solid #e3e9e6; }
+.pp-sheet-q input { width: 100%; height: 42px; padding: 0 13px; border: 1px solid #e3e9e6;
+  border-radius: 10px; font: inherit; font-size: 15px; background: #fafbfa; }
+.pp-sheet-q input:focus { outline: 2px solid #006847; outline-offset: 1px; background: #fff; }
+.pp-sheet-b { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain;
+  padding: 10px 12px calc(14px + env(safe-area-inset-bottom)); }
+.pp-sheet-n { margin: 0 0 9px; font-size: 12px; font-weight: 700; color: #97a39e; }
+.pp-sheet-vacio { margin: 10px 2px; font-size: 14px; color: #5d6b65; line-height: 1.6; }
+.pp-sheet-vacio a { color: #006847; font-weight: 700; }
+
+.pp-f { border: 1px solid #e3e9e6; border-radius: 12px; padding: 9px; margin-bottom: 8px; }
+.pp-f-tap { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: start;
+  text-decoration: none; color: inherit; }
+.pp-f-tap img, .pp-f-sin { width: 48px; height: 48px; object-fit: contain; border-radius: 8px; background: #fafbfa; }
+.pp-f-sin { display: block; }
+.pp-f-tx { min-width: 0; }
+.pp-f-n { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.25; }
+.pp-f-p { display: block; font-size: 15.5px; font-weight: 800; margin-top: 2px; }
+.pp-f-p em { font-style: normal; font-size: 11.5px; font-weight: 600; color: #97a39e; }
+.pp-f-esp { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 4px; }
+.pp-f-e { font-size: 11px; color: #5d6b65; }
+.pp-f-e b { font-weight: 700; color: #97a39e; }
+.pp-f-acc { margin-top: 8px; }
+.pp-f-cmp { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+  height: 34px; border-radius: 999px; background: #eef6f1; border: 1px solid #BFE3CC; color: #006847;
+  font-size: 13px; font-weight: 800; text-decoration: none; }
+.pp-f-cmp:hover { background: #d9f0e2; color: #006847; }

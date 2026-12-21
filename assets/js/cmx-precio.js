@@ -19,7 +19,6 @@
   var b = document.body;
   var CAT = b.getAttribute('data-pp-cat') || '';
   var ID = b.getAttribute('data-pp-id') || '';
-  var btn = document.querySelector('[data-pp-aviso]');
   var ml = document.querySelector('[data-pp-ml]');
 
   function ga(ev, par) {
@@ -39,30 +38,49 @@
     };
   }
 
-  if (btn && CAT && ID) {
-    /* Si ya estaba pedido en este dispositivo, el botón nace encendido: volver a
-       preguntar lo que ya se sabe es la forma más rápida de que dejen de pulsarlo. */
-    try {
-      if (window.cmxAlertas && window.cmxAlertas.yaPedido && window.cmxAlertas.yaPedido(CAT, ID)) {
-        btn.classList.add('is-on'); btn.textContent = '✓ Te avisamos';
-      }
-    } catch (e) {}
+  /* EL CAMPO DE CORREO VA A LA VISTA (21-dic-2026). Antes era un boton que
+     abria una ventana: el paso que de verdad hay que dar —escribir el correo—
+     quedaba escondido detras de un clic, en la pagina donde la gente ya esta
+     mirando el precio y es cuando mas sentido tiene pedirlo.
+     El formulario es el MISMO de `cmx-alertas.js` que usan los listados y
+     /ofertas/, asi que el aviso de confirmar (y de mirar en spam) es uno solo y
+     no hay dos textos que se desincronicen. */
+  var hueco = document.querySelector('[data-pp-alerta]');
+  if (hueco && CAT && ID && window.cmxAlertas && window.cmxAlertas.formulario) {
+    var ya = false;
+    try { ya = !!(window.cmxAlertas.yaPedido && window.cmxAlertas.yaPedido(CAT, ID)); } catch (e) {}
 
-    btn.addEventListener('click', function () {
-      if (!window.cmxAlertas) return;
-      var on = btn.classList.contains('is-on');
-      if (on) {
-        btn.classList.remove('is-on'); btn.textContent = '✉ Avísame si baja';
+    function pintaYaPedido() {
+      hueco.innerHTML = '<div class="pp-al-ok"><b>✓ Ya te avisamos de este producto</b>'
+        + '<p>Te escribimos en cuanto baje de precio. Si no te llegan nuestros correos, '
+        + 'revisa la carpeta de spam y márcalos como «no es spam».</p>'
+        + '<button type="button" class="pp-al-quitar">Dejar de seguirlo</button></div>';
+      hueco.querySelector('.pp-al-quitar').addEventListener('click', function () {
         window.cmxAlertas.olvida(CAT, ID);
         ga('avisame_quitar', { page_section: 'pagina_producto', product_name: datos().nombre });
-        return;
-      }
-      btn.classList.add('is-on'); btn.textContent = '✓ Te avisamos';
-      ga('avisame_si_baja', { page_section: 'pagina_producto', product_name: datos().nombre });
-      Promise.resolve(window.cmxAlertas.pedir(datos(), 'pagina_producto')).then(function (ok) {
-        if (!ok) { btn.classList.remove('is-on'); btn.textContent = '✉ Avísame si baja'; }
+        pintaForm();
       });
-    });
+    }
+
+    function pintaForm() {
+      hueco.innerHTML = '';
+      hueco.appendChild(window.cmxAlertas.formulario({
+        id: 'pp-al-' + String(ID).replace(/[^a-zA-Z0-9_-]/g, ''),
+        titulo: '¿Te avisamos si baja?',
+        /* Una línea, no tres: en un móvil el formulario iba antes del precio
+           y con el texto largo empujaba el precio fuera de la primera
+           pantalla, que es lo único que la persona vino a ver. */
+        texto: 'Te escribimos solo cuando baje, nunca a diario.',
+        cta: 'Avísame',
+        origen: 'pagina_producto',
+        productos: function () { return [datos()]; },
+        hecho: function () {
+          ga('avisame_si_baja', { page_section: 'pagina_producto', product_name: datos().nombre });
+        }
+      }));
+    }
+
+    if (ya) pintaYaPedido(); else pintaForm();
   }
 
   if (ml) {
@@ -75,4 +93,185 @@
       });
     });
   }
+})();
+
+/* ── El tooltip de la gráfica ─────────────────────────────────────────────
+   Cada día tiene su punto invisible en el HTML con la fecha y el precio ya
+   escritos por el generador: aquí no se calcula ni se formatea ningún dato,
+   solo se enseña el del punto que se señala. Un día sin registro lo dice; no
+   se inventa un valor ni se toma el del vecino.
+   Funciona con el cursor y con el dedo: en una pantalla táctil no hay «pasar
+   por encima», así que el toque también lo abre, y tocar fuera lo cierra. */
+(function () {
+  var plot = document.querySelector('[data-pp-plot]');
+  if (!plot) return;
+  var tip = plot.querySelector('.pp-tip');
+  var cur = plot.querySelector('.pp-cur');
+  var hits = [].slice.call(plot.querySelectorAll('.pp-hit'));
+  if (!tip || !hits.length) return;
+
+  function cerrar() { tip.hidden = true; if (cur) cur.hidden = true; }
+
+  function abrir(h) {
+    var t = h.getAttribute('data-t');
+    tip.textContent = h.getAttribute('data-f') + ' · ' + h.getAttribute('data-p');
+    tip.style.left = h.getAttribute('data-l') + '%';
+    /* Sin dato no hay altura a la que anclar: la burbuja va a media gráfica. */
+    tip.style.top = (t === null ? 50 : Number(t)) + '%';
+    tip.hidden = false;
+    if (cur) {
+      if (t === null) { cur.hidden = true; }
+      else { cur.style.left = h.getAttribute('data-l') + '%'; cur.style.top = t + '%'; cur.hidden = false; }
+    }
+  }
+
+  /* Un solo par de escuchas en el contenedor en vez de dos por punto: son
+     hasta 60 puntos y no hay motivo para registrar 120 escuchas. */
+  function desde(e) {
+    var t = e.target;
+    return t && t.classList && t.classList.contains('pp-hit') ? t : null;
+  }
+  plot.addEventListener('mouseover', function (e) { var h = desde(e); if (h) abrir(h); });
+  plot.addEventListener('mouseleave', cerrar);
+  /* Sin `preventDefault`: la gráfica ocupa todo el ancho, así que cancelar el
+     toque bloquearía el scroll de quien solo estaba pasando el dedo por encima
+     (y la consola lo avisaba: «Ignored attempt to cancel a touchstart… because
+     scrolling is in progress»). El `touch-action: pan-y` del CSS ya deja
+     desplazar en vertical y la burbuja sale igual. */
+  plot.addEventListener('touchstart', function (e) {
+    var h = desde(e);
+    if (h) abrir(h);
+  }, { passive: true });
+  document.addEventListener('touchstart', function (e) { if (!plot.contains(e.target)) cerrar(); });
+})();
+
+/* ── El panel «Compáralo con…» del móvil ───────────────────────────────────
+   En pantalla chica la columna de comparables queda al final de la página, o
+   sea donde casi nadie llega. Esto baja el acceso a una barra fija, como en
+   las guías, y abre un panel con TODOS los productos de la sección que tienen
+   página —no solo los cinco de la barra lateral— y un buscador por marca o
+   modelo, que es la pregunta que de verdad se hace: «¿y contra el otro Samsung?».
+
+   El índice se baja UNA vez y solo al abrir el panel: son hasta 79 productos
+   por sección y no hay motivo para que los pague quien nunca lo abre. Si la
+   descarga falla, el panel lo dice y deja el enlace al listado; no se queda en
+   blanco. La barra solo se enciende desde aquí: sin JavaScript no se pinta,
+   porque sin JavaScript no abriría nada. */
+(function () {
+  var dock = document.querySelector('[data-pp-dock]');
+  var sheet = document.querySelector('[data-pp-sheet]');
+  var bd = document.querySelector('[data-pp-bd]');
+  if (!dock || !sheet || !bd) return;
+
+  var lista = sheet.querySelector('[data-pp-list]');
+  var campo = sheet.querySelector('[data-pp-q]');
+  var abrirB = dock.querySelector('[data-pp-open]');
+  var SEC = dock.getAttribute('data-sec');
+  var YO = dock.getAttribute('data-yo');
+  var MI_CMP = dock.getAttribute('data-cmp') || '';
+  var MI_PRECIO = Number(dock.getAttribute('data-precio')) || 0;
+  var LISTADO = dock.getAttribute('data-listado') || '';
+  var datos = null, bajando = false, abierto = false;
+
+  dock.classList.add('is-on');
+  /* La clase en el body abre el hueco para que la barra no tape el pie. Va
+     aquí y no con `:has()` en el CSS: lo que enciende la barra es el JS, así
+     que el hueco se abre en el mismo sitio y no depende del soporte de `:has`. */
+  document.body.classList.add('pp-dock-on');
+
+  var pesos = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
+  function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
+  /* Sin acentos y en minúsculas, para que «iphone» encuentre «iPhone» y
+     «cafe» encuentre «café»: nadie teclea los acentos en un buscador. */
+  function llano(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+  function fila(o) {
+    var cmp = (MI_CMP && o.c && o.c !== MI_CMP)
+      ? '<a class="pp-f-cmp" href="' + esc(LISTADO) + '#comparar=' + encodeURIComponent(MI_CMP) + ',' + encodeURIComponent(o.c) + '">'
+        + '<img src="/favicon.svg" alt="" width="16" height="11">Compáralo</a>'
+      : '';
+    var dif = o.p - MI_PRECIO;
+    var txt = dif === 0 ? 'cuesta lo mismo'
+      : (dif < 0 ? pesos.format(-dif) + ' más barato' : pesos.format(dif) + ' más caro');
+    var esp = (o.e || []).map(function (par) {
+      return '<span class="pp-f-e"><b>' + esc(par[0]) + ':</b> ' + esc(par[1]) + '</span>';
+    }).join('');
+    return '<div class="pp-f">'
+      + '<a class="pp-f-tap" href="/precios/' + esc(SEC) + '/' + esc(o.s) + '/">'
+      + (o.i ? '<img src="' + esc(o.i) + '" alt="" width="48" height="48" loading="lazy">' : '<span class="pp-f-sin"></span>')
+      + '<span class="pp-f-tx"><span class="pp-f-n">' + esc(o.n) + '</span>'
+      + '<span class="pp-f-p">' + pesos.format(o.p) + ' <em>' + txt + '</em></span>'
+      + (esp ? '<span class="pp-f-esp">' + esp + '</span>' : '')
+      + '</span></a>'
+      + (cmp ? '<div class="pp-f-acc">' + cmp + '</div>' : '')
+      + '</div>';
+  }
+
+  function pintar() {
+    if (!datos) return;
+    var q = llano(campo.value).trim();
+    var hay = datos.items.filter(function (o) { return o.s !== YO; });
+    if (q) {
+      var partes = q.split(/\s+/);
+      hay = hay.filter(function (o) {
+        var n = llano(o.n);
+        /* Todas las palabras, en cualquier orden: «samsung 256» encuentra el
+           «Samsung Galaxy … 256 GB» sin tener que teclearlo entero. */
+        return partes.every(function (w) { return n.indexOf(w) >= 0; });
+      });
+    } else {
+      /* Sin búsqueda, lo más parecido en precio primero: es la comparación
+         que de verdad se hace. */
+      hay = hay.slice().sort(function (a, b) { return Math.abs(a.p - MI_PRECIO) - Math.abs(b.p - MI_PRECIO); });
+    }
+    if (!hay.length) {
+      lista.innerHTML = '<p class="pp-sheet-vacio">No encontramos ninguno con «' + esc(campo.value) + '». '
+        + '<a href="' + esc(LISTADO) + '">Ver todos en el listado →</a></p>';
+      return;
+    }
+    lista.innerHTML = '<p class="pp-sheet-n">' + hay.length + (hay.length === 1 ? ' producto' : ' productos')
+      + (q ? ' con «' + esc(campo.value) + '»' : ' con historial, del más parecido en precio')
+      + '</p>' + hay.map(fila).join('');
+  }
+
+  function bajar() {
+    if (datos || bajando) return;
+    bajando = true;
+    lista.innerHTML = '<p class="pp-sheet-n">Cargando…</p>';
+    fetch('/assets/data/precios/' + SEC + '.json')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { datos = j; bajando = false; pintar(); })
+      .catch(function () {
+        bajando = false;
+        lista.innerHTML = '<p class="pp-sheet-vacio">No pudimos cargar la lista. '
+          + '<a href="' + esc(LISTADO) + '">Ver todos en el listado →</a></p>';
+      });
+  }
+
+  function abrir() {
+    abierto = true;
+    sheet.classList.add('is-open');
+    bd.classList.add('is-open');
+    abrirB.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    bajar();
+    /* En un móvil, enfocar el campo abre el teclado y se come el panel: el
+       foco va a la hoja, y quien quiera buscar toca el campo. */
+    sheet.setAttribute('tabindex', '-1');
+    sheet.focus({ preventScroll: true });
+  }
+  function cerrar() {
+    abierto = false;
+    sheet.classList.remove('is-open');
+    bd.classList.remove('is-open');
+    abrirB.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    abrirB.focus({ preventScroll: true });
+  }
+
+  abrirB.addEventListener('click', abrir);
+  bd.addEventListener('click', cerrar);
+  sheet.querySelector('[data-pp-close]').addEventListener('click', cerrar);
+  document.addEventListener('keydown', function (e) { if (abierto && e.key === 'Escape') cerrar(); });
+  campo.addEventListener('input', pintar);
 })();

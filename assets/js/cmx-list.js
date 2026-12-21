@@ -273,7 +273,7 @@
         + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
         + '<h3 class="cl-card-name">' + name + '</h3>' + bdgHtml + social(p) + chips
         + '<ul class="cl-specs">' + specs + '</ul>'
-        + stores(p, v, vv, d) + histBtn(p, vv) + extraHtml + '</article>';
+        + stores(p, v, vv, d) + histBtn(p, vv) + ppagBtn(p, vv) + extraHtml + '</article>';
     }
     /* Las tiendas de la tarjeta. Con solo Mercado Libre, su caja va a todo lo ancho (como siempre).
        Cuando hay oferta de HONOR, las dos cajas van LADO A LADO en dos columnas. */
@@ -367,6 +367,39 @@
       return '<div class="cl-price cl-price--honor"><div class="cl-price-store">' + HONOR_IC + '</div>'
         + '<div class="cl-price-row"><strong>' + money(o.precio) + '</strong>' + antes + '</div>'
         + '<a class="cl-btn-honor" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '"><span>Ver en</span> ' + HONOR_IC + ' <span aria-hidden="true">&#8599;</span></a></div>';
+    }
+    /* Enlace a la PAGINA de precio del producto (/precios/<sec>/<slug>/).
+       El mapa id -> slug lo deja `generar-paginas-producto.mjs` en un blob,
+       porque el listado conoce el id y no el slug. Se lee DIFERIDO, igual que
+       el del mínimo: en varias páginas el blob se escribe después de este
+       script, así que leerlo al cargar lo encontraría vacío — fue justo el
+       fallo que dejó el mínimo sin pintarse en ninguna tarjeta (dic-2026). */
+    var PPAG = null, PPAG_SEC = '';
+    function ppagDatos() {
+      if (PPAG) return PPAG;
+      PPAG = {};
+      try {
+        var e = document.getElementById('cl-ppag');
+        if (!e) return PPAG;
+        PPAG = JSON.parse(e.textContent || '{}');
+        PPAG_SEC = e.getAttribute('data-sec') || '';
+      } catch (err) { PPAG = {}; }
+      return PPAG;
+    }
+    function ppagBtn(p, vv) {
+      var m = ppagDatos();
+      /* En las paginas de familias (iPhone, Android) la tarjeta es el MODELO y
+         el blob lleva ids de VARIANTE, asi que `p.id` no casa con nada: 0 de 7
+         enlaces en iPhone. El id de la variante elegida es el mismo que ya
+         resuelve el historico (`cfg.histId`), asi que se reusa en vez de
+         inventar otra forma de averiguarlo; al cambiar de capacidad la tarjeta
+         se vuelve a pintar, y el enlace cambia con ella. */
+      var vid = cfg.histId ? cfg.histId(p, vv) : null;
+      var slug = (vid != null && m[vid]) || m[p.id] || m[String(p.id)];
+      if (!slug || !PPAG_SEC) return '';
+      return '<a class="cl-ppag-b" href="/precios/' + esc(PPAG_SEC) + '/' + esc(slug) + '/"'
+        + ' data-ppag="' + esc(String(p.id)) + '">'
+        + svg(IC.chart, 15, 1.8) + '<span>Ver precio e historial</span>' + svg(IC.arrow, 14, 2.4) + '</a>';
     }
     /* Histórico de precio: una sola línea al pie de la tarjeta. NO expande la tarjeta: abre una
        ventana superpuesta (cmx-historico.js), donde sí caben las fechas, los precios y el registro. */

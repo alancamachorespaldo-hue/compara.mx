@@ -57,6 +57,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { b64url, cuentaServicio, token, api } from './_google-auth.mjs';
 import { ubicar, nombreEstado } from './_geo-mx.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -113,68 +114,10 @@ function ventanas(fin, n) {
   return { desde, hasta, prevDesde: pDesde, prevHasta: pHasta };
 }
 
-/* ───────── credencial ───────── */
-function cuentaServicio() {
-  const crudo = process.env.GOOGLE_SERVICE_ACCOUNT_JSON || process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON || '';
-  let txt = crudo.trim();
-  if (!txt) {
-    const local = path.join(DIR, '.google-sa.json');
-    if (fs.existsSync(local)) txt = fs.readFileSync(local, 'utf8');
-  }
-  if (!txt) return null;
-  // el secret puede venir en base64 para que GitHub no lo parta en líneas
-  if (!txt.startsWith('{')) {
-    try { txt = Buffer.from(txt, 'base64').toString('utf8'); } catch { /* se cae abajo */ }
-  }
-  let sa;
-  try { sa = JSON.parse(txt); } catch { throw new Error('La credencial no es un JSON válido'); }
-  if (!sa.client_email || !sa.private_key) throw new Error('A la credencial le falta client_email o private_key');
-  sa.private_key = String(sa.private_key).replace(/\\n/g, '\n');
-  return sa;
-}
-
-const b64url = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
-
-async function token(sa, scopes) {
-  const ahora = Math.floor(Date.now() / 1000);
-  const cabeza = b64url({ alg: 'RS256', typ: 'JWT' });
-  const cuerpo = b64url({
-    iss: sa.client_email, scope: scopes.join(' '),
-    aud: 'https://oauth2.googleapis.com/token', exp: ahora + 3600, iat: ahora
-  });
-  const firma = crypto.createSign('RSA-SHA256').update(cabeza + '.' + cuerpo).sign(sa.private_key).toString('base64url');
-  const r = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-      assertion: cabeza + '.' + cuerpo + '.' + firma
-    })
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.access_token) {
-    throw new Error('No se pudo autenticar con Google (' + r.status + '): ' + (j.error_description || j.error || 'sin detalle'));
-  }
-  return j.access_token;
-}
-
-async function api(url, tk, cuerpo) {
-  const r = await fetch(url, {
-    method: cuerpo ? 'POST' : 'GET',
-    headers: { authorization: 'Bearer ' + tk, 'content-type': 'application/json' },
-    body: cuerpo ? JSON.stringify(cuerpo) : undefined
-  });
-  const txt = await r.text();
-  let j = null; try { j = JSON.parse(txt); } catch { /* respuesta rara */ }
-  if (!r.ok) {
-    const det = (j && j.error && (j.error.message || j.error.status)) || txt.slice(0, 200);
-    const e = new Error('HTTP ' + r.status + ': ' + det);
-    e.status = r.status;
-    throw e;
-  }
-  return j;
-}
-
+/* ───────── credencial ─────────
+   Vive en `_google-auth.mjs` desde el 21-dic-2026: este archivo se ejecuta
+   entero al importarlo, así que otro script no podía reusar la firma del JWT
+   sin duplicarla. `informe-precios.mjs` es el primero que la reusa. */
 /* ───────── GA4 ───────── */
 async function propiedadGA4(tk) {
   if (process.env.GA4_PROPERTY_ID) {

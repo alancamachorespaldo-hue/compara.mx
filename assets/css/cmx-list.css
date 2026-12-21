@@ -572,6 +572,17 @@
 .cl-hist-b svg:first-child { color: var(--cl-green-action); flex: none; }
 .cl-hist-b svg:last-child { color: var(--cl-text2); flex: none; }
 
+/* Enlace a la pagina de precio del producto. Hermano visual del boton de
+   historico (mismo alto, mismo borde), pero en VERDE suave para que se lea
+   como «hay mas aqui» y no como un segundo boton igual. */
+.cl-ppag-b { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; padding: 9px 10px;
+  background: var(--cl-green-soft); border: 1px solid #BFE3CC; border-radius: 10px;
+  font-size: 13.5px; font-weight: 700; color: var(--cl-green-action); text-decoration: none;
+  transition: background .15s, border-color .15s; }
+.cl-ppag-b:hover { background: #DCF0E3; border-color: #9ED4B3; }
+.cl-ppag-b span { flex: 1; }
+.cl-ppag-b svg { flex: none; }
+
 /* Ventana superpuesta */
 body.cmx-hm-open { overflow: hidden; }
 .cl-hm { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -689,6 +700,7 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-h-reg { grid-template-columns: repeat(2, 1fr); gap: 7px; }
   .cl-hist-b { font-size: 12.5px; padding: 8px 9px; gap: 6px; }
   .cl-hist-b .lg { display: none; }
+  .cl-ppag-b { font-size: 12.5px; padding: 8px 9px; gap: 6px; }
   .cl-hist-b .sm { display: block; }
   .cl-hc-stats { grid-template-columns: repeat(2, 1fr); }
 }

@@ -280,6 +280,13 @@ jobs:
           # -u y no -A: nunca confirma archivos sueltos sin versionar, y antes de llegar aquí ya
           # corrieron check-site.js y validar-datos.js.
           git add -u
+          # Y aparte, POR NOMBRE, las carpetas que generan los scripts de esta misma corrida.
+          # Hace falta porque `-u` solo mira lo que YA está versionado: una página de precios
+          # nueva —la de un producto que acaba de cumplir los 20 días de historial— se generaba
+          # cada día, pasaba las validaciones y no se confirmaba nunca, así que no llegaba al
+          # sitio y a la mañana siguiente se volvía a generar. Sigue sin ser `-A`: son dos rutas
+          # concretas cuyo dueño es `generar-paginas-producto.mjs`, no el árbol entero.
+          git add precios assets/data/precios 2>/dev/null || true
           git add scripts/alertas-report.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios."
