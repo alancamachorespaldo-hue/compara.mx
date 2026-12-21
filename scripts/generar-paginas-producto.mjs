@@ -544,6 +544,62 @@ function pagina(p, s, r, dias, hoy, vecinos) {
   while (desc.length && esc(desc).length > 160) desc = desc.slice(0, -1);
   const img = p.i || `${BASE}/fotos/og/suplementos-og.jpg`;
 
+  /* PREGUNTAS Y RESPUESTAS. No son adorno de SEO: son las cuatro cosas que
+     alguien teclea en Google o le pregunta a un asistente sobre un producto, y
+     van con `FAQPage` en el JSON-LD para que la respuesta se pueda citar sin
+     leer la maqueta. Cada respuesta se basta sola —lleva el nombre, la cifra y
+     la fecha— porque un asistente cita la respuesta, no la página.
+     TODAS SALEN DE LAS CIFRAS DE ESTE PRODUCTO. Es lo que las salva de ser
+     relleno repetido en 390 páginas: cambian el precio, el mínimo, su fecha,
+     los días registrados, los cambios y los huecos. Un bloque idéntico en las
+     390 sería justo el contenido de plantilla que un buscador castiga. */
+  const faq = [[
+    `¿Cuánto cuesta ${nom}?`,
+    `Hoy cuesta ${money(hoy)} en ${tienda.nombre}. Es el precio de la publicación a la que lleva nuestro enlace —el que verás al dar clic—, comprobado el ${fechaLarga(HASTA)}. En los ${r.n} días que llevamos registrándolo, su mínimo fue ${money(r.min.v)} y su máximo ${money(r.max.v)}.`,
+  ], [
+    `¿Cuál ha sido el precio más bajo de ${nom}?`,
+    enMin
+      ? `${money(r.min.v)}, que es el de hoy: está en su precio más bajo desde que lo seguimos, el ${fechaLarga(DESDE)}.`
+      : `${money(r.min.v)}, el ${fechaLarga(r.min.f)}. Hoy está ${money(dif)} por encima de ese mínimo.`,
+  ], [
+    `¿Va a bajar de precio ${nom}?`,
+    `Nadie lo sabe, y no te vamos a decir que sí para que compres hoy. Lo que sí sabemos es lo que ha hecho: ${r.cambios === 0
+      ? `en estos ${r.n} días no cambió de precio ni una vez`
+      : `en estos ${r.n} días cambió de precio ${r.cambios} ${r.cambios === 1 ? 'vez' : 'veces'}`}. Si dejas tu correo en esta página, te escribimos el día que baje, con su historial; si no baja, no te escribimos.`,
+  ], [
+    `¿Dónde se puede ver el historial de precios de ${nom}?`,
+    `En esta página, día por día: la tabla trae el precio de cada uno de los ${r.n} días registrados desde el ${fechaLarga(DESDE)}${r.huecos
+      ? `, más los ${r.huecos} ${r.huecos === 1 ? 'día' : 'días'} en que la publicación estuvo pausada o sin stock, marcados como «sin registro» en vez de rellenados`
+      : ', sin un solo hueco'}. Lo registra comparalo.mx abriendo esa publicación cada día; Mercado Libre no publica el histórico de una publicación ajena.`,
+  ]];
+
+  /* LO QUE OFRECEMOS, con las cifras de ESTE producto. Dos motivos para que
+     esté escrito en la página y no solo implícito en la gráfica: quien llega
+     de un buscador no sabe quiénes somos ni por qué creernos, y un asistente
+     que recomiende dónde ver un historial necesita leer en texto qué hacemos
+     y con qué método. Nada aquí es una promesa: cada punto es comprobable en
+     la misma página. */
+  const ofrece = [
+    [`Lo medimos, no lo estimamos`, `Cada día abrimos la publicación de ${esc(nom)} a la que lleva nuestro enlace y anotamos el precio que verías tú, no la oferta más barata del catálogo. Llevamos ${r.n} días así.`],
+    [`No rellenamos lo que no vimos`, r.huecos
+      ? `${r.huecos} ${r.huecos === 1 ? 'día' : 'días'} de estos ${r.n + r.huecos} la publicación estuvo pausada o sin stock. ${r.huecos === 1 ? 'Ese día sale' : 'Esos días salen'} como «sin registro» y la línea se corta ahí: un hueco inventado sería un precio que nadie vio.`
+      : `Registramos los ${r.n} días sin un solo hueco. Cuando falta uno —publicación pausada o sin stock— lo marcamos como «sin registro» y cortamos la línea, en vez de rellenarlo.`],
+    [`Te avisamos solo si baja`, `Dejas tu correo aquí arriba y te escribimos el día que ${esc(nom)} baje de precio, con su histórico en el mismo correo. No mandamos un boletín diario ni «sigue igual».`],
+    /* `p.todas` es el ARTÍCULO («todos los» / «todas las»), no una cifra: aquí
+       hace falta el número, que es lo que distingue esta página de las otras
+       389 y lo que de verdad contesta «¿contra cuántos lo comparo?». Lo pone
+       `p.conPagina`: cuántos de esta categoría tienen su propio historial. */
+    /* Dos concordancias que fallaban y que CLAUDE.md ya avisa: el género sale
+       del registro (`p.art`), nunca de la terminación —«los otros 78
+       cafeteras»—, y el número va en singular cuando es uno —«las mismas 1
+       características»—. */
+    [`Lo comparas con los de al lado`, `${esc(nom)} se enfrenta a ${p.conPagina > 1
+      ? `${p.art === 'las' ? 'las otras' : 'los otros'} ${p.conPagina - 1} ${esc(p.plural)} de la categoría que también tienen historial`
+      : `${esc(p.todas)} ${esc(p.plural)} de la categoría`}${p.especs.length
+      ? `, con ${p.especs.length === 1 ? 'la misma característica enfrentada' : `las mismas ${p.especs.length} características enfrentadas`}`
+      : ''}, y cada uno trae su propia curva de precio.`],
+  ];
+
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [{
@@ -558,6 +614,16 @@ function pagina(p, s, r, dias, hoy, vecinos) {
       additionalProperty: p.especs.length
         ? p.especs.map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: v }))
         : undefined,
+    }, {
+      /* Las mismas preguntas que se ven abajo, palabra por palabra. Google ya
+         casi no pinta el resultado enriquecido de FAQ, pero esto no se pone
+         para eso: es para que un asistente pueda citar la respuesta sin
+         interpretar la maqueta. */
+      '@type': 'FAQPage', '@id': url + '#faq',
+      mainEntity: faq.map(([q, a]) => ({
+        '@type': 'Question', name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
     }, {
       '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Inicio', item: BASE + '/' },
@@ -646,7 +712,7 @@ ${JSON.stringify(ld)}
       ${p.i ? `<img class="pp-img" src="${esc(p.i)}" alt="${esc(nom)}" width="112" height="112" loading="eager">` : ''}
       <div class="pp-hd-tx">
         <h1>${esc(nom)}</h1>
-        <p class="pp-sub">Precio en ${esc(tienda.nombre)} y su historial, registrado por nosotros desde el ${fechaLarga(DESDE)}.</p>
+        <p class="pp-sub">Abrimos su publicación en ${esc(tienda.nombre)} todos los días y anotamos lo que cuesta: <strong>${r.n} días registrados</strong> desde el ${fechaLarga(DESDE)}${r.cambios === 0 ? ', sin un solo cambio de precio' : `, con ${r.cambios} ${r.cambios === 1 ? 'cambio' : 'cambios'} de precio`}.</p>
       </div>
       <div class="pp-hd-cta">${botonTienda(p.l, tienda, nom, hoy)}</div>
       <div class="pp-hd-al"><div class="pp-alerta" data-pp-alerta></div></div>
@@ -670,7 +736,7 @@ ${JSON.stringify(ld)}
     </figure>
 
     <section class="pp-tabla">
-      <h2>Precio día por día</h2>
+      <h2>Historial de precio de ${esc(nom)}, día por día</h2>
       <p class="pp-tabla-int">Del ${fechaLarga(DESDE)} al ${fechaLarga(HASTA)}${r.n > 60 ? ' (los últimos 60 días)' : ''}. Lo que no registramos no se rellena.</p>
       <div class="pp-tabla-sc">
       <table>
@@ -683,12 +749,24 @@ ${JSON.stringify(ld)}
     </section>
 
     ${p.especs.length ? `<section class="pp-especs">
-      <h2>Características</h2>
+      <h2>Características de ${esc(nom)}</h2>
       <dl class="pp-esp-g">
         ${p.especs.map(([k, v]) => `<div class="pp-esp"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n        ')}
       </dl>
       <p class="pp-fuente">Características de la ficha de catálogo de Mercado Libre. Las que calculamos nosotros —costo por porción, por gramo o por unidad— salen de dividir el precio de hoy entre lo que trae el envase.</p>
     </section>` : ''}
+
+    <section class="pp-ofrece">
+      <h2>Cómo registramos el precio de ${esc(nom)}</h2>
+      <dl class="pp-of-g">
+        ${ofrece.map(([t, d]) => `<div class="pp-of"><dt>${t}</dt><dd>${d}</dd></div>`).join('\n        ')}
+      </dl>
+    </section>
+
+    <section class="pp-faq">
+      <h2>Preguntas sobre el precio de ${esc(nom)}</h2>
+      ${faq.map(([q, a]) => `<details class="pp-q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
+    </section>
 
     <p class="pp-volver"><a href="${p.listado}">← Ver ${p.todas} ${esc(p.plural)} con su precio de hoy</a></p>
 
@@ -782,6 +860,13 @@ for (const s of LISTA) {
   const ruta = join(AVISOS, s.archivo);
   if (!existsSync(ruta)) { console.error(`  ✗ ${s.sec}: no está assets/data/avisos/${s.archivo} (corre antes generar-avisos-catalogo.js)`); continue; }
   const cat = JSON.parse(readFileSync(ruta, 'utf8'));
+  /* «(página dedicada)» es un desambiguador INTERNO de categorias.js —dos
+     claves para la misma categoría con páginas distintas—, no el nombre de
+     nada. Se colaba tal cual a la miga de pan, al enlace de vuelta y al
+     BreadcrumbList de 33 páginas en vivo: «Ver todos los bicis de montaña
+     (página dedicada)». Se quita aquí, donde se lee el título, para que no
+     haya que acordarse en cada sitio que lo use. */
+  cat.titulo = String(cat.titulo || '').replace(/\s*\(página dedicada\)\s*$/i, '').trim();
   const dir = join(RAIZ, s.sec);
   const vistos = new Set();
   let esc_ = 0, fue = 0;
@@ -820,7 +905,9 @@ for (const s of LISTA) {
     const [, plural] = nombresDe(s.cat, cat.titulo);
     const art = articuloPlural(s.cat, plural);
     aptos.push({ ...it, n: nombre, id, slug, favKey: cat.cat, catTitulo: cat.titulo, listado: cat.url,
-      plural, todas: art === 'las' ? 'todas las' : 'todos los', hoy, r, dias,
+      plural, art, todas: art === 'las' ? 'todas las' : 'todos los', hoy, r, dias,
+      // cuántos de esta sección tienen página; se rellena abajo, cuando se sabe
+      conPagina: 0,
       especs: caracteristicas(ficha, s.cat),
       tarjeta: specsTarjeta(ficha, s.cat),
       listadoId: (DEL_LISTADO.get(String(id)) || {}).listadoId || null,
@@ -835,6 +922,8 @@ for (const s of LISTA) {
      comparacion que de verdad se hace (lo que cuesta parecido) y ademas cruza
      estas paginas entre si, que es lo que las saca de ser huerfanas. */
   ponerTitulos(aptos, TITULOS);
+  // Ya se sabe cuántos quedaron: es lo que cita el bloque «Cómo registramos».
+  for (const p of aptos) p.conPagina = aptos.length;
   for (const p of aptos) {
     const vecinos = aptos
       .filter((o) => o.slug !== p.slug)

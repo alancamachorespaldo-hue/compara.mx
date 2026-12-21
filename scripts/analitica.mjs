@@ -91,6 +91,11 @@ const HOSTS_LOCALES = ['localhost', '127.0.0.1', '::1'];
 
 /* eventos que valen dinero: un clic a tienda es lo más cerca de una venta que
    vemos, porque la conversión ocurre ya dentro de ML o de Amazon */
+/* `afiliado_ml_producto` lo disparan solo las páginas de /precios/ (ver
+   cmx-precio.js) AL LADO del canónico, no en su lugar, así que aquí NO se
+   suma: contaría dos veces el mismo clic y el KPI de clics a tienda saldría
+   inflado justo cuando queremos medir si esas páginas sirven. Se deja
+   nombrado para que quien lea esta lista sepa que existe y por qué falta. */
 const EV_ML = ['affiliate_click_ml', 'click_ml'];
 const EV_AMZ = ['affiliate_click_amazon', 'affiliate_click_amz'];
 const EV_LEAD = ['leads_form_submit'];

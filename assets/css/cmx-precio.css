@@ -314,3 +314,28 @@
   height: 34px; border-radius: 999px; background: #eef6f1; border: 1px solid #BFE3CC; color: #006847;
   font-size: 13px; font-weight: 800; text-decoration: none; }
 .pp-f-cmp:hover { background: #d9f0e2; color: #006847; }
+
+/* ── Cómo registramos el precio · preguntas ──────────────────────────────
+   Dos bloques de TEXTO al final del artículo. Van después de la tabla y las
+   características a propósito: quien ya está convencido no los necesita, y
+   quien llega de un buscador o de un asistente sí —es donde se explica qué
+   hacemos y con qué método—. Las preguntas van en <details> para que no
+   empujen el resto de la página; la respuesta sigue en el HTML, así que un
+   robot la lee aunque nadie la despliegue. */
+.pp-ofrece { margin: 30px 0 0 }
+.pp-ofrece h2, .pp-faq h2 { font-size: 1.12rem; font-weight: 800; margin: 0 0 12px; color: #11271f; letter-spacing: -.01em }
+.pp-of-g { display: grid; gap: 10px; margin: 0; grid-template-columns: 1fr }
+@media (min-width: 720px) { .pp-of-g { grid-template-columns: 1fr 1fr } }
+.pp-of { border: 1px solid #e3e9e6; border-radius: 12px; padding: 12px 14px; background: #fff }
+.pp-of dt { font-weight: 800; font-size: .92rem; color: #006847; margin: 0 0 4px }
+.pp-of dd { margin: 0; font-size: .88rem; line-height: 1.5; color: #5d6b65 }
+
+.pp-faq { margin: 26px 0 0 }
+.pp-q { border: 1px solid #e3e9e6; border-radius: 12px; background: #fff; margin: 0 0 8px }
+.pp-q + .pp-q { margin-top: 8px }
+.pp-q summary { cursor: pointer; padding: 12px 14px; font-weight: 700; font-size: .94rem; color: #11271f; list-style: none; display: flex; justify-content: space-between; gap: 10px; align-items: center }
+.pp-q summary::-webkit-details-marker { display: none }
+.pp-q summary::after { content: '+'; font-weight: 800; color: #006847; font-size: 1.1rem; line-height: 1 }
+.pp-q[open] summary::after { content: '–' }
+.pp-q[open] summary { border-bottom: 1px solid #eef6f1 }
+.pp-q p { margin: 0; padding: 12px 14px; font-size: .9rem; line-height: 1.6; color: #5d6b65 }
