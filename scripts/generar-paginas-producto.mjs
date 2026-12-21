@@ -50,6 +50,7 @@ import { fileURLToPath } from 'url';
 import { articuloPlural } from './_articulos.js';
 import { nombresDe } from './_nombres.js';
 import { CATEGORIAS } from './categorias.js';
+import { leerArray } from './_html-precios.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const AVISOS = join(ROOT, 'assets/data/avisos');
@@ -136,6 +137,103 @@ const humano = (k) => String(k).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/
 /* Claves que NO se publican: internas, de control o que ya salen en otro sitio
    de la pagina (el precio tiene su propio bloque y la foto su cabecera). */
 const OCULTAS = new Set(['precio', 'precioML', 'precioAmz', 'imagen', 'img', 'link', 'linkML', 'linkAmz', 'id', 'mlId', 'activo']);
+/* QUE CARACTERISTICAS LLEVA LA TARJETA DE «COMPARALO CON…». Dos, las que de
+   verdad deciden en esa categoria. Es editorial, no automatico: en celulares
+   son RAM y almacenamiento, pero en una proteina eso no significa nada. Lo que
+   no se declare cae a las dos primeras de `catalogMini.especs` que tengan
+   valor, y lo que no tenga valor NO se enseña (no se inventa el hueco). */
+const TARJETA = {
+  celulares_iphone:   ['almacenamiento', 'pantalla'],
+  celulares_android:  ['ram', 'almacenamiento'],
+  laptops:            ['ram', 'almacenamiento'],
+  proteina:           ['proteinaPorPorcion', 'contenidoGramos'],
+  creatina:           ['contenidoGramos', 'porciones'],
+  omega3:             ['porciones', 'contenidoGramos'],
+  videojuegos_consolas: ['almacenamiento', 'tipoConsola'],
+  freidoras:          ['capacidad', 'potencia'],
+  cafeteras:          ['tipo', 'capacidad'],
+};
+function specsTarjeta(ficha, catKey) {
+  if (!ficha) return [];
+  const fuente = (ficha.especs && Object.keys(ficha.especs).length) ? ficha.especs : ficha;
+  const quiero = TARJETA[catKey]
+    || ((CATEGORIAS[catKey] && CATEGORIAS[catKey].catalogMini && CATEGORIAS[catKey].catalogMini.especs) || []);
+  const out = [];
+  for (const k of quiero) {
+    let v = fuente[k];
+    if (v == null || v === '') continue;
+    if (Array.isArray(v)) { v = v.filter(Boolean).join(', '); if (!v) continue; }
+    if (typeof v === 'boolean') v = v ? 'Sí' : 'No';
+    if (typeof v === 'object') continue;
+    out.push([ETIQUETA[k] || humano(k), String(v)]);
+    if (out.length === 2) break;
+  }
+  return out;
+}
+
+/* EL ID CON EL QUE EL LISTADO CONOCE A ESTE PRODUCTO, y sus otras tiendas.
+   Son dos cosas distintas del id que usamos aquí:
+   · Para COMPARAR hay que mandar al listado `#comparar=id1,id2` y ahí los ids
+     son los del ARRAY DE LA PAGINA. En una categoría plana coinciden con los
+     nuestros (salvo que allá son números y aquí cadenas); en una página de
+     familias NO: la tarjeta del listado es el MODELO, así que una variante
+     compara como su familia (`modeloBase`).
+   · La TIENDA del botón de compra sale de `ofertas[]` del propio array, que es
+     donde vive la oferta de HONOR. No se asigna una tienda por parecerse a un
+     diseño: si no hay oferta vendible de otra tienda, el botón es el de
+     Mercado Libre, que es de donde salió el precio. */
+/* LAS TIENDAS, Y COMO SE SABE CUAL ES. No se decide por categoría ni por
+   parecerse a un diseño: se mira el ENLACE que de verdad vamos a abrir. Hoy
+   todos los enlaces del catálogo son de Mercado Libre y el precio y el
+   historial de esta página salen de ese enlace, así que el botón grande es el
+   de ML; el día que un producto llegue por otra tienda, el botón cambia solo
+   porque cambia su enlace. `logo` es un recurso que ya está en el repo. */
+const TIENDAS = {
+  ml:    { clave: 'ml',    nombre: 'Mercado Libre', corto: 'ML',    logo: '/logomercado-ic.png',          w: 32, h: 22 },
+  honor: { clave: 'honor', nombre: 'HONOR',         corto: 'HONOR', logo: '/assets/img/tiendas/honor.svg', w: 54, h: 16 },
+};
+const TIENDA_OTRA = { clave: 'otra', nombre: 'la tienda', corto: 'la tienda', logo: '', w: 0, h: 0 };
+function tiendaDe(link, oferta) {
+  if (oferta && oferta.link && link === oferta.link && TIENDAS[oferta.tienda]) return TIENDAS[oferta.tienda];
+  const u = String(link || '');
+  if (/(^|\/\/)([a-z0-9-]+\.)?(meli\.la|mercadolibre\.com)/i.test(u)) return TIENDAS.ml;
+  if (/hihonor\.com/i.test(u)) return TIENDAS.honor;
+  return TIENDA_OTRA;
+}
+function botonTienda(link, t, nom, valor) {
+  const ic = t.logo ? `<img class="pp-ml-ic" src="${t.logo}" alt="" width="${t.w}" height="${t.h}">` : '';
+  return `<a class="pp-ml pp-ml--${t.clave}" href="${esc(link)}" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-tienda="${esc(t.clave)}" data-n="${esc(nom)}" data-v="${valor}">${ic}<span class="lg">Ver en ${esc(t.nombre)}</span><span class="sm">Ver en ${esc(t.corto)}</span> <span aria-hidden="true">&#8599;</span></a>`;
+}
+
+const MALAS_OFERTAS = new Set(['pausada', 'agotado', 'omitida', 'no_existe']);
+function otraTienda(src) {
+  if (!src || !Array.isArray(src.ofertas)) return null;
+  for (const o of src.ofertas) {
+    if (o && o.tienda && o.link && typeof o.precio === 'number' && !MALAS_OFERTAS.has(o.estado) && o.tienda !== 'ml') return o;
+  }
+  return null;
+}
+function datosListado(s) {
+  const cfg = CATEGORIAS[s.cat];
+  const out = new Map();
+  if (!cfg || !cfg.file) return out;
+  try {
+    const r = leerArray(join(ROOT, cfg.file), cfg.varName);
+    const arr = (r && r.datos) || [];
+    for (const x of arr) {
+      if (Array.isArray(x.variantes)) {
+        const fam = x.modeloBase || x.id;
+        for (const v of x.variantes) out.set(String(v.id), { listadoId: String(fam), oferta: otraTienda(v) || otraTienda(x) });
+      } else if (x.id != null) {
+        out.set(String(x.id), { listadoId: String(x.id), oferta: otraTienda(x) });
+      }
+    }
+  } catch (e) {
+    avisos.push(`${s.sec}: no se pudo leer el array de ${cfg.file} (${e.message}); las tarjetas van sin botón de comparar`);
+  }
+  return out;
+}
+
 /* EL NOMBRE DE UNA VARIANTE LLEVA SU CAPACIDAD (21-dic-2026). En las paginas
    de familias (iPhone, Android) el catalogo de avisos guarda el nombre del
    MODELO, no el de la variante: tres iPhone 17 (256 GB, 512 GB y 1 TB) venian
@@ -240,26 +338,82 @@ function resumen(dias) {
    de estas páginas es que la lean los robots que no ejecutan JavaScript. Cada
    racha sin huecos es su propia polilínea, así que un hueco se ve como un corte
    y no como una línea recta que nadie midió. */
+/* LA GRAFICA. Tres decisiones que no son de estilo:
+   · Los textos de los ejes van en HTML, FUERA del SVG. Dentro, el viewBox los
+     encoge con el dibujo: a 343 px de ancho un número de 11 px se queda en 6 y
+     no se lee. En HTML miden lo mismo en el móvil que en el escritorio.
+   · El SVG dibuja solo las líneas, estirado al hueco
+     (`preserveAspectRatio="none"` + `non-scaling-stroke`, que mantiene el
+     grosor). Los puntos y el tooltip son HTML colocados por porcentaje, así
+     que no se deforman con el estirado.
+   · La escala se redondea a cifras legibles ($25,000 / $27,000 / $29,000) que
+     ENVUELVEN los datos. Redondear la escala no toca ningún dato: la línea
+     sigue en su sitio y ningún día inventa precio. Los días sin registro no se
+     unen con línea ni se interpolan, y su punto dice «sin registro». */
+function escalaBonita(lo, hi) {
+  const span = Math.max(hi - lo, 1);
+  const bruto = span / 2;
+  const mag = Math.pow(10, Math.floor(Math.log10(bruto)));
+  const paso = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((v) => v >= bruto) || mag * 10;
+  const bajo = Math.floor(lo / paso) * paso;
+  let alto = Math.ceil(hi / paso) * paso;
+  if (alto === bajo) alto = bajo + paso;
+  return { bajo, alto, paso };
+}
 function curva(dias, r) {
   const n = dias.length;
   if (n < 2) return '';
-  const lo = Math.min(r.min.v, r.max.v), hi = Math.max(r.min.v, r.max.v);
-  const rango = hi - lo || 1;
-  const x = (i) => PAD + (i * (SVG_W - PAD * 2)) / (n - 1);
-  const y = (v) => SVG_H - PAD - ((v - lo) * (SVG_H - PAD * 2)) / rango;
+  const { bajo, alto } = escalaBonita(Math.min(r.min.v, r.max.v), Math.max(r.min.v, r.max.v));
+  const rango = alto - bajo || 1;
+  const PADV = 10;                                   // aire arriba y abajo para que el punto no se corte
+  const fx = (i) => (i / (n - 1));                   // 0..1 a lo ancho
+  const fy = (v) => 1 - (v - bajo) / rango;          // 0..1 de arriba abajo
+  const X = (i) => (fx(i) * SVG_W).toFixed(1);
+  const Y = (v) => (PADV + fy(v) * (SVG_H - PADV * 2)).toFixed(1);
+
   const tramos = []; let act = [];
   dias.forEach((d, i) => {
     if (d.v == null) { if (act.length > 1) tramos.push(act); act = []; return; }
-    act.push(x(i).toFixed(1) + ',' + y(d.v).toFixed(1));
+    act.push(X(i) + ',' + Y(d.v));
   });
   if (act.length > 1) tramos.push(act);
   const lineas = tramos.map((t) => `<polyline points="${t.join(' ')}"/>`).join('');
-  const iMin = dias.findIndex((d) => d.f === r.min.f), iMax = dias.findIndex((d) => d.f === r.max.f);
-  return `<svg class="pp-svg" viewBox="0 0 ${SVG_W} ${SVG_H}" role="img" aria-label="Precio de los últimos ${r.n} días: mínimo ${money(r.min.v)} el ${fechaLarga(r.min.f)}, máximo ${money(r.max.v)} el ${fechaLarga(r.max.f)}.">`
-    + `<g class="pp-g">${lineas}</g>`
-    + (iMin >= 0 ? `<circle class="pp-pt pp-lo" cx="${x(iMin).toFixed(1)}" cy="${y(r.min.v).toFixed(1)}" r="4"/>` : '')
-    + (iMax >= 0 ? `<circle class="pp-pt pp-hi" cx="${x(iMax).toFixed(1)}" cy="${y(r.max.v).toFixed(1)}" r="4"/>` : '')
-    + `</svg>`;
+
+  /* Rejilla: una línea por cada etiqueta del eje, para poder leer la altura. */
+  const marcas = [alto, (alto + bajo) / 2, bajo];
+  const rejilla = marcas.map((v) => `<line x1="0" x2="${SVG_W}" y1="${Y(v)}" y2="${Y(v)}"/>`).join('');
+
+  const pct = (v) => (v * 100).toFixed(2);
+  const marca = (f, v, clase) => {
+    const i = dias.findIndex((d) => d.f === f);
+    return i < 0 ? '' : `<span class="pp-mk ${clase}" style="left:${pct(fx(i))}%;top:${pct((PADV + fy(v) * (SVG_H - PADV * 2)) / SVG_H)}%"></span>`;
+  };
+
+  /* Un punto por día para el cursor y el toque. Los días sin registro también
+     llevan el suyo y dicen que no hay dato, en vez de callar. */
+  const hits = dias.map((d, i) => {
+    const l = pct(fx(i));
+    const t = d.v == null ? '' : ` data-t="${pct((PADV + fy(d.v) * (SVG_H - PADV * 2)) / SVG_H)}"`;
+    return `<span class="pp-hit" style="left:${l}%" data-l="${l}"${t} data-f="${esc(fechaCorta(d.f))}" data-p="${d.v == null ? 'Sin registro' : esc(money(d.v))}"></span>`;
+  }).join('');
+
+  /* Hasta 4 fechas en el eje: más se enciman en un móvil. Siempre la primera y
+     la última, que son las que acotan el periodo. */
+  const cuantas = Math.min(4, n);
+  const idx = [...new Set(Array.from({ length: cuantas }, (_, k) => Math.round(k * (n - 1) / (cuantas - 1))))];
+  const ejeX = idx.map((i) => `<span style="left:${pct(fx(i))}%">${esc(fechaCorta(dias[i].f))}</span>`).join('');
+
+  return `<div class="pp-chart">
+      <div class="pp-ejeY" aria-hidden="true"><span>${money(alto)} MXN</span><span>${money(marcas[1])}</span><span>${money(bajo)}</span></div>
+      <div class="pp-plot" data-pp-plot role="img" aria-label="Precio de los últimos ${r.n} días: mínimo ${money(r.min.v)} el ${fechaLarga(r.min.f)}, máximo ${money(r.max.v)} el ${fechaLarga(r.max.f)}. El detalle día por día está en la tabla de abajo.">
+        <svg class="pp-svg" viewBox="0 0 ${SVG_W} ${SVG_H}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="pp-rej">${rejilla}</g><g class="pp-g">${lineas}</g></svg>
+        ${marca(r.min.f, r.min.v, 'pp-lo')}${marca(r.max.f, r.max.v, 'pp-hi')}
+        <span class="pp-cur" hidden></span>
+        ${hits}
+        <span class="pp-tip" hidden></span>
+      </div>
+      <div class="pp-ejeX" aria-hidden="true">${ejeX}</div>
+    </div>`;
 }
 
 /* ── la página ──────────────────────────────────────────── */
@@ -370,6 +524,7 @@ function enlacesListado(s, cat, aptos) {
 }
 
 function pagina(p, s, r, dias, hoy, vecinos) {
+  const tienda = tiendaDe(p.l, p.oferta);
   const url = `${BASE}/precios/${s.sec}/${p.slug}/`;
   const nom = p.n;
   /* El título lleva el nombre y la palabra que describe la página. Se recorta
@@ -477,13 +632,20 @@ ${JSON.stringify(ld)}
 
   <div class="pp-cols">
   <article class="pp-main">
+    <!-- ENCABEZADO COMPACTO: la foto, el nombre, el botón de compra y el campo
+         de correo en el mismo bloque. Lo que trae a alguien a esta página es
+         «¿cuánto cuesta y me avisas si baja?», así que las dos acciones están
+         arriba, sin tener que desplazar. -->
     <header class="pp-hd">
-      ${p.i ? `<img class="pp-img" src="${esc(p.i)}" alt="${esc(nom)}" width="120" height="120" loading="eager">` : ''}
-      <div>
+      ${p.i ? `<img class="pp-img" src="${esc(p.i)}" alt="${esc(nom)}" width="112" height="112" loading="eager">` : ''}
+      <div class="pp-hd-tx">
         <h1>${esc(nom)}</h1>
-        <p class="pp-sub">Precio en Mercado Libre y su historial, registrado por nosotros desde el ${fechaLarga(DESDE)}.</p>
+        <p class="pp-sub">Precio en ${esc(tienda.nombre)} y su historial, registrado por nosotros desde el ${fechaLarga(DESDE)}.</p>
       </div>
+      <div class="pp-hd-cta">${botonTienda(p.l, tienda, nom, hoy)}</div>
+      <div class="pp-hd-al"><div class="pp-alerta" data-pp-alerta></div></div>
     </header>
+    <p class="pp-nota">El enlace es de afiliado: si compras ahí, nos pagan una comisión sin que a ti te cueste más. El precio es el de la publicación a la que lleva nuestro enlace, que es la que verás al dar clic.</p>
 
     <section class="pp-cifras" aria-label="Precio de hoy y del periodo">
       <div class="pp-c pp-c-hoy"><span>Hoy</span><strong>${money(hoy)}</strong></div>
@@ -501,17 +663,6 @@ ${JSON.stringify(ld)}
         ? 'No cambió de precio en todo el periodo.'
         : `Cambió de precio ${r.cambios} ${r.cambios === 1 ? 'vez' : 'veces'}.`}${r.huecos ? ` ${r.huecos} ${r.huecos === 1 ? 'día sin registro' : 'días sin registro'} (pausado o sin stock): la línea se corta ahí y no se rellena.` : ''}</figcaption>
     </figure>
-
-    <div class="pp-cta">
-      <a class="pp-ml" href="${esc(p.l)}" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-n="${esc(nom)}" data-v="${hoy}"><img class="pp-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>
-    </div>
-    <p class="pp-nota">El enlace es de afiliado: si compras ahí, nos pagan una comisión sin que a ti te cueste más. El precio es el de la publicación a la que lleva nuestro enlace, que es la que verás al dar clic.</p>
-
-    <!-- El formulario de aviso se pinta aquí (cmx-precio.js). Va con el campo de
-         correo A LA VISTA, no detrás de un botón que abre una ventana: la
-         ventana escondía justo lo que hay que hacer. Sin JavaScript queda el
-         botón de abajo, que lleva al listado, donde también se puede pedir. -->
-    <div class="pp-alerta" data-pp-alerta></div>
 
     <section class="pp-tabla">
       <h2>Precio día por día</h2>
@@ -542,14 +693,36 @@ ${JSON.stringify(ld)}
       <h2>Compáralo con…</h2>
       <p class="pp-rail-int">Lo más parecido en precio a ${money(hoy)}, cada uno con su propio historial.</p>
       <ul class="pp-vecinos">
-        ${vecinos.map((o) => `<li>
-          <a href="${o.url}">
-            ${o.i ? `<img src="${esc(o.i)}" alt="" width="56" height="56" loading="lazy">` : '<span class="pp-sinfoto" aria-hidden="true"></span>'}
-            <span class="pp-v-n">${esc(o.n)}</span>
-            <span class="pp-v-p">${money(o.hoy)}</span>
-            <span class="pp-v-d">${o.dif === 0 ? 'cuesta lo mismo' : (o.dif < 0 ? `${money(-o.dif)} más barato` : `${money(o.dif)} más caro`)}</span>
+        ${vecinos.map((o) => {
+          const ot = tiendaDe(o.l, o.oferta);
+          /* El botón de comparar abre la comparativa DEL LISTADO con los dos
+             productos. Necesita los ids con los que ESA página los conoce, que
+             en celulares no son los nuestros (allá la tarjeta es el modelo y
+             aquí la variante). Si falta cualquiera de los dos, no se pinta el
+             botón: más vale sin botón que un botón que no hace nada. */
+          const cmp = (p.listadoId && o.listadoId && p.listadoId !== o.listadoId)
+            ? `<a class="pp-v-cmp" href="${esc(p.listado)}#comparar=${encodeURIComponent(p.listadoId)},${encodeURIComponent(o.listadoId)}"><img src="/favicon.svg" alt="" width="18" height="12">Compáralo</a>`
+            : '';
+          const esp = (o.tarjeta || []).map(([k, v]) => `<span class="pp-v-e"><b>${esc(k)}:</b> ${esc(v)}</span>`).join('');
+          /* La segunda tienda solo si de verdad la hay, con SU precio y SU
+             enlace: dos ofertas del mismo producto no comparten precio. */
+          const otra = (o.oferta && TIENDAS[o.oferta.tienda] && o.oferta.link !== o.l)
+            ? `<a class="pp-v-otra" href="${esc(o.oferta.link)}" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-tienda="${esc(o.oferta.tienda)}" data-n="${esc(o.n)}" data-v="${o.oferta.precio}">También en ${esc(TIENDAS[o.oferta.tienda].nombre)} · ${money(o.oferta.precio)}</a>`
+            : '';
+          return `<li class="pp-v">
+          <a class="pp-v-tap" href="${o.url}">
+            ${o.i ? `<img src="${esc(o.i)}" alt="${esc(o.n)}" width="64" height="64" loading="lazy">` : '<span class="pp-sinfoto" aria-hidden="true"></span>'}
+            <span class="pp-v-tx">
+              <span class="pp-v-n">${esc(o.n)}</span>
+              <span class="pp-v-p">${money(o.hoy)}</span>
+              <span class="pp-v-d">${o.dif === 0 ? 'cuesta lo mismo' : (o.dif < 0 ? `${money(-o.dif)} más barato` : `${money(o.dif)} más caro`)}</span>
+              ${esp ? `<span class="pp-v-esp">${esp}</span>` : ''}
+            </span>
           </a>
-        </li>`).join('\n        ')}
+          <div class="pp-v-acc">${cmp}${botonTienda(o.l, ot, o.n, o.hoy)}</div>
+          ${otra}
+        </li>`;
+        }).join('\n        ')}
       </ul>
       <p class="pp-fuente"><a href="${p.listado}">Compara ${p.todas} ${esc(p.plural)} lado a lado →</a></p>
     </div>
@@ -583,6 +756,10 @@ for (const s of LISTA) {
   const dir = join(RAIZ, s.sec);
   const vistos = new Set();
   let esc_ = 0, fue = 0;
+  /* El array de la página del listado: de ahí salen el id con el que esa
+     página conoce al producto (el del botón de comparar) y sus ofertas de
+     otras tiendas. Se lee UNA vez por sección, no por producto. */
+  const DEL_LISTADO = datosListado(s);
 
   const usados = new Map();
   const aptos = [];
@@ -615,7 +792,10 @@ for (const s of LISTA) {
     const art = articuloPlural(s.cat, plural);
     aptos.push({ ...it, n: nombre, id, slug, favKey: cat.cat, catTitulo: cat.titulo, listado: cat.url,
       plural, todas: art === 'las' ? 'todas las' : 'todos los', hoy, r, dias,
-      especs: caracteristicas(ficha, s.cat) });
+      especs: caracteristicas(ficha, s.cat),
+      tarjeta: specsTarjeta(ficha, s.cat),
+      listadoId: (DEL_LISTADO.get(String(id)) || {}).listadoId || null,
+      oferta: (DEL_LISTADO.get(String(id)) || {}).oferta || null });
     vistos.add(slug);
     urls.push(`${BASE}/precios/${s.sec}/${slug}/`);
   }

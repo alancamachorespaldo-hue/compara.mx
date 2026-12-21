@@ -67,7 +67,10 @@
       hueco.appendChild(window.cmxAlertas.formulario({
         id: 'pp-al-' + String(ID).replace(/[^a-zA-Z0-9_-]/g, ''),
         titulo: '¿Te avisamos si baja?',
-        texto: 'Déjanos tu correo y te escribimos SOLO cuando este producto baje de precio, con su historial. Nunca a diario.',
+        /* Una línea, no tres: en un móvil el formulario iba antes del precio
+           y con el texto largo empujaba el precio fuera de la primera
+           pantalla, que es lo único que la persona vino a ver. */
+        texto: 'Te escribimos solo cuando baje, nunca a diario.',
         cta: 'Avísame',
         origen: 'pagina_producto',
         productos: function () { return [datos()]; },
@@ -90,4 +93,49 @@
       });
     });
   }
+})();
+
+/* ── El tooltip de la gráfica ─────────────────────────────────────────────
+   Cada día tiene su punto invisible en el HTML con la fecha y el precio ya
+   escritos por el generador: aquí no se calcula ni se formatea ningún dato,
+   solo se enseña el del punto que se señala. Un día sin registro lo dice; no
+   se inventa un valor ni se toma el del vecino.
+   Funciona con el cursor y con el dedo: en una pantalla táctil no hay «pasar
+   por encima», así que el toque también lo abre, y tocar fuera lo cierra. */
+(function () {
+  var plot = document.querySelector('[data-pp-plot]');
+  if (!plot) return;
+  var tip = plot.querySelector('.pp-tip');
+  var cur = plot.querySelector('.pp-cur');
+  var hits = [].slice.call(plot.querySelectorAll('.pp-hit'));
+  if (!tip || !hits.length) return;
+
+  function cerrar() { tip.hidden = true; if (cur) cur.hidden = true; }
+
+  function abrir(h) {
+    var t = h.getAttribute('data-t');
+    tip.textContent = h.getAttribute('data-f') + ' · ' + h.getAttribute('data-p');
+    tip.style.left = h.getAttribute('data-l') + '%';
+    /* Sin dato no hay altura a la que anclar: la burbuja va a media gráfica. */
+    tip.style.top = (t === null ? 50 : Number(t)) + '%';
+    tip.hidden = false;
+    if (cur) {
+      if (t === null) { cur.hidden = true; }
+      else { cur.style.left = h.getAttribute('data-l') + '%'; cur.style.top = t + '%'; cur.hidden = false; }
+    }
+  }
+
+  /* Un solo par de escuchas en el contenedor en vez de dos por punto: son
+     hasta 60 puntos y no hay motivo para registrar 120 escuchas. */
+  function desde(e) {
+    var t = e.target;
+    return t && t.classList && t.classList.contains('pp-hit') ? t : null;
+  }
+  plot.addEventListener('mouseover', function (e) { var h = desde(e); if (h) abrir(h); });
+  plot.addEventListener('mouseleave', cerrar);
+  plot.addEventListener('touchstart', function (e) {
+    var h = desde(e);
+    if (h) { abrir(h); e.preventDefault(); }
+  }, { passive: false });
+  document.addEventListener('touchstart', function (e) { if (!plot.contains(e.target)) cerrar(); });
 })();
