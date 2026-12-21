@@ -275,3 +275,54 @@
   document.addEventListener('keydown', function (e) { if (abierto && e.key === 'Escape') cerrar(); });
   campo.addEventListener('input', pintar);
 })();
+
+/* ── Clic en el enlace de afiliado: «afiliado_ml_producto» ───────────────────
+   POR QUÉ UNO NUEVO Y NO UN RENOMBRE. `analytics.js` ya dispara solo
+   `affiliate_click_ml` en cualquier <a> que apunte a meli.la, y ese archivo no
+   se toca (CLAUDE.md). Además es el evento que `analitica.mjs` suma como
+   «clics a tienda» desde que hay medición: renombrarlo partiría la serie en
+   dos justo donde queremos ver si estas páginas sirven. Así que el canónico
+   sigue saliendo y este viaja AL LADO, solo desde las páginas de producto y
+   con el contexto que al otro le falta.
+
+   Qué contexto le falta al canónico, medido el 21-dic-2026: el <a> no lleva
+   `data-ga-label` y el <body> declara `data-pp-cat`, no el `data-category` que
+   `analytics.js` busca. O sea que hoy, de los 240 clics del mes, no se puede
+   saber QUÉ producto se pulsó ni de qué categoría: solo la ruta. Eso es lo que
+   arregla este evento.
+
+   `origen` separa los dos sitios donde se puede pulsar, que no significan lo
+   mismo: `ficha` es «vine por este y me voy a comprarlo» y `comparable` es
+   «vine por otro y me llevé este», que es exactamente lo que queremos saber
+   para decidir si las páginas de producto valen la pena. */
+(function () {
+  var cuerpo = document.body;
+  if (!cuerpo || cuerpo.className.indexOf('pp') === -1) return;
+
+  function manda(nombre, datos) {
+    if (typeof window.trackEvent === 'function') { window.trackEvent(nombre, datos); return; }
+    if (typeof window.gtag === 'function') window.gtag('event', nombre, datos);
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-pp-ml]') : null;
+    if (!a) return;
+    /* De dónde salió el clic. El panel del móvil no tiene botón de tienda, así
+       que solo hay dos sitios; se mira el ancestro y no una clase del propio
+       botón, que es la misma en los dos. */
+    var origen = a.closest('.pp-hd') ? 'ficha' : (a.closest('.pp-v') ? 'comparable' : 'otro');
+    var precio = parseInt(a.getAttribute('data-v') || '', 10);
+    var datos = {
+      producto: (a.getAttribute('data-n') || '').slice(0, 100),
+      categoria: cuerpo.getAttribute('data-pp-cat') || '',
+      tienda: a.getAttribute('data-tienda') || '',
+      origen: origen,
+      page_path: location.pathname,
+    };
+    if (precio > 0) datos.precio = precio;
+    /* El producto de la página, siempre, también cuando el clic fue en un
+       comparable: sin esto no se puede saber desde qué ficha salió la venta. */
+    datos.pagina_producto = cuerpo.getAttribute('data-pp-id') || '';
+    manda('afiliado_ml_producto', datos);
+  }, true);
+}());
