@@ -148,6 +148,23 @@ jobs:
       - name: Llevar el minimo de 30 dias a las tarjetas y a la tabla
         run: node scripts/sync-min30.mjs
 
+      # Una pagina por producto con su historial (/precios/<seccion>/<slug>/).
+      # Va DESPUES de generar-avisos-catalogo (de ahi saca nombre, foto, precio y
+      # enlace, que es donde la pareja favKey+id ya esta resuelta) y DESPUES de
+      # sync-pausas, para no publicar la pagina de algo que ya no se ve. La misma
+      # corrida borra la de lo que dejo de cumplir. El sitemap no lo toca: lo
+      # regenera generar-sitemap.js unos pasos mas abajo.
+      - name: Escribir la pagina de precio de cada producto
+        run: node scripts/generar-paginas-producto.mjs
+
+      # El generador deja el encabezado y el pie como marcadores vacios, que es
+      # la regla de la casa: esos bloques solo los escribe sync-site.js. Hace
+      # falta aqui porque cada corrida puede estrenar paginas —un producto entra
+      # al cruzar los 20 dias de historico— y sin esto saldrian sin encabezado.
+      # Solo reescribe lo que cambia.
+      - name: Poner encabezado y pie en las paginas nuevas
+        run: node scripts/sync-site.js
+
       - name: Pintar calificación y ventas en las tarjetas
         run: node scripts/sync-social.mjs --todas --aplicar
 
