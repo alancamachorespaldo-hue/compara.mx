@@ -64,6 +64,7 @@
 <main class="pp-wrap">
   <nav class="pp-bc" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/videojuegos/">Videojuegos</a> › <a href="/videojuegos/consolas/">Consolas</a></nav>
 
+  <div class="pp-cols">
   <article class="pp-main">
     <header class="pp-hd">
       <img class="pp-img" src="https://http2.mlstatic.com/D_NQ_NP_607427-MLA100016259575_122025-F.jpg" alt="Consola Xbox Series X Digital Robot White 1TB" width="120" height="120" loading="eager">
@@ -87,49 +88,73 @@
     </figure>
 
     <div class="pp-cta">
-      <a class="pp-ml" href="https://meli.la/2pwhADD" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-n="Consola Xbox Series X Digital Robot White 1TB" data-v="20999">Ver en Mercado Libre ↗</a>
-      <button type="button" class="pp-aviso" data-pp-aviso>✉ Avísame si baja</button>
+      <a class="pp-ml" href="https://meli.la/2pwhADD" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-n="Consola Xbox Series X Digital Robot White 1TB" data-v="20999"><img class="pp-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>
     </div>
     <p class="pp-nota">El enlace es de afiliado: si compras ahí, nos pagan una comisión sin que a ti te cueste más. El precio es el de la publicación a la que lleva nuestro enlace, que es la que verás al dar clic.</p>
 
+    <!-- El formulario de aviso se pinta aquí (cmx-precio.js). Va con el campo de
+         correo A LA VISTA, no detrás de un botón que abre una ventana: la
+         ventana escondía justo lo que hay que hacer. Sin JavaScript queda el
+         botón de abajo, que lleva al listado, donde también se puede pedir. -->
+    <div class="pp-alerta" data-pp-alerta></div>
+
     <section class="pp-tabla">
-      <h2>Últimos 10 días con registro</h2>
+      <h2>Precio día por día</h2>
+      <p class="pp-tabla-int">Del 25 de noviembre al 21 de diciembre. Lo que no registramos no se rellena.</p>
+      <div class="pp-tabla-sc">
       <table>
-        <thead><tr><th>Día</th><th>Precio</th></tr></thead>
+        <thead><tr><th scope="col">Día</th><th scope="col">Precio</th><th scope="col">Cambio</th></tr></thead>
         <tbody>
-        <tr><td>21 dic</td><td>$20,999</td></tr>
-        <tr><td>19 dic</td><td>$22,319</td></tr>
-        <tr><td>18 dic</td><td>$22,319</td></tr>
-        <tr><td>17 dic</td><td>$22,999</td></tr>
-        <tr><td>16 dic</td><td>$18,910</td></tr>
-        <tr><td>14 dic</td><td>$21,499</td></tr>
-        <tr><td>13 dic</td><td>$21,499</td></tr>
-        <tr><td>12 dic</td><td>$21,499</td></tr>
-        <tr><td>11 dic</td><td>$21,499</td></tr>
-        <tr><td>10 dic</td><td>$21,499</td></tr>
+        <tr class="pp-t-hoy"><th scope="row">21 de diciembre <em class="pp-t-mk pp-t-mk-hoy">hoy</em></th><td><strong>$20,999</strong></td><td><span class="pp-t-baja">▼ $1,320</span></td></tr>
+        <tr><th scope="row">19 de diciembre</th><td><strong>$22,319</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">18 de diciembre</th><td><strong>$22,319</strong></td><td><span class="pp-t-baja">▼ $680</span></td></tr>
+        <tr><th scope="row">17 de diciembre</th><td><strong>$22,999</strong> <em class="pp-t-mk">máximo</em></td><td><span class="pp-t-sube">▲ $4,089</span></td></tr>
+        <tr><th scope="row">16 de diciembre</th><td><strong>$18,910</strong></td><td><span class="pp-t-baja">▼ $2,589</span></td></tr>
+        <tr><th scope="row">14 de diciembre</th><td><strong>$21,499</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">13 de diciembre</th><td><strong>$21,499</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">12 de diciembre</th><td><strong>$21,499</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">11 de diciembre</th><td><strong>$21,499</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">10 de diciembre</th><td><strong>$21,499</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">9 de diciembre</th><td><strong>$21,499</strong></td><td><span class="pp-t-sube">▲ $2,500</span></td></tr>
+        <tr><th scope="row">8 de diciembre</th><td><strong>$18,999</strong></td><td><span class="pp-t-sube">▲ $1,079</span></td></tr>
+        <tr><th scope="row">6 de diciembre</th><td><strong>$17,920</strong></td><td><span class="pp-t-baja">▼ $174</span></td></tr>
+        <tr><th scope="row">5 de diciembre</th><td><strong>$18,094</strong></td><td><span class="pp-t-sube">▲ $174</span></td></tr>
+        <tr><th scope="row">4 de diciembre</th><td><strong>$17,920</strong></td><td><span class="pp-t-baja">▼ $3,679</span></td></tr>
+        <tr><th scope="row">3 de diciembre</th><td><strong>$21,599</strong></td><td><span class="pp-t-sube">▲ $3,431</span></td></tr>
+        <tr><th scope="row">2 de diciembre</th><td><strong>$18,168</strong></td><td><span class="pp-t-sube">▲ $1,462</span></td></tr>
+        <tr><th scope="row">1 de diciembre</th><td><strong>$16,706</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">30 de noviembre</th><td><strong>$16,706</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">29 de noviembre</th><td><strong>$16,706</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">28 de noviembre</th><td><strong>$16,706</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">27 de noviembre</th><td><strong>$16,706</strong> <em class="pp-t-mk pp-t-mk-min">mínimo</em></td><td><span class="pp-t-baja">▼ $4,443</span></td></tr>
+        <tr><th scope="row">26 de noviembre</th><td><strong>$21,149</strong></td><td><span class="pp-t-sube">▲ $170</span></td></tr>
+        <tr><th scope="row">25 de noviembre</th><td><strong>$20,979</strong></td><td><span class="pp-t-sin">—</span></td></tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <section class="pp-especs">
       <h2>Características</h2>
-      <table>
-        <tbody>
-        <tr><th scope="row">Generación</th><td>9na generación</td></tr>
-        <tr><th scope="row">Tipo</th><td>Sobremesa</td></tr>
-        <tr><th scope="row">Almacenamiento</th><td>1 TB SSD</td></tr>
-        <tr><th scope="row">Lector de discos</th><td>No</td></tr>
-        <tr><th scope="row">Formato de juegos</th><td>Solo digital</td></tr>
-        <tr><th scope="row">Incluye</th><td>Control inalámbrico + Cable HDMI</td></tr>
-        <tr><th scope="row">Condición</th><td>Nuevo</td></tr>
-        </tbody>
-      </table>
+      <dl class="pp-esp-g">
+        <div class="pp-esp"><dt>Generación</dt><dd>9na generación</dd></div>
+        <div class="pp-esp"><dt>Tipo</dt><dd>Sobremesa</dd></div>
+        <div class="pp-esp"><dt>Almacenamiento</dt><dd>1 TB SSD</dd></div>
+        <div class="pp-esp"><dt>Lector de discos</dt><dd>No</dd></div>
+        <div class="pp-esp"><dt>Formato de juegos</dt><dd>Solo digital</dd></div>
+        <div class="pp-esp"><dt>Incluye</dt><dd>Control inalámbrico + Cable HDMI</dd></div>
+        <div class="pp-esp"><dt>Condición</dt><dd>Nuevo</dd></div>
+      </dl>
       <p class="pp-fuente">Características de la ficha de catálogo de Mercado Libre. Las que calculamos nosotros —costo por porción, por gramo o por unidad— salen de dividir el precio de hoy entre lo que trae el envase.</p>
     </section>
 
-    <section class="pp-comparar">
-      <h2>Compáralo con otras 5 opciones</h2>
-      <p class="pp-comparar-int">Consola Xbox Series X Digital Robot White 1TB cuesta $20,999 hoy. Esto es lo que cuesta lo más parecido en precio, con su propio historial:</p>
+    <p class="pp-volver"><a href="/videojuegos/consolas/">← Ver todas las consolas con su precio de hoy</a></p>
+  </article>
+
+  <aside class="pp-rail" aria-label="Otras opciones para comparar">
+    <div class="pp-rail-in">
+      <h2>Compáralo con…</h2>
+      <p class="pp-rail-int">Lo más parecido en precio a $20,999, cada uno con su propio historial.</p>
       <ul class="pp-vecinos">
         <li>
           <a href="/precios/consolas/consola-playstation-5-slim-1tb-edicion-ghost-of-yotei-dorado/">
@@ -173,10 +198,9 @@
         </li>
       </ul>
       <p class="pp-fuente"><a href="/videojuegos/consolas/">Compara todas las consolas lado a lado →</a></p>
-    </section>
-
-    <p class="pp-volver"><a href="/videojuegos/consolas/">← Ver todas las consolas con su precio de hoy</a></p>
-  </article>
+    </div>
+  </aside>
+  </div>
 </main>
 
 <!-- cmx-footer:start -->

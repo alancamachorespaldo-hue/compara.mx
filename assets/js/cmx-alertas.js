@@ -148,7 +148,7 @@
           diga('Listo: ya seguimos ' + (productos.length === 1 ? 'ese producto' : 'esos ' + productos.length + ' productos') + ' con este correo.', 'ok');
         } else {
           box.classList.add('is-ok');
-          diga('Te mandamos un correo a ' + email + '. Dale clic al botón para confirmar. Revisa tu bandeja de entrada y, si no lo ves, la carpeta de spam o promociones. Hasta que confirmes no te llega nada más.', 'ok');
+          diga('Te mandamos un correo a ' + email + '. DALE CLIC AL BOTÓN PARA CONFIRMAR: hasta que lo hagas no te llega ningún aviso. Si no lo ves en unos minutos, míralo en spam o en promociones, y si estaba ahí márcalo como «no es spam» para que te lleguen los avisos de precio.', 'ok');
         }
         form.querySelector('.cmx-al-row').hidden = true;
         if (o.hecho) o.hecho(r, productos);

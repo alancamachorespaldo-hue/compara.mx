@@ -407,8 +407,34 @@ function pagina(p, s, r, dias, hoy, vecinos) {
     }],
   };
 
-  const filas = dias.filter((d) => d.v != null).slice(-10).reverse()
-    .map((d) => `<tr><td>${fechaCorta(d.f)}</td><td>${money(d.v)}</td></tr>`).join('\n        ');
+  /* LA TABLA ES LA SERIE ENTERA, no los ultimos 10. Es el dato que la gente
+     viene a ver y el unico que un buscador puede leer sin ejecutar nada, asi
+     que se escribe dia por dia: fecha larga, precio y cuanto cambio respecto
+     al dia anterior con registro. Los dias SIN registro salen como tales —no
+     se interpolan, igual que en la curva—, porque un hueco significa pausado
+     o sin stock y rellenarlo seria inventarse un precio. */
+  const TOPE_FILAS = 60;
+  const serieTabla = dias.slice(-TOPE_FILAS).reverse();
+  let prevV = null;
+  const filas = serieTabla.map((d, i) => {
+    if (d.v == null) {
+      return `<tr class="pp-t-hueco"><th scope="row">${fechaLarga(d.f)}</th><td colspan="2">Sin registro <span>(pausado o sin stock)</span></td></tr>`;
+    }
+    // el anterior con registro, mirando hacia abajo (la tabla va al reves)
+    let ant = null;
+    for (let k = i + 1; k < serieTabla.length; k++) { if (serieTabla[k].v != null) { ant = serieTabla[k].v; break; } }
+    const dif = ant == null ? null : d.v - ant;
+    const cambio = dif == null ? '<span class="pp-t-sin">—</span>'
+      : dif === 0 ? '<span class="pp-t-igual">sin cambio</span>'
+      : dif < 0 ? `<span class="pp-t-baja">▼ ${money(-dif)}</span>`
+      : `<span class="pp-t-sube">▲ ${money(dif)}</span>`;
+    /* Se marca el DIA del minimo y del maximo, no cada dia que tenga ese
+       precio: un precio plano repetia «máximo» en veinte filas seguidas y la
+       insignia dejaba de significar nada. */
+    const esMin = d.f === r.min.f, esMax = d.f === r.max.f;
+    const marca = esMin ? ' <em class="pp-t-mk pp-t-mk-min">mínimo</em>' : (esMax ? ' <em class="pp-t-mk">máximo</em>' : '');
+    return `<tr${i === 0 ? ' class="pp-t-hoy"' : ''}><th scope="row">${fechaLarga(d.f)}${i === 0 ? ' <em class="pp-t-mk pp-t-mk-hoy">hoy</em>' : ''}</th><td><strong>${money(d.v)}</strong>${marca}</td><td>${cambio}</td></tr>`;
+  }).join('\n        ');
 
   return `<!DOCTYPE html>
 <html lang="es-MX">
@@ -449,6 +475,7 @@ ${JSON.stringify(ld)}
 <main class="pp-wrap">
   <nav class="pp-bc" aria-label="Ruta"><a href="/">Inicio</a> › <a href="${s.padre[1]}">${esc(s.padre[0])}</a> › <a href="${p.listado}">${esc(p.catTitulo)}</a></nav>
 
+  <div class="pp-cols">
   <article class="pp-main">
     <header class="pp-hd">
       ${p.i ? `<img class="pp-img" src="${esc(p.i)}" alt="${esc(nom)}" width="120" height="120" loading="eager">` : ''}
@@ -476,34 +503,44 @@ ${JSON.stringify(ld)}
     </figure>
 
     <div class="pp-cta">
-      <a class="pp-ml" href="${esc(p.l)}" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-n="${esc(nom)}" data-v="${hoy}">Ver en Mercado Libre ↗</a>
-      <button type="button" class="pp-aviso" data-pp-aviso>✉ Avísame si baja</button>
+      <a class="pp-ml" href="${esc(p.l)}" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-n="${esc(nom)}" data-v="${hoy}"><img class="pp-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>
     </div>
     <p class="pp-nota">El enlace es de afiliado: si compras ahí, nos pagan una comisión sin que a ti te cueste más. El precio es el de la publicación a la que lleva nuestro enlace, que es la que verás al dar clic.</p>
 
+    <!-- El formulario de aviso se pinta aquí (cmx-precio.js). Va con el campo de
+         correo A LA VISTA, no detrás de un botón que abre una ventana: la
+         ventana escondía justo lo que hay que hacer. Sin JavaScript queda el
+         botón de abajo, que lleva al listado, donde también se puede pedir. -->
+    <div class="pp-alerta" data-pp-alerta></div>
+
     <section class="pp-tabla">
-      <h2>Últimos ${Math.min(10, r.n)} días con registro</h2>
+      <h2>Precio día por día</h2>
+      <p class="pp-tabla-int">Del ${fechaLarga(DESDE)} al ${fechaLarga(HASTA)}${r.n > 60 ? ' (los últimos 60 días)' : ''}. Lo que no registramos no se rellena.</p>
+      <div class="pp-tabla-sc">
       <table>
-        <thead><tr><th>Día</th><th>Precio</th></tr></thead>
+        <thead><tr><th scope="col">Día</th><th scope="col">Precio</th><th scope="col">Cambio</th></tr></thead>
         <tbody>
         ${filas}
         </tbody>
       </table>
+      </div>
     </section>
 
     ${p.especs.length ? `<section class="pp-especs">
       <h2>Características</h2>
-      <table>
-        <tbody>
-        ${p.especs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('\n        ')}
-        </tbody>
-      </table>
+      <dl class="pp-esp-g">
+        ${p.especs.map(([k, v]) => `<div class="pp-esp"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n        ')}
+      </dl>
       <p class="pp-fuente">Características de la ficha de catálogo de Mercado Libre. Las que calculamos nosotros —costo por porción, por gramo o por unidad— salen de dividir el precio de hoy entre lo que trae el envase.</p>
     </section>` : ''}
 
-    ${vecinos && vecinos.length ? `<section class="pp-comparar">
-      <h2>Compáralo con ${vecinos.length === 1 ? 'otra opción' : `otras ${vecinos.length} opciones`}</h2>
-      <p class="pp-comparar-int">${esc(nom)} cuesta ${money(hoy)} hoy. Esto es lo que cuesta lo más parecido en precio, con su propio historial:</p>
+    <p class="pp-volver"><a href="${p.listado}">← Ver ${p.todas} ${esc(p.plural)} con su precio de hoy</a></p>
+  </article>
+
+  ${vecinos && vecinos.length ? `<aside class="pp-rail" aria-label="Otras opciones para comparar">
+    <div class="pp-rail-in">
+      <h2>Compáralo con…</h2>
+      <p class="pp-rail-int">Lo más parecido en precio a ${money(hoy)}, cada uno con su propio historial.</p>
       <ul class="pp-vecinos">
         ${vecinos.map((o) => `<li>
           <a href="${o.url}">
@@ -515,10 +552,9 @@ ${JSON.stringify(ld)}
         </li>`).join('\n        ')}
       </ul>
       <p class="pp-fuente"><a href="${p.listado}">Compara ${p.todas} ${esc(p.plural)} lado a lado →</a></p>
-    </section>` : ''}
-
-    <p class="pp-volver"><a href="${p.listado}">← Ver ${p.todas} ${esc(p.plural)} con su precio de hoy</a></p>
-  </article>
+    </div>
+  </aside>` : ''}
+  </div>
 </main>
 
 <!-- cmx-footer:start -->

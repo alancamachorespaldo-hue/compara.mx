@@ -64,6 +64,7 @@
 <main class="pp-wrap">
   <nav class="pp-bc" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/bicis/">Bicis</a> › <a href="/bicicletas/bici-electricas/">Bicis eléctricas (página dedicada)</a></nav>
 
+  <div class="pp-cols">
   <article class="pp-main">
     <header class="pp-hd">
       <img class="pp-img" src="https://http2.mlstatic.com/D_NQ_NP_2X_934601-MLA99469612334_112025-F.webp" alt="NEON EBIKE500" width="120" height="120" loading="eager">
@@ -87,54 +88,78 @@
     </figure>
 
     <div class="pp-cta">
-      <a class="pp-ml" href="https://meli.la/1oVoskp" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-n="NEON EBIKE500" data-v="12999">Ver en Mercado Libre ↗</a>
-      <button type="button" class="pp-aviso" data-pp-aviso>✉ Avísame si baja</button>
+      <a class="pp-ml" href="https://meli.la/1oVoskp" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-n="NEON EBIKE500" data-v="12999"><img class="pp-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>
     </div>
     <p class="pp-nota">El enlace es de afiliado: si compras ahí, nos pagan una comisión sin que a ti te cueste más. El precio es el de la publicación a la que lleva nuestro enlace, que es la que verás al dar clic.</p>
 
+    <!-- El formulario de aviso se pinta aquí (cmx-precio.js). Va con el campo de
+         correo A LA VISTA, no detrás de un botón que abre una ventana: la
+         ventana escondía justo lo que hay que hacer. Sin JavaScript queda el
+         botón de abajo, que lleva al listado, donde también se puede pedir. -->
+    <div class="pp-alerta" data-pp-alerta></div>
+
     <section class="pp-tabla">
-      <h2>Últimos 10 días con registro</h2>
+      <h2>Precio día por día</h2>
+      <p class="pp-tabla-int">Del 25 de noviembre al 21 de diciembre. Lo que no registramos no se rellena.</p>
+      <div class="pp-tabla-sc">
       <table>
-        <thead><tr><th>Día</th><th>Precio</th></tr></thead>
+        <thead><tr><th scope="col">Día</th><th scope="col">Precio</th><th scope="col">Cambio</th></tr></thead>
         <tbody>
-        <tr><td>21 dic</td><td>$12,999</td></tr>
-        <tr><td>19 dic</td><td>$12,999</td></tr>
-        <tr><td>18 dic</td><td>$12,999</td></tr>
-        <tr><td>17 dic</td><td>$12,999</td></tr>
-        <tr><td>16 dic</td><td>$12,999</td></tr>
-        <tr><td>14 dic</td><td>$12,999</td></tr>
-        <tr><td>13 dic</td><td>$9,893</td></tr>
-        <tr><td>12 dic</td><td>$9,893</td></tr>
-        <tr><td>11 dic</td><td>$9,893</td></tr>
-        <tr><td>10 dic</td><td>$9,893</td></tr>
+        <tr class="pp-t-hoy"><th scope="row">21 de diciembre <em class="pp-t-mk pp-t-mk-hoy">hoy</em></th><td><strong>$12,999</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">19 de diciembre</th><td><strong>$12,999</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">18 de diciembre</th><td><strong>$12,999</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">17 de diciembre</th><td><strong>$12,999</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">16 de diciembre</th><td><strong>$12,999</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">14 de diciembre</th><td><strong>$12,999</strong> <em class="pp-t-mk">máximo</em></td><td><span class="pp-t-sube">▲ $3,106</span></td></tr>
+        <tr><th scope="row">13 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">12 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">11 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">10 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">9 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">8 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">6 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">5 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">4 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">3 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">2 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">1 de diciembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">30 de noviembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">29 de noviembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">28 de noviembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">27 de noviembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">26 de noviembre</th><td><strong>$9,893</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">25 de noviembre</th><td><strong>$9,893</strong> <em class="pp-t-mk pp-t-mk-min">mínimo</em></td><td><span class="pp-t-sin">—</span></td></tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <section class="pp-especs">
       <h2>Características</h2>
-      <table>
-        <tbody>
-        <tr><th scope="row">Tipo</th><td>urbana</td></tr>
-        <tr><th scope="row">Autonomía</th><td>60 km</td></tr>
-        <tr><th scope="row">Velocidad</th><td>35 km/h</td></tr>
-        <tr><th scope="row">Motor</th><td>500 W</td></tr>
-        <tr><th scope="row">Batería</th><td>960 Wh</td></tr>
-        <tr><th scope="row">Bat Tipo</th><td>Plomo-ácido</td></tr>
-        <tr><th scope="row">Removible</th><td>Sí</td></tr>
-        <tr><th scope="row">Rueda</th><td>14&quot;</td></tr>
-        <tr><th scope="row">Tiempo Carga</th><td>8–10 h</td></tr>
-        <tr><th scope="row">Carga Max</th><td>200 kg</td></tr>
-        <tr><th scope="row">Peso</th><td>58 kg</td></tr>
-        <tr><th scope="row">Voltaje</th><td>48 V</td></tr>
-        </tbody>
-      </table>
+      <dl class="pp-esp-g">
+        <div class="pp-esp"><dt>Tipo</dt><dd>urbana</dd></div>
+        <div class="pp-esp"><dt>Autonomía</dt><dd>60 km</dd></div>
+        <div class="pp-esp"><dt>Velocidad</dt><dd>35 km/h</dd></div>
+        <div class="pp-esp"><dt>Motor</dt><dd>500 W</dd></div>
+        <div class="pp-esp"><dt>Batería</dt><dd>960 Wh</dd></div>
+        <div class="pp-esp"><dt>Bat Tipo</dt><dd>Plomo-ácido</dd></div>
+        <div class="pp-esp"><dt>Removible</dt><dd>Sí</dd></div>
+        <div class="pp-esp"><dt>Rueda</dt><dd>14&quot;</dd></div>
+        <div class="pp-esp"><dt>Tiempo Carga</dt><dd>8–10 h</dd></div>
+        <div class="pp-esp"><dt>Carga Max</dt><dd>200 kg</dd></div>
+        <div class="pp-esp"><dt>Peso</dt><dd>58 kg</dd></div>
+        <div class="pp-esp"><dt>Voltaje</dt><dd>48 V</dd></div>
+      </dl>
       <p class="pp-fuente">Características de la ficha de catálogo de Mercado Libre. Las que calculamos nosotros —costo por porción, por gramo o por unidad— salen de dividir el precio de hoy entre lo que trae el envase.</p>
     </section>
 
-    <section class="pp-comparar">
-      <h2>Compáralo con otras 5 opciones</h2>
-      <p class="pp-comparar-int">NEON EBIKE500 cuesta $12,999 hoy. Esto es lo que cuesta lo más parecido en precio, con su propio historial:</p>
+    <p class="pp-volver"><a href="/bicicletas/bici-electricas/">← Ver todos los bicis eléctricas (página dedicada) con su precio de hoy</a></p>
+  </article>
+
+  <aside class="pp-rail" aria-label="Otras opciones para comparar">
+    <div class="pp-rail-in">
+      <h2>Compáralo con…</h2>
+      <p class="pp-rail-int">Lo más parecido en precio a $12,999, cada uno con su propio historial.</p>
       <ul class="pp-vecinos">
         <li>
           <a href="/precios/bicis-electricas/honeywhale-bw02/">
@@ -178,10 +203,9 @@
         </li>
       </ul>
       <p class="pp-fuente"><a href="/bicicletas/bici-electricas/">Compara todos los bicis eléctricas (página dedicada) lado a lado →</a></p>
-    </section>
-
-    <p class="pp-volver"><a href="/bicicletas/bici-electricas/">← Ver todos los bicis eléctricas (página dedicada) con su precio de hoy</a></p>
-  </article>
+    </div>
+  </aside>
+  </div>
 </main>
 
 <!-- cmx-footer:start -->

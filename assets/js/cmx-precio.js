@@ -19,7 +19,6 @@
   var b = document.body;
   var CAT = b.getAttribute('data-pp-cat') || '';
   var ID = b.getAttribute('data-pp-id') || '';
-  var btn = document.querySelector('[data-pp-aviso]');
   var ml = document.querySelector('[data-pp-ml]');
 
   function ga(ev, par) {
@@ -39,30 +38,46 @@
     };
   }
 
-  if (btn && CAT && ID) {
-    /* Si ya estaba pedido en este dispositivo, el botón nace encendido: volver a
-       preguntar lo que ya se sabe es la forma más rápida de que dejen de pulsarlo. */
-    try {
-      if (window.cmxAlertas && window.cmxAlertas.yaPedido && window.cmxAlertas.yaPedido(CAT, ID)) {
-        btn.classList.add('is-on'); btn.textContent = '✓ Te avisamos';
-      }
-    } catch (e) {}
+  /* EL CAMPO DE CORREO VA A LA VISTA (21-dic-2026). Antes era un boton que
+     abria una ventana: el paso que de verdad hay que dar —escribir el correo—
+     quedaba escondido detras de un clic, en la pagina donde la gente ya esta
+     mirando el precio y es cuando mas sentido tiene pedirlo.
+     El formulario es el MISMO de `cmx-alertas.js` que usan los listados y
+     /ofertas/, asi que el aviso de confirmar (y de mirar en spam) es uno solo y
+     no hay dos textos que se desincronicen. */
+  var hueco = document.querySelector('[data-pp-alerta]');
+  if (hueco && CAT && ID && window.cmxAlertas && window.cmxAlertas.formulario) {
+    var ya = false;
+    try { ya = !!(window.cmxAlertas.yaPedido && window.cmxAlertas.yaPedido(CAT, ID)); } catch (e) {}
 
-    btn.addEventListener('click', function () {
-      if (!window.cmxAlertas) return;
-      var on = btn.classList.contains('is-on');
-      if (on) {
-        btn.classList.remove('is-on'); btn.textContent = '✉ Avísame si baja';
+    function pintaYaPedido() {
+      hueco.innerHTML = '<div class="pp-al-ok"><b>✓ Ya te avisamos de este producto</b>'
+        + '<p>Te escribimos en cuanto baje de precio. Si no te llegan nuestros correos, '
+        + 'revisa la carpeta de spam y márcalos como «no es spam».</p>'
+        + '<button type="button" class="pp-al-quitar">Dejar de seguirlo</button></div>';
+      hueco.querySelector('.pp-al-quitar').addEventListener('click', function () {
         window.cmxAlertas.olvida(CAT, ID);
         ga('avisame_quitar', { page_section: 'pagina_producto', product_name: datos().nombre });
-        return;
-      }
-      btn.classList.add('is-on'); btn.textContent = '✓ Te avisamos';
-      ga('avisame_si_baja', { page_section: 'pagina_producto', product_name: datos().nombre });
-      Promise.resolve(window.cmxAlertas.pedir(datos(), 'pagina_producto')).then(function (ok) {
-        if (!ok) { btn.classList.remove('is-on'); btn.textContent = '✉ Avísame si baja'; }
+        pintaForm();
       });
-    });
+    }
+
+    function pintaForm() {
+      hueco.innerHTML = '';
+      hueco.appendChild(window.cmxAlertas.formulario({
+        id: 'pp-al-' + String(ID).replace(/[^a-zA-Z0-9_-]/g, ''),
+        titulo: '¿Te avisamos si baja?',
+        texto: 'Déjanos tu correo y te escribimos SOLO cuando este producto baje de precio, con su historial. Nunca a diario.',
+        cta: 'Avísame',
+        origen: 'pagina_producto',
+        productos: function () { return [datos()]; },
+        hecho: function () {
+          ga('avisame_si_baja', { page_section: 'pagina_producto', product_name: datos().nombre });
+        }
+      }));
+    }
+
+    if (ya) pintaYaPedido(); else pintaForm();
   }
 
   if (ml) {

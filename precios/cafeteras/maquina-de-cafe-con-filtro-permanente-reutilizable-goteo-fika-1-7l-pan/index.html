@@ -64,6 +64,7 @@
 <main class="pp-wrap">
   <nav class="pp-bc" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/electrodomesticos/">Electrodomésticos</a> › <a href="/electrodomesticos/cafeteras/">Cafeteras</a></nav>
 
+  <div class="pp-cols">
   <article class="pp-main">
     <header class="pp-hd">
       <img class="pp-img" src="https://http2.mlstatic.com/D_NQ_NP_989224-MLA118559848731_102026-O.jpg" alt="Máquina De Café Con Filtro Permanente Reutilizable Goteo Fika 1.7L Panel Touch Color Negro" width="120" height="120" loading="eager">
@@ -87,47 +88,71 @@
     </figure>
 
     <div class="pp-cta">
-      <a class="pp-ml" href="https://meli.la/1EA8NnK" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-n="Máquina De Café Con Filtro Permanente Reutilizable Goteo Fika 1.7L Panel Touch Color Negro" data-v="659">Ver en Mercado Libre ↗</a>
-      <button type="button" class="pp-aviso" data-pp-aviso>✉ Avísame si baja</button>
+      <a class="pp-ml" href="https://meli.la/1EA8NnK" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-n="Máquina De Café Con Filtro Permanente Reutilizable Goteo Fika 1.7L Panel Touch Color Negro" data-v="659"><img class="pp-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>
     </div>
     <p class="pp-nota">El enlace es de afiliado: si compras ahí, nos pagan una comisión sin que a ti te cueste más. El precio es el de la publicación a la que lleva nuestro enlace, que es la que verás al dar clic.</p>
 
+    <!-- El formulario de aviso se pinta aquí (cmx-precio.js). Va con el campo de
+         correo A LA VISTA, no detrás de un botón que abre una ventana: la
+         ventana escondía justo lo que hay que hacer. Sin JavaScript queda el
+         botón de abajo, que lleva al listado, donde también se puede pedir. -->
+    <div class="pp-alerta" data-pp-alerta></div>
+
     <section class="pp-tabla">
-      <h2>Últimos 10 días con registro</h2>
+      <h2>Precio día por día</h2>
+      <p class="pp-tabla-int">Del 25 de noviembre al 21 de diciembre. Lo que no registramos no se rellena.</p>
+      <div class="pp-tabla-sc">
       <table>
-        <thead><tr><th>Día</th><th>Precio</th></tr></thead>
+        <thead><tr><th scope="col">Día</th><th scope="col">Precio</th><th scope="col">Cambio</th></tr></thead>
         <tbody>
-        <tr><td>21 dic</td><td>$659</td></tr>
-        <tr><td>19 dic</td><td>$659</td></tr>
-        <tr><td>18 dic</td><td>$641</td></tr>
-        <tr><td>17 dic</td><td>$639</td></tr>
-        <tr><td>16 dic</td><td>$639</td></tr>
-        <tr><td>14 dic</td><td>$639</td></tr>
-        <tr><td>13 dic</td><td>$639</td></tr>
-        <tr><td>12 dic</td><td>$639</td></tr>
-        <tr><td>11 dic</td><td>$611</td></tr>
-        <tr><td>10 dic</td><td>$579</td></tr>
+        <tr class="pp-t-hoy"><th scope="row">21 de diciembre <em class="pp-t-mk pp-t-mk-hoy">hoy</em></th><td><strong>$659</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">19 de diciembre</th><td><strong>$659</strong> <em class="pp-t-mk">máximo</em></td><td><span class="pp-t-sube">▲ $18</span></td></tr>
+        <tr><th scope="row">18 de diciembre</th><td><strong>$641</strong></td><td><span class="pp-t-sube">▲ $2</span></td></tr>
+        <tr><th scope="row">17 de diciembre</th><td><strong>$639</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">16 de diciembre</th><td><strong>$639</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">14 de diciembre</th><td><strong>$639</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">13 de diciembre</th><td><strong>$639</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">12 de diciembre</th><td><strong>$639</strong></td><td><span class="pp-t-sube">▲ $28</span></td></tr>
+        <tr><th scope="row">11 de diciembre</th><td><strong>$611</strong></td><td><span class="pp-t-sube">▲ $32</span></td></tr>
+        <tr><th scope="row">10 de diciembre</th><td><strong>$579</strong></td><td><span class="pp-t-baja">▼ $60</span></td></tr>
+        <tr><th scope="row">9 de diciembre</th><td><strong>$639</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">8 de diciembre</th><td><strong>$639</strong></td><td><span class="pp-t-baja">▼ $2</span></td></tr>
+        <tr><th scope="row">6 de diciembre</th><td><strong>$641</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">5 de diciembre</th><td><strong>$641</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">4 de diciembre</th><td><strong>$641</strong></td><td><span class="pp-t-sube">▲ $62</span></td></tr>
+        <tr><th scope="row">3 de diciembre</th><td><strong>$579</strong></td><td><span class="pp-t-baja">▼ $32</span></td></tr>
+        <tr><th scope="row">2 de diciembre</th><td><strong>$611</strong></td><td><span class="pp-t-sube">▲ $52</span></td></tr>
+        <tr><th scope="row">1 de diciembre</th><td><strong>$559</strong> <em class="pp-t-mk pp-t-mk-min">mínimo</em></td><td><span class="pp-t-baja">▼ $97</span></td></tr>
+        <tr><th scope="row">30 de noviembre</th><td><strong>$656</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">29 de noviembre</th><td><strong>$656</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">28 de noviembre</th><td><strong>$656</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">27 de noviembre</th><td><strong>$656</strong></td><td><span class="pp-t-sube">▲ $67</span></td></tr>
+        <tr><th scope="row">26 de noviembre</th><td><strong>$589</strong></td><td><span class="pp-t-baja">▼ $10</span></td></tr>
+        <tr><th scope="row">25 de noviembre</th><td><strong>$599</strong></td><td><span class="pp-t-sin">—</span></td></tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <section class="pp-especs">
       <h2>Características</h2>
-      <table>
-        <tbody>
-        <tr><th scope="row">Tipo</th><td>Goteo</td></tr>
-        <tr><th scope="row">Capacidad</th><td>1.7 L</td></tr>
-        <tr><th scope="row">Vaporizador</th><td>No</td></tr>
-        <tr><th scope="row">Potencia</th><td>900 W</td></tr>
-        <tr><th scope="row">Molinillo</th><td>No</td></tr>
-        </tbody>
-      </table>
+      <dl class="pp-esp-g">
+        <div class="pp-esp"><dt>Tipo</dt><dd>Goteo</dd></div>
+        <div class="pp-esp"><dt>Capacidad</dt><dd>1.7 L</dd></div>
+        <div class="pp-esp"><dt>Vaporizador</dt><dd>No</dd></div>
+        <div class="pp-esp"><dt>Potencia</dt><dd>900 W</dd></div>
+        <div class="pp-esp"><dt>Molinillo</dt><dd>No</dd></div>
+      </dl>
       <p class="pp-fuente">Características de la ficha de catálogo de Mercado Libre. Las que calculamos nosotros —costo por porción, por gramo o por unidad— salen de dividir el precio de hoy entre lo que trae el envase.</p>
     </section>
 
-    <section class="pp-comparar">
-      <h2>Compáralo con otras 5 opciones</h2>
-      <p class="pp-comparar-int">Máquina De Café Con Filtro Permanente Reutilizable Goteo Fika 1.7L Panel Touch Color Negro cuesta $659 hoy. Esto es lo que cuesta lo más parecido en precio, con su propio historial:</p>
+    <p class="pp-volver"><a href="/electrodomesticos/cafeteras/">← Ver todas las cafeteras con su precio de hoy</a></p>
+  </article>
+
+  <aside class="pp-rail" aria-label="Otras opciones para comparar">
+    <div class="pp-rail-in">
+      <h2>Compáralo con…</h2>
+      <p class="pp-rail-int">Lo más parecido en precio a $659, cada uno con su propio historial.</p>
       <ul class="pp-vecinos">
         <li>
           <a href="/precios/cafeteras/percoladora-taurus-columba-40-tazas-acero-inoxidable/">
@@ -171,10 +196,9 @@
         </li>
       </ul>
       <p class="pp-fuente"><a href="/electrodomesticos/cafeteras/">Compara todas las cafeteras lado a lado →</a></p>
-    </section>
-
-    <p class="pp-volver"><a href="/electrodomesticos/cafeteras/">← Ver todas las cafeteras con su precio de hoy</a></p>
-  </article>
+    </div>
+  </aside>
+  </div>
 </main>
 
 <!-- cmx-footer:start -->

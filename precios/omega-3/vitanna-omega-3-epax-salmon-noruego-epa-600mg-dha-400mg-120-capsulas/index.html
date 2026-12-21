@@ -64,6 +64,7 @@
 <main class="pp-wrap">
   <nav class="pp-bc" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/suplementos/">Suplementos</a> › <a href="/suplementos/omega3/">Omega 3</a></nav>
 
+  <div class="pp-cols">
   <article class="pp-main">
     <header class="pp-hd">
       <img class="pp-img" src="https://http2.mlstatic.com/D_NQ_NP_2X_908034-MLM114949055978_082026-F.webp" alt="Vitanna Omega 3 Epax Salmón Noruego EPA 600mg DHA 400mg – 120 Cápsulas" width="120" height="120" loading="eager">
@@ -87,51 +88,75 @@
     </figure>
 
     <div class="pp-cta">
-      <a class="pp-ml" href="https://meli.la/1QK4Eqc" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-n="Vitanna Omega 3 Epax Salmón Noruego EPA 600mg DHA 400mg – 120 Cápsulas" data-v="549">Ver en Mercado Libre ↗</a>
-      <button type="button" class="pp-aviso" data-pp-aviso>✉ Avísame si baja</button>
+      <a class="pp-ml" href="https://meli.la/1QK4Eqc" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-n="Vitanna Omega 3 Epax Salmón Noruego EPA 600mg DHA 400mg – 120 Cápsulas" data-v="549"><img class="pp-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>
     </div>
     <p class="pp-nota">El enlace es de afiliado: si compras ahí, nos pagan una comisión sin que a ti te cueste más. El precio es el de la publicación a la que lleva nuestro enlace, que es la que verás al dar clic.</p>
 
+    <!-- El formulario de aviso se pinta aquí (cmx-precio.js). Va con el campo de
+         correo A LA VISTA, no detrás de un botón que abre una ventana: la
+         ventana escondía justo lo que hay que hacer. Sin JavaScript queda el
+         botón de abajo, que lleva al listado, donde también se puede pedir. -->
+    <div class="pp-alerta" data-pp-alerta></div>
+
     <section class="pp-tabla">
-      <h2>Últimos 10 días con registro</h2>
+      <h2>Precio día por día</h2>
+      <p class="pp-tabla-int">Del 25 de noviembre al 21 de diciembre. Lo que no registramos no se rellena.</p>
+      <div class="pp-tabla-sc">
       <table>
-        <thead><tr><th>Día</th><th>Precio</th></tr></thead>
+        <thead><tr><th scope="col">Día</th><th scope="col">Precio</th><th scope="col">Cambio</th></tr></thead>
         <tbody>
-        <tr><td>21 dic</td><td>$549</td></tr>
-        <tr><td>19 dic</td><td>$379</td></tr>
-        <tr><td>18 dic</td><td>$379</td></tr>
-        <tr><td>17 dic</td><td>$379</td></tr>
-        <tr><td>16 dic</td><td>$379</td></tr>
-        <tr><td>14 dic</td><td>$379</td></tr>
-        <tr><td>13 dic</td><td>$379</td></tr>
-        <tr><td>12 dic</td><td>$549</td></tr>
-        <tr><td>11 dic</td><td>$549</td></tr>
-        <tr><td>10 dic</td><td>$549</td></tr>
+        <tr class="pp-t-hoy"><th scope="row">21 de diciembre <em class="pp-t-mk pp-t-mk-hoy">hoy</em></th><td><strong>$549</strong></td><td><span class="pp-t-sube">▲ $170</span></td></tr>
+        <tr><th scope="row">19 de diciembre</th><td><strong>$379</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">18 de diciembre</th><td><strong>$379</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">17 de diciembre</th><td><strong>$379</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">16 de diciembre</th><td><strong>$379</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">14 de diciembre</th><td><strong>$379</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">13 de diciembre</th><td><strong>$379</strong> <em class="pp-t-mk pp-t-mk-min">mínimo</em></td><td><span class="pp-t-baja">▼ $170</span></td></tr>
+        <tr><th scope="row">12 de diciembre</th><td><strong>$549</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">11 de diciembre</th><td><strong>$549</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">10 de diciembre</th><td><strong>$549</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">9 de diciembre</th><td><strong>$549</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">8 de diciembre</th><td><strong>$549</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">6 de diciembre</th><td><strong>$549</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">5 de diciembre</th><td><strong>$549</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">4 de diciembre</th><td><strong>$549</strong> <em class="pp-t-mk">máximo</em></td><td><span class="pp-t-sube">▲ $49</span></td></tr>
+        <tr><th scope="row">3 de diciembre</th><td><strong>$500</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">2 de diciembre</th><td><strong>$500</strong></td><td><span class="pp-t-sube">▲ $61</span></td></tr>
+        <tr><th scope="row">1 de diciembre</th><td><strong>$439</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">30 de noviembre</th><td><strong>$439</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">29 de noviembre</th><td><strong>$439</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">28 de noviembre</th><td><strong>$439</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">27 de noviembre</th><td><strong>$439</strong></td><td><span class="pp-t-sube">▲ $40</span></td></tr>
+        <tr><th scope="row">26 de noviembre</th><td><strong>$399</strong></td><td><span class="pp-t-igual">sin cambio</span></td></tr>
+        <tr><th scope="row">25 de noviembre</th><td><strong>$399</strong></td><td><span class="pp-t-sin">—</span></td></tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <section class="pp-especs">
       <h2>Características</h2>
-      <table>
-        <tbody>
-        <tr><th scope="row">Porciones</th><td>60</td></tr>
-        <tr><th scope="row">Por Porcion</th><td>2 cápsulas</td></tr>
-        <tr><th scope="row">Epa</th><td>600 mg</td></tr>
-        <tr><th scope="row">Dha</th><td>400 mg</td></tr>
-        <tr><th scope="row">Omega Total</th><td>1000 mg</td></tr>
-        <tr><th scope="row">Costo por porción</th><td>$9.67</td></tr>
-        <tr><th scope="row">Fuente Omega</th><td>salmon</td></tr>
-        <tr><th scope="row">Metales Pesados</th><td>No</td></tr>
-        <tr><th scope="row">Ifos</th><td>No</td></tr>
-        </tbody>
-      </table>
+      <dl class="pp-esp-g">
+        <div class="pp-esp"><dt>Porciones</dt><dd>60</dd></div>
+        <div class="pp-esp"><dt>Por Porcion</dt><dd>2 cápsulas</dd></div>
+        <div class="pp-esp"><dt>Epa</dt><dd>600 mg</dd></div>
+        <div class="pp-esp"><dt>Dha</dt><dd>400 mg</dd></div>
+        <div class="pp-esp"><dt>Omega Total</dt><dd>1000 mg</dd></div>
+        <div class="pp-esp"><dt>Costo por porción</dt><dd>$9.67</dd></div>
+        <div class="pp-esp"><dt>Fuente Omega</dt><dd>salmon</dd></div>
+        <div class="pp-esp"><dt>Metales Pesados</dt><dd>No</dd></div>
+        <div class="pp-esp"><dt>Ifos</dt><dd>No</dd></div>
+      </dl>
       <p class="pp-fuente">Características de la ficha de catálogo de Mercado Libre. Las que calculamos nosotros —costo por porción, por gramo o por unidad— salen de dividir el precio de hoy entre lo que trae el envase.</p>
     </section>
 
-    <section class="pp-comparar">
-      <h2>Compáralo con otras 5 opciones</h2>
-      <p class="pp-comparar-int">Vitanna Omega 3 Epax Salmón Noruego EPA 600mg DHA 400mg – 120 Cápsulas cuesta $549 hoy. Esto es lo que cuesta lo más parecido en precio, con su propio historial:</p>
+    <p class="pp-volver"><a href="/suplementos/omega3/">← Ver todos los omega 3 con su precio de hoy</a></p>
+  </article>
+
+  <aside class="pp-rail" aria-label="Otras opciones para comparar">
+    <div class="pp-rail-in">
+      <h2>Compáralo con…</h2>
+      <p class="pp-rail-int">Lo más parecido en precio a $549, cada uno con su propio historial.</p>
       <ul class="pp-vecinos">
         <li>
           <a href="/precios/omega-3/omega-3-platinum-1000mg-180-capsulas/">
@@ -175,10 +200,9 @@
         </li>
       </ul>
       <p class="pp-fuente"><a href="/suplementos/omega3/">Compara todos los omega 3 lado a lado →</a></p>
-    </section>
-
-    <p class="pp-volver"><a href="/suplementos/omega3/">← Ver todos los omega 3 con su precio de hoy</a></p>
-  </article>
+    </div>
+  </aside>
+  </div>
 </main>
 
 <!-- cmx-footer:start -->

@@ -2,8 +2,21 @@
    Prefijo `pp-`. Se enlaza, no se copia: la escribe `generar-paginas-producto.mjs`
    en cientos de páginas, así que cualquier cambio de estilo va aquí y nada más.
    Los colores y la tipografía salen de cmx-site.css, que carga antes. */
+.pp, .pp *, .pp *::before, .pp *::after { box-sizing: border-box; }
 .pp { margin: 0; background: #fff; color: #11271f; font-family: 'Satoshi', system-ui, -apple-system, sans-serif; }
-.pp-wrap { max-width: 760px; margin: 0 auto; padding: 18px 16px 56px; }
+.pp-wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 56px; }
+/* DOS COLUMNAS EN ESCRITORIO, con los comparables flotando a la derecha como en
+   las guias: la columna estrecha de 760px dejaba el «comparalo con» al final de
+   todo, donde casi nadie llega, y era justo lo que da sentido al sitio. En movil
+   se apilan y los comparables quedan debajo del contenido. */
+.pp-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (min-width: 1000px) { .pp-cols { grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; } }
+.pp-main { min-width: 0; }
+.pp-rail { min-width: 0; }
+@media (min-width: 1000px) { .pp-rail-in { position: sticky; top: 16px; } }
+.pp-rail-in { border: 1px solid #e3e9e6; border-radius: 14px; padding: 16px; background: #fafbfa; }
+.pp-rail-in h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
+.pp-rail-int { margin: 0 0 12px; font-size: 13px; color: #5d6b65; line-height: 1.5; }
 .pp-bc { font-size: 13px; color: #5d6b65; margin: 0 0 18px; font-weight: 500; }
 .pp-bc a { color: #006847; text-decoration: none; }
 .pp-bc a:hover { text-decoration: underline; }
@@ -82,9 +95,6 @@
    Cinco de la misma sección, los más cercanos en precio. Es la comparación
    que de verdad se hace, y además cruza estas páginas entre sí: nacieron
    huérfanas, sin un solo enlace del sitio apuntándolas. */
-.pp-comparar { margin: 28px 0 0; }
-.pp-comparar h2 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
-.pp-comparar-int { margin: 0 0 14px; font-size: 14.5px; color: #5d6b65; line-height: 1.6; }
 .pp-vecinos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .pp-vecinos a { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 12px;
   padding: 10px; border: 1px solid #e3e9e6; border-radius: 12px; text-decoration: none;
@@ -100,4 +110,75 @@
   .pp-vecinos a { grid-template-columns: 48px 1fr; }
   .pp-vecinos img, .pp-sinfoto { width: 48px; height: 48px; }
   .pp-v-p { grid-column: 2; text-align: left; font-size: 15px; }
+}
+
+
+/* ── Boton oficial de Mercado Libre ───────────────────────────────────────
+   El mismo de las tarjetas de categoria (`.cl-btn-ml`): pastilla amarilla con
+   el logotipo. Antes era un boton verde con texto a secas, que no se reconocia
+   como «esto te lleva a Mercado Libre». */
+.pp-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.pp-ml { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; padding: 0 22px; border-radius: 999px; background: #f0c000; color: #11271f;
+  font-size: 15.5px; font-weight: 800; letter-spacing: -.3px; text-decoration: none; white-space: nowrap; }
+.pp-ml:hover { filter: brightness(.95); color: #11271f; }
+.pp-ml-ic { width: 32px; height: 22px; object-fit: contain; flex: none; }
+.pp-ml .sm { display: none; }
+
+/* ── El aviso, con el campo de correo a la vista ──────────────────────── */
+.pp-alerta { margin: 20px 0 0; }
+.pp-alerta .cmx-al { margin: 0; }
+.pp-al-ok { border: 1px solid #BFE3CC; background: #eef6f1; border-radius: 14px; padding: 14px 16px; }
+.pp-al-ok b { display: block; font-size: 15px; color: #006847; margin-bottom: 4px; }
+.pp-al-ok p { margin: 0 0 10px; font-size: 13.5px; color: #5d6b65; line-height: 1.55; }
+.pp-al-quitar { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 700;
+  color: #5d6b65; text-decoration: underline; cursor: pointer; }
+.pp-al-quitar:hover { color: #11271f; }
+
+/* ── La tabla: un dia por fila, con su cambio ─────────────────────────── */
+.pp-tabla-int { margin: 0 0 12px; font-size: 13.5px; color: #5d6b65; line-height: 1.55; }
+.pp-tabla-sc { max-height: 480px; overflow: auto; border: 1px solid #e3e9e6; border-radius: 12px; }
+.pp-tabla table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pp-tabla thead th { position: sticky; top: 0; background: #fafbfa; z-index: 1;
+  text-align: left; font-size: 12px; font-weight: 700; color: #5d6b65; text-transform: uppercase;
+  letter-spacing: .04em; padding: 10px 12px; border-bottom: 1px solid #e3e9e6; }
+.pp-tabla tbody th { text-align: left; font-weight: 500; color: #5d6b65; text-transform: none; letter-spacing: 0; font-size: 13.5px; white-space: nowrap; }
+.pp-tabla td, .pp-tabla tbody th { padding: 9px 12px; border-bottom: 1px solid #eef1ef; }
+.pp-tabla tbody tr:last-child td, .pp-tabla tbody tr:last-child th { border-bottom: 0; }
+.pp-tabla td strong { font-weight: 800; font-size: 15px; }
+.pp-t-hoy { background: #eef6f1; }
+.pp-t-hoy th, .pp-t-hoy td { font-weight: 700; }
+.pp-t-hueco td { color: #97a39e; font-style: italic; }
+.pp-t-hueco td span { font-style: normal; font-size: 12.5px; }
+.pp-t-baja { color: #0b7a3b; font-weight: 800; }
+.pp-t-sube { color: #b4282d; font-weight: 800; }
+.pp-t-igual, .pp-t-sin { color: #97a39e; font-weight: 500; }
+.pp-t-mk { font-style: normal; font-size: 11px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .04em; background: #f1f4f2; color: #5d6b65; padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
+.pp-t-mk-min { background: #d9f0e2; color: #0b7a3b; }
+.pp-t-mk-hoy { background: #006847; color: #fff; }
+
+/* ── Caracteristicas en rejilla ───────────────────────────────────────────
+   Eran una tabla de dos columnas con la etiqueta ocupando casi la mitad del
+   ancho, asi que el dato —lo que se viene a leer— quedaba perdido a la derecha.
+   En rejilla, cada caracteristica es una ficha con la etiqueta pequeña arriba y
+   el valor grande debajo, que es como se leen de un vistazo. */
+.pp-esp-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; margin: 0 0 12px; }
+.pp-esp { border: 1px solid #e3e9e6; border-radius: 12px; padding: 11px 13px; background: #fafbfa; }
+.pp-esp dt { font-size: 11.5px; font-weight: 700; color: #5d6b65; text-transform: uppercase;
+  letter-spacing: .04em; margin: 0 0 3px; }
+.pp-esp dd { margin: 0; font-size: 15px; font-weight: 800; color: #11271f; line-height: 1.3; word-break: break-word; }
+
+@media (max-width: 560px) {
+  .pp-esp-g { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pp-esp { padding: 9px 11px; }
+  .pp-esp dd { font-size: 14px; }
+  /* En 375 px el boton con «Ver en Mercado Libre» medía 390 y desbordaba la
+     pantalla. Mismo arreglo que las tarjetas de categoria: texto corto. */
+  .pp-ml { width: 100%; max-width: 100%; padding: 0 14px; font-size: 14.5px; }
+  .pp-ml .lg { display: none; }
+  .pp-ml .sm { display: inline; }
+  .pp-ml-ic { width: 26px; height: 18px; }
+  .pp-tabla td, .pp-tabla tbody th { padding: 8px 9px; font-size: 13px; }
+  .pp-t-mk { display: none; }
 }
