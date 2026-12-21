@@ -77,7 +77,20 @@ if (!existsSync(HIST)) { console.error('No está scripts/historico-precios.json'
 const hist = JSON.parse(readFileSync(HIST, 'utf8'));
 const todas = hist.fechas ?? [];
 if (!todas.length) { console.error('historico-precios.json no tiene fechas'); process.exit(1); }
-const ventana = todas.slice(-DIAS);
+/* LA VENTANA ES SOLO LA COMPARABLE (21-dic-2026). Hasta el 22-nov el precio del
+   día era la oferta más barata del CATÁLOGO (API) y desde el 25-nov es el de la
+   PUBLICACIÓN de nuestro enlace: no miden lo mismo, y el de catálogo es
+   sistemáticamente más bajo. Mezclarlos aquí fabricaba rebajas que no
+   ocurrieron: de las 40 cifras de las dos guías de Reyes, 17 tenían su mínimo
+   en la era de la API y 10 cambiaban al corregirlo. La peor, los Huawei
+   FreeBuds 7i, anunciaba «mínimo $1,199» del 20-nov contra $1,779 de hoy
+   cuando lo comparable son $1,427: una bajada inflada un 16%.
+   Es la misma regla de `sync-historico-texto.mjs` y de `sync-min30.mjs`; con
+   las tres de acuerdo, la guía y la tarjeta no pueden decir cifras distintas
+   del mismo producto. En cuanto la costura salga de los 30 días (25-dic-2026)
+   esto deja de recortar nada por si solo. */
+const ventana = todas.filter((f) => (hist.fuentes ?? {})[f] === 'link').slice(-DIAS);
+if (!ventana.length) { console.error('No hay ni un día medido por enlace: no hay ventana comparable.'); process.exit(1); }
 const desde = ventana[0], hasta = ventana[ventana.length - 1];
 
 /* Las series de un producto que cambió de catálogo van como "cat|id", "cat|id#2"…
