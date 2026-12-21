@@ -13,8 +13,8 @@
  * sesión y una visita local directa entra como `(direct)`.
  *
  * Acordarse de un parámetro no es una defensa; el host sí lo es. Así que el
- * interruptor pasa a cubrir también localhost, 127.0.0.1, ::1, *.local, *.test y
- * file://. En producción (comparalo.mx) no cambia absolutamente nada.
+ * interruptor pasa a cubrir también localhost, 127.0.0.1, ::1, *.local, *.test,
+ * *.netlify.app (la copia que Netlify publica desde main) y file://. En producción (comparalo.mx) no cambia absolutamente nada.
  *
  * QUÉ HACE. Deja en TODA página con GA4 una única línea canónica, justo antes
  * del <script async> de gtag.js. No quita el GA4 de ninguna página, no lo
@@ -57,7 +57,14 @@ const TAG = new RegExp('([ \\t]*)<script[^>]*src="https://www\\.googletagmanager
  * el bloque suelto de una corrida anterior de este script. Se reemplazan todos. */
 const VIEJO = new RegExp('[ \\t]*<script>(?:(?!</script>).)*ga-disable-' + ID + '(?:(?!</script>).)*</script>\\r?\\n?', 'g');
 
-const LOCAL = 'location.protocol==="file:"||/^(localhost|127\\.0\\.0\\.1|\\[::1\\]|::1)$|\\.local$|\\.test$/.test(location.hostname)';
+/* `.netlify.app` (21-dic-2026). El repositorio sigue conectado a Netlify, que
+ * construye desde main y publica una copia del sitio en
+ * radiant-creponne-2df732.netlify.app, mas un deploy preview por cada PR. Esa
+ * copia lleva dentro el GA4 de PRODUCCION, asi que abrir un preview para
+ * revisar un cambio metia clics de verdad en G-9TKZ4ER13X: el mismo fallo del
+ * 1-dic con otro host. No es una copia local y no es comparalo.mx, asi que ni
+ * el patron de arriba ni la marca ?bot=claude la cubrian. */
+const LOCAL = 'location.protocol==="file:"||/^(localhost|127\\.0\\.0\\.1|\\[::1\\]|::1)$|\\.local$|\\.test$|\\.netlify\\.app$/.test(location.hostname)';
 
 /* POR QUÉ ADEMÁS SE RECUERDA (2-dic-2026). El host cubre la copia local, pero no
  * la otra forma de ensuciar los números: revisar el sitio PUBLICADO. Ahí el host

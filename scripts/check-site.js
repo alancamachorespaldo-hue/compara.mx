@@ -69,6 +69,12 @@ for (const abs of walk(ROOT)) {
   // pagina mide de menos o de mas segun quien la abra.
   if (html.includes('ga-disable-G-9TKZ4ER13X') && !html.includes('test(location.hostname)')) err(file, 'el interruptor de GA4 esta desactualizado: no cubre localhost (corre: node scripts/sync-ga-local.js)');
   if (html.includes('ga-disable-G-9TKZ4ER13X') && !html.includes("'cmx-bot'")) err(file, 'el interruptor de GA4 no recuerda ?bot=claude entre paginas (corre: node scripts/sync-ga-local.js)');
+  // Y la copia de Netlify: el repositorio sigue conectado, asi que main se
+  // publica tambien en radiant-creponne-2df732.netlify.app con el GA4 de
+  // produccion dentro. No es local ni es comparalo.mx, de modo que sin esta
+  // comprobacion el hueco se reabre en silencio la proxima vez que alguien
+  // toque el patron de hosts.
+  if (html.includes('ga-disable-G-9TKZ4ER13X') && !html.includes('netlify')) err(file, 'el interruptor de GA4 no cubre la copia de Netlify (corre: node scripts/sync-ga-local.js)');
   if (!isRedirect && file !== '404.html' && !html.includes('/js/onboarding.js')) err(file, 'falta /js/onboarding.js');
 
   // Único tag de afiliado de Amazon del sitio: la cuenta vigente (StoreID
