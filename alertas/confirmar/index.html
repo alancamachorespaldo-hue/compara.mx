@@ -12,7 +12,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,800,500,400,300&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,800,500,400,300&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
-<script>(function(){try{var s=null;try{s=localStorage}catch(e){}if(/[?&]bot=off/.test(location.search)){if(s)s.removeItem('cmx-bot');return}var b=/[?&]bot=claude/.test(location.search)||(s&&s.getItem('cmx-bot')==='1');if(b&&s)s.setItem('cmx-bot','1');if(b||location.protocol==="file:"||/^(localhost|127\.0\.0\.1|\[::1\]|::1)$|\.local$|\.test$/.test(location.hostname)){window['ga-disable-G-9TKZ4ER13X']=true;if(window.console&&console.info)console.info('[comparalo] GA4 apagado: revision o fuera de produccion')}}catch(e){}})();</script>
+<script>(function(){try{var s=null;try{s=localStorage}catch(e){}if(/[?&]bot=off/.test(location.search)){if(s)s.removeItem('cmx-bot');return}var b=/[?&]bot=claude/.test(location.search)||(s&&s.getItem('cmx-bot')==='1');if(b&&s)s.setItem('cmx-bot','1');if(b||location.protocol==="file:"||/^(localhost|127\.0\.0\.1|\[::1\]|::1)$|\.local$|\.test$|\.netlify\.app$/.test(location.hostname)){window['ga-disable-G-9TKZ4ER13X']=true;if(window.console&&console.info)console.info('[comparalo] GA4 apagado: revision o fuera de produccion')}}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TKZ4ER13X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9TKZ4ER13X');</script>
 <style>
@@ -95,9 +95,13 @@ main{flex:1}
         if (r && r.error === 'token') return mal('Ese enlace ya no sirve. Puede que te hayas dado de baja o que el correo sea muy viejo. Vuelve a pedir la alerta desde el producto y te mandamos uno nuevo.');
         return mal(window.cmxAlertas.errorDe(r));
       }
-      // Cada confirmación exitosa = un aviso NUEVO identificado. Nombre propio
-      // para seguirlo en GA4 junto a las vistas de esta página (/alertas/confirmar/).
-      if (typeof gtag === 'function') gtag('event', 'aviso_confirmado', { ya: r.ya ? 1 : 0 });
+      // Cada confirmación exitosa = un aviso NUEVO identificado. El nombre es
+      // `alerta_confirmada` para que haga pareja con `alerta_alta` (el clic en
+      // «Avísame si baja»): el Centro cuenta las dos como altas de aviso, y la
+      // diferencia entre ellas es cuánta gente deja el correo y no confirma.
+      // Hasta el 20-dic-2026 este evento se llamaba `aviso_confirmado`; lo de
+      // antes de esa fecha está en GA4 con el nombre viejo.
+      if (typeof gtag === 'function') gtag('event', 'alerta_confirmada', { ya: r.ya ? 1 : 0 });
       pinta(OK, false, r.ya ? 'Ya estaba confirmado' : 'Listo, quedas avisado',
         r.ya
           ? 'Esta suscripción ya estaba activa. Te escribimos cuando alguno de tus productos baje de precio.'

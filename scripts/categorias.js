@@ -874,6 +874,10 @@ export const CATEGORIAS = {
   tecnologia_bocinas: {
     titulo: 'Bocinas inteligentes', file: 'tecnologia/bocinas/index.html', varName: 'productos',
     descuentos: 'tecnologia/bocinas/descuentos.json',
+    catalogMini: {
+      salida: ['tecnologia', 'bocinas', 'catalog-mini.json'],
+      especs: ['modelo', 'asistentes', 'potencia', 'alimentacion', 'sistemas', 'pantallaTactil', 'camara'],
+    },
     descubrir: {
       terminos: [
         'bocina inteligente', 'bocina con alexa', 'echo dot', 'echo show', 'echo pop',
@@ -902,6 +906,10 @@ export const CATEGORIAS = {
   tecnologia_audifonos: {
     titulo: 'Audífonos', file: 'tecnologia/audifonos/index.html', varName: 'productos',
     descuentos: 'tecnologia/audifonos/descuentos.json',
+    catalogMini: {
+      salida: ['tecnologia', 'audifonos', 'catalog-mini.json'],
+      especs: ['formato', 'inalambrico', 'microfono', 'cancelacionRuido', 'bateria', 'manosLibres', 'cargaInalambrica'],
+    },
     descubrir: {
       terminos: [
         'audifonos inalambricos', 'audifonos bluetooth', 'audifonos in ear', 'audifonos diadema',
@@ -939,6 +947,10 @@ export const CATEGORIAS = {
   tecnologia_smartwatches: {
     titulo: 'Smartwatches', file: 'tecnologia/smartwatches/index.html', varName: 'productos',
     descuentos: 'tecnologia/smartwatches/descuentos.json',
+    catalogMini: {
+      salida: ['tecnologia', 'smartwatches', 'catalog-mini.json'],
+      especs: ['pantalla', 'gps', 'bateria', 'nfc', 'compatibilidad', 'tieneIA'],
+    },
     descubrir: {
       terminos: [
         'smartwatch', 'reloj inteligente', 'apple watch', 'galaxy watch', 'amazfit',
@@ -974,6 +986,10 @@ export const CATEGORIAS = {
     // M4 tiene 4 variantes comprables; las demás tablets son familias de una sola variante.
     tipo: 'familias',
     descuentos: 'tecnologia/tablets/descuentos.json',
+    catalogMini: {
+      salida: ['tecnologia', 'tablets', 'catalog-mini.json'],
+      especs: ['pantalla', 'almacenamiento', 'ram', 'so', 'procesador', 'bateria', 'color'],
+    },
     descubrir: {
       terminos: [
         'tablet', 'tableta', 'ipad', 'galaxy tab', 'lenovo tab', 'huawei matepad',
@@ -1016,6 +1032,10 @@ export const CATEGORIAS = {
   tecnologia_lentes: {
     titulo: 'Lentes inteligentes', file: 'tecnologia/lentes-inteligentes/index.html', varName: 'productos',
     descuentos: 'tecnologia/lentes-inteligentes/descuentos.json',
+    catalogMini: {
+      salida: ['tecnologia', 'lentes-inteligentes', 'catalog-mini.json'],
+      especs: ['armazon', 'forma', 'micas', 'intercambiables', 'compatibilidad', 'camara', 'familia', 'generacion'],
+    },
     /* La categoría donde la API da menos: MLM459592 «Lentes Inteligentes» NO tiene ranking
        (404), así que aquí solo hay búsqueda, y de 150 resultados salen ~17 activos, casi todos
        genéricos. Los Ray-Ban Meta y Oakley Meta que esta página cura se siguen dando de alta a

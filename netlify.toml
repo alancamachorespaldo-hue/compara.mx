@@ -1,0 +1,17 @@
+# El sitio de verdad es comparalo.mx, servido por GitHub Pages. Este archivo NO lo
+# toca: GitHub Pages no lee netlify.toml, asi que lo de aqui solo vale para las
+# copias que Netlify publica.
+#
+# Por que existe (21-dic-2026). El repositorio sigue conectado a Netlify, que
+# construye desde main. Netlify ya manda X-Robots-Tag: noindex en los deploy
+# previews de cada PR, pero NO en su alias de produccion
+# radiant-creponne-2df732.netlify.app, que responde 200 con el sitio entero,
+# robots.txt con Allow: / y <meta robots> index,follow. Lo unico que lo separaba
+# de comparalo.mx en los buscadores era el canonical, que es una pista y no una
+# orden. Esto lo convierte en una orden.
+#
+# Si algun dia se desconecta Netlify del repositorio, este archivo sobra.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

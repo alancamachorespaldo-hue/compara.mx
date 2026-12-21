@@ -81,7 +81,15 @@
       .then(function (r) {
         if (r && r.ok) {
           marca(String(email).trim().toLowerCase(), productos);
-          ga('alerta_alta', { origen: origen, value: productos.length, estado: r.estado || '' });
+          // `page_section` es la categoría del producto que se pidió (la primera, si
+          // fueron varios): sin ella un alta no se puede atribuir a una página, que es
+          // lo único que dice si el botón funciona mejor en unas categorías que en otras.
+          var p0 = productos && productos[0];
+          ga('alerta_alta', {
+            origen: origen, value: productos.length, estado: r.estado || '',
+            page_section: (p0 && (p0.categoria || p0.favKey)) || '',
+            ruta: location.pathname,
+          });
         }
         return r;
       });

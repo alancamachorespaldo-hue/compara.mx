@@ -2,9 +2,13 @@
  *
  * La guía define window.CMX_GUIA antes de cargar este archivo:
  *   { id, category, legacyPage, familias, rango:{min,max}, max (productos a comparar, 5 por defecto),
- *     catalogUrl, bajadasUrl, bajadasKey, idDe(dbId) -> id del producto en el listado de la categoría,
+ *     catalogUrl (una url, o una lista; cada entrada puede ser {key,url} para decir de que
+ *       categoria es ese catalogo, que hace falta cuando la guia mezcla varias: los ids se repiten),
+ *     bajadasUrl, bajadasKey, idDe(dbId) -> id del producto en el listado de la categoría,
  *     compare:{ url }   listado de la categoría; se abre su comparativa con  url#comparar=id1,id2…
  *     fav:{ key, title, url, section }   mismos valores que el listado (favKey, title, ruta, section)
+ *       una familia puede traer su propio `fav` y manda sobre este: lo necesita la guia que
+ *       mezcla categorias, para que cada aviso se guarde en el cajon de SU categoria
  *     specsDe(fam, especs, variante) -> [[etiqueta, icono, valor], …]   especificaciones de la tarjeta
  *     ofertaOk(catalogo, bajada) -> bool                             filtra las ofertas del día
  *     varianteDe(especs, fam) -> texto corto                            línea de la fila de ofertas
@@ -139,35 +143,52 @@
   }
 
   /* ── Guardados: mismo almacenamiento que el listado de la categoría y el panel del encabezado ── */
-  var FAV = C.fav || null, FK = FAV ? 'comparalo:fav:' + FAV.key : null;
-  function readFavs() { try { return new Set(JSON.parse(localStorage.getItem(FK) || '[]')); } catch (e) { return new Set(); } }
-  var favs = FAV ? readFavs() : new Set();
+  var FAV = C.fav || null;
+  /* Una guia que mezcla categorias (regalos de tecnologia) guarda cada ficha en el cajon de SU
+     categoria: la pareja (favKey, id) es la que viaja a la base de alertas y la unica que
+     /avisos/ sabe resolver, con assets/data/avisos/<favKey>.json. Un solo favKey para toda la
+     guia mandaria un audifono al cajon de los smartwatches y ese aviso no se podria resolver.
+     Una familia declara el suyo en `fav`; sin el, manda C.fav, que es como estaba. */
+  function favDe(it) { return (it && it.fam && it.fam.fav) || (it && it.fav) || FAV; }
+  function claveFav(f) { return 'comparalo:fav:' + f.key; }
+  var cajones = {};
+  function cajon(f) {
+    if (!cajones[f.key]) {
+      try { cajones[f.key] = new Set(JSON.parse(localStorage.getItem(claveFav(f)) || '[]')); }
+      catch (e) { cajones[f.key] = new Set(); }
+    }
+    return cajones[f.key];
+  }
+  function esFav(it) { var f = favDe(it); return !!f && cajon(f).has(it.id); }
+  function totalFavs() { var n = 0; for (var k in cajones) n += cajones[k].size; return n; }
   function toggleFav(id, section) {
-    var it = REG[id]; if (!it || !FAV) return;
+    var it = REG[id]; if (!it) return;
+    var FV = favDe(it); if (!FV) return;
+    var favs = cajon(FV);
     if (favs.has(id)) favs.delete(id); else favs.add(id);
     try {
-      localStorage.setItem(FK, JSON.stringify(Array.from(favs)));
+      localStorage.setItem(claveFav(FV), JSON.stringify(Array.from(favs)));
       var all = JSON.parse(localStorage.getItem('comparalo:favmeta') || '{}') || {};
-      var cat = all[FAV.key] || { t: FAV.title, u: FAV.url, s: FAV.section, items: {} };
+      var cat = all[FV.key] || { t: FV.title, u: FV.url, s: FV.section, items: {} };
       cat.items = cat.items || {};
       if (favs.has(id)) cat.items[id] = { n: it.nombre, i: it.img, p: typeof price(it) === 'number' ? price(it) : null, l: link(it) || '' };
       else delete cat.items[id];
-      if (Object.keys(cat.items).length) all[FAV.key] = cat; else delete all[FAV.key];
+      if (Object.keys(cat.items).length) all[FV.key] = cat; else delete all[FV.key];
       localStorage.setItem('comparalo:favmeta', JSON.stringify(all));
     } catch (e) {}
     window.dispatchEvent(new CustomEvent('cmx:favs', { detail: { src: 'list' } }));
-    ev(favs.has(id) ? 'avisame_si_baja' : 'avisame_quitar', { product_name: it.nombre, item_id: it.dbId || it.id, value: favs.size, page_section: section });
+    ev(favs.has(id) ? 'avisame_si_baja' : 'avisame_quitar', { product_name: it.nombre, item_id: it.dbId || it.id, value: totalFavs(), page_section: section, categoria_aviso: FV.key });
     paint();
-    /* Igual que en los listados: el botón pide el aviso por correo. El toast
-       lo pone cmx-alertas.js con el resultado real, así que aquí solo se
+    /* Igual que en los listados: el boton pide el aviso por correo. El toast
+       lo pone cmx-alertas.js con el resultado real, asi que aqui solo se
        anuncia la baja. */
     var A = window.cmxAlertas;
-    var ficha = { categoria: FAV.key, id: id, nombre: it.nombre, url: FAV.url || location.pathname, precio: typeof price(it) === 'number' ? price(it) : null };
+    var ficha = { categoria: FV.key, id: id, nombre: it.nombre, url: FV.url || location.pathname, precio: typeof price(it) === 'number' ? price(it) : null };
     if (!favs.has(id)) { if (A) A.olvida(ficha, 'usuario'); else toast('Ya no te avisamos de este producto.'); return; }
-    if (!A) { toast('Guardado. Lo encuentras arriba, en «Avisos».'); return; }
-    A.pedir(ficha, 'guia').then(function (ok) { if (!ok) { favs.delete(id); try { localStorage.setItem(FK, JSON.stringify(Array.from(favs))); } catch (e) {} paint(); } });
+    if (!A) { toast('Guardado. Lo encuentras arriba, en \u00abAvisos\u00bb.'); return; }
+    A.pedir(ficha, 'guia').then(function (ok) { if (!ok) { favs.delete(id); try { localStorage.setItem(claveFav(FV), JSON.stringify(Array.from(favs))); } catch (e) {} paint(); } });
   }
-  window.addEventListener('cmx:favs', function (e) { if (e.detail && e.detail.src === 'panel') { favs = readFavs(); paint(); } });
+  window.addEventListener('cmx:favs', function (e) { if (e.detail && e.detail.src === 'panel') { cajones = {}; paint(); } });
 
   /* ── Selección ── */
   var toastT;
@@ -211,8 +232,8 @@
     return '<button type="button" class="cl-cmp" data-cg-sel="' + esc(it.id) + '" data-ga-section="' + section + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + esc(it.nombre) + '"><i></i>' + (on ? 'Comparando' : 'Comparar') + '</button>';
   }
   function favBtn(it, section) {
-    if (!FAV) return '';
-    var on = favs.has(it.id);
+    if (!favDe(it)) return '';
+    var on = esFav(it);
     return '<button type="button" class="cl-fav' + (on ? ' is-on' : '') + '" data-cg-fav="' + esc(it.id) + '" data-ga-section="' + section + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Dejar de recibir avisos de precio: ' : 'Avisarme por correo si baja de precio: ') + esc(it.nombre) + '">'
       + svg(on ? IC.check : IC.mail, 15, 2.4) + '<span>' + (on ? 'Te avisamos' : 'Avísame si baja') + '</span></button>';
   }
@@ -386,13 +407,19 @@
     var r = C.rango || {}, out = [];
     arr.forEach(function (x) {
       var b = x.b;
-      var c = cat[b.id];
+      var c = catDe(cat, x.k, b.id);
       if (!(b.plataforma === 'ml' && c && c.linkML && Math.round(c.precioML) === Math.round(b.ahora) && b.antes > b.ahora && b.pct >= 1
         && (!r.max || b.ahora <= r.max) && (!r.min || b.ahora >= r.min))) return;
       /* ofertaOk: filtro propio de la guía (opcional). Una guía de espresso no debe anunciar
          cafeteras de goteo solo porque bajaron de precio dentro del mismo rango. */
       if (C.ofertaOk && !C.ofertaOk(c, b)) return;
-      var id = C.idDe ? C.idDe(b.id) : b.id, it = REG[id], e = c.especs || {};
+      /* REG se indexa por el id de la guia, y esos ids tambien chocan entre categorias:
+         una bocina con id 32 pisaria la ficha del reloj con id 32 y le pondria el descuento
+         de otro producto. Si el id ya es de una ficha NUESTRA de otra categoria, la oferta
+         se registra con su categoria por delante. */
+      var id = C.idDe ? C.idDe(b.id) : b.id;
+      if (REG[id] && REG[id].own && REG[id].fam && REG[id].fam.dbCat && REG[id].fam.dbCat !== x.k) id = x.k + '|' + id;
+      var it = REG[id], e = c.especs || {};
       if (!it) {
         it = REG[id] = { id: id, dbId: b.id, noComparar: !!(C.compare && C.compare.key && x.k !== C.compare.key), nombre: c.nombre.replace(/\s+\d+\s?(GB|TB)\/\d+\s?GB RAM$/i, ''), corto: c.nombre.replace(/\s+\d+\s?(GB|TB)\/\d+\s?GB RAM$/i, ''), img: c.imagen, precio: b.ahora, link: c.linkML, own: false, especs: e,
           variante: C.varianteDe ? (C.varianteDe(e, null) || '') : [e.almacenamiento, e.ram ? e.ram + ' RAM' : ''].filter(Boolean).join(' · ') };
@@ -412,13 +439,36 @@
   /* catalogUrl normalmente es un solo catalog-mini.json; una guía que mezcla categorías
      (p. ej. consolas + juegos) puede pasar un arreglo y aquí se juntan en un solo mapa. */
   function getCatalog(u) {
-    var urls = Array.isArray(u) ? u : (u ? [u] : []);
-    if (!urls.length) return Promise.resolve(null);
-    return Promise.all(urls.map(getJson)).then(function (arr) {
+    var items = (Array.isArray(u) ? u : (u ? [u] : [])).map(function (x) {
+      return typeof x === 'string' ? { url: x, key: null } : x;
+    });
+    if (!items.length) return Promise.resolve(null);
+    return Promise.all(items.map(function (x) { return getJson(x.url); })).then(function (arr) {
       var out = null;
-      arr.forEach(function (c) { if (c) { out = out || {}; Object.keys(c).forEach(function (k) { out[k] = c[k]; }); } });
+      arr.forEach(function (c, i) {
+        if (!c) return;
+        out = out || {};
+        var k = items[i].key;
+        Object.keys(c).forEach(function (id) {
+          /* LOS IDS SE REPITEN ENTRE CATEGORIAS: el 32 es un reloj y tambien una bocina, y
+             entre las cuatro de tecnologia hay 132 ids compartidos. Fundirlos en un solo mapa
+             por id borraba un producto y con el su linkML, asi que su ficha se quedaba sin
+             precio vivo ("un precio que cambia a diario" en el Honor Watch X5i, medido el
+             20-dic-2026) y su oferta no se publicaba. Ahora TODOS se guardan ademas bajo
+             "<categoria>|<id>", que es como los busca una guia que sabe de que categoria es
+             cada ficha; el id pelado se queda con el primero que llega, para las guias de una
+             sola categoria, que son la mayoria y no cambian en nada. */
+          if (k) out[k + '|' + id] = c[id];
+          if (out[id] === undefined) out[id] = c[id];
+        });
+      });
       return out;
     });
+  }
+  /* Busca una ficha del catalogo sabiendo su categoria; sin ella, por id pelado. */
+  function catDe(cat, key, id) {
+    if (!cat || id == null) return null;
+    return (key && cat[key + '|' + id]) || cat[id] || null;
   }
   Promise.all([getCatalog(C.catalogUrl), getJson(C.bajadasUrl)]).then(function (res) {
     var cat = res[0], baj = res[1];
@@ -431,10 +481,11 @@
          subpáginas de suplementos conservan sus enlaces solo en el HTML, ver CLAUDE.md).
          En ese caso el enlace de la página es el bueno: se le asigna el precio de su dbId
          para que la ficha no se quede sin precio vivo teniéndolo registrado. */
-      var cd = f.dbId ? cat[f.dbId] : null;
+      var cd = f.dbId ? catDe(cat, f.dbCat, f.dbId) : null;
       if (cd && !cd.linkML && cd.precioML != null) (f.variantes || []).forEach(function (v) { if (v.linkML && map[v.linkML] == null) map[v.linkML] = cd.precioML; });
       (f.variantes || []).forEach(function (v) { if (v.linkML && map[v.linkML] != null) v.precio = map[v.linkML]; });
-      if (f.dbId && cat[f.dbId]) REG[f.modeloBase].especs = cat[f.dbId].especs;
+      var ce = f.dbId ? catDe(cat, f.dbCat, f.dbId) : null;
+      if (ce) REG[f.modeloBase].especs = ce.especs;
     });
     /* preciosExtra: precios del artículo que NO son una familia de la guía. Una guía de precios
        lista todas las capacidades de cada modelo, no solo la que representa a su tarjeta, y esas
