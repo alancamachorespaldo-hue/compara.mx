@@ -95,7 +95,12 @@ const HOSTS_LOCALES = ['localhost', '127.0.0.1', '::1'];
    cmx-precio.js) AL LADO del canónico, no en su lugar, así que aquí NO se
    suma: contaría dos veces el mismo clic y el KPI de clics a tienda saldría
    inflado justo cuando queremos medir si esas páginas sirven. Se deja
-   nombrado para que quien lea esta lista sepa que existe y por qué falta. */
+   nombrado para que quien lea esta lista sepa que existe y por qué falta.
+   OJO AL ESCALÓN DEL 21-dic-2026: hasta ese día, un clic en un producto
+   COMPARABLE de una página de /precios/ no disparaba ningún evento de
+   afiliado —el manejador se ataba solo al botón de la cabecera—, así que esos
+   clics faltaban en esta suma. Desde entonces cuentan. Si el KPI sube ahí, la
+   primera explicación a descartar es esa, no una mejora del sitio. */
 const EV_ML = ['affiliate_click_ml', 'click_ml'];
 const EV_AMZ = ['affiliate_click_amazon', 'affiliate_click_amz'];
 const EV_LEAD = ['leads_form_submit'];
