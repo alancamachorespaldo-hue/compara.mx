@@ -295,25 +295,37 @@
        Sale de la MISMA fuente que esa ventana (`assets/data/historico/<cat>.json`), para
        que las dos no puedan decir cifras distintas del mismo producto. Sin dato suficiente
        (menos de 7 registros) no se pinta nada: no se interpola ni se rellena. */
-    var MIN30 = {}, MIN30_DIAS = 0, MIN30_DESDE = '';
-    (function () {
+    /* SE LEE AL USARLO, NO AL CARGAR (21-dic-2026). Este archivo se carga con un
+       <script src> normal, sin defer, y `sync-min30.mjs` escribe el blob DESPUES,
+       junto al bloque de pausas: al arrancar el script el elemento todavia no
+       existe en el DOM. Leerlo aqui arriba dejaba MIN30 vacio siempre y la linea
+       del minimo no se pintaba en ninguna tarjeta, en silencio y sin error de
+       consola. Se lee la primera vez que hace falta —ya con la pagina parseada—
+       y se guarda. No vale moverlo arriba en el HTML: el orden lo decide cada
+       pagina y volveria a romperse en la siguiente que se genere. */
+    var MIN30 = null, MIN30_DIAS = 0, MIN30_DESDE = '';
+    function min30Datos() {
+      if (MIN30) return MIN30;
+      MIN30 = {};
       try {
         var e = document.getElementById('cl-min30');
-        if (!e) return;
+        if (!e) return MIN30;
         MIN30 = JSON.parse(e.textContent || '{}');
         MIN30_DIAS = parseInt(e.getAttribute('data-dias'), 10) || 0;
         MIN30_DESDE = e.getAttribute('data-desde') || '';
       } catch (e) { MIN30 = {}; }
-    })();
+      return MIN30;
+    }
     /* «30 días» solo cuando de verdad son 30. Hasta el 25-dic-2026 la ventana
        comparable es más corta, porque el 25-nov cambió de dónde sale el precio
        (del catálogo al de nuestra publicación) y mezclar las dos reglas
        fabricaría rebajas que no ocurrieron. El rótulo lo dice y se corrige solo. */
     function rotulo30() {
+      min30Datos();
       return MIN30_DIAS >= 30 ? 'Mínimo de 30 días' : 'Mínimo desde el ' + dia(MIN30_DESDE);
     }
     function min30(p, v) {
-      var m = MIN30[p.id];
+      var m = min30Datos()[p.id];
       if (!m || typeof v !== 'number') return '';
       var min = m[0], fecha = m[1];
       if (typeof min !== 'number' || min <= 0) return '';
