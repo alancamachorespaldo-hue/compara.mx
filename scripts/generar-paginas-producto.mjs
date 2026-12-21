@@ -645,7 +645,6 @@ ${JSON.stringify(ld)}
       <div class="pp-hd-cta">${botonTienda(p.l, tienda, nom, hoy)}</div>
       <div class="pp-hd-al"><div class="pp-alerta" data-pp-alerta></div></div>
     </header>
-    <p class="pp-nota">El enlace es de afiliado: si compras ahí, nos pagan una comisión sin que a ti te cueste más. El precio es el de la publicación a la que lleva nuestro enlace, que es la que verás al dar clic.</p>
 
     <section class="pp-cifras" aria-label="Precio de hoy y del periodo">
       <div class="pp-c pp-c-hoy"><span>Hoy</span><strong>${money(hoy)}</strong></div>
@@ -686,6 +685,8 @@ ${JSON.stringify(ld)}
     </section>` : ''}
 
     <p class="pp-volver"><a href="${p.listado}">← Ver ${p.todas} ${esc(p.plural)} con su precio de hoy</a></p>
+
+    <p class="pp-nota">El enlace es de afiliado: si compras ahí, nos pagan una comisión sin que a ti te cueste más. El precio es el de la publicación a la que lleva nuestro enlace, que es la que verás al dar clic.</p>
   </article>
 
   ${vecinos && vecinos.length ? `<aside class="pp-rail" aria-label="Otras opciones para comparar">

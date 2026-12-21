@@ -133,9 +133,14 @@
   }
   plot.addEventListener('mouseover', function (e) { var h = desde(e); if (h) abrir(h); });
   plot.addEventListener('mouseleave', cerrar);
+  /* Sin `preventDefault`: la gráfica ocupa todo el ancho, así que cancelar el
+     toque bloquearía el scroll de quien solo estaba pasando el dedo por encima
+     (y la consola lo avisaba: «Ignored attempt to cancel a touchstart… because
+     scrolling is in progress»). El `touch-action: pan-y` del CSS ya deja
+     desplazar en vertical y la burbuja sale igual. */
   plot.addEventListener('touchstart', function (e) {
     var h = desde(e);
-    if (h) { abrir(h); e.preventDefault(); }
-  }, { passive: false });
+    if (h) abrir(h);
+  }, { passive: true });
   document.addEventListener('touchstart', function (e) { if (!plot.contains(e.target)) cerrar(); });
 })();

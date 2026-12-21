@@ -68,31 +68,13 @@
    que un buscador (van también como additionalProperty en el JSON-LD). */
 .pp-especs { margin: 28px 0 0; }
 .pp-especs h2 { margin: 0 0 12px; font-size: 19px; font-weight: 800; }
-.pp-especs table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-.pp-especs th, .pp-especs td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #e3e9e6; vertical-align: top; }
-.pp-especs th { width: 44%; font-weight: 600; color: #5d6b65; }
-.pp-especs td { font-weight: 700; }
-.pp-especs tr:last-child th, .pp-especs tr:last-child td { border-bottom: 0; }
 .pp-fuente { margin: 10px 0 0; font-size: 12.5px; color: #5d6b65; line-height: 1.5; }
 
 /* ── Compáralo con… ───────────────────────────────────────────────────────
    Cinco de la misma sección, los más cercanos en precio. Es la comparación
    que de verdad se hace, y además cruza estas páginas entre sí: nacieron
    huérfanas, sin un solo enlace del sitio apuntándolas. */
-.pp-vecinos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.pp-vecinos a { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 12px;
-  padding: 10px; border: 1px solid #e3e9e6; border-radius: 12px; text-decoration: none;
-  color: inherit; background: #fff; transition: border-color .15s, background .15s; }
-.pp-vecinos a:hover { border-color: #9ED4B3; background: #eef6f1; }
-.pp-vecinos img, .pp-sinfoto { width: 56px; height: 56px; object-fit: contain; border-radius: 8px; background: #F6F7F9; }
-.pp-v-n { font-size: 14px; font-weight: 700; line-height: 1.35; }
-.pp-v-p { font-size: 16px; font-weight: 800; text-align: right; }
-.pp-v-d { grid-column: 2 / -1; font-size: 12.5px; color: #5d6b65; font-weight: 600; }
 @media (max-width: 560px) {
-  .pp-especs th { width: 50%; }
-  .pp-especs th, .pp-especs td { padding: 8px 6px; font-size: 13.5px; }
-  .pp-vecinos a { grid-template-columns: 48px 1fr; }
-  .pp-vecinos img, .pp-sinfoto { width: 48px; height: 48px; }
   .pp-v-p { grid-column: 2; text-align: left; font-size: 15px; }
 }
 
@@ -187,7 +169,11 @@
 .pp-hd-al { grid-area: al; }
 .pp-hd h1 { margin: 0 0 4px; font-size: 25px; font-weight: 800; letter-spacing: -.7px; line-height: 1.15; }
 .pp-sub { margin: 0; font-size: 13.5px; color: #5d6b65; line-height: 1.5; }
-.pp-nota { margin: 8px 2px 0; font-size: 11.5px; color: #97a39e; line-height: 1.5; }
+/* El aviso de afiliados va al FINAL de la página: tiene que estar y estar
+   legible, pero entre el encabezado y el precio se comía la primera pantalla
+   con algo que nadie vino a leer. */
+.pp-nota { margin: 26px 0 0; padding-top: 14px; border-top: 1px solid #e3e9e6;
+  font-size: 11.5px; color: #97a39e; line-height: 1.55; }
 
 /* ── LA GRAFICA ───────────────────────────────────────────────────────────
    Los ejes son HTML (texto de tamaño fijo, legible a cualquier ancho) y el SVG
@@ -239,13 +225,13 @@
    de encogerse hasta recortar su texto («Compáral»): un botón con el nombre a
    medias no dice a dónde lleva, y aquí lo que distingue a uno de otro ES el
    nombre (Compáralo contra la tienda). */
-.pp-v-acc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-.pp-v-cmp { display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 118px;
-  height: 32px; padding: 0 10px; border-radius: 999px; background: #eef6f1; border: 1px solid #BFE3CC;
+.pp-v-acc { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 9px; }
+.pp-v-cmp { display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 0;
+  min-width: 0; height: 32px; padding: 0 10px; border-radius: 999px; background: #eef6f1; border: 1px solid #BFE3CC;
   color: #006847; font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
 .pp-v-cmp:hover { background: #d9f0e2; color: #006847; }
 .pp-v-cmp img { width: 18px; height: 12px; flex: none; }
-.pp-v-acc .pp-ml { flex: 1 1 118px; height: 32px; padding: 0 10px; font-size: 12.5px; gap: 5px; }
+.pp-v-acc .pp-ml { flex: 1 1 0; min-width: 0; height: 32px; padding: 0 8px; font-size: 12.5px; gap: 5px; }
 .pp-v-acc .pp-ml-ic { width: 22px; height: 15px; }
 /* La flecha sobra en la tarjeta: el botón ya dice la tienda y cada pixel que
    ocupa es uno que le falta al nombre. */
