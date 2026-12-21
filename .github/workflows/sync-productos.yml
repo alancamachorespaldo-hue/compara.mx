@@ -2,6 +2,17 @@ name: Sincronizar productos.json → HTML
 
 on:
   push:
+    # SOLO main, y esto no es cosmetico (21-dic-2026). El paso final de este
+    # workflow hace `git push origin HEAD:main`. Sin este filtro corria tambien
+    # en las ramas de trabajo: cualquier rama que tocara merged-admin.json y se
+    # empujara para abrir un PR intentaba rebasar sobre main y PUBLICAR LA RAMA
+    # ENTERA EN MAIN, sin revision y sin que nadie lo pidiera. Se vio en el PR
+    # #3: solo se salvo porque el rebase choco y el workflow aborta cuando eso
+    # pasa, o sea que lo que lo detuvo fue la suerte, no un candado.
+    # check-site.yml si corre en todas las ramas, y debe seguir haciendolo:
+    # aquel solo valida, no escribe nada.
+    branches:
+      - main
     paths:
       - 'scripts/productos.json'
       - 'scripts/merged-admin.json'
