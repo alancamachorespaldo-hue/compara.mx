@@ -53,6 +53,12 @@ import { CATEGORIAS } from './categorias.js';
 import { leerArray } from './_html-precios.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+/* El índice que lee el panel de comparar del móvil. Va en assets/data y no
+   dentro de /precios/ para que ningún script que recorre páginas se lo
+   encuentre, y FUERA del HTML porque el precio cambia a diario: incrustar la
+   lista entera en cada una de las 79 páginas de cafeteras haría que cada
+   corrida reescribiera 79 copias de lo mismo. Un archivo por sección. */
+const INDICES = join(ROOT, 'assets', 'data', 'precios');
 const AVISOS = join(ROOT, 'assets/data/avisos');
 const HIST = join(ROOT, 'scripts/historico-precios.json');
 const BASE = 'https://comparalo.mx';
@@ -731,6 +737,28 @@ ${JSON.stringify(ld)}
   </div>
 </main>
 
+<!-- BARRA INFERIOR DEL MOVIL, como la de las guías: en pantalla chica la
+     columna de comparables queda al final de todo, así que el acceso baja aquí
+     y abre un panel con TODOS los de la sección (no solo los cinco de al lado)
+     y un buscador por marca o modelo. La barra la enciende el JS: sin él no se
+     pinta, porque sin él no abriría nada. -->
+<div class="pp-dock" data-pp-dock data-sec="${esc(s.sec)}" data-yo="${esc(p.slug)}" data-cmp="${esc(p.listadoId || '')}" data-precio="${hoy}" data-listado="${esc(p.listado)}">
+  <button type="button" class="pp-dock-b" data-pp-open aria-expanded="false" aria-controls="pp-sheet">
+    <img src="/favicon.svg" alt="" width="20" height="13"><span>Compáralo con…</span>
+  </button>
+</div>
+<div class="pp-bd" data-pp-bd></div>
+<section class="pp-sheet" id="pp-sheet" data-pp-sheet aria-label="Otros ${esc(p.plural)} para comparar">
+  <header class="pp-sheet-h">
+    <b>Compáralo con…</b>
+    <button type="button" data-pp-close aria-label="Cerrar">&#10005;</button>
+  </header>
+  <div class="pp-sheet-q">
+    <input type="search" data-pp-q placeholder="Busca por marca o modelo" aria-label="Buscar entre ${esc(p.plural)}" autocomplete="off">
+  </div>
+  <div class="pp-sheet-b" data-pp-list></div>
+</section>
+
 <!-- cmx-footer:start -->
 <!-- cmx-footer:end -->
 
@@ -824,6 +852,26 @@ for (const s of LISTA) {
   /* El puente para que el listado pueda enlazar cada tarjeta a su pagina: el
      listado conoce el id, no el slug. Mismo patron que el blob del minimo. */
   enlacesListado(s, cat, aptos);
+
+  /* El índice de la sección para el panel «Compáralo con…» del móvil: TODOS
+     los productos con página, no solo los cinco de la barra lateral, que es lo
+     que permite buscar por marca o modelo dentro de la categoría. Claves de
+     una letra porque esto se baja al móvil. */
+  const indice = {
+    sec: s.sec,
+    titulo: cat.titulo,
+    listado: cat.url,
+    generado: HASTA,
+    items: aptos.map((o) => ({
+      s: o.slug, n: o.n, p: o.hoy, i: o.i || '', c: o.listadoId || '', e: o.tarjeta || [],
+    })),
+  };
+  if (!DRY) {
+    mkdirSync(INDICES, { recursive: true });
+    const destino = join(INDICES, `${s.sec}.json`);
+    const texto = JSON.stringify(indice);
+    if (!existsSync(destino) || readFileSync(destino, 'utf8') !== texto) writeFileSync(destino, texto);
+  }
 
   /* Lo que ya no cumple se va: una página de precios de algo que no se vende
      es peor que no tenerla. */

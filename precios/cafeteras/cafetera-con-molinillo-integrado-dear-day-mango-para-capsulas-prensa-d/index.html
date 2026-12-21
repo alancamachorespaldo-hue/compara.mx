@@ -234,6 +234,28 @@
   </div>
 </main>
 
+<!-- BARRA INFERIOR DEL MOVIL, como la de las guías: en pantalla chica la
+     columna de comparables queda al final de todo, así que el acceso baja aquí
+     y abre un panel con TODOS los de la sección (no solo los cinco de al lado)
+     y un buscador por marca o modelo. La barra la enciende el JS: sin él no se
+     pinta, porque sin él no abriría nada. -->
+<div class="pp-dock" data-pp-dock data-sec="cafeteras" data-yo="cafetera-con-molinillo-integrado-dear-day-mango-para-capsulas-prensa-d" data-cmp="cafetera-mlm73914997-69" data-precio="4031" data-listado="/electrodomesticos/cafeteras/">
+  <button type="button" class="pp-dock-b" data-pp-open aria-expanded="false" aria-controls="pp-sheet">
+    <img src="/favicon.svg" alt="" width="20" height="13"><span>Compáralo con…</span>
+  </button>
+</div>
+<div class="pp-bd" data-pp-bd></div>
+<section class="pp-sheet" id="pp-sheet" data-pp-sheet aria-label="Otros cafeteras para comparar">
+  <header class="pp-sheet-h">
+    <b>Compáralo con…</b>
+    <button type="button" data-pp-close aria-label="Cerrar">&#10005;</button>
+  </header>
+  <div class="pp-sheet-q">
+    <input type="search" data-pp-q placeholder="Busca por marca o modelo" aria-label="Buscar entre cafeteras" autocomplete="off">
+  </div>
+  <div class="pp-sheet-b" data-pp-list></div>
+</section>
+
 <!-- cmx-footer:start -->
 <div class="cmx-ft2" role="contentinfo" id="cmx-ft"><div class="cmx-ft2-in">
 <div class="cmx-ft2-grid">
