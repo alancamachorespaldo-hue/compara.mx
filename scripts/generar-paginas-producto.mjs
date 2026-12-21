@@ -49,6 +49,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { articuloPlural } from './_articulos.js';
 import { nombresDe } from './_nombres.js';
+import { CATEGORIAS } from './categorias.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const AVISOS = join(ROOT, 'assets/data/avisos');
@@ -69,13 +70,118 @@ const DRY = process.argv.includes('--dry-run') || CHECK;
    de `assets/data/avisos/`, el segmento de URL y cómo se llama en el texto.
    Se amplía agregando una línea: el resto del script no sabe de categorías. */
 const SECCIONES = [
-  { sec: 'proteina', archivo: 'proteina.json',             nombre: 'proteína',  cat: 'proteina',             padre: ['Suplementos', '/suplementos/'] },
-  { sec: 'creatina', archivo: 'suplementos_creatina.json', nombre: 'creatina',  cat: 'creatina',             padre: ['Suplementos', '/suplementos/'] },
-  { sec: 'consolas', archivo: 'videojuegos_consolas.json', nombre: 'consola',   cat: 'videojuegos_consolas', padre: ['Videojuegos', '/videojuegos/'] },
+  { sec: 'proteina',        archivo: 'proteina.json',               cat: 'proteina',             padre: ['Suplementos', '/suplementos/'] },
+  { sec: 'creatina',        archivo: 'suplementos_creatina.json',   cat: 'creatina',             padre: ['Suplementos', '/suplementos/'] },
+  { sec: 'consolas',        archivo: 'videojuegos_consolas.json',   cat: 'videojuegos_consolas', padre: ['Videojuegos', '/videojuegos/'] },
+  /* Ampliacion del 21-dic-2026, por CLICS A TIENDA de 90 dias, que es la unica
+     señal de intencion de compra que tenemos hasta que GA4 registre
+     `product_name`. Se paro en ~400 paginas a proposito y no en las 914 que
+     dan los datos: a esa escala, con la misma plantilla, el riesgo de que
+     Google lo lea como contenido generado en masa deja de ser bajo. */
+  { sec: 'iphone',          archivo: 'celulares-iphone.json',       cat: 'celulares_iphone',     padre: ['Celulares', '/celulares/'], desambigua: ['almacenamiento'] },
+  { sec: 'laptops',         archivo: 'laptops.json',                cat: 'laptops',              padre: ['Laptops', '/laptops/'] },
+  { sec: 'bicis-montana',   archivo: 'bici-montana.json',           cat: 'bicisMontanaDed',      padre: ['Bicis', '/bicis/'] },
+  { sec: 'android',         archivo: 'celulares-android.json',      cat: 'celulares_android',    padre: ['Celulares', '/celulares/'], desambigua: ['almacenamiento', 'ram'] },
+  { sec: 'freidoras',       archivo: 'freidoras.json',              cat: 'freidoras',            padre: ['Electrodomésticos', '/electrodomesticos/'] },
+  { sec: 'omega-3',         archivo: 'suplementos_omega3.json',     cat: 'omega3',               padre: ['Suplementos', '/suplementos/'] },
+  { sec: 'cafeteras',       archivo: 'cafeteras.json',              cat: 'cafeteras',            padre: ['Electrodomésticos', '/electrodomesticos/'] },
+  { sec: 'bicis-electricas', archivo: 'bici-electricas.json',       cat: 'bicisElectricasDed',   padre: ['Bicis', '/bicis/'] },
 ];
 const pedidas = arg('seccion', '').split(',').map((s) => s.trim()).filter(Boolean);
 const LISTA = pedidas.length ? SECCIONES.filter((s) => pedidas.includes(s.sec)) : SECCIONES;
 if (!LISTA.length) { console.error('Ninguna sección conocida. Hay: ' + SECCIONES.map((s) => s.sec).join(', ')); process.exit(1); }
+
+/* LA BASE, SOLO PARA LAS CARACTERISTICAS (21-dic-2026). El precio NO sale de
+   aqui y no debe: el id de la base no siempre es el de la pagina y lo que
+   importa es lo que ve el visitante. Se une por `cat|id` y, si no casa, por
+   `linkML`, que es el mismo puente que usa `_html-precios.js`. Medido el
+   21-dic: casan 262 de 262 en las tres primeras secciones. */
+const BASE_DB = JSON.parse(readFileSync(join(ROOT, 'scripts/merged-admin.json'), 'utf8'));
+const PORLINK = new Map(), PORCATID = new Map();
+for (const c of Object.keys(BASE_DB)) {
+  const arr = Array.isArray(BASE_DB[c]) ? BASE_DB[c] : Object.values(BASE_DB[c] || {});
+  for (const x of arr) {
+    if (!x || typeof x !== 'object') continue;
+    if (x.linkML && !PORLINK.has(x.linkML)) PORLINK.set(x.linkML, x);
+    PORCATID.set(c + '|' + x.id, x);
+  }
+}
+const fichaDe = (cat, id, link) => PORCATID.get(cat + '|' + id) || (link ? PORLINK.get(link) : null) || null;
+
+/* Como se llama cada caracteristica. Las etiquetas de los listados viven como
+   FUNCIONES dentro del HTML de cada pagina, asi que no se pueden leer desde
+   aqui; esto es el diccionario equivalente para las claves que publicamos.
+   Lo que no este cae a una version legible de la propia clave, nunca a la
+   clave cruda. */
+const ETIQUETA = {
+  tipoProteina: 'Tipo de proteína', fuenteProteina: 'Fuente', contenidoGramos: 'Contenido',
+  gramosPorPorcion: 'Por porción', proteinaPorPorcion: 'Proteína por porción',
+  concentracion: 'Concentración', costoPorPorcion: 'Costo por porción', costoPor25g: 'Costo por 25 g',
+  costoPor5g: 'Costo por 5 g', calorias: 'Calorías', carbos: 'Carbohidratos', grasas: 'Grasas',
+  vegana: 'Vegana', glutenFree: 'Sin gluten', sugarFree: 'Sin azúcar', porciones: 'Porciones',
+  sabores: 'Sabores', sabor: 'Sabor', presentacion: 'Presentación', sinLactosa: 'Sin lactosa',
+  tipoCreatina: 'Tipo', grPorPorcion: 'Por porción', pura: 'Pura', creatinaPura: 'Creatina pura',
+  generacion: 'Generación', tipoConsola: 'Tipo', almacenamiento: 'Almacenamiento',
+  lectorDiscos: 'Lector de discos', formatoJuegos: 'Formato de juegos', accesorios: 'Incluye',
+  condicion: 'Condición', chip: 'Chip', pantalla: 'Pantalla', hz: 'Frecuencia', zoom: 'Zoom',
+  serie: 'Serie', ram: 'RAM', cam: 'Cámara', procesador: 'Procesador', resolucion: 'Resolución',
+  gpu: 'Gráficos', so: 'Sistema operativo', peso: 'Peso', ssd: 'SSD', touch: 'Pantalla táctil',
+  color: 'Color', marcaProcesador: 'Marca del procesador', bateria: 'Batería', marca: 'Marca',
+  tipo: 'Tipo', capacidad: 'Capacidad', presion: 'Presión', vaporizador: 'Vaporizador',
+  potencia: 'Potencia', molinillo: 'Molinillo', epaPorPorcion: 'EPA por porción',
+  dhaPorPorcion: 'DHA por porción', capsulas: 'Cápsulas', cuadro: 'Cuadro', velocidades: 'Velocidades',
+  frenos: 'Frenos', rodada: 'Rodada', suspension: 'Suspensión', motor: 'Motor', autonomia: 'Autonomía',
+};
+const humano = (k) => String(k).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
+/* Claves que NO se publican: internas, de control o que ya salen en otro sitio
+   de la pagina (el precio tiene su propio bloque y la foto su cabecera). */
+const OCULTAS = new Set(['precio', 'precioML', 'precioAmz', 'imagen', 'img', 'link', 'linkML', 'linkAmz', 'id', 'mlId', 'activo']);
+/* EL NOMBRE DE UNA VARIANTE LLEVA SU CAPACIDAD (21-dic-2026). En las paginas
+   de familias (iPhone, Android) el catalogo de avisos guarda el nombre del
+   MODELO, no el de la variante: tres iPhone 17 (256 GB, 512 GB y 1 TB) venian
+   los tres como «iPhone 17». Eso daba tres paginas con el MISMO titulo que solo
+   se diferenciaban en las cifras —contenido casi duplicado, justo lo que un
+   buscador lee como generacion en masa— y, por el desempate de slugs, URLs como
+   `iphone-16-pro-apple-iphone-16-pro-256gb`.
+   Son 88 de 393 paginas, el 22%: no es un caso raro. La clave que identifica la
+   variante la declara la seccion (`desambigua`), que es decision de categoria:
+   en iPhone es el almacenamiento y en Android la pareja almacenamiento + RAM,
+   la misma regla que `_familias-alta.js`. */
+function nombreDe(it, ficha, s) {
+  const base = String(it.n || '').trim();
+  if (!s.desambigua || !ficha) return base;
+  const e = ficha.especs || ficha;
+  const partes = [];
+  for (const k of s.desambigua) {
+    const v = e[k];
+    if (v == null || v === '') continue;
+    const txt = String(v).trim();
+    // Si el nombre ya lo dice, no se repite: «iPhone 17 256 GB 256 GB» no.
+    const suelto = txt.replace(/\s+/g, '');
+    if (base.replace(/\s+/g, '').toLowerCase().includes(suelto.toLowerCase())) continue;
+    partes.push(k === 'ram' ? txt + ' RAM' : txt);
+  }
+  return partes.length ? `${base} ${partes.join(' · ')}` : base;
+}
+
+function caracteristicas(ficha, catKey) {
+  if (!ficha) return [];
+  const fuente = (ficha.especs && Object.keys(ficha.especs).length) ? ficha.especs : ficha;
+  const curadas = (CATEGORIAS[catKey] && CATEGORIAS[catKey].catalogMini && CATEGORIAS[catKey].catalogMini.especs) || null;
+  const claves = curadas ? curadas.filter((k) => k in fuente) : Object.keys(fuente);
+  const out = [];
+  for (const k of claves) {
+    if (OCULTAS.has(k) || k.startsWith('_')) continue;
+    let v = fuente[k];
+    if (v == null || v === '' ) continue;
+    if (Array.isArray(v)) { v = v.filter(Boolean).join(', '); if (!v) continue; }
+    if (typeof v === 'boolean') v = v ? 'Sí' : 'No';
+    if (typeof v === 'object') continue;
+    out.push([ETIQUETA[k] || humano(k), String(v)]);
+    if (out.length >= 12) break;   // una tabla mas larga que esto ya no se lee
+  }
+  return out;
+}
 
 if (!existsSync(HIST)) { console.error('No está scripts/historico-precios.json'); process.exit(1); }
 const CANON = JSON.parse(readFileSync(HIST, 'utf8'));
@@ -157,18 +263,124 @@ function curva(dias, r) {
 }
 
 /* ── la página ──────────────────────────────────────────── */
-function pagina(p, s, r, dias, hoy) {
+const COLA = ': precio e historial';
+/* Recorte simple: se come el centro y conserva la ultima palabra, porque lo que
+   distingue a dos variantes suele ir al final («Sabor Chocolate» / «Vainilla»).
+   Se mide sobre el texto YA ESCAPADO: un `&` pasa a `&amp;` y son 4 caracteres
+   mas, asi que recortar antes de escapar dejaba titulos de 75 donde el tope
+   es 70. check-site.js mide el HTML, no la variable. */
+function recortar(nom, cola = COLA) {
+  if (esc(nom + cola).length <= 70) return nom + cola;
+  const pal = nom.split(/\s+/).filter(Boolean);
+  const fin = pal.length > 1 ? ' ' + pal[pal.length - 1] : '';
+  let cab = fin ? pal.slice(0, -1).join(' ') : nom;
+  while (cab.length && esc(cab + '…' + fin + cola).length > 70) cab = cab.slice(0, -1);
+  let t = cab.replace(/[\s,.\-+]+$/, '') + '…' + fin + cola;
+  if (esc(t).length <= 70) return t;
+  let c = nom;
+  while (c.length && esc(c + '…' + cola).length > 70) c = c.slice(0, -1);
+  return c.replace(/[\s,.\-+]+$/, '') + '…' + cola;
+}
+/* TITULOS UNICOS POR CONSTRUCCION (21-dic-2026). Los nombres SI son distintos;
+   el que los igualaba era el recorte. Pasó tres veces conservando la cola y
+   otras cuatro conservando la ultima palabra, porque a veces lo que difiere
+   esta en el centro («… Sabor Chocolate AMZ» / «… Sabor Vainilla AMZ»). Dos
+   paginas con el mismo titulo son, para un buscador, la misma pagina: una se
+   queda fuera y encima parecen plantilla.
+   Asi que el titulo no se decide producto a producto, sino viendo a los demas:
+   a los que chocan se les quita el principio COMUN y se conserva el trozo en
+   que se separan, que es el unico que los identifica. */
+function ponerTitulos(aptos, usados) {
+  for (const p of aptos) p.titulo = recortar(p.n);
+  const grupos = new Map();
+  for (const p of aptos) {
+    const k = p.titulo;
+    if (!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push(p);
+  }
+  for (const [, grupo] of grupos) {
+    const choca = grupo.length > 1 || usados.has(grupo[0].titulo);
+    if (!choca) { usados.add(grupo[0].titulo); continue; }
+    // Lo que comparten todos al principio no distingue a ninguno.
+    let comun = 0;
+    if (grupo.length > 1) {
+      const a = grupo[0].n;
+      comun = a.length;
+      for (const o of grupo.slice(1)) {
+        let i = 0;
+        while (i < comun && i < o.n.length && a[i] === o.n[i]) i++;
+        comun = i;
+      }
+      comun = a.lastIndexOf(' ', comun) + 1;   // no cortar una palabra por la mitad
+    }
+    for (const p of grupo) {
+      const dist = p.n.slice(comun).trim().replace(/^[\s,.\-+·]+/, '');
+      /* SIEMPRE cabeza + lo que distingue. Quedarse solo con lo que distingue
+         daba titulos unicos pero inservibles —«Chocolate AMZ: precio e
+         historial», sin el nombre del producto—, que es peor que el duplicado:
+         nadie busca eso y el titulo es lo primero que lee un buscador. */
+      let t;
+      if (!dist) { t = recortar(p.n); }
+      else {
+        let corte = 34;
+        do {
+          const cabeza = p.n.slice(0, corte).trim().replace(/[\s,.\-+·]+$/, '');
+          t = recortar(`${cabeza}… ${dist}`);
+          corte -= 4;
+        } while (usados.has(t) && corte > 10);
+      }
+      p.titulo = t;
+      usados.add(t);
+    }
+  }
+}
+
+/* EL PUENTE AL LISTADO (21-dic-2026). Las 109 primeras paginas nacieron
+   HUERFANAS: ninguna pagina del sitio enlazaba a /precios/, asi que solo se
+   llegaba por el sitemap. Eso no es solo trafico perdido; una pagina que solo
+   existe en el sitemap es un patron que Google asocia con generacion en masa,
+   justo lo que estas paginas NO son.
+   El listado conoce el `id` de cada producto, no el slug, asi que aqui se le
+   deja el mapa. Mismo patron que el blob del minimo de 30 dias, anclado al
+   bloque de pausas, y se LEE DIFERIDO en cmx-list.js: ese fue el fallo que
+   dejo la fase 2 rota en vivo (el blob se escribe DESPUES del <script> del
+   listado en varias paginas, asi que leerlo al cargar lo encuentra vacio). */
+function enlacesListado(s, cat, aptos) {
+  const archivo = (CATEGORIAS[s.cat] && CATEGORIAS[s.cat].file) || null;
+  if (!archivo) { avisos.push(`${s.sec}: la categoría no declara página en categorias.js`); return; }
+  const ruta = join(ROOT, archivo);
+  if (!existsSync(ruta)) { avisos.push(`${s.sec}: no existe ${archivo}`); return; }
+  const blob = {};
+  for (const p of aptos) blob[p.id] = p.slug;
+  const tag = `<script type="application/json" id="cl-ppag" data-sec="${s.sec}">${JSON.stringify(blob)}</script>`;
+  const antes = readFileSync(ruta, 'utf8');
+  let nuevo = antes;
+  if (/<script type="application\/json" id="cl-ppag"[\s\S]*?<\/script>/.test(nuevo)) {
+    nuevo = nuevo.replace(/<script type="application\/json" id="cl-ppag"[\s\S]*?<\/script>/, tag);
+  } else if (/<script type="application\/json" id="cl-min30"[\s\S]*?<\/script>/.test(nuevo)) {
+    nuevo = nuevo.replace(/(<script type="application\/json" id="cl-min30"[\s\S]*?<\/script>)/, `$1\n${tag}`);
+  } else if (/<script type="application\/json" id="pausas">[\s\S]*?<\/script>/.test(nuevo)) {
+    nuevo = nuevo.replace(/(<script type="application\/json" id="pausas">[\s\S]*?<\/script>)/, `$1\n${tag}`);
+  } else {
+    avisos.push(`${s.sec}: ${archivo} no tiene dónde anclar el mapa de enlaces (ni min30 ni pausas)`);
+    return;
+  }
+  if (nuevo !== antes && !DRY) writeFileSync(ruta, nuevo);
+  if (nuevo !== antes) listados++;
+}
+
+function pagina(p, s, r, dias, hoy, vecinos) {
   const url = `${BASE}/precios/${s.sec}/${p.slug}/`;
   const nom = p.n;
   /* El título lleva el nombre y la palabra que describe la página. Se recorta
      por el nombre, nunca por «precio e historial», que es por lo que posiciona.
      check-site.js falla por encima de 70. */
-  const cola = ': precio e historial';
-  let titulo = nom + cola;
-  if (titulo.length > 70) titulo = nom.slice(0, 70 - cola.length - 1).replace(/[\s,.-]+$/, '') + '…' + cola;
+  const titulo = p.titulo || recortar(nom);
   const enMin = hoy <= r.min.v;
   const dif = hoy - r.min.v;
-  const desc = `Precio de hoy de ${nom}: ${money(hoy)}. En los últimos ${r.n} días su mínimo fue ${money(r.min.v)} y su máximo ${money(r.max.v)}. Te avisamos por correo si baja.`.slice(0, 160);
+  let desc = `Precio de hoy de ${nom}: ${money(hoy)}. En los últimos ${r.n} días su mínimo fue ${money(r.min.v)} y su máximo ${money(r.max.v)}. Te avisamos por correo si baja.`;
+  // Mismo motivo que el titulo: el limite es del HTML, no de la cadena.
+  while (desc.length && esc(desc).length > 160) desc = desc.slice(0, -1);
   const img = p.i || `${BASE}/fotos/og/suplementos-og.jpg`;
 
   const ld = {
@@ -180,6 +392,11 @@ function pagina(p, s, r, dias, hoy) {
         '@type': 'Offer', url: url, priceCurrency: 'MXN', price: String(hoy),
         availability: 'https://schema.org/InStock', seller: { '@type': 'Organization', name: 'Mercado Libre México' },
       },
+      /* Las mismas caracteristicas que se ven en la tabla, para que un buscador
+         no tenga que leerlas de la maqueta. Si la tabla esta vacia esto no va. */
+      additionalProperty: p.especs.length
+        ? p.especs.map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: v }))
+        : undefined,
     }, {
       '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Inicio', item: BASE + '/' },
@@ -274,6 +491,32 @@ ${JSON.stringify(ld)}
       </table>
     </section>
 
+    ${p.especs.length ? `<section class="pp-especs">
+      <h2>Características</h2>
+      <table>
+        <tbody>
+        ${p.especs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('\n        ')}
+        </tbody>
+      </table>
+      <p class="pp-fuente">Características de la ficha de catálogo de Mercado Libre. Las que calculamos nosotros —costo por porción, por gramo o por unidad— salen de dividir el precio de hoy entre lo que trae el envase.</p>
+    </section>` : ''}
+
+    ${vecinos && vecinos.length ? `<section class="pp-comparar">
+      <h2>Compáralo con ${vecinos.length === 1 ? 'otra opción' : `otras ${vecinos.length} opciones`}</h2>
+      <p class="pp-comparar-int">${esc(nom)} cuesta ${money(hoy)} hoy. Esto es lo que cuesta lo más parecido en precio, con su propio historial:</p>
+      <ul class="pp-vecinos">
+        ${vecinos.map((o) => `<li>
+          <a href="${o.url}">
+            ${o.i ? `<img src="${esc(o.i)}" alt="" width="56" height="56" loading="lazy">` : '<span class="pp-sinfoto" aria-hidden="true"></span>'}
+            <span class="pp-v-n">${esc(o.n)}</span>
+            <span class="pp-v-p">${money(o.hoy)}</span>
+            <span class="pp-v-d">${o.dif === 0 ? 'cuesta lo mismo' : (o.dif < 0 ? `${money(-o.dif)} más barato` : `${money(o.dif)} más caro`)}</span>
+          </a>
+        </li>`).join('\n        ')}
+      </ul>
+      <p class="pp-fuente"><a href="${p.listado}">Compara ${p.todas} ${esc(p.plural)} lado a lado →</a></p>
+    </section>` : ''}
+
     <p class="pp-volver"><a href="${p.listado}">← Ver ${p.todas} ${esc(p.plural)} con su precio de hoy</a></p>
   </article>
 </main>
@@ -290,7 +533,10 @@ ${JSON.stringify(ld)}
 }
 
 /* ── corrida ────────────────────────────────────────────── */
-let escritas = 0, borradas = 0, fuera = 0, total = 0;
+let escritas = 0, borradas = 0, fuera = 0, total = 0, listados = 0;
+const avisos = [];
+const repetidos = [];
+const TITULOS = new Set();   // los titulos ya usados, para que no se repitan entre secciones
 const urls = [];
 const resumenSec = [];
 
@@ -303,6 +549,7 @@ for (const s of LISTA) {
   let esc_ = 0, fue = 0;
 
   const usados = new Map();
+  const aptos = [];
   for (const id of Object.keys(cat.items || {})) {
     total++;
     const it = cat.items[id];
@@ -313,9 +560,16 @@ for (const s of LISTA) {
     /* El doble filtro: datos suficientes y algo que contar. */
     if (!r || r.n < MIN_DIAS || r.min.v === r.max.v) { fue++; continue; }
 
-    let slug = slugificar(it.n);
+    const ficha = fichaDe(s.cat, id, it.l);
+    const nombre = nombreDe(it, ficha, s);
+    let slug = slugificar(nombre);
     if (!slug) slug = 'producto-' + id;
-    if (usados.has(slug)) slug = slug + '-' + slugificar(id);   // dos nombres iguales: desempata el id
+    /* Si DESPUES de nombrar la variante dos siguen llamandose igual, es que no
+       tenemos con que distinguirlos: dos fichas del mismo producto. Entonces se
+       publica UNA (la primera, que es la mas barata por el orden del catalogo) y
+       la otra se reporta. Antes se desempataba pegandole el id al slug, lo que
+       publicaba dos paginas identicas con una URL fea cada una. */
+    if (usados.has(slug)) { repetidos.push(`${s.sec}: «${nombre}» ya tiene página (${usados.get(slug)}), se omite ${id}`); fue++; continue; }
     usados.set(slug, id);
 
     /* «todos los creatina» estaba mal dos veces: adivinar el genero por la
@@ -323,18 +577,36 @@ for (const s of LISTA) {
        concuerda con un articulo plural. Sale del registro compartido. */
     const [, plural] = nombresDe(s.cat, cat.titulo);
     const art = articuloPlural(s.cat, plural);
-    const p = { ...it, id, slug, favKey: cat.cat, catTitulo: cat.titulo, listado: cat.url,
-      plural, todas: art === 'las' ? 'todas las' : 'todos los' };
-    const html = pagina(p, s, r, dias, hoy);
-    const destino = join(dir, slug, 'index.html');
+    aptos.push({ ...it, n: nombre, id, slug, favKey: cat.cat, catTitulo: cat.titulo, listado: cat.url,
+      plural, todas: art === 'las' ? 'todas las' : 'todos los', hoy, r, dias,
+      especs: caracteristicas(ficha, s.cat) });
     vistos.add(slug);
     urls.push(`${BASE}/precios/${s.sec}/${slug}/`);
+  }
+
+  /* SEGUNDA PASADA. Los comparables solo se pueden elegir cuando ya se sabe
+     quien mas tiene pagina, asi que las paginas se escriben despues de saberlo.
+     Cinco por pagina, los mas cercanos en precio de su misma seccion: es la
+     comparacion que de verdad se hace (lo que cuesta parecido) y ademas cruza
+     estas paginas entre si, que es lo que las saca de ser huerfanas. */
+  ponerTitulos(aptos, TITULOS);
+  for (const p of aptos) {
+    const vecinos = aptos
+      .filter((o) => o.slug !== p.slug)
+      .sort((a, b) => Math.abs(a.hoy - p.hoy) - Math.abs(b.hoy - p.hoy))
+      .slice(0, 5)
+      .map((o) => ({ ...o, url: `/precios/${s.sec}/${o.slug}/`, dif: o.hoy - p.hoy }));
+    const html = pagina(p, s, p.r, p.dias, p.hoy, vecinos);
+    const destino = join(dir, p.slug, 'index.html');
     const antes = existsSync(destino) ? readFileSync(destino, 'utf8') : null;
     if (antes !== html) {
       esc_++;
-      if (!DRY) { mkdirSync(join(dir, slug), { recursive: true }); writeFileSync(destino, html); }
+      if (!DRY) { mkdirSync(join(dir, p.slug), { recursive: true }); writeFileSync(destino, html); }
     }
   }
+  /* El puente para que el listado pueda enlazar cada tarjeta a su pagina: el
+     listado conoce el id, no el slug. Mismo patron que el blob del minimo. */
+  enlacesListado(s, cat, aptos);
 
   /* Lo que ya no cumple se va: una página de precios de algo que no se vende
      es peor que no tenerla. */
@@ -358,5 +630,9 @@ for (const s of LISTA) {
 console.log(`Páginas de producto (ventana comparable ${DESDE} → ${HASTA}, ${VENTANA.length} días):`);
 for (const r of resumenSec) console.log(`  ${r.sec.padEnd(10)} ${String(r.paginas).padStart(4)} páginas de ${String(r.items).padStart(4)} productos · ${r.fuera} sin datos suficientes`);
 console.log(`  ${urls.length} páginas en total${CHECK ? '' : (escritas ? `, ${escritas} escritas` : ', ninguna por escribir')}${borradas ? `, ${borradas} retiradas` : ''}`);
+if (listados) console.log(`  ${listados} listado${listados === 1 ? '' : 's'} con el mapa de enlaces al día`);
+if (repetidos.length) console.log(`  ${repetidos.length} ficha${repetidos.length === 1 ? '' : 's'} repetida${repetidos.length === 1 ? '' : 's'} sin dato que las distinga (una página por producto, no por ficha)`);
+for (const r of repetidos) console.log(`    · ${r}`);
+for (const a of avisos) console.log(`  ⚠ ${a}`);
 console.log('  el sitemap lo regenera generar-sitemap.js, que recoge estas páginas solo.');
 if (CHECK && (escritas || borradas)) process.exit(1);

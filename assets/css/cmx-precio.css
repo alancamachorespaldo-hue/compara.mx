@@ -64,3 +64,40 @@
   .pp-cta { flex-direction: column; }
   .pp-ml, .pp-aviso { text-align: center; }
 }
+
+/* ── Características (21-dic-2026) ─────────────────────────────────────────
+   Salen de la ficha de catálogo de ML, unidas por `cat|id`. Tabla de dos
+   columnas: es una lista de hechos, no prosa, y así la lee igual una persona
+   que un buscador (van también como additionalProperty en el JSON-LD). */
+.pp-especs { margin: 28px 0 0; }
+.pp-especs h2 { margin: 0 0 12px; font-size: 19px; font-weight: 800; }
+.pp-especs table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.pp-especs th, .pp-especs td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #e3e9e6; vertical-align: top; }
+.pp-especs th { width: 44%; font-weight: 600; color: #5d6b65; }
+.pp-especs td { font-weight: 700; }
+.pp-especs tr:last-child th, .pp-especs tr:last-child td { border-bottom: 0; }
+.pp-fuente { margin: 10px 0 0; font-size: 12.5px; color: #5d6b65; line-height: 1.5; }
+
+/* ── Compáralo con… ───────────────────────────────────────────────────────
+   Cinco de la misma sección, los más cercanos en precio. Es la comparación
+   que de verdad se hace, y además cruza estas páginas entre sí: nacieron
+   huérfanas, sin un solo enlace del sitio apuntándolas. */
+.pp-comparar { margin: 28px 0 0; }
+.pp-comparar h2 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+.pp-comparar-int { margin: 0 0 14px; font-size: 14.5px; color: #5d6b65; line-height: 1.6; }
+.pp-vecinos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pp-vecinos a { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 12px;
+  padding: 10px; border: 1px solid #e3e9e6; border-radius: 12px; text-decoration: none;
+  color: inherit; background: #fff; transition: border-color .15s, background .15s; }
+.pp-vecinos a:hover { border-color: #9ED4B3; background: #eef6f1; }
+.pp-vecinos img, .pp-sinfoto { width: 56px; height: 56px; object-fit: contain; border-radius: 8px; background: #F6F7F9; }
+.pp-v-n { font-size: 14px; font-weight: 700; line-height: 1.35; }
+.pp-v-p { font-size: 16px; font-weight: 800; text-align: right; }
+.pp-v-d { grid-column: 2 / -1; font-size: 12.5px; color: #5d6b65; font-weight: 600; }
+@media (max-width: 560px) {
+  .pp-especs th { width: 50%; }
+  .pp-especs th, .pp-especs td { padding: 8px 6px; font-size: 13.5px; }
+  .pp-vecinos a { grid-template-columns: 48px 1fr; }
+  .pp-vecinos img, .pp-sinfoto { width: 48px; height: 48px; }
+  .pp-v-p { grid-column: 2; text-align: left; font-size: 15px; }
+}
