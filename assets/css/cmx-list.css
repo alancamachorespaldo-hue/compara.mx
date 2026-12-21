@@ -730,3 +730,44 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-nutri-eco li { margin: 1px 0; }
 .cl-nutri-x { margin: 7px 0 0; font-size: 12px; color: var(--cl-text2); line-height: 1.45; }
 .cl-nutri-note { margin: 8px 0 0; font-size: 11px; color: var(--cl-text2); line-height: 1.4; font-style: italic; }
+
+/* ===========================================================================
+   EL MÍNIMO DE 30 DÍAS (fase 2, dic-2026)
+   Dos piezas que enseñan el histórico SIN pedir un clic ni bajar nada: la línea
+   de la tarjeta (la pinta cmx-list.js desde el bloque #cl-min30) y la tabla
+   estática de debajo del listado (la escribe sync-min30.mjs, y es la única
+   parte del listado que un buscador o una IA ven sin ejecutar JS).
+   =========================================================================== */
+
+/* La línea de la tarjeta. Pequeña y en gris: acompaña al precio, no compite
+   con él. Cuando hoy ES el mínimo, pasa al verde de la casa, porque eso ya no
+   es contexto sino una recomendación de comprar hoy. */
+.cl-min30 { margin: 3px 0 0; font-size: 12px; line-height: 1.4; color: var(--cl-text2); }
+.cl-min30 b { font-weight: 800; color: var(--cl-text); }
+.cl-min30 span { white-space: nowrap; }
+.cl-min30.is-low { color: var(--ac, #006847); font-weight: 700; }
+
+/* La tabla. Ancho completo bajo el listado, con scroll propio en móvil para no
+   empujar la página a lo ancho. */
+.cl-t30 { margin: 28px 0 0; padding: 20px; background: #fff; border: 1px solid var(--cl-bd, #e3e7ea); border-radius: 14px; }
+.cl-t30 h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; letter-spacing: -.4px; }
+.cl-t30-sub { margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: var(--cl-text2); }
+.cl-t30 table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cl-t30 caption { caption-side: bottom; margin-top: 10px; font-size: 11.5px; color: var(--cl-text2); text-align: left; }
+.cl-t30 th, .cl-t30 td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--cl-bd, #e3e7ea); vertical-align: top; }
+.cl-t30 thead th { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; color: var(--cl-text2); border-bottom-width: 2px; }
+.cl-t30 tbody th { font-weight: 600; line-height: 1.4; }
+.cl-t30 tbody th a { color: inherit; text-decoration: none; }
+.cl-t30 tbody th a:hover, .cl-t30 tbody th a:focus-visible { text-decoration: underline; }
+.cl-t30 tbody td { font-weight: 800; white-space: nowrap; }
+.cl-t30-d { display: block; font-size: 11.5px; font-weight: 500; color: var(--cl-text2); }
+.cl-t30-na { font-weight: 500; font-size: 12.5px; color: var(--cl-text2); white-space: normal; }
+
+@media (max-width: 760px) {
+  .cl-t30 { padding: 16px 14px; }
+  .cl-t30 h2 { font-size: 17px; }
+  /* El scroll va en el envoltorio de la tabla, no en la sección, para que el
+     título y la nota sigan leyéndose sin desplazar nada. */
+  .cl-t30 table { display: block; overflow-x: auto; white-space: nowrap; }
+  .cl-t30 tbody th { white-space: normal; min-width: 180px; }
+}

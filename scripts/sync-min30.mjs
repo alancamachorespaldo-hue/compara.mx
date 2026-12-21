@@ -1,0 +1,275 @@
+#!/usr/bin/env node
+/**
+ * comparalo.mx · El mínimo de 30 días, en la tarjeta y en HTML para los robots
+ * ---------------------------------------------------------------------------
+ * Hasta ahora el histórico solo existía detrás de un clic: la tarjeta enseñaba
+ * el precio de hoy y nada más, y el mínimo del mes aparecía al abrir la ventana.
+ * Eso deja fuera a dos públicos a la vez: a quien no hace clic (la mayoría —
+ * `historico_abrir` llevaba 2 eventos en 28 días) y a los buscadores y
+ * asistentes de IA, que no ejecutan el JS que pinta las tarjetas ni el `fetch`
+ * que baja el histórico.
+ *
+ * Este script escribe DOS cosas en cada página de listado:
+ *
+ *   1. `<script type="application/json" id="cl-min30">{id:[min,fecha,n]}</script>`
+ *      — lo lee `cmx-list.js` para poner «Mínimo 30 d $X» bajo el precio de cada
+ *      tarjeta, sin pedir nada a la red.
+ *   2. Una TABLA ESTÁTICA con los 10 más baratos de la categoría, entre los
+ *      marcadores `<!-- tabla30:start -->` y `<!-- tabla30:end -->`, con el
+ *      precio de hoy y el mínimo de 30 días de cada uno. Es HTML de verdad, así
+ *      que la ve cualquiera que no ejecute JS.
+ *
+ * LA VENTANA ES SOLO LA COMPARABLE, Y ESTA ES LA DECISIÓN DE FONDO. El mínimo
+ * sale de `historico-precios.json` contando **únicamente los días de fuente
+ * `link`**, la misma regla que ya aplica `sync-historico-texto.mjs`. Hasta el
+ * 22-nov-2026 el precio del día era la oferta más barata del CATÁLOGO (API) y
+ * desde el 25-nov es el de la PUBLICACIÓN de nuestro enlace: no miden lo mismo,
+ * y el de catálogo es sistemáticamente más bajo.
+ *
+ * Qué pasaba al ignorarlo, medido el 21-dic-2026 sobre las 1,910 series
+ * publicables: **el 34% tenía su mínimo en la era de la API y el 25% lo tenía
+ * clavado en el primer día de la ventana**. Un mínimo que cae el día uno en una
+ * de cada cuatro series no es casualidad, es la costura. En cafeteras eso
+ * anunciaba «mínimo $217» junto a un precio de hoy de $409: una rebaja del 47%
+ * que nunca existió. Publicar eso en la tarjeta de 25 páginas sería contar una
+ * bajada inventada.
+ *
+ * El precio corriente del día (`actual`) sí sale del JSON publicado: ese es el
+ * de hoy y no depende de la ventana.
+ *
+ * Esto hace que la cifra de la tarjeta pueda no ser la misma que la del mínimo
+ * que marca la VENTANA del histórico, que dibuja los 30 días enteros. Es a
+ * propósito y es el lado correcto del problema: la ventana enseña la serie con
+ * sus huecos y su costura a la vista, y la tarjeta afirma una cifra sin
+ * contexto, así que la tarjeta tiene que ser la prudente. En cuanto la costura
+ * salga de los 30 días (a partir del 25-dic-2026) las dos coincidirán solas,
+ * sin tocar nada.
+ *
+ * EL UMBRAL ES EL MISMO DE SIEMPRE: 7 registros, los de la ventana comparable.
+ * Por debajo de eso las reglas del histórico dicen que no hay gráfica, así que
+ * tampoco hay cifra aquí: la tarjeta no enseña el mínimo. **No se interpola y
+ * no se rellena**: un hueco es un hueco.
+ *
+ * POR QUÉ UN BLOQUE EN LÍNEA Y NO UN `fetch`. El histórico publicado pesa 1.3 MB
+ * entre las 24 categorías (68 KB solo cafeteras) y el sitio lo baja a propósito
+ * SOLO cuando alguien abre la primera ventana. Pedirlo en cada carga para poner
+ * una cifra en la tarjeta cambiaría esa decisión por la puerta de atrás. El
+ * bloque de una categoría son ~1-2 KB y viaja con el HTML que ya se descarga.
+ *
+ *   node scripts/sync-min30.mjs [--check] [--dry-run]
+ *
+ * Corre en `precios-por-link.yml`, después de `generar-historico.js` (de donde
+ * lee) y después de `sync-pausas.js` (para no anunciar un producto escondido).
+ */
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { CATEGORIAS } from './categorias.js';
+import { leerArray } from './_html-precios.js';
+import { nombresDe } from './_nombres.js';
+import { articuloPlural } from './_articulos.js';
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
+const RAIZ = path.join(DIR, '..');
+const HIST = path.join(RAIZ, 'assets', 'data', 'historico');
+
+const soloMirar = process.argv.includes('--check') || process.argv.includes('--dry-run');
+
+/* ── la ventana comparable ─────────────────────────────────────────────────
+   Solo los días medidos con la misma regla (fuente `link`), y como mucho los
+   últimos 30. Ver la cabecera: mezclar los días de la API con los del enlace
+   fabrica rebajas que nunca ocurrieron. */
+const CANON = JSON.parse(fs.readFileSync(path.join(DIR, 'historico-precios.json'), 'utf8'));
+const VENTANA = (CANON.fechas || []).filter((f) => CANON.fuentes[f] === 'link').sort().slice(-30);
+if (!VENTANA.length) {
+  console.log('No hay ni un día medido por enlace: no hay ventana comparable y no se escribe nada.');
+  process.exit(0);
+}
+const DESDE_V = VENTANA[0];
+const HASTA_V = VENTANA[VENTANA.length - 1];
+
+/** El mínimo de una serie dentro de la ventana comparable: {min, fecha, n}. */
+function minComparable(serie) {
+  if (!serie) return null;
+  const cambios = (serie.p || []).slice().sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  const tramos = serie.r || [];
+  if (!cambios.length || !tramos.length) return null;
+  let min = null, fecha = '', n = 0;
+  for (const f of VENTANA) {
+    // Un día fuera de todo tramo es un hueco real (pausado, sin stock): no cuenta.
+    if (!tramos.some(([a, b]) => f >= a && f <= b)) continue;
+    let precio = null;
+    for (const [cf, cp] of cambios) { if (cf <= f) precio = cp; else break; }
+    if (precio == null) continue;
+    n++;
+    if (min == null || precio < min) { min = precio; fecha = f; }
+  }
+  return min == null ? null : { min, fecha, n };
+}
+
+/** Registros mínimos para enseñar una cifra. El mismo de `graficable()`. */
+const MIN_REGISTROS = 7;
+/** Filas de la tabla estática. Diez es lo que pidió el plan. */
+const FILAS = 10;
+
+const A = '<!-- tabla30:start -->';
+const Z = '<!-- tabla30:end -->';
+
+const esc = (s) => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const pesos = (n) => '$' + Math.round(n).toLocaleString('es-MX');
+
+/** 2026-11-17 → «17 de noviembre». Sin Date: la cadena ya viene en hora local. */
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function fechaLarga(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  return m ? `${Number(m[3])} de ${MESES[Number(m[2]) - 1]}` : '';
+}
+
+/** Un campo del objeto de configuración de CmxList, tal como está escrito en el HTML. */
+function campo(html, nombre) {
+  const m = new RegExp('\\n\\s*' + nombre + ":\\s*'([^']+)'").exec(html);
+  return m ? m[1] : '';
+}
+
+/**
+ * La tabla que ven los robots. Sin clases de filtro ni botones: es el contenido,
+ * no la interfaz. El `caption` dice la ventana y la fecha, porque una tabla de
+ * precios sin fecha no vale nada.
+ */
+function tabla(filas, articulo, plural, desde, hasta, dias) {
+  // «30 días» solo si de verdad son 30. Ver la cabecera: hoy la ventana
+  // comparable es más corta porque la costura del 25-nov aún cae dentro.
+  const rotulo = dias >= 30 ? 'mínimo de 30 días' : `mínimo desde el ${fechaLarga(desde)}`;
+  const cuerpo = filas.map((f) => {
+    const min = f.min == null ? '<td class="cl-t30-na">Sin histórico suficiente</td>'
+      : `<td><b>${pesos(f.min)}</b>${f.minFecha ? ` <span class="cl-t30-d">el ${esc(fechaLarga(f.minFecha))}</span>` : ''}</td>`;
+    const n = f.nombre + (f.link ? '' : '');
+    return `        <tr><th scope="row">${f.link
+      ? `<a href="${esc(f.link)}" target="_blank" rel="sponsored nofollow noopener">${esc(n)}</a>`
+      : esc(n)}</th><td>${pesos(f.hoy)}</td>${min}</tr>`;
+  }).join('\n');
+  return `${A}
+    <section class="cl-t30" aria-labelledby="cl-t30-h">
+      <h2 id="cl-t30-h">Precios de hoy y ${rotulo}</h2>
+      <p class="cl-t30-sub">${articulo === 'las' ? 'Las' : 'Los'} ${filas.length} ${esc(plural)} más barat${articulo === 'las' ? 'as' : 'os'} que seguimos, con lo que cuestan hoy y lo más barato que ${articulo} hemos visto desde el ${esc(fechaLarga(desde))}. Registro propio de comparalo.mx: ${dias} día${dias === 1 ? '' : 's'} medidos con la misma regla, hasta el ${esc(fechaLarga(hasta))}. Los días sin registro no se rellenan.</p>
+      <table>
+        <caption>Precios en Mercado Libre, en pesos mexicanos. Actualizado el ${esc(fechaLarga(hasta))}.</caption>
+        <thead><tr><th scope="col">Producto</th><th scope="col">Precio de hoy</th><th scope="col">${dias >= 30 ? 'Mínimo de 30 días' : 'Mínimo del periodo'}</th></tr></thead>
+        <tbody>
+${cuerpo}
+        </tbody>
+      </table>
+    </section>
+    ${Z}`;
+}
+
+const hechas = [];
+const saltadas = [];
+const porEscribir = [];
+
+for (const [clave, cat] of Object.entries(CATEGORIAS)) {
+  const file = cat.file;
+  if (!file || !fs.existsSync(path.join(RAIZ, file))) { saltadas.push(`${clave} (sin página)`); continue; }
+  const abs = path.join(RAIZ, file);
+  const html = fs.readFileSync(abs, 'utf8');
+  if (!html.includes('CmxList')) { saltadas.push(`${clave} (sin cmx-list)`); continue; }
+
+  // La clave del histórico es una TERCERA forma, distinta de la de categorias.js
+  // y del favKey. Sale de la propia página para no llevar aquí una tabla de
+  // equivalencias que se desincronice en silencio.
+  const hk = campo(html, 'historico');
+  if (!hk) { saltadas.push(`${clave} (la página no declara histórico)`); continue; }
+  const fh = path.join(HIST, hk + '.json');
+  if (!fs.existsSync(fh)) { saltadas.push(`${clave} (sin ${hk}.json)`); continue; }
+
+  let hist;
+  try { hist = JSON.parse(fs.readFileSync(fh, 'utf8')); }
+  catch (e) { saltadas.push(`${clave} (${hk}.json ilegible: ${e.message})`); continue; }
+  const series = hist.productos || {};
+
+  const r = leerArray(abs, cat.varName || 'productos');
+  if (!r || !r.ok) { saltadas.push(`${clave} (${(r && r.motivo) || 'sin array'})`); continue; }
+
+  // El array ya viene depurado por sync-pausas.js, así que lo que está aquí es
+  // lo que el visitante ve. Un producto sin precio no entra: no hay nada que
+  // comparar contra su mínimo.
+  const blob = {};
+  const filas = [];
+  for (const p of r.datos) {
+    // El precio de HOY sale del array de la página: es el que ve el visitante.
+    const hoy = p.precio ?? p.precioML ?? null;
+    // El mínimo, de la ventana comparable del histórico canónico. La clave allí
+    // es "<categoria>|<id de la base>", y el id de la página no siempre es el de
+    // la base, así que se prueba con el de la página y, si no, con el publicado.
+    const m = minComparable(CANON.series[clave + '|' + p.id]) ||
+      (series[p.id] ? minComparable(CANON.series[clave + '|' + (series[p.id].dbId || p.id)]) : null);
+    const vale = m && m.n >= MIN_REGISTROS;
+    if (vale) blob[p.id] = [m.min, m.fecha, m.n];
+    if (typeof hoy === 'number' && hoy > 0) {
+      filas.push({
+        nombre: p.nombre || p.name || p.modelo || String(p.id),
+        hoy,
+        min: vale ? m.min : null,
+        minFecha: vale ? m.fecha : '',
+        link: p.linkML || '',
+      });
+    }
+  }
+
+  if (!Object.keys(blob).length && !filas.length) { saltadas.push(`${clave} (nada que escribir)`); continue; }
+
+  // Los más baratos primero: es el orden que contesta «¿cuánto cuesta X?», que
+  // es la búsqueda por la que esta tabla existe.
+  filas.sort((a, b) => a.hoy - b.hoy);
+  const diez = filas.slice(0, FILAS);
+
+  let nuevo = html;
+
+  // 1. El bloque de datos, junto al de pausas, antes del script del array.
+  const tag = `<script type="application/json" id="cl-min30" data-dias="${VENTANA.length}" data-desde="${DESDE_V}">${JSON.stringify(blob)}</script>`;
+  if (/<script type="application\/json" id="cl-min30"[\s\S]*?<\/script>/.test(nuevo)) {
+    nuevo = nuevo.replace(/<script type="application\/json" id="cl-min30"[\s\S]*?<\/script>/, tag);
+  } else if (/<script type="application\/json" id="pausas">[\s\S]*?<\/script>/.test(nuevo)) {
+    nuevo = nuevo.replace(/(<script type="application\/json" id="pausas">[\s\S]*?<\/script>)/, `$1\n${tag}`);
+  } else {
+    saltadas.push(`${clave} (sin bloque de pausas donde anclar)`);
+    continue;
+  }
+
+  // 2. La tabla, en la zona de debajo del listado.
+  // El género lo decide `_articulos.js` y el nombre `_nombres.js`: son las mismas
+  // piezas que usan las ofertas y las respuestas, y existen porque deducir el
+  // género por la terminación falla en cuatro de 29 («los laptops»).
+  const [, plural] = nombresDe(clave, cat.titulo);
+  const art = articuloPlural(clave, plural);
+  const bloque = diez.length ? tabla(diez, art, plural, DESDE_V, HASTA_V, VENTANA.length) : '';
+  if (bloque) {
+    const re = new RegExp(A.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\s\\S]*?' + Z.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (re.test(nuevo)) {
+      nuevo = nuevo.replace(re, bloque);
+    } else if (/<div class="cl-below-main">/.test(nuevo)) {
+      nuevo = nuevo.replace('<div class="cl-below-main">', `<div class="cl-below-main">\n    ${bloque}`);
+    } else {
+      saltadas.push(`${clave} (sin cl-below-main donde poner la tabla)`);
+    }
+  }
+
+  if (nuevo === html) continue;
+  porEscribir.push(clave);
+  if (!soloMirar) fs.writeFileSync(abs, nuevo);
+  hechas.push(`${clave}: ${Object.keys(blob).length} con mínimo, tabla de ${diez.length}`);
+}
+
+const cab = `Mínimo de 30 días en la tarjeta y en HTML`;
+if (soloMirar) {
+  console.log(`${cab}: ${porEscribir.length} página(s) por escribir`);
+} else {
+  console.log(`${cab}: ${hechas.length} página(s) escritas`);
+}
+for (const h of hechas) console.log('  ' + h);
+if (saltadas.length) {
+  console.log(`  (${saltadas.length} fuera: ${saltadas.slice(0, 6).join('; ')}${saltadas.length > 6 ? '; …' : ''})`);
+}
