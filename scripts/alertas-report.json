@@ -1,15 +1,45 @@
 {
-  "generado": "2026-12-21T18:49:12.270Z",
+  "generado": "2026-12-21T21:00:18.095Z",
   "aplicado": true,
-  "seguidos": 190,
-  "conBajada": 81,
+  "seguidos": 192,
+  "conBajada": 78,
   "envio": {
     "ok": true,
-    "personas": 2,
-    "mandados": 2,
+    "personas": 0,
+    "mandados": 0,
     "fallos": 0
   },
   "personas": [
+    {
+      "m": "2***@gmail.com",
+      "estado": "activo",
+      "origen": "tarjeta",
+      "creado": "2026-12-21T20:59:13.085961+00:00",
+      "confirmado": "2026-12-21T20:59:25.283+00:00",
+      "ultimoEnvio": null,
+      "envios": 0,
+      "productos": 2,
+      "notificados": 0,
+      "bajadaHoy": 0,
+      "items": [
+        {
+          "cat": "tecnologia_tablets",
+          "id": "tablet-galaxy-tab-s10-fe-color-plata-5",
+          "nombre": "Tablet Galaxy Tab S10 Fe Color Plata 128gb 8gb 10.9 Samsung",
+          "url": "https://comparalo.mx/tecnologia/tablets/",
+          "precio": 8999,
+          "bajo": false
+        },
+        {
+          "cat": "tecnologia_tablets",
+          "id": "tablet-sm-x520nzaamxo-galaxy-tab-s10-6",
+          "nombre": "Tablet SM-X520NZAAMXO Galaxy Tab S10 FE Color Gris Samsung",
+          "url": "https://comparalo.mx/tecnologia/tablets/",
+          "precio": 9669,
+          "bajo": false
+        }
+      ]
+    },
     {
       "m": "h***@gmail.com",
       "estado": "activo",
@@ -64,7 +94,7 @@
       "envios": 8,
       "productos": 181,
       "notificados": 47,
-      "bajadaHoy": 76,
+      "bajadaHoy": 74,
       "items": [
         {
           "cat": "microondas",
@@ -80,7 +110,7 @@
           "nombre": "Midea MMDF07S2MG 20L Silver Espejo",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 1301,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "microondas",
@@ -528,7 +558,7 @@
           "nombre": "Microondas Empotrable Tecnolam Bim30inox 1.1 Pies Inox Grill",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 8258,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "microondas",
@@ -1264,7 +1294,7 @@
           "nombre": "Proteína Hidrolizada Iso100 Chocolate Gourmet 650g Dymatize",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 999,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "proteina",
@@ -1424,7 +1454,7 @@
           "nombre": "Pantalla Tcl 55 Pulgadas Q Series 4k Qled Smart Google Tv",
           "url": "https://comparalo.mx/entretenimiento/televisiones/",
           "precio": 6426,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "entretenimiento_televisiones",
@@ -1542,7 +1572,7 @@
           "nombre": "Midea MMDF07S2MG 20L Silver Espejo",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 1301,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1558,7 +1588,7 @@
           "nombre": "Olla Eléctrica de Cocción Lenta Chefman con Función Mantener Caliente de 4.7 L",
           "url": "https://comparalo.mx/electrodomesticos/ollas/",
           "precio": 689,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "freidoras",
@@ -1665,10 +1695,10 @@
   ],
   "suscriptores": {
     "pendiente": 2,
-    "activo": 4
+    "activo": 5
   },
   "productos": {
-    "activo": 196,
+    "activo": 198,
     "baja": 1
   },
   "porCategoria": {
@@ -1681,15 +1711,16 @@
     "freidoras": 4,
     "electrodomesticos_ollas": 2,
     "videojuegos_consolas": 1,
-    "mascotas_perros_croquetas": 1
+    "mascotas_perros_croquetas": 1,
+    "tecnologia_tablets": 2
   },
   "envios": {
-    "total": 27,
+    "total": 28,
     "conError": 0,
-    "ultimo": "2026-12-21T18:49:11.557405+00:00",
+    "ultimo": "2026-12-21T20:59:14.118991+00:00",
     "porTipo": {
-      "bajada": 21,
-      "confirmacion": 6
+      "confirmacion": 7,
+      "bajada": 21
     }
   }
 }
