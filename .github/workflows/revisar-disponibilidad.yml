@@ -1,4 +1,9 @@
-name: Revisar disponibilidad en ML (DORMIDO: la API de ofertas está cerrada)
+# El nombre VA ENTRE COMILLAS: lleva «DORMIDO:» y en YAML un escalar sin comillas no puede
+# contener dos puntos seguidos de espacio. Sin ellas el archivo entero no parsea, GitHub no
+# puede leer ni el nombre ni el `on:`, lo lista por su ruta y le inventa una corrida fallida
+# EN CADA PUSH al repo (22-dic-2026: todas las corridas de ese día, en rojo). Un workflow
+# dormido que tiñe de rojo cada push tapa los fallos de verdad, que es para lo que se mira.
+name: "Revisar disponibilidad en ML (DORMIDO: la API de ofertas está cerrada)"
 
 # Revisión a fondo: además de preguntarle al catálogo de ML si el producto sigue existiendo
 # (eso ya corre a diario dentro de "Actualizar precios Mercado Libre"), abre cada link de
