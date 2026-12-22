@@ -1,5 +1,5 @@
 {
- "generadoEn": "2026-12-22T17:00:43.637Z",
+ "generadoEn": "2026-12-22T22:39:47.369Z",
  "rutas": {
   "/laptops/": "laptops",
   "/electrodomesticos/freidoras/": "freidoras",
@@ -30,6 +30,8 @@
   "/bicicletas/bici-montana/": "bicisMontana",
   "/bicicletas/bici-gravel/": "bicisGravelRuta",
   "/mascotas/perros/croquetas/": "mascotas_perros_croquetas",
+  "/mascotas/perros/suplementos/": "mascotas_perros_suplementos",
+  "/mascotas/perros/transportadoras/": "mascotas_perros_transportadoras",
   "/hogar/salas/": "hogar_salas",
   "/celulares/android/": "celulares_android",
   "/celulares/iphone/": "celulares_iphone"
@@ -47,13 +49,53 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "1",
+    "nombre": "Croquetas para Perro Adulto - Dyno - Costal de 25 kg",
+    "plataforma": "ml",
+    "antes": 616,
+    "ahora": 524,
+    "ahorro": 92,
+    "pct": 15,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "29",
+    "nombre": "Croquetas para Perro Adulto - Fidus Pro - Costal de 25 kg",
+    "plataforma": "ml",
+    "antes": 1018,
+    "ahora": 866,
+    "ahorro": 152,
+    "pct": 15,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "25",
+    "nombre": "Nupec Senior Razas Pequeñas Bolsa 2 kg",
+    "plataforma": "ml",
+    "antes": 458,
+    "ahora": 399,
+    "ahorro": 59,
+    "pct": 13,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "26",
+    "nombre": "Croquetas Para Perro Hill's Adulto Sabor Pollo 15Kg",
+    "plataforma": "ml",
+    "antes": 2360,
+    "ahora": 2080,
+    "ahorro": 280,
+    "pct": 12,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "37",
     "nombre": "Nupec Sensitive 8kg razas medianas y grandes",
     "plataforma": "ml",
     "antes": 1572,
-    "ahora": 1430,
-    "ahorro": 142,
-    "pct": 9,
+    "ahora": 1409,
+    "ahorro": 163,
+    "pct": 10,
     "fecha": "2026-12-22"
    },
    {
@@ -73,6 +115,26 @@
     "antes": 1299,
     "ahora": 1235,
     "ahorro": 64,
+    "pct": 5,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "79",
+    "nombre": "Nupec Perro Senior Sabor Mix En Bolsa 2kg",
+    "plataforma": "ml",
+    "antes": 454,
+    "ahora": 431,
+    "ahorro": 23,
+    "pct": 5,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "165",
+    "nombre": "Alimento Nupec Cachorro De Raza Mediana Y Grande Sabor Mezcla 15kg",
+    "plataforma": "ml",
+    "antes": 1968,
+    "ahora": 1860,
+    "ahorro": 108,
     "pct": 5,
     "fecha": "2026-12-22"
    },
@@ -107,11 +169,11 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "102",
-    "nombre": "Beneful Minis Sabor Carne Croquetas Perro Adulto 2kg",
+    "id": "10",
+    "nombre": "Croquetas para Perro Adulto Salmón Salud Radiante 10kg Purina® Beneful®",
     "plataforma": "ml",
-    "antes": 431,
-    "ahora": 428,
+    "antes": 599,
+    "ahora": 596,
     "ahorro": 3,
     "pct": 1,
     "fecha": "2026-12-22"
@@ -169,6 +231,16 @@
   ],
   "laptops": [
    {
+    "id": "184",
+    "nombre": "Laptop Hp 15-fc0288la 15.6 Amd Ryzen 7 16gb Ram 512gb Ssd Gris",
+    "plataforma": "ml",
+    "antes": 24097,
+    "ahora": 15300,
+    "ahorro": 8797,
+    "pct": 37,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "ml_MLM78875805",
     "nombre": "Laptop Aspire Lite 16 15.6 Fhd Amd Ryzen 5 40 16gb 512gb Plateado",
     "plataforma": "ml",
@@ -179,26 +251,6 @@
     "fecha": "2026-12-14"
    },
    {
-    "id": "187",
-    "nombre": "Laptop Asus Vivobook S14 Ryzen Ai 5 16gb 512gb Ssd Oled",
-    "plataforma": "ml",
-    "antes": 25999,
-    "ahora": 17999,
-    "ahorro": 8000,
-    "pct": 31,
-    "fecha": "2026-12-19"
-   },
-   {
-    "id": "184",
-    "nombre": "Laptop Hp 15-fc0288la 15.6 Amd Ryzen 7 16gb Ram 512gb Ssd Gris",
-    "plataforma": "ml",
-    "antes": 24097,
-    "ahora": 17000,
-    "ahorro": 7097,
-    "pct": 29,
-    "fecha": "2026-12-19"
-   },
-   {
     "id": "141",
     "nombre": "Laptop Asus Zenbook 14 AI5 32gb 512gb + Sleeve",
     "plataforma": "ml",
@@ -207,6 +259,26 @@
     "ahorro": 7900,
     "pct": 26,
     "fecha": "2026-12-16"
+   },
+   {
+    "id": "178",
+    "nombre": "Notebook Gamer HP Victus 15 con Ryzen 7 y RTX 4050, 16 GB RAM y 512 GB SSD",
+    "plataforma": "ml",
+    "antes": 23669,
+    "ahora": 18277,
+    "ahorro": 5392,
+    "pct": 23,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "187",
+    "nombre": "Laptop Asus Vivobook S14 Ryzen Ai 5 16gb 512gb Ssd Oled",
+    "plataforma": "ml",
+    "antes": 25999,
+    "ahora": 19999,
+    "ahorro": 6000,
+    "pct": 23,
+    "fecha": "2026-12-19"
    },
    {
     "id": "167",
@@ -239,6 +311,26 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "117",
+    "nombre": "Laptop 2 en 1 Dell de 14\" Intel Core Ultra 7 con 16GB RAM y 1TB SSD",
+    "plataforma": "ml",
+    "antes": 31999,
+    "ahora": 25999,
+    "ahorro": 6000,
+    "pct": 19,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "ml_MLM53983379",
+    "nombre": "Notebook 2en1 Dell Core Ultra7 Serie2 16gb 1tb Arc Aluminio Ice Blue",
+    "plataforma": "ml",
+    "antes": 32999,
+    "ahora": 26999,
+    "ahorro": 6000,
+    "pct": 18,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "121",
     "nombre": "Laptop Gamer Lenovo Legion 5 16 Core I7 Rtx4060 16gb 512gb Gris",
     "plataforma": "ml",
@@ -267,6 +359,26 @@
     "ahorro": 2180,
     "pct": 16,
     "fecha": "2026-12-14"
+   },
+   {
+    "id": "180",
+    "nombre": "Laptop Intel I7 13620h 32gb Ram 1tb Ssd Rtx3050 16in Plateado",
+    "plataforma": "ml",
+    "antes": 23668,
+    "ahora": 20175,
+    "ahorro": 3493,
+    "pct": 15,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "101",
+    "nombre": "Laptop Lenovo Ideapad 2en1 Ryzen AI 7 16GB 512GB",
+    "plataforma": "ml",
+    "antes": 21999,
+    "ahora": 18999,
+    "ahorro": 3000,
+    "pct": 14,
+    "fecha": "2026-12-22"
    },
    {
     "id": "179",
@@ -329,16 +441,6 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "157",
-    "nombre": "Notebook Microsoft Surface Laptop Go Intel I5 8gb 256ssd Color Platinum",
-    "plataforma": "ml",
-    "antes": 14778,
-    "ahora": 13359,
-    "ahorro": 1419,
-    "pct": 10,
-    "fecha": "2026-12-16"
-   },
-   {
     "id": "129",
     "nombre": "Laptop Lenovo Ideapad Slim3 Core Ultra7 Serie 3 24gb 1tb Ssd Gris",
     "plataforma": "ml",
@@ -349,14 +451,14 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "133",
-    "nombre": "Laptop 2 en 1 Hancdon MatePad Pantalla Táctil de 11.6\" Android 16, 22GB RAM + 1TB Almacenamiento Interno, Kit Completo con Teclado Bluetooth, Lápiz Stylus y Funda Protectora,",
+    "id": "157",
+    "nombre": "Notebook Microsoft Surface Laptop Go Intel I5 8gb 256ssd Color Platinum",
     "plataforma": "ml",
-    "antes": 3000,
-    "ahora": 2729,
-    "ahorro": 271,
+    "antes": 14778,
+    "ahora": 13424,
+    "ahorro": 1354,
     "pct": 9,
-    "fecha": "2026-12-19"
+    "fecha": "2026-12-16"
    },
    {
     "id": "174",
@@ -367,6 +469,16 @@
     "ahorro": 315,
     "pct": 9,
     "fecha": "2026-12-21"
+   },
+   {
+    "id": "ml_MLM72665234",
+    "nombre": "Laptop Gamer LOQ 32gb Ram 512gb Ssd Rtx 5050 Gris Lenovo",
+    "plataforma": "ml",
+    "antes": 32450,
+    "ahora": 29954,
+    "ahorro": 2496,
+    "pct": 8,
+    "fecha": "2026-12-22"
    },
    {
     "id": "ml_MLM54489352",
@@ -389,16 +501,6 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "182",
-    "nombre": "Laptop Intel I5 6200u 16gb Ram 512gb Ssd Notebook 15.6in Gris",
-    "plataforma": "ml",
-    "antes": 7732,
-    "ahora": 7124,
-    "ahorro": 608,
-    "pct": 8,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "ml_MLM80023002",
     "nombre": "Notebook Gamer HP OmniBook de 16\" WUXGA con Intel Core Ultra 7 355 24 GB RAM y 1 TB SSD Intel Graphics",
     "plataforma": "ml",
@@ -417,6 +519,36 @@
     "ahorro": 1099,
     "pct": 7,
     "fecha": "2026-12-19"
+   },
+   {
+    "id": "123",
+    "nombre": "Laptop 2 en 1 Portátil HANCDON Pro12 Pantalla 11.6 Pulgadas HD, Sistema Operativo Android 15, Soporte para Doble Tarjeta SIM 5G y Conexión WiFi, 16GB RAM y 1024GB ROM, Expansión de Almacenamiento",
+    "plataforma": "ml",
+    "antes": 3399,
+    "ahora": 3178,
+    "ahorro": 221,
+    "pct": 7,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "53",
+    "nombre": "HP OmniBook 17 Core Ultra 7-258V 32GB 1TB Touch FHD",
+    "plataforma": "ml",
+    "antes": 26697,
+    "ahora": 25002,
+    "ahorro": 1695,
+    "pct": 6,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "96",
+    "nombre": "Laptop HP 15-fc0287la AMD Ryzen 7 8GB RAM 512GB SSD 15.6\" FHD",
+    "plataforma": "ml",
+    "antes": 15589,
+    "ahora": 14599,
+    "ahorro": 990,
+    "pct": 6,
+    "fecha": "2026-12-22"
    },
    {
     "id": "147",
@@ -503,20 +635,20 @@
     "nombre": "Laptop Gamer HP Victus NVIDIA GeForce RTX 3050 Intel Core i5 8GB RAM 512GB SSD Windows 11 Home",
     "plataforma": "ml",
     "antes": 16559,
-    "ahora": 15889,
-    "ahorro": 670,
+    "ahora": 15969,
+    "ahorro": 590,
     "pct": 4,
     "fecha": "2026-12-22"
    },
    {
-    "id": "101",
-    "nombre": "Laptop Lenovo Ideapad 2en1 Ryzen AI 7 16GB 512GB",
+    "id": "109",
+    "nombre": "Laptop Intel Core I3 Notebook 8Gb Ram Ssd 256Gb Pantalla 15.6 Pulgadas 1920*1080 Px Color Plata Windows 11 Pro",
     "plataforma": "ml",
-    "antes": 21999,
-    "ahora": 21099,
-    "ahorro": 900,
+    "antes": 5500,
+    "ahora": 5272,
+    "ahorro": 228,
     "pct": 4,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
    },
    {
     "id": "142",
@@ -529,26 +661,6 @@
     "fecha": "2026-12-16"
    },
    {
-    "id": "165",
-    "nombre": "Laptop Asus Zenbook 14 AI5 430 16gb 512ssd + Sleeve",
-    "plataforma": "ml",
-    "antes": 19999,
-    "ahora": 19199,
-    "ahorro": 800,
-    "pct": 4,
-    "fecha": "2026-12-17"
-   },
-   {
-    "id": "96",
-    "nombre": "Laptop HP 15-fc0287la AMD Ryzen 7 8GB RAM 512GB SSD 15.6\" FHD",
-    "plataforma": "ml",
-    "antes": 15589,
-    "ahora": 15099,
-    "ahorro": 490,
-    "pct": 3,
-    "fecha": "2026-12-11"
-   },
-   {
     "id": "99",
     "nombre": "Laptop i7 13620h 16gb Ram 1tb Ssd Win11 Pro DDR4 Notebook 15.6in",
     "plataforma": "ml",
@@ -559,34 +671,24 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "110",
-    "nombre": "Apple 2026 Macbook Neo (de 13 Pulgadas, Chip A18 Pro De Apple Con Cpu De 6 Núcleos Y Gpu De 5 Núcleos, 8gb Memoria Unificada, 256 gb) - Índigo",
+    "id": "134",
+    "nombre": "laptop 2 en 1 Matepad Pro 12.8 Pulgadas, Chip con Gemini AI, 16GB RAM 1024GB, Batería 8800mAh, Doble Cámara HD, Dual SIM, Compatible Tarjeta TF 2TB, Accesorios Incluidos: Funda, Teclado, Ratón",
     "plataforma": "ml",
-    "antes": 16399,
-    "ahora": 15899,
-    "ahorro": 500,
+    "antes": 3300,
+    "ahora": 3189,
+    "ahorro": 111,
     "pct": 3,
     "fecha": "2026-12-22"
    },
    {
-    "id": "119",
-    "nombre": "Laptop 2 en 1 BIDIAN Pro12 de 11.6\" con Android 15, 16GB RAM y 1TB, Kit Completo",
+    "id": "149",
+    "nombre": "Laptop 2 en 1 PURA80 Android 16 2026, 11.6'' 16GB 1024GB,2SIM, Widevine L1 Netflix HD, Gemini AI 5G WiFi,Batería 8800mAh, Incluye Funda, Teclado y Ratón",
     "plataforma": "ml",
     "antes": 3200,
-    "ahora": 3095,
-    "ahorro": 105,
+    "ahora": 3104,
+    "ahorro": 96,
     "pct": 3,
-    "fecha": "2026-12-21"
-   },
-   {
-    "id": "123",
-    "nombre": "Laptop 2 en 1 Portátil HANCDON Pro12 Pantalla 11.6 Pulgadas HD, Sistema Operativo Android 15, Soporte para Doble Tarjeta SIM 5G y Conexión WiFi, 16GB RAM y 1024GB ROM, Expansión de Almacenamiento",
-    "plataforma": "ml",
-    "antes": 3399,
-    "ahora": 3297,
-    "ahorro": 102,
-    "pct": 3,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
    },
    {
     "id": "151",
@@ -597,16 +699,6 @@
     "ahorro": 96,
     "pct": 3,
     "fecha": "2026-12-21"
-   },
-   {
-    "id": "153",
-    "nombre": "Laptop Asus Zenbook Duo Ultra9255h 32gb 1tbssd+stylus Pen Gris Oscuro",
-    "plataforma": "ml",
-    "antes": 47616,
-    "ahora": 46343,
-    "ahorro": 1273,
-    "pct": 3,
-    "fecha": "2026-12-14"
    },
    {
     "id": "181",
@@ -629,22 +721,22 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "54",
+    "nombre": "Lenovo Legion Pro 7 Ryzen 9 9955HX3D 32GB 1TB RTX 5080 OLED Gaming",
+    "plataforma": "ml",
+    "antes": 108999,
+    "ahora": 106332,
+    "ahorro": 2667,
+    "pct": 2,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "59",
     "nombre": "HP Pavilion 15 Intel N200 4GB 128GB",
     "plataforma": "ml",
     "antes": 7629,
     "ahora": 7480,
     "ahorro": 149,
-    "pct": 2,
-    "fecha": "2026-12-22"
-   },
-   {
-    "id": "88",
-    "nombre": "Laptop Hp 255 G10 15.6 Fhd Amd Ryzen 3 7335u | 8gb Ddr5 | Ssd 512gb Nvme | Radeon 660m | Windows 11 Home | Wi-fi 6 | Teclado Retroiluminado En Español.",
-    "plataforma": "ml",
-    "antes": 9479,
-    "ahora": 9299,
-    "ahorro": 180,
     "pct": 2,
     "fecha": "2026-12-22"
    },
@@ -659,14 +751,14 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "53",
-    "nombre": "HP OmniBook 17 Core Ultra 7-258V 32GB 1TB Touch FHD",
+    "id": "165",
+    "nombre": "Laptop Asus Zenbook 14 AI5 430 16gb 512ssd + Sleeve",
     "plataforma": "ml",
-    "antes": 26697,
-    "ahora": 26538,
-    "ahorro": 159,
-    "pct": 1,
-    "fecha": "2026-12-22"
+    "antes": 19999,
+    "ahora": 19599,
+    "ahorro": 400,
+    "pct": 2,
+    "fecha": "2026-12-17"
    },
    {
     "id": "63",
@@ -689,16 +781,6 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "ml_MLM54098986",
-    "nombre": "Hp Pavilion Core I5 1334u 512gb Ssd 8gb Ram Pantalla Fhd 1920 Px X 1080 Px Intel Iris Xe Graphics Incluye Windows Instalado Laptop 15-fd0152 Con Regalo",
-    "plataforma": "ml",
-    "antes": 14799,
-    "ahora": 14711,
-    "ahorro": 88,
-    "pct": 1,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "ml_MLM69533291",
     "nombre": "Laptop Asus Zenbook 14 Ultra5225H 16gb 512gb + Sleeve",
     "plataforma": "ml",
@@ -707,16 +789,6 @@
     "ahorro": 200,
     "pct": 1,
     "fecha": "2026-12-18"
-   },
-   {
-    "id": "ml_MLM69612379",
-    "nombre": "HP Ryzen 5 7520U 8GB RAM 1TB SSD Pantalla 15,6 FHD 1920 x 1080 AMD Radeon Graphics Windows 11 Instalado Laptop 15-FC0025 Con Regalo",
-    "plataforma": "ml",
-    "antes": 14916,
-    "ahora": 14827,
-    "ahorro": 89,
-    "pct": 1,
-    "fecha": "2026-12-22"
    },
    {
     "id": "ml_MLM64287866",
@@ -777,26 +849,6 @@
     "ahorro": 91,
     "pct": 1,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "54",
-    "nombre": "Lenovo Legion Pro 7 Ryzen 9 9955HX3D 32GB 1TB RTX 5080 OLED Gaming",
-    "plataforma": "ml",
-    "antes": 108999,
-    "ahora": 108890,
-    "ahorro": 109,
-    "pct": 0,
-    "fecha": "2026-12-21"
-   },
-   {
-    "id": "109",
-    "nombre": "Laptop Intel Core I3 Notebook 8Gb Ram Ssd 256Gb Pantalla 15.6 Pulgadas 1920*1080 Px Color Plata Windows 11 Pro",
-    "plataforma": "ml",
-    "antes": 5500,
-    "ahora": 5473,
-    "ahorro": 27,
-    "pct": 0,
-    "fecha": "2026-12-21"
    }
   ],
   "bicis": [
@@ -828,15 +880,6 @@
     "pct": 16
    },
    {
-    "id": "326",
-    "nombre": "Bicicleta Strike R29 Shimano 21v Disco Suspensión Mtb V1per Negro",
-    "plataforma": "ml",
-    "antes": 4849,
-    "ahora": 4073,
-    "ahorro": 776,
-    "pct": 16
-   },
-   {
     "id": "516",
     "nombre": "Bicicleta de Montaña Kubor Calipso 3 R29 21 Velocidades Negro",
     "plataforma": "ml",
@@ -844,6 +887,24 @@
     "ahora": 6222,
     "ahorro": 1017,
     "pct": 14
+   },
+   {
+    "id": "312",
+    "nombre": "Bicicleta De Montaña Rodada 29 Aluminio Kubor Calipso Frenos Disco Shimano color Naranja",
+    "plataforma": "ml",
+    "antes": 7238,
+    "ahora": 6222,
+    "ahorro": 1016,
+    "pct": 14
+   },
+   {
+    "id": "326",
+    "nombre": "Bicicleta Strike R29 Shimano 21v Disco Suspensión Mtb V1per Negro",
+    "plataforma": "ml",
+    "antes": 4849,
+    "ahora": 4199,
+    "ahorro": 650,
+    "pct": 13
    },
    {
     "id": "503",
@@ -855,24 +916,6 @@
     "pct": 12
    },
    {
-    "id": "540",
-    "nombre": "Bicicleta de Montaña Neon XTRAIL-2OR R29 21 Velocidades",
-    "plataforma": "ml",
-    "antes": 8849,
-    "ahora": 7799,
-    "ahorro": 1050,
-    "pct": 12
-   },
-   {
-    "id": "318",
-    "nombre": "Bicicleta Alubike De Ruta Revel Rodada 700 Color Silver Tamaño Del Cuadro 45",
-    "plataforma": "ml",
-    "antes": 16499,
-    "ahora": 14739,
-    "ahorro": 1760,
-    "pct": 11
-   },
-   {
     "id": "410",
     "nombre": "Bicicleta Eléctrica HONEY WHALE K6 Pro 850W 55KM/H 62KM Batería Extraíble 48V 15.6Ah 7 Velocidades Desbloqueo NFC Inteligente Negro",
     "plataforma": "ml",
@@ -881,6 +924,16 @@
     "ahorro": 1900,
     "pct": 9,
     "fecha": "2026-12-19"
+   },
+   {
+    "id": "honeywhale-s8",
+    "nombre": "Bicicleta Eléctrica HONEY WHALE S8 de Montaña, 450 W, Rodado 26\", Batería Extraíble De 15Ah, Hasta 50 km de Autonomía, Ideal para Trayectos Largos",
+    "plataforma": "ml",
+    "antes": 11899,
+    "ahora": 11542,
+    "ahorro": 357,
+    "pct": 3,
+    "fecha": "2026-12-22"
    },
    {
     "id": "554",
@@ -921,6 +974,16 @@
     "ahorro": 15,
     "pct": 0,
     "fecha": "2026-12-02"
+   },
+   {
+    "id": "559",
+    "nombre": "Bicicleta Eléctrica Plegable Honey Whale S6 Pro-S con NFC, de 14\" y 35 Km/h",
+    "plataforma": "ml",
+    "antes": 8729,
+    "ahora": 8728,
+    "ahorro": 1,
+    "pct": 0,
+    "fecha": "2026-12-22"
    }
   ],
   "freidoras": [
@@ -955,6 +1018,16 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "85",
+    "nombre": "Powerxl Smartsynx Horno Freidora De Aire De Doble Puerta",
+    "plataforma": "ml",
+    "antes": 1989,
+    "ahora": 1424,
+    "ahorro": 565,
+    "pct": 28,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "78",
     "nombre": "Freidora Aire Powerxl Airmax 6l 4 Funciones Af4062-0bpla",
     "plataforma": "ml",
@@ -973,16 +1046,6 @@
     "ahorro": 315,
     "pct": 25,
     "fecha": "2026-12-21"
-   },
-   {
-    "id": "85",
-    "nombre": "Powerxl Smartsynx Horno Freidora De Aire De Doble Puerta",
-    "plataforma": "ml",
-    "antes": 1989,
-    "ahora": 1491,
-    "ahorro": 498,
-    "pct": 25,
-    "fecha": "2026-12-19"
    },
    {
     "id": "ml_MLM68361026",
@@ -1053,16 +1116,6 @@
     "ahorro": 184,
     "pct": 12,
     "fecha": "2026-12-08"
-   },
-   {
-    "id": "ml_MLM73643773",
-    "nombre": "Ninja Foodi Freidora De Aire Dualzone 8qt Doble Canasta4en1 Dove",
-    "plataforma": "ml",
-    "antes": 4998,
-    "ahora": 4440,
-    "ahorro": 558,
-    "pct": 11,
-    "fecha": "2026-12-22"
    },
    {
     "id": "30",
@@ -1165,16 +1218,6 @@
     "fecha": "2026-12-13"
    },
    {
-    "id": "9",
-    "nombre": "Welikera Freidora de Aire 7.5L Ventana 8 Funciones",
-    "plataforma": "ml",
-    "antes": 1003,
-    "ahora": 953,
-    "ahorro": 50,
-    "pct": 5,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "61",
     "nombre": "Freidora De Aire Digital 6lt Oster 10 Programas Ckstaf60wddf Color Negro",
     "plataforma": "ml",
@@ -1193,6 +1236,16 @@
     "ahorro": 61,
     "pct": 4,
     "fecha": "2026-12-11"
+   },
+   {
+    "id": "9",
+    "nombre": "Welikera Freidora de Aire 7.5L Ventana 8 Funciones",
+    "plataforma": "ml",
+    "antes": 1003,
+    "ahora": 982,
+    "ahorro": 21,
+    "pct": 2,
+    "fecha": "2026-12-22"
    },
    {
     "id": "10",
@@ -1225,16 +1278,6 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "ml_MLM29239767",
-    "nombre": "Freidora de aire MasterChef MK-AF-6BLACK de 6L color negro",
-    "plataforma": "ml",
-    "antes": 1259,
-    "ahora": 1249,
-    "ahorro": 10,
-    "pct": 1,
-    "fecha": "2026-12-09"
-   },
-   {
     "id": "24",
     "nombre": "RCA RC-110 Freidora de Aire Digital 5L con Ventana",
     "plataforma": "ml",
@@ -1261,9 +1304,9 @@
     "nombre": "Horno De Microondas 7 Pies 20 Lts Acero Inox Espejo 120v",
     "plataforma": "ml",
     "antes": 2898,
-    "ahora": 1499,
-    "ahorro": 1399,
-    "pct": 48,
+    "ahora": 1599,
+    "ahorro": 1299,
+    "pct": 45,
     "fecha": "2026-12-21"
    },
    {
@@ -1297,6 +1340,16 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "35",
+    "nombre": "Horno De Microondas Con Grill Samsung, 1.4 Pies, Inox",
+    "plataforma": "ml",
+    "antes": 4349,
+    "ahora": 3149,
+    "ahorro": 1200,
+    "pct": 28,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "23",
     "nombre": "Horno Microondas Midea 1.4 P3(40l) Smarteco Negro Espejo",
     "plataforma": "ml",
@@ -1324,6 +1377,16 @@
     "ahora": 1635,
     "ahorro": 326,
     "pct": 17,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "32",
+    "nombre": "Horno De Microondas Inverter Panasonic Nn-st965srph",
+    "plataforma": "ml",
+    "antes": 6999,
+    "ahora": 5914,
+    "ahorro": 1085,
+    "pct": 16,
     "fecha": "2026-12-22"
    },
    {
@@ -1355,16 +1418,6 @@
     "ahorro": 275,
     "pct": 13,
     "fecha": "2026-12-06"
-   },
-   {
-    "id": "20",
-    "nombre": "Horno Microondas Mabe Hmm07sjw 0.7 P3 Electrico Cocina Plato",
-    "plataforma": "ml",
-    "antes": 1912,
-    "ahora": 1664,
-    "ahorro": 248,
-    "pct": 13,
-    "fecha": "2026-12-09"
    },
    {
     "id": "54",
@@ -1457,16 +1510,6 @@
     "fecha": "2026-12-17"
    },
    {
-    "id": "32",
-    "nombre": "Horno De Microondas Inverter Panasonic Nn-st965srph",
-    "plataforma": "ml",
-    "antes": 6999,
-    "ahora": 6368,
-    "ahorro": 631,
-    "pct": 9,
-    "fecha": "2026-12-18"
-   },
-   {
     "id": "38",
     "nombre": "Horno De Microondas 1.5ft Silver Espejo Mabe Hmm15xpo",
     "plataforma": "ml",
@@ -1547,14 +1590,14 @@
     "fecha": "2026-12-10"
    },
    {
-    "id": "35",
-    "nombre": "Horno De Microondas Con Grill Samsung, 1.4 Pies, Inox",
+    "id": "107",
+    "nombre": "Horno De Microondas Panasonic Inverter Nn-sd985srph 62l",
     "plataforma": "ml",
-    "antes": 4349,
-    "ahora": 4055,
-    "ahorro": 294,
+    "antes": 7472,
+    "ahora": 6946,
+    "ahorro": 526,
     "pct": 7,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
    },
    {
     "id": "46",
@@ -1567,24 +1610,24 @@
     "fecha": "2026-12-18"
    },
    {
-    "id": "88",
-    "nombre": "Horno De Microondas Midea 1.1 P3 (31l) Talent Grill Silver",
+    "id": "70",
+    "nombre": "Microondas GE Appliances MGE09SEJ Acero Inoxidable Espejo 0.9 Pies Cubicos",
     "plataforma": "ml",
-    "antes": 2985,
-    "ahora": 2800,
-    "ahorro": 185,
+    "antes": 2387,
+    "ahora": 2245,
+    "ahorro": 142,
     "pct": 6,
-    "fecha": "2026-12-19"
+    "fecha": "2026-12-22"
    },
    {
-    "id": "108",
-    "nombre": "Horno Microondas Panasonic 1.1p3 Nn-su55qsrph 10niv Potencia",
+    "id": "104",
+    "nombre": "Horno De Microondas Panasonic Nnst76lsrph Inverter 1.6 Pies",
     "plataforma": "ml",
-    "antes": 2693,
-    "ahora": 2533,
-    "ahorro": 160,
+    "antes": 6855,
+    "ahora": 6443,
+    "ahorro": 412,
     "pct": 6,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
    },
    {
     "id": "13",
@@ -1647,6 +1690,26 @@
     "fecha": "2026-12-19"
    },
    {
+    "id": "167",
+    "nombre": "Horno De Microondas Neochef 1.5 Pies³ Negro Con Easyclean LG",
+    "plataforma": "ml",
+    "antes": 3509,
+    "ahora": 3349,
+    "ahorro": 160,
+    "pct": 5,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "20",
+    "nombre": "Horno Microondas Mabe Hmm07sjw 0.7 P3 Electrico Cocina Plato",
+    "plataforma": "ml",
+    "antes": 1912,
+    "ahora": 1845,
+    "ahorro": 67,
+    "pct": 4,
+    "fecha": "2026-12-09"
+   },
+   {
     "id": "25",
     "nombre": "Horno de Microondas Mabe HMM111BS Espejo 1.1 ft³ 30L Electrico Cocina Plato Estante",
     "plataforma": "ml",
@@ -1657,24 +1720,14 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "66",
-    "nombre": "Horno De Microondas LG Mh7032jas 1.1 Pies Cúbicos Easy Clean",
-    "plataforma": "ml",
-    "antes": 3168,
-    "ahora": 3050,
-    "ahorro": 118,
-    "pct": 4,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "21",
     "nombre": "Microondas Mabe Hmm07sbw 0.7 Pies 45.6 X 26.3cm 10 Niveles De Potencia Display Led Color Gris.",
     "plataforma": "ml",
     "antes": 1708,
-    "ahora": 1665,
-    "ahorro": 43,
+    "ahora": 1653,
+    "ahorro": 55,
     "pct": 3,
-    "fecha": "2026-12-18"
+    "fecha": "2026-12-22"
    },
    {
     "id": "45",
@@ -1695,16 +1748,6 @@
     "ahorro": 139,
     "pct": 3,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "110",
-    "nombre": "Horno Microondas Uso Rudo Torrey Mit-12t Memorias",
-    "plataforma": "ml",
-    "antes": 17071,
-    "ahora": 16489,
-    "ahorro": 582,
-    "pct": 3,
-    "fecha": "2026-12-17"
    },
    {
     "id": "8",
@@ -1735,16 +1778,6 @@
     "ahorro": 70,
     "pct": 2,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "167",
-    "nombre": "Horno De Microondas Neochef 1.5 Pies³ Negro Con Easyclean LG",
-    "plataforma": "ml",
-    "antes": 3509,
-    "ahora": 3443,
-    "ahorro": 66,
-    "pct": 2,
-    "fecha": "2026-12-21"
    },
    {
     "id": "65",
@@ -1809,6 +1842,16 @@
     "fecha": "2026-12-02"
    },
    {
+    "id": "131",
+    "nombre": "Diamondtech Isolate Pro Whey Vainilla 2.27 kg",
+    "plataforma": "ml",
+    "antes": 1359,
+    "ahora": 1089,
+    "ahorro": 270,
+    "pct": 20,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "159",
     "nombre": "Immunocal Proteína Immunocal Original MX en polvo Sin sabor x 12.9g de 30 un",
     "plataforma": "ml",
@@ -1817,6 +1860,16 @@
     "ahorro": 392,
     "pct": 20,
     "fecha": "2026-12-16"
+   },
+   {
+    "id": "283",
+    "nombre": "Proteína en Polvo Black Pegasus Whey Protein Fresa 2.2kg 70 Porciones",
+    "plataforma": "ml",
+    "antes": 484,
+    "ahora": 401,
+    "ahorro": 83,
+    "pct": 17,
+    "fecha": "2026-12-22"
    },
    {
     "id": "112",
@@ -1839,6 +1892,16 @@
     "fecha": "2026-12-11"
    },
    {
+    "id": "146",
+    "nombre": "San Juan Proteína de Clara de Huevo Chocolate 2 lb",
+    "plataforma": "ml",
+    "antes": 849,
+    "ahora": 723,
+    "ahorro": 126,
+    "pct": 15,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "23",
     "nombre": "Optimum Nutrition Gold Standard 100% Isolate",
     "plataforma": "ml",
@@ -1849,6 +1912,16 @@
     "fecha": "2026-12-17"
    },
    {
+    "id": "110",
+    "nombre": "Optimum Nutrition Gold Standard 100% Whey Nieve de Vainilla 2.27 kg",
+    "plataforma": "ml",
+    "antes": 2099,
+    "ahora": 1876,
+    "ahorro": 223,
+    "pct": 11,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "22",
     "nombre": "KING PROTEIN Aislada de Suero",
     "plataforma": "ml",
@@ -1857,16 +1930,6 @@
     "ahorro": 120,
     "pct": 10,
     "fecha": "2026-12-08"
-   },
-   {
-    "id": "110",
-    "nombre": "Optimum Nutrition Gold Standard 100% Whey Nieve de Vainilla 2.27 kg",
-    "plataforma": "ml",
-    "antes": 2099,
-    "ahora": 1899,
-    "ahorro": 200,
-    "pct": 10,
-    "fecha": "2026-12-19"
    },
    {
     "id": "153",
@@ -1913,10 +1976,30 @@
     "nombre": "Holix Lab Isolean Whey Hidrolizada Chocobrownie 2 kg",
     "plataforma": "ml",
     "antes": 1080,
-    "ahora": 997,
-    "ahorro": 83,
+    "ahora": 996,
+    "ahorro": 84,
     "pct": 8,
-    "fecha": "2026-12-16"
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "151",
+    "nombre": "Mutant Proteína Mutant Whey en polvo sabor Triple Chocolate x 2.27kg",
+    "plataforma": "ml",
+    "antes": 1139,
+    "ahora": 1045,
+    "ahorro": 94,
+    "pct": 8,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "177",
+    "nombre": "Proteína Isolate Whey 2.31 kg 70 Porciones Sabor Vainilla AMZ",
+    "plataforma": "ml",
+    "antes": 1249,
+    "ahora": 1155,
+    "ahorro": 94,
+    "pct": 8,
+    "fecha": "2026-12-22"
    },
    {
     "id": "143",
@@ -1927,6 +2010,16 @@
     "ahorro": 71,
     "pct": 7,
     "fecha": "2026-11-29"
+   },
+   {
+    "id": "227",
+    "nombre": "Habits Proteína Vegana Probioticos Vainilla 1220g",
+    "plataforma": "ml",
+    "antes": 1849,
+    "ahora": 1719,
+    "ahorro": 130,
+    "pct": 7,
+    "fecha": "2026-12-22"
    },
    {
     "id": "246",
@@ -1969,6 +2062,16 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "256",
+    "nombre": "Proteína Isolate D-MON en polvo sabor Chocolate x 5kg",
+    "plataforma": "ml",
+    "antes": 800,
+    "ahora": 758,
+    "ahorro": 42,
+    "pct": 5,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "264",
     "nombre": "Proteina Isolate Evogen Isoject 1.77lbs Churro 26 Servs 806 g",
     "plataforma": "ml",
@@ -2005,6 +2108,16 @@
     "antes": 1019,
     "ahora": 989,
     "ahorro": 30,
+    "pct": 3,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "12",
+    "nombre": "Mutant Whey",
+    "plataforma": "ml",
+    "antes": 1090,
+    "ahora": 1061,
+    "ahorro": 29,
     "pct": 3,
     "fecha": "2026-12-22"
    },
@@ -2097,6 +2210,36 @@
     "ahorro": 6,
     "pct": 1,
     "fecha": "2026-12-22"
+   },
+   {
+    "id": "261",
+    "nombre": "Proteína Aislada Hathor Wheyner de Galleta, 9 kg",
+    "plataforma": "ml",
+    "antes": 1137,
+    "ahora": 1131,
+    "ahorro": 6,
+    "pct": 1,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "180",
+    "nombre": "Dymatize Iso100 Dunkin Mocha Latte Proteína En Polvo 1.45lbs",
+    "plataforma": "ml",
+    "antes": 1050,
+    "ahora": 1049,
+    "ahorro": 1,
+    "pct": 0,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "254",
+    "nombre": "BSN Syntha-6 Proteína en Polvo Sabor Vainilla 4.536 kg",
+    "plataforma": "ml",
+    "antes": 2499,
+    "ahora": 2489,
+    "ahorro": 10,
+    "pct": 0,
+    "fecha": "2026-12-22"
    }
   ],
   "omega3": [
@@ -2141,14 +2284,14 @@
     "fecha": "2026-12-08"
    },
    {
-    "id": "6",
-    "nombre": "Now Foods Omega 3 1000mg Sin Metales Pesados – 100 Softgels",
+    "id": "1",
+    "nombre": "Omega 3 Forte 2000mg – 60 Softgels",
     "plataforma": "ml",
-    "antes": 237,
-    "ahora": 225,
-    "ahorro": 12,
-    "pct": 5,
-    "fecha": "2026-12-18"
+    "antes": 389,
+    "ahora": 345,
+    "ahorro": 44,
+    "pct": 11,
+    "fecha": "2026-12-22"
    },
    {
     "id": "7",
@@ -2171,14 +2314,14 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "5",
-    "nombre": "Omega 3 Platinum 1000mg – 180 Cápsulas",
+    "id": "74",
+    "nombre": "Lysi Omega 3 Forte Aceite De Pescado",
     "plataforma": "ml",
-    "antes": 614,
-    "ahora": 613,
-    "ahorro": 1,
-    "pct": 0,
-    "fecha": "2026-12-02"
+    "antes": 931,
+    "ahora": 902,
+    "ahorro": 29,
+    "pct": 3,
+    "fecha": "2026-12-22"
    },
    {
     "id": "43",
@@ -2415,16 +2558,6 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "55",
-    "nombre": "Creatina en Polvo BSN Creatina DNA de 309 g Sin Sabor",
-    "plataforma": "ml",
-    "antes": 590,
-    "ahora": 548,
-    "ahorro": 42,
-    "pct": 7,
-    "fecha": "2026-12-08"
-   },
-   {
     "id": "13",
     "nombre": "Oby Vitaminas Creatina Monohidratada Micronizada 100% Pura 500 g",
     "plataforma": "ml",
@@ -2455,6 +2588,26 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "55",
+    "nombre": "Creatina en Polvo BSN Creatina DNA de 309 g Sin Sabor",
+    "plataforma": "ml",
+    "antes": 590,
+    "ahora": 557,
+    "ahorro": 33,
+    "pct": 6,
+    "fecha": "2026-12-08"
+   },
+   {
+    "id": "57",
+    "nombre": "Cellucor Creatina en Polvo Sin Sabor 360g",
+    "plataforma": "ml",
+    "antes": 495,
+    "ahora": 465,
+    "ahorro": 30,
+    "pct": 6,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "19",
     "nombre": "Evogen Creatina Monohidratada Micronizada 300 g 60 Servicios",
     "plataforma": "ml",
@@ -2471,6 +2624,16 @@
     "antes": 625,
     "ahora": 599,
     "ahorro": 26,
+    "pct": 4,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "59",
+    "nombre": "Ghost Basics Creatina Sin Sabor Polvo 50 Servicios Sin Gluten 258g",
+    "plataforma": "ml",
+    "antes": 700,
+    "ahora": 675,
+    "ahorro": 25,
     "pct": 4,
     "fecha": "2026-12-22"
    },
@@ -2492,16 +2655,6 @@
     "ahora": 449,
     "ahorro": 10,
     "pct": 2,
-    "fecha": "2026-12-22"
-   },
-   {
-    "id": "59",
-    "nombre": "Ghost Basics Creatina Sin Sabor Polvo 50 Servicios Sin Gluten 258g",
-    "plataforma": "ml",
-    "antes": 700,
-    "ahora": 699,
-    "ahorro": 1,
-    "pct": 0,
     "fecha": "2026-12-22"
    }
   ],
@@ -2595,6 +2748,16 @@
     "ahorro": 3,
     "pct": 2,
     "fecha": "2026-12-21"
+   },
+   {
+    "id": "142",
+    "nombre": "Life Extension, Vitaminab12 Metilcobalamina 100capsulas Sin Sabor",
+    "plataforma": "ml",
+    "antes": 228,
+    "ahora": 224,
+    "ahorro": 4,
+    "pct": 2,
+    "fecha": "2026-12-22"
    }
   ],
   "videojuegos_consolas": [
@@ -2613,10 +2776,10 @@
     "nombre": "Consola Nintendo Switch 2 TLO Zelda Edición 40 Aniversario",
     "plataforma": "ml",
     "antes": 24999,
-    "ahora": 16499,
-    "ahorro": 8500,
-    "pct": 34,
-    "fecha": "2026-12-19"
+    "ahora": 16299,
+    "ahorro": 8700,
+    "pct": 35,
+    "fecha": "2026-12-22"
    },
    {
     "id": "8",
@@ -2669,13 +2832,23 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "CON-XBSXD-001",
+    "nombre": "Consola Xbox Series X Digital Robot White 1TB",
+    "plataforma": "ml",
+    "antes": 22999,
+    "ahora": 18296,
+    "ahorro": 4703,
+    "pct": 20,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "15",
     "nombre": "Consola Nintendo Switch Oled Neón 64gb Rojo & Azul",
     "plataforma": "ml",
     "antes": 8458,
-    "ahora": 6739,
-    "ahorro": 1719,
-    "pct": 20,
+    "ahora": 6939,
+    "ahorro": 1519,
+    "pct": 18,
     "fecha": "2026-12-21"
    },
    {
@@ -2687,6 +2860,16 @@
     "ahorro": 2302,
     "pct": 17,
     "fecha": "2026-12-19"
+   },
+   {
+    "id": "CON-PS5D825-001",
+    "nombre": "Consola PlayStation 5 Slim Digital 825GB",
+    "plataforma": "ml",
+    "antes": 15999,
+    "ahora": 13234,
+    "ahorro": 2765,
+    "pct": 17,
+    "fecha": "2026-12-22"
    },
    {
     "id": "CON-XBSXX25-001",
@@ -2719,16 +2902,6 @@
     "fecha": "2026-12-17"
    },
    {
-    "id": "CON-XBSXD-001",
-    "nombre": "Consola Xbox Series X Digital Robot White 1TB",
-    "plataforma": "ml",
-    "antes": 22999,
-    "ahora": 19744,
-    "ahorro": 3255,
-    "pct": 14,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "CON-NS2B-001",
     "nombre": "Consola Nintendo Switch 2 Joy-Con Verde",
     "plataforma": "ml",
@@ -2739,12 +2912,12 @@
     "fecha": "2026-12-16"
    },
    {
-    "id": "CON-PS5D825-001",
-    "nombre": "Consola PlayStation 5 Slim Digital 825GB",
+    "id": "31",
+    "nombre": "Consola Nintendo Switch 2 256gb Bundle Internacional The Legend Of Zelda Ocarina Of Time Juego Físico",
     "plataforma": "ml",
-    "antes": 15999,
-    "ahora": 13799,
-    "ahorro": 2200,
+    "antes": 13799,
+    "ahora": 11799,
+    "ahorro": 2000,
     "pct": 14,
     "fecha": "2026-12-22"
    },
@@ -2757,16 +2930,6 @@
     "ahorro": 2901,
     "pct": 13,
     "fecha": "2026-12-21"
-   },
-   {
-    "id": "31",
-    "nombre": "Consola Nintendo Switch 2 256gb Bundle Internacional The Legend Of Zelda Ocarina Of Time Juego Físico",
-    "plataforma": "ml",
-    "antes": 13799,
-    "ahora": 11999,
-    "ahorro": 1800,
-    "pct": 13,
-    "fecha": "2026-12-22"
    },
    {
     "id": "35",
@@ -2787,6 +2950,16 @@
     "ahorro": 1290,
     "pct": 12,
     "fecha": "2026-12-21"
+   },
+   {
+    "id": "CON-PS5PR-001",
+    "nombre": "Consola PlayStation 5 Pro 2TB",
+    "plataforma": "ml",
+    "antes": 48999,
+    "ahora": 42999,
+    "ahorro": 6000,
+    "pct": 12,
+    "fecha": "2026-12-22"
    },
    {
     "id": "29",
@@ -2829,6 +3002,26 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "7",
+    "nombre": "Nintendo Switch 2 + Nintendo Switch Sports Resort",
+    "plataforma": "ml",
+    "antes": 12999,
+    "ahora": 11699,
+    "ahorro": 1300,
+    "pct": 10,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "18",
+    "nombre": "Consola Nintendo Switch 2 The Legend of Zelda 40 aniversario",
+    "plataforma": "ml",
+    "antes": 18866,
+    "ahora": 17016,
+    "ahorro": 1850,
+    "pct": 10,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "25",
     "nombre": "Consola Nintendo + Mario Kart 8 + 3 Meses De Switch Online",
     "plataforma": "ml",
@@ -2843,20 +3036,10 @@
     "nombre": "Consola Nintendo Switch OLED + Super Mario Bros. Wonder + 3m NSO",
     "plataforma": "ml",
     "antes": 7199,
-    "ahora": 6650,
-    "ahorro": 549,
+    "ahora": 6599,
+    "ahorro": 600,
     "pct": 8,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "CON-XBSS1TD-001",
-    "nombre": "Consola Xbox Series S Digital 1TB Blanca",
-    "plataforma": "ml",
-    "antes": 16599,
-    "ahora": 15229,
-    "ahorro": 1370,
-    "pct": 8,
-    "fecha": "2026-12-21"
    },
    {
     "id": "CON-PS5GY-001",
@@ -2869,14 +3052,14 @@
     "fecha": "2026-12-14"
    },
    {
-    "id": "7",
-    "nombre": "Nintendo Switch 2 + Nintendo Switch Sports Resort",
+    "id": "CON-XBSS1TD-001",
+    "nombre": "Consola Xbox Series S Digital 1TB Blanca",
     "plataforma": "ml",
-    "antes": 12999,
-    "ahora": 12218,
-    "ahorro": 781,
+    "antes": 16599,
+    "ahora": 15679,
+    "ahorro": 920,
     "pct": 6,
-    "fecha": "2026-12-22"
+    "fecha": "2026-12-21"
    },
    {
     "id": "24",
@@ -2943,8 +3126,8 @@
     "nombre": "Consola Xbox Series S 512GB Digital Blanca",
     "plataforma": "ml",
     "antes": 11999,
-    "ahora": 11572,
-    "ahorro": 427,
+    "ahora": 11499,
+    "ahorro": 500,
     "pct": 4,
     "fecha": "2026-12-22"
    },
@@ -2963,10 +3146,20 @@
     "nombre": "Consola Nintendo Switch Lite 32GB Gris",
     "plataforma": "ml",
     "antes": 4499,
-    "ahora": 4347,
-    "ahorro": 152,
+    "ahora": 4349,
+    "ahorro": 150,
     "pct": 3,
     "fecha": "2026-12-22"
+   },
+   {
+    "id": "12",
+    "nombre": "Consola Portátil Retro SF3000 Pantalla IPS 4.5 Pulgadas Doble Joystick",
+    "plataforma": "ml",
+    "antes": 1000,
+    "ahora": 975,
+    "ahorro": 25,
+    "pct": 3,
+    "fecha": "2026-12-16"
    },
    {
     "id": "5",
@@ -2996,6 +3189,16 @@
     "ahora": 12537,
     "ahorro": 75,
     "pct": 1,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "13",
+    "nombre": "Consola Nintendo Switch Lite 32gb Turquesa",
+    "plataforma": "ml",
+    "antes": 4499,
+    "ahora": 4491,
+    "ahorro": 8,
+    "pct": 0,
     "fecha": "2026-12-22"
    }
   ],
@@ -3091,6 +3294,26 @@
     "fecha": "2026-12-19"
    },
    {
+    "id": "ctrl_MLM77547119",
+    "nombre": "Controlador Gamesir T3 Pro para Xbox PC inalámbrico Hall Effect blanco",
+    "plataforma": "ml",
+    "antes": 1653,
+    "ahora": 1323,
+    "ahorro": 330,
+    "pct": 20,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "ctrl_MLM18917848",
+    "nombre": "Control joystick inalámbrico Sony PlayStation DualSense Wireless Controller PS5 galactic purple",
+    "plataforma": "ml",
+    "antes": 1599,
+    "ahora": 1297,
+    "ahorro": 302,
+    "pct": 19,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "8",
     "nombre": "Sony PlayStation DualSens Joystick inalámbrico black CFI-ZCT1W",
     "plataforma": "ml",
@@ -3098,6 +3321,16 @@
     "ahora": 1221,
     "ahorro": 278,
     "pct": 19,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "86",
+    "nombre": "Control Pro Inalámbrico Compatible Con Switch/lite/oled KS42 LinYuvo",
+    "plataforma": "ml",
+    "antes": 912,
+    "ahora": 757,
+    "ahorro": 155,
+    "pct": 17,
     "fecha": "2026-12-22"
    },
    {
@@ -3109,16 +3342,6 @@
     "ahorro": 200,
     "pct": 17,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "ctrl_MLM18917848",
-    "nombre": "Control joystick inalámbrico Sony PlayStation DualSense Wireless Controller PS5 galactic purple",
-    "plataforma": "ml",
-    "antes": 1599,
-    "ahora": 1359,
-    "ahorro": 240,
-    "pct": 15,
-    "fecha": "2026-12-19"
    },
    {
     "id": "10",
@@ -3141,6 +3364,16 @@
     "fecha": "2026-12-18"
    },
    {
+    "id": "100",
+    "nombre": "Joy-Con 2 Azul/Amarillo- Control inalambrico para Nintendo Switch 2",
+    "plataforma": "ml",
+    "antes": 1999,
+    "ahora": 1699,
+    "ahorro": 300,
+    "pct": 15,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "1",
     "nombre": "Control Inalámbrico Dualsense Ps5 Blanco Certificado Por Sony",
     "plataforma": "ml",
@@ -3155,8 +3388,8 @@
     "nombre": "Control joystick inalámbrico Nintendo Switch Pro Controller Pro black",
     "plataforma": "ml",
     "antes": 1020,
-    "ahora": 873,
-    "ahorro": 147,
+    "ahora": 880,
+    "ahorro": 140,
     "pct": 14,
     "fecha": "2026-12-22"
    },
@@ -3171,13 +3404,23 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "4",
-    "nombre": "Joystick Inalámbrico Sony Original PS5 DualSense GTA VI Limited Edition - Blanco",
+    "id": "ctrl_MLM54456290",
+    "nombre": "Gamesir X3 Pro Type-c Deadpool Edition Con Ventilador",
     "plataforma": "ml",
-    "antes": 3790,
-    "ahora": 3298,
-    "ahorro": 492,
-    "pct": 13,
+    "antes": 2131,
+    "ahora": 1874,
+    "ahorro": 257,
+    "pct": 12,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "38",
+    "nombre": "Control Inalámbrico Dualsense Rhythm Blue Azul",
+    "plataforma": "ml",
+    "antes": 1713,
+    "ahora": 1515,
+    "ahorro": 198,
+    "pct": 12,
     "fecha": "2026-12-22"
    },
    {
@@ -3189,16 +3432,6 @@
     "ahorro": 194,
     "pct": 10,
     "fecha": "2026-12-16"
-   },
-   {
-    "id": "ctrl_MLM23249699",
-    "nombre": "Control Joystick Inalámbrico Microsoft Xbox Wireless Controller Robot White",
-    "plataforma": "ml",
-    "antes": 1559,
-    "ahora": 1399,
-    "ahorro": 160,
-    "pct": 10,
-    "fecha": "2026-12-22"
    },
    {
     "id": "49",
@@ -3231,6 +3464,16 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "ctrl_MLM53225642",
+    "nombre": "Control Alámbrico GameSir G7 Pro para Xbox Series X|S y Xbox One, Gamepad Inalámbrico para PC y Android con Palancas TMR, Gatillos Analógicos Hall Effect y Tasa de Sondeo de 1000Hz",
+    "plataforma": "ml",
+    "antes": 1723,
+    "ahora": 1583,
+    "ahorro": 140,
+    "pct": 8,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "95",
     "nombre": "Joy-Con Nintendo Switch Inalámbrico Rosa Amarillo Pastel Sensor Movimiento",
     "plataforma": "ml",
@@ -3251,6 +3494,16 @@
     "fecha": "2026-12-18"
    },
    {
+    "id": "16",
+    "nombre": "Control Inalámbrico Para PS5/PS5 Slim/PS5 Pro, PC y Android, Bluetooth 5.3 RGB LED Joystick Gamepad Controlador Mando Para Ps5 con Batería 1000mAh, Botones Programables, con 3.5mm Audio 6 Ejes, Negro",
+    "plataforma": "ml",
+    "antes": 799,
+    "ahora": 747,
+    "ahorro": 52,
+    "pct": 7,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "25",
     "nombre": "Control DualSense PlayStation 5 Edición limitada Gran Turismo color Blanco",
     "plataforma": "ml",
@@ -3259,6 +3512,26 @@
     "ahorro": 209,
     "pct": 7,
     "fecha": "2026-12-21"
+   },
+   {
+    "id": "112",
+    "nombre": "Control Inalámbrico CNJcon Joy-Con (L)/(R) Verde para Nintendo Switch",
+    "plataforma": "ml",
+    "antes": 645,
+    "ahora": 599,
+    "ahorro": 46,
+    "pct": 7,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "4",
+    "nombre": "Joystick Inalámbrico Sony Original PS5 DualSense GTA VI Limited Edition - Blanco",
+    "plataforma": "ml",
+    "antes": 3790,
+    "ahora": 3598,
+    "ahorro": 192,
+    "pct": 5,
+    "fecha": "2026-12-22"
    },
    {
     "id": "41",
@@ -3271,16 +3544,6 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "50",
-    "nombre": "Control Inalámbrico PlayStation DualSense Galactic Purple para PS5 con Bluetooth",
-    "plataforma": "ml",
-    "antes": 1499,
-    "ahora": 1429,
-    "ahorro": 70,
-    "pct": 5,
-    "fecha": "2026-12-18"
-   },
-   {
     "id": "80",
     "nombre": "Tapa Palanca Joystick Capuchon Para Control Xbox One Color Negro",
     "plataforma": "ml",
@@ -3289,6 +3552,16 @@
     "ahorro": 5,
     "pct": 5,
     "fecha": "2026-12-21"
+   },
+   {
+    "id": "ctrl_MLM23249699",
+    "nombre": "Control Joystick Inalámbrico Microsoft Xbox Wireless Controller Robot White",
+    "plataforma": "ml",
+    "antes": 1559,
+    "ahora": 1499,
+    "ahorro": 60,
+    "pct": 4,
+    "fecha": "2026-12-22"
    },
    {
     "id": "45",
@@ -3331,16 +3604,6 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "40",
-    "nombre": "Control Inalámbrico Dualsense Astro Bot Joyful Limited E Ps5 Blanco/azul",
-    "plataforma": "ml",
-    "antes": 2999,
-    "ahora": 2949,
-    "ahorro": 50,
-    "pct": 2,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "43",
     "nombre": "Sony PlayStation Control Ps5 Dualsense The Last Of Us Edición Limitada Negro",
     "plataforma": "ml",
@@ -3357,16 +3620,6 @@
     "antes": 774,
     "ahora": 770,
     "ahorro": 4,
-    "pct": 1,
-    "fecha": "2026-12-22"
-   },
-   {
-    "id": "ctrl_MLM77547119",
-    "nombre": "Controlador Gamesir T3 Pro para Xbox PC inalámbrico Hall Effect blanco",
-    "plataforma": "ml",
-    "antes": 1653,
-    "ahora": 1643,
-    "ahorro": 10,
     "pct": 1,
     "fecha": "2026-12-22"
    },
@@ -3411,6 +3664,16 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "65",
+    "nombre": "Control Nintendo Switch 2 Pro Controller",
+    "plataforma": "ml",
+    "antes": 1799,
+    "ahora": 1787,
+    "ahorro": 12,
+    "pct": 1,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "75",
     "nombre": "Gamepad inalámbrico 8BitDo Lite Controller 2 Bluetooth Nintendo Color Rosa",
     "plataforma": "ml",
@@ -3421,16 +3684,6 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "112",
-    "nombre": "Control Inalámbrico CNJcon Joy-Con (L)/(R) Verde para Nintendo Switch",
-    "plataforma": "ml",
-    "antes": 645,
-    "ahora": 641,
-    "ahorro": 4,
-    "pct": 1,
-    "fecha": "2026-12-16"
-   },
-   {
     "id": "113",
     "nombre": "4 Joysticks kit de repuesto para Joy-Con Nintendo Switch",
     "plataforma": "ml",
@@ -3439,16 +3692,6 @@
     "ahorro": 2,
     "pct": 1,
     "fecha": "2026-12-16"
-   },
-   {
-    "id": "16",
-    "nombre": "Control Inalámbrico Para PS5/PS5 Slim/PS5 Pro, PC y Android, Bluetooth 5.3 RGB LED Joystick Gamepad Controlador Mando Para Ps5 con Batería 1000mAh, Botones Programables, con 3.5mm Audio 6 Ejes, Negro",
-    "plataforma": "ml",
-    "antes": 799,
-    "ahora": 798,
-    "ahorro": 1,
-    "pct": 0,
-    "fecha": "2026-12-14"
    },
    {
     "id": "72",
@@ -3493,16 +3736,6 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "JUE-021",
-    "nombre": "Ea Sports Fc 27 Xbox Series X/ Xbox One Estándar Físico",
-    "plataforma": "ml",
-    "antes": 1899,
-    "ahora": 1070,
-    "ahorro": 829,
-    "pct": 44,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "172",
     "nombre": "Video Juego EA SPORTS Madden NFL 26 Serie XlS Xbox",
     "plataforma": "ml",
@@ -3511,6 +3744,16 @@
     "ahorro": 485,
     "pct": 43,
     "fecha": "2026-12-19"
+   },
+   {
+    "id": "JUE-021",
+    "nombre": "Ea Sports Fc 27 Xbox Series X/ Xbox One Estándar Físico",
+    "plataforma": "ml",
+    "antes": 1899,
+    "ahora": 1111,
+    "ahorro": 788,
+    "pct": 41,
+    "fecha": "2026-12-21"
    },
    {
     "id": "111",
@@ -3553,16 +3796,6 @@
     "fecha": "2026-12-16"
    },
    {
-    "id": "JUE-014",
-    "nombre": "Ea Sports Fc 27 Nintendo Switch 1 Estándar Físico",
-    "plataforma": "ml",
-    "antes": 1599,
-    "ahora": 1052,
-    "ahorro": 547,
-    "pct": 34,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "79",
     "nombre": "Gran Turismo 7 Físico Estándar PS4",
     "plataforma": "ml",
@@ -3570,6 +3803,26 @@
     "ahora": 665,
     "ahorro": 334,
     "pct": 33,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "JUE-068",
+    "nombre": "Grand Theft Auto V Nueva Generación PS5 (Físico)",
+    "plataforma": "ml",
+    "antes": 529,
+    "ahora": 359,
+    "ahorro": 170,
+    "pct": 32,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "43",
+    "nombre": "Call Of Duty: Ghosts - Ps3",
+    "plataforma": "ml",
+    "antes": 499,
+    "ahora": 338,
+    "ahorro": 161,
+    "pct": 32,
     "fecha": "2026-12-22"
    },
    {
@@ -3613,14 +3866,14 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "JUE-068",
-    "nombre": "Grand Theft Auto V Nueva Generación PS5 (Físico)",
+    "id": "1",
+    "nombre": "Grand Theft Auto VI GTA VI Caja física con código de descarga para Ps5",
     "plataforma": "ml",
-    "antes": 529,
-    "ahora": 379,
-    "ahorro": 150,
+    "antes": 2399,
+    "ahora": 1724,
+    "ahorro": 675,
     "pct": 28,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
    },
    {
     "id": "JUE-013",
@@ -3629,6 +3882,16 @@
     "antes": 1149,
     "ahora": 861,
     "ahorro": 288,
+    "pct": 25,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "JUE-014",
+    "nombre": "Ea Sports Fc 27 Nintendo Switch 1 Estándar Físico",
+    "plataforma": "ml",
+    "antes": 1599,
+    "ahora": 1194,
+    "ahorro": 405,
     "pct": 25,
     "fecha": "2026-12-22"
    },
@@ -3663,14 +3926,14 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "1",
-    "nombre": "Grand Theft Auto VI GTA VI Caja física con código de descarga para Ps5",
+    "id": "69",
+    "nombre": "Videojuego Pokémon Sword Nintendo Switch Standard Edition",
     "plataforma": "ml",
-    "antes": 2399,
-    "ahora": 1899,
-    "ahorro": 500,
-    "pct": 21,
-    "fecha": "2026-12-21"
+    "antes": 1278,
+    "ahora": 1002,
+    "ahorro": 276,
+    "pct": 22,
+    "fecha": "2026-12-22"
    },
    {
     "id": "JUE-035",
@@ -3733,26 +3996,6 @@
     "fecha": "2026-12-18"
    },
    {
-    "id": "15",
-    "nombre": "Avatar Frontiers Of Pandora Juego Xbox Series X",
-    "plataforma": "ml",
-    "antes": 599,
-    "ahora": 499,
-    "ahorro": 100,
-    "pct": 17,
-    "fecha": "2026-12-10"
-   },
-   {
-    "id": "JUE-034",
-    "nombre": "Pokémon Pokopia Nintendo Switch 2 Eur Físico",
-    "plataforma": "ml",
-    "antes": 1399,
-    "ahora": 1179,
-    "ahorro": 220,
-    "pct": 16,
-    "fecha": "2026-12-17"
-   },
-   {
     "id": "40",
     "nombre": "Dead Rising Deluxe Remaster Juego PS5 Físico Acción Capcom",
     "plataforma": "ml",
@@ -3761,6 +4004,26 @@
     "ahorro": 100,
     "pct": 16,
     "fecha": "2026-12-13"
+   },
+   {
+    "id": "48",
+    "nombre": "The Legend Of Zelda: Link's Awakening",
+    "plataforma": "ml",
+    "antes": 1190,
+    "ahora": 1000,
+    "ahorro": 190,
+    "pct": 16,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "125",
+    "nombre": "Ea Sports Fc 27 Playstation 4 Estándar Físico",
+    "plataforma": "ml",
+    "antes": 1149,
+    "ahora": 962,
+    "ahorro": 187,
+    "pct": 16,
+    "fecha": "2026-12-22"
    },
    {
     "id": "JUE-046",
@@ -3781,6 +4044,26 @@
     "ahorro": 177,
     "pct": 15,
     "fecha": "2026-12-22"
+   },
+   {
+    "id": "27",
+    "nombre": "Juego Nintendo World Championships NES Edition para Nintendo Switch Físico",
+    "plataforma": "ml",
+    "antes": 849,
+    "ahora": 720,
+    "ahorro": 129,
+    "pct": 15,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "JUE-034",
+    "nombre": "Pokémon Pokopia Nintendo Switch 2 Eur Físico",
+    "plataforma": "ml",
+    "antes": 1399,
+    "ahora": 1199,
+    "ahorro": 200,
+    "pct": 14,
+    "fecha": "2026-12-17"
    },
    {
     "id": "JUE-042",
@@ -3853,14 +4136,14 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "27",
-    "nombre": "Juego Nintendo World Championships NES Edition para Nintendo Switch Físico",
+    "id": "JUE-011",
+    "nombre": "The Last Of Us Remastered Hits Ps4 Físico",
     "plataforma": "ml",
-    "antes": 849,
-    "ahora": 740,
-    "ahorro": 109,
-    "pct": 13,
-    "fecha": "2026-12-08"
+    "antes": 449,
+    "ahora": 393,
+    "ahorro": 56,
+    "pct": 12,
+    "fecha": "2026-12-22"
    },
    {
     "id": "JUE-018",
@@ -3883,16 +4166,6 @@
     "fecha": "2026-12-17"
    },
    {
-    "id": "69",
-    "nombre": "Videojuego Pokémon Sword Nintendo Switch Standard Edition",
-    "plataforma": "ml",
-    "antes": 1278,
-    "ahora": 1129,
-    "ahorro": 149,
-    "pct": 12,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "72",
     "nombre": "Pokemon Legends: Z- A Nintendo Switch Físico",
     "plataforma": "ml",
@@ -3901,16 +4174,6 @@
     "ahorro": 137,
     "pct": 12,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "JUE-009",
-    "nombre": "Star Fox Nintendo Switch 2 Físico",
-    "plataforma": "ml",
-    "antes": 1099,
-    "ahora": 979,
-    "ahorro": 120,
-    "pct": 11,
-    "fecha": "2026-12-21"
    },
    {
     "id": "JUE-025",
@@ -3923,14 +4186,34 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "43",
-    "nombre": "Call Of Duty: Ghosts - Ps3",
+    "id": "74",
+    "nombre": "Mario Kart World Nintendo Switch 2 Físico",
     "plataforma": "ml",
-    "antes": 499,
-    "ahora": 449,
+    "antes": 1459,
+    "ahora": 1299,
+    "ahorro": 160,
+    "pct": 11,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "JUE-036",
+    "nombre": "Dark Souls 3 The Fire Fades Edition XBOX ONE Edición Física The Fire Fades Edition PlayStation 5 (Físico)",
+    "plataforma": "ml",
+    "antes": 484,
+    "ahora": 434,
     "ahorro": 50,
     "pct": 10,
-    "fecha": "2026-12-16"
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "50",
+    "nombre": "Dark Souls 2 Juego Ps4 Y Sellado",
+    "plataforma": "ml",
+    "antes": 510,
+    "ahora": 461,
+    "ahorro": 49,
+    "pct": 10,
+    "fecha": "2026-12-22"
    },
    {
     "id": "JUE-020",
@@ -3983,6 +4266,16 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "JUE-010",
+    "nombre": "Videojuego Konami Silent Hill: Townfall para PlayStation",
+    "plataforma": "ml",
+    "antes": 949,
+    "ahora": 875,
+    "ahorro": 74,
+    "pct": 8,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "JUE-015",
     "nombre": "Mario Kart World",
     "plataforma": "ml",
@@ -4001,16 +4294,6 @@
     "ahorro": 77,
     "pct": 8,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "74",
-    "nombre": "Mario Kart World Nintendo Switch 2 Físico",
-    "plataforma": "ml",
-    "antes": 1459,
-    "ahora": 1339,
-    "ahorro": 120,
-    "pct": 8,
-    "fecha": "2026-12-21"
    },
    {
     "id": "149",
@@ -4033,6 +4316,16 @@
     "fecha": "2026-12-16"
    },
    {
+    "id": "JUE-009",
+    "nombre": "Star Fox Nintendo Switch 2 Físico",
+    "plataforma": "ml",
+    "antes": 1099,
+    "ahora": 1021,
+    "ahorro": 78,
+    "pct": 7,
+    "fecha": "2026-12-21"
+   },
+   {
     "id": "34",
     "nombre": "Pokémon Pokopia - Nintendo Switch 2",
     "plataforma": "ml",
@@ -4043,14 +4336,14 @@
     "fecha": "2026-12-18"
    },
    {
-    "id": "91",
-    "nombre": "Pokémon Legends: Z-a Nintendo Switch 2 Edition",
+    "id": "103",
+    "nombre": "Videojuego Ps5 Gran Turismo 7 Edición Estándar Físico",
     "plataforma": "ml",
-    "antes": 1039,
-    "ahora": 969,
-    "ahorro": 70,
+    "antes": 834,
+    "ahora": 774,
+    "ahorro": 60,
     "pct": 7,
-    "fecha": "2026-12-18"
+    "fecha": "2026-12-22"
    },
    {
     "id": "JUE-023",
@@ -4073,6 +4366,16 @@
     "fecha": "2026-12-19"
    },
    {
+    "id": "51",
+    "nombre": "Nintendo Switch 2 Metroid Prime 4: Beyond Estandar",
+    "plataforma": "ml",
+    "antes": 1379,
+    "ahora": 1295,
+    "ahorro": 84,
+    "pct": 6,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "157",
     "nombre": "Gotham Knightspara Xbox Series X I Xbox One Físico",
     "plataforma": "ml",
@@ -4083,14 +4386,14 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "JUE-011",
-    "nombre": "The Last Of Us Remastered Hits Ps4 Físico",
+    "id": "168",
+    "nombre": "Madden Nfl 25 ::.. 2025 Xbox One/xbox Series X",
     "plataforma": "ml",
-    "antes": 449,
-    "ahora": 430,
-    "ahorro": 19,
-    "pct": 4,
-    "fecha": "2026-12-19"
+    "antes": 1019,
+    "ahora": 968,
+    "ahorro": 51,
+    "pct": 5,
+    "fecha": "2026-12-22"
    },
    {
     "id": "JUE-026",
@@ -4103,24 +4406,34 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "JUE-036",
-    "nombre": "Dark Souls 3 The Fire Fades Edition XBOX ONE Edición Física The Fire Fades Edition PlayStation 5 (Físico)",
+    "id": "JUE-032",
+    "nombre": "Ea Sports Fc 27 Playstation 5 Estándar Físico",
     "plataforma": "ml",
-    "antes": 484,
-    "ahora": 465,
-    "ahorro": 19,
-    "pct": 4,
-    "fecha": "2026-12-21"
-   },
-   {
-    "id": "103",
-    "nombre": "Videojuego Ps5 Gran Turismo 7 Edición Estándar Físico",
-    "plataforma": "ml",
-    "antes": 834,
-    "ahora": 801,
-    "ahorro": 33,
+    "antes": 959,
+    "ahora": 921,
+    "ahorro": 38,
     "pct": 4,
     "fecha": "2026-12-22"
+   },
+   {
+    "id": "53",
+    "nombre": "Yoshi and the Mysterious Book - Nintendo Switch 2",
+    "plataforma": "ml",
+    "antes": 1292,
+    "ahora": 1238,
+    "ahorro": 54,
+    "pct": 4,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "91",
+    "nombre": "Pokémon Legends: Z-a Nintendo Switch 2 Edition",
+    "plataforma": "ml",
+    "antes": 1039,
+    "ahora": 999,
+    "ahorro": 40,
+    "pct": 4,
+    "fecha": "2026-12-18"
    },
    {
     "id": "136",
@@ -4153,36 +4466,6 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "48",
-    "nombre": "The Legend Of Zelda: Link's Awakening",
-    "plataforma": "ml",
-    "antes": 1190,
-    "ahora": 1149,
-    "ahorro": 41,
-    "pct": 3,
-    "fecha": "2026-12-22"
-   },
-   {
-    "id": "50",
-    "nombre": "Dark Souls 2 Juego Ps4 Y Sellado",
-    "plataforma": "ml",
-    "antes": 510,
-    "ahora": 497,
-    "ahorro": 13,
-    "pct": 3,
-    "fecha": "2026-12-17"
-   },
-   {
-    "id": "53",
-    "nombre": "Yoshi and the Mysterious Book - Nintendo Switch 2",
-    "plataforma": "ml",
-    "antes": 1292,
-    "ahora": 1249,
-    "ahorro": 43,
-    "pct": 3,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "87",
     "nombre": "Mario Kart 7 Nintendo 3ds",
     "plataforma": "ml",
@@ -4203,12 +4486,12 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "JUE-010",
-    "nombre": "Videojuego Konami Silent Hill: Townfall para PlayStation",
+    "id": "JUE-019",
+    "nombre": "Rockstar Games Video Juego Red Dead Redemption 2 PlayStation 4 Físico +18",
     "plataforma": "ml",
-    "antes": 949,
-    "ahora": 932,
-    "ahorro": 17,
+    "antes": 515,
+    "ahora": 507,
+    "ahorro": 8,
     "pct": 2,
     "fecha": "2026-12-22"
    },
@@ -4249,6 +4532,16 @@
     "antes": 604,
     "ahora": 600,
     "ahorro": 4,
+    "pct": 1,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "JUE-044",
+    "nombre": "EA SPORTS FC 26 - Nintendo Switch 2",
+    "plataforma": "ml",
+    "antes": 699,
+    "ahora": 694,
+    "ahorro": 5,
     "pct": 1,
     "fecha": "2026-12-22"
    },
@@ -4347,8 +4640,8 @@
     "nombre": "The Legend Of Zelda: Echoes Of Wisdom Nintendo Switch",
     "plataforma": "ml",
     "antes": 987,
-    "ahora": 977,
-    "ahorro": 10,
+    "ahora": 980,
+    "ahorro": 7,
     "pct": 1,
     "fecha": "2026-12-22"
    },
@@ -4363,14 +4656,14 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "123",
-    "nombre": "Juego Outriders - Latam Ps4",
+    "id": "133",
+    "nombre": "Mario Kart 64 Standard Edition (Físico)",
     "plataforma": "ml",
-    "antes": 428,
-    "ahora": 425,
-    "ahorro": 3,
+    "antes": 405,
+    "ahora": 400,
+    "ahorro": 5,
     "pct": 1,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
    },
    {
     "id": "173",
@@ -4515,6 +4808,16 @@
     "fecha": "2026-12-03"
    },
    {
+    "id": "84",
+    "nombre": "Audífonos Moto Buds Bass Con Cancelación De Ruido Negro",
+    "plataforma": "ml",
+    "antes": 719,
+    "ahora": 549,
+    "ahorro": 170,
+    "pct": 24,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "aud_mlm39962085",
     "nombre": "Auriculares Inalámbricos Xiaomi Redmi Buds 6 Play Negro",
     "plataforma": "ml",
@@ -4532,16 +4835,6 @@
     "ahora": 7549,
     "ahorro": 2148,
     "pct": 22,
-    "fecha": "2026-12-21"
-   },
-   {
-    "id": "aud_mlm68574612",
-    "nombre": "Audífonos Traductores In-ear Htc Ne76 Bluetooth Con Cancelación De Ruido Y Modo ",
-    "plataforma": "ml",
-    "antes": 340,
-    "ahora": 268,
-    "ahorro": 72,
-    "pct": 21,
     "fecha": "2026-12-21"
    },
    {
@@ -4565,6 +4858,16 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "aud_mlm47259580",
+    "nombre": "Audífonos Inalambricos XIAOMI Redmi Buds 6 Play Bluetooth 10M Rosa M2420E1",
+    "plataforma": "ml",
+    "antes": 259,
+    "ahora": 209,
+    "ahorro": 50,
+    "pct": 19,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "aud_mlm62995693",
     "nombre": "Audífonos Inalámbricos Xiaomi Redmi Buds 8 Lite Batería Hasta 36Hrs Black",
     "plataforma": "ml",
@@ -4579,9 +4882,9 @@
     "nombre": "Audífonos Traductores In-ear Htc Ne76 Bluetooth Con Cancelación De Ruido Y Modo ",
     "plataforma": "ml",
     "antes": 345,
-    "ahora": 283,
-    "ahorro": 62,
-    "pct": 18,
+    "ahora": 292,
+    "ahorro": 53,
+    "pct": 15,
     "fecha": "2026-12-21"
    },
    {
@@ -4591,6 +4894,16 @@
     "antes": 110,
     "ahora": 95,
     "ahorro": 15,
+    "pct": 14,
+    "fecha": "2026-12-21"
+   },
+   {
+    "id": "aud_mlm68574612",
+    "nombre": "Audífonos Traductores In-ear Htc Ne76 Bluetooth Con Cancelación De Ruido Y Modo ",
+    "plataforma": "ml",
+    "antes": 340,
+    "ahora": 292,
+    "ahorro": 48,
     "pct": 14,
     "fecha": "2026-12-21"
    },
@@ -4605,14 +4918,14 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "84",
-    "nombre": "Audífonos Moto Buds Bass Con Cancelación De Ruido Negro",
+    "id": "112",
+    "nombre": "Audífonos Skullcandy Auriculares Wireless Hesh Evo True Black",
     "plataforma": "ml",
-    "antes": 719,
-    "ahora": 617,
-    "ahorro": 102,
+    "antes": 1769,
+    "ahora": 1520,
+    "ahorro": 249,
     "pct": 14,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
    },
    {
     "id": "aud_mlm27648241",
@@ -4675,26 +4988,6 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "aud_mlm23138485",
-    "nombre": "Audífonos Inalámbricos Wh-ch520 Color Beige",
-    "plataforma": "ml",
-    "antes": 699,
-    "ahora": 644,
-    "ahorro": 55,
-    "pct": 8,
-    "fecha": "2026-12-17"
-   },
-   {
-    "id": "104",
-    "nombre": "Audífonos Moto Buds Bass Con Cancelación De Ruido, Verde Verde",
-    "plataforma": "ml",
-    "antes": 669,
-    "ahora": 617,
-    "ahorro": 52,
-    "pct": 8,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "119",
     "nombre": "Audifonos Diadema Bt Inalámbricos Perfect Choice Noctune Negro",
     "plataforma": "ml",
@@ -4705,14 +4998,14 @@
     "fecha": "2026-12-17"
    },
    {
-    "id": "aud_mlm23138486",
-    "nombre": "Audífonos Inalámbricos Wh-ch520 Color Blanco",
+    "id": "aud_mlm77855017",
+    "nombre": "Kit de 2 Pares Audífonos Bluetooth Para Smartphones, Tablets y Laptops, Conexión",
     "plataforma": "ml",
-    "antes": 699,
-    "ahora": 664,
-    "ahorro": 35,
+    "antes": 236,
+    "ahora": 225,
+    "ahorro": 11,
     "pct": 5,
-    "fecha": "2026-12-08"
+    "fecha": "2026-12-22"
    },
    {
     "id": "aud_mlm62969387",
@@ -4799,10 +5092,20 @@
     "nombre": "AirPods Max 2 - Naranja",
     "plataforma": "ml",
     "antes": 9883,
-    "ahora": 9600,
-    "ahorro": 283,
+    "ahora": 9589,
+    "ahorro": 294,
     "pct": 3,
     "fecha": "2026-12-22"
+   },
+   {
+    "id": "104",
+    "nombre": "Audífonos Moto Buds Bass Con Cancelación De Ruido, Verde Verde",
+    "plataforma": "ml",
+    "antes": 669,
+    "ahora": 646,
+    "ahorro": 23,
+    "pct": 3,
+    "fecha": "2026-12-21"
    },
    {
     "id": "133",
@@ -4835,14 +5138,14 @@
     "fecha": "2026-12-03"
    },
    {
-    "id": "aud_mlm20922199",
-    "nombre": "Audífonos Inalámbricos 1HORA AUT205 In-Ear Bluetooth 6.0 con Micrófono, Auricula",
+    "id": "125",
+    "nombre": "Audífonos Bluetooth Touch True Wireless Para Gamers",
     "plataforma": "ml",
-    "antes": 209,
-    "ahora": 207,
-    "ahorro": 2,
-    "pct": 1,
-    "fecha": "2026-12-21"
+    "antes": 315,
+    "ahora": 309,
+    "ahorro": 6,
+    "pct": 2,
+    "fecha": "2026-12-22"
    },
    {
     "id": "aud_mlm65477067",
@@ -4865,6 +5168,16 @@
     "fecha": "2026-12-16"
    },
    {
+    "id": "72",
+    "nombre": "AirPods Max 2 - Morado",
+    "plataforma": "ml",
+    "antes": 10286,
+    "ahora": 10225,
+    "ahorro": 61,
+    "pct": 1,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "80",
     "nombre": "Apple AirPods 5",
     "plataforma": "ml",
@@ -4873,16 +5186,6 @@
     "ahorro": 18,
     "pct": 1,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "121",
-    "nombre": "Diadema Perfect Choice Pc-112150 Negro",
-    "plataforma": "ml",
-    "antes": 431,
-    "ahora": 428,
-    "ahorro": 3,
-    "pct": 1,
-    "fecha": "2026-12-21"
    },
    {
     "id": "aud_mlm18278193",
@@ -4907,6 +5210,36 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "96",
+    "nombre": "Smartwatch Mujer AITAFY-S12 Reloj inteligente Alexa Bluetooth Llamada Notificación mensajes Monitoreo salud 3 Correas Oro Rosa",
+    "plataforma": "ml",
+    "antes": 708,
+    "ahora": 491,
+    "ahorro": 217,
+    "pct": 31,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "112",
+    "nombre": "Smartwatch Aitafy Aitafy-S17 para Mujer, con Alexa, Bluetooth y Llamadas",
+    "plataforma": "ml",
+    "antes": 708,
+    "ahora": 493,
+    "ahorro": 215,
+    "pct": 30,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "48",
+    "nombre": "Smartwatch Mujer AITAFY-S17 Reloj inteligente Alexa Bluetooth Llamada Notificación mensajes Monitoreo salud Deportivo IP68 Dorado 3 Correas",
+    "plataforma": "ml",
+    "antes": 691,
+    "ahora": 493,
+    "ahorro": 198,
+    "pct": 29,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "189",
     "nombre": "Smartwatch Huawei Band 10 Caja De Polimero Negro Fluoroelastómero",
     "plataforma": "ml",
@@ -4917,43 +5250,23 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "96",
-    "nombre": "Smartwatch Mujer AITAFY-S12 Reloj inteligente Alexa Bluetooth Llamada Notificación mensajes Monitoreo salud 3 Correas Oro Rosa",
+    "id": "73",
+    "nombre": "Smartwatch Reloj Inteligente Olsen Pantalla AMOLED Bluetooth Llamadas IP68 Color Negro",
     "plataforma": "ml",
-    "antes": 708,
-    "ahora": 532,
-    "ahorro": 176,
+    "antes": 799,
+    "ahora": 599,
+    "ahorro": 200,
     "pct": 25,
     "fecha": "2026-12-22"
    },
    {
-    "id": "112",
-    "nombre": "Smartwatch Aitafy Aitafy-S17 para Mujer, con Alexa, Bluetooth y Llamadas",
+    "id": "89",
+    "nombre": "Smartwatch G-tide R6 Pro Con Gps Bluetooth 128 Mb De Ram Sensor De Altitud - Barómetro Caja Gris",
     "plataforma": "ml",
-    "antes": 708,
-    "ahora": 539,
-    "ahorro": 169,
-    "pct": 24,
-    "fecha": "2026-12-22"
-   },
-   {
-    "id": "48",
-    "nombre": "Smartwatch Mujer AITAFY-S17 Reloj inteligente Alexa Bluetooth Llamada Notificación mensajes Monitoreo salud Deportivo IP68 Dorado 3 Correas",
-    "plataforma": "ml",
-    "antes": 691,
-    "ahora": 532,
-    "ahorro": 159,
-    "pct": 23,
-    "fecha": "2026-12-22"
-   },
-   {
-    "id": "49",
-    "nombre": "Smartwatch Aitafy AITAF-Y25 de 45 mm con Alexa y Llamadas Bluetooth",
-    "plataforma": "ml",
-    "antes": 523,
-    "ahora": 407,
-    "ahorro": 116,
-    "pct": 22,
+    "antes": 1310,
+    "ahora": 1051,
+    "ahorro": 259,
+    "pct": 20,
     "fecha": "2026-12-22"
    },
    {
@@ -4967,6 +5280,16 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "187",
+    "nombre": "Smartwatch Aitafy con Alexa y Llamadas Bluetooth, para Hombre y Mujer, Negro",
+    "plataforma": "ml",
+    "antes": 424,
+    "ahora": 349,
+    "ahorro": 75,
+    "pct": 18,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "29",
     "nombre": "AMOLED SmartWatch Mujer AITAFY GT20 Reloj inteligente Llamadas Bluetooth Asistente voz IA Notificaciones mensajes Monitoreo salud24H 100modos deportivos 3ATM Resistente al Agua Calculadora Juegos Rosa",
     "plataforma": "ml",
@@ -4975,16 +5298,6 @@
     "ahorro": 122,
     "pct": 17,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "52",
-    "nombre": "Reloj Inteligente Hombre Deportivo Smartwatch GPS Gpt Blackview W10Pro 600mAh 30 Días Batería 1.83\" Bluetooth Llamada Luz Led Asistente Voz De Deportivo 5ATM Impermeable Modos Deporte Monitor Negro",
-    "plataforma": "ml",
-    "antes": 795,
-    "ahora": 659,
-    "ahorro": 136,
-    "pct": 17,
-    "fecha": "2026-12-18"
    },
    {
     "id": "27",
@@ -4997,6 +5310,26 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "49",
+    "nombre": "Smartwatch Aitafy AITAF-Y25 de 45 mm con Alexa y Llamadas Bluetooth",
+    "plataforma": "ml",
+    "antes": 523,
+    "ahora": 441,
+    "ahorro": 82,
+    "pct": 16,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "100",
+    "nombre": "Smartwatches Deportes Relojes Inteligentes Hombres Audífonos Reloj con control de música y alertas en pantalla de 1.52“",
+    "plataforma": "ml",
+    "antes": 920,
+    "ahora": 782,
+    "ahorro": 138,
+    "pct": 15,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "113",
     "nombre": "Smartwatch Apple Watch Series 12 Gps 46mm",
     "plataforma": "ml",
@@ -5007,13 +5340,13 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "187",
-    "nombre": "Smartwatch Aitafy con Alexa y Llamadas Bluetooth, para Hombre y Mujer, Negro",
+    "id": "28",
+    "nombre": "Reloj Smartwatch Inteligente Deportes Hombres Smart Watch Lige BW0721 1.52\"",
     "plataforma": "ml",
-    "antes": 424,
-    "ahora": 361,
-    "ahorro": 63,
-    "pct": 15,
+    "antes": 914,
+    "ahora": 782,
+    "ahorro": 132,
+    "pct": 14,
     "fecha": "2026-12-22"
    },
    {
@@ -5025,6 +5358,36 @@
     "ahorro": 282,
     "pct": 13,
     "fecha": "2026-12-19"
+   },
+   {
+    "id": "36",
+    "nombre": "Reloj Redmi Watch Lite 6 1,96\" gris",
+    "plataforma": "ml",
+    "antes": 1333,
+    "ahora": 1179,
+    "ahorro": 154,
+    "pct": 12,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "50",
+    "nombre": "Apple Watch Series 11 GPS • Caja de aluminio negro azabache de 46 mm • Correa deportiva negra – M/L",
+    "plataforma": "ml",
+    "antes": 8699,
+    "ahora": 7627,
+    "ahorro": 1072,
+    "pct": 12,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "23",
+    "nombre": "Galaxy Watch Ultra2 47mm (LTE) Plata",
+    "plataforma": "ml",
+    "antes": 10525,
+    "ahora": 9399,
+    "ahorro": 1126,
+    "pct": 11,
+    "fecha": "2026-12-22"
    },
    {
     "id": "121",
@@ -5045,16 +5408,6 @@
     "ahorro": 102,
     "pct": 9,
     "fecha": "2026-12-16"
-   },
-   {
-    "id": "89",
-    "nombre": "Smartwatch G-tide R6 Pro Con Gps Bluetooth 128 Mb De Ram Sensor De Altitud - Barómetro Caja Gris",
-    "plataforma": "ml",
-    "antes": 1310,
-    "ahora": 1198,
-    "ahorro": 112,
-    "pct": 9,
-    "fecha": "2026-12-22"
    },
    {
     "id": "21",
@@ -5107,6 +5460,16 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "26",
+    "nombre": "Smartwatches KUMI M2 Reloj Inteligente 1.83\", Smart Watch Hombre, Llamada Bluetooth, 2ATM, Notificación De Mensajes, Reloj Smartwatch, Con Gestión De La Salud De La, Asistente De Voz y ChatGPT,Plata",
+    "plataforma": "ml",
+    "antes": 400,
+    "ahora": 377,
+    "ahorro": 23,
+    "pct": 6,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "45",
     "nombre": "Reloj Smartwatch Inteligente Feipuqu W90Pro ChatGpt GPS Reloj Deportivo Linterna Luz LED Hombre Llamadas Bluetooth 900 mAh 120 Días Batería Asistente De Voz 1.43\" AMOLED Impermeable Mujer Metal Negro",
     "plataforma": "ml",
@@ -5137,16 +5500,6 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "83",
-    "nombre": "Smartwatch mujer FoxBox P45 Reloj Inteligente Dorado con Llamadas Bluetooth y Resistencia IP67 para Android y iOS",
-    "plataforma": "ml",
-    "antes": 392,
-    "ahora": 367,
-    "ahorro": 25,
-    "pct": 6,
-    "fecha": "2026-12-16"
-   },
-   {
     "id": "128",
     "nombre": "Reloj Redmi Watch 6 Active AMOLED 1.85 Pulgadas Hasta 18 Días de Batería Plateado",
     "plataforma": "ml",
@@ -5157,14 +5510,34 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "73",
-    "nombre": "Smartwatch Reloj Inteligente Olsen Pantalla AMOLED Bluetooth Llamadas IP68 Color Negro",
+    "id": "152",
+    "nombre": "Reloj Inteligente Mujer MiracoRun GTX12 Rosa, Smartwatch con Pantalla AMOLED 1.99\", Llamadas Bluetooth, 100+ Modos Deportivos, Salud Femenina, Sueño, 2 Correas, iPhone y Android",
     "plataforma": "ml",
-    "antes": 799,
-    "ahora": 759,
-    "ahorro": 40,
+    "antes": 1288,
+    "ahora": 1218,
+    "ahorro": 70,
     "pct": 5,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "182",
+    "nombre": "Smartwatch Gtide R3 con Llamadas para Hombre y Mujer",
+    "plataforma": "ml",
+    "antes": 477,
+    "ahora": 455,
+    "ahorro": 22,
+    "pct": 5,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "52",
+    "nombre": "Reloj Inteligente Hombre Deportivo Smartwatch GPS Gpt Blackview W10Pro 600mAh 30 Días Batería 1.83\" Bluetooth Llamada Luz Led Asistente Voz De Deportivo 5ATM Impermeable Modos Deporte Monitor Negro",
+    "plataforma": "ml",
+    "antes": 795,
+    "ahora": 760,
+    "ahorro": 35,
+    "pct": 4,
+    "fecha": "2026-12-18"
    },
    {
     "id": "76",
@@ -5227,6 +5600,16 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "83",
+    "nombre": "Smartwatch mujer FoxBox P45 Reloj Inteligente Dorado con Llamadas Bluetooth y Resistencia IP67 para Android y iOS",
+    "plataforma": "ml",
+    "antes": 392,
+    "ahora": 379,
+    "ahorro": 13,
+    "pct": 3,
+    "fecha": "2026-12-16"
+   },
+   {
     "id": "85",
     "nombre": "Smart Watch Infinix Xw5e Black",
     "plataforma": "ml",
@@ -5243,6 +5626,16 @@
     "antes": 3463,
     "ahora": 3368,
     "ahorro": 95,
+    "pct": 3,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "139",
+    "nombre": "Smartwatch Amoled Blanco Watch D2 Huawei",
+    "plataforma": "ml",
+    "antes": 6829,
+    "ahora": 6624,
+    "ahorro": 205,
     "pct": 3,
     "fecha": "2026-12-22"
    },
@@ -5315,16 +5708,6 @@
     "ahorro": 20,
     "pct": 2,
     "fecha": "2026-12-21"
-   },
-   {
-    "id": "152",
-    "nombre": "Reloj Inteligente Mujer MiracoRun GTX12 Rosa, Smartwatch con Pantalla AMOLED 1.99\", Llamadas Bluetooth, 100+ Modos Deportivos, Salud Femenina, Sueño, 2 Correas, iPhone y Android",
-    "plataforma": "ml",
-    "antes": 1288,
-    "ahora": 1260,
-    "ahorro": 28,
-    "pct": 2,
-    "fecha": "2026-12-19"
    },
    {
     "id": "166",
@@ -5437,16 +5820,6 @@
     "fecha": "2026-12-16"
    },
    {
-    "id": "23",
-    "nombre": "Galaxy Watch Ultra2 47mm (LTE) Plata",
-    "plataforma": "ml",
-    "antes": 10525,
-    "ahora": 10518,
-    "ahorro": 7,
-    "pct": 0,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "84",
     "nombre": "SUUNTO Run Reloj deportivo GPS, pantalla AMOLED ligera de 1,32 pulgadas, correa de tela en color lima, GNSS de doble frecuencia, 12 días de autonomía, pantalla táctil, más de 34 modos de deporte",
     "plataforma": "ml",
@@ -5469,16 +5842,6 @@
   ],
   "tecnologia_bocinas": [
    {
-    "id": "25",
-    "nombre": "Altavoz inteligente Echo Pop Amazon Black",
-    "plataforma": "ml",
-    "antes": 1500,
-    "ahora": 1099,
-    "ahorro": 401,
-    "pct": 27,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "61",
     "nombre": "Bocina inteligente Apple HomePod (2.ª generación) con asistente virtual Siri color blanco",
     "plataforma": "ml",
@@ -5499,13 +5862,13 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "boc_mlm58978915",
-    "nombre": "Asistente Virtual Amazon Echo Dot 5ta Gen Blanco Glacier White",
+    "id": "boc_mlm63425652",
+    "nombre": "Amazon Echo Show 11 – Pantalla Inteligente Full HD de 11\" con Alexa",
     "plataforma": "ml",
-    "antes": 1548,
-    "ahora": 1189,
-    "ahorro": 359,
-    "pct": 23,
+    "antes": 5199,
+    "ahora": 3969,
+    "ahorro": 1230,
+    "pct": 24,
     "fecha": "2026-12-22"
    },
    {
@@ -5519,16 +5882,6 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "boc_mlm63425652",
-    "nombre": "Amazon Echo Show 11 – Pantalla Inteligente Full HD de 11\" con Alexa",
-    "plataforma": "ml",
-    "antes": 5199,
-    "ahora": 4024,
-    "ahorro": 1175,
-    "pct": 23,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "66",
     "nombre": "Bocina inteligente Apple HomePod (2.ª generación) con asistente virtual Siri color medianoche",
     "plataforma": "ml",
@@ -5537,6 +5890,16 @@
     "ahorro": 2004,
     "pct": 22,
     "fecha": "2026-12-19"
+   },
+   {
+    "id": "boc_mlm58978915",
+    "nombre": "Asistente Virtual Amazon Echo Dot 5ta Gen Blanco Glacier White",
+    "plataforma": "ml",
+    "antes": 1548,
+    "ahora": 1231,
+    "ahorro": 317,
+    "pct": 20,
+    "fecha": "2026-12-22"
    },
    {
     "id": "boc_mlm44711929",
@@ -5619,6 +5982,16 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "6",
+    "nombre": "Amazon Echo Show 8 Última Generación Pantalla HD 8.7\" con Audio Espacial y Alexa+ Negro Gen4",
+    "plataforma": "ml",
+    "antes": 3385,
+    "ahora": 2788,
+    "ahorro": 597,
+    "pct": 18,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "78",
     "nombre": "Amazon Echo Pop Kids Para Niños Color Princesas",
     "plataforma": "ml",
@@ -5629,14 +6002,44 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "2",
-    "nombre": "Amazon ECHO SHOW Echo Show 5 (3rd Gen) con asistente virtual Alexa, pantalla integrada de 5.5\" color glacier white",
+    "id": "11",
+    "nombre": "Amazon Echo Show 8 Última Generación Pantalla HD 8.7\" con Audio Espacial y Alexa+ Blanco Glaciar.",
     "plataforma": "ml",
-    "antes": 1773,
-    "ahora": 1541,
-    "ahorro": 232,
+    "antes": 3297,
+    "ahora": 2753,
+    "ahorro": 544,
+    "pct": 16,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "boc_mlm68975072",
+    "nombre": "Amazon Echo Spot Bocina Inteligente Pantalla Con Reloj White Blanco",
+    "plataforma": "ml",
+    "antes": 1499,
+    "ahora": 1269,
+    "ahorro": 230,
+    "pct": 15,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "3",
+    "nombre": "Bocina Inteligente Amazon Echo Spot con Alexa y Pantalla Táctil Azul",
+    "plataforma": "ml",
+    "antes": 1499,
+    "ahora": 1305,
+    "ahorro": 194,
     "pct": 13,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "45",
+    "nombre": "Pantalla Inteligente Amazon Echo Show 11 de 11\" Grafito con Alexa y Audio Espacial",
+    "plataforma": "ml",
+    "antes": 4389,
+    "ahora": 3871,
+    "ahorro": 518,
+    "pct": 12,
+    "fecha": "2026-12-22"
    },
    {
     "id": "boc_mlm17385336",
@@ -5649,16 +6052,6 @@
     "fecha": "2026-12-13"
    },
    {
-    "id": "6",
-    "nombre": "Amazon Echo Show 8 Última Generación Pantalla HD 8.7\" con Audio Espacial y Alexa+ Negro Gen4",
-    "plataforma": "ml",
-    "antes": 3385,
-    "ahora": 3084,
-    "ahorro": 301,
-    "pct": 9,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "42",
     "nombre": "Amazon Echo Dot Echo Dot (5th Gen) con asistente virtual Alexa color deep sea blue",
     "plataforma": "ml",
@@ -5669,34 +6062,14 @@
     "fecha": "2026-12-16"
    },
    {
-    "id": "boc_mlm23995388",
-    "nombre": "Amazon Echo Pop C2H4R9 con asistente virtual Alexa Control de Voz Charcoal",
+    "id": "2",
+    "nombre": "Amazon ECHO SHOW Echo Show 5 (3rd Gen) con asistente virtual Alexa, pantalla integrada de 5.5\" color glacier white",
     "plataforma": "ml",
-    "antes": 979,
-    "ahora": 899,
-    "ahorro": 80,
+    "antes": 1773,
+    "ahora": 1630,
+    "ahorro": 143,
     "pct": 8,
-    "fecha": "2026-12-22"
-   },
-   {
-    "id": "11",
-    "nombre": "Amazon Echo Show 8 Última Generación Pantalla HD 8.7\" con Audio Espacial y Alexa+ Blanco Glaciar.",
-    "plataforma": "ml",
-    "antes": 3297,
-    "ahora": 3036,
-    "ahorro": 261,
-    "pct": 8,
-    "fecha": "2026-12-22"
-   },
-   {
-    "id": "29",
-    "nombre": "Echo Pop Alexa Altavoz Compacto Inteligente Color Negro",
-    "plataforma": "ml",
-    "antes": 1193,
-    "ahora": 1099,
-    "ahorro": 94,
-    "pct": 8,
-    "fecha": "2026-12-19"
+    "fecha": "2026-12-21"
    },
    {
     "id": "49",
@@ -5706,6 +6079,16 @@
     "ahora": 1285,
     "ahorro": 114,
     "pct": 8,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "1",
+    "nombre": "Amazon Echo Dot 5ª Generación Parlante Inteligente con Alexa Color Deep Sea Blue",
+    "plataforma": "ml",
+    "antes": 1199,
+    "ahora": 1120,
+    "ahorro": 79,
+    "pct": 7,
     "fecha": "2026-12-22"
    },
    {
@@ -5729,6 +6112,26 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "boc_mlm61324434",
+    "nombre": "Alexa+ Echo Dot Max Sonido Envolvente, Color Grafito Graphite",
+    "plataforma": "ml",
+    "antes": 1749,
+    "ahora": 1654,
+    "ahorro": 95,
+    "pct": 5,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "57",
+    "nombre": "Grafito Echo Dot Max",
+    "plataforma": "ml",
+    "antes": 1749,
+    "ahora": 1654,
+    "ahorro": 95,
+    "pct": 5,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "93",
     "nombre": "Soporte Pared Bocina Alexa Echo Pop - Base Asistente Virtual Color Negro",
     "plataforma": "ml",
@@ -5743,28 +6146,28 @@
     "nombre": "Bocina Amazon Echo Show 5 3ra Generación 5.5 Pulgadas Negra Color Negro",
     "plataforma": "ml",
     "antes": 1799,
-    "ahora": 1739,
-    "ahorro": 60,
+    "ahora": 1750,
+    "ahorro": 49,
     "pct": 3,
     "fecha": "2026-12-21"
    },
    {
-    "id": "boc_mlm68975072",
-    "nombre": "Amazon Echo Spot Bocina Inteligente Pantalla Con Reloj White Blanco",
+    "id": "boc_mlm62334925",
+    "nombre": "Amazon Echo Dot Max Altavoz Alexa Color Amatista",
     "plataforma": "ml",
-    "antes": 1499,
-    "ahora": 1467,
-    "ahorro": 32,
-    "pct": 2,
-    "fecha": "2026-12-16"
+    "antes": 1759,
+    "ahora": 1700,
+    "ahorro": 59,
+    "pct": 3,
+    "fecha": "2026-12-22"
    },
    {
-    "id": "45",
-    "nombre": "Pantalla Inteligente Amazon Echo Show 11 de 11\" Grafito con Alexa y Audio Espacial",
+    "id": "boc_mlm23995388",
+    "nombre": "Amazon Echo Pop C2H4R9 con asistente virtual Alexa Control de Voz Charcoal",
     "plataforma": "ml",
-    "antes": 4389,
-    "ahora": 4299,
-    "ahorro": 90,
+    "antes": 979,
+    "ahora": 959,
+    "ahorro": 20,
     "pct": 2,
     "fecha": "2026-12-22"
    },
@@ -5773,9 +6176,9 @@
     "nombre": "Amazon Echo Pop Kids Para Niños Color Marvel",
     "plataforma": "ml",
     "antes": 872,
-    "ahora": 866,
-    "ahorro": 6,
-    "pct": 1,
+    "ahora": 854,
+    "ahorro": 18,
+    "pct": 2,
     "fecha": "2026-12-22"
    },
    {
@@ -5821,6 +6224,16 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "android-w555-w-555-64gb-4gb",
+    "nombre": "W555 W-555 64GB/4GB RAM",
+    "plataforma": "ml",
+    "antes": 1575,
+    "ahora": 1257,
+    "ahorro": 318,
+    "pct": 20,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "android-motorola-edge-70-fusion-256gb-8gb",
     "nombre": "Motorola Edge 70 Fusion 256GB/8GB RAM",
     "plataforma": "ml",
@@ -5841,24 +6254,24 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "android-samsung-galaxy-s25-ultra-256gb-12gb",
-    "nombre": "Samsung Galaxy S25 Ultra 256GB/12GB RAM",
+    "id": "android-xiaomi-redmi-note-15-pro-256gb-8gb-2",
+    "nombre": "Xiaomi Redmi Note 15 Pro 256GB/8GB RAM",
     "plataforma": "ml",
-    "antes": 22999,
-    "ahora": 18499,
-    "ahorro": 4500,
+    "antes": 9999,
+    "ahora": 7999,
+    "ahorro": 2000,
     "pct": 20,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
    },
    {
-    "id": "android-xiaomi-17t-pro-512gb-12gb",
-    "nombre": "Xiaomi 17T Pro 512GB/12GB RAM",
+    "id": "android-google-pixel-10-256gb-12gb",
+    "nombre": "Google Pixel 10 256GB/12GB RAM",
     "plataforma": "ml",
-    "antes": 20999,
-    "ahora": 16999,
-    "ahorro": 4000,
-    "pct": 19,
-    "fecha": "2026-12-11"
+    "antes": 15999,
+    "ahora": 13100,
+    "ahorro": 2899,
+    "pct": 18,
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-samsung-galaxy-s26-plus-256gb-12gb",
@@ -5881,6 +6294,26 @@
     "fecha": "2026-12-18"
    },
    {
+    "id": "android-samsung-galaxy-s25-ultra-256gb-12gb",
+    "nombre": "Samsung Galaxy S25 Ultra 256GB/12GB RAM",
+    "plataforma": "ml",
+    "antes": 22999,
+    "ahora": 19202,
+    "ahorro": 3797,
+    "pct": 17,
+    "fecha": "2026-12-21"
+   },
+   {
+    "id": "android-motorola-edge-60-fusion-256gb-8gb",
+    "nombre": "Motorola Edge 60 Fusion 256GB/8GB RAM",
+    "plataforma": "ml",
+    "antes": 6299,
+    "ahora": 5469,
+    "ahorro": 830,
+    "pct": 13,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "android-motorola-signature-1024gb-16gb",
     "nombre": "Motorola Edge 60 Signature 1024GB/16GB RAM",
     "plataforma": "ml",
@@ -5889,6 +6322,16 @@
     "ahorro": 3095,
     "pct": 12,
     "fecha": "2026-12-11"
+   },
+   {
+    "id": "android-huawei-nova-14-pro-512gb-12gb",
+    "nombre": "Huawei nova 14 pro 512GB/12GB RAM",
+    "plataforma": "ml",
+    "antes": 12999,
+    "ahora": 11499,
+    "ahorro": 1500,
+    "pct": 12,
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-motorola-moto-g06-128gb-4gb",
@@ -5921,14 +6364,24 @@
     "fecha": "2026-12-16"
    },
    {
-    "id": "android-w555-w-555-64gb-4gb",
-    "nombre": "W555 W-555 64GB/4GB RAM",
+    "id": "android-blackview-fort-256gb-18gb",
+    "nombre": "Blackview FORT 256GB/18GB RAM",
     "plataforma": "ml",
-    "antes": 1575,
-    "ahora": 1440,
-    "ahorro": 135,
+    "antes": 4058,
+    "ahora": 3675,
+    "ahorro": 383,
     "pct": 9,
-    "fecha": "2026-12-19"
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-xiaomi-17t-512gb-12gb",
+    "nombre": "Xiaomi 17T 512GB/12GB RAM",
+    "plataforma": "ml",
+    "antes": 13720,
+    "ahora": 12430,
+    "ahorro": 1290,
+    "pct": 9,
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-samsung-s25fe-256gb-8gb",
@@ -5941,24 +6394,74 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "android-motorola-razr-70-512gb-12gb",
-    "nombre": "Motorola Razr 70 512GB/12GB RAM",
+    "id": "android-xiaomi-redmi-note-15-256gb-8gb-2",
+    "nombre": "Xiaomi Redmi Note 15 256GB/8GB RAM",
     "plataforma": "ml",
-    "antes": 20579,
-    "ahora": 18943,
-    "ahorro": 1636,
+    "antes": 4799,
+    "ahora": 4364,
+    "ahorro": 435,
+    "pct": 9,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-honor-play20c-64gb-4gb",
+    "nombre": "Honor Play20C 64GB/4GB RAM",
+    "plataforma": "ml",
+    "antes": 2799,
+    "ahora": 2589,
+    "ahorro": 210,
     "pct": 8,
-    "fecha": "2026-12-19"
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-samsung-samsung-galaxy-z-fold8-512gb-12gb",
+    "nombre": "Samsung Samsung Galaxy Z Fold8 512GB/12GB RAM",
+    "plataforma": "ml",
+    "antes": 31999,
+    "ahora": 29399,
+    "ahorro": 2600,
+    "pct": 8,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-motorola-moto-g17-128gb-4gb",
+    "nombre": "Motorola Moto G17 128GB/4GB RAM",
+    "plataforma": "ml",
+    "antes": 3399,
+    "ahora": 3159,
+    "ahorro": 240,
+    "pct": 7,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-google-pixel-11-256gb-12gb",
+    "nombre": "Google Pixel 11 256GB/12GB RAM",
+    "plataforma": "ml",
+    "antes": 18914,
+    "ahora": 17630,
+    "ahorro": 1284,
+    "pct": 7,
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-xiaomi-redmi-17-128gb-4gb",
     "nombre": "Xiaomi Redmi 17 128GB/4GB RAM",
     "plataforma": "ml",
     "antes": 4265,
-    "ahora": 4007,
-    "ahorro": 258,
+    "ahora": 4009,
+    "ahorro": 256,
     "pct": 6,
     "fecha": "2026-12-17"
+   },
+   {
+    "id": "android-motorola-razr-70-512gb-12gb",
+    "nombre": "Motorola Razr 70 512GB/12GB RAM",
+    "plataforma": "ml",
+    "antes": 20579,
+    "ahora": 19317,
+    "ahorro": 1262,
+    "pct": 6,
+    "fecha": "2026-12-19"
    },
    {
     "id": "android-google-pixel-11-pro-512gb-16gb",
@@ -5969,6 +6472,16 @@
     "ahorro": 1580,
     "pct": 6,
     "fecha": "2026-12-21"
+   },
+   {
+    "id": "android-doogee-note58-pro-256gb-32gb",
+    "nombre": "Doogee Note58 Pro 256GB/32GB RAM",
+    "plataforma": "ml",
+    "antes": 3585,
+    "ahora": 3408,
+    "ahorro": 177,
+    "pct": 5,
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-google-pixel-10a-256gb-8gb",
@@ -5985,10 +6498,40 @@
     "nombre": "Realme Edición Harry Potter 256GB/12GB RAM",
     "plataforma": "ml",
     "antes": 15383,
-    "ahora": 14656,
-    "ahorro": 727,
+    "ahora": 14670,
+    "ahorro": 713,
     "pct": 5,
     "fecha": "2026-12-16"
+   },
+   {
+    "id": "android-samsung-a16-128gb-4gb",
+    "nombre": "Samsung A16 128GB/4GB RAM",
+    "plataforma": "ml",
+    "antes": 3499,
+    "ahora": 3349,
+    "ahorro": 150,
+    "pct": 4,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-samsung-a17-mediatek-helio-g99-128gb-4gb",
+    "nombre": "Samsung A17 (MediaTek Helio G99) 128GB/4GB RAM",
+    "plataforma": "ml",
+    "antes": 3899,
+    "ahora": 3742,
+    "ahorro": 157,
+    "pct": 4,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-doogee-s200e-256gb-48gb",
+    "nombre": "Doogee S200E 256GB/48GB RAM",
+    "plataforma": "ml",
+    "antes": 7970,
+    "ahora": 7691,
+    "ahorro": 279,
+    "pct": 4,
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-xiaomi-redmi-17-256gb-4gb",
@@ -6001,6 +6544,16 @@
     "fecha": "2026-12-16"
    },
    {
+    "id": "android-motorola-g34-128gb-8gb",
+    "nombre": "Motorola G34 128GB/8GB RAM",
+    "plataforma": "ml",
+    "antes": 3599,
+    "ahora": 3444,
+    "ahorro": 155,
+    "pct": 4,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "android-tecno-pova-8-pro-256gb-8gb",
     "nombre": "Tecno Pova 8 Pro 256GB/8GB RAM",
     "plataforma": "ml",
@@ -6011,54 +6564,24 @@
     "fecha": "2026-12-16"
    },
    {
-    "id": "android-huawei-nova-13-512gb-12gb",
-    "nombre": "Huawei Nova 13 512GB/12GB RAM",
+    "id": "android-samsung-galaxy-s25-edge-256gb-12gb",
+    "nombre": "Samsung Galaxy S25 Edge 256GB/12GB RAM",
     "plataforma": "ml",
-    "antes": 8999,
-    "ahora": 8599,
-    "ahorro": 400,
+    "antes": 17991,
+    "ahora": 17199,
+    "ahorro": 792,
     "pct": 4,
-    "fecha": "2026-12-21"
-   },
-   {
-    "id": "android-xiaomi-redmi-note-15-256gb-8gb-2",
-    "nombre": "Xiaomi Redmi Note 15 256GB/8GB RAM",
-    "plataforma": "ml",
-    "antes": 4799,
-    "ahora": 4599,
-    "ahorro": 200,
-    "pct": 4,
-    "fecha": "2026-12-21"
-   },
-   {
-    "id": "android-samsung-a16-128gb-4gb",
-    "nombre": "Samsung A16 128GB/4GB RAM",
-    "plataforma": "ml",
-    "antes": 3499,
-    "ahora": 3399,
-    "ahorro": 100,
-    "pct": 3,
-    "fecha": "2026-12-21"
-   },
-   {
-    "id": "android-doogee-s200e-256gb-48gb",
-    "nombre": "Doogee S200E 256GB/48GB RAM",
-    "plataforma": "ml",
-    "antes": 7970,
-    "ahora": 7737,
-    "ahorro": 233,
-    "pct": 3,
-    "fecha": "2026-12-18"
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-oppo-reno13-5g-256gb-12gb",
     "nombre": "Oppo Reno13 5G 256GB/12GB RAM",
     "plataforma": "ml",
     "antes": 9450,
-    "ahora": 9175,
-    "ahorro": 275,
+    "ahora": 9121,
+    "ahorro": 329,
     "pct": 3,
-    "fecha": "2026-12-18"
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-infinix-note-60-pro-256gb-8gb",
@@ -6081,16 +6604,6 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "android-google-pixel-11-256gb-12gb",
-    "nombre": "Google Pixel 11 256GB/12GB RAM",
-    "plataforma": "ml",
-    "antes": 18914,
-    "ahora": 18399,
-    "ahorro": 515,
-    "pct": 3,
-    "fecha": "2026-12-19"
-   },
-   {
     "id": "android-google-pixel-11-512gb-12gb-2",
     "nombre": "Google Pixel 11 512GB/12GB RAM",
     "plataforma": "ml",
@@ -6099,26 +6612,6 @@
     "ahorro": 716,
     "pct": 3,
     "fecha": "2026-12-21"
-   },
-   {
-    "id": "android-nothing-tech-nothing-phone-4b-128gb-8gb",
-    "nombre": "Nothing Tech Nothing Phone (4b) 128GB/8GB RAM",
-    "plataforma": "ml",
-    "antes": 6810,
-    "ahora": 6635,
-    "ahorro": 175,
-    "pct": 3,
-    "fecha": "2026-12-21"
-   },
-   {
-    "id": "android-motorola-motorola-g67-4gb-256gb-256gb-4gb",
-    "nombre": "Motorola Motorola G67 4GB 256GB 256GB/4GB RAM",
-    "plataforma": "ml",
-    "antes": 4999,
-    "ahora": 4919,
-    "ahorro": 80,
-    "pct": 2,
-    "fecha": "2026-12-02"
    },
    {
     "id": "android-huawei-nova-14-256gb-12gb",
@@ -6131,14 +6624,44 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "android-xiaomi-17-256gb-12gb",
+    "nombre": "Xiaomi 17 256GB/12GB RAM",
+    "plataforma": "ml",
+    "antes": 19947,
+    "ahora": 19628,
+    "ahorro": 319,
+    "pct": 2,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-samsung-galaxy-a37-5g-256gb-8gb",
+    "nombre": "Samsung Galaxy A37 5G 256GB/8GB RAM",
+    "plataforma": "ml",
+    "antes": 7119,
+    "ahora": 6990,
+    "ahorro": 129,
+    "pct": 2,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "android-nothing-phone-3a-lite-256gb-8gb",
     "nombre": "Nothing Phone (3a) Lite 256GB/8GB RAM",
     "plataforma": "ml",
     "antes": 5526,
-    "ahora": 5403,
-    "ahorro": 123,
+    "ahora": 5406,
+    "ahorro": 120,
     "pct": 2,
     "fecha": "2026-12-16"
+   },
+   {
+    "id": "android-xiaomi-poco-m7-256gb-8gb",
+    "nombre": "Xiaomi POCO M7 256GB/8GB RAM",
+    "plataforma": "ml",
+    "antes": 4499,
+    "ahora": 4399,
+    "ahorro": 100,
+    "pct": 2,
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-motorola-motorola-razr-60-ultra-1gb-16gb",
@@ -6151,34 +6674,64 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "android-oppo-reno14-5g-512gb-12gb",
-    "nombre": "Oppo Reno14 5G 512GB/12GB RAM",
+    "id": "android-nothing-tech-nothing-phone-4a-256gb-12gb",
+    "nombre": "Nothing Tech Nothing Phone (4a) 256GB/12GB RAM",
     "plataforma": "ml",
-    "antes": 10905,
-    "ahora": 10844,
-    "ahorro": 61,
+    "antes": 8804,
+    "ahora": 8621,
+    "ahorro": 183,
+    "pct": 2,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-oukitel-c62pro-256gb-8gb",
+    "nombre": "Oukitel C62pro 256GB/8GB RAM",
+    "plataforma": "ml",
+    "antes": 3559,
+    "ahora": 3538,
+    "ahorro": 21,
     "pct": 1,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-nothing-nothing-phone-3a-128gb-8gb",
+    "nombre": "Nothing NOTHING Phone (3a) 128GB/8GB RAM",
+    "plataforma": "ml",
+    "antes": 7644,
+    "ahora": 7598,
+    "ahorro": 46,
+    "pct": 1,
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-oscal-flat-3c-mini-32gb-12gb",
     "nombre": "Oscal FLAT 3C Mini 32GB/12GB RAM",
     "plataforma": "ml",
     "antes": 1529,
-    "ahora": 1509,
-    "ahorro": 20,
+    "ahora": 1510,
+    "ahorro": 19,
     "pct": 1,
     "fecha": "2026-12-16"
    },
    {
-    "id": "android-xiaomi-17-256gb-12gb",
-    "nombre": "Xiaomi 17 256GB/12GB RAM",
+    "id": "android-xiaomi-17t-pro-256gb-12gb",
+    "nombre": "Xiaomi 17T Pro 256GB/12GB RAM",
     "plataforma": "ml",
-    "antes": 19947,
-    "ahora": 19746,
-    "ahorro": 201,
+    "antes": 20371,
+    "ahora": 20250,
+    "ahorro": 121,
     "pct": 1,
-    "fecha": "2026-12-18"
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-honor-600-5g-256gb-8gb",
+    "nombre": "HONOR 600 5G 256GB/8GB RAM",
+    "plataforma": "ml",
+    "antes": 13769,
+    "ahora": 13639,
+    "ahorro": 130,
+    "pct": 1,
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-xiaomi-poco-c85-256gb-8gb",
@@ -6191,14 +6744,64 @@
     "fecha": "2026-12-16"
    },
    {
+    "id": "android-doogee-s119-512gb-32gb",
+    "nombre": "Doogee S119 512GB/32GB RAM",
+    "plataforma": "ml",
+    "antes": 6777,
+    "ahora": 6736,
+    "ahorro": 41,
+    "pct": 1,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "android-samsung-galaxy-s25-ultra-512gb-12gb",
     "nombre": "Samsung Galaxy S25 Ultra 512GB/12GB RAM",
     "plataforma": "ml",
     "antes": 18999,
-    "ahora": 18880,
-    "ahorro": 119,
+    "ahora": 18799,
+    "ahorro": 200,
     "pct": 1,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-cubot-a50-128gb-6gb",
+    "nombre": "Cubot A50 128GB/6GB RAM",
+    "plataforma": "ml",
+    "antes": 2906,
+    "ahora": 2889,
+    "ahorro": 17,
+    "pct": 1,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-samsung-a56-256gb-8gb-2",
+    "nombre": "Samsung A56 256GB/8GB RAM",
+    "plataforma": "ml",
+    "antes": 8047,
+    "ahora": 7999,
+    "ahorro": 48,
+    "pct": 1,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-nothing-nothing-phone-3a-pro-256gb-12gb",
+    "nombre": "Nothing NOTHING Phone (3a) Pro 256GB/12GB RAM",
+    "plataforma": "ml",
+    "antes": 9371,
+    "ahora": 9315,
+    "ahorro": 56,
+    "pct": 1,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-nothing-nothing-phone-3a-256gb-12gb-3",
+    "nombre": "Nothing NOTHING Phone (3a) 256GB/12GB RAM",
+    "plataforma": "ml",
+    "antes": 7966,
+    "ahora": 7919,
+    "ahorro": 47,
+    "pct": 1,
+    "fecha": "2026-12-22"
    },
    {
     "id": "android-samsung-galaxy-a56-128gb-8gb",
@@ -6211,6 +6814,16 @@
     "fecha": "2026-12-19"
    },
    {
+    "id": "android-motorola-motorola-g67-4gb-256gb-256gb-4gb",
+    "nombre": "Motorola Motorola G67 4GB 256GB 256GB/4GB RAM",
+    "plataforma": "ml",
+    "antes": 4999,
+    "ahora": 4989,
+    "ahorro": 10,
+    "pct": 0,
+    "fecha": "2026-12-02"
+   },
+   {
     "id": "android-infinix-hot-70-128gb-4gb",
     "nombre": "Infinix HOT 70 128GB/4GB RAM",
     "plataforma": "ml",
@@ -6221,35 +6834,55 @@
     "fecha": "2026-12-11"
    },
    {
-    "id": "android-honor-play20c-64gb-4gb",
-    "nombre": "Honor Play20C 64GB/4GB RAM",
+    "id": "android-blackview-bv4800-pro-128gb-12gb",
+    "nombre": "Blackview BV4800 Pro 128GB/12GB RAM",
     "plataforma": "ml",
-    "antes": 2799,
-    "ahora": 2789,
-    "ahorro": 10,
+    "antes": 3316,
+    "ahora": 3308,
+    "ahorro": 8,
+    "pct": 0,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-motorola-razr-60-256gb-12gb",
+    "nombre": "Motorola Razr 60 256GB/12GB RAM",
+    "plataforma": "ml",
+    "antes": 11169,
+    "ahora": 11168,
+    "ahorro": 1,
+    "pct": 0,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "android-nothing-tech-nothing-phone-4b-128gb-8gb",
+    "nombre": "Nothing Tech Nothing Phone (4b) 128GB/8GB RAM",
+    "plataforma": "ml",
+    "antes": 6810,
+    "ahora": 6806,
+    "ahorro": 4,
     "pct": 0,
     "fecha": "2026-12-21"
    }
   ],
   "celulares_iphone": [
    {
-    "id": "apple-iphone-17-pro-max-256gb-esim-ml-2",
-    "nombre": "iPhone 17 Pro Max 256GB",
-    "plataforma": "ml",
-    "antes": 32199,
-    "ahora": 28999,
-    "ahorro": 3200,
-    "pct": 10,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "apple-iphone-17-256gb-esim-ml-2",
     "nombre": "iPhone 17 256GB",
     "plataforma": "ml",
     "antes": 22304,
-    "ahora": 20599,
-    "ahorro": 1705,
-    "pct": 8,
+    "ahora": 19999,
+    "ahorro": 2305,
+    "pct": 10,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "apple-iphone-17-pro-max-256gb-esim-ml-2",
+    "nombre": "iPhone 17 Pro Max 256GB",
+    "plataforma": "ml",
+    "antes": 32199,
+    "ahora": 28849,
+    "ahorro": 3350,
+    "pct": 10,
     "fecha": "2026-12-22"
    },
    {
@@ -6261,16 +6894,6 @@
     "ahorro": 1600,
     "pct": 6,
     "fecha": "2026-12-04"
-   },
-   {
-    "id": "apple-iphone-16-128gb",
-    "nombre": "iPhone 16 128GB",
-    "plataforma": "ml",
-    "antes": 17497,
-    "ahora": 16999,
-    "ahorro": 498,
-    "pct": 3,
-    "fecha": "2026-12-16"
    }
   ],
   "cafeteras": [
@@ -6295,6 +6918,16 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "56",
+    "nombre": "Cafetera Industria Percoladora 45 Tazas Hamilton Beach 40518",
+    "plataforma": "ml",
+    "antes": 1585,
+    "ahora": 902,
+    "ahorro": 683,
+    "pct": 43,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "104",
     "nombre": "Bogner Cafetera Digital De Goteo Capacidad 12 Tazas Bdcm12r",
     "plataforma": "ml",
@@ -6303,16 +6936,6 @@
     "ahorro": 390,
     "pct": 42,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "56",
-    "nombre": "Cafetera Industria Percoladora 45 Tazas Hamilton Beach 40518",
-    "plataforma": "ml",
-    "antes": 1585,
-    "ahora": 930,
-    "ahorro": 655,
-    "pct": 41,
-    "fecha": "2026-12-19"
    },
    {
     "id": "cafetera-mlm74606752-61",
@@ -6339,10 +6962,10 @@
     "nombre": "Cafetera Espresso Superautomática Krups EA815050, Molino Integrado, Espumador de Leche, Pantalla LCD, Limpieza Automática, Café de Grano Entero, Espresso y Cappuccino en Casa",
     "plataforma": "ml",
     "antes": 11462,
-    "ahora": 8039,
-    "ahorro": 3423,
+    "ahora": 7999,
+    "ahorro": 3463,
     "pct": 30,
-    "fecha": "2026-12-18"
+    "fecha": "2026-12-22"
    },
    {
     "id": "cafetera-mlm38492826-20",
@@ -6353,16 +6976,6 @@
     "ahorro": 903,
     "pct": 28,
     "fecha": "2026-12-16"
-   },
-   {
-    "id": "59",
-    "nombre": "Cafetera Industrial Hamilton Beach 40515 Percoladora 45 Taza Color Gris",
-    "plataforma": "ml",
-    "antes": 1149,
-    "ahora": 829,
-    "ahorro": 320,
-    "pct": 28,
-    "fecha": "2026-12-17"
    },
    {
     "id": "23",
@@ -6465,6 +7078,16 @@
     "fecha": "2026-12-11"
    },
    {
+    "id": "31",
+    "nombre": "Cafetera 12 Tazas Hamilton Beach Jarra De Acero 46391 Color Negro",
+    "plataforma": "ml",
+    "antes": 1540,
+    "ahora": 1278,
+    "ahorro": 262,
+    "pct": 17,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "48",
     "nombre": "Cafetera Espresso Superautomática Krups EA8178MX, Molino Integrado, Espumador de Leche, Limpieza Automática, Café de Grano Entero, Panel Intuitivo, Espresso y Cappuccino en Casa",
     "plataforma": "ml",
@@ -6525,6 +7148,16 @@
     "fecha": "2026-12-09"
    },
    {
+    "id": "19",
+    "nombre": "Genio S Cafetera Cápsulas Nescafé Dolce Gusto Color Carbón",
+    "plataforma": "ml",
+    "antes": 2599,
+    "ahora": 2198,
+    "ahorro": 401,
+    "pct": 15,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "cafetera-mlm37435884-19",
     "nombre": "Cafetera Easy Measure De 14 Tazas 46220 Hamilton Beach 120V",
     "plataforma": "ml",
@@ -6565,6 +7198,16 @@
     "fecha": "2026-12-14"
    },
    {
+    "id": "cafetera-mlm19722532-67",
+    "nombre": "Cafetera Krups Dolce Gusto Kp3408mx Genio S Plus Expresso Color Negro",
+    "plataforma": "ml",
+    "antes": 2668,
+    "ahora": 2349,
+    "ahorro": 319,
+    "pct": 12,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "41",
     "nombre": "Cafetera Percoladora Westinghouse 45 Tazas Gris Wkcn45 1000W Plateado Elegante Duradero",
     "plataforma": "ml",
@@ -6583,16 +7226,6 @@
     "ahorro": 1000,
     "pct": 10,
     "fecha": "2026-12-14"
-   },
-   {
-    "id": "cafetera-mlm63547237-13",
-    "nombre": "Cafetera Espresso Automática Maquina de Expresso Individual Capuchino Fika Rito 1.5 Litros 20 Bares",
-    "plataforma": "ml",
-    "antes": 1199,
-    "ahora": 1088,
-    "ahorro": 111,
-    "pct": 9,
-    "fecha": "2026-12-22"
    },
    {
     "id": "cafetera-mlm45002085-73",
@@ -6675,14 +7308,14 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "cafetera-mlm53715897-4",
-    "nombre": "Oster Cafetera, de 12 Tazas de Capacidad, con Filtro Reutilizable, Botón con Luz de Encendido y Apagado, Función Pausa y Servir, Ventanilla de Agua, Jarra con Medidas, Color Negro, BVSTDCS121B",
+    "id": "6",
+    "nombre": "Cafetera Hamilton Beach Urna Dispensadora 45 Tazas Con Luz Color Plateado",
     "plataforma": "ml",
-    "antes": 568,
-    "ahora": 535,
-    "ahorro": 33,
+    "antes": 949,
+    "ahora": 892,
+    "ahorro": 57,
     "pct": 6,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
    },
    {
     "id": "22",
@@ -6695,16 +7328,6 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "31",
-    "nombre": "Cafetera 12 Tazas Hamilton Beach Jarra De Acero 46391 Color Negro",
-    "plataforma": "ml",
-    "antes": 1540,
-    "ahora": 1452,
-    "ahorro": 88,
-    "pct": 6,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "cafetera-mlm37445228-51",
     "nombre": "Hamilton Beach 40730 Espresso 15 Bares Con Espumador Negro",
     "plataforma": "ml",
@@ -6713,6 +7336,16 @@
     "ahorro": 114,
     "pct": 5,
     "fecha": "2026-12-04"
+   },
+   {
+    "id": "33",
+    "nombre": "Cafetera Goteo Profesional Black & Decker Cm0755s 5 Tazas Color Negro/Acero inoxidable",
+    "plataforma": "ml",
+    "antes": 819,
+    "ahora": 779,
+    "ahorro": 40,
+    "pct": 5,
+    "fecha": "2026-12-22"
    },
    {
     "id": "cafetera-mlm41991775-1",
@@ -6745,14 +7378,14 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "34",
-    "nombre": "Raganet Hogar Urna Percoladora Corriente eléctrica - Negro/Plateado",
+    "id": "36",
+    "nombre": "Cafetera Expresso Con Molino Integrado Grande 1600w Maquina de Café Tipo Industrial Capuchino Fika Duo",
     "plataforma": "ml",
-    "antes": 699,
-    "ahora": 669,
-    "ahorro": 30,
+    "antes": 2903,
+    "ahora": 2801,
+    "ahorro": 102,
     "pct": 4,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
    },
    {
     "id": "51",
@@ -6763,6 +7396,16 @@
     "ahorro": 179,
     "pct": 4,
     "fecha": "2026-12-21"
+   },
+   {
+    "id": "86",
+    "nombre": "Cafetera Automática Powerxl Hace Café Helado Y Caliente 12tz Color Negro",
+    "plataforma": "ml",
+    "antes": 907,
+    "ahora": 869,
+    "ahorro": 38,
+    "pct": 4,
+    "fecha": "2026-12-22"
    },
    {
     "id": "cafetera-mlm54800255-71",
@@ -6805,16 +7448,6 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "6",
-    "nombre": "Cafetera Hamilton Beach Urna Dispensadora 45 Tazas Con Luz Color Plateado",
-    "plataforma": "ml",
-    "antes": 949,
-    "ahora": 921,
-    "ahorro": 28,
-    "pct": 3,
-    "fecha": "2026-12-17"
-   },
-   {
     "id": "10",
     "nombre": "Cafetera Percoladora Turmix 50 Tazas - Gris",
     "plataforma": "ml",
@@ -6845,6 +7478,16 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "cafetera-mlm80135052-34",
+    "nombre": "Máquina De Café Con Filtro Permanente Reutilizable Goteo Fika 1.7L Panel Touch Color Negro",
+    "plataforma": "ml",
+    "antes": 659,
+    "ahora": 649,
+    "ahorro": 10,
+    "pct": 2,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "cafetera-mlm6076298-36",
     "nombre": "Cafetera Oster Cafeteras para uso doméstico BVSTDC4411 automática plateada de goteo",
     "plataforma": "ml",
@@ -6865,6 +7508,26 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "3",
+    "nombre": "Cafetera Expresso Con Molino Automática Maquina de Expresso Individual Italiana Capuchino Fika Rito Set 1.5 Litros 1100W 15 Bares",
+    "plataforma": "ml",
+    "antes": 1429,
+    "ahora": 1399,
+    "ahorro": 30,
+    "pct": 2,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "65",
+    "nombre": "Cafetera Espresso Automática con Molino Koblenz, Espumador",
+    "plataforma": "ml",
+    "antes": 6448,
+    "ahora": 6319,
+    "ahorro": 129,
+    "pct": 2,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "67",
     "nombre": "Keurig Cafetera K-duo Para 12 Tazas Y Cafetera K-cup Color Negro",
     "plataforma": "ml",
@@ -6875,6 +7538,16 @@
     "fecha": "2026-12-19"
    },
    {
+    "id": "cafetera-mlm49547626-16",
+    "nombre": "Cafetera Nespresso Vertuo Pop Color Negro + Cápsulas de regalo",
+    "plataforma": "ml",
+    "antes": 2399,
+    "ahora": 2377,
+    "ahorro": 22,
+    "pct": 1,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "cafetera-mlm20778509-28",
     "nombre": "Molino De Café Hamilton Beach 80393",
     "plataforma": "ml",
@@ -6883,26 +7556,6 @@
     "ahorro": 4,
     "pct": 1,
     "fecha": "2026-12-19"
-   },
-   {
-    "id": "cafetera-mlm18997648-42",
-    "nombre": "Cafetera Black+Decker 12 Tazas con Filtro Permanente",
-    "plataforma": "ml",
-    "antes": 499,
-    "ahora": 493,
-    "ahorro": 6,
-    "pct": 1,
-    "fecha": "2026-12-16"
-   },
-   {
-    "id": "cafetera-mlm76442004-81",
-    "nombre": "De'longhi Cafetera De Espresso 2 En 1 Com532m 115v-60 Hz",
-    "plataforma": "ml",
-    "antes": 4999,
-    "ahora": 4935,
-    "ahorro": 64,
-    "pct": 1,
-    "fecha": "2026-12-17"
    },
    {
     "id": "12",
@@ -6933,16 +7586,6 @@
     "ahorro": 1,
     "pct": 0,
     "fecha": "2026-11-25"
-   },
-   {
-    "id": "36",
-    "nombre": "Cafetera Expresso Con Molino Integrado Grande 1600w Maquina de Café Tipo Industrial Capuchino Fika Duo",
-    "plataforma": "ml",
-    "antes": 2903,
-    "ahora": 2902,
-    "ahorro": 1,
-    "pct": 0,
-    "fecha": "2026-12-21"
    }
   ],
   "bicisMontana": [
@@ -6986,6 +7629,16 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "312",
+    "nombre": "Bicicleta De Montaña Rodada 29 Aluminio Kubor Calipso Frenos Disco Shimano color Naranja",
+    "plataforma": "ml",
+    "antes": 7238,
+    "ahora": 6222,
+    "ahorro": 1016,
+    "pct": 14,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "503",
     "nombre": "Bicicleta de Montaña Neon Xtrail-2 Rodado 29 para Adulto con 21 Velocidades",
     "plataforma": "ml",
@@ -7004,15 +7657,6 @@
     "ahorro": 1050,
     "pct": 12,
     "fecha": "2026-12-14"
-   },
-   {
-    "id": "318",
-    "nombre": "Bicicleta Alubike De Ruta Revel Rodada 700 Color Silver Tamaño Del Cuadro 45",
-    "plataforma": "ml",
-    "antes": 16499,
-    "ahora": 14739,
-    "ahorro": 1760,
-    "pct": 11
    },
    {
     "id": "202",
@@ -7105,23 +7749,14 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "312",
-    "nombre": "Bicicleta De Montaña Rodada 29 Aluminio Kubor Calipso Frenos Disco Shimano color Naranja",
+    "id": "528",
+    "nombre": "Bicicleta Urbana Terrafit EveryRider Rodada 26",
     "plataforma": "ml",
-    "antes": 7238,
-    "ahora": 7051,
-    "ahorro": 187,
-    "pct": 3,
-    "fecha": "2026-12-21"
-   },
-   {
-    "id": "326",
-    "nombre": "Bicicleta Strike R29 Shimano 21v Disco Suspensión Mtb V1per Negro",
-    "plataforma": "ml",
-    "antes": 4170,
-    "ahora": 4073,
-    "ahorro": 97,
-    "pct": 2
+    "antes": 2499,
+    "ahora": 2489,
+    "ahorro": 10,
+    "pct": 0,
+    "fecha": "2026-12-22"
    },
    {
     "id": "537",
@@ -7160,9 +7795,9 @@
     "nombre": "Roku Streaming Stick Hd 2025 Con Control De Voz Para Tv Negro Estándar",
     "plataforma": "ml",
     "antes": 1199,
-    "ahora": 699,
-    "ahorro": 500,
-    "pct": 42,
+    "ahora": 728,
+    "ahorro": 471,
+    "pct": 39,
     "fecha": "2026-12-21"
    },
    {
@@ -7196,24 +7831,24 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "50",
-    "nombre": "Roku 3840s2 Streaming Stick Hd Con Control Remoto Por Voz Negro De Voz",
+    "id": "63",
+    "nombre": "Amazon Fire Tv Stick 4k Plus Wifi6 Hdr10+ Pa38ca Negro De Voz",
     "plataforma": "ml",
-    "antes": 939,
-    "ahora": 717,
-    "ahorro": 222,
+    "antes": 1199,
+    "ahora": 909,
+    "ahorro": 290,
     "pct": 24,
     "fecha": "2026-12-22"
    },
    {
-    "id": "streaming-18",
-    "nombre": "Roku Streaming Stick 3840br 2025 para TV HD y modo de auriculares con control de voz completo",
+    "id": "50",
+    "nombre": "Roku 3840s2 Streaming Stick Hd Con Control Remoto Por Voz Negro De Voz",
     "plataforma": "ml",
-    "antes": 899,
-    "ahora": 695,
-    "ahorro": 204,
+    "antes": 939,
+    "ahora": 720,
+    "ahorro": 219,
     "pct": 23,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
    },
    {
     "id": "streaming-48",
@@ -7236,6 +7871,16 @@
     "fecha": "2026-12-08"
    },
    {
+    "id": "streaming-25",
+    "nombre": "Amazon Fire TV Stick 2025 HD con Alexa Control de Voz y Full HD 1080p",
+    "plataforma": "ml",
+    "antes": 999,
+    "ahora": 799,
+    "ahorro": 200,
+    "pct": 20,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "streaming-39",
     "nombre": "Onn 4k Plus Google Tv Box 2+16 Wifi6 Voice Remote",
     "plataforma": "ml",
@@ -7246,14 +7891,14 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "63",
-    "nombre": "Amazon Fire Tv Stick 4k Plus Wifi6 Hdr10+ Pa38ca Negro De Voz",
+    "id": "streaming-18",
+    "nombre": "Roku Streaming Stick 3840br 2025 para TV HD y modo de auriculares con control de voz completo",
     "plataforma": "ml",
-    "antes": 1199,
-    "ahora": 968,
-    "ahorro": 231,
+    "antes": 899,
+    "ahora": 728,
+    "ahorro": 171,
     "pct": 19,
-    "fecha": "2026-12-22"
+    "fecha": "2026-12-21"
    },
    {
     "id": "streaming-28",
@@ -7266,14 +7911,14 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "streaming-25",
-    "nombre": "Amazon Fire TV Stick 2025 HD con Alexa Control de Voz y Full HD 1080p",
+    "id": "streaming-6",
+    "nombre": "Amazon Fire Tv Stick Hd 2026",
     "plataforma": "ml",
-    "antes": 999,
-    "ahora": 839,
-    "ahorro": 160,
-    "pct": 16,
-    "fecha": "2026-12-11"
+    "antes": 629,
+    "ahora": 569,
+    "ahorro": 60,
+    "pct": 10,
+    "fecha": "2026-12-22"
    },
    {
     "id": "52",
@@ -7284,16 +7929,6 @@
     "ahorro": 120,
     "pct": 10,
     "fecha": "2026-12-21"
-   },
-   {
-    "id": "streaming-6",
-    "nombre": "Amazon Fire Tv Stick Hd 2026",
-    "plataforma": "ml",
-    "antes": 629,
-    "ahora": 572,
-    "ahorro": 57,
-    "pct": 9,
-    "fecha": "2026-12-22"
    },
    {
     "id": "streaming-33",
@@ -7313,6 +7948,16 @@
     "ahora": 1122,
     "ahorro": 100,
     "pct": 8,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "streaming-7",
+    "nombre": "Fire Tv Stick Hd de segunda generación (modelo 2026)",
+    "plataforma": "ml",
+    "antes": 699,
+    "ahora": 658,
+    "ahorro": 41,
+    "pct": 6,
     "fecha": "2026-12-22"
    },
    {
@@ -7336,14 +7981,14 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "streaming-7",
-    "nombre": "Fire Tv Stick Hd de segunda generación (modelo 2026)",
+    "id": "streaming-29",
+    "nombre": "Google Chromecast 4k Control remoto por voz GA-05662us Streamer 32 GB 4 GB de RAM color blanco 2025",
     "plataforma": "ml",
-    "antes": 699,
-    "ahora": 691,
-    "ahorro": 8,
-    "pct": 1,
-    "fecha": "2026-12-21"
+    "antes": 3569,
+    "ahora": 3499,
+    "ahorro": 70,
+    "pct": 2,
+    "fecha": "2026-12-22"
    },
    {
     "id": "58",
@@ -7408,6 +8053,16 @@
     "fecha": "2026-12-14"
    },
    {
+    "id": "45",
+    "nombre": "Refrigerador Top Mount Midea Low Frost 8 Pies Cúbicos Acero Inox",
+    "plataforma": "ml",
+    "antes": 8899,
+    "ahora": 6673,
+    "ahorro": 2226,
+    "pct": 25,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "14",
     "nombre": "Refrigerador Mabe Rma250fymrq0 Dark Silver 250l",
     "plataforma": "ml",
@@ -7422,9 +8077,9 @@
     "nombre": "Frigobar Hisense Rt31d6agx1 3 Pies Plata capacidad de 87 Litros Refrigerador con freezer",
     "plataforma": "ml",
     "antes": 4449,
-    "ahora": 3434,
-    "ahorro": 1015,
-    "pct": 23,
+    "ahora": 3459,
+    "ahorro": 990,
+    "pct": 22,
     "fecha": "2026-12-21"
    },
    {
@@ -7448,24 +8103,24 @@
     "fecha": "2026-12-16"
    },
    {
-    "id": "43",
-    "nombre": "Frigobar Mini 1.6 Pies 46l Refrigerador Congelador Compacto Color Plateado",
+    "id": "88",
+    "nombre": "Refrigerador Top Mount Whirlpool 18 P3 Acero Color Acero inoxidable",
     "plataforma": "ml",
-    "antes": 2299,
-    "ahora": 2029,
-    "ahorro": 270,
-    "pct": 12,
+    "antes": 19199,
+    "ahora": 16464,
+    "ahorro": 2735,
+    "pct": 14,
     "fecha": "2026-12-22"
    },
    {
-    "id": "45",
-    "nombre": "Refrigerador Top Mount Midea Low Frost 8 Pies Cúbicos Acero Inox",
+    "id": "156",
+    "nombre": "Refrigerador Samsung 11 Pies Cúbicos Top Mount Rt31dg5224s9",
     "plataforma": "ml",
-    "antes": 8899,
-    "ahora": 7850,
-    "ahorro": 1049,
-    "pct": 12,
-    "fecha": "2026-12-16"
+    "antes": 11800,
+    "ahora": 10139,
+    "ahorro": 1661,
+    "pct": 14,
+    "fecha": "2026-12-22"
    },
    {
     "id": "4",
@@ -7476,6 +8131,16 @@
     "ahorro": 260,
     "pct": 11,
     "fecha": "2026-12-19"
+   },
+   {
+    "id": "86",
+    "nombre": "Refrigerador French Door Xpert Inverter 30 Ft³ Acero Inox",
+    "plataforma": "ml",
+    "antes": 29999,
+    "ahora": 26799,
+    "ahorro": 3200,
+    "pct": 11,
+    "fecha": "2026-12-22"
    },
    {
     "id": "6",
@@ -7518,16 +8183,6 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "91",
-    "nombre": "Refrigerador Top Mount 13 P3 Xpert Energy Saver Negro",
-    "plataforma": "ml",
-    "antes": 9999,
-    "ahora": 9214,
-    "ahorro": 785,
-    "pct": 8,
-    "fecha": "2026-12-18"
-   },
-   {
     "id": "111",
     "nombre": "Refrigerador 32 French Door Samsung Msi Plata",
     "plataforma": "ml",
@@ -7568,14 +8223,14 @@
     "fecha": "2026-12-04"
    },
    {
-    "id": "80",
-    "nombre": "Refrigerador French Door Xpert Inverter 30 Ft³ Acero Inoxida",
+    "id": "7",
+    "nombre": "Mini Refrigerador Blanco Skincare 4l 6 Latas Hukën Blanco",
     "plataforma": "ml",
-    "antes": 26999,
-    "ahora": 25219,
-    "ahorro": 1780,
-    "pct": 7,
-    "fecha": "2026-12-18"
+    "antes": 848,
+    "ahora": 799,
+    "ahorro": 49,
+    "pct": 6,
+    "fecha": "2026-12-22"
    },
    {
     "id": "10",
@@ -7588,6 +8243,16 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "49",
+    "nombre": "Refrigerador Frigobar Midea MDRD86FGM50 Always Cool Una Puerta 2ft³ Plateado Mini Electrico Chiquito Llave De Seguridad",
+    "plataforma": "ml",
+    "antes": 2995,
+    "ahora": 2853,
+    "ahorro": 142,
+    "pct": 5,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "89",
     "nombre": "Refrigerador Top Mount 520 L Inox Mabe - Rmb520ijmrm0 Inox Mate",
     "plataforma": "ml",
@@ -7596,6 +8261,16 @@
     "ahorro": 1140,
     "pct": 5,
     "fecha": "2026-12-19"
+   },
+   {
+    "id": "91",
+    "nombre": "Refrigerador Top Mount 13 P3 Xpert Energy Saver Negro",
+    "plataforma": "ml",
+    "antes": 9999,
+    "ahora": 9499,
+    "ahorro": 500,
+    "pct": 5,
+    "fecha": "2026-12-18"
    },
    {
     "id": "99",
@@ -7638,16 +8313,6 @@
     "fecha": "2026-12-05"
    },
    {
-    "id": "29",
-    "nombre": "Refrigerador Midea Mdrt280windx Top Mount Automatico 10 Pies Color Plateado",
-    "plataforma": "ml",
-    "antes": 9599,
-    "ahora": 9300,
-    "ahorro": 299,
-    "pct": 3,
-    "fecha": "2026-11-25"
-   },
-   {
     "id": "100",
     "nombre": "Frigobar Refrigerador Con Freezer Cuory 86l 2 Puertas 3 Pies Color Plateado",
     "plataforma": "ml",
@@ -7688,6 +8353,16 @@
     "fecha": "2026-12-09"
    },
    {
+    "id": "159",
+    "nombre": "Refrigerador frigobar Bluelander Frigobar color Blanco con capacidad de 4L",
+    "plataforma": "ml",
+    "antes": 899,
+    "ahora": 879,
+    "ahorro": 20,
+    "pct": 2,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "55",
     "nombre": "Refrigerador con freezer inverter Samsung RS22T5561 color refined inox con capacidad de 609L",
     "plataforma": "ml",
@@ -7704,6 +8379,16 @@
     "antes": 956,
     "ahora": 950,
     "ahorro": 6,
+    "pct": 1,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "101",
+    "nombre": "Refrigerador Frigobar Midea Mrd190ccndxw Silver 190l 115 Color Gris",
+    "plataforma": "ml",
+    "antes": 5950,
+    "ahora": 5895,
+    "ahorro": 55,
     "pct": 1,
     "fecha": "2026-12-22"
    },
@@ -7800,6 +8485,16 @@
     "fecha": "2026-12-17"
    },
    {
+    "id": "53",
+    "nombre": "Olla De Presión Instant Pot Duo 60 5.7 Multifuncional Elect. Frecuencia ~ 50 60Hz",
+    "plataforma": "ml",
+    "antes": 3224,
+    "ahora": 2352,
+    "ahorro": 872,
+    "pct": 27,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "114",
     "nombre": "Olla Electrica Shorbull 6l 16 Funciones Multifuncional Acero Plateada",
     "plataforma": "ml",
@@ -7807,16 +8502,6 @@
     "ahora": 1292,
     "ahorro": 474,
     "pct": 27,
-    "fecha": "2026-12-21"
-   },
-   {
-    "id": "53",
-    "nombre": "Olla De Presión Instant Pot Duo 60 5.7 Multifuncional Elect. Frecuencia ~ 50 60Hz",
-    "plataforma": "ml",
-    "antes": 3224,
-    "ahora": 2425,
-    "ahorro": 799,
-    "pct": 25,
     "fecha": "2026-12-21"
    },
    {
@@ -7860,12 +8545,22 @@
     "fecha": "2026-12-16"
    },
    {
+    "id": "65",
+    "nombre": "Olla Cocción Lenta Crock-Pot 6.6L Acero Inoxidable Vidrio Antiadherente",
+    "plataforma": "ml",
+    "antes": 2387,
+    "ahora": 1947,
+    "ahorro": 440,
+    "pct": 18,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "52",
     "nombre": "Olla Midea De Presión Multifuncional Inner Chef 6l Color Negro Frecuencia",
     "plataforma": "ml",
     "antes": 2199,
-    "ahora": 1849,
-    "ahorro": 350,
+    "ahora": 1843,
+    "ahorro": 356,
     "pct": 16,
     "fecha": "2026-12-22"
    },
@@ -7878,6 +8573,16 @@
     "ahorro": 324,
     "pct": 16,
     "fecha": "2026-12-04"
+   },
+   {
+    "id": "102",
+    "nombre": "Olla Arrocera y Vaporera Digital de 2 L PAOPAOXSHOP, Programable con Función Baja en Azúcar",
+    "plataforma": "ml",
+    "antes": 789,
+    "ahora": 660,
+    "ahorro": 129,
+    "pct": 16,
+    "fecha": "2026-12-22"
    },
    {
     "id": "46",
@@ -7950,6 +8655,16 @@
     "fecha": "2026-12-22"
    },
    {
+    "id": "28",
+    "nombre": "Olla Eléctrica 3.8 Litros Lento Cocimiento Alta potencia 200 W Gris Claro SLOW-350WZ Timco",
+    "plataforma": "ml",
+    "antes": 734,
+    "ahora": 668,
+    "ahorro": 66,
+    "pct": 9,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "118",
     "nombre": "Olla A Presión Eléctrica Multifuncional Acero Inoxidable 6l Negro 60hz",
     "plataforma": "ml",
@@ -7958,16 +8673,6 @@
     "ahorro": 127,
     "pct": 9,
     "fecha": "2026-12-16"
-   },
-   {
-    "id": "55",
-    "nombre": "Olla a Presión Eléctrica Calidyn de 6 L, Inteligente y Multifuncional",
-    "plataforma": "ml",
-    "antes": 1226,
-    "ahora": 1142,
-    "ahorro": 84,
-    "pct": 7,
-    "fecha": "2026-12-22"
    },
    {
     "id": "8",
@@ -8018,16 +8723,6 @@
     "ahorro": 55,
     "pct": 5,
     "fecha": "2026-12-17"
-   },
-   {
-    "id": "15",
-    "nombre": "Crock Pot Olla De Cocción Lenta De 7 Qts. 6.6 Litros Color Griss Mussel Frecuencia 50",
-    "plataforma": "ml",
-    "antes": 1457,
-    "ahora": 1398,
-    "ahorro": 59,
-    "pct": 4,
-    "fecha": "2026-12-21"
    },
    {
     "id": "76",
@@ -8138,6 +8833,16 @@
     "ahorro": 50,
     "pct": 1,
     "fecha": "2026-12-22"
+   },
+   {
+    "id": "15",
+    "nombre": "Crock Pot Olla De Cocción Lenta De 7 Qts. 6.6 Litros Color Griss Mussel Frecuencia 50",
+    "plataforma": "ml",
+    "antes": 1457,
+    "ahora": 1450,
+    "ahorro": 7,
+    "pct": 0,
+    "fecha": "2026-12-21"
    },
    {
     "id": "19",
@@ -8262,16 +8967,6 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "61",
-    "nombre": "Lavadora Samsung 25Kg Carga Superior Activewave Smartthings Negra",
-    "plataforma": "ml",
-    "antes": 19899,
-    "ahora": 16299,
-    "ahorro": 3600,
-    "pct": 18,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "124",
     "nombre": "Lavadora Semiautomática Hisense Carga Superior 15 Kilos Wsff",
     "plataforma": "ml",
@@ -8300,6 +8995,16 @@
     "ahorro": 1100,
     "pct": 14,
     "fecha": "2026-12-12"
+   },
+   {
+    "id": "25",
+    "nombre": "Lavadora WSA1803P semiautomática 18 Kilogramos Color Blanco Hisense",
+    "plataforma": "ml",
+    "antes": 6239,
+    "ahora": 5431,
+    "ahorro": 808,
+    "pct": 13,
+    "fecha": "2026-12-22"
    },
    {
     "id": "75",
@@ -8372,6 +9077,16 @@
     "fecha": "2026-12-16"
    },
    {
+    "id": "33",
+    "nombre": "Lavadora Doble Tina LG 18 Kg/10 Kg Wp18mar Negro",
+    "plataforma": "ml",
+    "antes": 9644,
+    "ahora": 8999,
+    "ahorro": 645,
+    "pct": 7,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "57",
     "nombre": "Lavadora Semiautomatica 2 Tinas 15 Kg Awtt15wxxat Aucma Blanco",
     "plataforma": "ml",
@@ -8412,16 +9127,6 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "33",
-    "nombre": "Lavadora Doble Tina LG 18 Kg/10 Kg Wp18mar Negro",
-    "plataforma": "ml",
-    "antes": 9644,
-    "ahora": 9209,
-    "ahorro": 435,
-    "pct": 5,
-    "fecha": "2026-12-19"
-   },
-   {
     "id": "58",
     "nombre": "Lavadora Semiautomática Hisense Dos Tinas 13 Kg Wsa1304p Blanco",
     "plataforma": "ml",
@@ -8440,6 +9145,16 @@
     "ahorro": 200,
     "pct": 5,
     "fecha": "2026-12-10"
+   },
+   {
+    "id": "60",
+    "nombre": "Lavadora semi-automática Hisense hasta 16kg color blanco/gris",
+    "plataforma": "ml",
+    "antes": 5409,
+    "ahora": 5139,
+    "ahorro": 270,
+    "pct": 5,
+    "fecha": "2026-12-22"
    },
    {
     "id": "103",
@@ -8482,22 +9197,22 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "25",
-    "nombre": "Lavadora WSA1803P semiautomática 18 Kilogramos Color Blanco Hisense",
-    "plataforma": "ml",
-    "antes": 6239,
-    "ahora": 5999,
-    "ahorro": 240,
-    "pct": 4,
-    "fecha": "2026-12-19"
-   },
-   {
     "id": "55",
     "nombre": "Lavadora semi-automática de doble tina Koblenz LDM-19 blanca 19kg",
     "plataforma": "ml",
     "antes": 7299,
-    "ahora": 6999,
-    "ahorro": 300,
+    "ahora": 6997,
+    "ahorro": 302,
+    "pct": 4,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "86",
+    "nombre": "Lavadora Carga Frontal Midea Titan Wash 21kg Silver Titanio",
+    "plataforma": "ml",
+    "antes": 24999,
+    "ahora": 24099,
+    "ahorro": 900,
     "pct": 4,
     "fecha": "2026-12-22"
    },
@@ -8510,16 +9225,6 @@
     "ahorro": 230,
     "pct": 4,
     "fecha": "2026-12-19"
-   },
-   {
-    "id": "31",
-    "nombre": "Lavadora Samsung 22Kg Carga Frontal Ai Y WiFi Smartthings Gris",
-    "plataforma": "ml",
-    "antes": 18199,
-    "ahora": 17689,
-    "ahorro": 510,
-    "pct": 3,
-    "fecha": "2026-12-12"
    },
    {
     "id": "16",
@@ -8612,6 +9317,16 @@
     "pct": 16
    },
    {
+    "id": "312",
+    "nombre": "Bicicleta De Montaña Rodada 29 Aluminio Kubor Calipso Frenos Disco Shimano color Naranja",
+    "plataforma": "ml",
+    "antes": 7238,
+    "ahora": 6222,
+    "ahorro": 1016,
+    "pct": 14,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "516",
     "nombre": "Bicicleta de Montaña Kubor Calipso 3 R29 21 Velocidades Negro",
     "plataforma": "ml",
@@ -8623,15 +9338,6 @@
    {
     "id": "503",
     "nombre": "Bicicleta de Montaña Neon Xtrail-2 Rodado 29 para Adulto con 21 Velocidades",
-    "plataforma": "ml",
-    "antes": 8849,
-    "ahora": 7799,
-    "ahorro": 1050,
-    "pct": 12
-   },
-   {
-    "id": "540",
-    "nombre": "Bicicleta de Montaña Neon XTRAIL-2OR R29 21 Velocidades",
     "plataforma": "ml",
     "antes": 8849,
     "ahora": 7799,
@@ -8687,26 +9393,6 @@
     "ahorro": 500,
     "pct": 6,
     "fecha": "2026-12-12"
-   },
-   {
-    "id": "312",
-    "nombre": "Bicicleta De Montaña Rodada 29 Aluminio Kubor Calipso Frenos Disco Shimano color Naranja",
-    "plataforma": "ml",
-    "antes": 7238,
-    "ahora": 7051,
-    "ahorro": 187,
-    "pct": 3,
-    "fecha": "2026-12-21"
-   },
-   {
-    "id": "326",
-    "nombre": "Bicicleta Strike R29 Shimano 21v Disco Suspensión Mtb V1per Negro",
-    "plataforma": "ml",
-    "antes": 4199,
-    "ahora": 4073,
-    "ahorro": 126,
-    "pct": 3,
-    "fecha": "2026-12-21"
    }
   ],
   "televisiones": [
@@ -8831,22 +9517,22 @@
     "fecha": "2026-12-18"
    },
    {
-    "id": "87",
-    "nombre": "Samsung Pantalla 43\" Mini Led M70HAF 4K Vision AI Smart TV (2026)",
-    "plataforma": "ml",
-    "antes": 7381,
-    "ahora": 5649,
-    "ahorro": 1732,
-    "pct": 23,
-    "fecha": "2026-12-16"
-   },
-   {
     "id": "10",
     "nombre": "Televisor QM6K Qd-mini Led 55\" Tcl",
     "plataforma": "ml",
     "antes": 9999,
     "ahora": 7799,
     "ahorro": 2200,
+    "pct": 22,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "19",
+    "nombre": "Smart Tv 55” TCL 55S451G Pantalla 55\" 4K Led",
+    "plataforma": "ml",
+    "antes": 7899,
+    "ahora": 6183,
+    "ahorro": 1716,
     "pct": 22,
     "fecha": "2026-12-22"
    },
@@ -8881,16 +9567,6 @@
     "fecha": "2026-12-16"
    },
    {
-    "id": "15",
-    "nombre": "Televisor Q2K Qled 32\" Hdr 10 Dolby Audio Google tv Tcl",
-    "plataforma": "ml",
-    "antes": 3543,
-    "ahora": 2961,
-    "ahorro": 582,
-    "pct": 16,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "26",
     "nombre": "Smart Tv Pantalla 65 65q5k Tcl Google Qled 4k Voice Control",
     "plataforma": "ml",
@@ -8901,6 +9577,16 @@
     "fecha": "2026-12-19"
    },
    {
+    "id": "87",
+    "nombre": "Samsung Pantalla 43\" Mini Led M70HAF 4K Vision AI Smart TV (2026)",
+    "plataforma": "ml",
+    "antes": 7381,
+    "ahora": 6169,
+    "ahorro": 1212,
+    "pct": 16,
+    "fecha": "2026-12-16"
+   },
+   {
     "id": "134",
     "nombre": "Hisense Smart TV Pantalla 75 Pulgadas LED 75A7K Google TV",
     "plataforma": "ml",
@@ -8909,6 +9595,16 @@
     "ahorro": 2911,
     "pct": 16,
     "fecha": "2026-12-18"
+   },
+   {
+    "id": "15",
+    "nombre": "Televisor Q2K Qled 32\" Hdr 10 Dolby Audio Google tv Tcl",
+    "plataforma": "ml",
+    "antes": 3543,
+    "ahora": 3000,
+    "ahorro": 543,
+    "pct": 15,
+    "fecha": "2026-12-21"
    },
    {
     "id": "23",
@@ -8929,16 +9625,6 @@
     "ahorro": 634,
     "pct": 14,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "43",
-    "nombre": "Smart TV JVC de 32\" LED HD con Roku Integrado",
-    "plataforma": "ml",
-    "antes": 3299,
-    "ahora": 2840,
-    "ahorro": 459,
-    "pct": 14,
-    "fecha": "2026-12-19"
    },
    {
     "id": "66",
@@ -8971,14 +9657,24 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "19",
-    "nombre": "Smart Tv 55” TCL 55S451G Pantalla 55\" 4K Led",
+    "id": "229",
+    "nombre": "Hisense Pantalla De 55 Mini-led Tv U7sg",
     "plataforma": "ml",
-    "antes": 7899,
-    "ahora": 6900,
-    "ahorro": 999,
-    "pct": 13,
-    "fecha": "2026-12-18"
+    "antes": 13298,
+    "ahora": 11416,
+    "ahorro": 1882,
+    "pct": 14,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "245",
+    "nombre": "Hisense Pantalla 65\" pulgadas 65UR9SG RGB MiniLED 4K AI Smart TV,Google TV",
+    "plataforma": "ml",
+    "antes": 33299,
+    "ahora": 28704,
+    "ahorro": 4595,
+    "pct": 14,
+    "fecha": "2026-12-22"
    },
    {
     "id": "113",
@@ -8991,16 +9687,6 @@
     "fecha": "2026-12-16"
    },
    {
-    "id": "245",
-    "nombre": "Hisense Pantalla 65\" pulgadas 65UR9SG RGB MiniLED 4K AI Smart TV,Google TV",
-    "plataforma": "ml",
-    "antes": 33299,
-    "ahora": 29006,
-    "ahorro": 4293,
-    "pct": 13,
-    "fecha": "2026-12-19"
-   },
-   {
     "id": "250",
     "nombre": "Televisor Hisense 65 Uled Smart Tv 65u6qv",
     "plataforma": "ml",
@@ -9009,6 +9695,16 @@
     "ahorro": 1500,
     "pct": 13,
     "fecha": "2026-12-21"
+   },
+   {
+    "id": "74",
+    "nombre": "Hisense Smart TV Pantalla 65 ULED 65U6SV Vidaa TV",
+    "plataforma": "ml",
+    "antes": 12990,
+    "ahora": 11601,
+    "ahorro": 1389,
+    "pct": 11,
+    "fecha": "2026-12-22"
    },
    {
     "id": "94",
@@ -9045,10 +9741,10 @@
     "nombre": "TV Samsung Pantalla 50 Crystal Uhd U8200hf 4k Vision Ai Smart Tv (2026)",
     "plataforma": "ml",
     "antes": 7072,
-    "ahora": 6400,
-    "ahorro": 672,
+    "ahora": 6345,
+    "ahorro": 727,
     "pct": 10,
-    "fecha": "2026-12-17"
+    "fecha": "2026-12-22"
    },
    {
     "id": "95",
@@ -9061,6 +9757,16 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "102",
+    "nombre": "Hisense Televisor 75u6sv 75in Mini-led 480hz Dolby Atmos",
+    "plataforma": "ml",
+    "antes": 18999,
+    "ahora": 17126,
+    "ahorro": 1873,
+    "pct": 10,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "198",
     "nombre": "Pantalla Thorus Qled 43 Pulgadas Smart Tv Android 15",
     "plataforma": "ml",
@@ -9071,14 +9777,14 @@
     "fecha": "2026-12-19"
    },
    {
-    "id": "74",
-    "nombre": "Hisense Smart TV Pantalla 65 ULED 65U6SV Vidaa TV",
+    "id": "43",
+    "nombre": "Smart TV JVC de 32\" LED HD con Roku Integrado",
     "plataforma": "ml",
-    "antes": 12990,
-    "ahora": 11838,
-    "ahorro": 1152,
+    "antes": 3299,
+    "ahora": 2999,
+    "ahorro": 300,
     "pct": 9,
-    "fecha": "2026-12-16"
+    "fecha": "2026-12-19"
    },
    {
     "id": "192",
@@ -9251,16 +9957,6 @@
     "fecha": "2026-12-18"
    },
    {
-    "id": "4",
-    "nombre": "Pantalla Aiwa 43 Pulgadas Qled Full Hd Smart Tv Con Wifi",
-    "plataforma": "ml",
-    "antes": 4199,
-    "ahora": 3999,
-    "ahorro": 200,
-    "pct": 5,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "48",
     "nombre": "Tv 43 Pulgadas Smart Tv Uhd 4k Google Tv Qled 43q6k Tcl",
     "plataforma": "ml",
@@ -9279,16 +9975,6 @@
     "ahorro": 873,
     "pct": 5,
     "fecha": "2026-12-04"
-   },
-   {
-    "id": "96",
-    "nombre": "Pantalla 65a400 Pro Nxtvision 4k Mini Led Google Tv Tcl",
-    "plataforma": "ml",
-    "antes": 17990,
-    "ahora": 17037,
-    "ahorro": 953,
-    "pct": 5,
-    "fecha": "2026-12-19"
    },
    {
     "id": "143",
@@ -9331,16 +10017,6 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "229",
-    "nombre": "Hisense Pantalla De 55 Mini-led Tv U7sg",
-    "plataforma": "ml",
-    "antes": 13298,
-    "ahora": 12825,
-    "ahorro": 473,
-    "pct": 4,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "232",
     "nombre": "Pantalla Smart Tv De 32 Pulgadas Q-touch Hd Qt32w24 Whale Tv",
     "plataforma": "ml",
@@ -9349,16 +10025,6 @@
     "ahorro": 90,
     "pct": 4,
     "fecha": "2026-12-19"
-   },
-   {
-    "id": "262",
-    "nombre": "Onn 65 Pulgadas Pantalla 4k Uhd (2160p) Led Roku Smart Tv",
-    "plataforma": "ml",
-    "antes": 7799,
-    "ahora": 7499,
-    "ahorro": 300,
-    "pct": 4,
-    "fecha": "2026-12-22"
    },
    {
     "id": "271",
@@ -9391,22 +10057,22 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "55",
-    "nombre": "Smart TV JVC SI32R 32 Pulgadas LED HD Roku TV WiFi 2 HDMI USB Ethernet Negro",
-    "plataforma": "ml",
-    "antes": 2939,
-    "ahora": 2840,
-    "ahorro": 99,
-    "pct": 3,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "76",
     "nombre": "Pantalla JVC 70 Pulgadas Roku Tv 4k UHD Si70urf",
     "plataforma": "ml",
     "antes": 10289,
     "ahora": 10023,
     "ahorro": 266,
+    "pct": 3,
+    "fecha": "2026-12-19"
+   },
+   {
+    "id": "96",
+    "nombre": "Pantalla 65a400 Pro Nxtvision 4k Mini Led Google Tv Tcl",
+    "plataforma": "ml",
+    "antes": 17990,
+    "ahora": 17385,
+    "ahorro": 605,
     "pct": 3,
     "fecha": "2026-12-19"
    },
@@ -9419,6 +10085,16 @@
     "ahorro": 1300,
     "pct": 3,
     "fecha": "2026-12-04"
+   },
+   {
+    "id": "157",
+    "nombre": "Smart Tv Toshiba 32 Pulgadas Model 32v35mu",
+    "plataforma": "ml",
+    "antes": 3535,
+    "ahora": 3420,
+    "ahorro": 115,
+    "pct": 3,
+    "fecha": "2026-12-22"
    },
    {
     "id": "193",
@@ -9441,14 +10117,14 @@
     "fecha": "2026-12-14"
    },
    {
-    "id": "36",
-    "nombre": "Pantalla Smart Tv 55 Pulgadas Tfl Google Tv 4k Qled Frameless",
+    "id": "262",
+    "nombre": "Onn 65 Pulgadas Pantalla 4k Uhd (2160p) Led Roku Smart Tv",
     "plataforma": "ml",
-    "antes": 6099,
-    "ahora": 5999,
-    "ahorro": 100,
-    "pct": 2,
-    "fecha": "2026-12-18"
+    "antes": 7799,
+    "ahora": 7529,
+    "ahorro": 270,
+    "pct": 3,
+    "fecha": "2026-12-22"
    },
    {
     "id": "110",
@@ -9481,6 +10157,16 @@
     "fecha": "2026-12-21"
    },
    {
+    "id": "201",
+    "nombre": "Pantalla Samsung Smart TV 65'' 8k Oled Qn65qn900ffxzx",
+    "plataforma": "ml",
+    "antes": 51824,
+    "ahora": 50788,
+    "ahorro": 1036,
+    "pct": 2,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "217",
     "nombre": "Hisense Smart TV Pantalla 32 Pulgadas LED 32A4NV Vidaa",
     "plataforma": "ml",
@@ -9491,14 +10177,14 @@
     "fecha": "2026-12-21"
    },
    {
-    "id": "3",
-    "nombre": "Pantalla Smart Tv 32 Roku Aiwa Dled Hd, 720p, 3 Hdmi, Wifi",
+    "id": "258",
+    "nombre": "Pantalla Samsung Smart TV 65'' 4k Qled Qn65qef1afxzx",
     "plataforma": "ml",
-    "antes": 2799,
-    "ahora": 2771,
-    "ahorro": 28,
-    "pct": 1,
-    "fecha": "2026-12-21"
+    "antes": 18619,
+    "ahora": 18246,
+    "ahorro": 373,
+    "pct": 2,
+    "fecha": "2026-12-22"
    },
    {
     "id": "46",
@@ -9539,6 +10225,16 @@
     "ahorro": 1,
     "pct": 0,
     "fecha": "2026-12-16"
+   },
+   {
+    "id": "223",
+    "nombre": "Pantalla Comercial Samsung Lh43qmcebgcxgo 43'' 4k Display",
+    "plataforma": "ml",
+    "antes": 17133,
+    "ahora": 17101,
+    "ahorro": 32,
+    "pct": 0,
+    "fecha": "2026-12-22"
    }
   ],
   "tecnologia_lentes": [
@@ -9601,16 +10297,6 @@
     "ahorro": 850,
     "pct": 28,
     "fecha": "2026-12-16"
-   },
-   {
-    "id": "22",
-    "nombre": "Lentes De Sol Inteligentes Ray-ban Meta Wayfarer 0rw4012",
-    "plataforma": "ml",
-    "antes": 10921,
-    "ahora": 8326,
-    "ahorro": 2595,
-    "pct": 24,
-    "fecha": "2026-12-18"
    },
    {
     "id": "36",
@@ -9693,6 +10379,26 @@
     "fecha": "2026-12-17"
    },
    {
+    "id": "49",
+    "nombre": "6pcs Bloqueador Luz Led Para Gafas Inteligentes Ray-ban Meta",
+    "plataforma": "ml",
+    "antes": 301,
+    "ahora": 287,
+    "ahorro": 14,
+    "pct": 5,
+    "fecha": "2026-12-22"
+   },
+   {
+    "id": "57",
+    "nombre": "Lentes Inteligentes Qiqi V6 MAX con Protección UV y Bluetooth",
+    "plataforma": "ml",
+    "antes": 696,
+    "ahora": 671,
+    "ahorro": 25,
+    "pct": 4,
+    "fecha": "2026-12-22"
+   },
+   {
     "id": "13",
     "nombre": "Ray-Ban Meta Wayfarer Gen2 Azul brillante Transitions Zafiro",
     "plataforma": "ml",
@@ -9731,16 +10437,6 @@
     "ahorro": 64,
     "pct": 1,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "49",
-    "nombre": "6pcs Bloqueador Luz Led Para Gafas Inteligentes Ray-ban Meta",
-    "plataforma": "ml",
-    "antes": 301,
-    "ahora": 297,
-    "ahorro": 4,
-    "pct": 1,
-    "fecha": "2026-12-21"
    },
    {
     "id": "54",
@@ -9907,24 +10603,14 @@
     "fecha": "2026-12-11"
    },
    {
-    "id": "14",
-    "nombre": "Parrilla Eléctrica De Disco 1 Quemador 5 Niveles 1000W De Potencia Portatil Práctica Color Negro",
+    "id": "estufa-mlm43796239",
+    "nombre": "Alfamex - Parrilla A Gas Lp 2 Quemadores Negro",
     "plataforma": "ml",
-    "antes": 179,
-    "ahora": 145,
-    "ahorro": 34,
-    "pct": 19,
-    "fecha": "2026-12-19"
-   },
-   {
-    "id": "estufa-mlm51916428",
-    "nombre": "Parrilla Estufa Portátil Para Acampar 1 Quemador Gas Butano",
-    "plataforma": "ml",
-    "antes": 355,
-    "ahora": 298,
-    "ahorro": 57,
-    "pct": 16,
-    "fecha": "2026-12-18"
+    "antes": 459,
+    "ahora": 380,
+    "ahorro": 79,
+    "pct": 17,
+    "fecha": "2026-12-22"
    },
    {
     "id": "estufa-mlm14964134",
@@ -9997,16 +10683,6 @@
     "fecha": "2026-12-12"
    },
    {
-    "id": "25",
-    "nombre": "Estufa De Mesa/parrilla A Gas 4 Quemadores, Acero Inoxidable Plateado",
-    "plataforma": "ml",
-    "antes": 1399,
-    "ahora": 1299,
-    "ahorro": 100,
-    "pct": 7,
-    "fecha": "2026-12-21"
-   },
-   {
     "id": "16",
     "nombre": "Estufa De Mesa/parrilla De Gas 5 Quemadores Cristal Templado Color Negro",
     "plataforma": "ml",
@@ -10017,24 +10693,24 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "23",
-    "nombre": "Estufa De Piso 50 Cm Plata Mercury Iem Ei5020baps1",
+    "id": "6",
+    "nombre": "Parrilla Empotrable Gas 5 Quemadores Vidrio Templado Negro AROKEE",
     "plataforma": "ml",
-    "antes": 6749,
-    "ahora": 6399,
-    "ahorro": 350,
+    "antes": 1833,
+    "ahora": 1748,
+    "ahorro": 85,
     "pct": 5,
     "fecha": "2026-12-22"
    },
    {
-    "id": "estufa-mlm43796239",
-    "nombre": "Alfamex - Parrilla A Gas Lp 2 Quemadores Negro",
+    "id": "11",
+    "nombre": "Parrilla Estufa 4 Quemadores Empotrable De Cristal Templado 3 Potencias Diferentes Facil De Limpiar Color Negro",
     "plataforma": "ml",
-    "antes": 459,
-    "ahora": 439,
-    "ahorro": 20,
+    "antes": 1299,
+    "ahora": 1249,
+    "ahorro": 50,
     "pct": 4,
-    "fecha": "2026-12-13"
+    "fecha": "2026-12-22"
    },
    {
     "id": "22",
@@ -10051,8 +10727,8 @@
     "nombre": "Parrilla eléctrica de inducción magnética con placa vitrocerámica duradera, 8 modos de cocción, 1200W, temporizador LED, Estufa De Mesa Moderna XIUDEEN Negra",
     "plataforma": "ml",
     "antes": 445,
-    "ahora": 440,
-    "ahorro": 5,
+    "ahora": 441,
+    "ahorro": 4,
     "pct": 1,
     "fecha": "2026-12-18"
    },
@@ -10065,16 +10741,6 @@
     "ahorro": 7,
     "pct": 1,
     "fecha": "2026-12-22"
-   },
-   {
-    "id": "6",
-    "nombre": "Parrilla Empotrable Gas 5 Quemadores Vidrio Templado Negro AROKEE",
-    "plataforma": "ml",
-    "antes": 1833,
-    "ahora": 1826,
-    "ahorro": 7,
-    "pct": 0,
-    "fecha": "2026-12-19"
    }
   ],
   "tecnologia_tablets": [
@@ -10103,9 +10769,9 @@
     "nombre": "Tablet SM-X520NZAAMXO Galaxy Tab S10 FE Color Gris Samsung",
     "plataforma": "ml",
     "antes": 9669,
-    "ahora": 8569,
-    "ahorro": 1100,
-    "pct": 11,
+    "ahora": 8973,
+    "ahorro": 696,
+    "pct": 7,
     "fecha": "2026-12-22"
    },
    {
@@ -10119,16 +10785,6 @@
     "fecha": "2026-12-22"
    },
    {
-    "id": "26",
-    "nombre": "iPad air De 11 pulgadas Wi-fi 128 gb - Azul (m4)",
-    "plataforma": "ml",
-    "antes": 16199,
-    "ahora": 15428,
-    "ahorro": 771,
-    "pct": 5,
-    "fecha": "2026-12-22"
-   },
-   {
     "id": "17",
     "nombre": "Tablet BIDIAN Pad S12 11.6\" 16GB RAM 1024GB ROM 2SIM Android 15 Certificado GMS Batería 8800mAh para Llamadas, Kit Completo con Funda Teclado y Lápiz Óptico para Estudio y Oficina",
     "plataforma": "ml",
@@ -10137,6 +10793,16 @@
     "ahorro": 108,
     "pct": 3,
     "fecha": "2026-12-21"
+   },
+   {
+    "id": "23",
+    "nombre": "2026 Tablet ipad Con Gemini Ai, PRO12 Android 15 11.6 Pulgadas 16GB+1024GB, 5G Wi-fi, 2.0ghz, Widevine L1, 8800mah, 10-Core Bt5.0, 2 En 1 Tablet Con Teclado,Ratón Y Funda",
+    "plataforma": "ml",
+    "antes": 3011,
+    "ahora": 2967,
+    "ahorro": 44,
+    "pct": 1,
+    "fecha": "2026-12-22"
    }
   ]
  }

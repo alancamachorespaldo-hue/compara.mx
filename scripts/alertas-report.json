@@ -1,8 +1,8 @@
 {
-  "generado": "2026-12-22T17:00:52.649Z",
+  "generado": "2026-12-22T22:39:56.371Z",
   "aplicado": true,
-  "seguidos": 192,
-  "conBajada": 77,
+  "seguidos": 193,
+  "conBajada": 83,
   "envio": {
     "ok": true,
     "personas": 0,
@@ -46,8 +46,8 @@
       "origen": "historico",
       "creado": "2026-12-09T18:29:19.00769+00:00",
       "confirmado": "2026-12-09T20:55:49.977+00:00",
-      "ultimoEnvio": "2026-12-16T05:45:10.66+00:00",
-      "envios": 2,
+      "ultimoEnvio": "2026-12-22T18:54:37.293+00:00",
+      "envios": 3,
       "productos": 1,
       "notificados": 1,
       "bajadaHoy": 1,
@@ -94,7 +94,7 @@
       "envios": 8,
       "productos": 181,
       "notificados": 47,
-      "bajadaHoy": 72,
+      "bajadaHoy": 78,
       "items": [
         {
           "cat": "microondas",
@@ -726,7 +726,7 @@
           "nombre": "Diamondtech Isolate Pro Whey Vainilla 2.27 kg",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1359,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -758,7 +758,7 @@
           "nombre": "San Juan Proteína de Clara de Huevo Chocolate 2 lb",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 722,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -830,7 +830,7 @@
           "nombre": "Mutant Whey",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1057,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1158,7 +1158,7 @@
           "nombre": "Dymatize Iso100 Dunkin Mocha Latte Proteína En Polvo 1.45lbs",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 989,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1254,7 +1254,7 @@
           "nombre": "Mutant Proteína Mutant Whey en polvo sabor Triple Chocolate x 2.27kg",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 999,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1286,7 +1286,7 @@
           "nombre": "Proteína Isolate Whey 2.31 kg 70 Porciones Sabor Vainilla AMZ",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1095,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1554,7 +1554,7 @@
       "confirmado": "2026-12-04T05:30:51.017+00:00",
       "ultimoEnvio": "2026-12-21T18:49:11.581+00:00",
       "envios": 7,
-      "productos": 10,
+      "productos": 11,
       "notificados": 8,
       "bajadaHoy": 4,
       "items": [
@@ -1637,6 +1637,14 @@
           "url": "https://comparalo.mx/electrodomesticos/freidoras/",
           "precio": 809,
           "bajo": true
+        },
+        {
+          "cat": "mascotas_perros_suplementos",
+          "id": "42",
+          "nombre": "Virbac Megaderm Ácidos Grasos Suplemento Líquido Para Perros 28 Sobres",
+          "url": "https://comparalo.mx/mascotas/perros/suplementos/",
+          "precio": 442,
+          "bajo": false
         }
       ]
     },
@@ -1698,7 +1706,7 @@
     "activo": 5
   },
   "productos": {
-    "activo": 198,
+    "activo": 199,
     "baja": 1
   },
   "porCategoria": {
@@ -1710,17 +1718,18 @@
     "entretenimiento_streaming": 1,
     "freidoras": 4,
     "electrodomesticos_ollas": 2,
-    "videojuegos_consolas": 1,
     "mascotas_perros_croquetas": 1,
-    "tecnologia_tablets": 2
+    "tecnologia_tablets": 2,
+    "videojuegos_consolas": 1,
+    "mascotas_perros_suplementos": 1
   },
   "envios": {
-    "total": 28,
+    "total": 29,
     "conError": 0,
-    "ultimo": "2026-12-21T20:59:14.118991+00:00",
+    "ultimo": "2026-12-22T18:54:37.255589+00:00",
     "porTipo": {
-      "confirmacion": 7,
-      "bajada": 21
+      "bajada": 22,
+      "confirmacion": 7
     }
   }
 }
