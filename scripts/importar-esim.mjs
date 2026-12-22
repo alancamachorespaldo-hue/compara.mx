@@ -113,8 +113,14 @@ async function urlFeedAwin(tienda) {
   const suyas = r.slice(1).filter((x) => String(x[cAdv] || '').trim() === String(t.advertiserId));
   if (!suyas.length) throw new Error(`la lista de feeds de Awin no trae ningún feed del anunciante ${t.advertiserId} (¿programa aprobado y feed suscrito?)`);
   const google = suyas.filter((x) => cFmt >= 0 && /google/i.test(x[cFmt] || ''));
-  const elegido = (google.length ? google : []).sort((a, b) => (+b[cProd] || 0) - (+a[cProd] || 0))[0];
-  const desc = (x) => `«${cNom >= 0 ? x[cNom] : '?'}» (${cFmt >= 0 ? x[cFmt] : 'formato ?'}${cProd >= 0 ? ', ' + x[cProd] + ' productos' : ''})`;
+  // Todo menos la URL (lleva la llave): sirve para describir el feed y para elegir por país.
+  const sinUrl = (x) => H.map((h, i) => (i === cUrl ? null : `${h}=${String(x[i] ?? '').trim()}`)).filter((v) => v && !/=$/.test(v)).join(' · ');
+  const desc = (x) => `[${sinUrl(x)}]`;
+  // Simbye tiene un feed por país; se prefiere el de t.feedPreferido (p. ej. 'de_DE', en EUR),
+  // y si no está, el de más productos. Antes se tomaba el primero y salió el británico, en GBP.
+  const pref = t.feedPreferido ? new RegExp(t.feedPreferido.replace(/[_-]/, '[_-]'), 'i') : null;
+  const elegido = google.slice().sort((a, b) => (pref ? (+pref.test(sinUrl(b)) - +pref.test(sinUrl(a))) : 0) || (+b[cProd] || 0) - (+a[cProd] || 0))[0];
+  if (google.length > 1) console.log(`· ${tienda}: ${google.length} feeds en formato Google en Awin: ${google.map(desc).join(' | ')}`);
   if (!elegido) throw new Error(`Awin solo da feeds en formato clásico para ${t.advertiserId}: ${suyas.map(desc).join('; ')}. Hace falta el de formato Google (Enhanced).`);
   console.log(`· ${tienda}: feed de Awin ${desc(elegido)}, tomado de la lista de la cuenta`);
   return String(elegido[cUrl]).trim();
