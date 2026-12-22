@@ -264,7 +264,22 @@
       var bdgHtml = bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : '';
       var extraHtml = cfg.extra ? (cfg.extra(p) || '') : '';
       var vopt = vmap ? vopts(p) : [];
-      var chips = vopt.length > 1 ? '<div class="cl-vars" role="group" aria-label="Elige la capacidad">' + vopt.map(function (o) { var act = vmap.chip(vv) === o.label; return '<button type="button" class="cl-var' + (act ? ' is-on' : '') + '" data-var="' + esc(o.label) + '" aria-pressed="' + act + '">' + esc(o.label) + '</button>'; }).join('') + '</div>' : '';
+      /* Cada opción con SU precio: el chip decía «256 GB» y «512 GB» sin decir qué costaba cada
+         una, así que para comparar había que pulsarlos uno por uno y acordarse. El precio solo se
+         escribe cuando las opciones NO cuestan lo mismo —si todas valen igual, repetir la cifra
+         en cada chip es ruido— y cuando lo sabemos; una opción sin precio se queda sin cifra, no
+         se hereda la de al lado. */
+      var vprecio = function (o) { var n = cfg.price ? cfg.price(p, o.v) : null; return typeof n === 'number' && n > 0 ? n : null; };
+      var vprecios = vopt.map(vprecio);
+      var hayDistintos = vprecios.filter(function (n) { return n != null; }).filter(function (n, i, a) { return a.indexOf(n) === i; }).length > 1;
+      var chips = vopt.length > 1 ? '<div class="cl-vars" role="group" aria-label="Elige la opción">' + vopt.map(function (o, i) {
+        var act = vmap.chip(vv) === o.label;
+        /* Sin etiqueta no hay precio: un chip que solo dice «$23,499» no se sabe a qué opción
+           pertenece. Pasa cuando la página descarta una capacidad que no se cree (el Pixel 10 Pro
+           tiene una variante con `storage: 1`), y antes ese chip salía vacío y callado. */
+        var pr = o.label && hayDistintos && vprecios[i] != null ? '<em>' + esc(money(vprecios[i]).replace(' MXN', '')) + '</em>' : '';
+        return '<button type="button" class="cl-var' + (act ? ' is-on' : '') + '" data-var="' + esc(o.label) + '" aria-pressed="' + act + '">' + esc(o.label) + pr + '</button>';
+      }).join('') + '</div>' : '';
       return '<article class="cl-card' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
         + '<div class="cl-card-top"><button type="button" class="cl-cmp" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '"><i></i>' + (on ? 'Comparando' : 'Comparar') + '</button>'
         + '<button type="button" class="cl-fav' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme por correo si baja de precio: ') + name + '">'
@@ -429,12 +444,27 @@
       return '<a class="cl-btn-ml" href="' + esc(cfg.link(p, vv)) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>';
     }
 
+    /* ¿Este producto se vende también en HONOR? La oferta vive en el producto (páginas planas) o
+       en alguna de sus variantes (páginas de familias), así que hay que mirar en los dos sitios. */
+    function conHonor(p) {
+      if (hvend(p)) return true;
+      var l = vmap ? (vmap.list(p) || []) : [];
+      for (var i = 0; i < l.length; i++) if (hvend(l[i])) return true;
+      return false;
+    }
+
     /* ── Listado ── */
     function sorted(list) {
       var a = list.slice();
       if (st.sort === 'precio-asc') a.sort(function (x, y) { return (price(x) == null ? Infinity : price(x)) - (price(y) == null ? Infinity : price(y)); });
       else if (st.sort === 'precio-desc') a.sort(function (x, y) { return (price(y) || 0) - (price(x) || 0); });
       else if (cfg.rank) a.sort(function (x, y) { return cfg.rank(y) - cfg.rank(x); });
+      /* LAS DE HONOR PRIMERO (decisión de Alan, dic-2026). Es la segunda tienda del sitio y sus
+         fichas quedaban repartidas por el listado, así que quien venía buscando una HONOR tenía
+         que bajar hasta encontrarla. Solo toca el orden POR DEFECTO: si la persona ordena por
+         precio manda su orden, que ahí lo que importa es la cifra y no la tienda. `sort` es
+         estable, así que dentro del grupo se conserva el orden que acaba de fijar `cfg.rank`. */
+      if (st.sort === 'default') a.sort(function (x, y) { return (conHonor(y) ? 1 : 0) - (conHonor(x) ? 1 : 0); });
       return a;
     }
     function render() {

@@ -85,15 +85,15 @@
 <link rel="stylesheet" href="/assets/css/cmx-list.css">
 <link rel="stylesheet" href="/assets/css/cmx-hub.css">
 <style>
-/* Opciones de variante en la tarjeta (capacidad, pantalla, color de la misma publicación). Propio
-   de tablets: informativo, sin enlace por variante. No toca cmx-list.css (regla de la plantilla). */
-.cl-opc{margin:2px 0 0;padding:10px 0 0;border-top:1px solid var(--ln,#eceae4)}
-.cl-opc-t{font-size:.72rem;font-weight:600;color:var(--mut,#6b6a66);margin-bottom:6px;letter-spacing:.01em}
-.cl-opc-row{display:flex;align-items:flex-start;gap:8px;margin-top:5px}
-.cl-opc-k{flex:0 0 68px;font-size:.72rem;color:var(--mut,#6b6a66);padding-top:3px}
-.cl-opc-cs{display:flex;flex-wrap:wrap;gap:4px}
-.cl-opc-c{font-size:.72rem;line-height:1;padding:4px 7px;border:1px solid var(--ln,#e3e1db);border-radius:999px;background:#fafaf8;color:#2b2a27;white-space:nowrap}
-.cl-opc-m{font-size:.72rem;color:var(--mut,#6b6a66);align-self:center}
+/* LAS OTRAS OPCIONES DEL CATÁLOGO NO SE PINTAN (22-dic-2026). La tarjeta anunciaba al pie
+   «También disponible en: 256 GB · Polar blue», sacado de los `pickers` del catálogo de ML
+   (`_opcCapacidad`, `_opcPantalla`, `_opcColor`). Esas versiones existen en ML pero NO las
+   tenemos publicadas: sin enlace de afiliado no hay precio que enseñar, y quien pulsa «256 GB»
+   quiere el precio de ESE modelo en 256 GB, no otra cosa. Lo único que podía hacer el botón era
+   filtrar el listado, que no es lo que se le pide. Así que no aparece: una opción se ve cuando
+   es una VARIANTE nuestra, con su enlace y su precio, y entonces sale como chip (`cl-vars`).
+   Para que una de estas aparezca hay que darla de alta desde la bandeja con su enlace.
+   Los campos `_opc*` se quedan en los datos: los escribe el alta y no estorban. */
 </style>
 </head>
 <body class="list-page" data-category="tecnologia_tablets">
@@ -1347,10 +1347,6 @@ window.productos = familias.flatMap(function(f){return f.variantes.map(function(
   var vendidos = function (v) { return v && v.vendidos ? num2(v.vendidos) + ' vendidos' : null; };
   var califV = function (p, v) { return califica(pick(p, v)); };
   var vendV = function (p, v) { return vendidos(pick(p, v)); };
-  /* "También disponible en" solo para familias de UNA variante (con chips, sobra). */
-  var pulgFmt = function (s) { return String(s).replace(/\s*"/, '″'); };
-  var opcRow = function (lbl, arr, fmt, cap) { if (!arr || arr.length < 2) return ''; var xs = arr.slice(), ex = ''; if (cap && xs.length > cap) { ex = ' +' + (xs.length - cap); xs = xs.slice(0, cap); } return '<div class="cl-opc-row"><span class="cl-opc-k">' + lbl + '</span><span class="cl-opc-cs">' + xs.map(function (x) { return '<span class="cl-opc-c">' + (fmt ? fmt(x) : x) + '</span>'; }).join('') + (ex ? '<span class="cl-opc-m">' + ex + '</span>' : '') + '</span></div>'; };
-  var opciones = function (p) { if (p.variantes && p.variantes.length > 1) return ''; var cap = opcRow('Capacidad', p._opcCapacidad, null, 5), pan = opcRow('Pantalla', p._opcPantalla, pulgFmt, 4), col = opcRow('Color', p._opcColor, null, 6); if (!cap && !pan && !col) return ''; return '<div class="cl-opc"><div class="cl-opc-t">También disponible en:</div>' + cap + pan + col + '</div>'; };
 
   familias.forEach(function (f) { f.id = f.modeloBase; });
 
@@ -1374,7 +1370,6 @@ window.productos = familias.flatMap(function(f){return f.variantes.map(function(
     },
     drop: function (p, v) { return v && v.id && window.cmxGetDrop ? window.cmxGetDrop({ id: v.id, nombre: p.nombre, precioML: v.precio }) : null; },
     histId: function (p, v) { var x = pick(p, v); return x && x.id; },
-    extra: opciones,
     specs: [
       { label: 'Calificación', icon: 'star', get: califV },
       { label: 'Vendidos', icon: 'cart', get: vendV },

@@ -497,6 +497,42 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   catálogo, no una rebaja. Tope de 8 tarjetas por categoría (`TOPE`); el resto se ve en la categoría.
   Corre en `precios-por-link.yml`. Los grupos del índice viven en el
   propio script: una categoría nueva de `categorias.js` entra sola en "Más categorías".
+- **UNA OPCIÓN QUE NO VENDEMOS NO SE ANUNCIA (22-dic-2026).** Las tablets enseñaban al pie de la
+  tarjeta un bloque gris «También disponible en: Capacidad 128 GB 256 GB / Color Luna Grey Polar
+  blue», sacado de los `pickers` del catálogo de ML que el alta guarda en `_opcCapacidad`,
+  `_opcPantalla` y `_opcColor`. Esas versiones existen en ML pero **no están publicadas aquí**:
+  sin enlace de afiliado no hay precio, y quien pulsa «256 GB» quiere el precio de ESE modelo en
+  256 GB. Lo único que el botón podía hacer era filtrar el listado por 256 GB —se probó, con el
+  icono de embudo delante y todo— y no es lo que se le pide: enseñaba OTRAS tablets. Así que no
+  se pinta nada. **Una opción se ve cuando es una variante nuestra, con enlace y precio**, y
+  entonces ya salía: como chip de `cl-vars` bajo el nombre. Los campos `_opc*` se quedan en los
+  datos (los escribe el alta, no estorban), simplemente no se dibujan.
+  Para que una de esas opciones aparezca hay que **darla de alta**: `/products/{id}` devuelve el
+  ID de catálogo de cada picker (en tablets son 60 repartidas en 10 modelos, y vienen sucias —la
+  Galaxy Tab S10 FE anuncia «Capacidad 0 MB» y nueve colores que son cuatro fichas repetidas en
+  inglés y español—), así que el camino es bandeja → pegar su enlace → `aplicar-nuevos.mjs`. No
+  hay atajo: la API de precios sigue cerrada y `buy_box_winner` viene `null`.
+- **LOS CHIPS DE VARIANTE LLEVAN SU PRECIO** (`128 GB · Azul $15,428`). Antes decían solo la
+  etiqueta, así que para comparar dos capacidades había que pulsarlas por turnos y acordarse de
+  la cifra. El precio se escribe solo cuando las opciones **no cuestan lo mismo** (si todas valen
+  igual, repetir la cifra en cada chip es ruido) y solo si el chip **tiene etiqueta**: uno que
+  dijera únicamente «$23,499» no se sabría a qué opción pertenece, y eso pasa cuando la página
+  descarta una capacidad que no se cree, como el `storage: 1` del Pixel 10 Pro y el del 11 Pro
+  —un 1 TB leído como 1 GB, dato de la base pendiente de arreglar—. Vale para las 24 categorías
+  con `cmx-list`.
+- **LAS DE HONOR VAN PRIMERO EN EL LISTADO (22-dic-2026, decisión de Alan).** HONOR es la segunda
+  tienda del sitio y sus fichas quedaban repartidas por el listado según lo completas que
+  estuvieran, así que quien venía buscando una HONOR tenía que bajar a encontrarla. `sorted()` de
+  `cmx-list.js` las sube, con `conHonor(p)`, que mira la oferta de HONOR en el producto (páginas
+  planas) **y** en sus variantes (páginas de familias). Solo toca el orden **por defecto**: si la
+  persona ordena por precio manda su orden, que ahí lo que importa es la cifra y no la tienda.
+  `Array.sort` es estable, así que dentro de cada grupo se conserva el orden de `cfg.rank`. Vale
+  para las 24 categorías con la plantilla; hoy se nota en tablets (5) y smartwatches (7).
+- **El logo de HONOR es el oficial** (`assets/img/tiendas/honor.svg`). Hasta el 22-dic-2026 era un
+  dibujo a mano con trazos y elipses que se veía torcido; ahora son los contornos del wordmark de
+  la marca, con el `viewBox` recortado al dibujo (`0 0 14817 2807`, medido con `getBBox`, no a
+  ojo): si sobra margen dentro del `viewBox`, el logo se encoge dentro de su hueco y vuelve a
+  verse mal. Lo usan la caja de precio y el botón «Ver en HONOR» de la tarjeta.
 - `sync-ofertas-cta.js [--check] [--dry-run]` — pone el acceso a `/ofertas/` en las 26 páginas del
   registro: el chip junto al contador (`cl-oflink`, primera pantalla, solo donde existe
   `<p class="cl-count" id="cl-count">`) y la banda verde al terminar el listado (`cl-ofcta`, dentro

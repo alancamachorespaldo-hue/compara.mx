@@ -136,7 +136,9 @@
 .cl-specs .is-none { color: var(--cl-text2); }
 /* Variantes (capacidad opcional): chips bajo el nombre */
 .cl-vars { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 9px; }
-.cl-var { height: 28px; padding: 0 11px; border: 1.5px solid #D5DBE3; border-radius: 999px; background: #fff; color: var(--cl-text); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.cl-var em { font-style: normal; font-weight: 800; color: var(--cl-green); margin-left: 6px; font-variant-numeric: tabular-nums; }
+.cl-var.is-on em { color: inherit; }
+.cl-var { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border: 1.5px solid #D5DBE3; border-radius: 999px; background: #fff; color: var(--cl-text); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
 .cl-var:hover { border-color: var(--cl-green-action); }
 .cl-var.is-on { background: var(--cl-green-soft); border-color: var(--cl-green-action); color: var(--cl-green); }
 .cl-price { margin-top: auto; background: var(--cl-ml-soft); border: 1px solid #F6E3A1; border-radius: 12px; padding: 8px 10px 10px; display: grid; gap: 6px; }
