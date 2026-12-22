@@ -376,9 +376,18 @@ async function pool(items, n, fn) {
   return out;
 }
 
-const attrsDe = d => Object.fromEntries((d?.attributes ?? [])
-  .map(a => [a.id, String(a.value_name ?? '').trim()])
-  .filter(([, v]) => v && v !== '-'));
+/* `_DOMAIN` es un pseudo-atributo: el `domain_id` del propio catálogo, para que una categoría
+   pueda mapearlo como cualquier otro dato de ML. POR QUÉ (22-dic-2026, juguetes para perro): ahí
+   el TIPO de juguete no está en ningún atributo —`TOY_TYPE` lo trae 1 de 10 fichas— pero sí en el
+   dominio, que es la clasificación que les pone Mercado Libre: `MLM-PET_TOY_BALLS` es una pelota
+   y `MLM-STUFFED_PET_TOYS` un peluche. No es deducirlo del nombre comercial: es leer el campo que
+   la API ya responde. Pasa por la tabla de `valores` como todo lo demás, así que un dominio que la
+   categoría no declare NO escribe nada, y `norm()` lo deja en «mlm pet toy balls»: así se escribe
+   la clave en categorias.js. */
+const attrsDe = d => Object.fromEntries([
+  ...(d?.attributes ?? []).map(a => [a.id, String(a.value_name ?? '').trim()]),
+  ['_DOMAIN', String(d?.domain_id ?? '').trim()],
+].filter(([, v]) => v && v !== '-'));
 
 /** Los atributos tal como los enseña ML, para guardarlos crudos en `_mlAtributos`. */
 const attrsLegibles = d => Object.fromEntries((d?.attributes ?? [])

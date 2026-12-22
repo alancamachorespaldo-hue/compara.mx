@@ -1578,6 +1578,221 @@ export const CATEGORIAS = {
       firma: ['marca', 'tipo', 'medidas'],
     },
   },
+  mascotas_perros_juguetes: {
+    titulo: 'Juguetes para perro', file: 'mascotas/perros/juguetes/index.html', varName: 'productos',
+    /* Alta manual (22-dic-2026): 10 catálogos de ML. Mismo reparto que el resto de /mascotas/:
+       la API da características, nombre e imagen; el enlace de afiliado se pega a mano y de su
+       página sale el precio.
+
+       EL TIPO DE JUGUETE SALE DEL DOMINIO, NO DE UN ATRIBUTO, y está medido: de los 10 catálogos,
+       `TOY_TYPE` lo trae UNO. El dominio lo traen los 10 y es la clasificación que les pone
+       Mercado Libre —`MLM-PET_TOY_BALLS` es una pelota, `MLM-STUFFED_PET_TOYS` un peluche—, así
+       que se lee por el pseudo-atributo `_DOMAIN` (ver `attrsDe` en descubrir-catalogo.mjs) y pasa
+       por la tabla de `valores` como cualquier otro dato: un dominio que no esté declarado no
+       escribe nada. No es deducirlo del nombre comercial, que es texto de vendedor.
+       `MLM-CAT_TOYS` entra en `dominios` porque ahí archiva ML las pelotas interactivas que se
+       venden para perro y gato (una de las 10 lo es), pero NO se le da un tipo: ese dominio no
+       dice qué forma tiene el juguete. Lo que impide que entren juguetes solo de gato es `clase`. */
+    descubrir: {
+      terminos: [
+        'juguetes para perro', 'pelota para perro', 'juguete mordedera perro',
+        'juguete interactivo perro', 'dispensador de premios perro', 'tapete olfativo perro',
+        'peluche para perro', 'cuerda para perro', 'hueso de juguete perro',
+        'kong para perro', 'juguete masticable perro', 'frisbee para perro',
+      ],
+      categoriasML: ['MLM126287'],
+      dominios: [
+        'MLM-PET_TOY_BALLS', 'MLM-PET_TOY_KITS', 'MLM-TREAT_DISPENSING_PET_TOYS',
+        'MLM-STUFFED_PET_TOYS', 'MLM-CAT_TOYS',
+      ],
+      // Deja fuera los juguetes SOLO de gato. El atributo es `RECOMMENDED_PETS`, en plural (en
+      // transportadoras y suplementos es `RECOMMENDED_PET`, singular): son atributos distintos.
+      // Cuesta las 2 de 10 fichas que no lo traen, igual que en transportadoras.
+      clase: { atributos: ['RECOMMENDED_PETS'], rx: /perro|mascota|raza|cachorro/i },
+      mapa: {
+        // `_DOMAIN` va PRIMERO a propósito: si la ficha trae además el atributo específico, ese
+        // gana (se escribe después), y si su valor no está en la tabla no borra al dominio.
+        _DOMAIN: 'tipo',
+        TOY_TYPE: 'tipo',
+        BRAND: 'marca',
+        MATERIAL: 'material',
+        MATERIALS: 'material',
+        WITH_SOUND: 'sonido',                 // 6 de 10: el dato que más decide en un juguete
+        IS_INTERACTIVE: 'interactivo',
+        WITH_MOVEMENT: 'movimiento',
+        IS_EASY_TO_CLEAN: 'lavable',
+        PET_TOY_SIZE: 'tamano',               // el mismo dato con tres nombres según el dominio
+        TREAT_DISPENSING_PET_TOY_SIZE: 'tamano',
+        STUFFED_PET_TOY_SIZE: 'tamano',
+        DIAMETER: 'diametro',                 // en una pelota, la medida que importa
+        TOYS_NUMBER: 'piezas',
+        WEIGHT: 'peso',
+        WEIGTH: 'peso',                       // el typo existe tal cual en una ficha de ML
+        MAIN_COLOR: 'color',
+        COLOR: 'color',
+      },
+      tipos: { diametro: 'cm', piezas: 'numero', peso: 'gramos' },
+      /* `UNITS_PER_PACK` NO se mapea a `piezas`, y es la misma lección de los suplementos: dice
+         «1» en el kit de 12 piezas, porque ahí cuenta ENVASES y no juguetes. Las piezas salen de
+         `TOYS_NUMBER`, que las cuenta de verdad (y cuyo «0» deja fuera el rango). */
+      grupos: {
+        medidas: { tipo: 'cm', formato: 'texto', sufijo: ' cm', largo: 'LENGTH', ancho: 'WIDTH' },
+      },
+      valores: {
+        tipo: {
+          'mlm pet toy balls': 'Pelota',
+          'mlm treat dispensing pet toys': 'Dispensador de premios',
+          'mlm stuffed pet toys': 'Peluche',
+          'mlm pet toy kits': 'Kit de varios juguetes',
+          pelota: 'Pelota', peluche: 'Peluche', cuerda: 'Cuerda', hueso: 'Hueso',
+          mordedera: 'Mordedera', frisbee: 'Frisbee', disco: 'Frisbee',
+          interactivo: 'Dispensador de premios',
+        },
+        material: {
+          plastico: 'Plástico', polipropileno: 'Plástico', 'abs pp': 'Plástico', abs: 'Plástico',
+          silicona: 'Silicona',
+          tpr: 'Caucho TPR', caucho: 'Caucho', hule: 'Caucho', latex: 'Látex',
+          poliester: 'Poliéster', 'polar fabric': 'Peluche', 'tela polar': 'Peluche',
+          felpa: 'Peluche', algodon: 'Algodón', cuerda: 'Cuerda', nailon: 'Nailon',
+          nylon: 'Nailon', madera: 'Madera',
+        },
+        tamano: {
+          pequeno: 'Pequeño', chico: 'Pequeño', s: 'Pequeño',
+          mediano: 'Mediano', m: 'Mediano',
+          grande: 'Grande', g: 'Grande', l: 'Grande',
+        },
+        // «Universal size» no entra: no dice de qué tamaño es, y la página filtra por talla.
+        sonido: { si: 'Sí', no: 'No' },
+        interactivo: { si: 'Sí', no: 'No' },
+        movimiento: { si: 'Sí', no: 'No' },
+        lavable: { si: 'Sí', no: 'No' },
+        color: {
+          negro: 'Negro', blanco: 'Blanco', gris: 'Gris', azul: 'Azul', 'azul claro': 'Azul',
+          'azul marino': 'Azul', rojo: 'Rojo', verde: 'Verde', amarillo: 'Amarillo',
+          naranja: 'Naranja', rosa: 'Rosa', morado: 'Morado', violeta: 'Morado',
+          cafe: 'Café', marron: 'Café', 'marron claro': 'Café', beige: 'Beige',
+          multicolor: 'Multicolor', 'varios colores': 'Multicolor',
+        },
+      },
+      /* `peso` en gramos: es lo que pesa el juguete. `diametro` de 2 a 40 cm deja fuera el
+         «158 cm» que saldría de leer mal un «15.8 cm», y `piezas` empieza en 2 porque «1 pieza»
+         no es un kit y «0» es un campo sin llenar. */
+      rangos: { peso: [10, 5000], diametro: [2, 40], piezas: [2, 60] },
+      obligatorias: ['marca', 'tipo'],
+      recomendadas: ['material', 'sonido', 'tamano', 'medidas', 'diametro', 'lavable',
+        'interactivo', 'movimiento', 'piezas', 'peso', 'color'],
+      firma: ['marca', 'tipo', 'tamano'],
+    },
+  },
+  mascotas_perros_ropa: {
+    titulo: 'Ropa para perro', file: 'mascotas/perros/ropa/index.html', varName: 'productos',
+    /* Alta manual (22-dic-2026): 7 catálogos de ML. Como en juguetes, el TIPO de prenda sale del
+       dominio (`MLM-PET_RAINCOATS` es un impermeable, `MLM-PET_COSTUMES` un disfraz) y, cuando la
+       ficha además trae `PET_JACKET_AND_COAT_TYPE`, ese gana porque afina («Chaleco», «Suéter»).
+
+       LA TALLA DE LA FICHA NO SE PUEDE COMPARAR ENTRE MARCAS, así que no es el filtro. Las 6
+       fichas que la traen dicen XXL, XXXXG, M, Grande y G: dos sistemas de letras mezclados, y
+       una XXL de una marca es la M de otra. Lo que sí es objetivo y lo traen 6 de 7 es el
+       CONTORNO DE PECHO en centímetros (`CHEST_GIRTH`), que es además la medida con la que se
+       compra ropa de perro. Así que `pecho` es el filtro y la fila principal, y `talla` se
+       enseña como lo que es: la etiqueta que le puso esa marca. */
+    descubrir: {
+      terminos: [
+        'ropa para perro', 'sueter para perro', 'chamarra para perro', 'abrigo para perro',
+        'impermeable para perro', 'chaleco para perro', 'disfraz para perro',
+        'sudadera para perro', 'playera para perro', 'ropa perro invierno',
+        'mameluco para perro', 'pijama para perro',
+      ],
+      categoriasML: ['MLM8036'],
+      dominios: [
+        'MLM-PET_JACKETS_AND_COATS', 'MLM-PET_DRESSES', 'MLM-PET_COSTUMES', 'MLM-PET_RAINCOATS',
+      ],
+      // Deja fuera la ropa SOLO de gato. `RECOMMENDED_PETS` en plural, como en juguetes.
+      clase: { atributos: ['RECOMMENDED_PETS'], rx: /perro|mascota|raza/i },
+      mapa: {
+        _DOMAIN: 'tipo',                      // primero: el atributo específico de abajo gana
+        PET_JACKET_AND_COAT_TYPE: 'tipo',
+        BRAND: 'marca',
+        SIZE: 'talla',                        // la etiqueta de la marca, no una medida comparable
+        CHEST_GIRTH: 'pecho',                 // la medida con la que de verdad se elige la talla
+        NECK_GIRTH: 'cuello',
+        LENGTH: 'largo',                      // del cuello a la cola
+        BREED_SIZE: 'raza',
+        IS_SUITABLE_FOR_WASHING_MACHINE: 'lavadora',
+        IS_IMPERMEABLE: 'impermeable',
+        WITH_LEASH_OPENING: 'correa',         // abertura para la correa: se usa a diario
+        WITH_ADJUSTABLE_STRAPS: 'tirantes',
+        WITH_VELCRO: 'velcro',
+        IS_REVERSIBLE: 'reversible',
+        MATERIALS: 'material',
+        MATERIAL: 'material',
+        MAX_RECOMMENDED_WEIGHT: 'pesoMax',
+        COLOR: 'color',
+        MAIN_COLOR: 'color',
+      },
+      tipos: { pecho: 'cm', cuello: 'cm', largo: 'cm', pesoMax: 'numero' },
+      valores: {
+        tipo: {
+          'mlm pet jackets and coats': 'Abrigo',
+          'mlm pet dresses': 'Vestido o mameluco',
+          'mlm pet costumes': 'Disfraz',
+          'mlm pet raincoats': 'Impermeable',
+          sueter: 'Suéter', chaleco: 'Chaleco', abrigo: 'Abrigo', chamarra: 'Chamarra',
+          sudadera: 'Sudadera', playera: 'Playera', camisa: 'Playera',
+          vestido: 'Vestido o mameluco', mameluco: 'Vestido o mameluco',
+          impermeable: 'Impermeable', piloto: 'Impermeable', disfraz: 'Disfraz',
+          pijama: 'Pijama',
+        },
+        /* Vocabulario CERRADO de tallas: las dos escalas que usa ML en México (CH/M/G/XG y
+           S/M/L/XL) se normalizan a una sola. Lo que no esté aquí se queda vacío: una talla que
+           la página no sepa colocar en la escala es peor que «Sin dato». */
+        talla: {
+          xch: 'XCH', 'extra chico': 'XCH', xs: 'XCH',
+          ch: 'CH', chico: 'CH', s: 'CH',
+          m: 'M', mediano: 'M', 'talla mediana': 'M',
+          g: 'G', grande: 'G', l: 'G',
+          xg: 'XG', 'extra grande': 'XG', xl: 'XG',
+          xxg: 'XXL', xxl: 'XXL', '2xl': 'XXL', '2xg': 'XXL',
+          xxxg: '3XL', xxxl: '3XL', '3xl': '3XL', '3xg': '3XL',
+          xxxxg: '4XL', xxxxl: '4XL', '4xl': '4XL', '4xg': '4XL',
+        },
+        raza: {
+          'todos los tamanos': 'Todos los tamaños',
+          pequeno: 'Pequeña', chico: 'Pequeña', 'raza pequena': 'Pequeña',
+          mediano: 'Mediana', 'raza mediana': 'Mediana',
+          grande: 'Grande', 'raza grande': 'Grande',
+          'raza mediana y raza grande': 'Mediana y grande',
+        },
+        material: {
+          algodon: 'Algodón', poliester: 'Poliéster', nailon: 'Nailon', nylon: 'Nailon',
+          lana: 'Lana', acrilico: 'Acrílico', polar: 'Polar', 'tela polar': 'Polar',
+          franela: 'Franela', mezclilla: 'Mezclilla', pana: 'Pana',
+          'tela oxford': 'Tela Oxford', pvc: 'PVC',
+        },
+        lavadora: { si: 'Sí', no: 'No' },
+        impermeable: { si: 'Sí', no: 'No' },
+        correa: { si: 'Sí', no: 'No' },
+        tirantes: { si: 'Sí', no: 'No' },
+        velcro: { si: 'Sí', no: 'No' },
+        reversible: { si: 'Sí', no: 'No' },
+        /* El color de ML viene sucio en esta categoría: «Amarillo 4XL» y «Beige 2XL» traen la
+           talla pegada. La tabla los deja fuera en vez de publicar un color que no se entiende. */
+        color: {
+          negro: 'Negro', blanco: 'Blanco', gris: 'Gris', azul: 'Azul', 'azul marino': 'Azul',
+          'azul claro': 'Azul', rojo: 'Rojo', verde: 'Verde', amarillo: 'Amarillo',
+          naranja: 'Naranja', rosa: 'Rosa', morado: 'Morado', cafe: 'Café', marron: 'Café',
+          beige: 'Beige', vino: 'Vino', multicolor: 'Multicolor',
+        },
+      },
+      /* Rangos de lo que puede medir un perro de verdad: un pecho de 15 a 130 cm, un largo de 12
+         a 110. Fuera de ahí el dato es del empaque o está mal escrito, y se deja vacío. */
+      rangos: { pecho: [15, 130], cuello: [10, 80], largo: [12, 110], pesoMax: [1, 90] },
+      obligatorias: ['marca', 'tipo'],
+      recomendadas: ['talla', 'pecho', 'largo', 'raza', 'lavadora', 'impermeable', 'correa',
+        'material', 'cuello', 'pesoMax', 'color'],
+      firma: ['marca', 'tipo', 'talla'],
+    },
+  },
   hogar_salas: {
     titulo: 'Salas y sofás', file: 'hogar/salas/index.html', varName: 'productos',
     descuentos: 'hogar/salas/descuentos.json',

@@ -66,6 +66,10 @@ function porId(d) {
     const v = a.value_name == null ? '' : String(a.value_name).trim();
     if (a.id && v && v !== '-') out[a.id] = v;
   }
+  // Mismo pseudo-atributo que `attrsDe` de descubrir-catalogo.mjs: el dominio del catálogo, para
+  // las categorías cuyo `mapa` lo declara (juguetes para perro saca de ahí el tipo de juguete).
+  const dom = String(d?.domain_id ?? '').trim();
+  if (dom) out._DOMAIN = dom;
   return out;
 }
 

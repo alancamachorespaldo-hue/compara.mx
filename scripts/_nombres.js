@@ -36,6 +36,9 @@ export const NOMBRES = {
   bicisMontana: ['bici de montaña', 'bicis de montaña'],
   bicisGravelRuta: ['bici de gravel o ruta', 'bicis de gravel y ruta'],
   celulares_android: ['celular Android', 'celulares Android'],
+  mascotas_perros_juguetes: ['juguete para perro', 'juguetes para perro'],
+  // En plural «prendas de ropa» y no «ropa»: el texto que lo usa dice «Solo … que bajaron».
+  mascotas_perros_ropa: ['prenda para perro', 'prendas de ropa para perro'],
   celulares_iphone: ['iPhone', 'iPhone'],
 };
 

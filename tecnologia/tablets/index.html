@@ -199,6 +199,18 @@
 
   <div class="cl-below">
   <div class="cl-below-main">
+      <!-- cmx-ofcta (lo escribe scripts/sync-ofertas-cta.js; no editar a mano) -->
+      <aside class="cl-ofcta" aria-labelledby="cl-ofcta-h">
+        <span class="cl-ofcta-ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.4" fill="currentColor"/></svg></span>
+        <div class="cl-ofcta-tx">
+          <h2 id="cl-ofcta-h">¿Solo quieres ver lo que bajó de precio?</h2>
+          <p>En <b>Ofertas</b> juntamos las bajadas de los últimos 30 días de todas las categorías del sitio —tablets incluidas— cada una con su histórico de precios de Mercado Libre.</p>
+        </div>
+        <div class="cl-ofcta-btns">
+          <a class="cl-ofcta-go" href="/ofertas/" onclick="if(typeof gtag==='function')gtag('event','click_ofertas_cta',{page_section:'tecnologia_tablets',origen:'listado_banda'})">Ver todas las ofertas <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a>
+          <button type="button" class="cl-ofcta-alt" onclick="var c=document.getElementById('cl-drop');if(c){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}">Solo tablets que bajaron</button>
+        </div>
+      </aside>
     <!-- cmx-resp:start (lo escribe scripts/sync-respuestas.mjs; no editar a mano) -->
     <section class="cmx-histxt cmx-resp" aria-labelledby="cmx-resp-h">
       <h2 id="cmx-resp-h">¿Cuánto cuesta un tablets en México?</h2>

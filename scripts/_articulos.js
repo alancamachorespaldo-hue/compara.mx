@@ -20,6 +20,13 @@ const ARTICULO = {
   // El título manda sobre la regla: «Transportadoras y mochilas para perro» TERMINA en «perro»,
   // así que la regla la daría por masculina y escribiría «los transportadoras».
   mascotas_perros_transportadoras: 'las', mascotas_perros_suplementos: 'los',
+  // «Juguetes para perro» termina en «perro», así que la regla la daría por masculina y acierta
+  // por casualidad; se escribe igual para que no dependa de eso. Ropa es femenina y su nombre
+  // de _nombres.js es «prenda / prendas de ropa para perro», que sí se puede decir en singular,
+  // así que juguetes entra en PLURALIA y ropa no.
+  // OJO: aquí va el artículo PLURAL ('las', no 'la'), porque articuloSingular() deduce el género
+  // comparando contra 'las'; con 'la' escribiría «un prenda para perro».
+  mascotas_perros_juguetes: 'los', mascotas_perros_ropa: 'las',
 };
 
 /**
@@ -30,7 +37,8 @@ const ARTICULO = {
 /* «un suplementos para perro» y «una transportadoras y mochilas para perro» es lo que sale de
    singularizar un titulo que ya es plural, asi que estas dos preguntan en plural. */
 const PLURALIA = new Set(['tecnologia_lentes', 'tecnologia_audifonos',
-  'mascotas_perros_suplementos', 'mascotas_perros_transportadoras']);
+  'mascotas_perros_suplementos', 'mascotas_perros_transportadoras',
+  'mascotas_perros_juguetes']);
 
 /** true si esta categoría solo se nombra en plural. */
 export function soloPlural(clave) { return PLURALIA.has(clave); }
