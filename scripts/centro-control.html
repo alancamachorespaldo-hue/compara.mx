@@ -1640,6 +1640,28 @@ function pResumenHTML(p){
    cada categoría— sale de `D.bandeja.categorias`, que ya viaja en datos.json desde el arranque
    y no cuesta una descarga. */
 var BAN={}, BANPIDE={}, BANVACIA={}, BSEL=null, BEDI={}, bTab='ficha';
+/* BANIDS: los ids que SIGUEN pendientes, por categoría (bandeja-ids.json, ~200 KB). No trae
+   fichas: trae ids, y es lo único que hace falta para saber qué captura de la base del Centro ya
+   sobra. Sin él, `banVigente()` solo puede opinar de la categoría que tengas abierta — ver el
+   comentario largo en generar-centro.js. null = no ha llegado (o no existe): entonces no se
+   borra nada. */
+var BANIDS=null, BANIDSPIDE=false, BANLIMPIADO=false, BANBORRANDO=false;
+/* Qué tanda de borrados toca copiar. Avanza con cada clic y vuelve al principio al terminar. */
+var ELIMT=0;
+function pedirBanIds(){
+  if(BANIDS!==null||BANIDSPIDE)return; BANIDSPIDE=true;
+  fetch('bandeja-ids.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+    .then(function(j){
+      BANIDSPIDE=false;
+      if(!j||!j.categorias)return;
+      // Set por categoría: la comprobación se hace una vez por documento, no una búsqueda en lista.
+      var m={}; Object.keys(j.categorias).forEach(function(c){
+        var s={}; (j.categorias[c]||[]).forEach(function(id){s[id]=1}); m[c]=s;
+      });
+      BANIDS=m;
+      banOlvidarPublicados();
+    });
+}
 /* Lo marcado con la casilla y el borrado en dos pasos. El borrado NO usa confirm(): el
    artifact corre en un iframe de caja de arena y ahí confirm() no abre nada y devuelve
    false, así que el botón Eliminar parecía no hacer nada. Ahora el primer clic pone el
@@ -1711,12 +1733,16 @@ function banIndice(){
   ((D&&D.bandeja&&D.bandeja.categorias)||[]).forEach(function(c){o[c.clave]=c});
   return o;
 }
-/** Cuántas fichas de esa categoría quitaste aquí dentro (no están en el repo todavía). */
+/** Cuántas fichas de esa categoría quitaste aquí dentro y SIGUEN sin aplicarse en el repo.
+    Antes contaba todas las marcas de borrado, aplicadas incluidas, así que el número solo subía:
+    el 21-dic-2026 había 11,835 marcas de las que 2,771 ya estaban hechas (laptops decía 1,416
+    quitadas y ninguna había llegado al repo). Con `banVigente` la cifra es la que importa: lo que
+    falta por correr en «Eliminar de la bandeja». Sin categoría, el total de todas. */
 function banQuitados(cat){
   var n=0;
   Object.keys(BEDI).forEach(function(k){
     var e=BEDI[k];
-    if(e&&e.accion==='eliminar'&&(!cat||e.cat===cat))n++;
+    if(e&&e.accion==='eliminar'&&(!cat||e.cat===cat)&&banVigente(e))n++;
   });
   return n;
 }
@@ -1905,7 +1931,8 @@ function banResumen(){
   claves.sort(function(a,b){return (idx[a].titulo||a).localeCompare(idx[b].titulo||b,'es',{sensitivity:'base'})});
   var totPend=0,totQuit=0;
   el('pHead').innerHTML='<tr><th>Categoría</th><th class="num">Pendientes</th><th class="num">Se venden hoy</th>'+
-    '<th class="num">Falta enlace</th><th class="num">Requieren atención</th><th class="num">Quitados aquí</th><th></th></tr>';
+    '<th class="num">Falta enlace</th><th class="num">Requieren atención</th>'+
+    '<th class="num" title="Fichas que quitaste en el Centro y siguen en el repo: esperan el workflow «Eliminar de la bandeja»">Quitados sin aplicar</th><th></th></tr>';
   el('pRows').innerHTML=claves.length?claves.map(function(c){
     var i=idx[c], quit=banQuitados(c), pend=Math.max(0,(i.nuevos||0)+(i.revisar||0)-quit);
     totPend+=pend; totQuit+=quit;
@@ -1932,6 +1959,19 @@ function banResumen(){
       (totQuit?' · '+fmt(totQuit)+' quitadas aquí':'')+'</span>'+
       (D.bandeja&&D.bandeja.generado?'<span class="sm">· última búsqueda: '+esc(fecha(D.bandeja.generado))+'</span>':'')+
     '</div>'+
+    /* EL ATRASO DE BORRADOS, A LA VISTA (21-dic-2026). Marcar «Eliminar» lo esconde aquí al
+       instante, pero el producto no sale del repo hasta que corre «Eliminar de la bandeja»: hasta
+       entonces la siguiente búsqueda de catálogo lo vuelve a traer. Eso no se decía en ninguna
+       parte y se habían juntado 9,064 en 20 categorías. El botón copia TODAS, en tandas que quepan
+       en el campo del workflow. */
+    (totQuit
+      ? '<div class="pbar"><span class="lb" style="background:var(--bad,#b4232a);color:#fff">Sin aplicar</span>'+
+          '<span class="sm"><b>'+fmt(totQuit)+'</b> fichas que quitaste aquí siguen en el repo. '+
+          'Hasta que corras «Eliminar de la bandeja» la próxima búsqueda de catálogo las vuelve a traer.</span>'+
+          '<button class="btn sm pri" id="bCopiaElimTodo" type="button" title="Copia el JSON de TODAS las categorías, partido en tandas que quepan en el campo del workflow">Copiar para eliminar ('+fmt(totQuit)+')</button>'+
+          '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/eliminar-bandeja.yml" target="_blank" rel="noopener">Eliminar en GitHub ↗</a>'+
+        '</div>'
+      : '')+
     '<div class="pbar"><span class="lb">Cómo se usa</span>'+
       '<span class="sm">Elige una categoría —en la fila o en el desplegable de arriba— y se baja solo su archivo. '+
       'Pegar enlaces, dar de alta y publicar se hacen dentro de una categoría.</span>'+
@@ -2574,21 +2614,42 @@ function banEnlace(p,link){
 /* Una captura de la colección `bandeja` deja de valer en cuanto su producto sale de la bandeja:
    `aplicar-nuevos.mjs` lo publicó (y el workflow lo marcó `publicado`) o se eliminó. Si se
    quedara, el Centro seguiría diciendo «4 dados de alta, listos para publicar» después de
-   publicarlos y «Copiar para publicar» los volvería a mandar (27-nov-2026, Alan). Solo se opina
-   de las categorías que la bandeja trae cargadas: de las demás no se sabe nada. */
+   publicarlos y «Copiar para publicar» los volvería a mandar (27-nov-2026, Alan). Desde el
+   21-dic-2026 se opina de las 31 categorías, con el índice de ids; antes solo de la cargada, y
+   por eso la base creció hasta 14,365 documentos. */
+/* ¿Esta captura sigue sirviendo, o su ficha ya salió de la bandeja?
+   El índice de ids manda, porque sabe de las 31 categorías; la categoría cargada es el camino de
+   antes, que solo sabe de la que estás mirando. Si no hay ninguno de los dos, se responde que sí:
+   ante la duda no se tira nada. */
 function banVigente(e){
   if(!e||!e.cat)return false;
+  if(BANIDS){ var s=BANIDS[e.cat]; return !!(s&&s[e.id]); }
   if(!BAN||!BAN[e.cat])return true;
   return !!banBuscar(e.cat,e.id);
 }
-/** Borra de la base del Centro lo capturado de productos que ya salieron de la bandeja. */
+/** Borra de la base del Centro lo capturado de productos que ya salieron de la bandeja.
+    Con el índice cargado barre las 31 categorías de una; sin él, solo la que esté cargada. */
 function banOlvidarPublicados(){
-  if(!PDB)return;
-  Object.keys(BEDI).forEach(function(k){
-    if(banVigente(BEDI[k]))return;
-    delete BEDI[k];
-    try{PDB.collection('bandeja').doc(k).delete()}catch(_){}
-  });
+  if(!PDB||BANBORRANDO)return 0;
+  var sobran=[];
+  Object.keys(BEDI).forEach(function(k){ if(!banVigente(BEDI[k]))sobran.push(k) });
+  if(!sobran.length)return 0;
+  /* De 25 en 25 y con respiro. El 21-dic-2026 sobraban 2,771 de golpe: soltarlas todas a la vez
+     serían 2,771 peticiones en el mismo instante, que es cambiar un arranque lento por un
+     arranque atascado. Se borra en segundo plano y converge en unos segundos; lo que quede se
+     termina en la siguiente apertura. La lista se calculó ANTES de empezar, así que un borrado
+     que llegue a mitad no descoloca el recorrido. */
+  BANBORRANDO=true;
+  var i=0, total=sobran.length;
+  var tanda=function(){
+    var fin=Math.min(i+25,total);
+    for(;i<fin;i++){ var k=sobran[i]; delete BEDI[k]; try{PDB.collection('bandeja').doc(k).delete()}catch(_){} }
+    if(i<total){setTimeout(tanda,250);return}
+    BANBORRANDO=false;
+    if(!BANLIMPIADO){BANLIMPIADO=true;toast('Base del Centro: '+fmt(total)+' capturas ya aplicadas, borradas');}
+  };
+  tanda();
+  return total;
 }
 /** El JSON que entiende aplicar-nuevos.mjs, agrupado por categoría.
    Copia SOLO lo que esté marcado ahora (BMARCA), no todo lo acumulado en la base: así «Copiar
@@ -2625,16 +2686,42 @@ function banCambios(){
    pasadas que ya no se ven en la lista—, para mandarlas al repo de una vez por el workflow
    «Eliminar de la bandeja». aplicar-nuevos.mjs las reduce a lápida (id + estado), así que ese
    catálogo no se vuelve a pedir pero sin arrastrar la ficha entera. */
+/* El JSON de «Copiar para eliminar». Con categoría devuelve su objeto; SIN categoría devuelve el
+   arreglo de todas, que es lo que `eliminar-bandeja.yml` ya sabía recibir y nadie podía producir:
+   el botón solo existía dentro de una categoría, así que borrar en 20 categorías eran 20 viajes
+   al workflow y por eso nunca se hacían (9,064 borrados sin aplicar el 21-dic-2026). */
 function banCambiosEliminar(cat){
-  if(!cat)return null;
-  var ids=[];
+  var porCat={};
   Object.keys(BEDI).forEach(function(k){
     var e=BEDI[k];
-    if(!e||e.cat!==cat||e.accion!=='eliminar')return;
+    if(!e||e.accion!=='eliminar')return;
+    if(cat&&e.cat!==cat)return;
     if(!banVigente(e))return;
-    ids.push(e.id);
+    (porCat[e.cat]=porCat[e.cat]||[]).push(e.id);
   });
-  return ids.length?{categoria:cat,eliminar:ids}:null;
+  var cats=Object.keys(porCat);
+  if(!cats.length)return null;
+  if(cat)return {categoria:cat,eliminar:porCat[cat]};
+  return cats.map(function(c){return {categoria:c,eliminar:porCat[c]}});
+}
+/* El campo de un workflow_dispatch de GitHub no acepta un texto sin fin, y 9,064 ids son ~110 KB.
+   Así que se parte en tandas que quepan, sin cortar nunca una categoría a la mitad salvo que ella
+   sola no quepa. Devuelve un arreglo de textos, uno por corrida. */
+function banTandasEliminar(lista,tope){
+  tope=tope||55000;
+  var objs=Array.isArray(lista)?lista.slice():[lista], tandas=[], cur=[], len=2;
+  var mete=function(o){var s=JSON.stringify(o); if(len+s.length>tope&&cur.length){tandas.push(cur);cur=[];len=2;} cur.push(o); len+=s.length+1;};
+  objs.forEach(function(o){
+    var resto=o.eliminar.slice();
+    while(resto.length){
+      var n=resto.length;
+      while(n>1&&JSON.stringify({categoria:o.categoria,eliminar:resto.slice(0,n)}).length+2>tope)n=Math.floor(n/2);
+      mete({categoria:o.categoria,eliminar:resto.slice(0,n)});
+      resto=resto.slice(n);
+    }
+  });
+  if(cur.length)tandas.push(cur);
+  return tandas.map(function(t){return JSON.stringify(t)});
 }
 /* Los indicadores de arriba: lo que hay publicado, lo pausado y lo que espera en la bandeja.
    Cada uno es también un filtro, igual que los contadores de la lista. */
@@ -3149,11 +3236,20 @@ el('pcount').addEventListener('click',function(e){
       : 'Copiado: pégalo en el workflow «Publicar productos nuevos» ('+n+')');
     return;
   }
-  if(id==='bCopiaElim'){
-    var ce=banCambiosEliminar(el('pcat').value);
-    if(!ce){toast('No hay nada marcado para eliminar en esta categoría');return}
-    copiar(JSON.stringify(ce));
-    toast('Copiado: pégalo en el workflow «Eliminar de la bandeja» ('+ce.eliminar.length+')');
+  if(id==='bCopiaElim'||id==='bCopiaElimTodo'){
+    var todo=id==='bCopiaElimTodo';
+    var ce=banCambiosEliminar(todo?'':el('pcat').value);
+    if(!ce){toast(todo?'No hay borrados sin aplicar':'No hay nada marcado para eliminar en esta categoría');return}
+    /* En tandas: 9,064 ids son ~110 KB y el campo del workflow no los traga. Cada clic da la
+       siguiente, y el aviso dice cuál es y cuántas faltan, para no perder la cuenta. */
+    var ts=banTandasEliminar(ce);
+    if(ELIMT>=ts.length)ELIMT=0;
+    copiar(ts[ELIMT]);
+    var n=0; try{JSON.parse(ts[ELIMT]).forEach(function(o){n+=o.eliminar.length})}catch(_){}
+    toast(ts.length>1
+      ? 'Copiada la tanda '+(ELIMT+1)+' de '+ts.length+' ('+fmt(n)+' fichas): pégala en «Eliminar de la bandeja» y vuelve aquí por la siguiente'
+      : 'Copiado ('+fmt(n)+'): pégalo en el workflow «Eliminar de la bandeja»');
+    ELIMT++;
     return;
   }
 });
@@ -5076,6 +5172,11 @@ function iniciarPlan(){
     // cola de publicación. Vive aquí, nunca en el repo, hasta que se aplique con el script.
     db.collection('bandeja').onSnapshot(function(s2){
       BEDI={}; s2.docs.forEach(function(d2){var o=pCopia(d2.data());BEDI[d2.id]=o});
+      /* El índice de ids pendientes, en cuanto hay base con la que compararlo. Es lo que deja
+         borrar las capturas ya aplicadas de TODAS las categorías, no solo de la abierta; si ya
+         está cargado, se limpia aquí mismo. Sin esto la colección crece sin tope y el Centro se
+         la baja entera al arrancar, que es lo que lo hacía lento (21-dic-2026). */
+      pedirBanIds(); if(BANIDS)banOlvidarPublicados();
       if(VIEW==='productos'&&modoBandeja())pintarBandeja();
     },function(){});
     // Lo cargado del análisis nutrimental (etiqueta + valores por porción), revisado aquí y pendiente

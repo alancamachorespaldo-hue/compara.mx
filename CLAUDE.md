@@ -816,9 +816,10 @@ en un panel, el panel es el Centro.
 
 Republicar el Centro: `node scripts/generar-centro.js` y publicar `scripts/centro-control.html`
 con `files: {"datos.json": "scripts/centro-datos.json", "imagenes.json": "scripts/centro-imagenes.json",
-"analitica.json": "scripts/analitica.json"}` sobre esa URL, **más un archivo por categoría de la
-bandeja**: cada `scripts/centro-bandeja/<clave>.json` va como `bandeja-<clave>.json` (28 hoy; el
-propio `generar-centro.js` lo recuerda al terminar). **Las tres fijas van siempre**: un publish
+"analitica.json": "scripts/analitica.json", "bandeja-ids.json": "scripts/centro-bandeja-ids.json"}`
+sobre esa URL, **más un archivo por categoría de la
+bandeja**: cada `scripts/centro-bandeja/<clave>.json` va como `bandeja-<clave>.json` (31 hoy; el
+propio `generar-centro.js` lo recuerda al terminar). **Las cuatro fijas van siempre**: un publish
 que solo mande `datos.json` conserva el
 `imagenes.json` anterior (lo que no se nombra no se toca), así que las altas recientes saldrían sin
 foto hasta la siguiente corrida de `generar-miniaturas.mjs`. `bandeja.json` —el de todas juntas—
@@ -828,6 +829,30 @@ iba a ~20 MB. Con «Todas las categorías» el Gestor enseña un resumen —las 
 índice que `datos.json` ya trae en `bandeja.categorias`— y no baja ni una ficha hasta que eliges
 categoría. **Leer el artifact antes de
 republicar** (lo exige la herramienta y evita pisar lo que Alan haya guardado dentro de la página).
+
+**`bandeja-ids.json`, y por qué es obligatorio (21-dic-2026).** Lo que capturas en la bandeja
+—el enlace, el ✓/✗, la cola de publicar, la de eliminar— vive en la colección `bandeja` de la base
+del Centro y deja de servir cuando el repo da esa ficha por `publicado` o `eliminado`. De eso se
+encarga `banOlvidarPublicados()`, que **dejó de funcionar el 9-dic-2026**: al partir `bandeja.json`
+por categoría, el Centro solo se baja la que estás mirando y `banVigente()` daba por vigente todo
+lo que no tenía cargado, así que solo limpiaba la categoría abierta. El 21-dic la colección iba por
+**14,365 documentos y 7.9 MB**, y el Centro se los baja ENTEROS al arrancar (`onSnapshot` sin
+filtro + una copia profunda por documento): eso era la lentitud, antes de pintar nada.
+`generar-centro.js` escribe ahora `scripts/centro-bandeja-ids.json` (198 KB: solo los IDS
+pendientes, por categoría), que va al lado como `bandeja-ids.json` y le basta al Centro para saber
+qué sobra en las 31. Si falta, no se borra nada y el Centro se comporta como antes: nunca se tira
+captura por no haber podido comprobarlo. El borrado va **de 25 en 25 cada 250 ms**, no de golpe.
+
+**UN BORRADO NO ES UN BORRADO HASTA QUE CORRE EL WORKFLOW.** Marcar «Eliminar» en la bandeja lo
+esconde del Centro al instante, pero el producto sigue en `scripts/bandeja-nuevos.json` hasta que
+corre `eliminar-bandeja.yml`, y mientras tanto la siguiente búsqueda de catálogo lo vuelve a
+traer. Eso no se decía en ninguna parte y el 21-dic-2026 había **9,064 borrados sin aplicar en 20
+categorías** (laptops 1,416, audífonos 989, televisiones 697). Ahora el resumen de la bandeja lo
+enseña en rojo («N fichas que quitaste aquí siguen en el repo»), la columna se llama **«Quitados
+sin aplicar»** y cuenta solo eso, y «Copiar para eliminar» funciona también **sin categoría
+elegida**: copia las 31 de una, en tandas que quepan en el campo del workflow (~55,000 caracteres;
+9,064 ids son tres tandas). Antes el botón solo existía dentro de una categoría, así que limpiar
+20 eran 20 viajes al workflow — por eso nunca se hacían.
 Son dos artifacts distintos: republicar el gestor no cambia nada en el Centro, que fue justo la
 confusión del 25-nov-2026.
 

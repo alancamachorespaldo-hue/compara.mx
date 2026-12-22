@@ -399,6 +399,30 @@ for (const f of fs.readdirSync(BANDEJA_DIR)) {
 const viejo = path.join(RAIZ, 'scripts', 'centro-bandeja.json');
 if (fs.existsSync(viejo)) fs.unlinkSync(viejo);
 
+/* EL ÍNDICE DE IDS PENDIENTES, Y POR QUÉ EXISTE (21-dic-2026).
+   Lo que capturas en la bandeja —el enlace que pegas, el ✓/✗, la cola de publicar y la de
+   eliminar— vive en la colección `bandeja` de la base del Centro, y deja de servir en cuanto el
+   repo da esa ficha por `publicado` o `eliminado`: la captura ya viajó al sitio. Para eso estaba
+   `banOlvidarPublicados()`, que borra de la base lo que ya salió de la bandeja.
+   Dejó de funcionar el 9-dic-2026, al partir `bandeja.json` en un archivo por categoría: desde
+   entonces el Centro solo se baja la categoría que estás mirando, y `banVigente()` responde «sí,
+   sigue vigente» de todo lo que no tiene cargado. O sea que solo limpiaba la categoría abierta y
+   las otras 30 acumulaban lápidas para siempre. El 21-dic la colección iba por 14,365 documentos
+   y 7.9 MB, y el Centro se los baja ENTEROS al arrancar (un `onSnapshot` sin filtro, más una
+   copia profunda por documento): eso es lo que se sentía lento, antes de pintar nada.
+   Así que aquí sale un archivo chico —solo los IDS que siguen pendientes, por categoría— que el
+   Centro pide una vez y le basta para saber qué documentos ya sobran en las 31. Son ids, no
+   fichas: ~200 KB contra los 27 MB de las fichas completas.
+   Se publica al lado del Centro como `bandeja-ids.json`. Si falta, el Centro no borra nada y se
+   comporta como antes: nunca se tira captura por no haber podido comprobarlo. */
+const bandejaIds = {};
+for (const [clave, info] of Object.entries(bandejaRaw.categorias || {})) {
+  bandejaIds[clave] = (info.productos || []).filter((p) => PENDIENTES.has(p.estado)).map((p) => p.id);
+}
+const IDS_DEST = path.join(RAIZ, 'scripts', 'centro-bandeja-ids.json');
+fs.writeFileSync(IDS_DEST, JSON.stringify({ generado: bandejaRaw.generado || null, categorias: bandejaIds }));
+const bandejaIdsKB = fs.statSync(IDS_DEST).size / 1024;
+
 /* ── HONOR (tienda del feed de Awin) ─────────────────────────────────────────
    Paralelo a la bandeja de ML pero en UN archivo (83 productos, ~95 KB): la de ML se partió por
    peso (miles de fichas); HONOR cabe entero. Se publica al lado del Centro como honor.json. Los
@@ -646,5 +670,6 @@ console.log(`  sin mlId: ${totales.sinMlId} (con link: ${totales.sinMlIdConLink}
 console.log(`  problemas de disponibilidad: ${totales.problemas} · nunca revisados: ${totales.nuncaRevisado}`);
 console.log(`  bandeja: ${salida.bandeja.pendientes} sin publicar en ${bandejaCats.length} categoría(s) → scripts/centro-bandeja/<clave>.json (${bandejaKB.toFixed(0)} KB en total)`);
 console.log('  al republicar el Centro van como bandeja-<clave>.json, uno por categoría');
+console.log(`  índice de pendientes → scripts/centro-bandeja-ids.json (${bandejaIdsKB.toFixed(0)} KB), va como bandeja-ids.json`);
 if (honorSalida) console.log(`  HONOR: ${honorSalida.productos} productos (${honorSalida.cruce.seguro} seguros, ${honorSalida.cruce.candidato} candidatos, ${honorSalida.cruce.sin_match} nuevos) + ${honorSalida.accesorios} accesorios + ${honorSalida.garantias} garantías → scripts/centro-honor.json`);
 if (sinRegistrar.length) console.log(`  OJO categorías sin registrar en categorias.js: ${sinRegistrar.join(', ')}`);
