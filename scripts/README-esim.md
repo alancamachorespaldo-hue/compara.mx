@@ -218,5 +218,5 @@ Un clic en cualquier parte de la tarjeta la elige (o la quita) para comparar, me
 
 ## Pendiente de configurar
 
-1. Secrets `ESIM_SIMBYE_FEED_URL` (URL de descarga del feed en Awin) y `ESIM_WANDERLY_CATALOG_URL`.
+1. Simbye se descarga con `AWIN_FEED_API_KEY` (el mismo secret de HONOR): el script pide la lista de feeds de la cuenta (`ui.awin.com/productdata-darwin-download/publisher/3148038/<llave>/1/feedList`) y toma el de Simbye en formato **Google** (Enhanced), que es el que trae `product_detail`; el clásico no sirve. El enlace de Create-a-Feed salía con un fid con letra («F4390») que la propia descarga rechaza. `ESIM_SIMBYE_FEED_URL` queda como opción para fijar una URL. Falta `ESIM_WANDERLY_CATALOG_URL`.
 2. co:sim, Vodafone eSIM MX y EVASIM: cada una es una entrada en `tiendas.js` + su lector en `importar-esim.mjs`.

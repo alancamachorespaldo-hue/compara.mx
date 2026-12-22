@@ -1194,8 +1194,9 @@ de una vertical nueva). Todo el detalle —mapeo de columnas, modelo, flujo, pen
   `?banners=on` lo fuerza en local. **Tráfico solo orgánico**: no se paga búsqueda (decisión de
   Alan, 21-dic-2026; además los dos programas lo prohíben con su marca).
 - El origen del viaje sale de lo elegido o de la región del idioma del navegador, nunca de la IP.
-- El feed de Awin no se commitea y su URL (lleva la key) va en el secret `ESIM_SIMBYE_FEED_URL`
-  y nunca se imprime. Workflow: `esim-catalogos.yml` (diario 6:20 CDMX).
+- El feed de Awin no se commitea. Se baja con `AWIN_FEED_API_KEY` (el secret de HONOR): el script
+  busca en la lista de feeds de la cuenta el de Simbye en formato Google (Enhanced) y nunca imprime
+  la llave ni la URL. `ESIM_SIMBYE_FEED_URL`, si existe, fija la URL a mano. Workflow: `esim-catalogos.yml` (diario 6:20 CDMX).
 - El evento `affiliate_click_esim` **no** se suma a «clics a tienda» en `analitica.mjs`.
 
 ## Validación

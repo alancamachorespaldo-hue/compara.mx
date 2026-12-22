@@ -93,6 +93,32 @@ function decodificar(buf, etiqueta) {
   if (buf[0] === 0x1f && buf[1] === 0x8b) return { txt: gunzipSync(buf).toString('utf8'), archivo: etiqueta };
   return { txt: buf.toString('utf8'), archivo: etiqueta };
 }
+/**
+ * Enlace de descarga del feed de una tienda de Awin, sacado de la lista de feeds de la cuenta.
+ * Simbye publica su catálogo como «Enhanced feed» (formato Google: title, price, product_detail…),
+ * que es el único que trae los GB, días y cobertura; el feed clásico no los tiene. Create-a-Feed
+ * arma mal su enlace (un fid con letra, «F4390», que la propia descarga rechaza), así que se toma
+ * de la lista: una fila por feed con el anunciante, el formato («Awin» | «Google») y su URL.
+ * Doc: help.awin.com/developers/docs/product-feed-list-download. La llave viaja en la URL de la
+ * lista y en la del feed: ninguna de las dos se imprime, ni en un error.
+ */
+async function urlFeedAwin(tienda) {
+  const t = TIENDAS[tienda], key = process.env.AWIN_FEED_API_KEY;
+  const res = await fetch(`https://ui.awin.com/productdata-darwin-download/publisher/${t.publisherId}/${key}/1/feedList`, { headers: { 'user-agent': 'comparalo-esim-import/1.0' } });
+  if (!res.ok) throw new Error(`la lista de feeds de Awin respondió ${res.status} (¿AWIN_FEED_API_KEY vigente?)`);
+  const r = parseCSV(decodificar(Buffer.from(await res.arrayBuffer()), 'feedList').txt.replace(/^\uFEFF/, ''));
+  const H = (r[0] || []).map((h) => h.trim()), col = (re) => H.findIndex((h) => re.test(h));
+  const cAdv = col(/advertiser\s*id/i), cFmt = col(/format/i), cUrl = col(/^url$|download/i), cNom = col(/feed\s*name|^name$/i), cProd = col(/no\.?\s*of\s*products|products/i);
+  if (cAdv < 0 || cUrl < 0) throw new Error(`la lista de feeds de Awin no trae las columnas esperadas (vienen: ${H.join(', ')})`);
+  const suyas = r.slice(1).filter((x) => String(x[cAdv] || '').trim() === String(t.advertiserId));
+  if (!suyas.length) throw new Error(`la lista de feeds de Awin no trae ningún feed del anunciante ${t.advertiserId} (¿programa aprobado y feed suscrito?)`);
+  const google = suyas.filter((x) => cFmt >= 0 && /google/i.test(x[cFmt] || ''));
+  const elegido = (google.length ? google : []).sort((a, b) => (+b[cProd] || 0) - (+a[cProd] || 0))[0];
+  const desc = (x) => `«${cNom >= 0 ? x[cNom] : '?'}» (${cFmt >= 0 ? x[cFmt] : 'formato ?'}${cProd >= 0 ? ', ' + x[cProd] + ' productos' : ''})`;
+  if (!elegido) throw new Error(`Awin solo da feeds en formato clásico para ${t.advertiserId}: ${suyas.map(desc).join('; ')}. Hace falta el de formato Google (Enhanced).`);
+  console.log(`· ${tienda}: feed de Awin ${desc(elegido)}, tomado de la lista de la cuenta`);
+  return String(elegido[cUrl]).trim();
+}
 async function leerFuente(valor, envUrl, nombre) {
   if (valor && valor !== true) {
     const ruta = resolve(String(valor));
@@ -100,7 +126,10 @@ async function leerFuente(valor, envUrl, nombre) {
     const r = decodificar(readFileSync(ruta), basename(ruta));
     return { ...r, fechaArchivo: st.mtime.toISOString() };
   }
-  const url = process.env[envUrl];
+  let url = process.env[envUrl];
+  // Sin URL propia, el feed de Awin (solo Simbye: Wanderly es otro CSV) se busca con la llave de feeds de la cuenta (AWIN_FEED_API_KEY,
+  // la misma de HONOR): así no hay un secret por tienda que mantener.
+  if (!url && ADAPTADORES[nombre]?.feedAwin && process.env.AWIN_FEED_API_KEY) url = await urlFeedAwin(nombre);
   if (!url) return null;
   const res = await fetch(url, { headers: { 'user-agent': 'comparalo-esim-import/1.0' } });
   // La URL de Awin lleva la API key: nunca se imprime, ni en el error.
@@ -229,7 +258,7 @@ function normalizarWanderly(r, ctx) {
 }
 
 const ADAPTADORES = {
-  simbye: { normalizar: normalizarSimbye, columnas: ['id', 'title', 'price', 'aw_deep_link', 'product_detail', 'link'], env: 'ESIM_SIMBYE_FEED_URL' },
+  simbye: { normalizar: normalizarSimbye, columnas: ['id', 'title', 'price', 'aw_deep_link', 'product_detail', 'link'], env: 'ESIM_SIMBYE_FEED_URL', feedAwin: true },
   wanderly: { normalizar: normalizarWanderly, columnas: ['product_id', 'sku', 'name', 'coverage', 'data_gb', 'data_type', 'plan_kind', 'validity_days', 'price', 'currency', 'free', 'terms', 'buy_url'], env: 'ESIM_WANDERLY_CATALOG_URL' },
 };
 
