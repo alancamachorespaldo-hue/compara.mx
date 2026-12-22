@@ -1198,6 +1198,9 @@ de una vertical nueva). Todo el detalle —mapeo de columnas, modelo, flujo, pen
   busca en la lista de feeds de la cuenta el de Simbye en formato Google (Enhanced) y nunca imprime
   la llave ni la URL. `ESIM_SIMBYE_FEED_URL`, si existe, fija la URL a mano. Workflow: `esim-catalogos.yml` (diario 6:20 CDMX).
 - El evento `affiliate_click_esim` **no** se suma a «clics a tienda» en `analitica.mjs`.
+- El banner del inicio manda `click_banner_eSIM_inicio` (con `destino`). Es evento clave con
+  contador propio en el Centro (`esimBanner`: tarjeta en Analítica y KPI con meta en el
+  Planificador), definido en `EV_ESIM_BANNER` de `analitica.mjs`; tampoco es un clic a tienda.
 
 ## Validación
 

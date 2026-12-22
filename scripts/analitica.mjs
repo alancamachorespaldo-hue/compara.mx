@@ -111,7 +111,10 @@ const EV_LEAD = ['leads_form_submit'];
    diferencia entre las dos es cuánta gente deja el correo y luego no confirma. */
 const EV_ALTA = ['alerta_alta'];
 const EV_ALTA_OK = ['alerta_confirmada'];
-const EV_CLAVE = [].concat(EV_ML, EV_AMZ, EV_LEAD, EV_ALTA, EV_ALTA_OK,
+/* banner de Compáralo eSIM en el inicio (22-dic-2026): cuánta gente llega a /esim/ por ahí.
+   Evento clave con contador propio en el Centro; tampoco es un clic a tienda. */
+const EV_ESIM_BANNER = ['click_banner_eSIM_inicio'];
+const EV_CLAVE = [].concat(EV_ML, EV_AMZ, EV_LEAD, EV_ALTA, EV_ALTA_OK, EV_ESIM_BANNER,
   ['click_ofertas_cta', 'filtro_bajada_precio', 'guide_open', 'compare_start',
    /* Compáralo eSIM (dic-2026): clic al proveedor de eSIM. NO se suma a «clics a tienda»
       (ML + Amazon) para no cambiar en silencio la definición de ese KPI; se reporta aparte. */
@@ -418,7 +421,7 @@ async function hechosGA4(tk, prop, hoy) {
       columnas: ['fecha', 'canal', 'fuente', 'entrada', 'ciudad', 'estado', 'evento', 'pagina', 'conteo', 'usuarios'],
       filas: filasEv
     },
-    eventosTienda: { ml: EV_ML, amazon: EV_AMZ, leads: EV_LEAD, altas: EV_ALTA, altasOk: EV_ALTA_OK }
+    eventosTienda: { ml: EV_ML, amazon: EV_AMZ, leads: EV_LEAD, altas: EV_ALTA, altasOk: EV_ALTA_OK, esimBanner: EV_ESIM_BANNER }
   };
 }
 

@@ -5677,6 +5677,7 @@ var P_KPIS=[
   ['clics','Clics a tienda','ga4',true],
   ['altas','Avisos pedidos','ga4',true],
   ['altasOk','Avisos confirmados','ga4',true],
+  ['esimBanner','Clics al banner eSIM (inicio)','ga4',true],
   ['vistas','Páginas vistas','ga4',true],
   ['impresiones','Impresiones en Google','gsc',false],
   ['clicsBusqueda','Clics desde Google','gsc',false],
@@ -6546,7 +6547,7 @@ var AN_FILTROS=['origen','canal','categoria','tipo','entrada','ciudad','estado',
 var AN_MEDS={usuarios:'Usuarios',sesiones:'Sesiones',vistas:'Vistas',clics:'Clics a tienda'};
 var AN_METAS={usuarios:'Usuarios',nuevos:'Usuarios nuevos',sesiones:'Sesiones',vistas:'Páginas vistas',
   clics:'Clics a tienda',ml:'Clics a Mercado Libre',amz:'Clics a Amazon',
-  altas:'Avisos pedidos',altasOk:'Avisos confirmados',eventos:'Eventos'};
+  altas:'Avisos pedidos',altasOk:'Avisos confirmados',esimBanner:'Clics al banner eSIM (inicio)',eventos:'Eventos'};
 
 /* Mexico, contorno simplificado (lon, lat). Dibujado a mano a propósito: el
    artifact no carga mapas ni teselas de fuera, y para ubicar círculos por
@@ -6600,6 +6601,8 @@ function anPrep(){
   var A={};
   (h.eventosTienda&&h.eventosTienda.altas||[]).forEach(function(e){A[e]='altas'});
   (h.eventosTienda&&h.eventosTienda.altasOk||[]).forEach(function(e){A[e]='altasOk'});
+  /* banner de eSIM del inicio (22-dic-2026); la lista por defecto cubre los analitica.json de antes */
+  ((h.eventosTienda&&h.eventosTienda.esimBanner)||['click_banner_eSIM_inicio']).forEach(function(e){A[e]='esimBanner'});
   var DEV={desktop:'Computadora',mobile:'Celular',tablet:'Tableta'};
   /* las visitas desde localhost son las pruebas de la copia local del sitio, no gente */
   var local={}; d.fuente.forEach(function(f,i){if(/localhost|127\.0\.0\.1/.test(f))local[i]=1});
@@ -6686,7 +6689,7 @@ function anFiltra(rows,esEv,excepto,rango,filtros){
   }
   return out;
 }
-function anVacio(){return {sesiones:0,usuarios:0,vistas:0,inter:0,nuevos:0,clics:0,ml:0,amz:0,altas:0,altasOk:0,eventos:0,evUsuarios:0}}
+function anVacio(){return {sesiones:0,usuarios:0,vistas:0,inter:0,nuevos:0,clics:0,ml:0,amz:0,altas:0,altasOk:0,esimBanner:0,eventos:0,evUsuarios:0}}
 function anSumaSes(o,r){o.sesiones+=r[7];o.usuarios+=r[8];o.vistas+=r[9];o.inter+=r[10];o.nuevos+=r[11]}
 function anSumaEv(o,r){o.eventos+=r[8];o.evUsuarios+=r[9];var t=AP.evT[r[6]];if(t){o.clics+=r[8];o[t]+=r[8]}var a=AP.evA[r[6]];if(a)o[a]+=r[8]}
 function anSuma(ses,ev){var o=anVacio();ses.forEach(function(r){anSumaSes(o,r)});ev.forEach(function(r){anSumaEv(o,r)});return o}
@@ -6848,6 +6851,7 @@ function anKpis(R){
     k('vistas','Páginas vistas',anNum(a.vistas),a.vistas,b&&b.vistas,a.sesiones?(a.vistas/a.sesiones).toFixed(1)+' por sesión':'')+
     k('inter','Sesiones con interacción',inter==null?'—':Math.round(inter*100)+'%',inter,interB,'más de 10 s o 2 páginas')+
     k('clics','Clics a tienda',anNum(a.clics),a.clics,b&&b.clics,'ML '+anNum(a.ml)+' · Amazon '+anNum(a.amz))+
+    k('esimBanner','Banner eSIM (inicio)',anNum(a.esimBanner),a.esimBanner,b&&b.esimBanner,'clics que llevan a /esim/')+
     k('cps','Clics por 100 sesiones',cps==null?'—':(cps*100).toFixed(1),cps,cpsB)+
     k('eventos','Eventos',anNum(a.eventos),a.eventos,b&&b.eventos,'sin session_start ni first_visit')+
     '</div>'+
@@ -7005,7 +7009,7 @@ function anMapaTip(raiz){
    filtro, el periodo exacto (desde/hasta) y la cifra; aquí se calcula cómo va, día a día. */
 var AN_MET_NOM={usuarios:'usuarios',nuevos:'usuarios nuevos',sesiones:'sesiones',vistas:'páginas vistas',
   clics:'clics en enlaces de afiliado',ml:'clics a Mercado Libre',amz:'clics a Amazon',
-  altas:'avisos de precio pedidos',altasOk:'avisos de precio confirmados',eventos:'eventos'};
+  altas:'avisos de precio pedidos',altasOk:'avisos de precio confirmados',esimBanner:'clics al banner de eSIM del inicio',eventos:'eventos'};
 var AN_MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 var AN_MES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 var AN_META_DIMS=[['origen','Origen (ChatGPT, Bing, Google…)'],['canal','Canal'],['categoria','Categoría'],['tipo','Tipo de página'],
@@ -7302,7 +7306,7 @@ var AN_EV_NOM={alerta_alta:'Pidió un aviso de precio',alerta_confirmada:'Confir
   guide_open:'Abrió una guía',guide_compare_open:'Comparativa de la guía',guide_index_open:'Abrió el índice',guide_offers_open:'Ofertas de la guía',
   guide_section_click:'Fue a una sección',guide_product_click:'Clic en un producto de la guía',guia_filtro:'Filtró en la guía',guia_configurador:'Usó el configurador',
   guia_seleccion:'Eligió en la guía',guia_comparar:'Comparó en la guía',search_open:'Abrió el buscador',category_click:'Fue a una categoría',
-  click_ofertas_cta:'Fue a Ofertas',cta_click:'Clic en un botón',click:'Clic',share_click:'Compartió',
+  click_ofertas_cta:'Fue a Ofertas',click_banner_eSIM_inicio:'Clic al banner de eSIM (inicio)',affiliate_click_esim:'Clic a una tienda de eSIM',cta_click:'Clic en un botón',click:'Clic',share_click:'Compartió',
   onboarding_shown:'Vio el tutorial',onboarding_closed:'Cerró el tutorial',onboarding_completed:'Terminó el tutorial',
   onboarding_step_view:'Paso del tutorial',tutorial_step_view:'Paso del tutorial'};
 function arEvNom(e){return AN_EV_NOM[e]||e}
