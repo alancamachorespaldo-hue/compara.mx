@@ -1491,6 +1491,32 @@ const productos = [
     mlId: null,
     precio: 1399,
   },
+  {
+    id: 97,
+    nombre: "Amazon Echo Dot Alexa 5ta Generación Bocina Inteligente Negra",
+    marca: "Echo dot",
+    linkML: "https://meli.la/1FtrCv9",
+    linkAmz: null,
+    precioML: 1269,
+    precioAmz: null,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_710524-MLA95966421869_102025-F.jpg",
+    especs: { modelo: "alexa echo dot 5 generación", asistentes: "Alexa", potencia: "15 W", alimentacion: "Corriente eléctrica", pantallaTactil: "No", camara: "No", sistemas: "iOS 14, Android 8.0, Fire OS 7.0" },
+    mlId: null,
+    precio: 1269,
+  },
+  {
+    id: 98,
+    nombre: "Bocina Echo Pop, Inteligente Y Con Alexa Integrada Xchws C Blanco",
+    marca: "Alexa",
+    linkML: "https://meli.la/1SkfkYm",
+    linkAmz: null,
+    precioML: 1209,
+    precioAmz: null,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_889265-MLA95663092819_102025-F.jpg",
+    especs: { modelo: "Echo Pop", asistentes: "Alexa", alimentacion: "Batería" },
+    mlId: null,
+    precio: 1209,
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 
