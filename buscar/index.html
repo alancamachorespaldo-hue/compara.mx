@@ -19,7 +19,13 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--ac:#006847;--ac2:#004D34;--tx:#0F172A;--tx2:#475569;--tx3:#64748B;--bg:#fff;--s1:#F2F4F7;--bd:#E2E8E4}
-body{font-family:'Satoshi',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column}
+/* Las tarjetas son las de cmx-list.css y sus colores viven en `.list-page`, la
+   clase del <body> de un listado. Esta página no lo es (tiene su propio diseño),
+   así que sin esto el botón de Mercado Libre salía sin su amarillo. Se copian
+   las variables, no la maqueta. */
+body{font-family:'Satoshi',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;
+--cl-green:#006847;--cl-green-dark:#004D38;--cl-green-action:#00843D;--cl-green-soft:#EAF7EF;
+--cl-ml:#F0C000;--cl-ml-soft:#FFF9E6;--cl-red:#EF1B24;--cl-text:#111827;--cl-text2:#64748B;--cl-border:#E5E7EB}
 a{color:var(--ac);text-decoration:none}
 main{flex:1}
 .bu-wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
@@ -37,6 +43,7 @@ main{flex:1}
 .bu-chip b{color:var(--ac)}
 .bu-chip:hover{border-color:var(--ac);background:#F0F8F3}
 .bu-sec{margin:30px 0 0;scroll-margin-top:84px}
+#bu-cuerpo{padding-bottom:78px}  /* para que la barra flotante no tape la última fila */
 .bu-sec-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--bd)}
 .bu-sec-hd h2{font-size:21px;font-weight:800;letter-spacing:-.6px}
 .bu-sec-hd em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--tx3)}
@@ -53,7 +60,29 @@ main{flex:1}
 .bu-vacio{padding:14px 0 0}
 .bu-vacio p{font-size:15px;font-weight:700;margin-bottom:12px}
 .bu-cats{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:600px){.bu-sec-hd h2{font-size:18px}#bu-form button{padding:0 16px}}
+/* La barra flotante: al bajar, decir en qué categoría vas y poder saltar */
+.bu-dock{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:16px;z-index:120;display:flex;gap:8px;align-items:center;
+background:rgba(255,255,255,.97);border:1.5px solid var(--bd);border-radius:999px;box-shadow:0 10px 30px rgba(15,23,42,.18);padding:7px;
+opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100vw - 24px)}
+.bu-dock.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.bu-dock-go{display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--ac);color:#fff;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+.bu-dock-go:hover{background:var(--ac2);color:#fff}
+.bu-dock-cats{display:flex;align-items:center;gap:7px;height:42px;padding:0 16px;border:none;border-radius:999px;background:var(--s1);color:var(--tx);font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.bu-dock-cats:hover{background:#e6ebe8}
+.bu-dock-cats b{background:var(--ac);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}
+.bu-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;z-index:121;width:min(420px,calc(100vw - 24px));max-height:60vh;overflow-y:auto;
+background:#fff;border:1.5px solid var(--bd);border-radius:16px;box-shadow:0 18px 44px rgba(15,23,42,.22);padding:8px}
+.bu-sheet h3{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--tx3);padding:8px 10px 6px}
+.bu-sheet a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;color:var(--tx);font-size:14.5px;font-weight:700}
+.bu-sheet a:hover,.bu-sheet a:focus-visible{background:#f0f8f3;outline:none}
+.bu-sheet a b{margin-left:auto;color:var(--ac);font-size:13px}
+.bu-sheet .ir{flex:0 0 auto;margin-left:6px;font-size:12.5px;font-weight:800;color:var(--ac);border-left:1px solid var(--bd);padding-left:10px}
+@media(max-width:600px){.bu-sec-hd h2{font-size:18px}#bu-form button{padding:0 16px}
+.bu-dock{left:12px;right:12px;transform:none;max-width:none;width:auto;justify-content:space-between}
+.bu-dock.on{transform:none}
+.bu-sheet{left:12px;right:12px;width:auto;transform:none}
+.bu-dock-go{max-width:none;flex:1;min-width:0;font-size:13.5px;padding:0 14px}
+.bu-dock-cats{padding:0 13px}}
 </style>
 </head>
 <body>
@@ -96,6 +125,11 @@ main{flex:1}
   <div class="bu-wrap">
     <div class="bu-chips" id="bu-indice"></div>
     <div id="bu-cuerpo"></div>
+  </div>
+  <div class="bu-sheet" id="bu-sheet" hidden role="dialog" aria-label="Ir a una categoría de los resultados"></div>
+  <div class="bu-dock" id="bu-dock" hidden>
+    <a class="bu-dock-go" id="bu-dock-go" href="/"></a>
+    <button class="bu-dock-cats" id="bu-dock-cats" type="button" aria-expanded="false" aria-controls="bu-sheet">Categorías <b id="bu-dock-n">0</b></button>
   </div>
 </main>
 <!-- cmx-footer:start -->

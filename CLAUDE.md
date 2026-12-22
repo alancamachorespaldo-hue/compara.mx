@@ -1270,6 +1270,19 @@ de Samsung, que está repartido en seis listados distintos.
   su sección se acerca a la pantalla (`IntersectionObserver`), no los once de golpe: el texto se
   pinta al instante y Mercado Libre no recibe doscientas peticiones de imagen a la vez. Las
   bicis gravel/ruta no tienen ese catálogo y salen sin foto, a propósito.
+- **La barra flotante de `/buscar/` (22-dic-2026).** Al bajar por los resultados se pierde de
+  vista en qué categoría vas y el índice de arriba queda lejos, así que a partir de 420 px de
+  scroll aparece abajo una barra con dos cosas: **«Ir a ‹categoría›»**, que es la del tramo que
+  estás leyendo (la última sección cuyo encabezado ya pasó) y lleva a su listado, y
+  **«Categorías N»**, que abre la lista de las categorías del resultado para saltar a cualquiera
+  sin volver al principio. El salto usa `window.scrollTo(0, …)` **sin `behavior:'smooth'`**: hay
+  navegadores donde esa forma no mueve nada, y un botón de saltar que no salta no existe.
+  Eventos `buscar_dock_categoria` y `buscar_dock_saltar`.
+- **Los colores de las tarjetas hay que declararlos aquí.** Las tarjetas son las de
+  `cmx-list.css` y sus variables (`--cl-ml`, el amarillo del botón de Mercado Libre) viven en
+  `.list-page`, la clase del `<body>` de un listado. `/buscar/` no lo es, así que el botón salía
+  sin su amarillo hasta que se copiaron las variables al `<body>` de la página. Se copian las
+  variables, no la maqueta.
 - **La tolerancia a erratas empieza en CINCO letras, no en cuatro (22-dic-2026).** Con cuatro,
   «nike» casaba con «bike» y buscar unos tenis devolvía tres bicicletas con cara de acierto. Y
   cuando los tokens se aflojan de Y a O, una errata **no** cuenta como coincidencia: tiene que

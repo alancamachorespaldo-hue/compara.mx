@@ -95,6 +95,7 @@
       indice.innerHTML = '';
       cuerpo.innerHTML = '<div class="bu-vacio"><p>Esto es lo que comparamos hoy:</p><div class="bu-cats" id="bu-todas"></div></div>';
       todasLasCategorias();
+      montarDock(null);
       ga('buscar_sitio', { search_term: q, resultados: 0 });
       return;
     }
@@ -132,6 +133,7 @@
     }).join('');
 
     res.cats.forEach(function (f) { seccion(f, q); });
+    montarDock(res);
     ga('buscar_sitio', { search_term: q, resultados: res.total, categorias: nCats });
   }
 
@@ -203,6 +205,7 @@
       $('bu-indice').innerHTML = '';
       $('bu-cuerpo').innerHTML = '<div class="bu-vacio"><p>Esto es lo que comparamos hoy:</p><div class="bu-cats" id="bu-todas"></div></div>';
       todasLasCategorias();
+      montarDock(null);
       return;
     }
     $('bu-cuerpo').innerHTML = '<p class="bu-load">Buscando «' + esc(q) + '»…</p>';
@@ -211,6 +214,99 @@
     }).catch(function () {
       $('bu-cuerpo').innerHTML = '<p class="bu-load">No pudimos cargar el buscador. Recarga la página en un momento.</p>';
     });
+  }
+
+  /* ── barra flotante ──────────────────────────────────────────────────────
+     Al bajar por los resultados se pierde de vista en qué categoría vas y el
+     índice de arriba queda lejos. La barra dice la categoría de la sección que
+     estás leyendo, lleva a su listado completo, y con «Categorías» salta a
+     cualquiera de las otras sin volver al principio. */
+  var dock = { filas: [], actual: -1, pide: false };
+
+  function montarDock(res) {
+    var d = $('bu-dock'), bt = $('bu-dock-cats'), sh = $('bu-sheet');
+    if (!d) return;
+    dock.filas = res && res.cats ? res.cats : [];
+    dock.actual = -1;
+    cerrarHoja();
+    if (dock.filas.length < 1) { d.hidden = true; d.classList.remove('on'); return; }
+    d.hidden = false;
+    $('bu-dock-n').textContent = dock.filas.length;
+    bt.hidden = dock.filas.length < 2;
+
+    sh.innerHTML = '<h3>Ir a una categoría de tus resultados</h3>' + dock.filas.map(function (f) {
+      return '<a href="#bu-' + esc(f.cat.k) + '" data-salta="' + esc(f.cat.k) + '">'
+        + '<span>' + esc(f.cat.ic || '🔎') + '</span><span>' + esc(f.cat.t) + '</span>'
+        + '<b>' + f.items.length + '</b></a>';
+    }).join('');
+    marcarActual(true);
+  }
+
+  function cerrarHoja() {
+    var sh = $('bu-sheet'), bt = $('bu-dock-cats');
+    if (sh) sh.hidden = true;
+    if (bt) bt.setAttribute('aria-expanded', 'false');
+  }
+
+  /* Cuál se está leyendo: la última sección cuyo encabezado ya pasó por
+     debajo del encabezado del sitio. */
+  function marcarActual(forzar) {
+    if (!dock.filas.length) return;
+    var y = window.pageYOffset + 150, i = 0, j;
+    for (j = 0; j < dock.filas.length; j++) {
+      var el = document.getElementById('bu-' + dock.filas[j].cat.k);
+      if (el && el.getBoundingClientRect().top + window.pageYOffset <= y) i = j;
+    }
+    var d = $('bu-dock');
+    d.classList.toggle('on', window.pageYOffset > 420);
+    if (i === dock.actual && !forzar) return;
+    dock.actual = i;
+    var c = dock.filas[i].cat, go = $('bu-dock-go');
+    go.href = c.u;
+    go.innerHTML = '<span>' + esc(c.ic || '🔎') + '</span><span>Ir a ' + esc(c.t) + '</span><span>&rsaquo;</span>';
+    go.setAttribute('data-k', c.k);
+  }
+
+  function initDock() {
+    var bt = $('bu-dock-cats'), sh = $('bu-sheet'), go = $('bu-dock-go');
+    if (!bt || !sh || !go) return;
+
+    window.addEventListener('scroll', function () {
+      if (dock.pide) return;
+      dock.pide = true;
+      window.requestAnimationFrame(function () { dock.pide = false; marcarActual(false); });
+    }, { passive: true });
+
+    bt.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var abrir = sh.hidden;
+      sh.hidden = !abrir;
+      bt.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    });
+
+    sh.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('[data-salta]') : null;
+      if (!a) return;
+      e.preventDefault();
+      var k = a.getAttribute('data-salta'), el = document.getElementById('bu-' + k);
+      cerrarHoja();
+      if (!el) return;
+      // Sin `behavior:'smooth'`: hay navegadores donde esa forma no mueve nada
+      // (comprobado aquí mismo), y un botón de saltar que no salta no existe.
+      window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - 90);
+      ga('buscar_dock_saltar', { page_section: 'buscar', search_term: consulta(), categoria: k });
+    });
+
+    go.addEventListener('click', function () {
+      ga('buscar_dock_categoria', { page_section: 'buscar', search_term: consulta(), categoria: go.getAttribute('data-k') || '' });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (sh.hidden) return;
+      if (e.target.closest && (e.target.closest('#bu-sheet') || e.target.closest('#bu-dock'))) return;
+      cerrarHoja();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarHoja(); });
   }
 
   function init() {
@@ -232,6 +328,7 @@
       var f = e.target.closest ? e.target.closest('[data-ficha]') : null;
       if (f) ga('buscar_abrir_ficha', { page_section: 'buscar', search_term: consulta(), categoria: f.getAttribute('data-ficha') || '' });
     });
+    initDock();
     buscar(consulta());
   }
 
