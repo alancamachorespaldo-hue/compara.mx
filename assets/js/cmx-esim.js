@@ -86,20 +86,22 @@
       var lugar = m.lugar ? (m.lugar[lang] || m.lugar.es || '') : '';
       var pais = p.cob === 'pais' ? paisNombre(lang, p.paises[0]) : (p.region || '');
       var alt = lugar ? fmt(t.imgAltLugar, { pais: pais, lugar: lugar }) : fmt(t.imgAltBandera, { pais: pais });
-      return '<figure class="es-img"><img src="' + esc(m.src) + '" alt="' + esc(alt) + '" width="' + IMG_W + '" height="' + IMG_H + '" loading="lazy" decoding="async">'
-        + (m.credito ? '<figcaption>' + esc(m.credito) + '</figcaption>' : '') + '</figure>';
+      return '<figure class="es-img es-img--montaje"><img src="' + esc(m.src) + '" alt="' + esc(alt) + '" width="' + IMG_W + '" height="' + IMG_H + '" loading="lazy" decoding="async">'
+        + (m.credito ? '<small>' + esc(m.credito) + '</small>' : '') + '</figure>';
     }
     if (p.cob === 'pais') {
       var src = banderaSrc(c, p.paises[0]); if (!src) return '';
-      return '<figure class="es-img es-img--bandera"><img src="' + esc(src) + '" alt="' + esc(fmt(t.imgAltBandera, { pais: paisNombre(lang, p.paises[0]) })) + '" loading="lazy" decoding="async"></figure>';
+      return '<figure class="es-img es-img--bandera"><figcaption>' + esc(t.imgTag) + '</figcaption>'
+        + '<img src="' + esc(src) + '" alt="' + esc(fmt(t.imgAltBandera, { pais: paisNombre(lang, p.paises[0]) })) + '" loading="lazy" decoding="async"></figure>';
     }
     var ccs = [], i;
     for (i = 0; i < p.paises.length && ccs.length < FLAGS_MAX; i++) if (banderaSrc(c, p.paises[i])) ccs.push(p.paises[i]);
     if (!ccs.length) return '';
     var resto = p.paises.length - ccs.length;
     return '<figure class="es-img es-img--banderas" aria-label="' + esc(fmt(t.imgAltRegion, { n: p.paises.length })) + '">'
+      + '<figcaption>' + esc(p.region || t.imgTag) + '</figcaption><span class="es-img-fl">'
       + ccs.map(function (cc) { return '<img src="' + esc(banderaSrc(c, cc)) + '" alt="' + esc(paisNombre(lang, cc)) + '" loading="lazy" decoding="async">'; }).join('')
-      + (resto > 0 ? '<span>+' + resto + '</span>' : '') + '</figure>';
+      + (resto > 0 ? '<b>+' + resto + '</b>' : '') + '</span></figure>';
   }
 
   /**

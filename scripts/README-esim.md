@@ -159,13 +159,16 @@ Simbye (5-dic-2026), Wanderly (13-nov-2026) y EVASIM (guía de afiliación, 22-d
   («EVASIM», «EvaSim», «evasim.com» y términos de marca) —ya cubierto por la regla del sitio de
   no pagar búsqueda— y solo permite publicar **códigos de descuento expresamente autorizados**.
   También prohíbe forced clicks, cookie stuffing y atribución artificial.
-- **El código `COMPARALO` (5%) NO está publicado y no debe publicarse todavía.** EVASIM dijo por
-  correo (22-dic-2026) que lo prepararía y que avisaría cuando estuviera activo; ese aviso no ha
-  llegado. Vive apagado en `tiendas.js` (`evasim.cupon.activo: false`) y nada lo enciende solo:
-  `cuponDe()` devuelve `null` y la tarjeta no pinta nada. Para publicarlo, cuando EVASIM lo
-  confirme: poner `activo: true` (y la fecha en `confirmado`) y volver a correr
-  `generar-esim.mjs`. El descuento NUNCA se resta del precio de la tarjeta: lo aplica la tienda
-  al pagar, y el 10% de comisión es información interna que no se enseña en ninguna parte.
+- **El código `COMPARALO` (5%) está publicado desde el 22-dic-2026.** Ese día EVASIM lo confirmó
+  por Awin (Alain Orairo, anunciante 130691): 5% para el cliente en productos eSIM y planes
+  regionales elegibles, comisión del 10% sobre el precio ya con descuento. Vive en `tiendas.js`
+  (`evasim.cupon.activo: true`, `confirmado: '2026-12-22'`) y lo pinta `cuponDe()` como un chip
+  en la tarjeta de EVASIM, en los tres idiomas. Tres reglas que no cambian: el descuento **no se
+  resta del precio** (lo aplica la tienda al pagar; restarlo aquí enseñaría un precio que no
+  existe), el **enlace directo** que mandaron (`evasim.com/discount/COMPARALO`) **no se publica**
+  porque no lleva seguimiento de Awin y un clic por ahí no paga comisión, y el 10% de comisión es
+  información interna que no se enseña en ninguna parte. Para apagarlo: `activo: false` y volver
+  a correr `generar-esim.mjs`.
 - Divulgación: enlaces con `rel="sponsored"` y aviso visible en cada página.
 - Simbye deduplica contra comparadores de precio y otras redes: una venta puede no pagarse si otro
   canal se la lleva. Cookie de 30 días. Comisión estándar de Simbye: 15% sin IVA.
@@ -325,5 +328,4 @@ Un clic en cualquier parte de la tarjeta la elige (o la quita) para comparar, me
    `feedId` (120265, el español): su catálogo solo existe en formato clásico de Awin, así que la
    regla de «formato Google» de Simbye no le sirve. `ESIM_EVASIM_FEED_URL` queda como opción
    para fijar la URL a mano. Falta comprobar la primera corrida en Actions.
-3. Confirmar con EVASIM que el código `COMPARALO` está activo, y solo entonces encenderlo.
-4. co:sim y Vodafone eSIM MX: cada una es una entrada en `tiendas.js` + su lector en `importar-esim.mjs`.
+3. co:sim y Vodafone eSIM MX: cada una es una entrada en `tiendas.js` + su lector en `importar-esim.mjs`.

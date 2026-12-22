@@ -166,7 +166,11 @@ export const TIENDAS = {
     // cuando estuviera activo. Ese aviso NO ha llegado, y su guía de afiliación solo permite
     // publicar códigos «expresamente autorizados», así que queda APAGADO: con activo:false no sale
     // en ninguna página. Para publicarlo: confirmar con EVASIM y poner activo:true (nada más).
-    cupon: { codigo: 'COMPARALO', descuento: 5, activo: false, confirmado: null, nota: 'Pendiente de que EVASIM confirme que el código está activo (correo del 22-dic-2026).' },
+    // EVASIM confirmó por Awin el 22-dic-2026 que el código está activo (Alain Orairo, anunciante 130691):
+    // 5% para el cliente en productos eSIM y planes regionales elegibles. El 10% de comisión es interno
+    // y NUNCA se enseña como descuento. El enlace directo que mandaron (evasim.com/discount/COMPARALO) no
+    // lleva seguimiento de Awin, así que no se publica: el código se escribe al pagar, tras nuestro enlace.
+    cupon: { codigo: 'COMPARALO', descuento: 5, activo: true, confirmado: '2026-12-22', nota: 'Confirmado por EVASIM en Awin el 22-dic-2026.' },
     condiciones: 'Comisión 10% por venta validada, cookie 30 días; prohíbe pujar por la marca (EVASIM, EvaSim, evasim.com y términos de marca); solo códigos autorizados por EVASIM.',
   },
 };

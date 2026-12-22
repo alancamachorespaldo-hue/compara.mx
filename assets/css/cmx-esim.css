@@ -71,14 +71,17 @@
 .es-paises summary { display: inline; cursor: pointer; color: var(--cl-green); font-size: 12px; text-decoration: underline; }
 .es-paises span { display: block; font-size: 12px; color: var(--cl-text2); margin-top: 3px; }
 /* Imagen del destino en la tarjeta: el montaje (bandera + lugar) llena el ancho; la bandera
-   sola va contenida sobre un fondo claro, porque estirar una bandera deforma el escudo. */
-.es-img { margin: 0 0 10px; border-radius: 12px; overflow: hidden; background: #EEF2F7; aspect-ratio: 32 / 9; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; }
-.es-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.es-img figcaption { position: absolute; right: 6px; bottom: 4px; font-size: 10px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
-.es-img--bandera img, .es-img--banderas img { width: auto; height: 58%; object-fit: contain; border-radius: 3px; box-shadow: 0 0 0 1px rgba(15,23,42,.14); }
-.es-img--banderas img { height: 46%; }
-.es-img--banderas span { font-size: 13px; font-weight: 800; color: #475569; }
-@media (max-width: 600px) { .es-img { aspect-ratio: 3 / 1; } }
+   sola va en un panel claro, contenida y sin recortar, porque estirarla deforma el escudo. */
+.es-img { margin: 0 0 10px; border-radius: 14px; overflow: hidden; background: #EEF1FA; position: relative; }
+.es-img > img { display: block; width: 100%; aspect-ratio: 32 / 9; object-fit: cover; }
+.es-img figcaption { font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #7C85A3; padding: 9px 12px 0; }
+.es-img--bandera > img, .es-img--banderas img { aspect-ratio: auto; object-fit: contain; }
+.es-img--bandera > img { width: calc(100% - 24px); max-height: 104px; margin: 6px 12px 12px; border-radius: 6px; box-shadow: 0 1px 3px rgba(15,23,42,.18); }
+.es-img-fl { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 12px 12px; }
+.es-img-fl img { height: 40px; width: auto; border-radius: 4px; box-shadow: 0 1px 3px rgba(15,23,42,.18); }
+.es-img-fl b { font-size: 13px; font-weight: 800; color: #64748b; }
+.es-img--montaje small { position: absolute; right: 7px; bottom: 5px; font-size: 10px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.75); }
+@media (max-width: 600px) { .es-img--bandera > img { max-height: 78px; } .es-img-fl img { height: 30px; } }
 @media (prefers-reduced-data: reduce) { .es-img { display: none; } }
 
 /* Código de descuento del proveedor (solo si el anunciante lo tiene autorizado y activo;

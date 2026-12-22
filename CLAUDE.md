@@ -1250,9 +1250,14 @@ de una vertical nueva). Todo el detalle —mapeo de columnas, modelo, flujo, pen
   ninguna columna) y sus paquetes **regionales** (sin lista de países) no se publican, ni lo que
   el feed marca `is_for_sale=0`/`in_stock=0` (155 filas; aquí ese dato SÍ informa, al revés que
   en Simbye). Si la descarga trae los tres idiomas en un archivo, solo entra el feed 120265.
-  **El código `COMPARALO` (5%) está APAGADO** en `tiendas.js` (`cupon.activo:false`) hasta que
-  EVASIM confirme que está activo: su guía solo permite códigos autorizados. El 10% de comisión
-  es interno y nunca se enseña como descuento.
+  **El código `COMPARALO` (5%) está ENCENDIDO** desde el 22-dic-2026, cuando EVASIM lo confirmó
+  por Awin (su guía solo permite códigos autorizados, así que la confirmación por escrito es el
+  requisito). Vive en `tiendas.js` (`cupon.activo:true`, `confirmado`) y la tarjeta de EVASIM lo
+  pinta con `cuponDe()`. **El descuento no se resta del precio**: lo aplica la tienda al pagar, y
+  restarlo aquí enseñaría un precio que no existe. El enlace directo que mandaron
+  (`evasim.com/discount/COMPARALO`) **no se publica**: no lleva seguimiento de Awin, así que un
+  clic por ahí no paga comisión; se va por nuestro enlace y el código se escribe al pagar. El 10%
+  de comisión (sobre el precio ya con descuento) es interno y nunca se enseña como descuento.
 - **Nada inventado**: lo que el feed no dice es `null` y se pinta «dato no proporcionado»; no se
   afirma disponibilidad (`availability` de Simbye es `in_stock` en todas las filas). Tipos que no
   se comparan entre sí: gratis, con número, ilimitado con uso justo, diario y total.
