@@ -1428,6 +1428,156 @@ export const CATEGORIAS = {
       firma: ['marca', 'peso', 'sabor'],
     },
   },
+  mascotas_perros_suplementos: {
+    titulo: 'Suplementos para perro', file: 'mascotas/perros/suplementos/index.html', varName: 'productos',
+    // Alta manual (22-dic-2026): 44 catálogos de ML. Precio, calificación y vendidos por enlace
+    // (precios-por-link.mjs); características desde /products/{id}.
+    // Descubrimiento. El dominio `MLM-CAT_AND_DOG_SUPPLEMENTS` es COMPARTIDO perros+gatos, así que
+    // `clase` exige que RECOMMENDED_PET nombre al perro (un suplemento solo de gato no pasa). El
+    // ranking sale de MLM168696 (Suplementos Alimenticios de Perros; /highlights 200, 20 fichas).
+    // Se deja FUERA `MLM-PET_TREATS`: ahí viven todos los premios, y abrirlo metería la golosina
+    // que no suplementa nada. El único premio-suplemento de la lista entró a mano.
+    descubrir: {
+      terminos: [
+        'suplementos para perro', 'vitaminas para perro', 'omega 3 para perro',
+        'glucosamina perro', 'condroprotector perro', 'probioticos para perro',
+        'aceite de salmon perro', 'colageno para perro', 'suplemento articular perro',
+        'multivitaminico perro',
+      ],
+      categoriasML: ['MLM168696'],
+      dominios: ['MLM-CAT_AND_DOG_SUPPLEMENTS'],
+      clase: { atributos: ['RECOMMENDED_PET'], rx: /perro|c(a|ã)o|mascota/i },
+      mapa: {
+        BRAND: 'marca',
+        MAIN_SUPPLEMENT: 'tipo',        // para qué sirve; vocabulario cerrado (ver `valores`)
+        SUPPLEMENT_FORMAT: 'formato',   // presentación; vocabulario cerrado
+        PET_LIFE_STAGE: 'etapa',        // vocabulario cerrado, como en croquetas
+        BREED_SIZE: 'raza',             // texto crudo; el filtro de la página usa regex
+        FLAVOR: 'sabor',                // texto crudo
+        NET_WEIGHT: 'contenidoG',       // gramos («800 g» → 800, «1 kg» → 1000)
+        NET_VOLUME: 'contenidoMl',      // mililitros («100 mL» → 100)
+        UNITS_PER_PACK: 'unidades',     // piezas por envase; ver el rango, que es el candado
+        IS_GLUTEN_FREE: 'sinGluten',    // «Sí» / «No» (la API también responde en portugués)
+      },
+      tipos: { contenidoG: 'gramos', contenidoMl: 'numero', unidades: 'numero' },
+      /* Vocabularios CERRADOS. La página filtra por igualdad, así que lo que no esté en la tabla
+         se deja vacío («Sin dato») en vez de escribir el texto del vendedor, que no entraría en
+         ningún filtro. Los 24 valores de MAIN_SUPPLEMENT que devuelve la API son el mismo puñado
+         de familias escritas de diez maneras («Omega», «Omega 3 Epa Dha», «Aceite de pescado»,
+         «Ácidos grasos esenciales» y «Ômega-3» son todos Omega 3). Los activos sueltos
+         —quercetina, ginkgo biloba, árnica, passiflora— NO se agrupan: inventarles una familia
+         sería editorializar, y son cuatro fichas. */
+      valores: {
+        tipo: {
+          vitaminas: 'Vitaminas',
+          aminoacidos: 'Aminoácidos',
+          proteinas: 'Proteínas',
+          omega: 'Omega 3', 'omega 3': 'Omega 3', 'omega 3 epa dha': 'Omega 3',
+          'aceite de pescado': 'Omega 3', 'acidos grasos': 'Omega 3',
+          'acidos grasos esenciales': 'Omega 3',
+          glucosamina: 'Articular', 'protector articular': 'Articular',
+          'glucosamina condoitina': 'Articular', 'colageno y glucosamina': 'Articular',
+          'condroprotector and antioxidant': 'Articular',
+          'joint articular health supplement': 'Articular',
+          probioticos: 'Probióticos y digestión', prebioticos: 'Probióticos y digestión',
+          colageno: 'Colágeno', 'colageno y elastina': 'Colágeno',
+        },
+        // «900 ml» aparece como formato en una ficha: es un volumen, no una presentación, y por
+        // no estar en la tabla no se escribe.
+        formato: {
+          polvo: 'Polvo',
+          tabletas: 'Tabletas', comprimidos: 'Tabletas', 'comprimidos masticables': 'Tabletas',
+          capsula: 'Cápsulas', capsulas: 'Cápsulas',
+          liquido: 'Líquido',
+          gomitas: 'Gomitas', 'gomas masticables': 'Gomitas',
+          premio: 'Premio masticable',
+        },
+        etapa: {
+          cachorro: 'Cachorro', adulto: 'Adulto', senior: 'Senior',
+          'todas las edades': 'Todas las edades', 'todas las etapas': 'Todas las edades',
+          'cualquier etapa': 'Todas las edades', cualquiera: 'Todas las edades',
+          todas: 'Todas las edades',
+        },
+        sinGluten: { si: 'Sí', no: 'No', nao: 'No' },
+      },
+      /* `unidades` es el candado de esta categoría. UNITS_PER_PACK mezcla DOS significados: en un
+         frasco de tabletas es la cuenta de piezas (60, 90, 120, 180) y en un líquido es el número
+         de envases (1, 2, 3). Publicar «1 pieza» de un aceite sería falso, así que el rango deja
+         pasar solo lo que de verdad puede ser una cuenta de piezas; lo demás queda vacío. Es la
+         misma lección de «unidades por envase no es porciones». */
+      rangos: { contenidoG: [5, 5000], contenidoMl: [10, 5000], unidades: [10, 400] },
+      obligatorias: ['marca', 'tipo'],
+      recomendadas: ['formato', 'contenidoG', 'contenidoMl', 'unidades', 'etapa', 'raza', 'sabor', 'sinGluten'],
+      firma: ['marca', 'tipo', 'contenidoG'],
+    },
+  },
+  mascotas_perros_transportadoras: {
+    titulo: 'Transportadoras y mochilas para perro', file: 'mascotas/perros/transportadoras/index.html', varName: 'productos',
+    // Alta manual (22-dic-2026): 26 catálogos de ML. Mismo reparto que el resto de /mascotas/.
+    // La API NO da la ALTURA: solo LENGTH y WIDTH (el único «Package height» es del empaque de una
+    // ficha). Así que la página enseña «largo × ancho» y lo dice con esas palabras; no se compone
+    // una medida de tres lados que no tenemos.
+    descubrir: {
+      terminos: [
+        'transportadora para perro', 'mochila para perro', 'bolsa transportadora perro',
+        'jaula transportadora perro', 'transportadora avion perro', 'carriola para perro',
+        'canil de viaje perro', 'transportadora plastico perro',
+        'mochila cabina avion mascota', 'bolso transportador perro',
+      ],
+      categoriasML: ['MLM8040', 'MLM126288'],
+      dominios: ['MLM-PET_CARRIERS_AND_CARRYING_BAGS'],
+      // Deja fuera las transportadoras SOLO de gato. Cuesta las fichas que no traen el atributo
+      // (2 de 26 en la lista medida), que es el precio de no anunciar una jaula de gato aquí.
+      clase: { atributos: ['RECOMMENDED_PET'], rx: /perro|mascota|pet/i },
+      mapa: {
+        BRAND: 'marca',
+        TRANSPORT_TYPE: 'tipo',                      // vocabulario cerrado (ver `valores`)
+        IS_SUITABLE_FOR_AIRCRAFT_CABINS: 'avion',    // «Sí» / «No» — el dato que más decide aquí
+        MAX_WEIGHT_SUPPORTED: 'pesoMax',             // kg que aguanta («8 kg» → 8)
+        BAG_MATERIAL: 'material',                    // vocabulario cerrado
+        PRODUCT_SIZE: 'tamano',                      // vocabulario cerrado
+        IS_WATERPROOF: 'impermeable',
+        INCLUDES_BAG_POCKETS: 'bolsillos',
+        INCLUDES_INTERNAL_CARPET: 'colchoneta',
+        MAIN_COLOR: 'color',
+        WEIGHT: 'pesoProducto',                      // lo que pesa la transportadora vacía, en gramos
+      },
+      tipos: { pesoMax: 'numero', pesoProducto: 'gramos' },
+      // WITH_VENTILATION no se mapea: responde «Sí» en 25 de 26, así que no distingue nada.
+      grupos: {
+        medidas: { tipo: 'cm', formato: 'texto', sufijo: ' cm', largo: 'LENGTH', ancho: 'WIDTH' },
+      },
+      valores: {
+        tipo: {
+          jaula: 'Jaula', bolso: 'Bolso',
+          mochila: 'Mochila', 'mochila transportadora': 'Mochila', 'mochila plegable': 'Mochila',
+          'carriola transportadora': 'Carriola', carreola: 'Carriola',
+        },
+        material: {
+          plastico: 'Plástico', acero: 'Metal', metal: 'Metal',
+          nailon: 'Nailon', nylon: 'Nailon', 'pvc nylon': 'Nailon',
+          poliester: 'Poliéster',
+          'tela oxford': 'Tela Oxford', 'tejido oxford impermeable de 600d': 'Tela Oxford',
+        },
+        tamano: {
+          pequeno: 'Pequeño', chico: 'Pequeño',
+          mediano: 'Mediano', 'talla mediana': 'Mediano',
+          grande: 'Grande',
+        },
+        avion: { si: 'Sí', no: 'No' },
+        impermeable: { si: 'Sí', no: 'No' },
+        bolsillos: { si: 'Sí', no: 'No' },
+        colchoneta: { si: 'Sí', no: 'No' },
+      },
+      /* `pesoProducto` en gramos: hay fichas que ponen «10 g» y «8 g» en el peso de una
+         transportadora, que no existe. El rango las deja vacías en vez de publicar un dato
+         imposible. `pesoMax`, lo que aguanta, va de 1 a 60 kg. */
+      rangos: { pesoMax: [1, 60], pesoProducto: [200, 15000] },
+      obligatorias: ['marca', 'tipo'],
+      recomendadas: ['avion', 'pesoMax', 'medidas', 'material', 'tamano', 'impermeable', 'bolsillos', 'colchoneta', 'color', 'pesoProducto'],
+      firma: ['marca', 'tipo', 'medidas'],
+    },
+  },
   hogar_salas: {
     titulo: 'Salas y sofás', file: 'hogar/salas/index.html', varName: 'productos',
     descuentos: 'hogar/salas/descuentos.json',

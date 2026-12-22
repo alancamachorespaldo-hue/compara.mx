@@ -17,6 +17,9 @@ const ARTICULO = {
   // Las claves «…Ded» son la MISMA categoría con otra página; sin ellas aquí,
   // las 33 páginas de precio de bicis decían «todos los bicis de montaña».
   bicisMontanaDed: 'las', bicisElectricasDed: 'las', bicisGravelDed: 'las',
+  // El título manda sobre la regla: «Transportadoras y mochilas para perro» TERMINA en «perro»,
+  // así que la regla la daría por masculina y escribiría «los transportadoras».
+  mascotas_perros_transportadoras: 'las', mascotas_perros_suplementos: 'los',
 };
 
 /**
@@ -24,7 +27,10 @@ const ARTICULO = {
  * y «un audífono» se entiende pero nadie lo busca así. Para estas, la pregunta va en plural
  * («¿Cuánto cuestan unos audífonos…?»).
  */
-const PLURALIA = new Set(['tecnologia_lentes', 'tecnologia_audifonos']);
+/* «un suplementos para perro» y «una transportadoras y mochilas para perro» es lo que sale de
+   singularizar un titulo que ya es plural, asi que estas dos preguntan en plural. */
+const PLURALIA = new Set(['tecnologia_lentes', 'tecnologia_audifonos',
+  'mascotas_perros_suplementos', 'mascotas_perros_transportadoras']);
 
 /** true si esta categoría solo se nombra en plural. */
 export function soloPlural(clave) { return PLURALIA.has(clave); }

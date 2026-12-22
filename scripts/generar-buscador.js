@@ -47,7 +47,8 @@ const ICONOS = {
   tecnologia_tablets: '📱', tecnologia_lentes: '🕶️',
   streaming: '📺', televisiones: '📺',
   bicis: '🚲', bicisMontana: '🚵', bicisGravelRuta: '🚴',
-  mascotas_perros_croquetas: '🐶', hogar_salas: '🛋️',
+  mascotas_perros_croquetas: '🐶', mascotas_perros_suplementos: '🦴', mascotas_perros_transportadoras: '🧳',
+  hogar_salas: '🛋️',
   celulares_android: '🤖', celulares_iphone: '🍎',
 };
 
