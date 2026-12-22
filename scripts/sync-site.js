@@ -202,7 +202,16 @@ const FOOTER_V2 = new Set([...HUBS_V2, ...LISTS_V2, ...OFERTAS_V2]);
 const ML_ONLY = new Set([...LISTS_V2, ...OFERTAS_V2]);
 function headerV2Html(extra) {
   const cats = NAV_LINKS.filter(([n]) => n !== 'Guías').map(([n, u]) => `<a href="${u}">${n}</a>`).join('\n          ');
+  /* SALTAR AL CONTENIDO (22-dic-2026). Quien navega con teclado o con lector
+     de pantalla se come el logo, el desplegable de categorias, Ofertas, el
+     buscador y el menu ANTES de llegar al contenido, y eso en cada pagina que
+     abre. El ancla va al FINAL de este mismo bloque y no en el <main> de cada
+     pagina: asi el salto funciona en las 400 sin tener que tocar ninguna, y no
+     se desincroniza el dia que una pagina nueva no ponga el id.
+     Solo se ve al enfocarlo con el tabulador (el CSS lo saca de la pantalla
+     mientras no tiene el foco), asi que no cambia el diseno de nada. */
   return `<!-- cmx-header:start -->
+<a class="cmx-skip" href="#cmx-main">Saltar al contenido</a>
 <div class="cmx-hd cmx-hd2" id="cmx-hd">
   <div class="cmx-hd-in">
     <a class="cmx-hd-logo" href="/" aria-label="comparalo.mx, inicio"><img src="/logopng.png" alt="" width="44" height="44"><span>comparalo<i>.mx</i></span></a>
@@ -224,6 +233,7 @@ function headerV2Html(extra) {
     </div>
   </div>
 </div>
+<span id="cmx-main" tabindex="-1"></span>
 <!-- cmx-header:end -->`;
 }
 
@@ -234,7 +244,9 @@ function headerHtml(p, extra) {
   if (HEADER_V2.has(p) || esPaginaProducto(p)) return headerV2Html(extra);
   const [act, kind] = activeSection(p);
   const links = NAV_LINKS.map(([n, u]) => `<a href="${u}"${u === act ? ` aria-current="${kind}"` : ''}>${n}</a>`).join('\n      ');
+  // Mismo enlace de salto que en el encabezado v2; ver el comentario de alla.
   return `<!-- cmx-header:start -->
+<a class="cmx-skip" href="#cmx-main">Saltar al contenido</a>
 <div class="cmx-hd" id="cmx-hd">
   <div class="cmx-hd-in">
     <a class="cmx-hd-logo" href="/" aria-label="comparalo.mx, inicio"><img src="/logopng.png" alt="" width="28" height="28"><span>comparalo<i>.mx</i></span></a>
@@ -250,6 +262,7 @@ function headerHtml(p, extra) {
     </div>
   </div>
 </div>
+<span id="cmx-main" tabindex="-1"></span>
 <!-- cmx-header:end -->`;
 }
 

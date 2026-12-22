@@ -2,6 +2,22 @@
    Todo con prefijo cmx- para no chocar con el CSS inline de cada página.
    El HTML lo escribe scripts/sync-site.js; no editar los bloques a mano. */
 
+/* SALTAR AL CONTENIDO. Escondido hasta que recibe el foco del tabulador:
+   `position:absolute` fuera de la pantalla y NO `display:none`, porque lo que
+   no se pinta tampoco se puede enfocar y el enlace no existiria para quien lo
+   necesita. Al enfocarlo baja a la esquina y se ve como un boton de la casa.
+   El z-index va por encima del encabezado pegajoso. */
+.cmx-skip {
+  position: absolute; left: 8px; top: -56px; z-index: 2000;
+  background: #006847; color: #fff; font: 600 14px/1 var(--font, system-ui);
+  padding: 12px 18px; border-radius: 0 0 10px 10px; text-decoration: none;
+  transition: top .14s ease;
+}
+.cmx-skip:focus, .cmx-skip:focus-visible { top: 0; outline: 3px solid #0F172A; outline-offset: 2px; }
+/* El ancla no se ve ni ocupa sitio: solo es donde aterriza el foco. */
+#cmx-main { display: block; height: 0; }
+#cmx-main:focus { outline: none; }
+
 /* Tokens de marca por defecto. :where() les quita especificidad: cualquier página que ya
    defina sus propias variables (--ac, --tx, ...) las conserva; una página nueva las hereda. */
 :where(:root) {

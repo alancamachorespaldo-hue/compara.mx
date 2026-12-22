@@ -268,6 +268,18 @@ function nombreDe(it, ficha, s) {
   return partes.length ? `${base} ${partes.join(' · ')}` : base;
 }
 
+/* LA MARCA TAL COMO ESTA EN LA BASE, o nada. Se mira `marca` en la ficha y en
+   sus `especs`, que son los dos sitios donde las categorias la guardan. No se
+   saca del nombre: en los titulos de ML la primera palabra es el tipo de
+   producto tan a menudo como la marca. */
+function marcaDe(ficha) {
+  if (!ficha) return null;
+  const v = ficha.marca || (ficha.especs && ficha.especs.marca);
+  if (v == null || v === '' || typeof v === 'object') return null;
+  const t = String(v).trim();
+  return t && t !== '-' ? t : null;
+}
+
 function caracteristicas(ficha, catKey) {
   if (!ficha) return [];
   const fuente = (ficha.especs && Object.keys(ficha.especs).length) ? ficha.especs : ficha;
@@ -424,22 +436,57 @@ function curva(dias, r) {
 
 /* ── la página ──────────────────────────────────────────── */
 const COLA = ': precio e historial';
-/* Recorte simple: se come el centro y conserva la ultima palabra, porque lo que
-   distingue a dos variantes suele ir al final («Sabor Chocolate» / «Vainilla»).
-   Se mide sobre el texto YA ESCAPADO: un `&` pasa a `&amp;` y son 4 caracteres
-   mas, asi que recortar antes de escapar dejaba titulos de 75 donde el tope
-   es 70. check-site.js mide el HTML, no la variable. */
-function recortar(nom, cola = COLA) {
-  if (esc(nom + cola).length <= 70) return nom + cola;
-  const pal = nom.split(/\s+/).filter(Boolean);
-  const fin = pal.length > 1 ? ' ' + pal[pal.length - 1] : '';
-  let cab = fin ? pal.slice(0, -1).join(' ') : nom;
-  while (cab.length && esc(cab + '…' + fin + cola).length > 70) cab = cab.slice(0, -1);
-  let t = cab.replace(/[\s,.\-+]+$/, '') + '…' + fin + cola;
-  if (esc(t).length <= 70) return t;
-  let c = nom;
-  while (c.length && esc(c + '…' + cola).length > 70) c = c.slice(0, -1);
-  return c.replace(/[\s,.\-+]+$/, '') + '…' + cola;
+/* EL RECORTE ES POR PALABRAS, NUNCA POR LETRAS (22-dic-2026). Hasta hoy se
+   comia el centro letra a letra y conservaba la ultima palabra, y eso dejaba
+   titulos como «Cafetera Espresso Automática Maquina de Exp… Bares»: parte el
+   termino por el que la pagina podria posicionar y conserva una palabra
+   («Bares») que no identifica nada. Lo dijo una auditoria externa y tenia
+   razon. Ahora se cortan PALABRAS ENTERAS desde el principio del nombre, que
+   es donde los vendedores de ML ponen el producto de verdad («Cafetera
+   Espresso Automática») antes de la retahila de adjetivos.
+   Sin puntos suspensivos cuando solo se recorta la cola: el titulo no tiene
+   que ser el nombre completo, y un «…» ahi solo gasta caracteres. Donde si
+   van es en el desempate de `ponerTitulos`, porque ahi marcan una elision real
+   entre la cabeza y lo que distingue.
+   DOS TOPES. El blando son 60, que es donde Google corta en pantalla; el duro
+   son 70, el de check-site.js, y solo lo usa el desempate cuando necesita el
+   trozo que distingue. Se mide sobre el texto YA ESCAPADO: un `&` pasa a
+   `&amp;` y son 4 caracteres mas, asi que medir antes de escapar dejaba
+   titulos de 75 donde el tope es 70. check-site.js mide el HTML. */
+const TOPE_TITULO = 70, TOPE_BLANDO = 60;
+/* Las palabras que quepan en `max` caracteres ya escapados. Si ni la primera
+   cabe, se corta esa palabra: mas vale un titulo feo que uno vacio. */
+function cortarPalabras(nom, max) {
+  if (esc(nom).length <= max) return nom;
+  const pal = String(nom).split(/\s+/).filter(Boolean);
+  let out = '';
+  for (const w of pal) {
+    const t = out ? out + ' ' + w : w;
+    if (esc(t).length > max) break;
+    out = t;
+  }
+  if (!out) { out = pal[0] || nom; while (out.length > 1 && esc(out).length > max) out = out.slice(0, -1); }
+  out = out.replace(/[\s,.\-+·]+$/, '');
+  /* NI UNA PREPOSICION COLGANDO. Cortar por palabras dejaba «Cafetera Espresso
+     Automática Maquina de: precio e historial»: el «de» anuncia algo que ya no
+     esta y se lee como un titulo roto, que es la mitad del problema que vinimos
+     a arreglar. Se quitan de la cola mientras haya, y nunca la ultima palabra
+     que quede —un titulo vacio es peor—. */
+  const COLGANTES = /\s(de|del|la|el|los|las|un|una|y|o|con|para|en|a|al|por|sin|su|sus|que)$/i;
+  while (COLGANTES.test(out) && out.trim().includes(' ')) {
+    const corto = out.replace(COLGANTES, '').replace(/[\s,.\-+·]+$/, '');
+    if (!corto || !corto.trim()) break;
+    out = corto;
+  }
+  return out;
+}
+function recortar(nom, cola = COLA, tope = TOPE_BLANDO) {
+  if (esc(nom + cola).length <= tope) return nom + cola;
+  const corto = cortarPalabras(nom, Math.max(tope - esc(cola).length, 12));
+  if (corto && esc(corto + cola).length <= tope) return corto + cola;
+  // Ni una palabra cabe en el tope blando: se permite el duro antes de rendirse.
+  const largo = cortarPalabras(nom, Math.max(TOPE_TITULO - esc(cola).length, 12));
+  return (largo || nom.slice(0, 12)) + cola;
 }
 /* TITULOS UNICOS POR CONSTRUCCION (21-dic-2026). Los nombres SI son distintos;
    el que los igualaba era el recorte. Pasó tres veces conservando la cola y
@@ -482,10 +529,14 @@ function ponerTitulos(aptos, usados) {
       let t;
       if (!dist) { t = recortar(p.n); }
       else {
+        /* Aqui si se usa el tope DURO: el trozo que distingue es lo unico que
+           separa esta pagina de su hermana, asi que vale gastar los 10
+           caracteres de mas antes que publicar dos titulos iguales. La cabeza
+           se corta por palabras, igual que el resto. */
         let corte = 34;
         do {
-          const cabeza = p.n.slice(0, corte).trim().replace(/[\s,.\-+·]+$/, '');
-          t = recortar(`${cabeza}… ${dist}`);
+          const cabeza = cortarPalabras(p.n, corte);
+          t = recortar(`${cabeza}… ${dist}`, COLA, TOPE_TITULO);
           corte -= 4;
         } while (usados.has(t) && corte > 10);
       }
@@ -539,9 +590,36 @@ function pagina(p, s, r, dias, hoy, vecinos) {
   const titulo = p.titulo || recortar(nom);
   const enMin = hoy <= r.min.v;
   const dif = hoy - r.min.v;
-  let desc = `Precio de hoy de ${nom}: ${money(hoy)}. En los últimos ${r.n} días su mínimo fue ${money(r.min.v)} y su máximo ${money(r.max.v)}. Te avisamos por correo si baja.`;
-  // Mismo motivo que el titulo: el limite es del HTML, no de la cadena.
-  while (desc.length && esc(desc).length > 160) desc = desc.slice(0, -1);
+  /* LA DESCRIPCION SE ARMA POR FRASES, NO SE REBANA (22-dic-2026). Antes era
+     una sola cadena a la que se le quitaban letras hasta caber en 160, y con
+     un nombre de vendedor de ML —que son de 100 caracteres— el resultado
+     terminaba a media palabra: «… En los últimos 25 días su mínimo f». Lo que
+     ve quien busca es eso, cortado, y lo reporto una auditoria externa.
+     Ahora: el nombre entra RECORTADO POR PALABRAS y las frases se suman
+     mientras quepan, así que lo que se publica siempre son frases enteras. El
+     orden es el de su valor: el precio de hoy primero, porque es a lo que se
+     viene; el minimo y el maximo despues, que es lo que esta pagina tiene y
+     ninguna otra; y el aviso al final, que es lo unico prescindible.
+     check-site.js exige entre 25 y 160 sobre el HTML ya escapado. */
+  const nomD = cortarPalabras(nom, 52);
+  let desc = '';
+  for (const frase of [
+    `Precio de hoy de ${nomD}: ${money(hoy)}.`,
+    `En ${r.n} días su mínimo fue ${money(r.min.v)} y su máximo ${money(r.max.v)}.`,
+    'Te avisamos por correo si baja.',
+  ]) {
+    const t = desc ? desc + ' ' + frase : frase;
+    if (esc(t).length > 160) break;
+    desc = t;
+  }
+  /* Red de seguridad: si ni la primera frase cabe (un nombre con muchos `&`,
+     que escapan a 5 caracteres), se recorta el nombre hasta que quepa. Nunca
+     se corta la cadena ya formada. */
+  if (!desc) {
+    let n2 = nomD;
+    while (n2 && esc(`Precio de hoy de ${n2}: ${money(hoy)}.`).length > 160) n2 = cortarPalabras(n2, esc(n2).length - 4);
+    desc = `Precio de hoy de ${n2 || nom.slice(0, 20)}: ${money(hoy)}.`;
+  }
   const img = p.i || `${BASE}/fotos/og/suplementos-og.jpg`;
 
   /* PREGUNTAS Y RESPUESTAS. No son adorno de SEO: son las cuatro cosas que
@@ -600,10 +678,34 @@ function pagina(p, s, r, dias, hoy, vecinos) {
       : ''}, y cada uno trae su propia curva de precio.`],
   ];
 
+  /* LA MARCA, SOLO SI LA SABEMOS. Sale de la ficha de la base —el mismo sitio
+     del que salen las caracteristicas— y NO se deduce del nombre: la primera
+     palabra de un titulo de ML es «Cafetera» igual de a menudo que «Oster», y
+     una marca inventada en 390 fichas es peor que ninguna. Google la pide como
+     recomendada en Product; `sku` no se pone porque el ID de catalogo de ML no
+     es nuestro SKU y no tenemos otro. */
+  const marcaP = p.marca ? { '@type': 'Brand', name: p.marca } : undefined;
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [{
+      /* LA PAGINA, ATADA A LA ENTIDAD DEL SITIO (22-dic-2026). La auditoria
+         marco que aqui no habia ni Organization ni WebSite. No se vuelven a
+         declarar —viven en la portada, que es su sitio—: se APUNTA a sus
+         `@id`, que es como se enlaza una pagina con la entidad de marca sin
+         publicar tres definiciones distintas de lo mismo en 390 paginas. */
+      '@type': 'WebPage', '@id': url + '#webpage', url: url, name: titulo, description: desc,
+      inLanguage: 'es-MX',
+      isPartOf: { '@id': BASE + '/#website' },
+      publisher: { '@id': BASE + '/#organization' },
+      primaryImageOfPage: p.i ? { '@type': 'ImageObject', url: p.i } : undefined,
+      breadcrumb: { '@id': url + '#ruta' },
+      about: { '@id': url + '#producto' },
+      /* CUANDO SE MIDIO, no cuando se escribio el archivo. Es la fecha del
+         ultimo dia de la ventana comparable, la misma que dice el texto. */
+      dateModified: HASTA,
+    }, {
       '@type': 'Product', '@id': url + '#producto', name: nom, image: p.i || undefined,
+      brand: marcaP,
       description: `Historial de precio de ${nom} en Mercado Libre México, registrado por comparalo.mx desde el ${fechaLarga(DESDE)}.`,
       offers: {
         '@type': 'Offer', url: url, priceCurrency: 'MXN', price: String(hoy),
@@ -625,7 +727,7 @@ function pagina(p, s, r, dias, hoy, vecinos) {
         acceptedAnswer: { '@type': 'Answer', text: a },
       })),
     }, {
-      '@type': 'BreadcrumbList', itemListElement: [
+      '@type': 'BreadcrumbList', '@id': url + '#ruta', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Inicio', item: BASE + '/' },
         { '@type': 'ListItem', position: 2, name: s.padre[0], item: BASE + s.padre[1] },
         { '@type': 'ListItem', position: 3, name: p.catTitulo, item: BASE + p.listado },
@@ -681,7 +783,16 @@ function pagina(p, s, r, dias, hoy, vecinos) {
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="comparalo.mx">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(titulo)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(img)}">
 <link rel="icon" type="image/png" href="/logopng.png">
+<!-- PRECONNECT A LOS TRES ORIGENES QUE ESTA PAGINA ABRE SI O SI. El de
+     mlstatic es el que importa: de ahi sale la foto del producto, que es el
+     LCP de esta pagina, y sin esto el navegador no empieza el DNS/TLS hasta
+     que encuentra el <img>. Los otros dos ya se abrian igual. -->
+<link rel="preconnect" href="https://http2.mlstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@800,700,600,500,400&display=swap" rel="stylesheet">
 <script>(function(){try{var s=null;try{s=localStorage}catch(e){}if(/[?&]bot=off/.test(location.search)){if(s)s.removeItem('cmx-bot');return}var b=/[?&]bot=claude/.test(location.search)||(s&&s.getItem('cmx-bot')==='1');if(b&&s)s.setItem('cmx-bot','1');if(b||location.protocol==="file:"||/^(localhost|127\\.0\\.0\\.1|\\[::1\\]|::1)$|\\.local$|\\.test$|\\.netlify\\.app$/.test(location.hostname)){window['ga-disable-G-9TKZ4ER13X']=true;if(window.console&&console.info)console.info('[comparalo] GA4 apagado: revision o fuera de produccion')}}catch(e){}})();</script>
@@ -693,6 +804,13 @@ ${JSON.stringify(ld)}
 </script>
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
 <link rel="stylesheet" href="/assets/css/cmx-precio.css">
+<!-- MARCA QUE HAY JAVASCRIPT, y va aqui arriba a proposito. El CSS le reserva
+     el alto al formulario de correo —que lo inyecta cmx-precio.js— solo
+     cuando esta la clase .cmx-js: asi quien tiene JS no ve saltar la pagina y quien
+     no lo tiene no se come un hueco en blanco esperando algo que no va a
+     llegar. En el <head> y antes del primer pintado, o el hueco aparece tarde
+     y el salto vuelve por otra puerta. -->
+<script>document.documentElement.className+=' cmx-js'</script>
 </head>
 <body class="pp" data-pp-cat="${esc(p.favKey)}" data-pp-id="${esc(p.id)}">
 
@@ -700,7 +818,12 @@ ${JSON.stringify(ld)}
 <!-- cmx-header:end -->
 
 <main class="pp-wrap">
-  <nav class="pp-bc" aria-label="Ruta"><a href="/">Inicio</a> › <a href="${s.padre[1]}">${esc(s.padre[0])}</a> › <a href="${p.listado}">${esc(p.catTitulo)}</a></nav>
+  <!-- La ruta SI estaba, pero como enlaces sueltos separados por «›», y las
+       herramientas que buscan un breadcrumb visible no la encontraban (la
+       auditoria del 22-dic decia «hay marcado BreadcrumbList pero no el
+       elemento visible»). Es una lista ordenada, asi que se escribe como tal:
+       mismo aspecto, y ahora se reconoce. Los «›» los pone el CSS. -->
+  <nav class="pp-bc" aria-label="Breadcrumb"><ol><li><a href="/">Inicio</a></li><li><a href="${s.padre[1]}">${esc(s.padre[0])}</a></li><li><a href="${p.listado}">${esc(p.catTitulo)}</a></li><li><span aria-current="page">${esc(cortarPalabras(nom, 40))}</span></li></ol></nav>
 
   <div class="pp-cols">
   <article class="pp-main">
@@ -765,7 +888,14 @@ ${JSON.stringify(ld)}
 
     <section class="pp-faq">
       <h2>Preguntas sobre el precio de ${esc(nom)}</h2>
-      ${faq.map(([q, a]) => `<details class="pp-q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
+      <!-- ABIERTAS, LAS CUATRO (22-dic-2026). Estaban cerradas y es justo el
+           bloque por el que existen estas paginas: las respuestas son lo que
+           un asistente puede citar y lo que alguien teclea en Google. Google
+           indexa lo que hay dentro de un <details> cerrado, pero le da menos
+           peso, y un asistente que lee el HTML servido se encuentra el texto
+           escondido tras un <summary>. Siguen siendo <details> —se pueden
+           plegar, y la maqueta no cambia— pero nacen abiertas. -->
+      ${faq.map(([q, a]) => `<details class="pp-q" open><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
     </section>
 
     <p class="pp-volver"><a href="${p.listado}">← Ver ${p.todas} ${esc(p.plural)} con su precio de hoy</a></p>
@@ -908,6 +1038,7 @@ for (const s of LISTA) {
       plural, art, todas: art === 'las' ? 'todas las' : 'todos los', hoy, r, dias,
       // cuántos de esta sección tienen página; se rellena abajo, cuando se sabe
       conPagina: 0,
+      marca: marcaDe(ficha),
       especs: caracteristicas(ficha, s.cat),
       tarjeta: specsTarjeta(ficha, s.cat),
       listadoId: (DEL_LISTADO.get(String(id)) || {}).listadoId || null,

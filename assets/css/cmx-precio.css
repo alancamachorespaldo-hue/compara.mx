@@ -17,9 +17,20 @@
 .pp-rail-in { border: 1px solid #e3e9e6; border-radius: 14px; padding: 16px; background: #fafbfa; }
 .pp-rail-in h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
 .pp-rail-int { margin: 0 0 12px; font-size: 13px; color: #5d6b65; line-height: 1.5; }
+/* LA RUTA ES UNA <ol> (22-dic-2026). Antes eran enlaces sueltos con «›»
+   escritos en el HTML; ahora el separador lo pone el CSS, que es donde debe
+   estar: no es texto, es decoracion, y así un lector de pantalla lee la ruta
+   sin deletrear un simbolo entre cada paso. Mismo aspecto que antes. */
 .pp-bc { font-size: 13px; color: #5d6b65; margin: 0 0 18px; font-weight: 500; }
+.pp-bc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0; }
+.pp-bc li { display: inline; }
+.pp-bc li + li::before { content: "\203a"; margin: 0 6px; color: #9aa8a2; }
 .pp-bc a { color: #006847; text-decoration: none; }
 .pp-bc a:hover { text-decoration: underline; }
+/* El ultimo paso es esta misma pagina: no es un enlace y no se pinta en verde.
+   En el movil no cabe un nombre de vendedor de ML entero, y partirlo en tres
+   lineas empuja todo lo de abajo: una linea y se corta. */
+.pp-bc [aria-current] { color: #5d6b65; display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 
 .pp-sub { font-size: 14px; color: #5d6b65; margin: 0; font-weight: 500; }
 
@@ -91,7 +102,21 @@
 .pp-ml .sm { display: none; }
 
 /* ── El aviso, con el campo de correo a la vista ──────────────────────── */
+/* EL HUECO SE RESERVA, PERO SOLO SI VA A LLENARSE (22-dic-2026).
+   `[data-pp-alerta]` sale VACIO del servidor y lo llena `cmx-precio.js` con el
+   campo de correo, asi que todo lo que hay debajo saltaba al cargar: es la
+   causa del CLS de 0.235 que midio la auditoria (el objetivo es 0.1). Con el
+   alto reservado, el formulario aparece DENTRO de su hueco y no mueve nada.
+   VA COLGADO DE `.cmx-js`, que pone un script en linea del <head>: sin
+   JavaScript ese formulario no llega nunca, y reservarle el sitio de todos
+   modos dejaria un agujero en blanco de 180 px en una pagina que presume de
+   leerse entera sin ejecutar nada.
+   LOS DOS VALORES ESTAN MEDIDOS EN EL NAVEGADOR, no estimados: 178 px a 1280
+   de ancho y 217 px a 375, donde la caja se apila. Si el formulario cambia,
+   esto se queda corto y vuelve el salto: volver a medirlo y cambiar los dos. */
 .pp-alerta { margin: 20px 0 0; }
+.cmx-js .pp-alerta { min-height: 180px; }
+@media (max-width: 560px) { .cmx-js .pp-alerta { min-height: 218px; } }
 .pp-alerta .cmx-al { margin: 0; }
 /* El campo y el botón en la MISMA fila también en móvil (el modo compacto de
    cmx-alertas los apila, que aquí sube el alto en vez de bajarlo) y el texto
