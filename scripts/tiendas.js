@@ -98,8 +98,9 @@ export const TIENDAS = {
     // Logotipo con el nombre: el banner del media kit de Awin (cshow 4964196) recortado y escalado,
     // que los términos de Simbye permiten (punto 8). Es el que se usa donde cabe la marca grande.
     logotipo: '/assets/img/tiendas/simbye-logotipo.png',
-    // De los feeds por país que da Awin, el que se importa: el alemán, en EUR (el del primer alta).
-    feedPreferido: 'de_DE',
+    // De los feeds por país que da Awin (GB/GBP, US/USD, DE/EUR, FR/EUR), el que se importa:
+    // el alemán, en EUR, el del primer alta (el de US estaba 10 días sin actualizarse, 22-dic-2026).
+    feedRegion: 'DE',
     color: '#0f172a',
     boton: 'Ver en Simbye',
     botonCorto: 'Simbye',

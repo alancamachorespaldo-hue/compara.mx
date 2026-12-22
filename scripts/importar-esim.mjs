@@ -116,10 +116,12 @@ async function urlFeedAwin(tienda) {
   // Todo menos la URL (lleva la llave): sirve para describir el feed y para elegir por país.
   const sinUrl = (x) => H.map((h, i) => (i === cUrl ? null : `${h}=${String(x[i] ?? '').trim()}`)).filter((v) => v && !/=$/.test(v)).join(' · ');
   const desc = (x) => `[${sinUrl(x)}]`;
-  // Simbye tiene un feed por país; se prefiere el de t.feedPreferido (p. ej. 'de_DE', en EUR),
-  // y si no está, el de más productos. Antes se tomaba el primero y salió el británico, en GBP.
-  const pref = t.feedPreferido ? new RegExp(t.feedPreferido.replace(/[_-]/, '[_-]'), 'i') : null;
-  const elegido = google.slice().sort((a, b) => (pref ? (+pref.test(sinUrl(b)) - +pref.test(sinUrl(a))) : 0) || (+b[cProd] || 0) - (+a[cProd] || 0))[0];
+  // Simbye tiene un feed por país (columna «Primary Region»: GB, US, DE, FR). Se toma el de
+  // t.feedRegion; si no está, el importado más recientemente (el de US llevaba 10 días sin
+  // actualizarse) y después el de más productos. Antes se tomaba el primero y salió el británico.
+  const cReg = col(/region/i), cImp = col(/last\s*imported/i);
+  const peso = (x) => [cReg >= 0 && t.feedRegion && String(x[cReg]).trim().toUpperCase() === t.feedRegion ? 1 : 0, cImp >= 0 ? Date.parse(String(x[cImp]).replace(' ', 'T')) || 0 : 0, +x[cProd] || 0];
+  const elegido = google.slice().sort((a, b) => { const pa = peso(a), pb = peso(b); return pb[0] - pa[0] || pb[1] - pa[1] || pb[2] - pa[2]; })[0];
   if (google.length > 1) console.log(`· ${tienda}: ${google.length} feeds en formato Google en Awin: ${google.map(desc).join(' | ')}`);
   if (!elegido) throw new Error(`Awin solo da feeds en formato clásico para ${t.advertiserId}: ${suyas.map(desc).join('; ')}. Hace falta el de formato Google (Enhanced).`);
   console.log(`· ${tienda}: feed de Awin ${desc(elegido)}, tomado de la lista de la cuenta`);
