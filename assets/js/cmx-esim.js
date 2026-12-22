@@ -87,6 +87,11 @@
     if (p.tel) specs += li(t.c_telPref || t.c_tel, esc(p.tel));
     if (p.kyc === false) specs += li(t.c_kyc, esc(t.c_kycNo));
     var tienda = (c.tiendas && c.tiendas[p.t] && c.tiendas[p.t].nombre) || p.t;
+    /* Código de descuento del proveedor. Solo sale si el anunciante lo tiene AUTORIZADO y activo
+       (tiendas.js → cupon.activo → c.cupones); mientras esté apagado, aquí no hay nada que pintar.
+       Nunca se escribe un precio ya rebajado: el descuento lo aplica la tienda al pagar. */
+    var cup = c.cupones && c.cupones[p.t], cupon = '';
+    if (cup && cup.codigo) cupon = '<p class="es-cupon"><b>' + esc(fmt(t.cupon, { codigo: cup.codigo, pct: num(lang, cup.descuento, 0), tienda: tienda })) + '</b><small>' + esc(t.cuponNota) + '</small></p>';
     var promo = '';
     if (p.gratis) {
       var g = p.gratis, req = [];
@@ -105,7 +110,7 @@
       + '<button type="button" class="cl-cmp" data-cmp="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><i></i>' + esc(on ? t.quitar : t.comparar) + '</button></div>'
       + '<h3 class="es-title">' + esc(titulo(p, t, lang)) + '</h3>'
       + '<p class="es-name" title="' + esc(p.n) + '">' + esc(p.n) + '</p>'
-      + '<ul class="es-specs">' + specs + '</ul>' + promo
+      + '<ul class="es-specs">' + specs + '</ul>' + cupon + promo
       + '<div class="cl-price es-price"><div class="es-price-row"><strong>' + esc(money(lang, p.precio, p.mon)) + '</strong>' + unit + '</div>'
       + '<span class="es-conv">' + (conv ? esc(conv) : '') + '</span>'
       + botonVer(c, p)
@@ -279,7 +284,7 @@
     }[S.orden];
     return a.slice().sort(function (x, y) { return key(x) - key(y) || comparable(x.precio, x.mon) - comparable(y.precio, y.mon); });
   }
-  function ctx() { return { t: t, lang: lang, cc: S.cc, tiendas: C.tiendas, conv: convTxt, sel: S.sel }; }
+  function ctx() { return { t: t, lang: lang, cc: S.cc, tiendas: C.tiendas, cupones: C.cupones, conv: convTxt, sel: S.sel }; }
 
   /* ── Banners de Awin, como una tarjeta más del listado ──
      Cada banner es UN nodo que se crea una vez y se mueve entre repintados: la imagen
@@ -302,7 +307,9 @@
     Object.keys(BAN).forEach(function (k) { if (BAN[k].parentNode) BAN[k].parentNode.removeChild(BAN[k]); });
     if (!lst.length || !C.banners) return;
     var provs = uniq(lst.map(function (p) { return p.t; })).filter(function (k) { return C.banners[k]; });
-    var huecos = [3, 11];
+    // Un hueco por proveedor publicado (hoy tres: Simbye, Wanderly y EVASIM). Con dos huecos, el
+    // tercer proveedor no se anunciaba nunca; el orden es el de aparición en la lista.
+    var huecos = [3, 11, 19];
     provs.slice(0, huecos.length).forEach(function (k, i) {
       var n = banNodo(k); if (!n) return;
       var cards = grid.querySelectorAll('.es-card:not(.es-bancard)');

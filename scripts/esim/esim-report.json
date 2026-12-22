@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22T01:48:48.666Z",
+ "generado": "2026-12-22T16:28:07.071Z",
  "tiendas": {
   "simbye": {
    "tienda": "simbye",
@@ -16,7 +16,8 @@
     "EUR": 784
    },
    "fechaCatalogo": "2026-12-22T01:48:51.456Z",
-   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
+   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)",
+   "estaCorrida": "sin catálogo: se conserva la importación anterior"
   },
   "wanderly": {
    "tienda": "wanderly",
@@ -336,6 +337,32 @@
    "fechaCatalogo": "2026-12-21T19:49:28.461Z",
    "fechaCatalogoOrigen": "last_updated más reciente del catálogo",
    "estaCorrida": "sin catálogo: se conserva la importación anterior"
+  },
+  "evasim": {
+   "tienda": "evasim",
+   "archivo": "130691-120265-es_ES-EVASIM_Awin_Espa__ol.csv",
+   "fechaArchivo": "2026-12-22T22:25:46.000Z",
+   "columnas": 60,
+   "leidas": 2804,
+   "validas": 2687,
+   "omitidas": {
+    "sin_vigencia": {
+     "n": 102,
+     "motivo": "el nombre no dice cuántos días dura (\"Ucrania-eSIM — Voz / 20GB\"): los planes de voz de EVASIM no traen vigencia en el feed"
+    },
+    "sin_cobertura": {
+     "n": 15,
+     "motivo": "el feed no trae países en ISO y el destino «Africa 23» no es un país (paquete regional o nombre nuevo): sin la lista de países no se puede publicar"
+    }
+   },
+   "errores": [],
+   "avisos": [],
+   "duplicados": [],
+   "monedas": {
+    "EUR": 2687
+   },
+   "fechaCatalogo": "2026-12-22T11:02:35Z",
+   "fechaCatalogoOrigen": "last_updated más reciente del catálogo"
   }
  },
  "pendientes": []

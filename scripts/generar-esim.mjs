@@ -29,7 +29,7 @@ import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import vm from 'vm';
-import { TIENDAS, awinBanner } from './tiendas.js';
+import { TIENDAS, awinBanner, cuponDe } from './tiendas.js';
 import { UI, LANGS, HTML_LANG, OG_LOCALE, LOCALE, fmt } from './esim/i18n.mjs';
 import { HUB, hubSecciones, hubFaq, destinoMeta, destinoDesc, destinoLead, destinoIntro, destinoExtra, destinoFaq, nombre, SLUG_FIJO, NOMBRE_RETIRADO } from './esim/editorial.mjs';
 import { HUB_URL } from './esim/_layout.mjs';
@@ -52,6 +52,10 @@ const porPais = {};
 for (const p of planes.planes) for (const c of p.paises) (porPais[c] || (porPais[c] = [])).push(p);
 const tiendasPub = Object.fromEntries(Object.entries(indice.tiendas).map(([k, v]) => [k, { nombre: v.nombre, logo: TIENDAS[k]?.logo || null, logotipo: TIENDAS[k]?.logotipo || null, fechaCatalogo: v.fechaCatalogo }]));
 const provsPublicados = Object.keys(indice.tiendas).filter((k) => indice.tiendas[k].planes > 0);
+// Códigos de descuento PUBLICABLES (los que el anunciante tiene autorizados y activos en
+// tiendas.js). Hoy está vacío: el de EVASIM espera su confirmación, así que no sale en ninguna
+// página. Cuando se encienda, entra solo en las tarjetas y en el HTML estático.
+const cuponesPub = Object.fromEntries(provsPublicados.map((k) => [k, cuponDe(k)]).filter(([, c]) => c));
 
 // El mismo renderizador de tarjetas que usa el navegador.
 const sandbox = { window: {}, Intl };
@@ -130,7 +134,7 @@ function appHtml(lang, cc) {
   const lista = (porPais[cc] || []).filter((p) => p.seg === 'total').sort((a, b) => a.precio - b.precio);
   const primero = lista.length ? lista : (porPais[cc] || []);
   const seg = primero[0]?.seg || 'total';
-  const ctx = { t, lang, cc, tiendas: tiendasPub, conv: null, sel: {} };
+  const ctx = { t, lang, cc, tiendas: tiendasPub, cupones: cuponesPub, conv: null, sel: {} };
   const cards = cc ? primero.filter((p) => p.seg === seg).slice(0, SSR_MAX).map((p) => CMXE.card(p, ctx)).join('') : '';
   const upd = Object.entries(tiendasPub).map(([, v]) => fmt(t.actualizado, { tienda: v.nombre, fecha: fechaLarga(lang, v.fechaCatalogo) })).join(' · ');
   return `<div class="cl-layout es-layout" id="es-app">
@@ -190,7 +194,7 @@ function pagina({ lang, path, alt, title, desc, robots, heroH1, heroEm, kicker, 
   const t = UI[lang];
   const cfg = {
     lang, cc: cc || null, ccDefecto: cc ? null : CC_DEFECTO[lang], monedaDefecto: MONEDA_DEFECTO[lang], hub: HUB_URL[lang], datos: '/assets/data/esim/',
-    alt, paginas: paginasPorLang[lang], tiendas: tiendasPub, t,
+    alt, paginas: paginasPorLang[lang], tiendas: tiendasPub, cupones: cuponesPub, t,
     // Banners de Awin tal como los da su generador; cmx-esim.js los mete como tarjeta del listado.
     banners: Object.fromEntries(provsPublicados.map((k) => [k, awinBanner(k)]).filter(([, b]) => b)),
     otros: Object.fromEntries(LANGS.filter((l) => l !== lang).map((l) => [l, { sugerirIdioma: UI[l].sugerirIdioma, langName: UI[l].langName, cambiar: UI[l].cambiar }])),

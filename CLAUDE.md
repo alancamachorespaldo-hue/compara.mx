@@ -1235,13 +1235,22 @@ Comparador de eSIM de viaje en `/esim/`, `/en/esim/` y `/de/esim/` (primer pilot
 de una vertical nueva). Todo el detalle —mapeo de columnas, modelo, flujo, pendientes— está en
 `scripts/README-esim.md`. Lo que no se rompe:
 
-- **Simbye y Wanderly son entradas de `scripts/tiendas.js`** (`vertical:'esim'`), no un módulo
-  de Awin aparte. Cada plan publicado pasa `esEnlaceAwinDe()`; `check-site.js` lo vuelve a
+- **Simbye, Wanderly y EVASIM son entradas de `scripts/tiendas.js`** (`vertical:'esim'`), no un
+  módulo de Awin aparte. Cada plan publicado pasa `esEnlaceAwinDe()`; `check-site.js` lo vuelve a
   comprobar. **`url`/`buy_url` de Wanderly NO son de afiliado**: el enlace se arma con su
   awinmid 132005. Una tienda sin awinmid se omite (`sin_tracking`), nunca se publica sin comisión.
+  **Awin tiene DOS formatos de enlace y los dos valen**: `cread.php?…&ued=` (Simbye, Wanderly) y
+  `pclick.php?p=…&a=…&m=…` (EVASIM, 22-dic-2026).
 - **Términos de Simbye:** un número +33 nunca se llama «local» del destino, sin precios ni
-  «gratis» junto a los banners, solo códigos asignados en Awin. **Ninguna** de las dos tiendas
+  «gratis» junto a los banners, solo códigos asignados en Awin. **Ninguna** de las tres tiendas
   admite búsqueda pagada con su marca. Detalle en `README-esim.md`.
+- **EVASIM (10% de comisión, cookie 30 días):** su feed es el español (120265) y es POBRE —no trae
+  países en ISO, red, hotspot, recarga ni uso justo—, así que el país sale del nombre del destino
+  en español y lo demás queda en «dato no proporcionado». Sus planes de **voz** (sin vigencia en
+  ninguna columna) y sus paquetes **regionales** (sin lista de países) no se publican.
+  **El código `COMPARALO` (5%) está APAGADO** en `tiendas.js` (`cupon.activo:false`) hasta que
+  EVASIM confirme que está activo: su guía solo permite códigos autorizados. El 10% de comisión
+  es interno y nunca se enseña como descuento.
 - **Nada inventado**: lo que el feed no dice es `null` y se pinta «dato no proporcionado»; no se
   afirma disponibilidad (`availability` de Simbye es `in_stock` en todas las filas). Tipos que no
   se comparan entre sí: gratis, con número, ilimitado con uso justo, diario y total.

@@ -108,14 +108,23 @@ async function urlFeedAwin(tienda) {
   if (!res.ok) throw new Error(`la lista de feeds de Awin respondió ${res.status} (¿AWIN_FEED_API_KEY vigente?)`);
   const r = parseCSV(decodificar(Buffer.from(await res.arrayBuffer()), 'feedList').txt.replace(/^\uFEFF/, ''));
   const H = (r[0] || []).map((h) => h.trim()), col = (re) => H.findIndex((h) => re.test(h));
-  const cAdv = col(/advertiser\s*id/i), cFmt = col(/format/i), cUrl = col(/^url$|download/i), cNom = col(/feed\s*name|^name$/i), cProd = col(/no\.?\s*of\s*products|products/i);
+  const cAdv = col(/advertiser\s*id/i), cFmt = col(/format/i), cUrl = col(/^url$|download/i), cNom = col(/feed\s*name|^name$/i), cProd = col(/no\.?\s*of\s*products|products/i), cFid = col(/feed\s*id/i);
   if (cAdv < 0 || cUrl < 0) throw new Error(`la lista de feeds de Awin no trae las columnas esperadas (vienen: ${H.join(', ')})`);
   const suyas = r.slice(1).filter((x) => String(x[cAdv] || '').trim() === String(t.advertiserId));
   if (!suyas.length) throw new Error(`la lista de feeds de Awin no trae ningún feed del anunciante ${t.advertiserId} (¿programa aprobado y feed suscrito?)`);
-  const google = suyas.filter((x) => cFmt >= 0 && /google/i.test(x[cFmt] || ''));
   // Todo menos la URL (lleva la llave): sirve para describir el feed y para elegir por país.
   const sinUrl = (x) => H.map((h, i) => (i === cUrl ? null : `${h}=${String(x[i] ?? '').trim()}`)).filter((v) => v && !/=$/.test(v)).join(' · ');
   const desc = (x) => `[${sinUrl(x)}]`;
+  // Una tienda puede decir EXACTAMENTE qué feed quiere (EVASIM: el 120265, en español; los otros
+  // dos son el inglés y el francés del mismo catálogo). Entonces no se elige por formato: su feed
+  // es el clásico de Awin y el de formato Google ni existe.
+  if (t.feedId) {
+    const fila = cFid >= 0 ? suyas.find((x) => String(x[cFid] || '').trim() === String(t.feedId)) : null;
+    if (!fila) throw new Error(`la lista de feeds de Awin no trae el feed ${t.feedId} de ${t.advertiserId}${cFid < 0 ? ' (no hay columna de feed id)' : ''}`);
+    console.log(`· ${tienda}: feed de Awin ${desc(fila)}, elegido por feedId ${t.feedId}`);
+    return String(fila[cUrl]).trim();
+  }
+  const google = suyas.filter((x) => cFmt >= 0 && /google/i.test(x[cFmt] || ''));
   // Simbye tiene un feed por país (columna «Primary Region»: GB, US, DE, FR). Se toma el de
   // t.feedRegion; si no está, el importado más recientemente (el de US llevaba 10 días sin
   // actualizarse) y después el de más productos. Antes se tomaba el primero y salió el británico.
@@ -265,9 +274,102 @@ function normalizarWanderly(r, ctx) {
   return { p, avisos, fuente: { archivo: ctx.archivo, fila: r.fila, destino: dest, idFeed: o.product_id, crudo: { name: o.name, data_type: o.data_type, topup_type: o.topup_type } } };
 }
 
+/**
+ * EVASIM — feed clásico de Awin en español (130691-120265-es_ES), 2,804 filas, 24 columnas con
+ * datos. Es el feed MÁS POBRE de los tres: no trae países en ISO, ni red, ni hotspot, ni recarga,
+ * ni verificación de identidad. Todo lo que no dice queda en null y la tarjeta escribe «dato no
+ * proporcionado»; nada se deduce.
+ *
+ * Lo único que describe el plan es el NOMBRE, y tiene tres formas:
+ *   «Zimbabue-eSIM — 1 GB / 7 días»      → datos totales
+ *   «Zimbabue-eSIM — Ilimitado / 3 días» → ilimitado (el feed NO dice la política de uso justo)
+ *   «Ucrania-eSIM — Voz / 20GB»          → voz + datos, SIN vigencia: no se puede publicar
+ * El país sale del nombre del destino en español (no hay código ISO en ninguna columna): lo
+ * resuelve `isoDeNombreEs()`. Los paquetes regionales («eSIM Europa 34 países», «Asia 10 países»,
+ * «Africa 23») NO dicen qué países cubren, así que se omiten: un plan regional sin su lista de
+ * países no se puede poner en la página de ningún destino ni comparar con nada.
+ */
+const DN_ES = new Intl.DisplayNames(['es'], { type: 'region', fallback: 'none' });
+const normNombre = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/**
+ * Índice nombre en español → ISO, hecho con Intl: resuelve 189 de los 205 destinos de EVASIM.
+ *
+ * OJO con los códigos RETIRADOS: Intl les sigue poniendo el nombre del país de hoy, así que 15
+ * nombres salen dos veces (FX y FR son «Francia»; UK y GB, «Reino Unido»; ZR y CD, «República
+ * Democrática del Congo»…) y el último en entrar se quedaba con el nombre. Eso mandó los 13
+ * planes de Francia al país «FX», que no existe en ninguna página. Se queda solo el código
+ * VIGENTE, que es el que devuelve la canonicalización de Intl (und-FX → und-FR).
+ */
+const ccVigente = (cc) => (Intl.getCanonicalLocales(`und-${cc}`)[0].match(/-([A-Z]{2})$/) || [, cc])[1];
+const ISO_POR_NOMBRE_ES = (() => {
+  const m = new Map();
+  for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) {
+    const cc = String.fromCharCode(a, b); let n; try { n = DN_ES.of(cc); } catch { n = null; }
+    if (n && n !== cc && ccVigente(cc) === cc) m.set(normNombre(n), cc);
+  }
+  return m;
+})();
+// Los 13 que EVASIM escribe de otra forma que Intl. Es una tabla de GRAFÍAS, no de criterio: cada
+// una es el mismo país con otro nombre («Holanda» = Países Bajos, «USA» = Estados Unidos).
+const ALIAS_PAIS_ES = {
+  'holanda': 'NL', 'republica checa': 'CZ', 'hong kong': 'HK', 'macao': 'MO', 'usa': 'US',
+  'bosnia herzegovina': 'BA', 'arabia saudita': 'SA', 'emiratos arabes': 'AE', 'bahrein': 'BH',
+  'costa de marfil': 'CI', 'guernsey': 'GG', 'republica del congo': 'CG',
+  'san vincente y las grenadinas': 'VC',
+};
+function isoDeNombreEs(nombre) {
+  const k = normNombre(nombre);
+  return ALIAS_PAIS_ES[k] || ISO_POR_NOMBRE_ES.get(k) || null;
+}
+
+function normalizarEvasim(r, ctx) {
+  const o = r.o; const avisos = [];
+  const precio = num(o.search_price);
+  if (!(precio > 0)) return { error: `precio ilegible: "${o.search_price}"` };
+  if (!/^[A-Z]{3}$/.test(o.currency)) return { error: `moneda ilegible: "${o.currency}"` };
+  // «<destino> — <paquete> / <vigencia>»
+  const m = String(o.product_name).match(/^(.+?)\s*[—–-]{1,2}\s*(Ilimitado|Unlimited|Voz|[\d.,]+\s*(?:GB|MB))\s*\/\s*(.+)$/i);
+  if (!m) return { error: `nombre con un formato que no se reconoce: "${o.product_name}"` };
+  const [, destinoRaw, paquete, vigencia] = m;
+  const destino = destinoRaw.replace(/\s*-?\s*eSIMs?$/i, '').replace(/^eSIM\s+/i, '').replace(/-/g, ' ').trim();
+  const cc = isoDeNombreEs(destino);
+  if (!cc) return { omitir: 'sin_cobertura', motivo: `el feed no trae países en ISO y el destino «${destino}» no es un país (paquete regional o nombre nuevo): sin la lista de países no se puede publicar` };
+  // La vigencia solo viene en los planes de datos; los de voz traen los GB otra vez y ningún plazo.
+  const vm = String(vigencia).match(/^(\d+)\s*(d[ií]as?|days?)$/i);
+  if (!vm) return { omitir: 'sin_vigencia', motivo: `el nombre no dice cuántos días dura ("${o.product_name}"): los planes de voz de EVASIM no traen vigencia en el feed` };
+  const dias = +vm[1];
+  const ilim = /^(ilimitado|unlimited)$/i.test(paquete);
+  let gb = null;
+  if (!ilim) {
+    const dm = String(paquete).match(/^([\d.,]+)\s*(GB|MB)$/i);
+    if (!dm) return { error: `datos ilegibles: "${paquete}"` };
+    const v = num(dm[1]);
+    if (v == null || v <= 0) return { error: `datos ilegibles: "${paquete}"` };
+    gb = /mb/i.test(dm[2]) ? v / 1024 : v;
+  }
+  const link = o.aw_deep_link;
+  if (!esEnlaceAwinDe('evasim', link)) return { omitir: 'sin_tracking', motivo: 'aw_deep_link ausente o de otra cuenta/anunciante' };
+  const sku = o.merchant_product_id || o.model_number || o.aw_product_id;
+  if (!sku) return { error: 'sin identificador de producto' };
+  const p = {
+    id: `evasim:${sku}`, t: 'evasim', sku, n: o.product_name,
+    cob: 'pais', region: null, paises: [cc],
+    tipoDatos: ilim ? 'ilimitado' : 'total', gb,
+    // El feed no dice la política de uso justo de los ilimitados: queda en null («dato no
+    // proporcionado»), nunca se copia la de otro proveedor ni se supone.
+    fup: null, dias, precio, mon: o.currency,
+    red: null, ops: null, hotspot: null, recarga: null, recargaTipo: null, tel: null, kyc: null,
+    gratis: null, link,
+    act: /^\d{4}-\d{2}-\d{2} /.test(o.last_updated) ? o.last_updated.replace(' ', 'T') + 'Z' : null,
+  };
+  p.seg = segmento(p);
+  return { p, avisos, fuente: { archivo: ctx.archivo, fila: r.fila, destino: o.merchant_deep_link, idFeed: o.aw_product_id, crudo: { product_name: o.product_name, model_number: o.model_number, destino } } };
+}
+
 const ADAPTADORES = {
   simbye: { normalizar: normalizarSimbye, columnas: ['id', 'title', 'price', 'aw_deep_link', 'product_detail', 'link'], env: 'ESIM_SIMBYE_FEED_URL', feedAwin: true },
   wanderly: { normalizar: normalizarWanderly, columnas: ['product_id', 'sku', 'name', 'coverage', 'data_gb', 'data_type', 'plan_kind', 'validity_days', 'price', 'currency', 'free', 'terms', 'buy_url'], env: 'ESIM_WANDERLY_CATALOG_URL' },
+  evasim: { normalizar: normalizarEvasim, columnas: ['aw_deep_link', 'product_name', 'search_price', 'currency', 'merchant_product_id', 'merchant_deep_link', 'last_updated'], env: 'ESIM_EVASIM_FEED_URL', feedAwin: true },
 };
 
 function importar(tienda, fuente) {

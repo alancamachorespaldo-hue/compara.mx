@@ -8,8 +8,10 @@ name: eSIM · catálogos y tipos de cambio
 #   · Catálogos (scripts/importar-esim.mjs): solo si existe el secret de esa tienda.
 #       AWIN_FEED_API_KEY          la llave de feeds de Awin (la misma de HONOR). Con ella el
 #                                  script pide la lista de feeds de la cuenta y baja el de Simbye
-#                                  en formato Google (Enhanced). Nunca se imprime.
+#                                  en formato Google (Enhanced) y el de EVASIM por su feedId
+#                                  (120265, el español). Nunca se imprime.
 #       ESIM_SIMBYE_FEED_URL       opcional: una URL de descarga fija que manda sobre lo anterior.
+#       ESIM_EVASIM_FEED_URL       opcional: lo mismo para EVASIM.
 #       ESIM_WANDERLY_CATALOG_URL  URL del catalog.csv de Wanderly.
 #     Una tienda sin secret conserva sus datos anteriores. Wanderly además necesita su
 #     awinmid en scripts/tiendas.js: sin él sus planes se omiten (no se publica buy_url).
@@ -55,10 +57,11 @@ jobs:
         env:
           AWIN_FEED_API_KEY: ${{ secrets.AWIN_FEED_API_KEY }}
           ESIM_SIMBYE_FEED_URL: ${{ secrets.ESIM_SIMBYE_FEED_URL }}
+          ESIM_EVASIM_FEED_URL: ${{ secrets.ESIM_EVASIM_FEED_URL }}
           ESIM_WANDERLY_CATALOG_URL: ${{ secrets.ESIM_WANDERLY_CATALOG_URL }}
           FORZAR: ${{ inputs.forzar && '--forzar' || '' }}
         run: |
-          if [ -z "$AWIN_FEED_API_KEY" ] && [ -z "$ESIM_SIMBYE_FEED_URL" ] && [ -z "$ESIM_WANDERLY_CATALOG_URL" ]; then
+          if [ -z "$AWIN_FEED_API_KEY" ] && [ -z "$ESIM_SIMBYE_FEED_URL" ] && [ -z "$ESIM_EVASIM_FEED_URL" ] && [ -z "$ESIM_WANDERLY_CATALOG_URL" ]; then
             echo "Sin secrets de catálogo: se conservan los planes actuales."
             exit 0
           fi

@@ -70,6 +70,11 @@
 .es-paises { display: inline; font-weight: 500; }
 .es-paises summary { display: inline; cursor: pointer; color: var(--cl-green); font-size: 12px; text-decoration: underline; }
 .es-paises span { display: block; font-size: 12px; color: var(--cl-text2); margin-top: 3px; }
+/* Código de descuento del proveedor (solo si el anunciante lo tiene autorizado y activo;
+   ver cupon.activo en scripts/tiendas.js). El precio de la tarjeta NO lo lleva aplicado. */
+.es-cupon { background: #FFF7E0; border: 1px dashed #E3B505; border-radius: 12px; padding: 8px 11px; margin: 0 0 10px; font-size: 12.5px; line-height: 1.4; }
+.es-cupon b { display: block; font-size: 13px; color: #6B4E00; letter-spacing: -.1px; }
+.es-cupon small { display: block; margin-top: 2px; color: #64748b; }
 .es-promo { background: #EAF7EF; border: 1px solid #BFE6CD; border-radius: 12px; padding: 9px 11px; margin: 0 0 10px; font-size: 12.5px; line-height: 1.4; }
 .es-promo b { display: block; font-size: 13px; color: #06482F; }
 .es-promo ul { margin: 4px 0 4px; padding-left: 16px; }

@@ -140,6 +140,35 @@ export const TIENDAS = {
     banner: { s: '5003738', q: '624187' },   // código de banner de Awin (21-dic-2026)
     condiciones: 'Comisión 10%, cookie 30 días; acepta tráfico de México (confirmado por el anunciante).',
   },
+  evasim: {
+    nombre: 'EVASIM',
+    logo: '/assets/img/tiendas/evasim.png',            // ícono oficial del perfil de Awin (130691.png), sin modificar
+    // El logo oficial YA trae el nombre: recortado a su contenido (157×78) sirve de logotipo, y así
+    // la tarjeta no escribe «EVASIM» dos veces. Solo se recortó el margen en blanco; colores y
+    // forma, intactos.
+    logotipo: '/assets/img/tiendas/evasim-logotipo.png',
+    color: '#1668f2',              // azul de la marca evaSIM
+    boton: 'Ver en EVASIM',
+    botonCorto: 'EVASIM',
+    afiliacion: 'awin',
+    vertical: 'esim',
+    advertiserId: '130691',        // el `m=` que trae cada aw_deep_link del feed
+    publisherId: '3148038',        // el `a=`, el mismo de HONOR y de las otras eSIM
+    feedId: '120265',              // feed en español (es_ES). Hay también inglés (118240) y francés (119062)
+    fuente: 'awin-feed',
+    moneda: 'EUR',                 // currency=EUR en las 2,804 filas del feed español
+    // El feed trae el enlace rastreado hecho, pero en el formato CORTO de Awin
+    // (pclick.php?p=<producto>&a=<publisher>&m=<anunciante>), no el cread.php?…&ued= de Simbye.
+    // Se usa tal cual: no se reconstruye ni se le agregan parámetros.
+    tracking: { modo: 'feed', columna: 'aw_deep_link', formato: 'pclick' },
+    banner: { s: '4897279', q: '615576' },   // creatividad que mandó EVASIM (22-dic-2026)
+    // Código de descuento: EVASIM dijo por correo que prepararía «COMPARALO» (5%) y que avisaría
+    // cuando estuviera activo. Ese aviso NO ha llegado, y su guía de afiliación solo permite
+    // publicar códigos «expresamente autorizados», así que queda APAGADO: con activo:false no sale
+    // en ninguna página. Para publicarlo: confirmar con EVASIM y poner activo:true (nada más).
+    cupon: { codigo: 'COMPARALO', descuento: 5, activo: false, confirmado: null, nota: 'Pendiente de que EVASIM confirme que el código está activo (correo del 22-dic-2026).' },
+    condiciones: 'Comisión 10% por venta validada, cookie 30 días; prohíbe pujar por la marca (EVASIM, EvaSim, evasim.com y términos de marca); solo códigos autorizados por EVASIM.',
+  },
 };
 
 // Estados válidos de una oferta (ver cabecera).
@@ -177,12 +206,37 @@ export function awinBanner(id) {
   return { href: `https://www.awin1.com/cread.php?${q}`, img: `https://www.awin1.com/cshow.php?${q}` };
 }
 
+/**
+ * Awin tiene DOS formatos de enlace rastreado y los dos son suyos:
+ *   cread.php?awinmid=<anunciante>&awinaffid=<publisher>&ued=<destino>   (deep link; Simbye, Wanderly)
+ *   pclick.php?p=<producto>&a=<publisher>&m=<anunciante>                 (clic de producto; EVASIM)
+ * En los dos se comprueba lo mismo: que sea awin1.com, que el anunciante sea ESA tienda y que el
+ * publisher sea el nuestro. Lo que cambia es cómo se llaman los parámetros y qué identifica el
+ * destino (`ued` o `p`). Un enlace sin esos datos no se publica: sería un clic sin comisión.
+ */
 export function esEnlaceAwinDe(id, link) {
   const t = TIENDAS[id];
   if (!t || !t.advertiserId || typeof link !== 'string') return false;
   let u; try { u = new URL(link); } catch { return false; }
-  return u.hostname === 'www.awin1.com' && u.searchParams.get('awinmid') === String(t.advertiserId)
-    && u.searchParams.get('awinaffid') === String(t.publisherId) && !!u.searchParams.get('ued');
+  if (u.hostname !== 'www.awin1.com') return false;
+  const q = u.searchParams;
+  if (/\/pclick\.php$/.test(u.pathname)) {
+    return q.get('m') === String(t.advertiserId) && q.get('a') === String(t.publisherId) && !!q.get('p');
+  }
+  return q.get('awinmid') === String(t.advertiserId) && q.get('awinaffid') === String(t.publisherId) && !!q.get('ued');
+}
+
+/**
+ * cuponDe(id) — el código de descuento PUBLICABLE de una tienda, o null.
+ * Un código que el anunciante no ha confirmado como activo no es publicable: los dos programas de
+ * eSIM (Simbye punto 2, guía de EVASIM) solo permiten publicar códigos que ellos autoricen, y un
+ * código muerto en la tarjeta es una promesa que el sitio no puede cumplir. Por eso vive apagado
+ * en `tiendas.js` (`cupon.activo`) y nada lo enciende solo.
+ */
+export function cuponDe(id) {
+  const c = TIENDAS[id]?.cupon;
+  if (!c || !c.activo || !c.codigo) return null;
+  return { codigo: c.codigo, descuento: c.descuento ?? null };
 }
 
 /**
