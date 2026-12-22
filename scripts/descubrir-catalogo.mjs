@@ -503,7 +503,10 @@ async function descubrir(cat, base, bandejaPrevia) {
      apuntando a la familia que le toca —o a null, que significa «hay que escribir su familia
      antes de poder publicarlo»— para que el reporte y el alta lo digan sin volver a adivinar. */
   let familiasPagina = null;
-  if (cat.tipo === 'familias') {
+  /* `familiaPorProducto` (tablets): ahí una tarjeta ES un catálogo y la familia se crea al
+     publicar, así que no hay familia que resolver ni hueco de capacidad que comparar. Lo que
+     impide duplicar sigue siendo el `mlId`, que se compara siempre. */
+  if (cat.tipo === 'familias' && !cat.familiaPorProducto) {
     const r = leerArray(resolve(ROOT, cat.file), cat.varName);
     if (!r.ok) {
       ERRORES.push({ pagina: cat.file, motivo: r.motivo });
@@ -659,8 +662,8 @@ async function descubrir(cat, base, bandejaPrevia) {
       duplicadosPorMotivo: duplicados.reduce((o, d) => ({ ...o, [d.motivo]: (o[d.motivo] ?? 0) + 1 }), {}),
       /* Solo en páginas de familias: cuántos de los guardados ya tienen familia donde entrar y
          cuántos piden que se escriba antes la ficha del modelo. */
-      conFamilia: cat.tipo === 'familias' ? productos.filter(p => p._familia).length : undefined,
-      sinFamilia: cat.tipo === 'familias' ? productos.filter(p => p._familia === null).length : undefined,
+      conFamilia: familiasPagina ? productos.filter(p => p._familia).length : undefined,
+      sinFamilia: familiasPagina ? productos.filter(p => p._familia === null).length : undefined,
       posiblesDuplicados: revisar.length,
       nuevos: productos.filter(p => p.estado === 'new_unpublished').length,
       rankings,

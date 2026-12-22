@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIAS } from './categorias.js';
 import { leerArray } from './_html-precios.js';
-import { resolverFamilia, identidadFamiliaAndroid } from './_familias-alta.js';
+import { resolverFamilia, identidadFamiliaAndroid, slugFamilia } from './_familias-alta.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..');
@@ -268,12 +268,18 @@ const PENDIENTES = new Set(['new_unpublished', 'revisar']);
 const familiasDe = {};
 for (const clave of Object.keys(bandejaRaw.categorias || {})) {
   const cat = CATEGORIAS[clave];
-  if (!cat || (cat.tipo ?? 'plano') !== 'familias') continue;
+  if (!cat || (cat.tipo ?? 'plano') !== 'familias' || cat.familiaPorProducto) continue;
   const r = leerArray(path.join(RAIZ, cat.file), cat.varName);
   if (r.ok) familiasDe[clave] = r.datos;
   else console.warn(`  ⚠ no se pudo leer ${cat.file} (${r.motivo}): la bandeja de ${clave} irá sin familia`);
 }
 const familiaDe = (clave, p) => {
+  /* Tablets: la familia se crea con el producto al publicar (`altaFamiliaProducto`), así que
+     NUNCA falta y no puede bloquear el alta. Se devuelve el `modeloBase` que se va a crear. */
+  if (CATEGORIAS[clave]?.familiaPorProducto) {
+    const mb = slugFamilia(p.nombre || p.modelo || '', '');
+    return mb ? { familia: mb, motivo: null, nueva: true } : { familia: null, motivo: 'sin nombre: no se puede nombrar la tarjeta', nueva: false };
+  }
   const fams = familiasDe[clave];
   if (!fams) return { familia: undefined, motivo: null };
   /* Se prueba el candidato `marca + modelo`, no solo el modelo: el `MODEL` de la API suele ser

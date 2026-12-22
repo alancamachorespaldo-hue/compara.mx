@@ -985,6 +985,13 @@ export const CATEGORIAS = {
     // (capacidad·color) dentro; el precio se escribe en la variante por su linkML. El iPad Air
     // M4 tiene 4 variantes comprables; las demás tablets son familias de una sola variante.
     tipo: 'familias',
+    /* UNA TARJETA = UN CATÁLOGO (dic-2026). A diferencia de celulares, aquí la familia no es una
+       ficha editorial del modelo: 33 de las 34 que hay son familias de UNA variante y su `nombre`
+       es el del anuncio tal cual. Exigir que la familia existiera antes de publicar dejaba el alta
+       bloqueada —las 23 tablets de la bandeja salían «su modelo todavía no tiene familia en la
+       página» y no entraba ninguna—, así que con esta bandera la familia se CREA con el producto
+       (`altaFamiliaProducto` de `_familias-alta.js`), que es lo que ya hacía el alta de HONOR. */
+    familiaPorProducto: true,
     descuentos: 'tecnologia/tablets/descuentos.json',
     catalogMini: {
       salida: ['tecnologia', 'tablets', 'catalog-mini.json'],

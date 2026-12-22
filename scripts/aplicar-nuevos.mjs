@@ -46,7 +46,7 @@ import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve } from 'path';
 import { entradas } from './categorias.js';
 import { agregarProductos, agregarVariantes, agregarFamilias, leerArray } from './_html-precios.js';
-import { resolverFamilia, altaVariante, altaVarianteAndroid, crearFamiliaAndroid, identidadFamiliaAndroid } from './_familias-alta.js';
+import { resolverFamilia, altaVariante, altaVarianteAndroid, crearFamiliaAndroid, identidadFamiliaAndroid, altaFamiliaProducto } from './_familias-alta.js';
 import { resolverAfiliado } from './resolver-afiliado.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -108,6 +108,9 @@ const ES_FAMILIAS = (cat.tipo ?? 'plano') === 'familias';
    variante, la llave de «hueco» (para que no entren dos fichas del mismo teléfono) y el orden que
    se le pasa a `agregarVariantes`. */
 const ES_ANDROID = ES_FAMILIAS && cat.prefix === 'android';
+/* Páginas de familias donde UNA TARJETA ES UN CATÁLOGO (tablets): no hay familia editorial que
+   buscar, la familia se crea con el producto. Ver `altaFamiliaProducto` en `_familias-alta.js`. */
+const ES_TARJETA = ES_FAMILIAS && cat.familiaPorProducto === true;
 const altaFamilia = ES_ANDROID ? altaVarianteAndroid : altaVariante;
 const claveHueco = v => (ES_ANDROID ? `${v.storage}|${v.ram}` : v.almacenamientoGB);
 const capGB = v => (ES_ANDROID ? v.storage : v.almacenamientoGB);
@@ -132,6 +135,12 @@ if (ES_FAMILIAS) {
 const idsUsados = new Set([
   ...prods.map(p => String(p.id)),
   ...familiasPagina.flatMap(f => (f.variantes ?? []).map(v => v && String(v.id))),
+].filter(Boolean));
+/* `modeloBase` ya tomados, en la página Y en la base: en tablets cada alta crea su familia, así
+   que el slug de la nueva no puede chocar con ninguno (ni con el de otra alta de la misma tanda). */
+const modelosBaseUsados = new Set([
+  ...familiasPagina.map(f => f && String(f.modeloBase)),
+  ...prods.map(p => p._modeloBase).filter(Boolean).map(String),
 ].filter(Boolean));
 
 /** Siguiente id numérico libre, mirando la base Y la página (no siempre coinciden). */
@@ -213,7 +222,43 @@ for (const item of cambios.publicar ?? []) {
   const estadoPrevio = enB.estado;
   let nuevo, nombre, id;
 
-  if (ES_FAMILIAS) {
+  if (ES_TARJETA) {
+    /* Tablets: una tarjeta ES un catálogo. No se busca familia —no hay a cuál equivocarse— y no
+       hace falta `almacenamiento`: la familia, su única variante y el producto salen del mismo
+       catálogo. Lo único que se busca es un `modeloBase` libre. */
+    const alta = altaFamiliaProducto({
+      nombre: item.nombre ?? enB.nombre,
+      marca: item.marca ?? enB.marca ?? null,
+      especs,
+      precio: r.precio,
+      linkML,
+      linkAmz,
+      mlId: item.id,
+      imagen: item.imagen ?? enB.imagen ?? null,
+      tomados: modelosBaseUsados,
+      idsUsados,
+      extraProducto: {
+        mlIdFuente: 'descubrimiento-catalogo',
+        estadoML: 'ok',
+        gtin: enB.gtin ?? [],
+        _mlAtributos: enB._mlAtributos ?? {},
+        _precioFicha: r.precio,
+        _precioLinkFecha: ahora,
+        _altaDesde: 'catalogo-ml',
+        _altaFecha: ahora,
+        _updatedAt: ahora,
+      },
+    });
+    if (!alta.ok) { nota(alta.motivo); continue; }
+    id = alta.variante.id;
+    nombre = alta.producto.nombre;
+    idsUsados.add(id);
+    modelosBaseUsados.add(alta.familia.modeloBase);
+    nuevo = alta.producto;
+    prods.push(nuevo);
+    nuevosFamilia.push({ modeloBase: alta.familia.modeloBase, semilla: alta.familia, variante: alta.variante, color: null });
+    altas.set(item.id, { enB, estadoPrevio, nuevo });
+  } else if (ES_FAMILIAS) {
     /* Página de familias: el catálogo es una variante de un modelo que ya está en la página.
        `item.modeloBase` es la salida de emergencia —Alan dice la familia a mano— y manda sobre
        lo que diga la API. Sin familia clara no se publica: se explica y se sigue con los demás. */
@@ -415,7 +460,9 @@ function armarFamiliasNuevas() {
   }
   return [...porMB.values()].map(g => ({
     ...g.semilla,
-    colores: [...new Set([...(g.semilla.colores || []), ...g.colores])],
+    /* `colores` solo donde la familia lo tiene (Android): en tablets esa clave no existe en la
+       página y una familia nueva con un campo de más se lee como si fuera de otra categoría. */
+    ...(g.semilla.colores || g.colores.size ? { colores: [...new Set([...(g.semilla.colores || []), ...g.colores])] } : {}),
     variantes: g.variantes,
   }));
 }
@@ -516,7 +563,7 @@ if (ES_FAMILIAS && paraPagina.length) {
 
 /* Familias nuevas: se le pregunta EN SECO a `agregarFamilias` si caben (que el modeloBase no choque
    con uno de la página, que el array no se rompa). Lo que rechace se deshace también en la base. */
-if (ES_ANDROID && nuevosFamilia.length) {
+if ((ES_ANDROID || ES_TARJETA) && nuevosFamilia.length) {
   const prueba = agregarFamilias(PAGINA, cat.varName, armarFamiliasNuevas(), { dryRun: true });
   if (!prueba.ok) {
     console.error(`\n⛔ ${cat.file} no se puede tocar (familias nuevas): ${prueba.motivo}`);
@@ -586,7 +633,7 @@ if (paraPagina.length) {
   }
 }
 
-if (ES_ANDROID && nuevosFamilia.length) {
+if ((ES_ANDROID || ES_TARJETA) && nuevosFamilia.length) {
   /* Lee la página tal como la dejó `agregarVariantes` (si corrió) y mete las familias nuevas, cada
      una junto a las de su marca, ya con su(s) variante(s) dentro. */
   const res = agregarFamilias(PAGINA, cat.varName, armarFamiliasNuevas());

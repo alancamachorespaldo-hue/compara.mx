@@ -42,6 +42,7 @@ import { CATEGORIAS } from './categorias.js';
 import { tiendaRegistrada, ponerOferta, nuevaOferta, validarOferta } from './tiendas.js';
 import { anotarOfertas, agregarVariantes, agregarProductos, agregarFamilias, leerArray } from './_html-precios.js';
 import { resolverFamilia } from './_familias-alta.js';
+import { especsDeNombre } from './_honor-especs.js';
 
 const args = process.argv.slice(2);
 const APLICAR = args.includes('--aplicar');
@@ -93,6 +94,19 @@ function leerFamilias(cat) {
 const entero = (v) => { const n = parseInt(String(v == null ? '' : v).replace(/[^\d]/g, ''), 10); return Number.isFinite(n) && n > 0 ? n : null; };
 const slug = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'honor';
 const gbTxt = (n) => (n >= 1024 ? (n / 1024) + ' TB' : n + ' GB');
+/* Las características de una ficha de HONOR: lo que se lee del NOMBRE (pantalla, procesador,
+   sistema, batería, accesorios — `_honor-especs.js`), encima lo que venga ya resuelto del panel,
+   y encima RAM/capacidad/color, que son los campos propios de la ficha. El orden importa: lo
+   más específico gana, y lo leído del nombre solo rellena huecos. */
+function especsDe(p, storage) {
+  const e = { ...especsDeNombre(p.nombre, p.categoria), ...(p.especs || {}) };
+  if (p.ram != null) e.ram = p.ram + ' GB';
+  const cap = storage != null ? storage : entero(p.almacenamiento);
+  if (cap) e.almacenamiento = gbTxt(cap);
+  if (p.colorCrudo) e.color = p.colorCrudo;
+  for (const k of Object.keys(e)) if (e[k] == null || String(e[k]).trim() === '') delete e[k];
+  return e;
+}
 // Capacidad (ROM) de un producto: el campo si viene parseado y, si no, la MAYOR cifra «NNN GB/TB» del
 // nombre —en tablets el feed no la lleva a campo, viene en el nombre («…16(8+8)GB+256GB…» → 256), y la
 // mayor evita confundirla con la RAM—.
@@ -168,10 +182,7 @@ for (const p of entrada.publicar) {
     // Categoría plana: ficha solo-HONOR. Va a la base Y una tarjeta a la página, ACOPLADAS (como en
     // Android): si la tarjeta no se puede escribir, la base tampoco, para no dejar una ficha huérfana
     // que ninguna tarjeta enseña. La tarjeta la pinta cmx-list leyendo `ofertas`.
-    const especs = {};
-    if (p.ram != null) especs.ram = p.ram + ' GB';
-    if (p.almacenamiento != null) especs.almacenamiento = p.almacenamiento + ' GB';
-    if (p.colorCrudo) especs.color = p.colorCrudo;
+    const especs = especsDe(p);
     const idPlano = p.id || ('honor-' + (p.ean || Date.now()));
     const baseFicha = {
       id: idPlano, nombre: p.nombre, marca: p.marca || 'honor',
@@ -229,8 +240,7 @@ for (const d of famPendientes) {
     rep.familiaManual++; varFallos.push(`${d.cat}: ${d.modeloBase} ${d.storage}/${d.ram} GB → ${motivo}`);
     continue;
   }
-  const especs = { almacenamiento: `${d.storage} GB`, ram: `${d.ram} GB` };
-  if (d.p.colorCrudo) especs.color = d.p.colorCrudo;
+  const especs = especsDe(d.p, d.storage);
   if (APLICAR) {
     arr.push({
       id: vid, nombre: d.p.nombre, marca: d.p.marca || 'honor',
@@ -257,10 +267,7 @@ for (const d of famNuevos) {
   let mb = raiz; for (let n = 2; tomados.has(mb); n++) mb = `${raiz}-${n}`;
   const storage = storageDe(d.p);
   const etiqueta = storage ? gbTxt(storage) : (d.p.colorCrudo || 'Única');
-  const especs = {};
-  if (d.p.ram != null) especs.ram = d.p.ram + ' GB';
-  if (storage) especs.almacenamiento = gbTxt(storage);
-  if (d.p.colorCrudo) especs.color = d.p.colorCrudo;
+  const especs = especsDe(d.p, storage);
   const variante = {
     id: `${mb}-1`, etiqueta, storage: storage || null, color: d.p.colorCrudo || null,
     precio: d.o.precio, precioML: null, linkML: null, mlId: null,

@@ -1095,3 +1095,97 @@ export function agregarFamilias(abs, varName, nuevas, opts = {}) {
   writeFileSync(abs, html.slice(0, loc.start) + text + html.slice(loc.end), 'utf8');
   return { ok: true, agregadas: entran.length, fallos };
 }
+
+/* ── Rellenar el objeto `especs` de una tarjeta o de una familia ───────────────────────────────
+   `escribirEspecsFamilias` escribe CAMPOS sueltos del modelo (celulares: `pantalla: 6.7`), y
+   `sync-especs.mjs` rellena el objeto `especs` de una tarjeta plana emparejando por `linkML`.
+   Falta el caso de en medio, que es el de HONOR: fichas SIN `linkML` (son solo-HONOR) cuyo
+   `especs` es un objeto anidado, tanto en una tarjeta plana (laptops) como en una familia
+   (tablets). Esto es eso: rellena ese objeto emparejando por `id` o por `modeloBase`.
+
+   SOLO RELLENA. Una clave con valor en la página se respeta siempre: la página es curación y la
+   base es automatismo. Y si el array no volviera a parsear, no se escribe nada. */
+
+/** Localiza el valor de `especs` dentro de un bloque (`{…}` o `null`) y lo parsea. */
+function _hallarEspecs(block) {
+  const m = block.match(/especs\s*:\s*/);
+  if (!m) return null;
+  const vIni = m.index + m[0].length;
+  const resto = block.slice(vIni);
+  if (/^null\b/.test(resto)) return { ini: vIni, fin: vIni + 4, actual: {} };
+  if (resto[0] !== '{') return null;
+  let d = 0, str = false, esc = false;
+  for (let i = vIni; i < block.length; i++) {
+    const c = block[i];
+    if (esc) { esc = false; continue; }
+    if (c === '\\') { esc = true; continue; }
+    if (c === '"' || c === "'") { if (!str) str = c; else if (str === c) str = false; continue; }
+    if (str) continue;
+    if (c === '{') d++;
+    else if (c === '}' && !--d) {
+      let actual; try { actual = new Function('return (' + block.slice(vIni, i + 1) + ')')(); } catch { return null; }
+      return { ini: vIni, fin: i + 1, actual };
+    }
+  }
+  return null;
+}
+
+const _serializaEspecs = (obj, sangria = '      ') => {
+  const keys = Object.keys(obj).filter(k => obj[k] !== undefined);
+  if (!keys.length) return '{}';
+  const lit = v => (typeof v === 'number' || typeof v === 'boolean') ? String(v) : JSON.stringify(String(v));
+  return '{\n' + keys.map(k => sangria + JSON.stringify(k) + ': ' + lit(obj[k])).join(',\n') + '\n' + sangria.slice(2) + '}';
+};
+
+/**
+ * @param {string} abs      ruta del HTML
+ * @param {string} varName  nombre del array
+ * @param {Array<{id?:string, modeloBase?:string, especs:object}>} items
+ * @param {{dryRun?:boolean}} opts
+ */
+export function escribirEspecsObjeto(abs, varName, items, opts = {}) {
+  const vacio = { cambios: 0, campos: 0, sinEncontrar: 0, sinCampo: 0, pedidos: items.length };
+  if (!existsSync(abs)) return { ok: false, motivo: 'no existe el archivo', ...vacio };
+  const html = readFileSync(abs, 'utf8');
+  const loc = locateArray(html, varName);
+  if (!loc) return { ok: false, motivo: `sin array ${varName}`, ...vacio };
+
+  const arrayText = html.slice(loc.start, loc.end);
+  const porId = new Map(items.filter(i => i.id).map(i => [String(i.id), i]));
+  const porMB = new Map(items.filter(i => i.modeloBase).map(i => [String(i.modeloBase), i]));
+  const mbDe = b => (b.match(/[{,\s]["'`]?modeloBase["'`]?\s*:\s*["'`]([^"'`]+)["'`]/) || [])[1] ?? null;
+  const idDe = b => (b.match(/[{,\s]["'`]?id["'`]?\s*:\s*["'`]([^"'`]+)["'`]/) || [])[1] ?? null;
+
+  const bloquesOrig = topBlocks(arrayText);
+  let text = arrayText, cambios = 0, campos = 0, sinCampo = 0;
+  const hallados = new Set();
+  for (const b of [...bloquesOrig].sort((a, x) => x.s - a.s)) {
+    const bloque = text.slice(b.s, b.e);
+    const it = porMB.get(mbDe(bloque)) ?? porId.get(idDe(bloque));
+    if (!it) continue;
+    hallados.add(it);
+    const he = _hallarEspecs(bloque);
+    if (!he) { sinCampo++; continue; }       // la tarjeta no tiene `especs`: no se inventa
+    const merged = { ...he.actual };
+    let toco = false;
+    for (const [k, v] of Object.entries(it.especs || {})) {
+      if (v == null || String(v).trim() === '') continue;
+      if (merged[k] != null && String(merged[k]).trim() !== '') continue;
+      merged[k] = v; campos++; toco = true;
+    }
+    if (!toco) continue;
+    text = text.slice(0, b.s) + bloque.slice(0, he.ini) + _serializaEspecs(merged) + bloque.slice(he.fin) + text.slice(b.e);
+    cambios++;
+  }
+
+  const sinEncontrar = items.length - hallados.size;
+  if (!cambios || opts.dryRun) return { ok: true, cambios, campos, sinEncontrar, sinCampo, pedidos: items.length };
+  try {
+    const arr = new Function('return ' + text)();
+    if (!Array.isArray(arr) || arr.length !== bloquesOrig.length) throw new Error('cambió la cuenta de elementos');
+  } catch (e) {
+    return { ok: false, motivo: `el array quedaría roto (${e.message}): no se tocó la página`, ...vacio };
+  }
+  writeFileSync(abs, html.slice(0, loc.start) + text + html.slice(loc.end), 'utf8');
+  return { ok: true, cambios, campos, sinEncontrar, sinCampo, pedidos: items.length };
+}

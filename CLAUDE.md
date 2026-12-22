@@ -238,6 +238,41 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   Las características del MODELO que van a la base salen de la FAMILIA, no de la API (es el mismo
   teléfono y la familia las tiene curadas), y se convierten al formato de la base ahí mismo:
   `hz: 120` → `"120 Hz"`, `usb: 3` → `"USB 3"`, `zoom: 16` → `"16x"`, `pantalla: 6.3` → `'6.3"'`.
+- **TABLETS: UNA TARJETA ES UN CATÁLOGO, Y POR ESO SU ALTA NO PIDE FAMILIA (22-dic-2026).**
+  `/tecnologia/tablets/` es `tipo:'familias'` como celulares, pero no es lo mismo: 33 de sus 34
+  familias tienen UNA variante y su `nombre` es el del anuncio tal cual (solo el iPad Air M4 es
+  un modelo con variantes de verdad). Aun así el alta exigía que la familia existiera antes, así
+  que las 23 tablets marcadas en la bandeja salían **«su modelo todavía no tiene familia en la
+  página»** y no entraba ninguna — el mismo muro que tuvo Android, y aquí sin nada editorial que
+  escribir. La categoría lleva ahora `familiaPorProducto: true` en `categorias.js` y la familia
+  se **crea con el producto** (`altaFamiliaProducto` de `_familias-alta.js`, la misma forma que
+  ya usaba el alta de HONOR). Lo que eso cambia, pieza por pieza: `aplicar-nuevos.mjs` arma
+  familia + variante + ficha de un solo catálogo y las escribe con `agregarFamilias`;
+  `descubrir-catalogo.mjs` no resuelve familia ni compara huecos de capacidad (lo que impide
+  duplicar sigue siendo el `mlId`); y `generar-centro.js` devuelve el `modeloBase` que se va a
+  crear, así que el Centro deja «Dar de alta». **No vale para iPhone ni Android**: ahí la familia
+  sí es ficha editorial (chip, USB, zoom, los saltos de precio) y crearla de oficio la dejaría
+  medio vacía.
+- `_honor-especs.js` — **la regla única para leer las características de un producto de HONOR
+  desde su NOMBRE**, que es casi lo único que da el feed de Awin (`specifications` es marketing).
+  Hasta dic-2026 solo se leían RAM, capacidad y color, así que las 11 tablets y las 5 laptops de
+  HONOR salían con «Sin dato» en pantalla, procesador y sistema **teniéndolos escritos en el
+  nombre** («MagicBook X 15 Intel® Core™ i3-10110U/Windows 10 Home/8GB + 256GB/15.6 pulgadas»).
+  Devuelve las claves de `categorias.js` con el formato de la base (`pantalla: '15.6 "'`,
+  `bateria: '6600 mAh'`, `so: 'Windows 11 Home'`). Lo que no se puede leer con certeza **no se
+  escribe**: no se deduce que una tablet HONOR es Android porque «todas lo son». También vive
+  aquí `memoriaDe()`, con las dos trampas que costaron datos publicados: el paréntesis de la RAM
+  virtual cae a los dos lados del «GB» (`16GB(8+8)+256GB` y `16(8+8)GB+256GB`, que dejó al Pad 9
+  sin RAM) y la «B» final a veces falta (`4GB+128G`, que dejó al Pad X7 con «almacenamiento: 4 GB»).
+  La usan `importar-honor.mjs`, `aplicar-honor.mjs` y `honor-especs.mjs`.
+- `honor-especs.mjs [--categoria=a,b] [--aplicar] [--corregir-memoria]` — pone al día lo que YA
+  está publicado de HONOR, con esa misma regla. **Solo rellena huecos**, en la base y en la
+  página (por `id` en las planas y por `_modeloBase` en las de familias, donde las
+  características del modelo viven en la FAMILIA y no en la variante, con
+  `escribirEspecsObjeto` de `_html-precios.js`). `--corregir-memoria` es la única excepción y hay
+  que pedirla: pisa una RAM o una capacidad que el lector viejo leyó MAL (no vacía). Las tarjetas
+  de **campos planos** (laptops: `procesador`, `os`, y la pantalla como número) no las toca: ahí
+  lo dice y el paso es `sync-especs-plana.mjs --categoria=laptops --aplicar`, su dueño.
 - `categorias.js` — **registro único de categorías**. Una categoría se declara aquí UNA vez (clave de
   `merged-admin.json`, página, nombre del array JS, y opcionalmente `descuentos` y `catalogMini`) y
   entra sola en `precios-por-link.mjs`, `especs-por-id.mjs`, `sync-pausas.js`, `generar-catalog-mini.js`

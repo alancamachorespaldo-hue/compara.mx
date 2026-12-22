@@ -371,3 +371,118 @@ export function crearFamiliaAndroid({ marca, modelo, especs = {}, mlAtributos = 
   };
   return { ok: true, familia };
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * PÁGINAS DE FAMILIAS DONDE UNA TARJETA ES UN MODELO (tablets)
+ *
+ * En `/celulares/iphone/` y `/celulares/android/` una familia es la ficha editorial de un
+ * teléfono y sus variantes son las capacidades: por eso arriba no se crea de oficio en iPhone
+ * y en Android se crea con cuidado. `/tecnologia/tablets/` NO es eso. Ahí la página se armó
+ * como «una tarjeta = un catálogo de ML»: las 34 familias que tiene hoy son, salvo el iPad Air
+ * M4, familias de UNA variante, y su `nombre` es el nombre comercial del anuncio tal cual
+ * («Tablet Huawei Matepad 11.5 Papermatte 8gb+256gb+teclado Morado»). No hay nada editorial que
+ * escribir a mano, así que exigir que la familia exista antes de publicar bloqueaba el alta
+ * entera: las 23 tablets de la bandeja salían «su modelo todavía no tiene familia en la página»
+ * y no había forma de meter ninguna (dic-2026).
+ *
+ * Esta es la regla para ese caso: la familia se CREA con el producto, con el nombre del catálogo,
+ * y lleva dentro su única variante. La usa `aplicar-nuevos.mjs` (altas de la bandeja de ML).
+ * `aplicar-honor.mjs` hace lo mismo con el feed de HONOR y tiene todavía su propia copia (su
+ * ficha es solo-HONOR: sin `mlId` ni `linkML`, con `ofertas[]` y `estadoML:'honor'`); si se toca
+ * una de las dos, tocar la otra — la forma de la familia y de la variante tiene que ser la misma
+ * o la página acaba con dos clases de tarjeta.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+/** Slug en el estilo de los ids que ya están en la página. */
+export function slugFamilia(s, fallback = 'producto') {
+  return String(s ?? '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+    .slice(0, 60) || fallback;
+}
+
+/** "256" → "256 GB" · "1024" → "1 TB". El estilo de `etiqueta` que ya usa la página. */
+const gbEtiqueta = n => (n >= 1024 ? `${n / 1024} TB` : `${n} GB`);
+
+/**
+ * Arma la familia, su variante y el producto de la base para una página de «una tarjeta = un
+ * modelo». No decide nada por parecido: el modelo ES este catálogo, así que no hay familia a la
+ * que equivocarse. Lo único que se busca es un `modeloBase` libre.
+ *
+ * @param {object}  o
+ * @param {string}  o.nombre     nombre comercial del catálogo (el que verá el visitante)
+ * @param {string}  o.marca
+ * @param {string}  [o.modelo]   para el slug, si lo hay; si no, el nombre
+ * @param {string}  [o.sufijo]   se pega al slug ('honor' en el feed de HONOR)
+ * @param {object}  [o.especs]   características ya mapeadas a las claves de la categoría
+ * @param {number}  o.precio
+ * @param {string}  [o.linkML]   enlace de afiliado de ML (null en una ficha solo-HONOR)
+ * @param {string}  [o.mlId]
+ * @param {Array}   [o.ofertas]  ofertas de otras tiendas (HONOR); se copian a variante y producto
+ * @param {Set}     [o.tomados]  `modeloBase` ya usados (página + base)
+ * @param {Set}     [o.idsUsados] ids de variante/producto ya usados
+ * @returns {{ok:true, familia:object, variante:object, producto:object}|{ok:false, motivo:string}}
+ */
+export function altaFamiliaProducto({
+  nombre, marca = null, modelo = null, sufijo = null, especs = {}, precio = null,
+  linkML = null, linkAmz = null, mlId = null, imagen = null, ofertas = null,
+  storage = null, color = null, tomados = new Set(), idsUsados = new Set(), extraProducto = {},
+} = {}) {
+  if (!nombre) return { ok: false, motivo: 'sin nombre: una tarjeta sin nombre no se puede pintar' };
+  if (!(precio > 0)) return { ok: false, motivo: 'sin precio' };
+
+  const raiz = slugFamilia(modelo || nombre) + (sufijo ? `-${sufijo}` : '');
+  let modeloBase = raiz;
+  for (let n = 2; tomados.has(modeloBase); n++) modeloBase = `${raiz}-${n}`;
+
+  const cap = storage ?? gbDeTexto(especs.almacenamiento);
+  const col = color ?? especs.color ?? null;
+  const etiqueta = cap ? gbEtiqueta(cap) : (col || 'Única');
+
+  let id = `${modeloBase}-1`;
+  for (let n = 2; idsUsados.has(id); n++) id = `${modeloBase}-${n}`;
+
+  const variante = {
+    id,
+    etiqueta,
+    storage: cap ?? null,
+    color: col,
+    precio,
+    precioML: linkML ? precio : null,
+    linkML,
+    mlId,
+    estrellas: null,
+    vendidos: null,
+    ...(ofertas ? { ofertas } : {}),
+  };
+  const familia = {
+    modeloBase,
+    nombre,
+    marca: marca || null,
+    img: imagen || null,
+    especs,
+    _opcCapacidad: cap ? [etiqueta] : [],
+    _opcColor: col ? [col] : [],
+    variantes: [variante],
+  };
+  const producto = {
+    id,
+    nombre,
+    marca: marca || null,
+    mlId,
+    linkML,
+    linkAmz,
+    precioML: linkML ? precio : null,
+    precioAmz: null,
+    precio,
+    imagen: imagen || null,
+    especs,
+    activo: true,
+    estrellas: null,
+    resenas: null,
+    ...(ofertas ? { ofertas } : {}),
+    _modeloBase: modeloBase,
+    ...extraProducto,
+  };
+  return { ok: true, familia, variante, producto };
+}

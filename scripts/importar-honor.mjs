@@ -28,12 +28,15 @@
  *   · product_price_old   = anterior real solo si es > precio actual (13/90); si no, no hay anterior.
  *   · category_name       = basura (76/90 «Home Entertainment») → clasificamos por el nombre.
  *   · colour              = vacío → el color se intenta leer del nombre, como dato CRUDO sin validar.
+ *   · El resto de características (pantalla, procesador, sistema, batería, accesorios) también
+ *     sale del NOMBRE, con `_honor-especs.js`: es la única fuente estructurada que hay.
  *   · RAM virtual: «16GB(8+8)+256GB» = 8 GB físicos + 8 virtuales (nos quedamos con los físicos).
  */
 
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { gunzipSync } from 'zlib';
 import { TIENDAS, nuevaOferta } from './tiendas.js';
+import { especsDeNombre, memoriaDe } from './_honor-especs.js';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
   const m = a.match(/^--([^=]+)(?:=(.*))?$/);
@@ -104,14 +107,11 @@ function parseNombre(nombre, categoria) {
   const avisos = [];
   let ram = null, ramVirtual = null, almacenamiento = null;
 
-  // «16GB(8+8)+256GB» → físico=8, virtual=8, almacenamiento=256
-  let m = nombre.match(/(\d+)\s*GB\s*\(\s*(\d+)\s*\+\s*(\d+)\s*\)\s*\+\s*(\d+)\s*GB/i);
-  if (m) { ram = +m[2]; ramVirtual = +m[3]; almacenamiento = +m[4]; }
-  else {
-    // «8GB+256GB» o «8+256GB» (la «GB» de la RAM es opcional: HONOR 50 la omite)
-    m = nombre.match(/(\d+)\s*(?:GB)?\s*\+\s*(\d+)\s*GB\b/i);
-    if (m) { ram = +m[1]; almacenamiento = +m[2]; }
-  }
+  /* RAM física, RAM virtual y capacidad: todas salen del nombre. La regla, con sus dos trampas
+     (el paréntesis a los dos lados del «GB» y la «B» final que a veces falta), vive en
+     `_honor-especs.js` para que la compartan el alta y el repaso de lo ya publicado. */
+  ({ ram, ramVirtual, almacenamiento } = memoriaDe(nombre));
+
   if (ram == null && (categoria === 'celulares_android' || categoria === 'tecnologia_tablets' || categoria === 'laptops')) {
     avisos.push('no se pudo leer RAM/almacenamiento del nombre');
   }
@@ -131,7 +131,11 @@ function parseNombre(nombre, categoria) {
     colorCrudo = cm[0].replace(/\b(dual\s*sim|dual\s*card|single\s*card|5G|liberado|-?paquete|operador|nuevo|sellado|inbox|keyboard|wifi|lte|only)\b/gi, '').replace(/[-–\s]+$/, '').trim() || null;
   }
 
-  return { ram, ramVirtual, almacenamiento, modelo, colorCrudo, avisos };
+  /* Lo que el nombre dice además de RAM/capacidad/color: pantalla, procesador, sistema, batería…
+     Una sola regla, compartida con el alta y con el repaso de lo ya publicado. */
+  const especs = especsDeNombre(nombre, categoria);
+
+  return { ram, ramVirtual, almacenamiento, modelo, colorCrudo, especs, avisos };
 }
 
 function ean13ok(s) {
@@ -193,6 +197,7 @@ for (const o of data) {
     ramVirtual: sp.ramVirtual,  // RAM virtual/expandida (GB), informativo
     almacenamiento: sp.almacenamiento, // GB
     colorCrudo: sp.colorCrudo,  // del nombre, SIN validar
+    especs: sp.especs,          // pantalla, procesador, sistema… leídos del nombre (_honor-especs.js)
     gtin: ean ? [ean] : [],
     imagen: (o.merchant_image_url || '').trim() || (o.aw_image_url || '').trim() || null,
     fichaUrl: (o.merchant_deep_link || '').trim() || null, // honor.com, solo para verificar
