@@ -467,10 +467,14 @@ function processPage(pg) {
     }
     if (a !== undefined) {
       // En eSIM el breadcrumb lo escribe generar-esim.mjs en el idioma de la página: se conserva tal cual.
+      // Y «tal cual» incluye sus saltos de línea: `put()` los pasaba a CRLF y `generar-esim.mjs` los
+      // devolvía a LF en su corrida diaria, así que las 39 páginas de eSIM aparecían cambiadas una y
+      // otra vez por dos líneas idénticas. El bloque se pega sin tocar; lo generado aquí sí se convierte.
       const keepBc = esimLang(pg.path) && bb ? s.slice(bb[0], bb[1]) : null;
       const items = !keepBc && hasBc ? breadcrumbItems(s, pg.path, catText) : null;
-      const html = headerHtml(pg.path, extra) + (keepBc ? '\n' + keepBc : items ? '\n' + bcHtml(items) : '');
-      s = s.slice(0, a) + put(html) + s.slice(z);
+      const html = put(headerHtml(pg.path, extra) + (!keepBc && items ? '\n' + bcHtml(items) : ''))
+        + (keepBc ? eol + keepBc : '');
+      s = s.slice(0, a) + html + s.slice(z);
     }
   }
 
