@@ -485,7 +485,7 @@ const productos = [
     nombre: "HP OmniBook 17 Core Ultra 7-258V 32GB 1TB Touch FHD",
     marca: "HP",
     color: "Plateado",
-    precio: 26697,
+    precio: 26538,
     precioML: 26538,
     vendidos: 100,
     precioAmz: null,
@@ -560,7 +560,7 @@ const productos = [
     nombre: "HP Pavilion 15 Intel N200 4GB 128GB",
     marca: "HP",
     color: "Plateado",
-    precio: 7525,
+    precio: 7480,
     precioML: 7480,
     vendidos: 1000,
     precioAmz: null,
@@ -598,7 +598,7 @@ const productos = [
     nombre: "HP 15 Pentium N200 4GB 128GB Azul FD0082",
     marca: "HP",
     color: "Azul",
-    precio: 7035,
+    precio: 6993,
     precioML: 6993,
     vendidos: 1000,
     precioAmz: null,
@@ -1762,7 +1762,7 @@ const productos = [
     nombre: "Lenovo IdeaPad Slim 3 Ryzen 5 7520U 8GB 256GB Azul",
     marca: "Lenovo",
     color: "Azul",
-    precio: 8959,
+    precio: 8047,
     precioML: 8047,
     vendidos: 1000,
     precioAmz: null,
@@ -4949,7 +4949,18 @@ const productos = [
     linkML: null,
     linkAmz: null,
     img: "https://s04.honorfile.com/ap/mx/honor/pms/product/6973316855463/800_800_DD3243FC4780CB90F0AC284DEDC0CD60CFE3F22C61B3EDA6mp.png",
-    ofertas: [{"tienda":"honor","precio":19999,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=43152976811&a=3148038&m=50221","idExterno":"6973316855463","estado":"agotado","fecha":"2026-12-22","_fallos":5}]
+    ofertas: [
+      {
+        tienda: "honor",
+        precio: 19999,
+        precioAntes: null,
+        link: "https://www.awin1.com/pclick.php?p=43152976811&a=3148038&m=50221",
+        idExterno: "6973316855463",
+        estado: "agotado",
+        fecha: "2026-12-22",
+        _fallos: 5
+      }
+    ]
   },
   {
     id: "honor-6973316854343",
@@ -5123,7 +5134,18 @@ const productos = [
     linkML: null,
     linkAmz: null,
     img: "https://s04.honorfile.com/ap/mx/honor/pms/product/6936520810741/800_800_A9494BFE3AB10083CF61F4000402DB35E52E09B899EFA846mp.png",
-    ofertas: [{"tienda":"honor","precio":21999,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=43152976815&a=3148038&m=50221","idExterno":"6936520810741","estado":"agotado","fecha":"2026-12-22","_fallos":5}]
+    ofertas: [
+      {
+        tienda: "honor",
+        precio: 21999,
+        precioAntes: null,
+        link: "https://www.awin1.com/pclick.php?p=43152976815&a=3148038&m=50221",
+        idExterno: "6936520810741",
+        estado: "agotado",
+        fecha: "2026-12-22",
+        _fallos: 5
+      }
+    ]
   }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
