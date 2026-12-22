@@ -1,0 +1,13 @@
+{
+  "nota": "Imagen de cada destino en las tarjetas de Compáralo eSIM. Lo que está aquí son los MONTAJES (bandera + lugar emblemático) que entrega Alan; el que no tenga el suyo sale con su bandera oficial sola, que están todas en /assets/img/esim/banderas/. Nada se inventa: si un destino no tiene montaje y tampoco bandera, la tarjeta va sin imagen.",
+  "comoAgregarUno": "Deja el archivo en /assets/img/esim/destinos/ (jpg o webp, 1600x450 aprox., misma proporción para todos) y agrega aquí su entrada: la clave es el código ISO del país. 'lugar' es el sitio que sale en la foto y se usa para el texto alternativo, así que tiene que ser el de verdad. 'credito' solo si la licencia lo pide. Después: node scripts/generar-esim.mjs",
+  "ejemplo": {
+    "AR": {
+      "src": "/assets/img/esim/destinos/ar-obelisco.webp",
+      "lugar": { "es": "el Obelisco de Buenos Aires", "en": "the Buenos Aires Obelisk", "de": "der Obelisk von Buenos Aires" },
+      "credito": null
+    }
+  },
+  "destinos": {},
+  "regiones": {}
+}

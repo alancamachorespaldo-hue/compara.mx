@@ -63,6 +63,45 @@
   }
   function li(k, v, cls) { return '<li' + (cls ? ' class="' + cls + '"' : '') + '><span>' + esc(k) + '</span><b>' + v + '</b></li>'; }
 
+  /* ── Imagen del destino ──────────────────────────────────────────────────
+     Tres casos, de más a menos informativo, y NUNCA se inventa ninguno:
+       1. montaje del destino (bandera + lugar) que entregó Alan, si existe en
+          assets/data/esim/imagenes.json;
+       2. si no, la bandera oficial del país, que están las 211 en el repo;
+       3. si el plan es regional, las banderas de los países que cubre (hasta 5),
+          porque un plan de 30 países no tiene UNA bandera y poner la de uno solo
+          diría una cobertura que no es.
+     Un destino sin montaje y sin bandera (AN, IC) va sin imagen: la tarjeta no
+     depende de ella. Carga diferida y tamaño declarado, para no mover el diseño. */
+  var IMG_W = 880, IMG_H = 248, FLAGS_MAX = 5;
+  function banderaSrc(c, cc) {
+    var I = c.imgs; if (!I || !I.banderas || !I.hayBandera) return null;
+    var ext = I.hayBandera[cc]; if (!ext) return null;   // png casi siempre; svg donde flagcdn no la tiene (AN, IC)
+    return I.banderas + String(cc).toLowerCase() + '.' + ext;
+  }
+  function imagen(p, c) {
+    var I = c.imgs, t = c.t, lang = c.lang; if (!I) return '';
+    var m = p.cob === 'pais' ? (I.destinos || {})[p.paises[0]] : (I.regiones || {})[p.region || ''];
+    if (m && m.src) {
+      var lugar = m.lugar ? (m.lugar[lang] || m.lugar.es || '') : '';
+      var pais = p.cob === 'pais' ? paisNombre(lang, p.paises[0]) : (p.region || '');
+      var alt = lugar ? fmt(t.imgAltLugar, { pais: pais, lugar: lugar }) : fmt(t.imgAltBandera, { pais: pais });
+      return '<figure class="es-img"><img src="' + esc(m.src) + '" alt="' + esc(alt) + '" width="' + IMG_W + '" height="' + IMG_H + '" loading="lazy" decoding="async">'
+        + (m.credito ? '<figcaption>' + esc(m.credito) + '</figcaption>' : '') + '</figure>';
+    }
+    if (p.cob === 'pais') {
+      var src = banderaSrc(c, p.paises[0]); if (!src) return '';
+      return '<figure class="es-img es-img--bandera"><img src="' + esc(src) + '" alt="' + esc(fmt(t.imgAltBandera, { pais: paisNombre(lang, p.paises[0]) })) + '" loading="lazy" decoding="async"></figure>';
+    }
+    var ccs = [], i;
+    for (i = 0; i < p.paises.length && ccs.length < FLAGS_MAX; i++) if (banderaSrc(c, p.paises[i])) ccs.push(p.paises[i]);
+    if (!ccs.length) return '';
+    var resto = p.paises.length - ccs.length;
+    return '<figure class="es-img es-img--banderas" aria-label="' + esc(fmt(t.imgAltRegion, { n: p.paises.length })) + '">'
+      + ccs.map(function (cc) { return '<img src="' + esc(banderaSrc(c, cc)) + '" alt="' + esc(paisNombre(lang, cc)) + '" loading="lazy" decoding="async">'; }).join('')
+      + (resto > 0 ? '<span>+' + resto + '</span>' : '') + '</figure>';
+  }
+
   /**
    * card(p, c) — HTML de una tarjeta. c = { t, lang, cc, tiendas, conv(precio, mon) → texto|null, sel: {id:true} }
    * conv es null en la generación estática: la conversión la agrega el navegador.
@@ -110,6 +149,7 @@
       + '<button type="button" class="cl-cmp" data-cmp="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><i></i>' + esc(on ? t.quitar : t.comparar) + '</button></div>'
       + '<h3 class="es-title">' + esc(titulo(p, t, lang)) + '</h3>'
       + '<p class="es-name" title="' + esc(p.n) + '">' + esc(p.n) + '</p>'
+      + imagen(p, c)
       + '<ul class="es-specs">' + specs + '</ul>' + cupon + promo
       + '<div class="cl-price es-price"><div class="es-price-row"><strong>' + esc(money(lang, p.precio, p.mon)) + '</strong>' + unit + '</div>'
       + '<span class="es-conv">' + (conv ? esc(conv) : '') + '</span>'
@@ -284,7 +324,7 @@
     }[S.orden];
     return a.slice().sort(function (x, y) { return key(x) - key(y) || comparable(x.precio, x.mon) - comparable(y.precio, y.mon); });
   }
-  function ctx() { return { t: t, lang: lang, cc: S.cc, tiendas: C.tiendas, cupones: C.cupones, conv: convTxt, sel: S.sel }; }
+  function ctx() { return { t: t, lang: lang, cc: S.cc, tiendas: C.tiendas, cupones: C.cupones, imgs: C.imgs, conv: convTxt, sel: S.sel }; }
 
   /* ── Banners de Awin, como una tarjeta más del listado ──
      Cada banner es UN nodo que se crea una vez y se mueve entre repintados: la imagen

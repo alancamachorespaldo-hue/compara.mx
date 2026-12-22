@@ -70,6 +70,17 @@
 .es-paises { display: inline; font-weight: 500; }
 .es-paises summary { display: inline; cursor: pointer; color: var(--cl-green); font-size: 12px; text-decoration: underline; }
 .es-paises span { display: block; font-size: 12px; color: var(--cl-text2); margin-top: 3px; }
+/* Imagen del destino en la tarjeta: el montaje (bandera + lugar) llena el ancho; la bandera
+   sola va contenida sobre un fondo claro, porque estirar una bandera deforma el escudo. */
+.es-img { margin: 0 0 10px; border-radius: 12px; overflow: hidden; background: #EEF2F7; aspect-ratio: 32 / 9; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; }
+.es-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.es-img figcaption { position: absolute; right: 6px; bottom: 4px; font-size: 10px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.es-img--bandera img, .es-img--banderas img { width: auto; height: 58%; object-fit: contain; border-radius: 3px; box-shadow: 0 0 0 1px rgba(15,23,42,.14); }
+.es-img--banderas img { height: 46%; }
+.es-img--banderas span { font-size: 13px; font-weight: 800; color: #475569; }
+@media (max-width: 600px) { .es-img { aspect-ratio: 3 / 1; } }
+@media (prefers-reduced-data: reduce) { .es-img { display: none; } }
+
 /* Código de descuento del proveedor (solo si el anunciante lo tiene autorizado y activo;
    ver cupon.activo en scripts/tiendas.js). El precio de la tarjeta NO lo lleva aplicado. */
 .es-cupon { background: #FFF7E0; border: 1px dashed #E3B505; border-radius: 12px; padding: 8px 11px; margin: 0 0 10px; font-size: 12.5px; line-height: 1.4; }

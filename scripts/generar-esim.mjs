@@ -24,7 +24,7 @@
  * con CMXE.card de assets/js/cmx-esim.js), resumen con cifras reales, FAQ y JSON-LD que solo
  * declara lo visible (precio y moneda; sin disponibilidad, sin reseñas).
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'fs';
 import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
@@ -56,6 +56,14 @@ const provsPublicados = Object.keys(indice.tiendas).filter((k) => indice.tiendas
 // tiendas.js). Hoy está vacío: el de EVASIM espera su confirmación, así que no sale en ninguna
 // página. Cuando se encienda, entra solo en las tarjetas y en el HTML estático.
 const cuponesPub = Object.fromEntries(provsPublicados.map((k) => [k, cuponDe(k)]).filter(([, c]) => c));
+// Imagen de destino de las tarjetas: los montajes que entrega Alan (editorial, en
+// assets/data/esim/imagenes.json) más la lista de banderas que de verdad existen en el repo,
+// leída de la carpeta: así ninguna tarjeta pide un archivo que no está y no hay 404.
+const imgsEditorial = existsSync(join(ROOT, 'assets/data/esim/imagenes.json')) ? leer('assets/data/esim/imagenes.json') : { destinos: {}, regiones: {} };
+const DIR_BANDERAS = join(ROOT, 'assets/img/esim/banderas');
+const hayBandera = Object.fromEntries((existsSync(DIR_BANDERAS) ? readdirSync(DIR_BANDERAS) : [])
+  .filter((f) => /\.(png|svg)$/.test(f)).map((f) => [f.slice(0, -4).toUpperCase(), f.slice(-3)]));
+const imgs = { banderas: '/assets/img/esim/banderas/', hayBandera, destinos: imgsEditorial.destinos || {}, regiones: imgsEditorial.regiones || {} };
 
 // El mismo renderizador de tarjetas que usa el navegador.
 const sandbox = { window: {}, Intl };
@@ -134,7 +142,7 @@ function appHtml(lang, cc) {
   const lista = (porPais[cc] || []).filter((p) => p.seg === 'total').sort((a, b) => a.precio - b.precio);
   const primero = lista.length ? lista : (porPais[cc] || []);
   const seg = primero[0]?.seg || 'total';
-  const ctx = { t, lang, cc, tiendas: tiendasPub, cupones: cuponesPub, conv: null, sel: {} };
+  const ctx = { t, lang, cc, tiendas: tiendasPub, cupones: cuponesPub, imgs, conv: null, sel: {} };
   const cards = cc ? primero.filter((p) => p.seg === seg).slice(0, SSR_MAX).map((p) => CMXE.card(p, ctx)).join('') : '';
   const upd = Object.entries(tiendasPub).map(([, v]) => fmt(t.actualizado, { tienda: v.nombre, fecha: fechaLarga(lang, v.fechaCatalogo) })).join(' · ');
   return `<div class="cl-layout es-layout" id="es-app">
@@ -194,7 +202,7 @@ function pagina({ lang, path, alt, title, desc, robots, heroH1, heroEm, kicker, 
   const t = UI[lang];
   const cfg = {
     lang, cc: cc || null, ccDefecto: cc ? null : CC_DEFECTO[lang], monedaDefecto: MONEDA_DEFECTO[lang], hub: HUB_URL[lang], datos: '/assets/data/esim/',
-    alt, paginas: paginasPorLang[lang], tiendas: tiendasPub, cupones: cuponesPub, t,
+    alt, paginas: paginasPorLang[lang], tiendas: tiendasPub, cupones: cuponesPub, imgs, t,
     // Banners de Awin tal como los da su generador; cmx-esim.js los mete como tarjeta del listado.
     banners: Object.fromEntries(provsPublicados.map((k) => [k, awinBanner(k)]).filter(([, b]) => b)),
     otros: Object.fromEntries(LANGS.filter((l) => l !== lang).map((l) => [l, { sugerirIdioma: UI[l].sugerirIdioma, langName: UI[l].langName, cambiar: UI[l].cambiar }])),

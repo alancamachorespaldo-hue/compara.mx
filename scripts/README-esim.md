@@ -20,6 +20,33 @@ elección se guarda en `localStorage.cmx-lang`.
 hoy son las 39 páginas; con un solo proveedor lleva `noindex,follow`, porque no compara nada. Un destino solo tiene
 página con ≥8 planes y ≥4 que cubran solo ese país.
 
+## Imagen del destino en la tarjeta
+
+Cada tarjeta lleva arriba, debajo del título, una imagen del destino. Tres casos, de más a
+menos informativo, y ninguno se inventa:
+
+1. **El montaje** (bandera + lugar emblemático) que entrega Alan, si el destino tiene el suyo en
+   `assets/data/esim/imagenes.json` (`destinos` por código ISO, `regiones` por nombre de región).
+   El archivo va en `assets/img/esim/destinos/` y su entrada trae `src`, `lugar` (en es/en/de,
+   porque es lo que se lee en el texto alternativo: «Bandera de Argentina y el Obelisco de Buenos
+   Aires») y `credito` si la licencia lo pide. Hoy no hay ninguno: el catálogo nace vacío.
+2. **La bandera oficial del país**, que están las 213 en `assets/img/esim/banderas/`.
+3. **Un plan regional no tiene UNA bandera**, así que lleva las de hasta cinco países que cubre y
+   un «+N». Poner la de uno solo diría una cobertura que no es.
+
+Las banderas son de flagcdn (dominio público) en PNG de 320 px, ~1.6 KB cada una; los **20 destinos
+más buscados** (Francia, España, EE. UU., Turquía, Italia, México, Reino Unido, Alemania, Japón,
+Grecia, Tailandia, Austria, Arabia Saudita, Portugal, Malasia, Hong Kong, Países Bajos, India,
+Canadá y Polonia) están en 640 px, que es lo que pide una pantalla retina. Dos destinos que
+flagcdn no tiene van en **SVG** de Wikimedia: `AN` (Antillas Neerlandesas, código ISO retirado que
+usa Wanderly) e `IC` (Canarias). Por eso `generar-esim.mjs` lee la carpeta y pasa a la página un
+mapa `código → extensión`: así ninguna tarjeta pide un archivo que no está y no hay 404. Todas van
+con `loading="lazy"`, el contenedor reserva el alto con `aspect-ratio` (nada salta al cargar) y con
+`prefers-reduced-data` la imagen no se pide.
+
+**Un destino sin montaje y sin bandera va sin imagen**, y la tarjeta se lee igual: el dato está en
+«Cobertura», no en la foto.
+
 ## Flujo de datos
 
 ```

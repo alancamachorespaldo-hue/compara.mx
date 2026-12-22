@@ -1268,6 +1268,13 @@ de una vertical nueva). Todo el detalle —mapeo de columnas, modelo, flujo, pen
   se reutiliza (cada carga de la imagen es una impresión) y que solo se pide donde GA4 mide;
   `?banners=on` lo fuerza en local. **Tráfico solo orgánico**: no se paga búsqueda (decisión de
   Alan, 21-dic-2026; además los dos programas lo prohíben con su marca).
+- **Cada tarjeta lleva la imagen de su destino**: el montaje (bandera + lugar) que entregue Alan en
+  `assets/data/esim/imagenes.json`; si no, la bandera oficial del país (las 213 en
+  `assets/img/esim/banderas/`, PNG de flagcdn, los 20 destinos top en 640 px, y SVG de Wikimedia
+  para AN e IC, que flagcdn no tiene); y un plan regional lleva las banderas de hasta 5 países que
+  cubre con un «+N», porque no tiene UNA bandera. `generar-esim.mjs` lee la carpeta y pasa el mapa
+  `código → extensión`, así que nunca se pide un archivo que no está. Sin montaje y sin bandera, la
+  tarjeta va sin imagen: el dato está en «Cobertura», no en la foto.
 - El origen del viaje sale de lo elegido o de la región del idioma del navegador, nunca de la IP.
 - El feed de Awin no se commitea. Se baja con `AWIN_FEED_API_KEY` (el secret de HONOR): el script
   busca en la lista de feeds de la cuenta el de Simbye en formato Google (Enhanced) y nunca imprime
