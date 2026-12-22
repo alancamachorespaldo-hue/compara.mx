@@ -87,6 +87,14 @@ jobs:
         if: ${{ inputs.aplicar }}
         run: node scripts/sync-hub-counts.js
 
+      # Un producto que se murio sale del array de su pagina, y la guia que lo anunciaba se queda
+      # apuntando a un id que ya no esta: check-site fallaba y la corrida entera no commiteaba
+      # (22-dic-2026). Esto le pone `retirado: true` a esa ficha, que es lo mecanico; sustituirla
+      # es trabajo editorial. Va DESPUES de sync-pausas y ANTES de check-site.
+      - name: Retirar de las guias los productos que ya no se venden
+        if: ${{ inputs.aplicar }}
+        run: node scripts/sync-guias-retirados.js --aplicar
+
       # El indice del buscador del menu (producto, marca y categoria de todo el
       # sitio). Va DESPUES de sync-pausas: lo que ya no se ve en su pagina
       # tampoco se puede encontrar buscandolo.

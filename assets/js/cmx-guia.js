@@ -101,7 +101,7 @@
      histórico). Sin esos dos, el comportamiento es el de las guías de celulares. */
   F.forEach(function (f, i) {
     var v = v0(f);
-    REG[f.modeloBase] = { id: f.modeloBase, dbId: f.dbId, nombre: f.nombre, corto: f.corto || f.nombre, img: f.img, own: true, pos: i + 1, fam: f,
+    REG[f.modeloBase] = { id: f.modeloBase, dbId: f.dbId, nombre: f.nombre, corto: f.corto || f.nombre, img: f.img, own: true, pos: i + 1, fam: f, retirado: !!f.retirado,
       especs: f.especs || null,
       variante: C.varianteDe ? (C.varianteDe(f.especs || null, f) || '') : '',
       specs: C.specsDe ? function () { return C.specsDe(f, this.especs || {}, v) || []; } : function () {
@@ -118,7 +118,11 @@
      "Comparar" abre UN listado (compare.url) y un juego no existe en el de consolas.
      Una ficha asi se ve y se compra, pero no se le pinta boton de comparar en ningun sitio
      ni entra en el panel de seleccion. */
-  var puedeCmp = function (it) { return !!it && !it.noComparar && !(it.fam && it.fam.noComparar); };
+  /* Una ficha con `retirado: true` es un producto que ya no se vende: lo marca
+     scripts/sync-guias-retirados.js cuando desaparece del listado de su categoría. No se
+     borra de la guía —el análisis escrito sigue valiendo— pero no se compara, no se pinta
+     su precio ni su botón de compra, y no entra en «Precios de hoy». */
+  var puedeCmp = function (it) { return !!it && !it.noComparar && !it.retirado && !(it.fam && it.fam.noComparar); };
   /* El nombre de la tarjeta lleva al analisis de ese producto: #sec-<id>, o #sec-<ancla>
      cuando la guia titula sus secciones de otra manera (en la de proteina el producto 104
      tiene su analisis en #sec-empower-n). Si ese ancla no existe en la pagina no se pinta
@@ -224,6 +228,9 @@
 
   /* ── Piezas ── */
   function mlBtn(it, section) {
+    /* Un producto retirado no lleva botón: la caja de precio ya dice «Ya no se vende» y
+       repetirlo debajo solo hace ruido. */
+    if (it.retirado) return '';
     return '<a class="cl-btn-ml" href="' + esc(link(it)) + '" target="_blank" rel="sponsored nofollow noopener" data-cg-ml="' + esc(it.id) + '" data-ga-section="' + section + '" aria-label="Ver ' + esc(it.nombre) + ' en Mercado Libre">'
       + ML_IC + '<span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>';
   }
@@ -232,7 +239,7 @@
     return '<button type="button" class="cl-cmp" data-cg-sel="' + esc(it.id) + '" data-ga-section="' + section + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + esc(it.nombre) + '"><i></i>' + (on ? 'Comparando' : 'Comparar') + '</button>';
   }
   function favBtn(it, section) {
-    if (!favDe(it)) return '';
+    if (it.retirado || !favDe(it)) return '';
     var on = esFav(it);
     return '<button type="button" class="cl-fav' + (on ? ' is-on' : '') + '" data-cg-fav="' + esc(it.id) + '" data-ga-section="' + section + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Dejar de recibir avisos de precio: ' : 'Avisarme por correo si baja de precio: ') + esc(it.nombre) + '">'
       + svg(on ? IC.check : IC.mail, 15, 2.4) + '<span>' + (on ? 'Te avisamos' : 'Avísame si baja') + '</span></button>';
@@ -240,6 +247,9 @@
   /* Tarjeta del listado de la categoría (cl-card) */
   function card(it, section, withTag) {
     var on = sel.indexOf(it.id) !== -1, pr = price(it), r = C.rango || {};
+    /* De un producto retirado no se anuncia nada de precio: ni la bajada de ayer ni el
+       «antes» tachado. Lo que valía ya no se puede comprar. */
+    var baja = !it.retirado && it.pct;
     var specs = (it.specs ? it.specs() : []).filter(function (s) { return s[2]; }).map(function (s) {
       return '<li>' + svg(IC[s[1]] || IC.tag) + '<span><b>' + esc(s[0]) + ':</b> ' + esc(s[2]) + '</span></li>';
     }).join('') || '<li class="is-none">Especificaciones no disponibles</li>';
@@ -247,13 +257,13 @@
       : (r.min && pr < r.min) ? 'Hoy está en ' + money(pr) + ', por debajo de los ' + money(r.min) + ' de esta guía.' : '');
     return '<article class="cl-card' + (on ? ' is-sel' : '') + '" data-cg-card="' + esc(it.id) + '">'
       + '<div class="cl-card-top">' + cmpBtn(it, section, on) + favBtn(it, section) + '</div>'
-      + (it.pct ? '<span class="cl-drop">&#8722;' + it.pct + '% · Bajó ' + money(it.antes - pr) + '</span>' : '')
+      + (baja ? '<span class="cl-drop">&#8722;' + it.pct + '% · Bajó ' + money(it.antes - pr) + '</span>' : '')
       + '<div class="cl-card-img"><img src="' + esc(it.img) + '" alt="' + esc(it.nombre) + '" loading="lazy" referrerpolicy="no-referrer"></div>'
       + (withTag && it.fam && it.fam.destaca ? '<span class="cg-tag">' + esc(it.fam.destaca) + '</span>' : '')
       + '<h3 class="cl-card-name">' + (it.own && anclaDe(it) ? '<a href="#sec-' + esc(anclaDe(it)) + '" data-cg-prod="' + esc(it.id) + '" data-ga-section="' + section + '">' + esc(it.nombre) + '</a>' : esc(it.nombre)) + '</h3>'
       + '<ul class="cl-specs">' + specs + '</ul>'
       + '<div class="cl-price"><div class="cl-price-store">' + ML_IC + '<span>Mercado<br>Libre</span></div>'
-      + '<div class="cl-price-row">' + (typeof pr === 'number' ? '<strong>' + money(pr) + ' MXN</strong>' : '<strong>Consulta el precio</strong>') + (it.pct ? '<s>' + money(it.antes) + ' MXN</s>' : '') + '</div>'
+      + '<div class="cl-price-row">' + (it.retirado ? '<strong>Ya no se vende</strong>' : typeof pr === 'number' ? '<strong>' + money(pr) + ' MXN</strong>' : '<strong>Consulta el precio</strong>') + (baja ? '<s>' + money(it.antes) + ' MXN</s>' : '') + '</div>'
       + (fuera ? '<span class="cmx-rango">' + fuera + '</span>' : '')
       + mlBtn(it, section) + '</div>' + histBtn(it, section) + '</article>';
   }
@@ -277,10 +287,16 @@
   /* ── Pintado ── */
   function paint() {
     var n = sel.length, own = F.map(function (f) { return REG[f.modeloBase]; });
-    $$('[data-cg-cards]').forEach(function (b) { b.innerHTML = own.map(function (it) { return card(it, 'ficha', true); }).join(''); });
+    /* Las rejillas y el carrusel son para comprar hoy, así que lo retirado no sale ahí;
+       su análisis (data-cg-cardfor) sí lo sigue enseñando, con el aviso de que ya no se vende. */
+    var vivos = own.filter(function (it) { return it && !it.retirado; });
+    $$('[data-cg-cards]').forEach(function (b) { b.innerHTML = vivos.map(function (it) { return card(it, 'ficha', true); }).join(''); });
     $$('[data-cg-cardfor]').forEach(function (b) { var it = REG[b.getAttribute('data-cg-cardfor')]; if (it) b.innerHTML = card(it, 'analisis'); });
-    $$('[data-cg-rail]').forEach(function (b) { b.innerHTML = own.map(miniCard).join(''); });
-    var list = OFFERS.length ? OFFERS : own.filter(function (it) { return link(it) && price(it); });
+    $$('[data-cg-rail]').forEach(function (b) { b.innerHTML = vivos.map(miniCard).join(''); });
+    /* Ni en «Ofertas del día»: la bajada de un producto retirado es de ayer y ya no se puede
+       comprar. OFFERS viene de bajadas.json, que se regenera sin él, pero más vale no fiarse. */
+    var list = (OFFERS.length ? OFFERS : vivos.filter(function (it) { return link(it) && price(it); }))
+      .filter(function (it) { return it && !it.retirado; });
     $$('[data-cg-offers]').forEach(function (b) { b.innerHTML = list.map(offerRow).join(''); });
     $$('[data-cg-offers-title]').forEach(function (t) { t.textContent = VERIFIED ? 'Ofertas del día' : 'Precios de hoy'; });
     /* Fichas del artículo: <div data-cmx-hist="<dbId>"></div> junto al data-cmx-precio */
@@ -297,11 +313,16 @@
 
     /* controles escritos en el HTML (casillas de la tabla, botones de «¿Cuál conviene?») */
     $$('[data-cg-sel]').forEach(function (el) {
-      var on = sel.indexOf(el.getAttribute('data-cg-sel')) !== -1;
+      var idSel = el.getAttribute('data-cg-sel'), on = sel.indexOf(idSel) !== -1;
+      if (REG[idSel] && !puedeCmp(REG[idSel])) { el.disabled = true; el.setAttribute('aria-disabled', 'true'); el.title = 'Este producto ya no se vende'; }
       if (el.type === 'checkbox') el.checked = on;
       else if (el.hasAttribute('data-cg-lbl')) { var sh = el.getAttribute('data-cg-lbl') === 'short'; el.setAttribute('aria-pressed', String(on)); el.textContent = on ? (sh ? '✓ Comparando' : '✓ Seleccionado para comparar') : (sh ? '＋ Comparar' : '＋ Seleccionar para comparar'); }
     });
-    $$('tr[data-cg-card], .cg-pick[data-cg-card]').forEach(function (el) { el.classList.toggle('is-sel', sel.indexOf(el.getAttribute('data-cg-card')) !== -1); });
+    $$('tr[data-cg-card], .cg-pick[data-cg-card]').forEach(function (el) {
+      var idc = el.getAttribute('data-cg-card');
+      el.classList.toggle('is-sel', sel.indexOf(idc) !== -1);
+      el.classList.toggle('is-off', !!(REG[idc] && REG[idc].retirado));
+    });
     $$('[data-cg-go]').forEach(function (b) { b.disabled = n < 2; });
     $$('[data-cg-count]').forEach(function (s) { s.textContent = n; });
     $$('[data-cg-max]').forEach(function (s) { s.textContent = MAX; });

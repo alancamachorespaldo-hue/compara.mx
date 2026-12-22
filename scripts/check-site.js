@@ -304,7 +304,11 @@ for (const { file, html } of guias) {
   if (!fam.ok) { err(file, `no se pudo leer su array ${nomFam}: ${fam.motivo}`); continue; }
   // Una ficha con `noComparar: true` no lleva boton de comparar en ningun sitio (los juegos
   // de las guias de GTA 6), asi que no tiene por que estar en el listado de consolas.
-  const bases = [...new Set(fam.datos.filter((p) => !p.noComparar).map((p) => p.modeloBase).filter((v) => v != null).map(String))];
+  // Una ficha con `retirado: true` es un producto que ya no se vende: sync-guias-retirados.js
+  // la marca cuando desaparece del listado, y cmx-guia.js deja de pintarle botón de comparar.
+  // Exigirle entonces que siga en el listado sería pedirle que no se haya muerto — y eso tumbaba
+  // la corrida de precios entera (22-dic-2026, la Wellthy vegana de la guía de proteína).
+  const bases = [...new Set(fam.datos.filter((p) => !p.noComparar && !p.retirado).map((p) => p.modeloBase).filter((v) => v != null).map(String))];
   if (!bases.length) continue;
   const url = (html.match(/compare: *{[^}]*url: *'([^']+)'/) || [])[1];
   if (!url) { err(file, 'tiene productos en window.CMX_GUIA pero no declara contra qué listado compara (compare.url)'); continue; }

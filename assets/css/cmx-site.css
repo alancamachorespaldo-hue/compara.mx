@@ -537,3 +537,10 @@ li.cmx-verif::before { content: none; }
   .cmx-av-img { width: 62px; height: 62px; flex-basis: 62px; }
   .cmx-av-nombre { font-size: 14.5px; }
 }
+
+/* Guías: un producto que ya no se vende (`retirado: true` en su ficha, lo marca
+   scripts/sync-guias-retirados.js). No se borra de la guía: el análisis escrito sigue
+   valiendo. Pero no se compara, no se compra y no se anuncia su precio viejo. */
+.cg-sec tr.is-off, .cg-sec .cg-pick.is-off { opacity: .55; }
+.cg-sec tr.is-off td:first-child, .cg-sec .cg-pick.is-off h3 { text-decoration: line-through; }
+.cg-sec [data-cg-sel]:disabled, .cg-quick [data-cg-sel]:disabled { opacity: .45; cursor: not-allowed; }

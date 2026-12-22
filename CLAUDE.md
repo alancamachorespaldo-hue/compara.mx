@@ -434,6 +434,23 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   revisarlo a mano (oct-2026 la BD tiene un Pixel 9a a $20,794 por un `mlId` mal asignado; el tope
   existe para que un dato así no acabe en una guía). Corre en `precios-por-link.yml`.
   Guías ya anotadas: `mejores-celulares-menos-5000`. Para sumar otra hay que anotarla primero.
+- `sync-guias-retirados.js [--aplicar] [--guia=<trozo de la ruta>]` — **un producto que se muere no
+  puede tumbar la corrida de precios**. Cuando `precios-por-link.mjs` borra un producto, este sale
+  del array de su página; si alguna guía lo anunciaba, su ficha se queda apuntando a un `modeloBase`
+  que ya no es un id del listado y `check-site.js` falla con «el botón "Comparar" no abriría nada».
+  Como el check corre al final del workflow, el 22-dic-2026 eso dejó la corrida entera en rojo y SIN
+  commitear —se perdieron los precios del día por la Wellthy vegana de la guía de proteína—. Este
+  script compara cada ficha contra el listado de `compare.url` y le pone o le quita `retirado: true`.
+  **No borra ni una línea de la guía, a propósito**: el análisis escrito de un producto sigue valiendo
+  cuando ese producto se acaba (precedente de las guías de GTA 6: se quitó el producto, se quedó el
+  análisis) y elegir con qué se sustituye es trabajo editorial, no de una corrida de las 6 de la
+  mañana. Una ficha `retirado` la sigue enseñando su sección con el aviso «Ya no se vende en Mercado
+  Libre»; lo que pierde (en `cmx-guia.js`) es el botón de comparar, el de compra, el aviso de precio,
+  su sitio en «Precios de hoy» y su precio anunciado, y su fila de la tabla sale tachada. `check-site.js`
+  no le exige a una ficha retirada que siga en el listado: sería pedirle que no se haya muerto. Se
+  deshace solo si el producto vuelve. Candado: el array se parsea y se comprueba ficha por ficha antes
+  de escribir; si no queda como se pidió, no se escribe nada. Corre en `precios-por-link.yml`,
+  `publicar-nuevos.yml` y `aplicar-productos.yml`, después de `sync-pausas.js` y antes de `check-site.js`.
 - Los links `meli.la` no contienen el producto: abren el perfil de afiliado. Lo que sí trae esa
   página es la tarjeta destacada con el producto y su precio, y de ahí lo saca `resolverAfiliado()`.
   El `mlId` se pega a mano en el gestor (botón 🔗) o sale del propio enlace.
