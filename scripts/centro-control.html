@@ -527,6 +527,7 @@ button.kpi.an-k[aria-pressed="true"]{border-color:var(--ac);box-shadow:inset 0 0
               <option value="nuevos-afil-enlace">Nuevos · con enlace de afiliado (revisados en ML)</option>
               <option value="nuevos-afil-problema">Nuevos · con problemas de afiliación</option>
               <option value="nuevos-sin-validar">Nuevos · pendientes de validación</option>
+              <option value="nuevos-link-repetido">Nuevos · con el enlace de otra ficha</option>
             </select>
             <select class="inp" id="ptienda">
               <option value="">Cualquier tienda</option>
@@ -1773,6 +1774,7 @@ function banLista(){
       if(est==='nuevos-sin-enlace'&&v.linkML)return;
       if(est==='nuevos-con-enlace'&&!v.linkML)return;
       if(est==='nuevos-sin-validar'&&!banFaltan(x).length)return;
+      if(est==='nuevos-link-repetido'&&!(banVista(x).linkML&&banLinkRepetido(x).length))return;
       if(est==='nuevos-se-venden'&&!x.seVende)return;
       if(est==='nuevos-por-comprobar'&&(v.revisado||x.seVende))return;
       if(est==='nuevos-comprobados'&&!(v.revisado||x.seVende))return;
@@ -1796,7 +1798,7 @@ function banLista(){
    explicar. */
 function banCuentas(cat){
   var hay={todos:0,venden:0,enlace:0,conEnlace:0,validar:0,porComprobar:0,comprobados:0,
-           afilEnlace:0,afilProblema:0,atencion:0,quitados:0,
+           afilEnlace:0,afilProblema:0,atencion:0,quitados:0,linkRepetido:0,
            // Con una categoría elegida, «cargada» es si ya se bajó SU archivo; con «Todas», si
            // hay alguna bajada. Lo que no está bajado no se cuenta aquí: se estima del índice.
            cargada: cat ? (!!BAN[cat]||!!BANVACIA[cat]) : Object.keys(BAN).length>0};
@@ -1808,7 +1810,7 @@ function banCuentas(cat){
       hay.todos++;
       if(x.seVende)hay.venden++;
       if(v.revisado||x.seVende)hay.comprobados++; else hay.porComprobar++;
-      if(!v.linkML)hay.enlace++; else hay.conEnlace++;
+      if(!v.linkML)hay.enlace++; else {hay.conEnlace++; if(banLinkRepetido(x).length)hay.linkRepetido++;}
       var falta=banFaltan(x).length;
       if(falta)hay.validar++;
       if(!v.linkML||falta)hay.atencion++;
@@ -1829,6 +1831,34 @@ function banBuscar(cat,id){
 function banFaltan(p){
   var ob=(BAN&&BAN[p.cat]&&BAN[p.cat].obligatorias)||[], v=banVista(p).especs;
   return ob.filter(function(k){return v[k]===undefined||v[k]===null||String(v[k]).trim()===''});
+}
+/* UN ENLACE NO PUEDE SER DE DOS PRODUCTOS (21-dic-2026, Alan).
+   Al pegar enlaces en bloque es fácil que una línea quede con el enlace de la de arriba: un
+   renglón de más al copiar de Excel, un ID que se repite, un pegado a medias. El resultado no se
+   notaba aquí, se notaba al publicar: `aplicar-nuevos.mjs` abre cada enlace y comprueba que lleve
+   a ESE catálogo, así que rechaza el que no coincide y el producto se queda en la bandeja sin que
+   nada diga por qué. Pasó en Android: `meli.la/1GMSHG2` estaba a la vez en el Huawei Nova 10 Pro
+   y en el Google Pixel 10, y `meli.la/1mC4Zqk` en el Galaxy Z Fold7 y en el Oppo Reno 14.
+   El candado del workflow sigue siendo el bueno —es el único que de verdad ABRE el enlace— pero
+   esto se puede ver antes, aquí, y arreglarse repegando el enlace en vez de perder la corrida.
+   El índice se arma una vez por repintado: mirar BEDI entero por cada fila sería cuadrático. */
+var BLINKS=null;
+function banIndiceLinks(){
+  BLINKS={};
+  Object.keys(BEDI).forEach(function(k){
+    var e=BEDI[k];
+    if(!e||!e.linkML||e.accion==='eliminar')return;
+    var l=String(e.linkML).trim(); if(!l)return;
+    (BLINKS[l]=BLINKS[l]||[]).push({cat:e.cat,id:e.id,nombre:e.nombre||''});
+  });
+  return BLINKS;
+}
+/** Las OTRAS fichas que usan el mismo enlace que ésta. [] si el enlace es suyo y de nadie más. */
+function banLinkRepetido(p){
+  var l=String(banVista(p).linkML||'').trim();
+  if(!l)return [];
+  var ix=BLINKS||banIndiceLinks();
+  return (ix[l]||[]).filter(function(o){return !(o.cat===p.cat&&o.id===p.id)});
 }
 /* Dónde buscar una característica obligatoria que la API no mapeó. NO la rellena sola: deducir
    un dato del texto del vendedor es justo lo que este sitio no hace. Lo que hace es enseñar las
@@ -1885,6 +1915,12 @@ function banValida(p){
   r.push([!falta.length,'Características obligatorias'+(falta.length?': falta '+falta.join(', '):'')]);
   r.push([!p.posibleDuplicadoDe,'Sin duplicado en la base'+(p.posibleDuplicadoDe?' (se parece a «'+p.posibleDuplicadoDe.nombre+'»)':'')]);
   r.push([/^https?:\/\//.test(v.linkML),'Enlace de afiliado de Mercado Libre']);
+  /* Y que ese enlace sea SUYO y de nadie más: pegando en bloque es fácil que una línea se quede
+     con el enlace de la de arriba, y entonces una de las dos fichas lleva al producto
+     equivocado. El workflow lo rechaza al abrirlo, pero sin decir aquí por qué (21-dic-2026). */
+  var rep=v.linkML?banLinkRepetido(p):[];
+  if(v.linkML)r.push([!rep.length,'El enlace no está en otra ficha'+
+    (rep.length?': el mismo está en '+rep.map(function(o){return o.id+' ('+String(o.nombre||'').slice(0,34)+')'}).join(' y ')+'. Repega el bueno en las dos.':'')]);
   /* Categorías de familias (celulares): el catálogo no es una tarjeta, es una variante de
      almacenamiento de un modelo que tiene que existir ya en la página. Si su modelo no tiene
      familia escrita, publicarlo es imposible —`aplicar-nuevos.mjs` lo rechaza— así que se
@@ -1909,6 +1945,10 @@ function banVende(p){
 }
 function banChip(p){
   var v=banVista(p);
+  /* Antes que nada, incluso antes de «Listo para publicar»: una ficha con el enlace de otra
+     está lista para que el workflow la rechace, no para publicarse (21-dic-2026). */
+  if(v.linkML&&banLinkRepetido(p).length)
+    return '<span class="chip bad" title="El mismo enlace está en otra ficha: uno de los dos lleva al producto equivocado. Repega el bueno.">⚠ Enlace repetido</span>';
   if(v.accion==='publicar')return '<span class="chip ok">● Listo para publicar</span>';
   if(v.revisado==='ok'&&!v.linkML)return '<span class="chip ok">✓ Comprobado · falta enlace</span>';
   if(p.estado==='revisar')return '<span class="chip warn">○ Revisar · posible duplicado</span>';
@@ -1982,6 +2022,7 @@ function banResumen(){
 }
 function pintarBandeja(){
   pedirImgs();
+  BLINKS=null;
   var catSel=el('pcat').value;
   if(!catSel){banResumen();return}
   pedirBandeja(catSel);
@@ -2091,6 +2132,9 @@ function banBarra(){
       /* El filtro existía en el desplegable y en ningún chip, así que la cola que de verdad
          frena la publicación era la única invisible (30-nov-2026, Alan). */
       (hay.validar?tab('nuevos-sin-validar','⚠ Falta característica',hay.validar,'warn'):'')+
+      /* El enlace repetido va en ROJO y con su propio chip: es el único fallo que no se ve en la
+         ficha ni lo dice la API, y el que hizo que los Android no subieran (21-dic-2026). */
+      (hay.linkRepetido?tab('nuevos-link-repetido','⚠ Enlace repetido',hay.linkRepetido,'bad'):'')+
       (hay.afilEnlace?tab('nuevos-afil-enlace','✓ Afiliado',hay.afilEnlace,'ok'):'')+
       (hay.afilProblema?tab('nuevos-afil-problema','⚠ Problemas afiliación',hay.afilProblema,'warn'):'')+
     '</div>'+
@@ -2364,6 +2408,9 @@ function banAltaLote(forzar){
 /** Por qué un producto marcado NO puede entrar a la cola. `null` si puede. */
 function banAltaMotivo(p){
   if(!banVista(p).linkML)return {carac:false,texto:'sin enlace de afiliado'};
+  var rep=banLinkRepetido(p);
+  if(rep.length)return {carac:false,link:true,
+    texto:'su enlace está también en '+rep.map(function(o){return o.id}).join(', ')+': uno de los dos está mal'};
   if(!/^MLM\d{6,12}$/.test(p.id))return {carac:false,texto:'ID de catálogo inválido'};
   if(BAN&&BAN[p.cat]&&BAN[p.cat].familias&&!p.familia)
     return {carac:false,texto:'su modelo todavía no tiene familia en la página'};
@@ -2408,24 +2455,39 @@ function banPegarPanel(){
   if(marcados.length){
     marcados.forEach(function(k){var kk=k.split('|'), q=banBuscar(kk[0],kk[1]); if(q)ambito.push(q)});
   }else ambito=banLista();
-  var con=0;
+  var con=0, repes=0;
   var texto=ambito.map(function(q){
     var l=banVista(q).linkML||'';
     if(l)con++;
-    return q.id+'  '+l+'  # '+String(q.nombre||'').slice(0,60);
+    /* Un enlace que está también en otra ficha se señala EN LA LÍNEA, después del #, que es la
+       parte que el guardado ignora. Así el cuadro es la lista de trabajo también para esto:
+       ves cuál repegar sin salir de aquí (21-dic-2026, Alan). */
+    var rep=l?banLinkRepetido(q):[];
+    if(rep.length)repes++;
+    return q.id+'  '+l+'  # '+(rep.length?'⚠ REPETIDO con '+rep.map(function(o){return o.id}).join(', ')+' — ':'')+
+      String(q.nombre||'').slice(0,60);
   }).join('\n');
   var deDonde=marcados.length?'<b>'+ambito.length+' marcados</b>'
                              :'<b>los '+ambito.length+' que se ven con el filtro de arriba</b>';
   el('pDetail').innerHTML='<div class="hd"><h3>Pegar enlaces en bloque</h3>'+
-      '<span class="chip '+(con===ambito.length?'ok':(con?'warn':'bad'))+'">'+con+' de '+ambito.length+' ya tienen enlace</span></div>'+
+      '<span class="chip '+(con===ambito.length?'ok':(con?'warn':'bad'))+'">'+con+' de '+ambito.length+' ya tienen enlace</span>'+
+      (repes?'<span class="chip bad">⚠ '+repes+' con el enlace de otra ficha</span>':'')+'</div>'+
     '<div class="bd stack">'+
-    (ambito.length&&con===ambito.length
+    (repes
+      ? '<div class="why" style="border-color:var(--bad,#b4232a)"><b>'+repes+' con el enlace de otra ficha</b>'+
+        'Van marcados abajo con <code>⚠ REPETIDO</code>. Un enlace solo puede ser de un producto: '+
+        'si está en dos, uno de los dos lleva al equivocado y la publicación lo rechaza al abrirlo. '+
+        'Pega el bueno encima, o escribe un <code>-</code> en su lugar para quitarlo y volver a «falta enlace». '+
+        'Dejar la línea sin nada NO lo borra: eso es «todavía no lo tengo».</div>'
+      : '')+
+    (ambito.length&&con===ambito.length&&!repes
       ? '<div class="why" style="border-color:var(--ok)"><b>Aquí ya no hay nada que pegar</b>'+
         'Los '+ambito.length+' tienen su enlace guardado. Este panel ya no te hace falta: cierra, '+
         'márcalos y dale a <b>Dar de alta</b>, luego <b>Copiar para publicar</b> y <b>Publicar en GitHub</b>.</div>'
       : '')+
     '<div class="why"><b>Una línea por producto</b>Abajo están '+deDonde+', con el enlace que ya tengan guardado. '+
-      'Pega el que falte después del ID; lo que va tras <code>#</code> es el nombre, para ubicarte, y se ignora.<br>'+
+      'Pega el que falte después del ID, o pega uno nuevo encima del que haya para corregirlo; '+
+      'un <code>-</code> en lugar del enlace lo quita. Lo que va tras <code>#</code> es el nombre, para ubicarte, y se ignora.<br>'+
       'También puedes borrar todo y pegar de Excel: el ID y su enlace en cualquier orden y separados por lo que sea.</div>'+
     '<textarea id="pegar_txt" rows="14" spellcheck="false" placeholder="MLM18486368  https://meli.la/abc123">'+esc(texto)+'</textarea>'+
     '<div class="row"><button class="btn pri" id="pegar_ok" type="button">Guardar enlaces</button>'+
@@ -2668,6 +2730,11 @@ function banCambios(){
     if(!e||!banVigente(e))return;               // sin captura, o ya salió de la bandeja
     if(e.accion!=='publicar')return;            // eliminar ya no va aquí: tiene su propio proceso
     if(!e.linkML)return;                        // dada de alta pero sin enlace: no se puede publicar
+    /* Enlace que está también en otra ficha: uno de los dos lleva al producto equivocado y el
+       workflow lo va a rechazar al abrirlo. No viaja, y el aviso de «Dar de alta» lo nombra.
+       Aquí se vuelve a comprobar porque una ficha puede llevar días en la cola: el repetido pudo
+       aparecer DESPUÉS de darla de alta (21-dic-2026). */
+    if(banLinkRepetido({cat:cat,id:id}).length)return;
     // Sin el nombre: lo saca el script de la propia bandeja, y aquí el JSON se pega a mano en
     // un campo de GitHub, donde cada carácter de más es un problema.
     var item={id:id,linkML:e.linkML};
@@ -2974,7 +3041,7 @@ el('pDetail').addEventListener('click',function(e){
   if(bPegar){
     if(e.target.id==='pegar_no'){ bPegar=false; el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>'; return }
     if(e.target.id==='pegar_ok'){
-      var lineas=el('pegar_txt').value.split(/[\r\n]+/), ok=0, igual=0, pend=0, raros=0, faltan=[];
+      var lineas=el('pegar_txt').value.split(/[\r\n]+/), ok=0, igual=0, pend=0, raros=0, quitados=0, faltan=[];
       lineas.forEach(function(l){
         // Lo que va tras # es el nombre que escribió este panel para ubicarse: fuera antes de leer.
         var limpia=l.split('#')[0];
@@ -2982,10 +3049,21 @@ el('pDetail').addEventListener('click',function(e){
         var mid=(limpia.match(/MLM\d{6,12}/)||[])[0];
         var url=(limpia.match(/https?:\/\/\S+/)||[])[0];
         if(!mid){raros++;return}
-        if(!url){pend++;return}   // línea a medias: un producto al que todavía le falta enlace
+        /* QUITAR UN ENLACE MAL PEGADO (21-dic-2026, Alan). Dejar la línea sin enlace NO lo borra
+           —sería borrar por omisión, y quien pega media lista de Excel perdería el resto—, así
+           que para quitarlo se escribe un guión donde iría. Hace falta porque un enlace que
+           quedó en la ficha equivocada hay que poder sacarlo, no solo pisarlo: mientras esté,
+           las dos fichas salen como «enlace repetido» y ninguna de las dos se publica. */
+        var quita=!url&&/(^|\s)[-x]($|\s)/i.test(limpia.replace(mid,' '));
+        if(!url&&!quita){pend++;return}   // línea a medias: un producto al que todavía le falta enlace
         var q=null;
         Object.keys(BAN).forEach(function(c){ if(!q)q=banBuscar(c,mid) });
         if(!q){faltan.push(mid);return}
+        if(quita){
+          if(!banVista(q).linkML){igual++;return}       // ya estaba sin enlace
+          if(banEnlace(q,'')){quitados++}
+          return;
+        }
         var link=url.replace(/[),.;]+$/,'');
         if(banVista(q).linkML===link){igual++;return}   // ya estaba guardado: no se reescribe
         if(banEnlace(q,link))ok++;
@@ -2993,11 +3071,12 @@ el('pDetail').addEventListener('click',function(e){
       // Que todo salga «igual» no es un fallo: es que esos enlaces ya estaban guardados y no
       // hay nada que pegar. Dicho como «sin cambios» parecía que el botón no había hecho nada
       // (26-nov-2026, Alan), así que ese caso lo dice con todas sus letras y apunta al paso que sigue.
-      var nada=!ok&&igual&&!pend&&!faltan.length&&!raros;   // todo ya estaba: el paso está hecho
+      var nada=!ok&&!quitados&&igual&&!pend&&!faltan.length&&!raros;   // todo ya estaba: el paso está hecho
       var partes=[];
       if(ok)partes.push(ok+(ok===1?' enlace nuevo guardado':' enlaces nuevos guardados'));
-      else if(nada)partes.push('Nada que pegar: los '+igual+' ya tenían su enlace · sigue con «Dar de alta»');
-      else partes.push('Sin cambios');
+      if(quitados)partes.push(quitados+(quitados===1?' enlace quitado':' enlaces quitados'));
+      if(!ok&&!quitados&&nada)partes.push('Nada que pegar: los '+igual+' ya tenían su enlace · sigue con «Dar de alta»');
+      else if(!ok&&!quitados)partes.push('Sin cambios');
       if(igual&&!nada)partes.push(igual+(igual===1?' ya lo tenía':' ya lo tenían'));
       if(pend)partes.push(pend+(pend===1?' sigue':' siguen')+' sin enlace');
       if(faltan.length)partes.push(faltan.length+(faltan.length===1?' id no está':' ids no están')+' en la bandeja');
@@ -5172,6 +5251,7 @@ function iniciarPlan(){
     // cola de publicación. Vive aquí, nunca en el repo, hasta que se aplique con el script.
     db.collection('bandeja').onSnapshot(function(s2){
       BEDI={}; s2.docs.forEach(function(d2){var o=pCopia(d2.data());BEDI[d2.id]=o});
+      BLINKS=null;   // el índice de enlaces se vuelve a armar: BEDI es otro
       /* El índice de ids pendientes, en cuanto hay base con la que compararlo. Es lo que deja
          borrar las capturas ya aplicadas de TODAS las categorías, no solo de la abierta; si ya
          está cargado, se limpia aquí mismo. Sin esto la colección crece sin tope y el Centro se

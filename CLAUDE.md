@@ -651,6 +651,24 @@ obligatorias: sin enlace, sin ID, sin familia o sin precio no se publica nunca.
 
 **Un producto no publicado no se va de la bandeja.** `aplicar-nuevos.mjs` pone `estado:'publicado'` solo en el que publicó, y `generar-centro.js` manda al Centro únicamente los pendientes (los publicados pasan a contarse en el chip «✓ N ya en publicados»). Así que lo que se quedó fuera por una característica sigue ahí, en «Nuevos sin publicar», hasta que se complete o se elimine a mano.
 
+**UN ENLACE SOLO PUEDE SER DE UN PRODUCTO (21-dic-2026).** Al pegar enlaces en bloque es fácil
+que dos fichas acaben con el MISMO `meli.la`: una línea mal alineada al pegar de Excel y ya está.
+Entonces una de las dos lleva al producto equivocado, `aplicar-nuevos.mjs` lo descubre al abrir el
+enlace (`resolverAfiliado()` comprueba que abra ESE ID de catálogo) y la rechaza — pero eso se ve
+media hora después, en el resumen del workflow, y no dice cuál de las dos es la buena. Por eso el
+Centro lo detecta antes: `banIndiceLinks()` indexa por `linkML` todo lo capturado y
+`banLinkRepetido()` dice con qué otra ficha choca. Se ve en cuatro sitios —el chip rojo
+**«⚠ Enlace repetido»** en la fila, el filtro **«Nuevos · con el enlace de otra ficha»** y su chip
+en la barra, una validación en la pestaña «Enlace y publicación», y la anotación `⚠ REPETIDO con
+MLM…` dentro de «Pegar enlaces en bloque»— y **bloquea «Dar de alta»**, así que una ficha repetida
+no entra en la cola ni viaja en «Copiar para publicar». Se arregla en el mismo cuadro de pegado:
+pegar el bueno encima, o escribir un **`-`** en lugar del enlace para quitarlo (dejar la línea en
+blanco NO lo borra: eso es «todavía no lo tengo», y borrar por omisión le costaría los enlaces a
+quien pega media lista). Encontrado así: de 12,383 fichas capturadas, 635 con enlace, exactamente
+**2 enlaces repetidos y 4 fichas**, las cuatro en celulares_android — `meli.la/1GMSHG2` en
+`MLM22322431` (Huawei Nova 10 Pro) y `MLM62631456` (Pixel 10), y `meli.la/1mC4Zqk` en
+`MLM52050903` (Z Fold7) y `MLM58366169` (Oppo Reno 14).
+
 **Eliminar es en dos pasos, sin `confirm()`**: el artifact corre en un iframe de caja de arena,
 donde `confirm()` no abre nada y devuelve `false` — por eso el botón Eliminar no hacía nada
 (26-nov-2026). Ahora el primer clic lo pone en «¿Seguro?» y el segundo lo quita de la bandeja.
