@@ -12,7 +12,7 @@ import vm from 'vm';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
-const HUBS = ['electrodomesticos/index.html', 'suplementos/index.html', 'tecnologia/index.html', 'entretenimiento/index.html', 'celulares/index.html', 'videojuegos/index.html'];
+const HUBS = ['electrodomesticos/index.html', 'suplementos/index.html', 'tecnologia/index.html', 'entretenimiento/index.html', 'celulares/index.html', 'videojuegos/index.html', 'mascotas/index.html', 'mascotas/perros/index.html'];
 const ARRAYS = ['productos', 'micros', 'PRODUCTOS', 'familias'];
 
 function contar(ruta) {
@@ -39,6 +39,12 @@ function contar(ruta) {
       return (!z.ml && p.linkML) || (!z.amz && p.linkAmz);
     }).length;
   }
+  /* Un HUB ANIDADO no tiene arreglo propio: /mascotas/ enseña una tarjeta de /mascotas/perros/,
+     que a su vez es un hub de tres listados. Su cuenta es la suma de las de sus hijos, leida de
+     sus propios `data-cmx-count`, y asi no queda ningun numero escrito a mano. Es recursivo, de
+     modo que sirve para cualquier nivel que se agregue despues. */
+  const hijos = [...html.matchAll(/<span data-cmx-count="([^"]+)">/g)].map((m) => m[1]);
+  if (hijos.length) return hijos.reduce((t, r) => t + contar(r), 0);
   throw new Error('no se encontró el arreglo de productos');
 }
 

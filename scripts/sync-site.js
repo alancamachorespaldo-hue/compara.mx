@@ -86,7 +86,14 @@ const RELATED_CATS = {
   televisiones: ['/entretenimiento/streaming/', '/tecnologia/bocinas/', '/videojuegos/consolas/'],
   salas: ['/entretenimiento/televisiones/', '/tecnologia/bocinas/', '/electrodomesticos/'],
   hogar: ['/hogar/salas/', '/electrodomesticos/', '/entretenimiento/televisiones/'],
-  croquetas: ['/suplementos/', '/electrodomesticos/', '/hogar/'],
+  // Las tres páginas de /mascotas/perros/ se enlazan entre sí: quien compara croquetas es
+  // justo quien puede querer un suplemento o una transportadora.
+  croquetas: ['/mascotas/perros/suplementos/', '/mascotas/perros/transportadoras/', '/suplementos/'],
+  suplementosPerro: ['/mascotas/perros/croquetas/', '/mascotas/perros/transportadoras/', '/suplementos/'],
+  transportadoras: ['/mascotas/perros/croquetas/', '/mascotas/perros/suplementos/', '/hogar/'],
+  // Los dos hubs llevan a los tres listados: son la puerta de entrada al apartado.
+  perros: ['/mascotas/perros/croquetas/', '/mascotas/perros/suplementos/', '/mascotas/perros/transportadoras/'],
+  mascotas: ['/mascotas/perros/croquetas/', '/mascotas/perros/suplementos/', '/mascotas/perros/transportadoras/'],
 };
 
 function topicOf(p) {
@@ -126,6 +133,11 @@ function topicOf(p) {
   if (p.startsWith('/hogar/salas/')) return 'salas';
   if (p.startsWith('/hogar/')) return 'hogar';
   if (p.startsWith('/mascotas/perros/croquetas/')) return 'croquetas';
+  if (p.startsWith('/mascotas/perros/suplementos/')) return 'suplementosPerro';
+  if (p.startsWith('/mascotas/perros/transportadoras/')) return 'transportadoras';
+  // Despues de los tres listados: un `startsWith` de /mascotas/perros/ se los tragaria.
+  if (p.startsWith('/mascotas/perros/')) return 'perros';
+  if (p.startsWith('/mascotas/')) return 'mascotas';
   return null;
 }
 const isGuide = (p) => (p.startsWith('/guias/') && p !== '/guias/' && topicOf(p)) || ARTICLES.has(p);
@@ -182,9 +194,9 @@ const SHARE_BTN = '<button class="btn-share" onclick="shareCurrentPage()" title=
 /* Encabezado del rediseño (Categorías ▾ · Comparativas · Guías de compra · Ofertas · buscar · menú).
    Solo lo llevan las páginas listadas aquí; conforme se apruebe cada página se agrega su ruta.
    Sus estilos viven en /assets/css/cmx-home.css mientras solo lo use el inicio. */
-const HUBS_V2 = ['/hogar/', '/electrodomesticos/', '/suplementos/', '/tecnologia/', '/entretenimiento/', '/celulares/', '/bicis/', '/videojuegos/'];
+const HUBS_V2 = ['/hogar/', '/electrodomesticos/', '/suplementos/', '/tecnologia/', '/entretenimiento/', '/celulares/', '/bicis/', '/videojuegos/', '/mascotas/', '/mascotas/perros/'];
 /* Listados que ya usan la plantilla cmx-list */
-const LISTS_V2 = ['/hogar/salas/', '/tecnologia/lentes-inteligentes/', '/tecnologia/smartwatches/', '/tecnologia/bocinas/', '/tecnologia/tablets/', '/celulares/android/', '/celulares/iphone/', '/suplementos/proteina/', '/laptops/', '/electrodomesticos/cafeteras/', '/suplementos/omega3/', '/suplementos/complejo-b/', '/suplementos/creatina/', '/videojuegos/consolas/', '/bicicletas/bici-ruta/', '/bicicletas/bici-electricas/', '/bicicletas/bici-montana/', '/electrodomesticos/freidoras/', '/electrodomesticos/microondas/', '/electrodomesticos/ollas/', '/electrodomesticos/refrigeradores/', '/electrodomesticos/lavadoras/', '/electrodomesticos/estufas/', '/entretenimiento/televisiones/', '/tecnologia/audifonos/', '/entretenimiento/streaming/', '/videojuegos/controles/', '/videojuegos/juegos/', '/mascotas/perros/croquetas/'];
+const LISTS_V2 = ['/hogar/salas/', '/tecnologia/lentes-inteligentes/', '/tecnologia/smartwatches/', '/tecnologia/bocinas/', '/tecnologia/tablets/', '/celulares/android/', '/celulares/iphone/', '/suplementos/proteina/', '/laptops/', '/electrodomesticos/cafeteras/', '/suplementos/omega3/', '/suplementos/complejo-b/', '/suplementos/creatina/', '/videojuegos/consolas/', '/bicicletas/bici-ruta/', '/bicicletas/bici-electricas/', '/bicicletas/bici-montana/', '/electrodomesticos/freidoras/', '/electrodomesticos/microondas/', '/electrodomesticos/ollas/', '/electrodomesticos/refrigeradores/', '/electrodomesticos/lavadoras/', '/electrodomesticos/estufas/', '/entretenimiento/televisiones/', '/tecnologia/audifonos/', '/entretenimiento/streaming/', '/videojuegos/controles/', '/videojuegos/juegos/', '/mascotas/perros/croquetas/', '/mascotas/perros/suplementos/', '/mascotas/perros/transportadoras/'];
 /* Guías con el sistema nuevo (skill guia-ml-noviembre-2026): mismo encabezado que los listados */
 const GUIAS_V2 = ['/guias/celulares/precios-iphone-mexico/', '/guias/celulares/iphone-menos-20000-mexico/', '/guias/celulares/mejores-celulares-menos-5000/', '/guias/celulares/celulares-menos-3000-mexico/', '/guias/celulares/mejores-celulares-calidad-precio/', '/guias/cafeteras/espresso-menos-2000/', '/suplementos/creatina/creatina-mexico-cual-comprar/', '/guias/videojuegos/que-consola-comprar-gta-6/', '/guias/videojuegos/consolas-reyes-presupuesto/', '/guias/tecnologia/regalos-tecnologia-reyes-presupuesto/', '/guias/videojuegos/gta-6-guia-completa/', '/guias/laptops/macbook-reacondicionadas/', '/guias/laptops/mejores-laptops-menos-10000/', '/guias/suplementos/proteina-menos-700/', '/guias-compra/freidoras/oster-freidoras-vale-la-pena/', '/guias-compra/smartwatches/mejores-smartwatches-xiaomi-en-mexico/', '/guias/televisiones/smart-tv-menos-5000/', '/guias/televisiones/smart-tv-menos-3000/'];
 /* Página de ofertas (/ofertas/): encabezado y pie del rediseño, y pie solo-Mercado Libre. */
