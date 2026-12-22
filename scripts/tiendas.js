@@ -94,7 +94,10 @@ export const TIENDAS = {
   // assets/data/esim/tipos-cambio.json (scripts/esim-tipos-cambio.mjs).
   simbye: {
     nombre: 'Simbye',
-    logo: null,                    // sin logo oficial en el repo: la tarjeta pinta el nombre (ver README-esim.md)
+    logo: '/assets/img/tiendas/simbye.png',   // logo oficial del perfil de Awin (107814.png), sin modificar
+    // Logotipo con el nombre: el banner del media kit de Awin (cshow 4964196) recortado y escalado,
+    // que los términos de Simbye permiten (punto 8). Es el que se usa donde cabe la marca grande.
+    logotipo: '/assets/img/tiendas/simbye-logotipo.png',
     color: '#0f172a',
     boton: 'Ver en Simbye',
     botonCorto: 'Simbye',
@@ -107,27 +110,31 @@ export const TIENDAS = {
     // El feed ya trae el enlace rastreado (columna aw_deep_link). Se usa TAL CUAL: no se
     // reconstruye ni se le agregan parámetros. Abre la página del DESTINO, no del plan exacto.
     tracking: { modo: 'feed', columna: 'aw_deep_link' },
+    // Banner del media kit, tal como lo da Awin (cread.php = clic, cshow.php = imagen e impresión).
+    // Términos de Simbye (5-dic-2026): sin precios ni «gratis» en anuncios o banners, logos sin
+    // modificar (los banners sí se pueden recortar o escalar).
+    banner: { s: '4964196', q: '621232' },
     condiciones: 'Comisión 15%, cookie 30 días; prohíbe paid search; solo cupones emitidos por Simbye.',
   },
   wanderly: {
     nombre: 'Wanderly',
-    logo: null,
+    logo: '/assets/img/tiendas/wanderly.png', // logo oficial del perfil de Awin (132005.png), sin modificar
     color: '#0f172a',
     boton: 'Ver en Wanderly',
     botonCorto: 'Wanderly',
     afiliacion: 'awin',
     vertical: 'esim',
-    // PENDIENTE: el awinmid de Wanderly NO está en el repositorio ni en catalog.csv. Se copia del
-    // panel de Awin (Anunciantes → Wanderly → «Advertiser ID») o del enlace que da su generador
-    // de enlaces. Mientras sea null, importar-esim.mjs NO publica ningún plan de Wanderly: sus
-    // campos `url`/`buy_url` son enlaces directos, no de afiliado, y no se usan como sustituto.
-    advertiserId: null,
+    // awinmid 132005: el `v=` del código de banner que da Awin para Wanderly (21-dic-2026), con
+    // r=3148038, nuestro publisher. Sus campos `url`/`buy_url` siguen sin ser de afiliado:
+    // importar-esim.mjs arma el enlace de Awin con awinDeepLink() y `buy_url` como destino.
+    advertiserId: '132005',
     publisherId: '3148038',
     fuente: 'catalogo-publico',
     moneda: 'USD',                 // catalog.csv trae currency=USD en las 6,870 filas
     // Deep link estándar de Awin (el mismo formato que trae el feed de Simbye):
     //   https://www.awin1.com/cread.php?awinmid=<advertiserId>&awinaffid=<publisherId>&ued=<buy_url>
     tracking: { modo: 'deeplink', columnaDestino: 'buy_url' },
+    banner: { s: '5003738', q: '624187' },   // código de banner de Awin (21-dic-2026)
     condiciones: 'Comisión 10%, cookie 30 días; acepta tráfico de México (confirmado por el anunciante).',
   },
 };
@@ -159,6 +166,14 @@ export function awinDeepLink(id, destino) {
 }
 
 /** ¿Este enlace es un enlace rastreado de Awin de ESTA tienda y de NUESTRA cuenta? */
+/** El banner de la tienda en Awin, tal como lo da su generador de código, o null. */
+export function awinBanner(id) {
+  const t = TIENDAS[id];
+  if (!t || t.afiliacion !== 'awin' || !t.banner || !t.advertiserId || !t.publisherId) return null;
+  const q = `s=${t.banner.s}&v=${t.advertiserId}&q=${t.banner.q}&r=${t.publisherId}`;
+  return { href: `https://www.awin1.com/cread.php?${q}`, img: `https://www.awin1.com/cshow.php?${q}` };
+}
+
 export function esEnlaceAwinDe(id, link) {
   const t = TIENDAS[id];
   if (!t || !t.advertiserId || typeof link !== 'string') return false;

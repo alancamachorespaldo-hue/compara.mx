@@ -16,10 +16,8 @@ porque quien no habla español ni alemán entiende antes el inglés. El idioma *
 IP: se sugiere con una barra según el idioma del navegador, el selector está siempre visible y la
 elección se guarda en `localStorage.cmx-lang`.
 
-**Qué se indexa:** los hubs y las tres páginas de México (el público extranjero que viene a México
-es la razón de la sección). El resto de destinos llevan `noindex,follow` mientras haya un solo
-proveedor, porque una página con los planes de una sola tienda no compara nada. Cuando Wanderly
-esté activo se indexan solas (regla en `generar-esim.mjs`: ≥2 proveedores). Un destino solo tiene
+**Qué se indexa:** un destino con ≥2 proveedores (y siempre México). Con Simbye y Wanderly, hoy son
+las 39 páginas; con un solo proveedor lleva `noindex,follow`, porque no compara nada. Un destino solo tiene
 página con ≥8 planes y ≥4 que cubran solo ese país.
 
 ## Flujo de datos
@@ -59,15 +57,76 @@ node scripts/check-site.js
   que se publica. Su `ued` es la página del DESTINO en Simbye, no el plan exacto: el usuario elige
   el plan allá.
 - **Wanderly:** `url` y `buy_url` del catálogo **no son enlaces de afiliado**. El importador arma
-  el enlace de Awin con `awinDeepLink('wanderly', buy_url)`, que necesita el `advertiserId`
-  (awinmid) de Wanderly en `scripts/tiendas.js`. **Hoy es `null`**, así que los 6,870 planes se
-  omiten con motivo `sin_tracking` (visible en el reporte) en vez de publicarse sin comisión.
+  el enlace de Awin con `awinDeepLink('wanderly', buy_url)` y el awinmid **132005** (el `v=` de su
+  código de banner en Awin, 21-dic-2026).
 - Candado final: todo plan publicado debe pasar `esEnlaceAwinDe(tienda, link)` (host
   www.awin1.com, awinmid y awinaffid de esa tienda, con `ued`). `check-site.js` lo vuelve a
   comprobar sobre `assets/data/esim/planes/*.json`.
 - El aviso de afiliados aparece en cada página (bloque bajo el hero y en el pie) y en
-  `/aviso-afiliados/` (la tarjeta «Proveedores de eSIM» dice «hoy, Simbye»: **actualizarla** al
-  activar Wanderly).
+  `/aviso-afiliados/` (la tarjeta «Proveedores de eSIM» nombra a Simbye y Wanderly: actualizarla
+  al sumar un proveedor).
+- **Banners:** `banner: {s, q}` en `tiendas.js` + `awinBanner(id)` reproducen el código de Awin tal
+  cual. `cmx-esim.js` los mete como **una tarjeta más del listado** (posiciones 4 y 12, un
+  proveedor en cada una, solo si ese proveedor tiene planes en la lista), marcada **Publicidad**.
+  Cada banner es UN nodo que se crea una vez y se mueve entre repintados: la imagen (`cshow.php`)
+  cuenta una impresión cada vez que se pide, y recrearla con cada filtro las inflaría. Solo se pide
+  donde GA4 mide: en local o con `?bot=claude` se ve un recuadro punteado; `?banners=on` la fuerza
+  para revisar el diseño (cuenta impresiones de verdad). El clic manda `affiliate_click_esim` con
+  `page_section: 'esim_banner'` (en la comparativa, `esim_comparativa`).
+
+## Tu viaje: origen y varios destinos
+
+- **Origen** (`¿Desde dónde viajas?`): el elegido, si no el guardado (`localStorage.cmx-esim-origen`),
+  si no la región del idioma del navegador (`es-MX` → México). **Nunca por IP.** Sirve para la
+  casilla «Que también funcione en {origen}» de los filtros (útil para el regreso o la escala) y
+  para la moneda por defecto si no se ha elegido una. Evento `esim_origen`.
+- **Otros países del viaje** (hasta 4 además del destino): solo quedan los planes que cubren todos.
+  Se cruzan sobre `planes/<destino>.json`, sin bajar otro archivo. En la URL, `?v=IT,ES` (y `?d=` en
+  el hub). Evento `esim_viaje`.
+
+- **Barra de viaje sobre el listado**: los mismos origen → destino y «+ País» del hero, en la fila de
+  «Ordenar» (en escritorio quedaba vacía), para cambiarlos sin volver arriba. Se arma en JS copiando
+  las opciones del hero (no van dos veces en el HTML) y reenvía cada cambio al control de arriba.
+- **Precio mínimo y máximo** en el panel de filtros, en la moneda de «Ver también en» (con «solo
+  moneda original», la del origen o USD). Cada plan se convierte con la misma tasa del BCE; un plan
+  que no se puede convertir no entra cuando hay un tope puesto. Al cambiar de moneda los topes se
+  convierten. Evento `esim_precio`.
+
+- **Móvil (≤900 px)**: hero corto (sin el kicker, la entrada en dos renglones, origen y destino
+  lado a lado, destinos frecuentes en una fila que se desliza), tipos de plan en una fila
+  deslizable, la barra de viaje oculta (está en el hero, justo arriba) y Filtros · Ordenar · Moneda
+  en un renglón pegado bajo el encabezado. La nota de conversión va en dos renglones y un toque la
+  abre. El primer plan pasó de 1,270 a ~670 px del borde superior en un teléfono de 375 px.
+- `.es-layout { --cl-stick: 0px }`: la plantilla reserva 130 px arriba del panel de filtros para la
+  barra pegajosa de pasos de las demás categorías; eSIM no la tiene y se veía un hueco al bajar.
+
+## Comparativa
+
+La misma vista de la casa (`#cl-cmp-view` y las clases `cl-*` de `cmx-list.css`): portada con
+«A vs B», resumen, tabla con el mejor valor de cada fila resaltado y veredicto. Gana una fila el
+valor más alto de su `score` y solo si hay al menos dos datos distintos; hay ganador general si un
+plan gana más filas que los demás (y al menos dos). Precio y precio por GB/día se comparan con la
+conversión orientativa; el precio por GB solo se puntúa si todos tienen la misma unidad, y los
+datos solo si todos son del mismo tipo (no se mide un ilimitado contra un paquete). Si se juntan
+tipos distintos, un aviso arriba de la tabla lo dice. Lo no proporcionado no puntúa.
+
+## Términos de los programas (Awin)
+
+Simbye (5-dic-2026) y Wanderly (13-nov-2026). Lo que obliga al sitio:
+
+- **Nada de búsqueda pagada** (decisión de Alan, 21-dic-2026: todo el tráfico será orgánico). Los términos lo prohíben con la marca (ni pujar por «Simbye», «Wanderly», «getwanderly»,
+  «esims.lol», variantes o marca + palabra, ni usarla en textos de anuncio o URLs visibles). En los
+  dos programas no paga comisión y en Wanderly requiere permiso por escrito.
+- **Simbye, punto 6:** sin precios ni «gratis» en anuncios o banners (los banners van solos, sin
+  texto alrededor); **un número +33 no se describe como número local del destino**, y no se
+  anuncian números para códigos de verificación o registros. Por eso la tarjeta dice «Incluye
+  número con prefijo: +33» y la ayuda del segmento aclara que el prefijo no siempre es del destino.
+- **Simbye, puntos 2 y 4:** solo se publican códigos que Simbye nos asigne en Awin (hoy ninguno);
+  cashback o incentivos, solo con su permiso por escrito.
+- **Simbye, punto 8:** logos sin modificar; los banners del media kit se pueden recortar o escalar.
+- Divulgación: enlaces con `rel="sponsored"` y aviso visible en cada página.
+- Simbye deduplica contra comparadores de precio y otras redes: una venta puede no pagarse si otro
+  canal se la lleva. Cookie de 30 días. Comisión estándar de Simbye: 15% sin IVA.
 
 ## Modelo normalizado (un plan)
 
@@ -137,10 +196,27 @@ en `localStorage.cmx-esim-moneda`) con la fecha de la tasa. Sin tasas en el cód
 queda solo el precio original. Los planes gratis no se convierten. Ordenar por precio usa la
 conversión (y lo dice).
 
+## Logos
+
+- `assets/img/tiendas/simbye.png` y `wanderly.png`: los íconos oficiales del perfil de cada tienda
+  en Awin (`ui.awin.com/images/upload/merchant/profile/<awinmid>.png`), sin modificar.
+- `assets/img/tiendas/simbye-logotipo.png`: el logotipo con el nombre, sacado del banner del media
+  kit (cshow 4964196, 2000×630) y escalado a 381×120. Los términos de Simbye (punto 8) permiten
+  recortar o escalar los banners; colores y forma, intactos. Va en `tiendas.js` como `logotipo`.
+- Dónde: arriba de cada tarjeta (logotipo, o ícono + nombre si la tienda no tiene logotipo), **dentro
+  del botón «Ver en»** (en una pastilla blanca, porque el verde de Simbye se perdería sobre el del
+  botón; en alemán va en medio de la frase, «Bei [logo] ansehen»), en la portada y la tabla de la
+  comparativa, y en la barra de planes elegidos. Nunca recortados ni redondeados.
+- Wanderly solo tiene el ícono en Awin: si llega su logotipo con nombre, basta con ponerlo como
+  `logotipo` en su entrada de `tiendas.js`.
+- No se usa el banner de Awin como logo en vivo: cada carga del banner es una impresión.
+
+## Tarjetas
+
+Un clic en cualquier parte de la tarjeta la elige (o la quita) para comparar, menos en el botón
+«Ver en», la casilla de comparar y los desplegables de países y términos.
+
 ## Pendiente de configurar
 
-1. **awinmid de Wanderly** en `scripts/tiendas.js` (`wanderly.advertiserId`).
-2. Secrets `ESIM_SIMBYE_FEED_URL` (URL de descarga del feed en Awin) y `ESIM_WANDERLY_CATALOG_URL`.
-3. Logos oficiales (`logo: null` en las dos tiendas; hoy se pinta el nombre).
-4. Al activar Wanderly: el texto «hoy, Simbye» de `/aviso-afiliados/`.
-5. co:sim, Vodafone eSIM MX y EVASIM: cada una es una entrada en `tiendas.js` + su lector en `importar-esim.mjs`.
+1. Secrets `ESIM_SIMBYE_FEED_URL` (URL de descarga del feed en Awin) y `ESIM_WANDERLY_CATALOG_URL`.
+2. co:sim, Vodafone eSIM MX y EVASIM: cada una es una entrada en `tiendas.js` + su lector en `importar-esim.mjs`.

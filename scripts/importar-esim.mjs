@@ -365,7 +365,11 @@ if (DRY) { console.log('\n(dry-run: no se escribió nada)'); process.exit(0); }
 
 mkdirSync(DIR_PRIV, { recursive: true });
 mkdirSync(join(DIR_PUB, 'planes'), { recursive: true });
-writeFileSync(F_PLANES, JSON.stringify(resultado, null, 1) + '\n');
+// Una línea por plan y por fuente: el archivo se reescribe en cada corrida y así el diff del
+// commit diario enseña solo los planes que cambiaron (con sangría eran 7.9 MB por corrida).
+const lineas = (o) => Object.entries(o).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n');
+writeFileSync(F_PLANES, '{"generado":' + JSON.stringify(resultado.generado) + ',\n"tiendas":' + JSON.stringify(resultado.tiendas)
+  + ',\n"planes":[\n' + resultado.planes.map((x) => JSON.stringify(x)).join(',\n') + '\n],\n"fuentes":{\n' + lineas(resultado.fuentes) + '\n}}\n');
 writeFileSync(F_REPORTE, JSON.stringify(reporte, null, 1) + '\n');
 writeFileSync(F_HIST, JSON.stringify(hist) + '\n');
 writeFileSync(join(DIR_PUB, 'destinos.json'), JSON.stringify(indice) + '\n');

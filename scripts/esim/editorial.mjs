@@ -16,6 +16,10 @@ const NOMBRE = {
   de: { US: { a: 'die USA', t: 'USA', d: 'den USA' }, GB: { a: 'Großbritannien', t: 'Großbritannien' } },
   es: {},
 };
+// AN (Antillas Neerlandesas) es un código ISO retirado en 2010 que Wanderly sigue usando, sin
+// decir qué islas cubre. Intl lo nombra «Curazao», que no es lo mismo: se nombra como lo que es.
+export const NOMBRE_RETIRADO = { AN: { es: 'Antillas Neerlandesas', en: 'Netherlands Antilles', de: 'Niederländische Antillen' } };
+for (const l of ['es', 'en', 'de']) for (const [cc, n] of Object.entries(NOMBRE_RETIRADO)) NOMBRE[l][cc] = { a: n[l], t: n[l] };
 export function nombre(lang, cc, forma = 'a') {
   const o = NOMBRE[lang]?.[cc];
   if (o && o[forma]) return o[forma];
@@ -59,7 +63,7 @@ export function hubSecciones(lang, { prov, conQR }) {
 <li><strong>Datos totales:</strong> un paquete de GB que gastas a tu ritmo durante la vigencia. Es el más fácil de comparar: mira el precio por GB y que la vigencia cubra todos los días de tu viaje.</li>
 <li><strong>Por día:</strong> un tope de datos que se renueva cada día. El precio que verás es por día; multiplícalo por los días que vas a usarlo.</li>
 <li><strong>Ilimitados con uso justo:</strong> navegas a máxima velocidad hasta un tope y después sigues conectado, pero más lento. La tarjeta dice el tope y la velocidad reducida cuando el proveedor los publica.</li>
-<li><strong>Con número de teléfono:</strong> incluyen un número local, según el proveedor. Útil si necesitas que te llamen o recibir SMS en el destino.</li>
+<li><strong>Con número de teléfono:</strong> incluyen un número con el prefijo que indica el proveedor (por ejemplo, +33 de Francia), que no siempre es del país al que viajas. Revisa el prefijo en la tarjeta.</li>
 <li><strong>Gratis con condiciones:</strong> promociones con requisitos (por ejemplo, solo para usuarios nuevos o solo desde una app). Siempre las enseñamos con sus condiciones.</li>
 </ul>
 <p>Por eso el comparador los separa: solo compara planes del mismo tipo entre sí. Si vas a recorrer varios países, revisa los planes <strong>regionales</strong>: cada tarjeta dice cuántos países cubre y cuáles son.</p>
@@ -78,7 +82,7 @@ export function hubSecciones(lang, { prov, conQR }) {
 <li><strong>Total data:</strong> one allowance of GB to use at your own pace during the validity period. The easiest to compare: check the price per GB and make sure the validity covers every day of your trip.</li>
 <li><strong>Daily:</strong> a data cap that resets every day. The price shown is per day; multiply it by the days you’ll use it.</li>
 <li><strong>Fair-use unlimited:</strong> full speed up to a cap, then you stay connected at a lower speed. The card shows the cap and the reduced speed when the provider publishes them.</li>
-<li><strong>With a phone number:</strong> include a local number, according to the provider. Handy if you need to receive calls or texts at your destination.</li>
+<li><strong>With a phone number:</strong> include a number with the country code the provider states (for example, +33 for France), which isn’t always the country you’re visiting. Check the code on the card.</li>
 <li><strong>Free, with conditions:</strong> promotions with requirements (for example, new users only or claimed in an app). We always show them together with their conditions.</li>
 </ul>
 <p>That’s why the comparison keeps them apart and only compares plans of the same type. If you’re visiting several countries, check the <strong>regional</strong> plans: each card says how many countries are covered and which ones.</p>
@@ -97,7 +101,7 @@ export function hubSecciones(lang, { prov, conQR }) {
 <li><strong>Datenvolumen gesamt:</strong> ein GB-Paket, das du während der Laufzeit frei verbrauchst. Am leichtesten zu vergleichen: Achte auf den Preis pro GB und darauf, dass die Laufzeit alle Reisetage abdeckt.</li>
 <li><strong>Pro Tag:</strong> ein Datenlimit, das sich täglich erneuert. Der angezeigte Preis gilt pro Tag – multipliziere ihn mit deinen Nutzungstagen.</li>
 <li><strong>Unbegrenzt mit Fair Use:</strong> volle Geschwindigkeit bis zu einem Limit, danach bleibst du gedrosselt online. Die Karte nennt Limit und Drosselung, sofern der Anbieter sie veröffentlicht.</li>
-<li><strong>Mit Telefonnummer:</strong> laut Anbieter mit lokaler Nummer. Praktisch, wenn du vor Ort Anrufe oder SMS empfangen musst.</li>
+<li><strong>Mit Telefonnummer:</strong> mit einer Nummer mit der Vorwahl, die der Anbieter nennt (zum Beispiel +33 für Frankreich) – nicht immer die des Reiselands. Die Vorwahl steht auf der Karte.</li>
 <li><strong>Gratis, mit Bedingungen:</strong> Aktionen mit Voraussetzungen (etwa nur für Neukunden oder nur per App). Wir zeigen sie immer zusammen mit ihren Bedingungen.</li>
 </ul>
 <p>Deshalb trennt der Vergleich die Tarifarten und vergleicht nur Gleiches mit Gleichem. Wenn du mehrere Länder bereist, lohnt ein Blick auf die <strong>regionalen</strong> Tarife: Jede Karte zeigt, wie viele und welche Länder abgedeckt sind.</p>
@@ -173,7 +177,7 @@ export function destinoLead(lang, cc) {
     en: cc === 'MX' ? 'Visiting Mexico? Compare data plans by GB, days and price, using the data each provider publishes — with an indicative conversion into your currency.'
       : `Travelling to ${a}? Compare data plans by GB, days and price, using the data each provider publishes.`,
     de: cc === 'MX' ? 'Du reist nach Mexiko? Vergleiche Datentarife nach GB, Tagen und Preis – mit den Angaben der Anbieter und unverbindlicher Umrechnung.'
-      : `Du reist nach ${nombre(lang, cc, 'a')}? Vergleiche Datentarife nach GB, Tagen und Preis – mit den Angaben der Anbieter.`,
+      : `Du reist ${/^(die|das|den) /.test(nombre(lang, cc, 'a')) ? 'in' : 'nach'} ${nombre(lang, cc, 'a')}? Vergleiche Datentarife nach GB, Tagen und Preis – mit den Angaben der Anbieter.`,
   }[lang];
 }
 

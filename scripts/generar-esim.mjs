@@ -29,9 +29,9 @@ import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import vm from 'vm';
-import { TIENDAS } from './tiendas.js';
+import { TIENDAS, awinBanner } from './tiendas.js';
 import { UI, LANGS, HTML_LANG, OG_LOCALE, LOCALE, fmt } from './esim/i18n.mjs';
-import { HUB, hubSecciones, hubFaq, destinoMeta, destinoDesc, destinoLead, destinoIntro, destinoExtra, destinoFaq, nombre, SLUG_FIJO } from './esim/editorial.mjs';
+import { HUB, hubSecciones, hubFaq, destinoMeta, destinoDesc, destinoLead, destinoIntro, destinoExtra, destinoFaq, nombre, SLUG_FIJO, NOMBRE_RETIRADO } from './esim/editorial.mjs';
 import { HUB_URL } from './esim/_layout.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,7 +50,7 @@ const planes = leer('scripts/esim/planes.json');
 const indice = leer('assets/data/esim/destinos.json');
 const porPais = {};
 for (const p of planes.planes) for (const c of p.paises) (porPais[c] || (porPais[c] = [])).push(p);
-const tiendasPub = Object.fromEntries(Object.entries(indice.tiendas).map(([k, v]) => [k, { nombre: v.nombre, logo: TIENDAS[k]?.logo || null, fechaCatalogo: v.fechaCatalogo }]));
+const tiendasPub = Object.fromEntries(Object.entries(indice.tiendas).map(([k, v]) => [k, { nombre: v.nombre, logo: TIENDAS[k]?.logo || null, logotipo: TIENDAS[k]?.logotipo || null, fechaCatalogo: v.fechaCatalogo }]));
 const provsPublicados = Object.keys(indice.tiendas).filter((k) => indice.tiendas[k].planes > 0);
 
 // El mismo renderizador de tarjetas que usa el navegador.
@@ -112,7 +112,7 @@ function bc(lang, items) {
 function selectDestinos(lang, actual) {
   const ccs = Object.keys(indice.destinos).sort((a, b) => nombre(lang, a, 't').localeCompare(nombre(lang, b, 't'), LOCALE[lang]));
   const dn = new Intl.DisplayNames([LOCALE[lang]], { type: 'region' });
-  return `<option value="">${esc(UI[lang].elegirDestino)}</option>` + ccs.map((cc) => `<option value="${cc}"${cc === actual ? ' selected' : ''}>${esc(dn.of(cc))}</option>`).join('');
+  return `<option value="">${esc(UI[lang].elegirDestino)}</option>` + ccs.map((cc) => `<option value="${cc}"${cc === actual ? ' selected' : ''}>${esc(NOMBRE_RETIRADO[cc]?.[lang] || dn.of(cc))}</option>`).join('');
 }
 function fechaLarga(lang, iso) { return new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso)); }
 
@@ -182,6 +182,8 @@ function pagina({ lang, path, alt, title, desc, robots, heroH1, heroEm, kicker, 
   const cfg = {
     lang, cc: cc || null, ccDefecto: cc ? null : CC_DEFECTO[lang], monedaDefecto: MONEDA_DEFECTO[lang], hub: HUB_URL[lang], datos: '/assets/data/esim/',
     alt, paginas: paginasPorLang[lang], tiendas: tiendasPub, t,
+    // Banners de Awin tal como los da su generador; cmx-esim.js los mete como tarjeta del listado.
+    banners: Object.fromEntries(provsPublicados.map((k) => [k, awinBanner(k)]).filter(([, b]) => b)),
     otros: Object.fromEntries(LANGS.filter((l) => l !== lang).map((l) => [l, { sugerirIdioma: UI[l].sugerirIdioma, langName: UI[l].langName, cambiar: UI[l].cambiar }])),
   };
   const pop = POPULARES[lang].filter((x) => x !== cc && indice.destinos[x]).slice(0, 7);
@@ -234,8 +236,15 @@ ${bc(lang, bcItems)}
       <h1 id="es-h1">${esc(heroH1)} <em>${esc(heroEm)}</em></h1>
       <p class="cl-hero-lead">${esc(lead)}</p>
       <div class="es-pick">
-        <label for="es-dest">${esc(t.destino)}</label>
-        <select id="es-dest">${selectDestinos(lang, cc)}</select>
+        <div class="es-pick-row">
+          <div class="es-pick-f"><label for="es-orig">${esc(t.origen)}</label>
+          <select id="es-orig"><option value="">${esc(t.origenNo)}</option>${selectDestinos(lang, null).replace(/^<option value="">[^<]*<\/option>/, '')}</select></div>
+          <div class="es-pick-f"><label for="es-dest">${esc(t.destino)}</label>
+          <select id="es-dest">${selectDestinos(lang, cc)}</select></div>
+        </div>
+        <div class="es-extra" id="es-extra"></div>
+        <div class="es-addw"><button type="button" class="es-add" id="es-add">${esc(t.masDestinos)}</button>
+          <select id="es-addsel" hidden aria-label="${esc(t.agregarPais)}">${selectDestinos(lang, null).replace(/^<option value="">[^<]*<\/option>/, `<option value="">${esc(t.agregarPais)}</option>`)}</select></div>
         <div class="es-pop"><span>${esc(t.populares)}:</span>${pop.map((x) => `<a href="${paginasPorLang[lang][x] || HUB_URL[lang] + '?d=' + x}" data-dest="${x}">${esc(nombre(lang, x, 't'))}</a>`).join('')}</div>
         <a id="es-dlink" href="#" hidden></a>
       </div>
@@ -252,7 +261,7 @@ ${faqHtml(lang, faq)}
 ${destinosHtml(lang, cc)}${extraDests || ''}
 </main>
 <div class="es-dock" id="es-dock" hidden></div>
-<div class="es-cmp" id="es-cmp" hidden></div>
+<div class="cl-cmp-view" id="cl-cmp-view" role="dialog" aria-modal="true" aria-label="${esc(t.cmpTitulo)}"></div>
 <div class="es-toast" id="es-toast" role="status" hidden></div>
 <script type="application/json" id="esim-cfg">${jsonScript(cfg)}</script>
 <script src="/assets/js/cmx-esim.js" defer></script>

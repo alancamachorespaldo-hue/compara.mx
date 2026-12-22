@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22T00:29:10.163Z",
+ "generado": "2026-12-22T00:44:00.953Z",
  "tiendas": {
   "simbye": {
    "tienda": "simbye",
@@ -16,31 +16,327 @@
     "EUR": 784
    },
    "fechaCatalogo": "2026-12-19T17:51:03.317Z",
-   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
+   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)",
+   "estaCorrida": "sin catálogo: se conserva la importación anterior"
   },
   "wanderly": {
    "tienda": "wanderly",
    "archivo": "catalog.csv",
-   "fechaArchivo": "2026-12-22T00:06:58.304Z",
+   "fechaArchivo": "2026-12-21T20:16:57.014Z",
    "columnas": 29,
    "leidas": 6870,
-   "validas": 0,
-   "omitidas": {
-    "sin_tracking": {
-     "n": 6870,
-     "motivo": "falta advertiserId de Wanderly en tiendas.js"
-    }
-   },
+   "validas": 6870,
+   "omitidas": {},
    "errores": [],
-   "avisos": [],
+   "avisos": [
+    {
+     "fila": 108,
+     "id": "wanderly:AF_1_7",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 116,
+     "id": "wanderly:AF_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 352,
+     "id": "wanderly:AI_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 358,
+     "id": "wanderly:AI_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 368,
+     "id": "wanderly:AI_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 397,
+     "id": "wanderly:AG_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 407,
+     "id": "wanderly:AG_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 703,
+     "id": "wanderly:BS_3_15",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 704,
+     "id": "wanderly:BS_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 706,
+     "id": "wanderly:BS_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 712,
+     "id": "wanderly:BS_10_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 718,
+     "id": "wanderly:BS_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 819,
+     "id": "wanderly:BB_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 825,
+     "id": "wanderly:BB_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 836,
+     "id": "wanderly:BB_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 969,
+     "id": "wanderly:BQ_3_15",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 970,
+     "id": "wanderly:BQ_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 977,
+     "id": "wanderly:BQ_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 984,
+     "id": "wanderly:BQ_10_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 990,
+     "id": "wanderly:BQ_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1052,
+     "id": "wanderly:BR_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1054,
+     "id": "wanderly:BR_10_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1056,
+     "id": "wanderly:BR_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1063,
+     "id": "wanderly:BR_50_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1234,
+     "id": "wanderly:CA_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1307,
+     "id": "wanderly:CV_3_15",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1310,
+     "id": "wanderly:CV_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1317,
+     "id": "wanderly:CV_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1326,
+     "id": "wanderly:CV_10_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1334,
+     "id": "wanderly:CV_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1358,
+     "id": "wanderly:KY_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1367,
+     "id": "wanderly:KY_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1676,
+     "id": "wanderly:CW_3_15",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1677,
+     "id": "wanderly:CW_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1857,
+     "id": "wanderly:DM_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 1860,
+     "id": "wanderly:DM_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 2631,
+     "id": "wanderly:GT_1_7",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 3190,
+     "id": "wanderly:JM_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 3437,
+     "id": "wanderly:LA_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 3753,
+     "id": "wanderly:MG_3_15",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 3758,
+     "id": "wanderly:MG_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 3759,
+     "id": "wanderly:MG_10_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 4236,
+     "id": "wanderly:MS_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 4246,
+     "id": "wanderly:MS_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 4625,
+     "id": "wanderly:OM_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 4756,
+     "id": "wanderly:PY_3_15",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 4757,
+     "id": "wanderly:PY_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 5188,
+     "id": "wanderly:KN_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 5193,
+     "id": "wanderly:KN_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 5203,
+     "id": "wanderly:KN_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 5225,
+     "id": "wanderly:LC_3_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 5230,
+     "id": "wanderly:LC_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 5239,
+     "id": "wanderly:LC_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 5689,
+     "id": "wanderly:ZA_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 5702,
+     "id": "wanderly:ZA_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 6345,
+     "id": "wanderly:TR_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 6365,
+     "id": "wanderly:TR_50_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 6812,
+     "id": "wanderly:VG_5_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 6822,
+     "id": "wanderly:VG_20_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    },
+    {
+     "fila": 6860,
+     "id": "wanderly:ZM_10_30",
+     "aviso": "topup_supported=false pero topup_type dice recargable: se muestra «no»"
+    }
+   ],
    "duplicados": [],
-   "monedas": {},
-   "fechaCatalogo": "2026-12-22T00:06:58.304Z",
-   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
+   "monedas": {
+    "USD": 6870
+   },
+   "fechaCatalogo": "2026-12-21T19:49:28.461Z",
+   "fechaCatalogoOrigen": "last_updated más reciente del catálogo"
   }
  },
- "pendientes": [
-  "Wanderly: falta advertiserId (awinmid) en scripts/tiendas.js; sin él no se publica ningún plan suyo",
-  "Logos oficiales de los proveedores: no hay archivo en el repo; la tarjeta pinta el nombre en texto"
- ]
+ "pendientes": []
 }

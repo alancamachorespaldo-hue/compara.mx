@@ -1173,8 +1173,11 @@ de una vertical nueva). Todo el detalle —mapeo de columnas, modelo, flujo, pen
 
 - **Simbye y Wanderly son entradas de `scripts/tiendas.js`** (`vertical:'esim'`), no un módulo
   de Awin aparte. Cada plan publicado pasa `esEnlaceAwinDe()`; `check-site.js` lo vuelve a
-  comprobar. **`url`/`buy_url` de Wanderly NO son de afiliado**: mientras su `advertiserId`
-  (awinmid) sea `null`, sus planes se omiten (`sin_tracking`) en vez de publicarse sin comisión.
+  comprobar. **`url`/`buy_url` de Wanderly NO son de afiliado**: el enlace se arma con su
+  awinmid 132005. Una tienda sin awinmid se omite (`sin_tracking`), nunca se publica sin comisión.
+- **Términos de Simbye:** un número +33 nunca se llama «local» del destino, sin precios ni
+  «gratis» junto a los banners, solo códigos asignados en Awin. **Ninguna** de las dos tiendas
+  admite búsqueda pagada con su marca. Detalle en `README-esim.md`.
 - **Nada inventado**: lo que el feed no dice es `null` y se pinta «dato no proporcionado»; no se
   afirma disponibilidad (`availability` de Simbye es `in_stock` en todas las filas). Tipos que no
   se comparan entre sí: gratis, con número, ilimitado con uso justo, diario y total.
@@ -1185,7 +1188,12 @@ de una vertical nueva). Todo el detalle —mapeo de columnas, modelo, flujo, pen
   `localStorage.cmx-lang`. Las páginas se generan (`generar-esim.mjs`) y **no se editan a mano**;
   los textos viven en `scripts/esim/i18n.mjs` y `editorial.mjs`. Las marcas y los términos de las
   promociones no se traducen.
-- Solo se indexan los hubs y México mientras haya un proveedor; el resto, `noindex,follow`.
+- Se indexa un destino con ≥2 proveedores (y México siempre); con uno solo, `noindex,follow`.
+- **Banners de Awin dentro del listado**, como tarjeta marcada «Publicidad»: un nodo por banner que
+  se reutiliza (cada carga de la imagen es una impresión) y que solo se pide donde GA4 mide;
+  `?banners=on` lo fuerza en local. **Tráfico solo orgánico**: no se paga búsqueda (decisión de
+  Alan, 21-dic-2026; además los dos programas lo prohíben con su marca).
+- El origen del viaje sale de lo elegido o de la región del idioma del navegador, nunca de la IP.
 - El feed de Awin no se commitea y su URL (lleva la key) va en el secret `ESIM_SIMBYE_FEED_URL`
   y nunca se imprime. Workflow: `esim-catalogos.yml` (diario 6:20 CDMX).
 - El evento `affiliate_click_esim` **no** se suma a «clics a tienda» en `analitica.mjs`.
