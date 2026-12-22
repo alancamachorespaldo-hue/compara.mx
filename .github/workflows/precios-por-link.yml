@@ -142,6 +142,12 @@ jobs:
       - name: Armar el catalogo de la pagina Mis avisos
         run: node scripts/generar-avisos-catalogo.js
 
+      # El indice del buscador del menu (producto, marca y categoria de todo el
+      # sitio). Va DESPUES de sync-pausas: lo que ya no se ve en su pagina
+      # tampoco se puede encontrar buscandolo.
+      - name: Armar el indice del buscador
+        run: node scripts/generar-buscador.js
+
       # El minimo de 30 dias: la linea de cada tarjeta y la tabla estatica de los
       # 10 mas baratos. Lee lo que acaba de publicar generar-historico.js y va
       # DESPUES de sync-pausas, para no anunciar un producto que ya no se ve.
@@ -290,7 +296,7 @@ jobs:
           # a mano, así que su archivo nacía sin versionar y no se publicaba nunca; quien seguía
           # uno de esos productos no lo veía en «Mis avisos de precio».
           # Sigue sin ser `-A`: son tres rutas concretas con dueño conocido, no el árbol entero.
-          git add precios assets/data/precios assets/data/avisos 2>/dev/null || true
+          git add precios assets/data/precios assets/data/avisos assets/data/buscador.json 2>/dev/null || true
           git add scripts/alertas-report.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios."

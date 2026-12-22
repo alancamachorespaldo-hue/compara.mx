@@ -87,6 +87,13 @@ jobs:
         if: ${{ inputs.aplicar }}
         run: node scripts/sync-hub-counts.js
 
+      # El indice del buscador del menu (producto, marca y categoria de todo el
+      # sitio). Va DESPUES de sync-pausas: lo que ya no se ve en su pagina
+      # tampoco se puede encontrar buscandolo.
+      - name: Armar el indice del buscador
+        if: ${{ inputs.aplicar }}
+        run: node scripts/generar-buscador.js
+
       - name: Resumir todo para el Centro de Control
         if: ${{ inputs.aplicar }}
         run: node scripts/generar-centro.js
@@ -108,7 +115,7 @@ jobs:
           # -u y no -A: solo lo ya versionado que esta corrida tocó (la base, las páginas de esas
           # categorías y los JSON del Centro).
           git add -u
-          git add scripts/centro-bandeja 2>/dev/null || true
+          git add scripts/centro-bandeja assets/data/buscador.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios: ningún producto se movió (puede que el tope de salto los frenara; mira el paso de arriba)."
             exit 0

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buscar en comparalo.mx</title>
+<meta name="description" content="Busca cualquier producto, marca o modelo entre todo lo que comparamos en Mercado Libre Mexico y ve los resultados agrupados por categoria.">
+<!-- Resultados de busqueda: no se indexa ni va al sitemap. -->
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" href="/logopng.png">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,800,500,400,300&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,800,500,400,300&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/css/cmx-site.css">
+<link rel="stylesheet" href="/assets/css/cmx-list.css">
+<script>(function(){try{var s=null;try{s=localStorage}catch(e){}if(/[?&]bot=off/.test(location.search)){if(s)s.removeItem('cmx-bot');return}var b=/[?&]bot=claude/.test(location.search)||(s&&s.getItem('cmx-bot')==='1');if(b&&s)s.setItem('cmx-bot','1');if(b||location.protocol==="file:"||/^(localhost|127\.0\.0\.1|\[::1\]|::1)$|\.local$|\.test$|\.netlify\.app$/.test(location.hostname)){window['ga-disable-G-9TKZ4ER13X']=true;if(window.console&&console.info)console.info('[comparalo] GA4 apagado: revision o fuera de produccion')}}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9TKZ4ER13X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9TKZ4ER13X');</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ac:#006847;--ac2:#004D34;--tx:#0F172A;--tx2:#475569;--tx3:#64748B;--bg:#fff;--s1:#F2F4F7;--bd:#E2E8E4}
+body{font-family:'Satoshi',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--ac);text-decoration:none}
+main{flex:1}
+.bu-wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+.bu-top{background:linear-gradient(135deg,#00563B 0%,#006847 55%,#00834A 100%);color:#fff;padding:26px 0 24px}
+.bu-top-in{max-width:1180px;margin:0 auto;padding:0 16px}
+.bu-h1{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.08;margin:0 0 6px}
+.bu-lead{font-size:15px;color:rgba(255,255,255,.88);max-width:720px;line-height:1.45}
+.bu-lead b{color:#fff}
+#bu-form{display:flex;gap:8px;margin:16px 0 0;max-width:620px}
+#bu-in{flex:1;min-width:0;height:48px;border:none;border-radius:999px;padding:0 18px;font:inherit;font-size:16px;color:var(--tx);background:#fff;outline:none}
+#bu-form button{height:48px;padding:0 22px;border:none;border-radius:999px;background:#F0C000;color:#0F172A;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+#bu-form button:hover{filter:brightness(.95)}
+.bu-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.bu-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:1.5px solid var(--bd);border-radius:999px;background:#fff;font-size:13.5px;font-weight:700;color:var(--tx)}
+.bu-chip b{color:var(--ac)}
+.bu-chip:hover{border-color:var(--ac);background:#F0F8F3}
+.bu-sec{margin:30px 0 0;scroll-margin-top:84px}
+.bu-sec-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--bd)}
+.bu-sec-hd h2{font-size:21px;font-weight:800;letter-spacing:-.6px}
+.bu-sec-hd em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--tx3)}
+.bu-sec-link{font-size:14px;font-weight:800}
+.bu-sec-link:hover{text-decoration:underline}
+.bu-card{cursor:default}
+.bu-noimg{font-size:44px;opacity:.35}
+.bu-cat{font-size:12px;color:var(--tx3);margin:0 0 8px;font-weight:600}
+.bu-ficha{display:block;margin-top:9px;font-size:13px;font-weight:700;text-align:center}
+.bu-ficha:hover{text-decoration:underline}
+.bu-mas{display:block;margin:14px auto 0;padding:11px 22px;border:1.5px solid var(--bd);border-radius:999px;background:#fff;font:inherit;font-size:14px;font-weight:800;color:var(--tx);cursor:pointer}
+.bu-mas:hover{border-color:var(--ac);color:var(--ac)}
+.bu-load{padding:30px 0;color:var(--tx3);font-size:15px}
+.bu-vacio{padding:14px 0 0}
+.bu-vacio p{font-size:15px;font-weight:700;margin-bottom:12px}
+.bu-cats{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.bu-sec-hd h2{font-size:18px}#bu-form button{padding:0 16px}}
+</style>
+</head>
+<body>
+<!-- cmx-header:start -->
+<a class="cmx-skip" href="#cmx-main">Saltar al contenido</a>
+<div class="cmx-hd" id="cmx-hd">
+  <div class="cmx-hd-in">
+    <a class="cmx-hd-logo" href="/" aria-label="comparalo.mx, inicio"><img src="/logopng.png" alt="" width="28" height="28"><span>comparalo<i>.mx</i></span></a>
+    <div class="cmx-hd-search" id="cmx-hd-search"></div>
+    <div class="cmx-hd-links" role="navigation" aria-label="Navegación principal">
+      <a href="/celulares/">Celulares</a>
+      <a href="/laptops/">Laptops</a>
+      <a href="/electrodomesticos/">Electrodomésticos</a>
+      <a href="/suplementos/">Suplementos</a>
+      <a href="/bicis/">Bicicletas</a>
+      <a href="/videojuegos/">Videojuegos</a>
+      <a href="/tecnologia/">Tecnología</a>
+      <a href="/guias/">Guías</a>
+    </div>
+    <div class="cmx-hd-act">
+      <button class="cmx-hd-searchbtn" id="cmx-hd-searchbtn" type="button" aria-label="Buscar categoría"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <a class="cmx-hd-guias" href="/guias/">Guías</a>
+      <!-- cmx-hd-extra:start --><!-- cmx-hd-extra:end -->
+      <button class="btn-share" onclick="shareCurrentPage()" title="Compartir esta p&#225;gina" aria-label="Compartir"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span class="share-txt">Compartir</span></button>
+    </div>
+  </div>
+</div>
+<span id="cmx-main" tabindex="-1"></span>
+<!-- cmx-header:end -->
+<main>
+  <div class="bu-top">
+    <div class="bu-top-in">
+      <div id="bu-resumen"><h1 class="bu-h1">Busca en todo comparalo.mx</h1><p class="bu-lead">Escribe una marca, un modelo o lo que quieras comparar.</p></div>
+      <form id="bu-form" role="search" action="/buscar/" method="get">
+        <input id="bu-in" name="q" type="search" placeholder="Samsung, freidora, iPhone 17, sofá cama…" autocomplete="off" aria-label="Buscar en comparalo.mx">
+        <button type="submit">Buscar</button>
+      </form>
+    </div>
+  </div>
+  <div class="bu-wrap">
+    <div class="bu-chips" id="bu-indice"></div>
+    <div id="bu-cuerpo"></div>
+  </div>
+</main>
+<!-- cmx-footer:start -->
+<div class="cmx-ft" role="contentinfo" id="cmx-ft"><div class="cmx-ft-in">
+<div class="cmx-ft-disc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div><h2>Aviso de afiliados</h2><p>comparalo.mx participa en los programas de afiliados de Amazon México y Mercado Libre. Si compras a través de nuestros enlaces recibimos una comisión, sin costo adicional para ti. Esa comisión no influye en el orden ni en las recomendaciones. <a href="/aviso-afiliados/">Leer el aviso de afiliados completo</a></p></div></div>
+<div class="cmx-ft-grid">
+<div><span class="cmx-ft-brand"><img src="/logopng.png" alt="" width="28" height="28" loading="lazy">comparalo<i>.mx</i></span><p>Seguimos los precios de Mercado Libre a diario, con histórico, para que decidas con datos qué comprar y cuándo.</p></div>
+<div><h3>Categorías</h3><ul><li><a href="/celulares/">Celulares</a></li><li><a href="/celulares/android/">Android</a></li><li><a href="/celulares/iphone/">iPhone</a></li><li><a href="/laptops/">Laptops</a></li><li><a href="/electrodomesticos/">Electrodomésticos</a></li><li><a href="/suplementos/">Suplementos</a></li><li><a href="/bicis/">Bicicletas</a></li><li><a href="/videojuegos/">Videojuegos</a></li><li><a href="/tecnologia/">Tecnología</a></li></ul></div>
+<div><h3>Recursos</h3><ul><li><a href="/guias/">Guías y artículos</a></li><li><a href="/#metodo">Cómo comparamos</a></li><li><a href="/sobre-nosotros/">Quiénes somos</a></li><li><a href="/contacto/">Contacto</a></li><li><a href="/sitemap.xml">Mapa del sitio</a></li></ul></div>
+<div><h3>Legal</h3><ul><li><a href="/aviso-afiliados/">Aviso de afiliados</a></li><li><a href="/privacidad/">Privacidad</a></li><li><a href="/terminos/">Términos</a></li></ul></div>
+</div>
+<p class="cmx-ft-bottom">Los precios y la disponibilidad pueden cambiar en cualquier momento. Confirma el precio final en la tienda antes de pagar. © 2026 comparalo.mx</p>
+</div></div>
+<!-- cmx-footer:end -->
+<script src="/assets/js/share.js" defer></script>
+<script src="/js/onboarding.js" defer></script>
+<script src="/js/categorias.js" defer></script>
+<script src="/js/buscador.js" defer></script>
+<script src="/assets/js/cmx-buscar.js" defer></script>
+<script src="/js/site-nav.js" defer></script>
+</body>
+</html>

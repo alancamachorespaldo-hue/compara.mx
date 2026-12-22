@@ -153,7 +153,7 @@
       if (st.max != null) out.push({ k: 'max', label: 'Hasta ' + money(st.max).replace(' MXN', '') });
       if (st.drop) out.push({ k: 'drop', label: 'Bajó de precio' });
       if (st.q) out.push({ k: 'q', label: '“' + st.q + '”' });
-      if (st.ver) out.push({ k: 'ver', label: 'Tu aviso: ' + ((byId[st.ver] && cfg.name(byId[st.ver])) || st.ver) });
+      if (st.ver) out.push({ k: 'ver', label: (st.verEtq || 'Tu aviso: ') + ((byId[st.ver] && cfg.name(byId[st.ver])) || st.ver) });
       return out;
     }
     function removeChip(k) {
@@ -804,8 +804,13 @@
        una variante. Si no lo encuentra NO filtra nada: la lista completa es mejor que una
        pagina vacia cuando el producto ya se vendio o se retiro. */
     function aplicarVer() {
-      var vm = /^#ver=(.+)$/.exec(location.hash);
+      /* `#ver=` viene del correo de aviso y `#prod=` del buscador del menu: el
+         mismo filtro de un solo producto, pero el chip no puede decir «Tu
+         aviso» a quien acaba de buscarlo. */
+      var vm = /^#(ver|prod)=(.+)$/.exec(location.hash);
       if (!vm) return;
+      var desdeBuscador = vm[1] === 'prod';
+      vm = [vm[0], vm[2]];
       var want = ''; try { want = decodeURIComponent(vm[1]); } catch (e) { want = vm[1]; }
       var hit = byId[want] ? want : '';
       if (!hit && cfg.link) {
@@ -815,10 +820,28 @@
         }
       }
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-      ga('aviso_abrir_producto', { page_section: cfg.section, search_term: want, encontrado: hit ? 1 : 0 });
-      if (hit) { st.ver = hit; st.shown = PAGE; syncFilters(); render(); toResults(); }
+      ga(desdeBuscador ? 'buscador_abrir_producto' : 'aviso_abrir_producto', { page_section: cfg.section, search_term: want, encontrado: hit ? 1 : 0 });
+      if (hit) { st.ver = hit; st.verEtq = desdeBuscador ? 'Buscaste: ' : 'Tu aviso: '; st.shown = PAGE; syncFilters(); render(); toResults(); }
     }
     aplicarVer();
+    /* #q=<texto>: el buscador del menu. Cuando alguien busca «samsung» y elige
+       «Samsung en Televisiones», llega a esta pagina con el texto ya escrito en
+       la caja de buscar, con su chip para quitarlo, en vez de aterrizar en una
+       lista de 219 teles donde tendria que volver a teclear lo mismo. */
+    function aplicarQ() {
+      var qm = /^#q=(.+)$/.exec(location.hash);
+      if (!qm) return;
+      var txt = ''; try { txt = decodeURIComponent(qm[1]); } catch (e) { txt = qm[1]; }
+      txt = txt.trim();
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      if (!txt) return;
+      ga('buscar_listado', { search_term: txt, page_section: cfg.section, origen: 'buscador_menu' });
+      st.q = txt.toLowerCase(); st.shown = PAGE;
+      var inp = $('cl-search-in'); if (inp) inp.value = txt;
+      syncFilters(); render(); toResults();
+    }
+    aplicarQ();
+    window.addEventListener('hashchange', aplicarQ);
     /* Tambien al cambiar el hash estando ya en la pagina: dos productos de la misma
        categoria en un mismo correo son dos enlaces que solo se diferencian en el
        hash, asi que el segundo no recarga nada y sin esto no haria absolutamente

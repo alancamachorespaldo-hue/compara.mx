@@ -23,7 +23,30 @@
     }
   }
 
+  /* El motor de productos y marcas (js/buscador.js + su índice). Se baja al
+     primer tecleo, no al abrir el panel: quien solo quiere la lista de
+     categorías no tiene por qué pagar el índice de 3,000 productos. */
+  function withMotor(fn) {
+    if (window.CMXBuscador && window.CMXBuscador.listo) { fn(); return; }
+    var q = (window.__cmxBQ = window.__cmxBQ || []);
+    q.push(fn);
+    if (window.__cmxBL) return;
+    window.__cmxBL = 1;
+    function arrancar() {
+      window.CMXBuscador.cargar().then(function () {
+        (window.__cmxBQ || []).forEach(function (f) { try { f(); } catch (e) {} });
+        window.__cmxBQ = [];
+      }).catch(function () { window.__cmxBQ = []; });
+    }
+    if (window.CMXBuscador) { arrancar(); return; }
+    var sc = document.createElement('script');
+    sc.src = '/js/buscador.js';
+    sc.onload = arrancar;
+    document.head.appendChild(sc);
+  }
+
   var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var ga = function (name, params) { if (typeof window.gtag === 'function') { try { window.gtag('event', name, params || {}); } catch (e) {} } };
 
   function injectCSS() {
@@ -55,6 +78,14 @@
       '.sitenav-cat .ds{font-size:12px;color:#64748b;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
       '.sitenav-cat .ar{color:#cbd5e1;flex-shrink:0}',
       '#sitenav-empty{padding:24px 12px;text-align:center;color:#64748b;font-size:13px}',
+      '#sitenav-load{padding:14px 12px;color:#64748b;font-size:13px}',
+      '.sitenav-all{background:#f0f8f3;margin-bottom:4px}',
+      '.sitenav-all .nm{color:#006847}',
+      '.sitenav-all .nm b{background:#006847;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:4px}',
+      '.sitenav-cat .nm.w2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.3}',
+      '.sitenav-cat .ds b{color:#006847;font-weight:800}',
+      '.sitenav-cat.pr{align-items:flex-start}',
+      '.sitenav-cat.pr .em{font-size:18px;margin-top:2px}',
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'sitenav-css';
@@ -72,7 +103,7 @@
       '<div id="sitenav-panel">' +
       '  <div id="sitenav-top">' +
       '    <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
-      '    <input id="sitenav-input" type="search" placeholder="Buscar categoría…" autocomplete="off" aria-label="Buscar">' +
+      '    <input id="sitenav-input" type="search" placeholder="Busca un producto, marca o categoría…" autocomplete="off" aria-label="Buscar">' +
       '    <button id="sitenav-close" aria-label="Cerrar">✕</button>' +
       '  </div>' +
       '  <div id="sitenav-list"></div>' +
@@ -81,27 +112,70 @@
     ov.addEventListener('click', function (e) { if (e.target === ov) closePanel(); });
     document.getElementById('sitenav-close').addEventListener('click', closePanel);
     document.getElementById('sitenav-input').addEventListener('input', function () { renderList(this.value); });
+    document.getElementById('sitenav-input').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      var v = this.value.trim();
+      if (!v) return;
+      e.preventDefault();
+      location.href = '/buscar/?q=' + encodeURIComponent(v);
+    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
     renderList('');
   }
 
   function renderList(q) {
     var list = document.getElementById('sitenav-list');
+    if (!list) return;
     var CATS = window.CMX_CATS || [];
     var SUBS = window.CMX_SUBS || [];
-    var n = norm(q);
+    var raw = String(q || '').trim();
+    var n = norm(raw);
     function hit(c) {
       return norm(c.name).includes(n) || norm(c.sub).includes(n) || (c.tags || []).some(function (t) { return norm(t).includes(n) || n.includes(norm(t)); });
     }
     var cats = CATS.filter(function (c) { return !n || hit(c); });
     var subs = n ? SUBS.filter(function (c) { return hit(c) && !cats.some(function (x) { return x.url === c.url; }); }) : [];
     function row(c) {
-      return '<a class="sitenav-cat" href="' + c.url + '" data-cat="' + c.name + '"><span class="em">' + c.icon + '</span><span class="tx"><span class="nm">' + c.name + '</span><span class="ds">' + c.sub + '</span></span><span class="ar">›</span></a>';
+      return '<a class="sitenav-cat" href="' + esc(c.url) + '" data-cat="' + esc(c.name) + '"><span class="em">' + c.icon + '</span><span class="tx"><span class="nm">' + esc(c.name) + '</span><span class="ds">' + esc(c.sub) + '</span></span><span class="ar">›</span></a>';
     }
+    function rowMarca(m) {
+      return '<a class="sitenav-cat" href="' + esc(m.url) + '" data-cat="' + esc(m.marca + ' · ' + m.cat.t) + '"><span class="em">' + m.cat.ic + '</span><span class="tx"><span class="nm">' + esc(m.marca) + ' en ' + esc(m.cat.t) + '</span><span class="ds">' + m.n + (m.n === 1 ? ' producto' : ' productos') + '</span></span><span class="ar">›</span></a>';
+    }
+    function rowProd(p) {
+      var pr = window.CMXBuscador ? window.CMXBuscador.precio(p.precio) : '';
+      return '<a class="sitenav-cat pr" href="' + esc(p.url) + '" data-cat="' + esc(p.cat.t) + '"><span class="em">' + p.cat.ic + '</span><span class="tx"><span class="nm w2">' + esc(p.nombre) + '</span><span class="ds">' + esc(p.cat.t) + (pr ? ' · <b>' + pr + '</b>' : '') + '</span></span><span class="ar">›</span></a>';
+    }
+
+    /* Marcas y productos: solo con algo escrito, y solo si el índice ya está.
+       Mientras llega se avisa, para que la lista no parezca el resultado final. */
+    var extra = { marcas: [], prods: [], total: 0, cargando: false };
+    if (n) {
+      if (window.CMXBuscador && window.CMXBuscador.listo) {
+        extra = window.CMXBuscador.buscar(raw, { tope: 10, topeMarcas: 6 });
+      } else {
+        extra.cargando = true;
+        withMotor(function () {
+          var inp = document.getElementById('sitenav-input');
+          if (inp && norm(inp.value.trim()) === n) renderList(inp.value);
+        });
+      }
+    }
+
+    /* La fila que abre `/buscar/`. Va ARRIBA y es lo que hace Enter: el panel
+       enseña una muestra, y quien escribe «samsung» quiere los 131 productos. */
     var html = '';
-    if (cats.length) html += '<div class="ttl">Nuestras comparativas</div>' + cats.map(row).join('');
+    if (n) {
+      html += '<a class="sitenav-cat sitenav-all" href="/buscar/?q=' + encodeURIComponent(raw) + '">'
+        + '<span class="em">🔎</span><span class="tx"><span class="nm">Ver todo lo de «' + esc(raw) + '»'
+        + (extra.total ? ' <b>' + extra.total + '</b>' : '') + '</span>'
+        + '<span class="ds">Todos los resultados, por categoría</span></span><span class="ar">›</span></a>';
+    }
+    if (cats.length) html += '<div class="ttl">' + (n ? 'Categorías' : 'Nuestras comparativas') + '</div>' + cats.map(row).join('');
     if (subs.length) html += '<div class="ttl">Más destinos</div>' + subs.map(row).join('');
-    if (!cats.length && !subs.length) html = '<div id="sitenav-empty">Sin coincidencias. Prueba con «proteína», «celulares», «laptop»…</div>';
+    if (extra.marcas.length) html += '<div class="ttl">Por marca</div>' + extra.marcas.map(rowMarca).join('');
+    if (extra.prods.length) html += '<div class="ttl">Productos' + (extra.total > extra.prods.length ? ' (' + extra.total + ')' : '') + '</div>' + extra.prods.map(rowProd).join('');
+    if (extra.cargando) html += '<div id="sitenav-load">Buscando productos…</div>';
+    if (!html) html = '<div id="sitenav-empty">Sin coincidencias. Prueba con «proteína», «samsung» o «freidora».</div>';
     list.innerHTML = html;
     [].forEach.call(list.querySelectorAll('.sitenav-cat'), function (a) {
       a.addEventListener('click', function () { ga('category_click', { category: a.getAttribute('data-cat') || '', source: 'mobile_search' }); });
@@ -131,7 +205,7 @@
     var nav = document.getElementById('cmx-hd') || document.querySelector('nav');
     var bar = document.createElement('div');
     bar.id = 'sitenav-bar';
-    bar.innerHTML = '<button type="button" aria-label="Buscar categoría"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Buscar categoría…</span></button>';
+    bar.innerHTML = '<button type="button" aria-label="Buscar categoría"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Busca un producto, marca o categoría…</span></button>';
     if (nav && nav.parentNode) nav.parentNode.insertBefore(bar, nav.nextSibling);
     else document.body.insertBefore(bar, document.body.firstChild);
     bar.querySelector('button').addEventListener('click', openPanel);
