@@ -206,21 +206,7 @@ Compara las mejores freidoras de aire en Mercado Libre y Amazon México 2026. Pr
       "name": "[Título de la lista de productos]",
       "numberOfItems": [N],
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@type": "Product",
-            "name": "[nombre real del producto]",
-            "offers": {
-              "@type": "AggregateOffer",
-              "lowPrice": "[precio más bajo entre ML y Amazon]",
-              "highPrice": "[precio más alto entre ML y Amazon]",
-              "priceCurrency": "MXN",
-              "offerCount": 2
-            }
-          }
-        }
+        {"@type": "ListItem", "position": 1, "name": "[nombre real del producto]"}
       ]
     },
     {
@@ -234,8 +220,28 @@ Compara las mejores freidoras de aire en Mercado Libre y Amazon México 2026. Pr
 
 **Reglas para ItemList:**
 - Incluye TODOS los productos activos de la página (los que leíste en el Paso 1).
-- Los precios deben coincidir con los que se muestran en la página — no inventes ni pongas precios de la BD sin verificar que están en el HTML.
-- Si hay descuentos activos, usa `lowPrice` con el precio de oferta.
+- **NADA DE PRECIOS AQUÍ, y no es una preferencia de estilo (22-dic-2026).** Hasta hoy esta
+  plantilla pedía `{"item": {"@type": "Product", ..., "offers": {"@type": "AggregateOffer",
+  "lowPrice": ...}}}` y eso rompió el sitio por los dos lados:
+  · **Sin el precio, el item es INVÁLIDO.** Un `Product` en el JSON-LD obliga a llevar `offers`,
+    `review` o `aggregateRating`; sin ninguno, Google lo rechaza. Search Console lo reportó el
+    21-dic-2026 en `/mascotas/perros/croquetas/` («Debe especificarse "offers", "review" o
+    "aggregateRating"»), y el mismo defecto estaba en `/hogar/salas/` y
+    `/tecnologia/lentes-inteligentes/`: 15 elementos.
+  · **Con el precio, MIENTE a los pocos días.** Este JSON-LD se escribe A MANO y **ningún script
+    lo actualiza**: `precios-por-link.mjs` toca el array de la página, no esto. En
+    `/tecnologia/smartwatches/`, que sí los llevaba, 2 de 5 ya no cuadraban con la página (913
+    contra 1,333 reales, un 46% de diferencia). Un precio en datos estructurados distinto del que
+    se ve en la página es justo lo que Google castiga.
+- Por eso el item es un `ListItem` con `name` y nada más: dice qué hay en la página, no promete
+  un precio. Es el formato de «página de resumen» de Google y es lo que ya usan `/laptops/` y
+  `/electrodomesticos/cafeteras/`, que nunca han dado un error.
+- **El `Product` con `offers` sí existe, pero en otra página**: las de
+  `/precios/<sección>/<slug>/`, que escribe `generar-paginas-producto.mjs` con el precio de la
+  corrida de ese día. Ahí el precio lo mantiene un script, que es la única forma de que no
+  envejezca. Si quieres resultado enriquecido de producto, el camino es dar de alta esa sección,
+  no escribir precios a mano en el listado.
+- `check-site.js` falla si vuelve a aparecer un `Product` sin `offers`/`review`/`aggregateRating`.
 
 ### Guía / artículo
 

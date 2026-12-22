@@ -40,6 +40,42 @@ const LAYOUT_EXEMPT = new Set(['video-resenas.html']); // herramienta interna co
 // esto no lleva lista de excepciones: aplica a toda página indexable, sin deuda.
 const TITLE_MAX = 70, DESC_MAX = 160, DESC_MIN = 25;
 
+/* UN `Product` SIN PRECIO NO ES UN PRODUCTO PARA GOOGLE (22-dic-2026).
+   Un nodo `Product` del JSON-LD tiene que llevar `offers`, `review` o
+   `aggregateRating`; sin ninguno de los tres, Google lo marca como elemento
+   INVÁLIDO y la página pierde el resultado enriquecido. Search Console lo
+   reportó el 21-dic-2026 en `/mascotas/perros/croquetas/` y el mismo defecto
+   estaba, sin avisar todavía, en `/hogar/salas/` y
+   `/tecnologia/lentes-inteligentes/`: 15 elementos en total, todos escritos por
+   la plantilla vieja de la skill `comparalo-mejorar-seo`.
+   En un listado el item correcto es un `ListItem` con `name` a secas (lo que ya
+   hacían `/laptops/` y `/electrodomesticos/cafeteras/`): dice qué hay en la
+   página y no promete un precio que nadie mantiene. El `Product` con `offers`
+   vive en `/precios/<sección>/<slug>/`, donde el precio lo escribe
+   `generar-paginas-producto.mjs` en cada corrida.
+   Mira TODO el JSON-LD, esté el nodo donde esté: suelto, en `@graph` o dentro
+   del `item` de un `ListItem`, que es justo donde estaban los 15. */
+function productosSinOferta(ld) {
+  const fallos = [];
+  const visto = new Set();
+  const anda = (n) => {
+    if (!n || typeof n !== 'object' || visto.has(n)) return;
+    visto.add(n);
+    if (Array.isArray(n)) { for (const x of n) anda(x); return; }
+    const t = n['@type'];
+    const tipos = Array.isArray(t) ? t : [t];
+    if (tipos.includes('Product')
+        && !('offers' in n) && !('review' in n) && !('aggregateRating' in n)) {
+      const nom = String(n.name || '(sin nombre)').slice(0, 60);
+      fallos.push(`Product sin offers/review/aggregateRating: «${nom}» `
+        + '(en un listado usa { "@type": "ListItem", "position": N, "name": "…" })');
+    }
+    for (const k of Object.keys(n)) anda(n[k]);
+  };
+  anda(ld);
+  return fallos;
+}
+
 const errors = [];
 const err = (file, msg) => errors.push(`${file}: ${msg}`);
 let pages = 0, redirects = 0;
@@ -98,7 +134,9 @@ for (const abs of walk(ROOT)) {
   if (!isRedirect) {
     for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi)) {
       if (/application\/ld\+json/.test(m[1])) {
-        try { JSON.parse(m[2]); } catch (e) { err(file, `JSON-LD inválido: ${e.message.slice(0, 80)}`); }
+        let ld = null;
+        try { ld = JSON.parse(m[2]); } catch (e) { err(file, `JSON-LD inválido: ${e.message.slice(0, 80)}`); }
+        if (ld) for (const falta of productosSinOferta(ld)) err(file, falta);
       } else if (!/type="(?!text\/javascript|module)/.test(m[1])) {
         try { new vm.Script(m[2]); } catch (e) { err(file, `error de sintaxis JS: ${e.message.slice(0, 80)}`); }
       }
