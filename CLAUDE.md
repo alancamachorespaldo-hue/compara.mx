@@ -781,11 +781,17 @@ atributos trae con qué cobertura. Lo que se aprendió al hacerlo, y que vale pa
   `aplicar-nuevos.mjs` escriba el producto nuevo con la forma que ya tiene su categoría. Un
   `mapa` puede además mandar un atributo a VARIAS claves (`TOTAL_CAPACITY: ['capacidadTotal',
   'capacidadL']`, el mismo dato como texto y como número, que es como ya está refrigeradores).
-- **Android se queda fuera, y no es un olvido.** En `/celulares/android/` la variante es
-  (capacidad, RAM) con campos `storage`/`ram`, mientras iPhone guarda `almacenamientoGB`: el «ya
-  lo tenemos» de `descubrir-catalogo.mjs`, `agregarVariantes()` y `altaVariante()` solo saben
-  leer la forma de iPhone (y `altaVariante` escribe `apple-…` y `marca:'Apple'` a mano). Darle
-  descubrimiento a Android es escribir primero la regla de alta para su forma.
+- **Android ENTRA, con su propia regla de alta** (dic-2026; antes estaba fuera porque su
+  variante es (capacidad, RAM) con campos `storage`/`ram` y iPhone guarda `almacenamientoGB`).
+  Hoy tiene `altaVarianteAndroid()` y, a diferencia de iPhone, **crea la familia sola** con
+  `crearFamiliaAndroid()` + `agregarFamilias()`: en Android la API sí da lo que una familia
+  pinta. Los nombres de atributo que lee `camposFamiliaAndroid()` son los de ML **en castellano**
+  («Modelo del procesador», «Con NFC», «Capacidad de la batería»), no las claves inglesas.
+  **Y `normalizarModelo()` borra el «5G»**, así que «A16» y «A16 5G» son el mismo nombre para
+  `resolverFamilia()`. Eso es lo que salva el caso del 22-dic-2026: con las dos familias
+  escritas, el alta NO adivina, responde `ambigua: dime cuál con modeloBase`, y se publica
+  pasando `modeloBase` en el JSON. Con una sola familia habría metido el 5G dentro del 4G sin
+  decir nada.
 - Cobertura de atributos, por si hay que decidir qué exigir: televisiones es la mejor de todas
   (pulgadas 138 de 140 activos, resolución 116, panel 112), laptops y lavadoras van bien (RAM 74
   de 76, capacidad 57 de 62), y los suplementos son los peores — los datos por porción (EPA, DHA,
@@ -819,6 +825,21 @@ atributos trae con qué cobertura. Lo que se aprendió al hacerlo, y que vale pa
   pero 5 de 8 en los nuevos, `DISPLAY_REFRESH_RATE` 0 %. Y **no se mapean `usb` ni `zoom`**: en
   esta página son números editoriales (versión de USB, aumento del tele), no lo que da la API
   («USB-C»), así que volcarlos pintaría basura.
+
+**UNA FAMILIA DE ANDROID NO ES UN NOMBRE, ES UN TELÉFONO (22-dic-2026).** `/celulares/android/`
+tenía el mismo teléfono en dos familias, dos veces, y la API lo zanjó: `oppo-reno14` y
+`oppo-reno14-5g` eran los dos *Línea Reno / Modelo Reno14*, 5G, Dimensity 8350, 6.59" y 512/12
+(se quedó `MLM74343693`); `samsung-a16` y `samsung-a16-5g` eran los dos *Modelo A16*, `SM-A165M`
+y **red 4G** — el «5G» del sitio no lo respaldaba ninguna ficha, y la guía de menos de $5,000 le
+dedicaba una sección entera a ese teléfono como «la opción 5G más accesible». Al fusionar, la
+variante que sale **no se borra de la base**: en una página de familias es una variante, así que
+queda oculta con `_motivoBaja` y `_bajaFecha`, conservando `mlId`, precio e imagen.
+El A16 5G de verdad es **`MLM62494613`** (Exynos 1330, red 5G, 6.6"); su familia se escribió el
+mismo día con `crearFamiliaAndroid()` y nace con `variantes: []`, que **la página no pinta** (una
+familia sin nada que comprar no sale en el listado). Se llena al publicar esa ficha desde la
+bandeja **con `modeloBase: 'samsung-a16-5g'` en el JSON**, por lo del «5G» que se normaliza.
+Antes de fusionar dos familias, preguntarle a `/products/{id}` por las dos: el nombre que les
+pusimos no es prueba de nada.
 
 ## El panel: Centro de Control (decisión del 25-nov-2026)
 
