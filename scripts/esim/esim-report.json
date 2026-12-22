@@ -1,10 +1,10 @@
 {
- "generado": "2026-12-22T00:44:00.953Z",
+ "generado": "2026-12-22T01:42:58.252Z",
  "tiendas": {
   "simbye": {
    "tienda": "simbye",
-   "archivo": "107814-retail-de_DE.csv.zip → 107814-retail-de_DE.csv",
-   "fechaArchivo": "2026-12-19T17:51:03.317Z",
+   "archivo": "simbye (descargado de ESIM_SIMBYE_FEED_URL)",
+   "fechaArchivo": "2026-12-22T01:43:01.364Z",
    "columnas": 69,
    "leidas": 784,
    "validas": 784,
@@ -13,11 +13,10 @@
    "avisos": [],
    "duplicados": [],
    "monedas": {
-    "EUR": 784
+    "GBP": 784
    },
-   "fechaCatalogo": "2026-12-19T17:51:03.317Z",
-   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)",
-   "estaCorrida": "sin catálogo: se conserva la importación anterior"
+   "fechaCatalogo": "2026-12-22T01:43:01.364Z",
+   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
   },
   "wanderly": {
    "tienda": "wanderly",
@@ -335,7 +334,8 @@
     "USD": 6870
    },
    "fechaCatalogo": "2026-12-21T19:49:28.461Z",
-   "fechaCatalogoOrigen": "last_updated más reciente del catálogo"
+   "fechaCatalogoOrigen": "last_updated más reciente del catálogo",
+   "estaCorrida": "sin catálogo: se conserva la importación anterior"
   }
  },
  "pendientes": []
