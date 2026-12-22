@@ -295,7 +295,7 @@
     el.className = 'cl-card es-card es-bancard';
     el.setAttribute('aria-label', nom + ' (' + t.banEtiqueta + ')');
     el.innerHTML = '<p class="es-ban-tag">' + esc(t.banEtiqueta) + '</p><a href="' + esc(b.href) + '" target="_blank" rel="sponsored nofollow noopener" data-banner="' + esc(k) + '">'
-      + (banVer ? '<img src="' + esc(b.img) + '" alt="' + esc(nom) + '" loading="lazy" decoding="async">' : '<span class="es-ban-ph">' + esc(fmt(t.banLocal, { tienda: nom })) + '</span>') + '</a>';
+      + (banVer ? '<img src="' + esc(b.img) + '" alt="' + esc(nom) + '" loading="lazy" decoding="async">' : '<span class="es-ban-ph">' + esc(fmt((/(^|\.)comparalo\.mx$/.test(location.hostname) && t.banBot) || t.banLocal, { tienda: nom })) + '</span>') + '</a>';
     return (BAN[k] = el);
   }
   function ponerBanners(grid, lst) {
