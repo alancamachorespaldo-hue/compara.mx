@@ -185,3 +185,25 @@ body { background: #fff; color: var(--hm-text); }
   .hm-cat, .hm-guide, .hm-deal { transition: none; }
   .hm-cat:hover, .hm-guide:hover, .hm-deal:hover { transform: none; }
 }
+
+/* ── Banner de Compáralo eSIM ─────────────────────────────── */
+.hm-esim { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 24px 28px; border-radius: 20px; color: #fff; background: radial-gradient(120% 140% at 85% 20%, #0A7A4E 0%, var(--hm-green) 40%, var(--hm-green-deep) 100%); box-shadow: 0 8px 24px rgba(1,58,43,.18); }
+.hm-esim-ic { width: 68px; height: 68px; border-radius: 18px; background: rgba(255,255,255,.14); display: grid; place-items: center; color: #fff; }
+.hm-esim-k { margin: 0 0 4px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #9BE3B5; }
+.hm-esim h2 { margin: 0 0 6px; font-size: 26px; line-height: 1.15; letter-spacing: -.8px; font-weight: 800; color: #fff; }
+.hm-esim-tx > p:not(.hm-esim-k) { margin: 0 0 12px; font-size: 15px; line-height: 1.45; color: rgba(255,255,255,.88); max-width: 640px; }
+.hm-esim-dests { display: flex; flex-wrap: wrap; gap: 6px; }
+.hm-esim-dests a { font-size: 13px; font-weight: 700; color: #fff; border: 1.5px solid rgba(255,255,255,.45); border-radius: 999px; padding: 4px 12px; }
+.hm-esim-dests a:hover { background: rgba(255,255,255,.14); color: #fff; }
+.hm-esim-cta { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 26px; border-radius: 999px; background: #fff; color: var(--hm-green); font-size: 17px; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.hm-esim-cta:hover { background: var(--hm-green-soft); color: var(--hm-green-dark); }
+@media (max-width: 860px) {
+  .hm-esim { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px 16px; border-radius: 16px; }
+  .hm-esim-ic { display: none; }
+  .hm-esim h2 { font-size: 20px; letter-spacing: -.5px; }
+  .hm-esim-tx > p:not(.hm-esim-k) { font-size: 14px; margin-bottom: 10px; }
+  .hm-esim-dests { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+  .hm-esim-dests::-webkit-scrollbar { display: none; }
+  .hm-esim-dests a { flex: 0 0 auto; }
+  .hm-esim-cta { justify-content: center; height: 46px; font-size: 16px; }
+}

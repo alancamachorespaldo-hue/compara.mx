@@ -517,6 +517,25 @@ footer{background:var(--tx);padding:34px 0 24px;color:#fff}
 </section>
 <hr class="hm-rule">
 
+<!-- Banner de Compáralo eSIM: lleva al comparador. Sin marcas de tiendas ni precios (los términos
+     de Simbye no permiten precios ni «gratis» junto a un anuncio) y sin enlaces de afiliado. -->
+<section class="hm-sec" aria-labelledby="hm-esim-h">
+  <div class="hm-esim">
+    <div class="hm-esim-ic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+    <div class="hm-esim-tx">
+      <p class="hm-esim-k">Nuevo · Compáralo eSIM</p>
+      <h2 id="hm-esim-h">¿Vas a viajar a otro país? Llega con internet desde que aterrizas</h2>
+      <p>Compra una eSIM de datos antes de salir y evita el roaming. Compara planes por país, GB, días y precio, con su conversión a pesos.</p>
+      <nav class="hm-esim-dests" aria-label="eSIM por destino"><a href="/esim/estados-unidos/" data-esim="estados-unidos">Estados Unidos</a><a href="/esim/espana/" data-esim="espana">España</a><a href="/esim/japon/" data-esim="japon">Japón</a><a href="/esim/canada/" data-esim="canada">Canadá</a><a href="/esim/reino-unido/" data-esim="reino-unido">Reino Unido</a><a href="/esim/francia/" data-esim="francia">Francia</a></nav>
+    </div>
+    <a class="hm-esim-cta" href="/esim/" data-esim="hub">Comparar eSIM <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-esim]');if(!a||!a.closest('.hm-esim'))return;
+if(typeof gtag==='function')gtag('event','click_banner_eSIM_inicio',{page_section:'home_esim',destino:a.getAttribute('href')});});
+</script>
+
 <section class="hm-sec" id="guias-compra" aria-labelledby="guides-h">
   <div class="hm-head">
     <h2 id="guides-h"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#00843D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>Guías de compra</h2>
