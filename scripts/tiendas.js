@@ -84,6 +84,52 @@ export const TIENDAS = {
       precioAntesFiable: 'solo-si-menor',  // usar product_price_old solo si es < precio actual
     },
   },
+
+  // ── eSIM de viaje (Compáralo eSIM, dic-2026) ─────────────────────────────────────────────
+  // No son tiendas de productos físicos: venden PLANES de datos. Viven en su propia sección
+  // (/esim/, /en/esim/, /de/esim/) y su importador es scripts/importar-esim.mjs, pero se
+  // registran aquí para que el nombre, la afiliación y el tracking salgan de UN solo sitio.
+  // A diferencia de HONOR, su moneda NO es MXN y NUNCA se reescribe: el precio se guarda y se
+  // enseña en la moneda del feed; la conversión es orientativa y se hace en el navegador con
+  // assets/data/esim/tipos-cambio.json (scripts/esim-tipos-cambio.mjs).
+  simbye: {
+    nombre: 'Simbye',
+    logo: null,                    // sin logo oficial en el repo: la tarjeta pinta el nombre (ver README-esim.md)
+    color: '#0f172a',
+    boton: 'Ver en Simbye',
+    botonCorto: 'Simbye',
+    afiliacion: 'awin',
+    vertical: 'esim',
+    advertiserId: '107814',        // awinmid que trae el propio feed en cada aw_deep_link (verificado en las 784 filas)
+    publisherId: '3148038',        // awinaffid, el mismo de HONOR
+    fuente: 'awin-feed',
+    moneda: 'EUR',                 // el feed 107814-retail-de_DE trae "2.95 EUR" en las 784 filas
+    // El feed ya trae el enlace rastreado (columna aw_deep_link). Se usa TAL CUAL: no se
+    // reconstruye ni se le agregan parámetros. Abre la página del DESTINO, no del plan exacto.
+    tracking: { modo: 'feed', columna: 'aw_deep_link' },
+    condiciones: 'Comisión 15%, cookie 30 días; prohíbe paid search; solo cupones emitidos por Simbye.',
+  },
+  wanderly: {
+    nombre: 'Wanderly',
+    logo: null,
+    color: '#0f172a',
+    boton: 'Ver en Wanderly',
+    botonCorto: 'Wanderly',
+    afiliacion: 'awin',
+    vertical: 'esim',
+    // PENDIENTE: el awinmid de Wanderly NO está en el repositorio ni en catalog.csv. Se copia del
+    // panel de Awin (Anunciantes → Wanderly → «Advertiser ID») o del enlace que da su generador
+    // de enlaces. Mientras sea null, importar-esim.mjs NO publica ningún plan de Wanderly: sus
+    // campos `url`/`buy_url` son enlaces directos, no de afiliado, y no se usan como sustituto.
+    advertiserId: null,
+    publisherId: '3148038',
+    fuente: 'catalogo-publico',
+    moneda: 'USD',                 // catalog.csv trae currency=USD en las 6,870 filas
+    // Deep link estándar de Awin (el mismo formato que trae el feed de Simbye):
+    //   https://www.awin1.com/cread.php?awinmid=<advertiserId>&awinaffid=<publisherId>&ued=<buy_url>
+    tracking: { modo: 'deeplink', columnaDestino: 'buy_url' },
+    condiciones: 'Comisión 10%, cookie 30 días; acepta tráfico de México (confirmado por el anunciante).',
+  },
 };
 
 // Estados válidos de una oferta (ver cabecera).
@@ -97,6 +143,28 @@ export function tiendaRegistrada(id) {
 /** Config de una tienda, o undefined. */
 export function tiendaDe(id) {
   return TIENDAS[id];
+}
+
+/**
+ * awinDeepLink(tienda, destino) — enlace rastreado de Awin hacia `destino`, o null si falta algún
+ * dato de la tienda (advertiserId / publisherId). NUNCA devuelve el destino directo como
+ * sustituto: quien llama decide qué hacer con un null (importar-esim.mjs deja el plan fuera).
+ * Solo para tiendas cuyo tracking es `deeplink`; las de `feed` traen su enlace hecho.
+ */
+export function awinDeepLink(id, destino) {
+  const t = TIENDAS[id];
+  if (!t || t.afiliacion !== 'awin' || !t.advertiserId || !t.publisherId || !destino) return null;
+  if (!/^https:\/\//.test(destino)) return null;
+  return `https://www.awin1.com/cread.php?awinmid=${encodeURIComponent(t.advertiserId)}&awinaffid=${encodeURIComponent(t.publisherId)}&ued=${encodeURIComponent(destino)}`;
+}
+
+/** ¿Este enlace es un enlace rastreado de Awin de ESTA tienda y de NUESTRA cuenta? */
+export function esEnlaceAwinDe(id, link) {
+  const t = TIENDAS[id];
+  if (!t || !t.advertiserId || typeof link !== 'string') return false;
+  let u; try { u = new URL(link); } catch { return false; }
+  return u.hostname === 'www.awin1.com' && u.searchParams.get('awinmid') === String(t.advertiserId)
+    && u.searchParams.get('awinaffid') === String(t.publisherId) && !!u.searchParams.get('ued');
 }
 
 /**

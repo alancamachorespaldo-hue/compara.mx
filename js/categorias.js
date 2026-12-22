@@ -21,6 +21,7 @@ window.CMX_CATS = [
   { name: 'Hogar',                sub: 'Salas, sofás y muebles',                            icon: '🛋️', url: '/hogar/',                        tags: ['hogar','casa','muebles','mueble','decoracion'] },
   { name: 'Salas y sofás',        sub: 'En L, sofá cama, modulares, reclinables',           icon: '🛋️', url: '/hogar/salas/',                  tags: ['sala','salas','sofa','sofas','sillon','sillones','sofa cama','esquinera','love seat','loveseat','futon','reclinable'] },
   { name: 'Croquetas para perro', sub: 'Alimento seco por marca, etapa y tamaño de raza',   icon: '🐶', url: '/mascotas/perros/croquetas/',   tags: ['croqueta','croquetas','perro','perros','mascota','mascotas','alimento','comida para perro','dog','nupec','diamond','hills','pro plan','pedigree','purina','dog chow','beneful','kirkland','campidog'] },
+  { name: 'eSIM de viaje',          sub: 'Compara planes de datos por país',              icon: '🌐', url: '/esim/',                         tags: ['esim','e-sim','sim','chip','datos','internet','viaje','viajar','roaming','plan de datos','travel','extranjero'] },
   { name: 'Guías de compra',        sub: 'Guías de compra en Amazon México',               icon: '📦', url: '/guias-compra/',                 tags: ['guia','guias','comprar','compra','ofertas','recomendaciones','amazon'] }
 ];
 

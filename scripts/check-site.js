@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 import vm from 'vm';
 import { entradas, clavesDeDatos } from './categorias.js';
 import { leerArray } from './_html-precios.js';
-import { validarOferta } from './tiendas.js';
+import { validarOferta, esEnlaceAwinDe } from './tiendas.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['node_modules', '_interno', 'scripts', '.git', '.github', '.claude', 'admin']);
@@ -285,6 +285,43 @@ for (const { file, html } of guias) {
   const falta = bases.filter((b) => !ids.has(b));
   if (falta.length)
     err(file, `modeloBase que no es un id de ${pagina}, así que el botón "Comparar" no abriría nada: ${falta.join(', ')}`);
+}
+
+// ── Compáralo eSIM (dic-2026) ────────────────────────────────────────────────
+// 1) Todo plan publicado lleva un enlace de Awin de SU anunciante y de nuestro
+//    publisher: un `buy_url` directo del proveedor no paga comisión, y el catálogo
+//    de Wanderly lo trae en cada fila. 2) Los JSON que baja el navegador se leen.
+// 3) hreflang recíproco entre las tres versiones de cada página.
+{
+  const dirEsim = join(ROOT, 'assets/data/esim');
+  if (existsSync(dirEsim)) {
+    const leer = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch (e) { err(relative(ROOT, p).replace(/\\/g, '/'), `JSON ilegible: ${e.message}`); return null; } };
+    leer(join(dirEsim, 'destinos.json'));
+    leer(join(dirEsim, 'tipos-cambio.json'));
+    const dirPl = join(dirEsim, 'planes');
+    for (const f of existsSync(dirPl) ? readdirSync(dirPl) : []) {
+      const d = leer(join(dirPl, f));
+      for (const p of d?.planes || []) {
+        if (!esEnlaceAwinDe(p.t, p.link)) err(`assets/data/esim/planes/${f}`, `el plan ${p.id} no lleva un enlace de Awin válido de su tienda (no se publica un enlace directo)`);
+        if (!p.mon || typeof p.precio !== 'number') err(`assets/data/esim/planes/${f}`, `el plan ${p.id} no trae precio y moneda originales`);
+      }
+    }
+  }
+  const manif = join(ROOT, 'scripts/esim/paginas.json');
+  if (existsSync(manif)) {
+    const urls = JSON.parse(readFileSync(manif, 'utf8')).paginas || [];
+    const alt = new Map();
+    for (const u of urls) {
+      const abs = join(ROOT, u.replace(/^\//, ''), 'index.html');
+      if (!existsSync(abs)) { err(u, 'página de eSIM del manifiesto que no existe'); continue; }
+      const h = readFileSync(abs, 'utf8');
+      alt.set('https://comparalo.mx' + u, [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => m[2]));
+    }
+    for (const [u, hrefs] of alt) {
+      if (!hrefs.includes(u)) err(u, 'su hreflang no se incluye a sí misma');
+      for (const h of hrefs) if (alt.has(h) && !alt.get(h).includes(u)) err(u, `hreflang no recíproco con ${h}`);
+    }
+  }
 }
 
 if (errors.length) {

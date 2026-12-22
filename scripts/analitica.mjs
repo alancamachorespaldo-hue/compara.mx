@@ -112,7 +112,10 @@ const EV_LEAD = ['leads_form_submit'];
 const EV_ALTA = ['alerta_alta'];
 const EV_ALTA_OK = ['alerta_confirmada'];
 const EV_CLAVE = [].concat(EV_ML, EV_AMZ, EV_LEAD, EV_ALTA, EV_ALTA_OK,
-  ['click_ofertas_cta', 'filtro_bajada_precio', 'guide_open', 'compare_start']);
+  ['click_ofertas_cta', 'filtro_bajada_precio', 'guide_open', 'compare_start',
+   /* Compáralo eSIM (dic-2026): clic al proveedor de eSIM. NO se suma a «clics a tienda»
+      (ML + Amazon) para no cambiar en silencio la definición de ese KPI; se reporta aparte. */
+   'affiliate_click_esim']);
 
 /* ───────── fechas ───────── */
 const iso = (d) => d.toISOString().slice(0, 10);

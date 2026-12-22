@@ -1,0 +1,98 @@
+name: eSIM · catálogos y tipos de cambio
+
+# Mantiene al día Compáralo eSIM (/esim/, /en/esim/, /de/esim/).
+#
+#   · Tipos de cambio (scripts/esim-tipos-cambio.mjs): a diario. Si la fuente falla o salta
+#     más de 15% contra la tasa anterior, conserva el archivo anterior y la página avisa de la
+#     fecha de la tasa. Fuente configurable con la variable de repositorio ESIM_FX_URL.
+#   · Catálogos (scripts/importar-esim.mjs): solo si existe el secret de esa tienda.
+#       ESIM_SIMBYE_FEED_URL       URL de descarga del feed de Simbye en Awin (lleva la key:
+#                                  por eso es secret y el script NUNCA la imprime).
+#       ESIM_WANDERLY_CATALOG_URL  URL del catalog.csv de Wanderly.
+#     Una tienda sin secret conserva sus datos anteriores. Wanderly además necesita su
+#     awinmid en scripts/tiendas.js: sin él sus planes se omiten (no se publica buy_url).
+#   · Después regenera las páginas, el sitemap, valida y hace commit.
+#
+# El CSV del feed no se guarda en el repo: se baja a la carpeta temporal del runner.
+
+on:
+  schedule:
+    - cron: '20 12 * * *'   # 6:20 CDMX, después de la corrida de precios
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Saltar el freno del importador (catálogo mucho más chico que el anterior)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: datos-comparalo
+  cancel-in-progress: false
+
+jobs:
+  esim:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Tipos de cambio
+        env:
+          ESIM_FX_URL: ${{ vars.ESIM_FX_URL }}
+        run: node scripts/esim-tipos-cambio.mjs
+
+      - name: Importar catálogos (solo las tiendas con secret)
+        env:
+          ESIM_SIMBYE_FEED_URL: ${{ secrets.ESIM_SIMBYE_FEED_URL }}
+          ESIM_WANDERLY_CATALOG_URL: ${{ secrets.ESIM_WANDERLY_CATALOG_URL }}
+          FORZAR: ${{ inputs.forzar && '--forzar' || '' }}
+        run: |
+          if [ -z "$ESIM_SIMBYE_FEED_URL" ] && [ -z "$ESIM_WANDERLY_CATALOG_URL" ]; then
+            echo "Sin secrets de catálogo: se conservan los planes actuales."
+            exit 0
+          fi
+          node scripts/importar-esim.mjs $FORZAR
+
+      - name: Generar páginas
+        run: node scripts/generar-esim.mjs
+
+      - name: Sitemap
+        run: node scripts/generar-sitemap.js
+
+      - name: Revisar el sitio
+        run: node scripts/check-site.js
+
+      - name: Revisar que los datos estén sanos
+        run: node scripts/validar-datos.js
+
+      - name: Commit y push si hay cambios
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Por nombre: solo lo que produce esta corrida (incluye páginas nuevas y borradas
+          # dentro de esas rutas).
+          git add esim en/esim de/esim assets/data/esim scripts/esim sitemap.xml
+          if git diff --staged --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git commit -m "data(esim): catálogos y tipos de cambio $(date +'%Y-%m-%d')"
+          for intento in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::El rebase chocó con otro commit del remoto. No se publica nada; revísalo a mano."
+              exit 1
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push rechazado (intento $intento de 3); vuelvo a traer el remoto."
+          done
+          exit 1

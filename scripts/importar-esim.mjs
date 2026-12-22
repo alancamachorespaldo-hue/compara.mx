@@ -1,0 +1,380 @@
+#!/usr/bin/env node
+/**
+ * importar-esim.mjs — importa los catálogos de eSIM de viaje (Simbye y Wanderly) a un modelo
+ * normalizado y escribe los datos que lee Compáralo eSIM (/esim/, /en/esim/, /de/esim/).
+ *
+ * Uso:
+ *   node scripts/importar-esim.mjs --simbye=<feed.csv|feed.zip|feed.csv.gz> --wanderly=<catalog.csv> [--dry-run] [--forzar]
+ *   (en Actions: ESIM_SIMBYE_FEED_URL y ESIM_WANDERLY_CATALOG_URL; las URLs NUNCA se imprimen)
+ *
+ * Una tienda que no se pasa en esta corrida CONSERVA lo que ya tenía (con su fecha de catálogo):
+ * correr solo Wanderly no borra Simbye.
+ *
+ * QUÉ ESCRIBE
+ *   scripts/esim/planes.json        — todos los planes publicables, normalizados, con su fuente
+ *                                     (archivo, fila, URL de destino sin tracking, textos crudos de
+ *                                     los que se dedujo algo). Es la fuente de verdad del apartado.
+ *   scripts/esim/esim-report.json   — resumen por tienda: filas leídas, válidas, omitidas (y por
+ *                                     qué), errores por fila, moneda, fecha del catálogo, avisos.
+ *   scripts/esim/historico-esim.json— puntos de cambio de precio por plan (tienda:sku), en su moneda
+ *                                     original. Empieza HOY: no se simula ningún precio pasado.
+ *   assets/data/esim/destinos.json  — índice público: destinos, cuántos planes por tienda y tipo.
+ *   assets/data/esim/planes/<CC>.json — planes que cubren el país <CC> (los regionales se repiten
+ *                                     en cada país que cubren). Es lo único que baja el navegador.
+ *
+ * REGLAS (no son capricho; ver scripts/README-esim.md)
+ *   · No se publica un plan sin enlace rastreado. Simbye trae su aw_deep_link en el feed; Wanderly
+ *     necesita su advertiserId en tiendas.js. Su `url`/`buy_url` NO son enlaces de afiliado y nunca
+ *     se usan como sustituto: sin advertiserId, Wanderly queda fuera y el reporte lo dice.
+ *   · No se inventa ningún campo. Lo que el catálogo no trae queda en null y la página dice «dato no
+ *     proporcionado». hotspot / recarga / 5G solo son `true` si la fila lo dice explícitamente.
+ *   · El feed de Simbye dice availability=in_stock en TODAS las filas: no se usa como disponibilidad.
+ *   · El precio y la moneda originales no se tocan. Nada de conversión aquí.
+ *   · Una fila mala se registra y se salta; nunca tumba la importación. Pero si una tienda trae menos
+ *     de la mitad de los planes válidos de la corrida anterior, no se escribe esa tienda (freno),
+ *     salvo --forzar: un feed cortado a medias no debe vaciar el apartado.
+ */
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, readdirSync, unlinkSync } from 'fs';
+import { gunzipSync, inflateRawSync } from 'zlib';
+import { join, resolve, dirname, basename } from 'path';
+import { fileURLToPath } from 'url';
+import { TIENDAS, awinDeepLink, esEnlaceAwinDe } from './tiendas.js';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const args = Object.fromEntries(process.argv.slice(2).map((a) => {
+  const m = a.match(/^--([^=]+)(?:=(.*))?$/);
+  return m ? [m[1], m[2] ?? true] : [a, true];
+}));
+const DRY = !!args['dry-run'] || !!args.auditar;
+const FORZAR = !!args.forzar;
+// --auditar: normaliza también lo que no tiene tracking (para saber cuántos planes entrarían y con
+// qué avisos) pero lo sigue dejando FUERA. Implica --dry-run.
+const AUDITAR = !!args.auditar;
+const HOY = new Date().toISOString().slice(0, 10);
+const DIR_PRIV = join(ROOT, 'scripts/esim');
+const DIR_PUB = join(ROOT, 'assets/data/esim');
+const F_PLANES = join(DIR_PRIV, 'planes.json');
+const F_REPORTE = join(DIR_PRIV, 'esim-report.json');
+const F_HIST = join(DIR_PRIV, 'historico-esim.json');
+
+// ── lectura de archivos (csv, csv.gz o zip con un csv) ─────────────────────────
+function parseCSV(t) {
+  const rows = []; let i = 0, f = '', row = [], q = false;
+  while (i < t.length) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i += 2; continue; } q = false; i++; continue; } f += c; i++; continue; }
+    if (c === '"') { q = true; i++; continue; }
+    if (c === ',') { row.push(f); f = ''; i++; continue; }
+    if (c === '\r') { i++; continue; }
+    if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; i++; continue; }
+    f += c; i++;
+  }
+  if (f.length || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+/** Primer .csv de un zip (cabeceras locales; métodos 0 y 8). Sin dependencias, a propósito. */
+function csvDeZip(buf) {
+  let p = 0;
+  while (p + 30 <= buf.length && buf.readUInt32LE(p) === 0x04034b50) {
+    const metodo = buf.readUInt16LE(p + 8), comp = buf.readUInt32LE(p + 18);
+    const ln = buf.readUInt16LE(p + 26), lx = buf.readUInt16LE(p + 28);
+    const nombre = buf.slice(p + 30, p + 30 + ln).toString('utf8');
+    const ini = p + 30 + ln + lx;
+    if (/\.csv$/i.test(nombre)) {
+      const datos = buf.slice(ini, ini + comp);
+      return { nombre, txt: (metodo === 8 ? inflateRawSync(datos) : datos).toString('utf8') };
+    }
+    p = ini + comp;
+  }
+  throw new Error('el zip no trae ningún .csv legible');
+}
+function decodificar(buf, etiqueta) {
+  if (buf[0] === 0x50 && buf[1] === 0x4b) { const z = csvDeZip(buf); return { txt: z.txt, archivo: `${etiqueta} → ${z.nombre}` }; }
+  if (buf[0] === 0x1f && buf[1] === 0x8b) return { txt: gunzipSync(buf).toString('utf8'), archivo: etiqueta };
+  return { txt: buf.toString('utf8'), archivo: etiqueta };
+}
+async function leerFuente(valor, envUrl, nombre) {
+  if (valor && valor !== true) {
+    const ruta = resolve(String(valor));
+    const st = statSync(ruta);
+    const r = decodificar(readFileSync(ruta), basename(ruta));
+    return { ...r, fechaArchivo: st.mtime.toISOString() };
+  }
+  const url = process.env[envUrl];
+  if (!url) return null;
+  const res = await fetch(url, { headers: { 'user-agent': 'comparalo-esim-import/1.0' } });
+  // La URL de Awin lleva la API key: nunca se imprime, ni en el error.
+  if (!res.ok) throw new Error(`${nombre}: la descarga respondió ${res.status} (URL en ${envUrl}, no se imprime)`);
+  const r = decodificar(Buffer.from(await res.arrayBuffer()), `${nombre} (descargado de ${envUrl})`);
+  return { ...r, fechaArchivo: new Date().toISOString() };
+}
+const filas = (txt) => {
+  const r = parseCSV(txt.replace(/^\uFEFF/, ''));
+  const H = r[0].map((h) => h.trim());
+  return { H, datos: r.slice(1).map((x, i) => ({ fila: i + 2, ok: x.length === H.length, o: Object.fromEntries(H.map((h, j) => [h, (x[j] ?? '').trim()])) })).filter((x) => Object.values(x.o).some(Boolean)) };
+};
+
+// ── normalización ──────────────────────────────────────────────────────────────
+const ISO = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
+const esISO = (c) => /^[A-Z]{2}$/.test(c) && !!ISO.of(c);
+const num = (s) => { const n = parseFloat(String(s).replace(',', '.')); return Number.isFinite(n) ? n : null; };
+const bool = (s) => (s === 'true' || s === 'yes') ? true : (s === 'false' || s === 'no') ? false : null;
+const red = (s) => { const v = String(s || '').toUpperCase().replace(/\s+/g, ''); return /^(3G|4G|5G)(\/(3G|4G|5G))*$/.test(v) ? v : null; };
+
+/** Segmento del plan, del más específico al más general. Decide con qué se le compara. */
+function segmento(p) {
+  if (p.gratis) return 'gratis';
+  if (p.tel) return 'numero';
+  if (p.tipoDatos === 'ilimitado') return 'ilimitado';
+  if (p.tipoDatos === 'diario') return 'diario';
+  return 'total';
+}
+
+function normalizarSimbye(r, ctx) {
+  const o = r.o; const avisos = []; const t = TIENDAS.simbye;
+  const det = Object.fromEntries([...String(o.product_detail).matchAll(/eSIM:([^:]+):'([^']*)'/g)].map((m) => [m[1].trim(), m[2].trim()]));
+  if (!Object.keys(det).length) return { error: 'product_detail sin atributos eSIM' };
+  const pm = String(o.price).match(/^([\d.]+)\s+([A-Z]{3})$/);
+  if (!pm) return { error: `precio ilegible: "${o.price}"` };
+  const precio = num(pm[1]), moneda = pm[2];
+  if (!(precio > 0)) return { error: `precio no positivo: ${o.price}` };
+  if (o.sale_price) avisos.push('trae sale_price y no se usa (sin vigencia verificable)');
+  const paises = String(det['Coverage countries (ISO)'] || '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean);
+  if (!paises.length) return { error: 'sin países de cobertura' };
+  const malos = paises.filter((c) => !esISO(c));
+  if (malos.length) return { error: `códigos de país no ISO: ${malos.join(',')}` };
+  const vm = String(det.Validity || '').match(/^(\d+)\s*days?$/i);
+  if (!vm) return { error: `vigencia ilegible: "${det.Validity}"` };
+  const dias = +vm[1];
+  const ilim = bool(det.Unlimited) === true;
+  let gb = null, fup = null;
+  if (ilim) {
+    // "2 GB/day at full speed, then unlimited at 1 Mbps" / "50 GB at full 5G speed via AT&T, then unlimited at 512 kbps"
+    const th = String(det.Throttle || '');
+    const m = th.match(/([\d.]+)\s*GB(\/day)?\s+at full.*?then unlimited at ([\d.]+\s*[KM]bps)/i);
+    if (m) fup = { gb: +m[1], periodo: m[2] ? 'dia' : 'total', vel: m[3].replace(/\s+/, ' ') };
+    else avisos.push(`plan ilimitado con política ilegible: "${th}"`);
+  } else {
+    const dm = String(det.Data || '').match(/^([\d.]+)\s*GB$/i);
+    if (!dm) return { error: `datos ilegibles: "${det.Data}"` };
+    gb = +dm[1];
+  }
+  // coherencia con el título (el título lo escribe el anunciante; si no cuadra, se avisa)
+  if (gb != null && !new RegExp(`\\b${gb}\\s*GB`, 'i').test(o.title)) avisos.push(`el título no menciona ${gb} GB`);
+  const link = o.aw_deep_link;
+  if (!esEnlaceAwinDe('simbye', link)) return { omitir: 'sin_tracking', motivo: 'aw_deep_link ausente o de otra cuenta/anunciante' };
+  const sku = det['Product ID (stable)'] || o.mpn || o.id;
+  // '+33' → número incluido; 'no' → el feed dice explícitamente que no trae número; otra cosa → sin dato.
+  const tel = /^\+\d{1,4}$/.test(det['Phone number'] || '') ? det['Phone number'] : det['Phone number'] === 'no' ? false : null;
+  const recarga = bool(det['Rechargeable / top-up']); // 'undefined' en 37 filas → null
+  const p = {
+    id: `simbye:${sku}`, t: 'simbye', sku, n: o.title,
+    cob: det['Coverage type'] === 'regional' || paises.length > 1 ? 'region' : 'pais',
+    region: paises.length > 1 ? String(o.title).replace(/^Simbye\s+/, '').replace(/\s+\d.*$/, '').replace(/\s+(Data|Unlimited)$/i, '').trim() || null : null,
+    paises, tipoDatos: ilim ? 'ilimitado' : 'total', gb, fup, dias, precio, mon: moneda,
+    red: red(det.Network), ops: det.Carrier || null,
+    hotspot: bool(det['Hotspot / tethering']) === true ? true : null,
+    recarga, recargaTipo: null, tel, kyc: /no ID verification/i.test(o.description) ? false : null,
+    gratis: null, link,
+    act: null, // el feed no trae fecha por fila: vale la del catálogo
+  };
+  p.seg = segmento(p);
+  return { p, avisos, fuente: { archivo: ctx.archivo, fila: r.fila, destino: o.link, idFeed: o.id, crudo: { Data: det.Data, Throttle: det.Throttle, Validity: det.Validity } } };
+}
+
+function normalizarWanderly(r, ctx) {
+  const o = r.o; const avisos = [];
+  const precio = num(o.price);
+  if (precio == null || precio < 0) return { error: `precio ilegible: "${o.price}"` };
+  if (!/^[A-Z]{3}$/.test(o.currency)) return { error: `moneda ilegible: "${o.currency}"` };
+  const paises = String(o.coverage).split(',').map((s) => s.trim().toUpperCase()).filter(Boolean);
+  if (!paises.length) return { error: 'sin países de cobertura' };
+  const malos = paises.filter((c) => !esISO(c));
+  if (malos.length) return { error: `códigos de país no ISO: ${malos.join(',')}` };
+  const dias = parseInt(o.validity_days, 10);
+  if (!(dias > 0)) return { error: `vigencia ilegible: "${o.validity_days}"` };
+  const gbRaw = num(o.data_gb);
+  if (gbRaw == null || gbRaw < 0) return { error: `data_gb ilegible: "${o.data_gb}"` };
+  const gratis = o.free === 'true';
+  if (gratis && precio !== 0) return { error: 'marcado free pero con precio' };
+  if (!gratis && !(precio > 0)) return { error: 'precio 0 sin estar marcado como free' };
+  if (gratis && !o.terms) return { error: 'oferta gratis sin términos: no se publica una promoción sin condiciones' };
+  if (o.unlimited === 'true') avisos.push('unlimited=true: hoy no viene en ninguna fila; revisar cómo se muestra');
+  const tipoDatos = o.plan_kind === 'daily' || o.data_type === 'Daily Unlimited' ? 'diario' : 'total';
+  // "3GB/Day FUP1Mbps": la velocidad tras el tope diario solo la dice el NOMBRE del plan.
+  let fup = null;
+  const fm = String(o.name).match(/FUP\s*([\d.]+)\s*([KM]bps)/i);
+  if (fm) fup = { gb: gbRaw, periodo: tipoDatos === 'diario' ? 'dia' : 'total', vel: `${fm[1]} ${fm[2]}`, deNombre: true };
+  // topup_supported manda; topup_type a veces lo contradice (false + "Data Reloadable…"): se avisa y no se afirma.
+  const recarga = bool(o.topup_supported);
+  let recargaTipo = null;
+  if (recarga === true) recargaTipo = /days/i.test(o.topup_type) ? 'dias' : /data/i.test(o.topup_type) ? 'datos' : null;
+  if (recarga === false && /reloadable/i.test(o.topup_type) && !/non-reloadable/i.test(o.topup_type)) avisos.push('topup_supported=false pero topup_type dice recargable: se muestra «no»');
+  const dest = o.buy_url || o.url;
+  const link = awinDeepLink('wanderly', dest);
+  if (!link && !AUDITAR) return { omitir: 'sin_tracking', motivo: TIENDAS.wanderly.advertiserId ? 'buy_url no es https' : 'falta advertiserId de Wanderly en tiendas.js' };
+  const p = {
+    id: `wanderly:${o.sku || o.product_id}`, t: 'wanderly', sku: o.sku || o.product_id, n: o.name.replace(/\s{2,}/g, ' '),
+    cob: paises.length > 1 ? 'region' : 'pais',
+    region: paises.length > 1 ? (o.country_name || null) : null,
+    paises, tipoDatos, gb: gbRaw, fup, dias, precio, mon: o.currency,
+    red: red(o.network_speed), ops: null,
+    hotspot: bool(o.hotspot) === true ? true : null,
+    recarga, recargaTipo, tel: null, kyc: bool(o.kyc_required),
+    gratis: gratis ? { soloNuevos: o.new_user_only === 'true', soloApp: o.app_only === 'true', metodo: o.claim_method || null, terminos: o.terms } : null,
+    link, act: o.last_updated || null,
+  };
+  p.seg = segmento(p);
+  return { p, avisos, fuente: { archivo: ctx.archivo, fila: r.fila, destino: dest, idFeed: o.product_id, crudo: { name: o.name, data_type: o.data_type, topup_type: o.topup_type } } };
+}
+
+const ADAPTADORES = {
+  simbye: { normalizar: normalizarSimbye, columnas: ['id', 'title', 'price', 'aw_deep_link', 'product_detail', 'link'], env: 'ESIM_SIMBYE_FEED_URL' },
+  wanderly: { normalizar: normalizarWanderly, columnas: ['product_id', 'sku', 'name', 'coverage', 'data_gb', 'data_type', 'plan_kind', 'validity_days', 'price', 'currency', 'free', 'terms', 'buy_url'], env: 'ESIM_WANDERLY_CATALOG_URL' },
+};
+
+function importar(tienda, fuente) {
+  const ad = ADAPTADORES[tienda];
+  const { H, datos } = filas(fuente.txt);
+  const faltan = ad.columnas.filter((c) => !H.includes(c));
+  const rep = { tienda, archivo: fuente.archivo, fechaArchivo: fuente.fechaArchivo, columnas: H.length, leidas: datos.length, validas: 0, omitidas: {}, errores: [], avisos: [], duplicados: [], monedas: {}, fechaCatalogo: null };
+  if (faltan.length) { rep.errores.push({ fila: 1, error: `faltan columnas: ${faltan.join(', ')}` }); return { rep, planes: [], fuentes: {} }; }
+  const planes = new Map(); const fuentes = {};
+  let maxAct = null;
+  for (const r of datos) {
+    if (!r.ok) { rep.errores.push({ fila: r.fila, error: 'número de columnas distinto a la cabecera' }); continue; }
+    let out;
+    try { out = ad.normalizar(r, fuente); } catch (e) { out = { error: `excepción: ${e.message}` }; }
+    if (out.error) { rep.errores.push({ fila: r.fila, error: out.error }); continue; }
+    if (out.omitir) { rep.omitidas[out.omitir] = rep.omitidas[out.omitir] || { n: 0, motivo: out.motivo }; rep.omitidas[out.omitir].n++; continue; }
+    const p = out.p;
+    if (!p.link) { rep.auditadasSinTracking = (rep.auditadasSinTracking || 0) + 1; for (const a of out.avisos) rep.avisos.push({ fila: r.fila, id: p.id, aviso: a }); continue; }
+    // Deduplicar por tienda + SKU + cobertura (no por nombre).
+    const clave = `${p.id}|${p.paises.join(',')}`;
+    if (planes.has(clave)) { rep.duplicados.push({ fila: r.fila, id: p.id }); continue; }
+    if ([...planes.values()].some((x) => x.id === p.id)) { p.id = `${p.id}~${p.paises.join('-')}`; }
+    planes.set(clave, p);
+    fuentes[p.id] = out.fuente;
+    for (const a of out.avisos) rep.avisos.push({ fila: r.fila, id: p.id, aviso: a });
+    rep.monedas[p.mon] = (rep.monedas[p.mon] || 0) + 1;
+    if (p.act && (!maxAct || p.act > maxAct)) maxAct = p.act;
+  }
+  rep.validas = planes.size;
+  // Fecha del catálogo: la más nueva de las filas si el catálogo trae fecha; si no, la del archivo.
+  rep.fechaCatalogo = maxAct || fuente.fechaArchivo;
+  rep.fechaCatalogoOrigen = maxAct ? 'last_updated más reciente del catálogo' : 'fecha del archivo descargado (el feed no trae fecha por fila)';
+  return { rep, planes: [...planes.values()], fuentes };
+}
+
+// ── principal ─────────────────────────────────────────────────────────────────
+const leerJSON = (f, def) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return def; } };
+const previo = leerJSON(F_PLANES, { tiendas: {}, planes: [], fuentes: {} });
+const reportePrevio = leerJSON(F_REPORTE, { tiendas: {} });
+
+const resultado = { generado: new Date().toISOString(), tiendas: {}, planes: [], fuentes: {} };
+const reporte = { generado: resultado.generado, tiendas: {}, pendientes: [] };
+let algo = false;
+
+for (const tienda of Object.keys(ADAPTADORES)) {
+  let fuente = null;
+  try { fuente = await leerFuente(args[tienda], ADAPTADORES[tienda].env, tienda); }
+  catch (e) { console.error(`✗ ${tienda}: ${e.message}`); }
+  const anterior = previo.planes.filter((p) => p.t === tienda);
+  if (!fuente) {
+    // Sin catálogo en esta corrida: se conserva lo anterior tal cual.
+    resultado.tiendas[tienda] = previo.tiendas[tienda] || null;
+    resultado.planes.push(...anterior);
+    for (const p of anterior) if (previo.fuentes[p.id]) resultado.fuentes[p.id] = previo.fuentes[p.id];
+    reporte.tiendas[tienda] = reportePrevio.tiendas[tienda] ? { ...reportePrevio.tiendas[tienda], estaCorrida: 'sin catálogo: se conserva la importación anterior' } : { tienda, estaCorrida: 'sin catálogo y sin importación anterior' };
+    console.log(`· ${tienda}: sin catálogo en esta corrida (${anterior.length} planes anteriores conservados)`);
+    continue;
+  }
+  algo = true;
+  const { rep, planes, fuentes } = importar(tienda, fuente);
+  // Freno: un feed cortado no vacía el apartado.
+  // Lo omitido por configuración (sin tracking) no es un feed cortado: no cuenta para el freno.
+  const porConfig = rep.omitidas.sin_tracking?.n || 0;
+  if (!FORZAR && anterior.length >= 20 && planes.length + porConfig < anterior.length / 2) {
+    rep.frenado = `solo ${planes.length} planes válidos contra ${anterior.length} de la corrida anterior: no se escribe esta tienda (usa --forzar si es a propósito)`;
+    console.error(`✗ ${tienda}: ${rep.frenado}`);
+    resultado.tiendas[tienda] = previo.tiendas[tienda] || null;
+    resultado.planes.push(...anterior);
+    for (const p of anterior) if (previo.fuentes[p.id]) resultado.fuentes[p.id] = previo.fuentes[p.id];
+  } else {
+    resultado.tiendas[tienda] = { nombre: TIENDAS[tienda].nombre, fechaCatalogo: rep.fechaCatalogo, fechaCatalogoOrigen: rep.fechaCatalogoOrigen, importado: resultado.generado, planes: planes.length, monedas: rep.monedas };
+    resultado.planes.push(...planes);
+    Object.assign(resultado.fuentes, fuentes);
+  }
+  reporte.tiendas[tienda] = rep;
+  const om = Object.entries(rep.omitidas).map(([k, v]) => `${v.n} ${k}`).join(', ');
+  console.log(`· ${tienda}: ${rep.leidas} filas · ${rep.validas} válidas · ${om || '0 omitidas'} · ${rep.errores.length} errores · ${rep.avisos.length} avisos · ${rep.duplicados.length} duplicados${rep.auditadasSinTracking ? ` · ${rep.auditadasSinTracking} se publicarían con tracking` : ''} · monedas ${JSON.stringify(rep.monedas)} · catálogo ${rep.fechaCatalogo}`);
+}
+
+for (const [id, t] of Object.entries(TIENDAS)) {
+  if (t.vertical !== 'esim') continue;
+  if (t.afiliacion === 'awin' && t.tracking?.modo === 'deeplink' && !t.advertiserId)
+    reporte.pendientes.push(`${t.nombre}: falta advertiserId (awinmid) en scripts/tiendas.js; sin él no se publica ningún plan suyo`);
+}
+if (!TIENDAS.simbye.logo || !TIENDAS.wanderly.logo) reporte.pendientes.push('Logos oficiales de los proveedores: no hay archivo en el repo; la tarjeta pinta el nombre en texto');
+
+if (!algo) { console.log('No se pasó ningún catálogo (--simbye / --wanderly o sus variables de entorno): nada que importar.'); process.exit(0); }
+
+// Ningún plan sale sin un enlace rastreado VÁLIDO con la configuración de HOY (también los que se
+// conservaron de una corrida anterior: si cambia el advertiserId, sus enlaces viejos ya no valen).
+{
+  const antes = resultado.planes.length;
+  resultado.planes = resultado.planes.filter((p) => esEnlaceAwinDe(p.t, p.link));
+  for (const id of Object.keys(resultado.fuentes)) if (!resultado.planes.some((p) => p.id === id)) delete resultado.fuentes[id];
+  if (resultado.planes.length < antes) console.log(`· ${antes - resultado.planes.length} planes conservados quedaron fuera: su enlace no es de Awin con la configuración actual`);
+  for (const [k, v] of Object.entries(resultado.tiendas)) if (v) v.planes = resultado.planes.filter((p) => p.t === k).length;
+}
+
+// ── histórico: solo puntos de cambio, desde hoy ────────────────────────────────
+const hist = leerJSON(F_HIST, { nota: 'Puntos de cambio de precio por plan (tienda:sku), en la moneda original del catálogo. Empieza el día de la primera importación: no hay precios pasados simulados.', planes: {} });
+for (const p of resultado.planes) {
+  const serie = hist.planes[p.id] || (hist.planes[p.id] = []);
+  const ult = serie[serie.length - 1];
+  if (!ult || ult[1] !== p.precio || ult[2] !== p.mon) serie.push([HOY, p.precio, p.mon]);
+}
+
+// ── índice y archivos por país ─────────────────────────────────────────────────
+const SEGS = ['total', 'diario', 'ilimitado', 'numero', 'gratis'];
+const porPais = {};
+for (const p of resultado.planes) for (const c of p.paises) (porPais[c] || (porPais[c] = [])).push(p);
+const publico = (p) => { const { ...x } = p; return x; };
+const destinos = {};
+for (const [cc, lista] of Object.entries(porPais)) {
+  const d = { n: lista.length, propios: lista.filter((p) => p.cob === 'pais').length, t: {}, seg: {} };
+  for (const p of lista) { d.t[p.t] = (d.t[p.t] || 0) + 1; d.seg[p.seg] = (d.seg[p.seg] || 0) + 1; }
+  // «desde», por tienda y en SU moneda (nunca se suman monedas): solo planes de pago con datos totales.
+  d.desde = {};
+  for (const p of lista) if (p.seg === 'total' && p.precio > 0) { const k = p.t; if (!d.desde[k] || p.precio < d.desde[k].precio) d.desde[k] = { precio: p.precio, mon: p.mon }; }
+  destinos[cc] = d;
+}
+const indice = {
+  generado: resultado.generado,
+  nota: 'Precios en la moneda original de cada proveedor. Disponibilidad: el catálogo no la confirma; se revisa en el sitio del proveedor.',
+  tiendas: Object.fromEntries(Object.entries(resultado.tiendas).filter(([, v]) => v)),
+  segmentos: SEGS,
+  destinos,
+};
+
+console.log(`\n${resultado.planes.length} planes publicables · ${Object.keys(destinos).length} destinos`);
+if (reporte.pendientes.length) console.log('Pendiente:\n  - ' + reporte.pendientes.join('\n  - '));
+if (DRY) { console.log('\n(dry-run: no se escribió nada)'); process.exit(0); }
+
+mkdirSync(DIR_PRIV, { recursive: true });
+mkdirSync(join(DIR_PUB, 'planes'), { recursive: true });
+writeFileSync(F_PLANES, JSON.stringify(resultado, null, 1) + '\n');
+writeFileSync(F_REPORTE, JSON.stringify(reporte, null, 1) + '\n');
+writeFileSync(F_HIST, JSON.stringify(hist) + '\n');
+writeFileSync(join(DIR_PUB, 'destinos.json'), JSON.stringify(indice) + '\n');
+const vivos = new Set();
+for (const [cc, lista] of Object.entries(porPais)) {
+  const f = `${cc}.json`; vivos.add(f);
+  const orden = [...lista].sort((a, b) => SEGS.indexOf(a.seg) - SEGS.indexOf(b.seg) || a.precio - b.precio);
+  writeFileSync(join(DIR_PUB, 'planes', f), JSON.stringify({ cc, generado: resultado.generado, planes: orden.map(publico) }) + '\n');
+}
+// un país que ya no tiene planes no se queda con un archivo viejo
+for (const f of readdirSync(join(DIR_PUB, 'planes'))) if (f.endsWith('.json') && !vivos.has(f)) unlinkSync(join(DIR_PUB, 'planes', f));
+console.log('✓ escrito: scripts/esim/{planes,esim-report,historico-esim}.json · assets/data/esim/destinos.json · assets/data/esim/planes/*.json');

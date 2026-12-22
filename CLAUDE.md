@@ -1165,6 +1165,31 @@ devuelve `{categoria, id, url, personas, avisado}` y los correos no salen de Sup
   enseña como el KPI **«Avisos de precio»** y avisa si la corrida no pudo hablar con la función
   (nadie recibió nada), si Resend rechazó algún correo o si hay 3 o más altas sin confirmar.
 
+## Compáralo eSIM (dic-2026)
+
+Comparador de eSIM de viaje en `/esim/`, `/en/esim/` y `/de/esim/` (primer piloto multitienda
+de una vertical nueva). Todo el detalle —mapeo de columnas, modelo, flujo, pendientes— está en
+`scripts/README-esim.md`. Lo que no se rompe:
+
+- **Simbye y Wanderly son entradas de `scripts/tiendas.js`** (`vertical:'esim'`), no un módulo
+  de Awin aparte. Cada plan publicado pasa `esEnlaceAwinDe()`; `check-site.js` lo vuelve a
+  comprobar. **`url`/`buy_url` de Wanderly NO son de afiliado**: mientras su `advertiserId`
+  (awinmid) sea `null`, sus planes se omiten (`sin_tracking`) en vez de publicarse sin comisión.
+- **Nada inventado**: lo que el feed no dice es `null` y se pinta «dato no proporcionado»; no se
+  afirma disponibilidad (`availability` de Simbye es `in_stock` en todas las filas). Tipos que no
+  se comparan entre sí: gratis, con número, ilimitado con uso justo, diario y total.
+- **Precio y moneda originales siempre a la vista**; la conversión es orientativa, sale de
+  `assets/data/esim/tipos-cambio.json` (Frankfurter/BCE, `esim-tipos-cambio.mjs`) y nunca de una
+  tasa escrita en el código.
+- **Idioma: nunca por IP.** Se sugiere por el navegador, selector visible, elección en
+  `localStorage.cmx-lang`. Las páginas se generan (`generar-esim.mjs`) y **no se editan a mano**;
+  los textos viven en `scripts/esim/i18n.mjs` y `editorial.mjs`. Las marcas y los términos de las
+  promociones no se traducen.
+- Solo se indexan los hubs y México mientras haya un proveedor; el resto, `noindex,follow`.
+- El feed de Awin no se commitea y su URL (lleva la key) va en el secret `ESIM_SIMBYE_FEED_URL`
+  y nunca se imprime. Workflow: `esim-catalogos.yml` (diario 6:20 CDMX).
+- El evento `affiliate_click_esim` **no** se suma a «clics a tienda» en `analitica.mjs`.
+
 ## Validación
 
 `node scripts/check-site.js` revisa en todas las páginas: GA4 presente, onboarding presente, tag de

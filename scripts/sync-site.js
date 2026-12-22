@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
 import { join, relative, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import vm from 'vm';
+import { esimLang, esimHeaderHtml, esimFooterHtml } from './esim/_layout.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['node_modules', '_interno', 'scripts', '.git', '.github', '.claude', 'assets', 'js', 'fotos']);
@@ -227,6 +228,9 @@ function headerV2Html(extra) {
 }
 
 function headerHtml(p, extra) {
+  // Compáralo eSIM (/esim/, /en/esim/, /de/esim/): encabezado propio en su idioma (scripts/esim/_layout.mjs).
+  const eL = esimLang(p);
+  if (eL) return esimHeaderHtml(eL, extra);
   if (HEADER_V2.has(p) || esPaginaProducto(p)) return headerV2Html(extra);
   const [act, kind] = activeSection(p);
   const links = NAV_LINKS.map(([n, u]) => `<a href="${u}"${u === act ? ` aria-current="${kind}"` : ''}>${n}</a>`).join('\n      ');
@@ -322,6 +326,8 @@ ${col('Legal', [['Aviso de afiliados', '/aviso-afiliados/'], ['Privacidad', '/pr
 }
 
 function footerHtml(p) {
+  const eL = esimLang(p);
+  if (eL) return esimFooterHtml(eL);
   if (FOOTER_V2.has(p) || esPaginaProducto(p)) return footerV2Html(ML_ONLY.has(p) || esPaginaProducto(p));
   const li = (a) => a.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('');
   return `<!-- cmx-footer:start -->
@@ -435,8 +441,10 @@ function processPage(pg) {
       }
     }
     if (a !== undefined) {
-      const items = hasBc ? breadcrumbItems(s, pg.path, catText) : null;
-      const html = headerHtml(pg.path, extra) + (items ? '\n' + bcHtml(items) : '');
+      // En eSIM el breadcrumb lo escribe generar-esim.mjs en el idioma de la página: se conserva tal cual.
+      const keepBc = esimLang(pg.path) && bb ? s.slice(bb[0], bb[1]) : null;
+      const items = !keepBc && hasBc ? breadcrumbItems(s, pg.path, catText) : null;
+      const html = headerHtml(pg.path, extra) + (keepBc ? '\n' + keepBc : items ? '\n' + bcHtml(items) : '');
       s = s.slice(0, a) + put(html) + s.slice(z);
     }
   }

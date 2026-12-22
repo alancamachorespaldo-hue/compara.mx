@@ -1,0 +1,46 @@
+{
+ "generado": "2026-12-22T00:29:10.163Z",
+ "tiendas": {
+  "simbye": {
+   "tienda": "simbye",
+   "archivo": "107814-retail-de_DE.csv.zip → 107814-retail-de_DE.csv",
+   "fechaArchivo": "2026-12-19T17:51:03.317Z",
+   "columnas": 69,
+   "leidas": 784,
+   "validas": 784,
+   "omitidas": {},
+   "errores": [],
+   "avisos": [],
+   "duplicados": [],
+   "monedas": {
+    "EUR": 784
+   },
+   "fechaCatalogo": "2026-12-19T17:51:03.317Z",
+   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
+  },
+  "wanderly": {
+   "tienda": "wanderly",
+   "archivo": "catalog.csv",
+   "fechaArchivo": "2026-12-22T00:06:58.304Z",
+   "columnas": 29,
+   "leidas": 6870,
+   "validas": 0,
+   "omitidas": {
+    "sin_tracking": {
+     "n": 6870,
+     "motivo": "falta advertiserId de Wanderly en tiendas.js"
+    }
+   },
+   "errores": [],
+   "avisos": [],
+   "duplicados": [],
+   "monedas": {},
+   "fechaCatalogo": "2026-12-22T00:06:58.304Z",
+   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
+  }
+ },
+ "pendientes": [
+  "Wanderly: falta advertiserId (awinmid) en scripts/tiendas.js; sin él no se publica ningún plan suyo",
+  "Logos oficiales de los proveedores: no hay archivo en el repo; la tarjeta pinta el nombre en texto"
+ ]
+}
