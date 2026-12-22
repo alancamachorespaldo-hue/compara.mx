@@ -100,8 +100,17 @@ function resumen(lang, cc) {
 }
 
 // ── piezas de página ───────────────────────────────────────────────────────────
+// Banderas simplificadas en SVG (los emoji de bandera no se pintan en Windows: salen como «MX»).
+// Español = México (el sitio es mexicano), inglés = Estados Unidos, alemán = Alemania. El código
+// de idioma se queda al lado: la bandera adorna, el texto es lo que se lee.
+const BANDERA = {
+  es: '<rect width="6" height="12" fill="#006847"/><rect x="6" width="6" height="12" fill="#fff"/><rect x="12" width="6" height="12" fill="#CE1126"/><circle cx="9" cy="6" r="1.6" fill="#8C5A2B"/>',
+  en: '<rect width="18" height="12" fill="#fff"/><rect y="0" width="18" height="1.72" fill="#B22234"/><rect y="3.43" width="18" height="1.72" fill="#B22234"/><rect y="6.86" width="18" height="1.72" fill="#B22234"/><rect y="10.28" width="18" height="1.72" fill="#B22234"/><rect width="8" height="6.86" fill="#3C3B6E"/>',
+  de: '<rect width="18" height="4" fill="#000"/><rect y="4" width="18" height="4" fill="#DD0000"/><rect y="8" width="18" height="4" fill="#FFCE00"/>',
+};
+const NOMBRE_IDIOMA = { es: 'Español', en: 'English', de: 'Deutsch' };
 function langSwitch(lang, alt) {
-  return `<nav class="es-lang" aria-label="${esc(UI[lang].idioma)}">${LANGS.map((l) => `<a href="${alt[l]}" hreflang="${HTML_LANG[l]}" lang="${HTML_LANG[l]}" data-setlang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</nav>`;
+  return `<nav class="es-lang" aria-label="${esc(UI[lang].idioma)}">${LANGS.map((l) => `<a href="${alt[l]}" hreflang="${HTML_LANG[l]}" lang="${HTML_LANG[l]}" data-setlang="${l}" title="${NOMBRE_IDIOMA[l]}"${l === lang ? ' aria-current="true"' : ''}><svg class="es-flag" viewBox="0 0 18 12" width="18" height="12" aria-hidden="true" focusable="false">${BANDERA[l]}</svg>${l.toUpperCase()}</a>`).join('')}</nav>`;
 }
 function bc(lang, items) {
   const lbl = { es: 'Ruta de navegación', en: 'Breadcrumb', de: 'Brotkrumennavigation' }[lang];

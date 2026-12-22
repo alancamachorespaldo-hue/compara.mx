@@ -25,7 +25,9 @@
 
 /* ── Selector de idioma del encabezado ───────────────────── */
 .es-lang { display: inline-flex; align-items: center; gap: 2px; border: 1.5px solid #D5DBE3; border-radius: 999px; padding: 2px; background: #fff; }
-.es-lang a { font-size: 12.5px; font-weight: 800; color: #334155; border-radius: 999px; padding: 5px 9px; line-height: 1; }
+.es-lang a { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: #334155; border-radius: 999px; padding: 5px 9px 5px 7px; line-height: 1; }
+.es-flag { display: block; flex: 0 0 auto; width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(15,23,42,.18); }
+.es-lang a[aria-current="true"] .es-flag { box-shadow: 0 0 0 1px rgba(255,255,255,.7); }
 .es-lang a[aria-current="true"] { background: var(--cl-green-action, #00843D); color: #fff; }
 .es-lang a:hover:not([aria-current="true"]) { background: #EAF7EF; }
 
