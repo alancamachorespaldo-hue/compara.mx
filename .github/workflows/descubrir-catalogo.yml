@@ -153,19 +153,38 @@ jobs:
           # 9-dic-2026 (antes era un solo centro-bandeja.json de 6.5 MB que el Centro se
           # bajaba entero). Se agrega la carpeta: así entran también las categorías nuevas.
           git add scripts/bandeja-nuevos.json scripts/busquedas-catalogo.json \
-                  scripts/centro-bandeja scripts/centro-datos.json
+                  scripts/centro-bandeja scripts/centro-datos.json \
+                  scripts/centro-bandeja-ids.json scripts/centro-honor.json
           # centro-imagenes.json no va: está en .gitignore (4 MB). Las miniaturas se bajan en la
           # máquina al republicar el Centro, con generar-miniaturas.mjs.
+          # `centro-bandeja-ids.json` y `centro-honor.json` los escribe también generar-centro.js
+          # y hasta el 22-dic-2026 no estaban en esta lista. Los otros workflows no se enteraron
+          # porque usan `git add -u`, que recoge cualquier archivo ya seguido; este agrega por
+          # nombre, así que los dos se quedaban SIN COMMITEAR y el `git rebase` de abajo se
+          # negaba a correr ("cannot rebase: You have unstaged changes"). La corrida commiteaba
+          # y moría sin publicar, y la búsqueda entera se perdía.
           if git diff --staged --quiet; then
             echo "Sin cambios."
             exit 0
+          fi
+          # Agregar por nombre es la regla, pero deja la puerta abierta a que un script nuevo
+          # escriba un archivo que nadie agregó: el rebase falla con un mensaje de git que no
+          # dice cuál. Que lo diga aquí, antes de commitear, para que arreglarlo sea una línea.
+          sobrantes=$(git diff --name-only)
+          if [ -n "$sobrantes" ]; then
+            echo "$sobrantes"
+            echo "::error::Estos archivos seguidos cambiaron y el paso no los agrega. Si la corrida tiene por qué tocarlos, agregalos por nombre al paso de commit de este workflow."
+            exit 1
           fi
           git commit -m "chore(bandeja): búsqueda de catálogo en ${{ inputs.categoria }} $(date +'%Y-%m-%d')"
           for intento in 1 2 3; do
             git fetch origin main
             if ! git rebase origin/main; then
-              git rebase --abort
-              echo "::error::El rebase chocó con otro commit del remoto. No se publica nada; revísalo a mano."
+              # `|| true`: si el rebase ni siquiera arrancó (árbol sucio), `--abort` falla con
+              # "no rebase in progress" y, con `set -e`, mata el paso ANTES de este mensaje.
+              # Eso fue lo que se vio el 22-dic-2026: exit 128 y ninguna explicación.
+              git rebase --abort || true
+              echo "::error::El rebase no pudo poner este commit sobre el remoto (un conflicto, o el árbol no estaba limpio). No se publica nada; revísalo a mano."
               exit 1
             fi
             node scripts/validar-datos.js || exit 1
