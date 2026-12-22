@@ -1247,7 +1247,9 @@ de una vertical nueva). Todo el detalle —mapeo de columnas, modelo, flujo, pen
 - **EVASIM (10% de comisión, cookie 30 días):** su feed es el español (120265) y es POBRE —no trae
   países en ISO, red, hotspot, recarga ni uso justo—, así que el país sale del nombre del destino
   en español y lo demás queda en «dato no proporcionado». Sus planes de **voz** (sin vigencia en
-  ninguna columna) y sus paquetes **regionales** (sin lista de países) no se publican.
+  ninguna columna) y sus paquetes **regionales** (sin lista de países) no se publican, ni lo que
+  el feed marca `is_for_sale=0`/`in_stock=0` (155 filas; aquí ese dato SÍ informa, al revés que
+  en Simbye). Si la descarga trae los tres idiomas en un archivo, solo entra el feed 120265.
   **El código `COMPARALO` (5%) está APAGADO** en `tiendas.js` (`cupon.activo:false`) hasta que
   EVASIM confirme que está activo: su guía solo permite códigos autorizados. El 10% de comisión
   es interno y nunca se enseña como descuento.

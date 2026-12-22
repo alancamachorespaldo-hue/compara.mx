@@ -324,6 +324,16 @@ function isoDeNombreEs(nombre) {
 
 function normalizarEvasim(r, ctx) {
   const o = r.o; const avisos = [];
+  // Awin puede dar los tres idiomas del mismo catálogo en UN archivo (la descarga de la cuenta,
+  // 8,052 filas). Son el mismo producto tres veces: se queda el feed declarado en tiendas.js
+  // (120265, el español) y los otros dos se saltan sin ruido. Un feed de un solo idioma no trae
+  // esta columna y entonces no se filtra nada.
+  const feed = TIENDAS.evasim.feedId;
+  if (feed && o.data_feed_id && o.data_feed_id !== String(feed)) return { omitir: 'otro_idioma', motivo: `fila del feed ${o.data_feed_id}; se importa el ${feed} (español)` };
+  // in_stock / is_for_sale (aparecieron el 22-dic-2026 en la descarga de la cuenta): aquí SÍ
+  // informan —155 filas en 0 contra 2,649 en 1—, al revés que el availability de Simbye, que
+  // dice in_stock en todas. Un plan que el propio anunciante no vende no se anuncia.
+  if (o.is_for_sale === '0' || o.in_stock === '0') return { omitir: 'no_a_la_venta', motivo: 'el feed lo marca is_for_sale=0 / in_stock=0' };
   const precio = num(o.search_price);
   if (!(precio > 0)) return { error: `precio ilegible: "${o.search_price}"` };
   if (!/^[A-Z]{3}$/.test(o.currency)) return { error: `moneda ilegible: "${o.currency}"` };

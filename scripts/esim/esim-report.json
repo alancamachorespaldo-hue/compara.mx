@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22T16:28:07.071Z",
+ "generado": "2026-12-22T16:54:36.754Z",
  "tiendas": {
   "simbye": {
    "tienda": "simbye",
@@ -340,12 +340,20 @@
   },
   "evasim": {
    "tienda": "evasim",
-   "archivo": "130691-120265-es_ES-EVASIM_Awin_Espa__ol.csv",
-   "fechaArchivo": "2026-12-22T22:25:46.000Z",
-   "columnas": 60,
-   "leidas": 2804,
-   "validas": 2687,
+   "archivo": "datafeed_3148038.csv",
+   "fechaArchivo": "2026-12-22T16:53:14.225Z",
+   "columnas": 125,
+   "leidas": 8052,
+   "validas": 2532,
    "omitidas": {
+    "otro_idioma": {
+     "n": 5248,
+     "motivo": "fila del feed 118240; se importa el 120265 (español)"
+    },
+    "no_a_la_venta": {
+     "n": 155,
+     "motivo": "el feed lo marca is_for_sale=0 / in_stock=0"
+    },
     "sin_vigencia": {
      "n": 102,
      "motivo": "el nombre no dice cuántos días dura (\"Ucrania-eSIM — Voz / 20GB\"): los planes de voz de EVASIM no traen vigencia en el feed"
@@ -359,7 +367,7 @@
    "avisos": [],
    "duplicados": [],
    "monedas": {
-    "EUR": 2687
+    "EUR": 2532
    },
    "fechaCatalogo": "2026-12-22T11:02:35Z",
    "fechaCatalogoOrigen": "last_updated más reciente del catálogo"

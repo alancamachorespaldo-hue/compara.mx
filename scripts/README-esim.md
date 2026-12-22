@@ -217,6 +217,21 @@ ni política de uso justo**. Todo eso queda en `null` y la tarjeta escribe «dat
 | `merchant_deep_link` | `fuentes.destino` | la variante exacta en evasim.com |
 | `last_updated` | `act` | sí hay fecha por fila |
 | `model_number` | `fuentes.crudo` | `EV83-FRANCIA-ESIM-D7-G1-EA`: repite días y GB, no se usa |
+| `is_for_sale`, `in_stock` | — | **un 0 deja el plan fuera** (`no_a_la_venta`, 155 filas) |
+| `data_feed_id` | — | si la descarga trae los tres idiomas, solo entra el 120265 |
+
+**`is_for_sale` / `in_stock` sí informan, al revés que en Simbye** (allí `availability` dice
+`in_stock` en las 784 filas y por eso no se usa). Aparecieron el 22-dic-2026 en la descarga de
+la cuenta de Awin —la exportación anterior no traía esas columnas— y vienen en 0 en 155 filas:
+un plan que el propio anunciante no vende no se anuncia. La descarga de la cuenta trae además
+los TRES idiomas en un archivo (8,052 filas); el adaptador se queda con el feed declarado en
+`tiendas.js` y salta los otros dos (`otro_idioma`), porque son el mismo producto repetido.
+
+**Pendiente de aclarar con EVASIM:** el feed inglés describe 479 productos como «producto en
+borrador, pendiente de revisión antes de publicar», pero solo 118 de ellos están marcados
+`is_for_sale=0`; los otros **361 el feed los da por vendibles** y hoy se publican. Las dos
+señales se contradicen y la del español ni siquiera menciona el borrador. Mientras no conteste,
+manda la columna estructurada (`is_for_sale`), no el texto de otro idioma.
 
 El nombre tiene tres formas y de ahí sale todo:
 
