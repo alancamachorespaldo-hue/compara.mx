@@ -24,19 +24,28 @@
  * · No se CREA la clave: si el array de esa categoría no tiene `linkAmz`, su tarjeta no lo
  *   pinta y un campo que nadie lee solo ensucia.
  *
- * Uso: node scripts/sync-links-amazon.mjs [--categoria=a,b|--todas] [--aplicar]
+ * `--quitar` hace lo contrario: deja `linkAmz` en null en el array de esa página, sin tocar la
+ * base. Es lo que apaga el botón de Amazon en una categoría. Hizo falta el día que se encendió
+ * el botón: cuatro categorías arrastraban enlaces en su array desde antes de la baja de la
+ * cuenta vieja —nadie los pintaba, así que nadie los miraba— y diez de los veinticuatro eran la
+ * URL cruda de una búsqueda de Amazon, SIN `tag=` por ningún lado. Encenderlos habría publicado
+ * diez botones que no pagan comisión. La base los conserva: volver a traerlos, ya en su forma
+ * canónica y pasando los filtros, es correr este mismo script sin `--quitar`.
+ *
+ * Uso: node scripts/sync-links-amazon.mjs [--categoria=a,b|--todas] [--aplicar] [--quitar]
  * Sin `--aplicar` solo dice lo que haría. Después: `node scripts/check-site.js`.
  */
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { escribirEspecs, leerArray } from './_html-precios.js';
+import { escribirEspecs, leerArray, locateArray } from './_html-precios.js';
 import { CATEGORIAS } from './categorias.js';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TAG = 'guiasdecomp01-20';
 const args = process.argv.slice(2);
 const aplicar = args.includes('--aplicar');
+const quitar = args.includes('--quitar');
 const todas = args.includes('--todas');
 const pedidas = (args.find(a => a.startsWith('--categoria=')) || '').slice(12).split(',').filter(Boolean);
 
@@ -66,10 +75,42 @@ if (!claves.length) {
   process.exit(1);
 }
 
+/* Deja `linkAmz` en null en el array de la página. Mismo cinturón que el resto de la familia:
+   el array se re-parsea antes de escribir y, si quedara roto, no se toca el archivo — una
+   página con el JS roto no enseña NINGÚN producto, que es mucho peor que un botón de más. */
+function vaciarEnlaces(abs, varName) {
+  const html = readFileSync(abs, 'utf8');
+  const loc = locateArray(html, varName);
+  if (!loc) return { ok: false, motivo: `sin array ${varName}`, cambios: 0 };
+  const antes = html.slice(loc.start, loc.end);
+  let n = 0;
+  // Solo donde HAY enlace: un `linkAmz: ""` ya está apagado, y cambiarlo a null no apaga nada
+  // más — solo mete en el commit líneas que no hacían falta.
+  const texto = antes.replace(/(["'`]?linkAmz["'`]?\s*:\s*)(["'`])((?:(?!\2)[\s\S])+)\2/g, (m, pre) => { n++; return pre + 'null'; });
+  if (!n) return { ok: true, cambios: 0 };
+  try { new Function(`return ${texto}`)(); }
+  catch (e) { return { ok: false, motivo: `el array quedaría roto (${e.message}): no se tocó la página`, cambios: 0 }; }
+  writeFileSync(abs, html.slice(0, loc.start) + texto + html.slice(loc.end), 'utf8');
+  return { ok: true, cambios: n };
+}
+
 let totEscritos = 0, totFrenados = 0, totYa = 0;
 for (const clave of claves) {
   const cat = CATEGORIAS[clave];
   if (!cat) { console.log(`⚠ ${clave}: no está en categorias.js`); continue; }
+  if (quitar) {
+    const abs0 = resolve(RAIZ, cat.file);
+    if (!existsSync(abs0)) continue;
+    const arr0 = (leerArray(abs0, cat.varName) || {}).datos || [];
+    const cuantos0 = arr0.filter(p => p.linkAmz).length;
+    if (!cuantos0) continue;
+    if (!aplicar) { console.log(`  ${(cat.titulo || clave).padEnd(24)} quitaría ${cuantos0}`); totEscritos += cuantos0; continue; }
+    const r0 = vaciarEnlaces(abs0, cat.varName);
+    if (!r0.ok) { console.log(`  ⚠ ${clave}: ${r0.motivo}`); continue; }
+    console.log(`  ${(cat.titulo || clave).padEnd(24)} ${r0.cambios} quitados`);
+    totEscritos += r0.cambios;
+    continue;
+  }
   const conEnlace = (BASE[clave] || []).filter(p => p.linkAmz);
   if (!conEnlace.length) continue;
 
