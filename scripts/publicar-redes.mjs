@@ -451,6 +451,7 @@ let cupoIg = APLICAR && IG_ID ? await cupoInstagram() : Infinity;
 if (COLA && APLICAR && Number.isFinite(cupoIg)) console.log('Instagram admite ' + cupoIg + ' publicaciones más en las próximas 24 h');
 
 let salieron = 0;
+let completas = 0;   /* fichas que salieron en TODAS sus redes */
 let primera = true;
 
 for (const p of pendientes) {
@@ -506,6 +507,7 @@ for (const p of pendientes) {
 
   if (APLICAR) {
     salieron++;
+    if (todas) completas++;
     if (COLA) {
       p.resultado = Object.assign({}, p.resultado, hechas);
       if (todas) { p.estado = 'publicada'; p.publicadaEn = new Date().toISOString(); delete p.ultimoError; }
@@ -527,8 +529,15 @@ if (APLICAR || process.env.GUARDAR_REPORTE === '1') {
   console.log('\nEscrito ' + path.relative(RAIZ, destino));
 }
 
-console.log('\n' + (APLICAR ? 'Publicadas ' + rep.publicadas.length : 'Validadas ' + (pendientes.length - rep.rechazadas.length)) +
-  ' de ' + pendientes.length + ' · ' + rep.rechazadas.length + ' rechazadas · ' + rep.fallidas.length + ' con error' +
+/* Fichas y publicaciones NO son lo mismo: una ficha que va a las dos redes son dos
+   publicaciones, y decir "2 de 1" compara peras con manzanas. Se cuentan aparte. */
+const fichas = (APLICAR ? completas : pendientes.length - rep.rechazadas.length) +
+  ' de ' + pendientes.length + (pendientes.length === 1 ? ' ficha' : ' fichas');
+console.log('\n' + (APLICAR
+  ? 'Publicadas ' + fichas + ' · ' + rep.publicadas.length +
+    (rep.publicadas.length === 1 ? ' publicación' : ' publicaciones')
+  : 'Validadas ' + fichas) +
+  ' · ' + rep.rechazadas.length + ' rechazadas · ' + rep.fallidas.length + ' con error' +
   (rep.omitidas.length ? ' · ' + rep.omitidas.length + ' para la próxima' : ''));
 if (!APLICAR) console.log('Nada se publicó: esto fue una revisión. Agrega --aplicar para que salga de verdad.');
 
