@@ -5520,6 +5520,30 @@ const productos = [
     imagen: "https://http2.mlstatic.com/D_NQ_NP_840674-MLA106588193573_022026-F.jpg",
     especs: { formato: ["Modular"], cuerpos: 1, tapizado: "Terciopelo", estructura: "Metal", reclinable: "Sí", armado: "Sí", estilo: "Moderno", color: "Gris", ancho: 85, profundidad: 84, alto: 100, pesoMax: 150 },
   },
+  {
+    id: 349,
+    nombre: "Zinus Aidan | Silla De Metal Y Cojines De Memory Foam Color Beige Diseño De La Tela Algodón",
+    marca: "Zinus",
+    mlId: null,
+    linkML: "https://meli.la/28owLfK",
+    precioML: 2499,
+    vendidos: 50,
+    estrellas: 4.9,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_708608-MLA99542544728_122025-F.jpg",
+    especs: { cuerpos: 1, estructura: "Metal", reclinable: "No", armado: "Sí", enCaja: "Sí", estilo: "Moderno", color: "Beige", ancho: 78, profundidad: 78, alto: 174, pesoMax: 220 },
+  },
+  {
+    id: 350,
+    nombre: "Sala Modular Aventus Makora Beehive Memory Foam De Velvet Color Chocolate",
+    marca: "Makora",
+    mlId: null,
+    linkML: "https://meli.la/28GbB1z",
+    precioML: 28316,
+    vendidos: null,
+    estrellas: null,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_778112-MLA118370374594_102026-F.jpg",
+    especs: { formato: ["Esquinera / en L"], cuerpos: 2, armado: "Sí", estilo: "Clásico", color: "Café", ancho: 260, profundidad: 160, alto: 87, pesoMax: 180 },
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 
