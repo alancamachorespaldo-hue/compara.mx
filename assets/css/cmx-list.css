@@ -165,6 +165,18 @@
 .cl-btn-honor { display: flex; align-items: center; justify-content: center; gap: 8px; height: 38px; border-radius: 999px; background: #fff; color: #0a0a0a; border: 1.5px solid #D4D7DD; font-size: 14px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; text-decoration: none; }
 .cl-btn-honor:hover { background: #F4F5F7; border-color: #AEB3BC; color: #0a0a0a; }
 .cl-btn-honor .cl-honor-ic { height: 13px; }
+/* Tercera tienda: AMAZON, y SIN PRECIO. Es una TIRA a lo ancho, debajo de las cajas, no una
+   caja mas: las reglas de Associates solo dejan enseñar un precio suyo si viene de su API y
+   ese dato caduca en 24 horas, asi que aqui no hay cifra. Una caja igual que las otras con el
+   hueco del precio vacio se leeria como un dato que falta; una tira se lee como lo que es, la
+   otra tienda donde esta este producto. El naranja es el de la marca, el mismo del boton de
+   las paginas de precio. */
+.cl-amz { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px;
+  height: 38px; border-radius: 999px; background: #ff9900; color: #11271f; border: 0;
+  font-size: 14px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; text-decoration: none; }
+.cl-amz:hover { background: #f08a00; color: #11271f; }
+.cl-amz-ic { height: 15px; width: auto; object-fit: contain; display: block; }
+.cl-amz .sm { display: none; }
 .cl-more { text-align: center; padding: 22px 0 6px; }
 .cl-more button, .cl-btn-green { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--cl-green-action); color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -.3px; cursor: pointer; }
 .cl-more button:hover, .cl-btn-green:hover { background: var(--cl-green); color: #fff; }
@@ -369,6 +381,13 @@
   .cl-btn-ml { height: 36px; font-size: 13.5px; }
   .cl-btn-ml .lg { display: none; }
   .cl-btn-ml .sm { display: inline; }
+  /* En la tarjeta estrecha el wordmark de Amazon no cabe con el texto al lado: son 54 px de
+     los 151 del boton, y lo que sobraba se salia de la pildora. Se queda el TEXTO, que nombra
+     la tienda igual, sobre el naranja de la marca. */
+  .cl-amz { height: 36px; font-size: 13px; gap: 6px; }
+  .cl-amz .cl-amz-ic { display: none; }
+  .cl-amz .lg { display: none; }
+  .cl-amz .sm { display: inline; }
   .cl-honor-ic { height: 13px; max-width: 66px; }
   .cl-btn-honor { height: 36px; font-size: 13px; gap: 6px; }
   .cl-btn-honor .cl-honor-ic { height: 12px; }

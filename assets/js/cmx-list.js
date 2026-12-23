@@ -43,6 +43,7 @@
   };
   var ML_IC = '<img class="cl-ml-ic" src="/logomercado-ic.png" alt="">';
   var HONOR_IC = '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">';
+  var AMZ_IC = '<img class="cl-amz-ic" src="/logoamazon.png" alt="Amazon" width="54" height="17">';
   var EMPTY_ART = '<svg width="180" height="120" viewBox="0 0 180 120" fill="none" aria-hidden="true"><ellipse cx="86" cy="62" rx="74" ry="46" fill="#EAF7EF"/><rect x="58" y="6" width="40" height="18" rx="5" fill="#00843D"/><rect x="58" y="94" width="40" height="20" rx="5" fill="#00843D"/><rect x="48" y="20" width="60" height="78" rx="14" fill="#fff" stroke="#111827" stroke-width="5"/><polyline points="68 60 76 68 90 52" stroke="#00843D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="122" cy="80" r="19" fill="#fff" stroke="#111827" stroke-width="6"/><line x1="136" y1="94" x2="152" y2="110" stroke="#111827" stroke-width="8" stroke-linecap="round"/><line x1="128" y1="14" x2="134" y2="26" stroke="#F6D94A" stroke-width="5" stroke-linecap="round"/><line x1="146" y1="18" x2="140" y2="30" stroke="#F6D94A" stroke-width="5" stroke-linecap="round"/></svg>';
 
   function init(cfg) {
@@ -293,12 +294,34 @@
     /* Las tiendas de la tarjeta. Con solo Mercado Libre, su caja va a todo lo ancho (como siempre).
        Cuando hay oferta de HONOR, las dos cajas van LADO A LADO en dos columnas. */
     function stores(p, v, vv, d) {
-      var hb = honorBox(p, vv);
-      if (!hb) return mlBox(p, v, vv, d);
+      var hb = honorBox(p, vv), ab = amzTira(p, vv);
       var mlLink = cfg.link ? cfg.link(p, vv) : '';
       var mlHas = !!(mlLink && mlLink !== 'null' && mlLink !== 'undefined');
-      if (!mlHas) return '<div class="cl-stores cl-stores--solo">' + hb + '</div>'; // producto solo-HONOR
-      return '<div class="cl-stores">' + mlBox(p, v, vv, d) + hb + '</div>';
+      if (!hb) return (mlHas ? mlBox(p, v, vv, d) : '') + ab;
+      if (!mlHas) return '<div class="cl-stores cl-stores--solo">' + hb + '</div>' + ab; // producto solo-HONOR
+      return '<div class="cl-stores">' + mlBox(p, v, vv, d) + hb + '</div>' + ab;
+    }
+    /* Tercera tienda: AMAZON, y SIN PRECIO — por eso es una tira y no una caja.
+       Las Participation Requirements de Associates solo dejan enseñar un precio de Amazon si lo
+       sirve su propio enlace o si viene de la PA API, y lo obtenido por la API no se puede
+       guardar más de 24 horas. Nuestro precio se mide una vez al día, así que de Amazon va el
+       BOTÓN y nada más. Una caja como la de Mercado Libre o la de HONOR, con su hueco de precio
+       vacío, se leería como un dato que falta; una tira a lo ancho, debajo, se lee como lo que
+       es: la otra tienda donde está este producto. Por el mismo motivo no van aquí sus estrellas
+       ni sus reseñas (§28) ni sus imágenes, que no se pueden almacenar.
+       El enlace llega en el array de la página, no de la base: lo escribe
+       `sync-links-amazon.mjs`, que descarta el que no tiene ASIN, el que no lleva nuestro tag y
+       el que comparte ASIN con otro producto. Si `pausaAmz` está puesta, `sync-pausas.js` deja
+       `linkAmz` en null y la tira no se pinta sola. */
+    function amzTira(p, vv) {
+      var o = (vv && typeof vv === 'object' && vv.linkAmz) ? vv : p;
+      var l = o && o.linkAmz;
+      if (!l || l === 'null' || l === 'undefined') return '';
+      return '<a class="cl-amz" href="' + esc(l) + '" target="_blank" rel="sponsored nofollow noopener"'
+        + ' data-n="' + esc(full(p)) + '" data-v="0"'
+        + ' title="Su precio de Amazon no se publica aquí: Amazon solo permite enseñarlo si viene de su API y ese dato caduca en 24 horas. Ábrelo para ver el de hoy.">'
+        + AMZ_IC + '<span class="lg">Ver precio en Amazon</span><span class="sm">Ver en Amazon</span>'
+        + ' <span aria-hidden="true">&#8599;</span></a>';
     }
     /* EL MÍNIMO DE 30 DÍAS, EN LA TARJETA (fase 2, dic-2026).
        El histórico vivía solo detrás de un clic y casi nadie lo daba: `historico_abrir`
@@ -689,6 +712,10 @@
       if (t.closest('[data-cmp-guia]')) { ga('comparativa_volver_guia', { page_section: cfg.section }); return; }
       if ((el = t.closest('.cl-btn-ml[data-n]'))) { ga('affiliate_click_ml', { platform: 'mercado_libre', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
       if ((el = t.closest('.cl-btn-honor[data-n]'))) { ga('affiliate_click_honor', { platform: 'honor', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
+      /* `affiliate_click_amazon` es uno de los cuatro eventos que `analitica.mjs` suma como
+         «clics a tienda», así que este botón cuenta igual que el de ML. Va con `price: 0`
+         porque no hay precio que mandar: no lo publicamos. */
+      if ((el = t.closest('.cl-amz[data-n]'))) { ga('affiliate_click_amazon', { platform: 'amazon', product_name: el.getAttribute('data-n'), price: 0, page_section: cfg.section }); return; }
       if ((el = t.closest('[data-hist]'))) { abrirHist(el); return; }
       if ((el = t.closest('[data-var]'))) { st.vsel[String(el.closest('.cl-card').getAttribute('data-id'))] = el.getAttribute('data-var'); render(); return; }
       if ((el = t.closest('[data-chip]'))) { removeChip(el.getAttribute('data-chip')); return; }
