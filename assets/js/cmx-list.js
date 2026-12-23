@@ -481,7 +481,8 @@
     function buy(p, v, vv) {
       var cifra = typeof v === 'number' && v > 0 ? money(v).replace(' MXN', '') : '';
       var lg = cifra ? 'Ver ' + cifra + ' en Mercado Libre' : 'Ver en Mercado Libre';
-      var sm = cifra ? 'Ver ' + cifra + ' en ML' : 'Ver en ML';
+      // «Ver » va aparte: en la tarjeta más angosta (celular de 320-360 px) se quita y queda «$25,002 en ML».
+      var sm = cifra ? '<i class="cl-bv">Ver </i>' + cifra + ' en ML' : 'Ver en ML';
       return '<a class="cl-btn-ml" href="' + esc(cfg.link(p, vv)) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span class="lg">' + lg + '</span><span class="sm">' + sm + '</span> <span aria-hidden="true">&#8599;</span></a>';
     }
 
