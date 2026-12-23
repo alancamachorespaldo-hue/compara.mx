@@ -1249,17 +1249,20 @@ fuera— y sin ver ese nombre no hay forma de desbloquear nada. Son dos colas di
 · **El texto no se inventa nada**: precio, anterior y porcentaje salen de `bajadas.json`, lo
 mismo que ya anuncia la categoría. El enlace lleva `#post=<id>`, así que cae en la ficha.
 
-**EL RESUMEN DEL DÍA, A LAS 19:00 (23-dic-2026).** Además de las individuales de la mañana,
+**DOS RESÚMENES AL DÍA: 19:00 Y 20:00 (23-dic-2026).** Además de las individuales de la mañana,
 la misma corrida arma UNA publicación con **las cinco que más bajaron**, sin el límite de una
 por categoría (aquí lo que manda es la rebaja), con su propia tarjeta de cinco filas
 (`resumenHTML`) y el pie llevando a `/ofertas/`. Sale a las 19:00 y no a las 9 porque es «lo
 que bajó hoy»: contarlo por la mañana sería contarlo a medias, y a otra hora que las
-individuales repetir un producto no estorba, refuerza. El texto pone **primero el enlace de
+individuales repetir un producto no estorba, refuerza. **Y una segunda a las 20:00 con las
+cinco siguientes** (del 6º al 10º), que es lo que pidió Alan para no dejar fuera medio día de
+ofertas: misma tarjeta, con el gancho «Y 5 más hoy» y la numeración empezando en 6. El segundo
+bloque no sale los días flojos y está bien que no salga: con menos de tres no es un resumen. El texto pone **primero el enlace de
 `/ofertas/`** y después el de cada producto (en Instagram, los cinco con su precio y «link en
 la bio», que ahí ningún enlace del pie hace clic). Piezas: el campo **`hora`** de la cola, que
-`toca()` compara con la hora de México —ninguna pasada lo toca antes—, y un cron a las **01:00
-UTC** (19:00 CDMX del día anterior) con `tope=2`, para que una individual atascada no le quite
-el sitio. Con menos de tres productos no se arma: eso no es un resumen, es una oferta suelta.
+`toca()` compara con la hora de México —ninguna pasada lo toca antes—, y dos crons, a las
+**01:00 y 02:00 UTC** (19:00 y 20:00 CDMX del día anterior) con `tope=2`, para que una
+individual atascada no le quite el sitio. Con menos de tres productos no se arma: eso no es un resumen, es una oferta suelta.
 
 **EL TOPE Y LA REGLA DE UNA POR CATEGORÍA SON POR DÍA, NO POR CORRIDA.** Al armar el resumen,
 una segunda corrida del mismo día añadió otras seis publicaciones —doce en total y dos de

@@ -361,9 +361,15 @@ export function resumenHTML(d) {
   const items = (d.items || []).slice(0, 5);
   const logo = d.logo || 'https://comparalo.mx/logopng.png';
   const usuario = esc(d.usuario || '@comparalo.mx');
+  /* El gancho se parte igual que en la tarjeta de un producto: la última palabra en
+     rojo. Lo manda el llamador porque hay dos resúmenes al día («Lo que bajó hoy» con
+     las cinco primeras y «Y 5 más hoy» con las siguientes). */
+  const rp = (d.gancho || 'Lo que bajó hoy').trim().split(/\s+/);
+  const rg2 = rp.pop();
+  const rg1 = rp.join(' ');
 
   const fila = (it, i) => `<div class="r">
-      <span class="n">${i + 1}</span>
+      <span class="n">${(d.desde || 1) + i}</span>
       <div class="rf">${it.foto ? `<img class="prodimg" src="${esc(it.foto)}" alt="">` : ''}</div>
       <div class="rt">
         <b>${esc(it.nombre)}</b>
@@ -459,7 +465,7 @@ export function resumenHTML(d) {
 
   <div class="hero">
     <div class="blob">
-      <div class="gan">Lo que bajó<em>hoy</em></div>
+      <div class="gan">${esc(rg1)}<em>${esc(rg2)}</em></div>
       ${d.fecha ? `<div class="cat">${esc(d.fecha)}</div>` : ''}
     </div>
     <div class="lema"><b>Compara. Elige. Ahorra.</b><div><s></s><s></s></div></div>

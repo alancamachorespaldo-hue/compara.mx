@@ -159,10 +159,14 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
   'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const enLetra = (iso) => Number(iso.slice(8, 10)) + ' de ' + MESES[Number(iso.slice(5, 7)) - 1];
 
-function textosResumen(items, linkOfertas) {
-  const cab = '📉 Lo que bajó hoy en comparalo.mx\n\nLas ' + items.length +
-    ' bajadas más grandes del ' + enLetra(HOY) + ':';
-  const linea = (it, i) => (i + 1) + '. ' + it.nombre + '\n   ' + neg(pesos(it.precio)) +
+function textosResumen(items, linkOfertas, bloque) {
+  const cab = bloque === 2
+    ? '📉 Y ' + items.length + ' más que bajaron hoy\n\nDel 6º al ' + (5 + items.length) +
+      ' puesto de las bajadas del ' + enLetra(HOY) + ':'
+    : '📉 Lo que bajó hoy en comparalo.mx\n\nLas ' + items.length +
+      ' bajadas más grandes del ' + enLetra(HOY) + ':';
+  const desde = bloque === 2 ? 6 : 1;
+  const linea = (it, i) => (desde + i) + '. ' + it.nombre + '\n   ' + neg(pesos(it.precio)) +
     ' · antes ' + tachado(pesos(it.antes)) + ' · ' + neg(it.pct + '%') + ' menos';
   return {
     texto: cab + '\n\n👉 Todas las ofertas del día: ' + linkOfertas + '\n\n' +
@@ -333,60 +337,71 @@ for (const c of cands) {
 
 for (const n of nuevas) if (!lista.some((x) => x.id === n.id)) lista.push(n);
 
-/* ── el resumen del día ─────────────────────────────────────────────────────
-   Una sola publicación con las CINCO que más bajaron, sin el límite de una por
-   categoría que llevan las individuales: aquí lo que manda es la rebaja. Se arma
-   aunque alguno ya salga suelto por la mañana; sale a otra hora y refuerza. */
+/* ── los resúmenes del día ──────────────────────────────────────────────────
+   DOS publicaciones, sin el límite de una por categoría que llevan las
+   individuales: aquí lo que manda es la rebaja. La primera son las cinco más
+   grandes (19:00) y la segunda las cinco siguientes (20:00), que es lo que pidió
+   Alan para no dejar fuera medio día de ofertas. Se arman aunque alguno ya salga
+   suelto por la mañana: a otra hora, repetir refuerza. */
 const TOPE_RESUMEN = 5;
-const idResumen = 'of-' + HOY + '-resumen';
-let resumen = null;
-if (!lista.some((x) => x.id === idResumen)) {
-  const items = [];
-  const puestos = new Set();
-  for (const c of cands) {
-    if (items.length >= TOPE_RESUMEN) break;
-    const clave = c.cat + '|' + c.id;
-    if (puestos.has(clave)) continue;
-    const p = porClave[clave];
-    if (!p || !p.visible || !p.imagen) continue;      // sin foto no hay fila que pintar
-    const url = urlDe(c.cat);
-    if (!url) continue;
-    puestos.add(clave);
-    items.push({
-      cat: c.cat, id: String(c.id), nombre: c.nombre, precio: c.ahora, antes: c.antes, pct: c.pct,
-      categoria: p.catTitulo || c.cat,
-      link: SITIO + url + '?utm_source=facebook&utm_medium=social&utm_campaign=resumen-dia-' +
-        HOY.slice(0, 7) + (p.idPagina ? '#post=' + encodeURIComponent(p.idPagina) : ''),
-    });
-  }
-  if (items.length >= 3) {   // con menos de tres no es un resumen, es una oferta suelta
-    const linkOfertas = SITIO + '/ofertas/?utm_source=facebook&utm_medium=social&utm_campaign=resumen-dia-' + HOY.slice(0, 7);
-    const t = textosResumen(items, linkOfertas);
-    const imgClave = 'resumen-' + HOY;
-    const mia = suImagen(archivos, imgClave);
-    resumen = {
-      id: idResumen,
-      estado: mia ? 'lista' : 'espera_imagen',
-      auto: true,
-      agregada: new Date().toISOString(),
-      redes: ['facebook', 'instagram'],
-      cat: 'resumen',
-      programada: HOY,
-      /* A las 19:00, cuando ya pasaron las individuales de la mañana: es «lo que
-         bajó hoy», así que contarlo a las 9 sería contarlo a medias. */
-      hora: '19:00',
-      titulo: 'Resumen del día · ' + items.length + ' bajadas',
-      texto: t.texto,
-      textoIg: t.textoIg,
-      link: linkOfertas,
-      imagen: mia || null,
-      imagenPropia: !!mia,
-      _imgClave: imgClave,
-      _items: items,
-      _pct: items[0].pct,
-    };
-    lista.push(resumen);
-  }
+
+/* Todos los candidatos que se pueden pintar, en orden de rebaja: de aquí salen los
+   dos bloques, el 1-5 y el 6-10. */
+const paraResumen = [];
+const puestos = new Set();
+for (const c of cands) {
+  if (paraResumen.length >= TOPE_RESUMEN * 2) break;
+  const clave = c.cat + '|' + c.id;
+  if (puestos.has(clave)) continue;
+  const p = porClave[clave];
+  if (!p || !p.visible || !p.imagen) continue;      // sin foto no hay fila que pintar
+  const url = urlDe(c.cat);
+  if (!url) continue;
+  puestos.add(clave);
+  paraResumen.push({
+    cat: c.cat, id: String(c.id), nombre: c.nombre, precio: c.ahora, antes: c.antes, pct: c.pct,
+    categoria: p.catTitulo || c.cat,
+    link: SITIO + url + '?utm_source=facebook&utm_medium=social&utm_campaign=resumen-dia-' +
+      HOY.slice(0, 7) + (p.idPagina ? '#post=' + encodeURIComponent(p.idPagina) : ''),
+  });
+}
+
+const resumenes = [];
+for (const bloque of [1, 2]) {
+  const items = paraResumen.slice((bloque - 1) * TOPE_RESUMEN, bloque * TOPE_RESUMEN);
+  /* Con menos de tres no es un resumen, es una oferta suelta. El segundo bloque
+     simplemente no sale los días flojos, y está bien que no salga. */
+  if (items.length < 3) continue;
+  const id = 'of-' + HOY + '-resumen' + (bloque === 2 ? '2' : '');
+  if (lista.some((x) => x.id === id)) continue;
+  const linkOfertas = SITIO + '/ofertas/?utm_source=facebook&utm_medium=social&utm_campaign=resumen-dia-' + HOY.slice(0, 7);
+  const t = textosResumen(items, linkOfertas, bloque);
+  const imgClave = 'resumen' + (bloque === 2 ? '2' : '') + '-' + HOY;
+  const mia = suImagen(archivos, imgClave);
+  const pub = {
+    id,
+    estado: mia ? 'lista' : 'espera_imagen',
+    auto: true,
+    agregada: new Date().toISOString(),
+    redes: ['facebook', 'instagram'],
+    cat: 'resumen',
+    programada: HOY,
+    /* A las 19:00 y las 20:00, cuando ya pasaron las individuales de la mañana: es
+       «lo que bajó hoy», así que contarlo a las 9 sería contarlo a medias. */
+    hora: bloque === 2 ? '20:00' : '19:00',
+    titulo: (bloque === 2 ? 'Resumen del día · del 6 al ' + (5 + items.length) : 'Resumen del día · top ' + items.length),
+    texto: t.texto,
+    textoIg: t.textoIg,
+    link: linkOfertas,
+    imagen: mia || null,
+    imagenPropia: !!mia,
+    _imgClave: imgClave,
+    _items: items,
+    _resumenDesde: bloque === 2 ? 6 : 1,
+    _pct: items[0].pct,
+  };
+  lista.push(pub);
+  resumenes.push(pub);
 }
 
 guardarCola(envoltorio, lista);
@@ -399,10 +414,10 @@ for (const n of nuevas) {
   console.log('  ' + (n.imagenPropia ? '✓' : '·') + ' ' + n.cat + ' · −' + n._pct + '% · ' + n.id +
     (n.imagenPropia ? '' : '  → súbela como ' + n._imgClave + '.jpg'));
 }
-if (resumen) {
-  console.log('  ' + (resumen.imagenPropia ? '✓' : '·') + ' resumen del día · ' + resumen._items.length +
-    ' productos · sale a las ' + resumen.hora +
-    (resumen.imagenPropia ? '' : '  → súbela como ' + resumen._imgClave + '.jpg'));
+for (const r of resumenes) {
+  console.log('  ' + (r.imagenPropia ? '✓' : '·') + ' ' + r.titulo + ' · ' + r._items.length +
+    ' productos · sale a las ' + r.hora +
+    (r.imagenPropia ? '' : '  → súbela como ' + r._imgClave + '.jpg'));
 }
 const dejadas = Object.entries(fuera).filter(([, v]) => v);
 if (dejadas.length) console.log('Fuera: ' + dejadas.map(([k, v]) => v + ' ' + k).join(' · '));

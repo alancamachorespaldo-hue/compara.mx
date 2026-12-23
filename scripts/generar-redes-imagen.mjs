@@ -221,7 +221,11 @@ for (const pub of pend) {
       items.push({ ...it, foto: q.imagen });
     }
     if (!items.length) { fallos.push([etq, 'a algún producto del resumen le falta la foto']); continue; }
-    html = resumenHTML({ items, fecha: fechaEnLetra(pub.programada), logo, mlIcono });
+    const desde = pub._resumenDesde || 1;
+    html = resumenHTML({
+      items, fecha: fechaEnLetra(pub.programada), logo, mlIcono, desde,
+      gancho: desde > 1 ? 'Y ' + items.length + ' más hoy' : 'Lo que bajó hoy',
+    });
     const r0 = pintar(bin, html, tmp);
     if (r0.error) { fallos.push([etq, r0.error]); continue; }
     const jpg0 = aJpeg(bin, r0.png, tmp);
