@@ -1021,7 +1021,7 @@ var pTope=200, pSel=null;
 /* El motivo por el que un producto no se ve, como filtro. No vive en el <select> #pest porque
    es otra pregunta —ahi se elige el estado en la base, aqui el porque de la pagina— y porque
    asignarle al <select> un valor que no es ninguna de sus <option> lo deja en '' sin avisar. */
-var pMot='', pSoloEdi=false, pEdiAbierto=false, EDISEL={};
+var pMot='', pSoloEdi=false, pEdiAbierto=false, EDISEL={}, ediTodasCats=false;
 /* Un producto marcado como eliminado ya no es inventario: la corrida lo borra de la base y de
    su página en cuanto confirma que no existe en Mercado Libre, así que mientras tanto estorba en
    la lista y falsea las cuentas. Queda fuera salvo que se pida su estado a propósito. */
@@ -1631,16 +1631,27 @@ function ediOlvidarAplicados(){
 function ediCola(){
   return Object.keys(EDI).sort(function(a,b){return String(EDI[b].ts||'').localeCompare(String(EDI[a].ts||''))});
 }
+/* La cola es de todo el Centro, pero se TRABAJA por categoría: dentro de cafeteras, «Copiar
+   para publicar» no puede llevarse un smartwatch guardado otro día (22-dic-2026, Alan). Así
+   que con una categoría elegida la cola se acota a ella, y lo de las demás no se esconde en
+   silencio: sale como «N de otras categorías», con un botón para verlas. Sin categoría
+   («Todas»), la cola es la de siempre. */
+function ediColaVista(){
+  var cat=el('pcat').value;
+  if(!cat||ediTodasCats) return ediCola();
+  return ediCola().filter(function(k){ return EDI[k].cat===cat });
+}
+function ediOtrasCats(){ return ediCola().length-ediColaVista().length }
 /** Marcado por defecto: lo que acabas de capturar es lo que quieres publicar. */
 function ediMarcado(k){ return EDISEL[k]!==false }
-function ediMarcados(){ return ediCola().filter(ediMarcado) }
+function ediMarcados(){ return ediColaVista().filter(ediMarcado) }
 /* La cola, con casillas. Antes «Copiar para publicar» copiaba TODO lo guardado alguna vez en
    este Centro, así que al pegar tres enlaces de smartwatches salían también unas cafeteras de
    otro día y no había manera de ver qué llevaba el JSON (9-dic-2026, Alan). Ahora se ve la
    lista, se marca lo que va, y se copia solo eso. */
 function pEditadosHTML(){
   ediOlvidarAplicados();
-  var cola=ediCola(), n=cola.length;
+  var cola=ediColaVista(), n=cola.length, otras=ediOtrasCats();
   if(!n)return '';
   var marc=ediMarcados().length;
   var tit={}; (D.categorias||[]).forEach(function(c){tit[c.clave]=c.titulo});
@@ -1665,6 +1676,9 @@ function pEditadosHTML(){
     '<button class="btn sm pri" id="pEdiCopia" type="button" title="Copia el JSON de lo marcado, listo para pegarlo en el workflow">Copiar para publicar ('+fmt(marc)+')</button>'+
     '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/aplicar-productos.yml" target="_blank" rel="noopener">Publicar en GitHub ↗</a>'+
     '<button class="btn sm" id="pEdiVer" type="button">'+(pEdiAbierto?'Ocultar la lista':'Ver y elegir ('+fmt(n)+') ▾')+'</button>'+
+    (otras?'<span class="chip" title="Guardados en otras categorías. No van en «Copiar para publicar» mientras trabajes dentro de ésta.">'+fmt(otras)+' de otras categorías</span>'+
+           '<button class="btn sm" id="pEdiCats" type="button">Verlas también</button>'
+         :(ediTodasCats&&el('pcat').value?'<button class="btn sm" id="pEdiCats" type="button">Solo esta categoría</button>':''))+
     '</div>'+
     (pEdiAbierto?'<div class="pbar" style="display:block">'+
       '<div class="row" style="justify-content:space-between;margin-bottom:4px">'+
@@ -3449,6 +3463,7 @@ function banLimpiarUI(){
     if(id!=='pest')pMot='';
     pTope=200;
     if(id==='pcat'){
+      ediTodasCats=false;   // cambiar de categoría vuelve a acotar la cola a la nueva
       banLimpiarUI();
       el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>';
     }
@@ -3495,9 +3510,10 @@ el('pcount').addEventListener('click',function(e){
     pMot=''; pSoloEdi=false; pTope=200; pintarProductos(); return;
   }
   if(e.target.id==='pEdiVer'){ pEdiAbierto=!pEdiAbierto; pintarProductos(); return }
+  if(e.target.id==='pEdiCats'){ ediTodasCats=!ediTodasCats; pintarProductos(); return }
   if(e.target.id==='pEdiFiltra'){ pSoloEdi=!pSoloEdi; pTope=200; pintarProductos(); return }
   if(e.target.id==='pEdiTodos'){
-    var poner=e.target.checked; ediCola().forEach(function(k){EDISEL[k]=poner}); pintarProductos(); return;
+    var poner=e.target.checked; ediColaVista().forEach(function(k){EDISEL[k]=poner}); pintarProductos(); return;
   }
   var es=e.target.closest('[data-edisel]');
   if(es){ EDISEL[es.getAttribute('data-edisel')]=es.checked; pintarProductos(); return }
@@ -3518,7 +3534,7 @@ el('pcount').addEventListener('click',function(e){
     if(!pend.length){toast('No hay nada marcado');return}
     copiar(JSON.stringify(pend));
     var cuantas={}; pend.forEach(function(x){cuantas[x.cat]=1});
-    toast('Copiados '+pend.length+' de '+ediCola().length+' · '+Object.keys(cuantas).join(', '));
+    toast('Copiados '+pend.length+' de '+ediColaVista().length+' · '+Object.keys(cuantas).join(', '));
     return;
   }
   var b=e.target.closest('[data-est]');if(!b)return;
