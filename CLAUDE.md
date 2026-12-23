@@ -1012,6 +1012,16 @@ familia sin nada que comprar no sale en el listado). Se llena al publicar esa fi
 bandeja **con `modeloBase: 'samsung-a16-5g'` en el JSON**, por lo del «5G» que se normaliza.
 Antes de fusionar dos familias, preguntarle a `/products/{id}` por las dos: el nombre que les
 pusimos no es prueba de nada.
+El 22-dic-2026 cayó la tercera, el **Galaxy Z Flip 8**, y la destapó el arreglo de
+`normalizarModelo`: `samsung-galaxy-z-flip-8` y `samsung-galaxy-z-flip8` eran tres fichas de ML
+del MISMO `SM-F776B` —Exynos 2600, 6.9", 512/12— en Rosa, Crema y Grafito, y la página las
+pintaba como dos teléfonos. Se quedó **`MLM73200227`** (Grafito, $21,999, el más barato de los
+tres y los tres vivos), con los tres colores en `colores` y la imagen de ESE anuncio. Lo que
+enseña el caso: **una capacidad imposible es señal de duplicado**. La ficha de Crema publica en
+ML «Memoria interna 12 GB / Memoria RAM 512 GB— al revés—, y nuestra base lo había copiado tal
+cual, así que el listado ofrecía un Flip8 de 12 GB de almacenamiento que no existe y que caía en
+el filtro «Hasta 64 GB». No se corrigió el dato: esa ficha sale, y el valor queda como estaba
+con su `_motivoBaja` para que se entienda de dónde venía.
 
 ## El panel: Centro de Control (decisión del 25-nov-2026)
 
