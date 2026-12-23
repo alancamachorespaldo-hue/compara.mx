@@ -1,26 +1,50 @@
 {
-  "fecha": "2026-12-22",
-  "generado": "2026-12-22T22:39:45.945Z",
+  "fecha": "2026-12-23",
+  "generado": "2026-12-23T18:57:33.235Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 1242,
-    "soltadas": 1,
+    "bajadasVigentes": 1253,
+    "soltadas": 3,
     "sinSerie": 0,
-    "pocosDatos": 380
+    "pocosDatos": 372
   },
   "soltadas": [
     {
-      "categoria": "microondas",
-      "id": 11,
-      "nombre": "Acros AM1807W 20L Blanco",
-      "mlId": "MLM18568392",
-      "anclaSoltada": 2589,
-      "precioHoy": 1987,
-      "mediana30": 1690,
-      "pctQueAnunciaba": 23,
+      "categoria": "ollas",
+      "id": 49,
+      "nombre": "Chefman Arrocera Electrica De 10 Tazas Cn Olla Antiadherente Negro 60",
+      "mlId": "MLM56755976",
+      "anclaSoltada": 949,
+      "precioHoy": 509,
+      "mediana30": 622,
+      "pctQueAnunciaba": 46,
+      "vecesSobreLaMediana": 1.53,
+      "dias": 21
+    },
+    {
+      "categoria": "refrigeradores",
+      "id": 139,
+      "nombre": "Refrigerador Samsung Side By Side 22.8ft Plata Espejado",
+      "mlId": "MLM53275248",
+      "anclaSoltada": 28999,
+      "precioHoy": 16289,
+      "mediana30": 16289,
+      "pctQueAnunciaba": 44,
+      "vecesSobreLaMediana": 1.78,
+      "dias": 10
+    },
+    {
+      "categoria": "refrigeradores",
+      "id": 8,
+      "nombre": "Refrigerador Midea French Door Plus Inverter Bru Steel 19 Color Gris oscuro",
+      "mlId": "MLM35743486",
+      "anclaSoltada": 23999,
+      "precioHoy": 15699,
+      "mediana30": 15699,
+      "pctQueAnunciaba": 35,
       "vecesSobreLaMediana": 1.53,
       "dias": 30
     }
