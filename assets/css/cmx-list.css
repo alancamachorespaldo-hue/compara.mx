@@ -815,16 +815,17 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-card .cl-btn-honor { min-width: 0; max-width: 100%; overflow: hidden; }
 .cl-card .cl-amz { min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; }
 .cl-card .cl-btn-ml:hover { filter: brightness(.94); box-shadow: 0 3px 8px rgba(0,0,0,.14); }
-.cl-sec { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 6px; margin-top: 8px; }
-.cl-sec .cl-hist-b, .cl-sec .cl-ppag-b { display: inline-flex; width: auto; margin: 0; padding: 4px 2px; gap: 5px;
-  background: none; border: 0; border-radius: 0; font-size: 12.5px; font-weight: 600; color: var(--cl-text2); text-decoration: none; white-space: nowrap; }
-.cl-sec .cl-hist-b:hover, .cl-sec .cl-ppag-b:hover { background: none; color: var(--cl-green-action); text-decoration: underline; }
+/* Dos herramientas distintas, dos pastillas: cada una con su fondo, para que no se lean
+   como una sola frase («Histórico · 30 días Ficha completa»). */
+.cl-sec { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.cl-sec .cl-hist-b, .cl-sec .cl-ppag-b { display: inline-flex; align-items: center; width: auto; margin: 0; padding: 5px 10px; gap: 5px;
+  background: #F3F6F4; border: 1px solid #E3EAE5; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--cl-text2); text-decoration: none; white-space: nowrap; }
+.cl-sec .cl-hist-b:hover, .cl-sec .cl-ppag-b:hover { background: var(--cl-green-soft); border-color: #BFE3CC; color: var(--cl-green-action); }
 .cl-sec .cl-hist-b span, .cl-sec .cl-ppag-b span { flex: none; }
 .cl-sec .cl-hist-b svg, .cl-sec .cl-ppag-b svg { width: 13px; height: 13px; color: var(--cl-green-action); }
 .cl-sec .cl-hist-b svg:last-child, .cl-sec .cl-ppag-b svg:last-child { display: none; }
 .cl-sec .cl-hist-b .lg { display: none; }
 .cl-sec .cl-hist-b .sm { display: inline; }
-.cl-sec-dot { color: var(--cl-text2); font-size: 12px; }
 /* El texto se decide por el ancho de LA TARJETA, no de la ventana: con cuatro columnas
    en escritorio la tarjeta es tan angosta como en una tablet, y «Ver $2,039 en Mercado
    Libre» se salía de su caja. */
@@ -833,8 +834,7 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-btn-ml .sm { display: inline; }
   .cl-amz .lg { display: none; }
   .cl-amz .sm { display: inline; }
-  .cl-sec { flex-direction: column; gap: 0; }
-  .cl-sec-dot { display: none; }
+  .cl-sec { flex-direction: column; gap: 5px; }
 }
 @container clcard (max-width: 230px) {
   /* La caja ya lleva el logo arriba; en dos columnas el del botón le quitaba sitio a la cifra. */
@@ -850,7 +850,7 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-card .cl-btn-ml .cl-bv { display: none; }
 }
 @container clcard (max-width: 150px) {
-  .cl-card .cl-btn-ml { font-size: 11.5px; padding: 0 4px; }
+  .cl-card .cl-btn-ml { font-size: 11px; padding: 0 3px; letter-spacing: -.5px; }
   .cl-card .cl-btn-honor { gap: 4px; padding: 0 6px; font-size: 12px; }
   .cl-card .cl-btn-honor > span:first-child { display: none; }
   .cl-card .cl-sec .cl-hist-b, .cl-card .cl-sec .cl-ppag-b { font-size: 10.5px; gap: 3px; }
@@ -858,4 +858,41 @@ body.cmx-hm-open { overflow: hidden; }
 @media (max-width: 900px) {
   .cl-card .cl-btn-ml { height: 40px; font-size: 13.5px; }
   .cl-sec .cl-hist-b, .cl-sec .cl-ppag-b { font-size: 11.5px; }
+}
+
+/* ── Caja de Mercado Libre entera como enlace (22-dic-2026) ──────────────────
+   Todo el bloque amarillo —logo, precio, mínimo y botón— lleva al enlace de afiliado:
+   el ::after del botón se estira sobre la caja, así que es un <a> de verdad (clic con
+   rueda, «abrir en pestaña nueva» y el evento affiliate_click_ml de siempre). Solo en
+   la tarjeta: en la tabla de comparar el botón vive suelto. */
+.cl-card .cl-price:not(.cl-price--honor) { position: relative; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.cl-card .cl-price:not(.cl-price--honor) .cl-btn-ml::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.cl-card .cl-price:not(.cl-price--honor):hover { border-color: #E8C64A; box-shadow: 0 2px 10px rgba(240,192,0,.25); }
+
+/* Logo y precio en UNA fila: la caja ocupaba dos renglones para decir «Mercado Libre /
+   $7,999» y le quitaba sitio a las características. El resto de la caja (precio de
+   antes, mínimo, botón) sigue debajo a todo lo ancho. */
+.cl-card .cl-price:not(.cl-price--honor) { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 10px; }
+.cl-card .cl-price:not(.cl-price--honor) > * { grid-column: 1 / -1; }
+.cl-card .cl-price:not(.cl-price--honor) > .cl-price-store { grid-column: 1; }
+.cl-card .cl-price:not(.cl-price--honor) > .cl-price-row { grid-column: 2; justify-content: flex-end; text-align: right; }
+/* Tarjeta angosta: queda el logo solo (sin «Mercado Libre» escrito) para que quepa la cifra. */
+@container clcard (max-width: 230px) {
+  .cl-card .cl-price:not(.cl-price--honor) > .cl-price-store span { display: none; }
+  .cl-card .cl-price:not(.cl-price--honor) { column-gap: 6px; }
+}
+
+/* Amazon: «Ver en [logo] ↗», con el logo de la marca como nombre, también en móvil. */
+.cl-card .cl-amz { gap: 6px; }
+.cl-card .cl-amz .cl-amz-ic { display: block; height: 16px; margin-top: 3px; }
+@container clcard (max-width: 185px) {
+  .cl-card .cl-price:not(.cl-price--honor) .cl-price-row strong { font-size: 15px; letter-spacing: -.6px; }
+  .cl-card .cl-price:not(.cl-price--honor) .cl-price-store .cl-ml-ic { width: 22px; height: 16px; }
+  .cl-card .cl-price:not(.cl-price--honor) { column-gap: 4px; }
+}
+@container clcard (max-width: 150px) {
+  .cl-card .cl-price:not(.cl-price--honor) .cl-price-row strong { font-size: 13.5px; }
+  .cl-card .cl-sec .cl-hist-b, .cl-card .cl-sec .cl-ppag-b { padding: 4px 7px; white-space: normal; text-align: center; }
+  /* Celular de 320 px: la cifra de cinco dígitos ya no cabe junto al logo; baja a su renglón. */
+  .cl-card .cl-price:not(.cl-price--honor) > .cl-price-row { grid-column: 1 / -1; justify-content: flex-start; text-align: left; }
 }

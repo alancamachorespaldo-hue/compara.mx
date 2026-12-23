@@ -320,8 +320,7 @@
       return '<a class="cl-amz" href="' + esc(l) + '" target="_blank" rel="sponsored nofollow noopener"'
         + ' data-n="' + esc(full(p)) + '" data-v="0"'
         + ' title="Su precio de Amazon no se publica aquí: Amazon solo permite enseñarlo si viene de su API y ese dato caduca en 24 horas. Ábrelo para ver el de hoy.">'
-        + AMZ_IC + '<span class="lg">Ver precio en Amazon</span><span class="sm">Ver en Amazon</span>'
-        + ' <span aria-hidden="true">&#8599;</span></a>';
+        + '<span>Ver en</span>' + AMZ_IC + '<span aria-hidden="true">&#8599;</span></a>';
     }
     /* EL MÍNIMO DE 30 DÍAS, EN LA TARJETA (fase 2, dic-2026).
        El histórico vivía solo detrás de un clic y casi nadie lo daba: `historico_abrir`
@@ -448,7 +447,7 @@
     function secLinks(p, vv) {
       var h = histBtn(p, vv), g = ppagBtn(p, vv);
       if (!h && !g) return '';
-      return '<div class="cl-sec">' + h + (h && g ? '<span class="cl-sec-dot" aria-hidden="true">·</span>' : '') + g + '</div>';
+      return '<div class="cl-sec">' + h + g + '</div>';
     }
     function histBtn(p, vv) {
       if (!cfg.historico || !window.cmxHist) return '';
