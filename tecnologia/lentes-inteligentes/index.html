@@ -915,9 +915,26 @@ const productos = [
     imagen: "https://http2.mlstatic.com/D_NQ_NP_749560-MLA121093038064_122026-F.jpg",
     especs: { intercambiables: "No", micas: "Clásicas" },
   },
-  
-  
-  
+  {
+    id: 65,
+    nombre: "Gafas Inteligentes Con IA Cámara 8MP Traductor Tiempo Real Lentes Smart Bluetooth 5.3 Lentes Intercambiables Para Viajes Reuniones Estudio Trabajo Diario",
+    marca: "Mpow",
+    mlId: null,
+    linkML: "https://meli.la/1cCcoWa",
+    precioML: 840,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_913237-MLA116646366589_082026-F.jpg",
+    especs: { forma: "Rectangular", compatibilidad: "Android e iOS", intercambiables: "Sí", armazon: "PC+ABS", micas: "Clásicas" },
+  },
+  {
+    id: 66,
+    nombre: "Gafas Inteligentes Concar con Cámara 1080p y Bluetooth para Llamadas, en Blanco y Rosa",
+    marca: "Concar",
+    mlId: null,
+    linkML: "https://meli.la/1CJ7fd8",
+    precioML: 398,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_807501-MLA118198572558_102026-F.jpg",
+    especs: { intercambiables: "Sí", armazon: "Plástico", micas: "Clásicas" },
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 
