@@ -211,6 +211,30 @@ function botonTienda(link, t, nom, valor) {
   return `<a class="pp-ml pp-ml--${t.clave}" href="${esc(link)}" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-tienda="${esc(t.clave)}" data-n="${esc(nom)}" data-v="${valor}">${ic}<span class="lg">Ver en ${esc(t.nombre)}</span><span class="sm">Ver en ${esc(t.corto)}</span> <span aria-hidden="true">&#8599;</span></a>`;
 }
 
+/* AMAZON: EL ENLACE SÍ, EL PRECIO NO, Y NO ES UNA OMISIÓN NUESTRA.
+   Las Participation Requirements de Amazon Associates solo dejan enseñar un
+   precio si lo sirve Amazon (su propio enlace) o si se obtuvo de la PA API, y
+   lo obtenido por la API no se puede guardar más de 24 horas. Esta página vive
+   de lo contrario: un histórico de meses, medido por nosotros. Así que de
+   Amazon va el BOTÓN y nada más; las cifras de la página son de Mercado Libre
+   y lo dicen. Por el mismo motivo tampoco van sus estrellas ni sus reseñas
+   (§28) ni sus imágenes, que no se pueden almacenar.
+   El enlace se REESCRIBE a su forma canónica `/dp/<ASIN>?tag=…`: el de la base
+   puede venir del SiteStripe con cien parámetros de rastreo, y lo único que
+   importa es el ASIN y el tag. Sin tag no paga comisión, así que no se publica
+   y se reporta — es la misma regla que `check-site.js` hace cumplir. */
+const TAG_AMZ = 'guiasdecomp01-20';
+function amazonDe(ficha) {
+  const u = String((ficha && ficha.linkAmz) || '').trim();
+  if (!u) return null;
+  const m = /\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Za-z0-9]{10})(?![A-Za-z0-9])/.exec(u)
+         || /[?&]asin=([A-Za-z0-9]{10})(?![A-Za-z0-9])/i.exec(u);
+  if (!m) return { malo: 'no trae un ASIN' };
+  if (!u.includes('tag=' + TAG_AMZ)) return { malo: `no lleva tag=${TAG_AMZ}` };
+  const asin = m[1].toUpperCase();
+  return { asin, url: `https://www.amazon.com.mx/dp/${asin}?tag=${TAG_AMZ}` };
+}
+
 const MALAS_OFERTAS = new Set(['pausada', 'agotado', 'omitida', 'no_existe']);
 function otraTienda(src) {
   if (!src || !Array.isArray(src.ofertas)) return null;
@@ -651,6 +675,18 @@ function pagina(p, s, r, dias, hoy, vecinos) {
       : ', sin un solo hueco'}. Lo registra comparalo.mx abriendo esa publicación cada día; Mercado Libre no publica el histórico de una publicación ajena.`,
   ]];
 
+  /* LA QUINTA PREGUNTA SOLO EXISTE SI HAY ENLACE DE AMAZON, y la respuesta es
+     que no damos esa cifra. Se escribe igual porque es LO QUE SE PREGUNTA —en
+     un producto que está en las dos tiendas, «¿dónde está más barato?» es la
+     pregunta— y porque callarla deja a quien lee creyendo que el precio de
+     arriba es el de Amazon. Decir por qué no está, y llevar a verla, es más
+     útil que una cifra de hace una semana, que es lo único que podríamos
+     publicar sin saltarnos las reglas de Amazon. */
+  if (p.amz) faq.push([
+    `¿Cuánto cuesta ${nom} en Amazon?`,
+    `Ese precio no se publica aquí: Amazon solo permite enseñarlo si se obtiene de su API en ese momento, y lo que esta página mide cada día es la publicación de Mercado Libre, donde hoy cuesta ${money(hoy)}. En Amazon México es el ASIN ${p.amz.asin}; el botón «Ver precio en Amazon» de esta página abre su ficha para que veas el de hoy.`,
+  ]);
+
   /* LO QUE OFRECEMOS, con las cifras de ESTE producto. Dos motivos para que
      esté escrito en la página y no solo implícito en la gráfica: quien llega
      de un buscador no sabe quiénes somos ni por qué creernos, y un asistente
@@ -871,7 +907,14 @@ ${JSON.stringify(ld)}
       </div>
     </section>
 
-    ${p.especs.length ? `<section class="pp-especs">
+    ${p.amz ? `<section class="pp-amz">
+      <h2>${esc(nom)} en Amazon</h2>
+      <p>Este producto también se vende en Amazon México. <strong>Su precio de Amazon no se publica aquí</strong>, y es a propósito: Amazon solo permite enseñar un precio obtenido de su propia API en ese momento, y un precio copiado a mano envejece en horas. Las cifras y el historial de esta página son de Mercado Libre; para ver lo que cuesta hoy en Amazon, ábrelo tú.</p>
+      <a class="pp-ml pp-ml--amazon" href="${esc(p.amz.url)}" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-tienda="amazon" data-n="${esc(nom)}" data-v="0"><img class="pp-ml-ic" src="/logoamazon.png" alt="" width="54" height="17"><span class="lg">Ver precio en Amazon</span><span class="sm">Ver en Amazon</span> <span aria-hidden="true">&#8599;</span></a>
+      <p class="pp-fuente">Ficha de Amazon México, ASIN <code>${esc(p.amz.asin)}</code>. Comprueba ahí el modelo, el color y el vendedor antes de pagar: en Amazon pueden cambiar. Como Afiliado de Amazon, percibo dinero con las compras elegibles.</p>
+    </section>
+
+    ` : ''}${p.especs.length ? `<section class="pp-especs">
       <h2>Características de ${esc(nom)}</h2>
       <dl class="pp-esp-g">
         ${p.especs.map(([k, v]) => `<div class="pp-esp"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n        ')}
@@ -1018,6 +1061,8 @@ for (const s of LISTA) {
     if (!r || r.n < MIN_DIAS || r.min.v === r.max.v) { fue++; continue; }
 
     const ficha = fichaDe(s.cat, id, it.l);
+    const amz = amazonDe(ficha);
+    if (amz && amz.malo) avisos.push(`${s.sec}: el enlace de Amazon de «${(ficha.nombre || id).slice(0, 44)}» ${amz.malo}; la página va sin el bloque de Amazon`);
     const nombre = nombreDe(it, ficha, s);
     let slug = slugificar(nombre);
     if (!slug) slug = 'producto-' + id;
@@ -1039,6 +1084,7 @@ for (const s of LISTA) {
       // cuántos de esta sección tienen página; se rellena abajo, cuando se sabe
       conPagina: 0,
       marca: marcaDe(ficha),
+      amz: amz && amz.url ? amz : null,
       especs: caracteristicas(ficha, s.cat),
       tarjeta: specsTarjeta(ficha, s.cat),
       listadoId: (DEL_LISTADO.get(String(id)) || {}).listadoId || null,

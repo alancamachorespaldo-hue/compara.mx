@@ -304,7 +304,13 @@
   /* Los nombres que usa el resto del sitio para cada tienda. Un botón de HONOR
      manda `affiliate_click_honor`, como en los listados: si mandara el de ML,
      el KPI de Mercado Libre contaría ventas que no son suyas. */
-  var CANON = { ml: ['affiliate_click_ml', 'mercado_libre'], honor: ['affiliate_click_honor', 'honor'] };
+  /* `amazon` manda `affiliate_click_amazon`, que es uno de los cuatro eventos
+     que `analitica.mjs` suma como «clics a tienda»: sin esta línea el nombre
+     saldría del `else` y sería el mismo, pero escrito aquí no depende de que
+     nadie cambie ese `else`. El botón de Amazon va sin precio (`data-v="0"`)
+     porque su precio no se publica: las reglas de Associates solo dejan
+     enseñarlo si viene de su API, y entonces caduca en 24 horas. */
+  var CANON = { ml: ['affiliate_click_ml', 'mercado_libre'], honor: ['affiliate_click_honor', 'honor'], amazon: ['affiliate_click_amazon', 'amazon'] };
 
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('[data-pp-ml]') : null;
@@ -319,7 +325,7 @@
       page_section: 'pagina_producto',
       /* De dónde salió el clic. Se mira el ancestro y no una clase del propio
          botón, que es la misma en los dos sitios. */
-      origen: a.closest('.pp-hd') ? 'ficha' : (a.closest('.pp-v') ? 'comparable' : 'otro'),
+      origen: a.closest('.pp-hd') ? 'ficha' : (a.closest('.pp-v') ? 'comparable' : (a.closest('.pp-amz') ? 'bloque_amazon' : 'otro')),
       category: cuerpo.getAttribute('data-pp-cat') || '',
       /* El producto de la PÁGINA, siempre, también cuando el clic fue en un
          comparable: sin esto no se sabe desde qué ficha salió la venta. */
