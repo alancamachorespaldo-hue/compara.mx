@@ -162,7 +162,7 @@ const enLetra = (iso) => Number(iso.slice(8, 10)) + ' de ' + MESES[Number(iso.sl
 function textosResumen(items, linkOfertas, bloque) {
   const cab = bloque === 2
     ? '📉 Y ' + items.length + ' más que bajaron hoy\n\nDel 6º al ' + (5 + items.length) +
-      ' puesto de las bajadas del ' + enLetra(HOY) + ':'
+      'º puesto de las bajadas del ' + enLetra(HOY) + ':'
     : '📉 Lo que bajó hoy en comparalo.mx\n\nLas ' + items.length +
       ' bajadas más grandes del ' + enLetra(HOY) + ':';
   const desde = bloque === 2 ? 6 : 1;
