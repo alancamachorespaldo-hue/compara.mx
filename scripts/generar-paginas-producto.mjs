@@ -914,7 +914,19 @@ ${JSON.stringify(ld)}
       <div class="pp-c"><span>Máximo de ${r.n} días</span><strong>${money(r.max.v)}</strong><em>${fechaLarga(r.max.f)}</em></div>
     </section>
 
-    <p class="pp-veredicto ${enMin ? 'is-low' : ''}">${enMin
+    ${p.amz ? `<aside class="pp-amz" aria-label="Este producto en Amazon">
+      <div class="pp-amz-tx">
+        <h2>También está en Amazon</h2>
+        <p>Su precio de Amazon <strong>no se publica aquí</strong>: solo se puede enseñar si viene de la API de Amazon, y ese dato caduca en 24 horas. Lo de esta página es de Mercado Libre. Ábrelo y compara tú.</p>
+      </div>
+      <div class="pp-amz-cta">
+        <a class="pp-ml pp-ml--amazon" href="${esc(p.amz.url)}" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-tienda="amazon" data-n="${esc(nom)}" data-v="0"><img class="pp-ml-ic" src="/logoamazon.png" alt="" width="54" height="17"><span class="lg">Ver precio en Amazon</span><span class="sm">Ver en Amazon</span> <span aria-hidden="true">&#8599;</span></a>
+        <span class="pp-amz-asin">ASIN <code>${esc(p.amz.asin)}</code></span>
+      </div>
+      <p class="pp-amz-leg">Comprueba ahí el modelo, el color y el vendedor antes de pagar. Como Afiliado de Amazon, percibo dinero con las compras elegibles.</p>
+    </aside>
+
+    ` : ''}<p class="pp-veredicto ${enMin ? 'is-low' : ''}">${enMin
       ? `<strong>Hoy está en su precio más bajo</strong> desde que lo seguimos (${r.n} días).`
       : `Hoy está <strong>${money(dif)} arriba</strong> de su mínimo de ${r.n} días, que fue el ${fechaLarga(r.min.f)}.`}</p>
 
@@ -938,14 +950,7 @@ ${JSON.stringify(ld)}
       </div>
     </section>
 
-    ${p.amz ? `<section class="pp-amz">
-      <h2>${esc(nom)} en Amazon</h2>
-      <p>Este producto también se vende en Amazon México. <strong>Su precio de Amazon no se publica aquí</strong>, y es a propósito: Amazon solo permite enseñar un precio obtenido de su propia API en ese momento, y un precio copiado a mano envejece en horas. Las cifras y el historial de esta página son de Mercado Libre; para ver lo que cuesta hoy en Amazon, ábrelo tú.</p>
-      <a class="pp-ml pp-ml--amazon" href="${esc(p.amz.url)}" target="_blank" rel="sponsored nofollow noopener" data-pp-ml data-tienda="amazon" data-n="${esc(nom)}" data-v="0"><img class="pp-ml-ic" src="/logoamazon.png" alt="" width="54" height="17"><span class="lg">Ver precio en Amazon</span><span class="sm">Ver en Amazon</span> <span aria-hidden="true">&#8599;</span></a>
-      <p class="pp-fuente">Ficha de Amazon México, ASIN <code>${esc(p.amz.asin)}</code>. Comprueba ahí el modelo, el color y el vendedor antes de pagar: en Amazon pueden cambiar. Como Afiliado de Amazon, percibo dinero con las compras elegibles.</p>
-    </section>
-
-    ` : ''}${p.especs.length ? `<section class="pp-especs">
+    ${p.especs.length ? `<section class="pp-especs">
       <h2>Características de ${esc(nom)}</h2>
       <dl class="pp-esp-g">
         ${p.especs.map(([k, v]) => `<div class="pp-esp"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n        ')}

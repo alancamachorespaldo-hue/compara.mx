@@ -367,16 +367,34 @@
 
 
 /* ── El bloque de Amazon, sin precio ──────────────────────────────────── */
-/* Va aparte y DESPUES de la tabla a proposito: pegado a «Hoy / Minimo /
-   Maximo» se leeria como una comparacion de precios entre las dos tiendas, y
-   aqui no hay cifra de Amazon que comparar (sus reglas solo dejan publicar un
-   precio obtenido de su API, y ese caduca en 24 horas). El boton reusa
-   `.pp-ml`, que es el boton de TIENDA de estas paginas, con el naranja de la
-   casa; asi un cambio de forma vale para los tres. */
-.pp-amz { margin: 28px 0 0; padding: 16px 18px; border: 1px solid #ffe2b8; border-radius: 14px; background: #fffaf2; }
-.pp-amz h2 { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
-.pp-amz p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: #45544e; }
-.pp-amz .pp-fuente { margin: 10px 0 0; }
+/* DONDE VA, que es media decision. Primero estaba al final, despues de la
+   tabla de 60 dias, y ahi se perdia (22-dic-2026, Alan). Ahora va PEGADO A
+   LAS CIFRAS, antes del veredicto: se ve sin desplazar ni una vez, que es
+   donde se decide la compra. El riesgo de ponerlo ahi era que se leyera como
+   una comparacion de precios entre las dos tiendas —y no la hay, porque las
+   reglas de Associates solo dejan publicar un precio obtenido de su API y ese
+   caduca en 24 horas—, asi que lo PRIMERO que dice la tira es justo eso: que
+   su precio de Amazon no se publica aqui. Decirlo quita el equivoco; ponerlo
+   abajo para evitarlo era esconderlo.
+   TAMPOCO VA EN EL RAIL de «Comparalo con…», que era la otra idea: por debajo
+   de 1000 px el rail cae al FINAL de la pagina, asi que en movil quedaria aun
+   mas abajo que antes. En el flujo principal se ve igual en los dos.
+   Es una tira, no una tarjeta grande: texto a la izquierda y boton a la
+   derecha en escritorio, apilado en movil. El boton reusa `.pp-ml`, que es el
+   boton de TIENDA de estas paginas, con el naranja de la casa. */
+.pp-amz { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+  margin: 22px 0 0; padding: 14px 16px; border: 1px solid #ffe2b8; border-radius: 14px; background: #fffaf2; }
+.pp-amz-tx { flex: 1 1 260px; min-width: 0; }
+.pp-amz h2 { margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+.pp-amz p { margin: 0; font-size: 13.5px; line-height: 1.55; color: #45544e; }
+.pp-amz-cta { flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.pp-amz-asin { font-size: 11.5px; color: #7a8781; }
+.pp-amz-asin code { font-size: 11.5px; }
+.pp-amz-leg { flex: 1 1 100%; margin: 0; font-size: 11.5px; line-height: 1.5; color: #7a8781; }
 .pp-ml--amazon { background: #ff9900; }
 .pp-ml--amazon:hover { color: #11271f; }
 .pp-ml--amazon .pp-ml-ic { width: 54px; height: 17px; }
+@media (max-width: 560px) {
+  .pp-amz-cta { width: 100%; }
+  .pp-amz-cta .pp-ml { width: 100%; }
+}
