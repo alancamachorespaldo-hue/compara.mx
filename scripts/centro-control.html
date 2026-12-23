@@ -1242,7 +1242,12 @@ function pintarAmzPanel(){
   var caja=document.querySelector('#v-productos .split');
   caja.classList.remove('ban'); caja.classList.add('solo');
   var todos=amzPendientes(), vis=todos.slice(0,Math.min(pTope,AMZ_TANDA));
-  el('pcount').innerHTML=amzBarraHTML(vis,todos.length);
+  /* La cola de «Editado aquí» va TAMBIÉN aquí dentro. El panel ocupa `pcount`, que es donde
+     vive esa cola en la vista normal, así que al guardar los enlaces las filas desaparecían
+     de la lista —ya no están pendientes— y la cola que los recibió quedaba detrás del panel:
+     parecía que se habían perdido (22-dic-2026, Alan). Los manejadores ya escuchan en
+     `pcount`, así que marcar y «Copiar para publicar» funcionan sin cerrar el panel. */
+  el('pcount').innerHTML=amzBarraHTML(vis,todos.length)+pEditadosHTML();
   el('pHead').innerHTML='<tr><th style="width:34px">#</th><th style="width:46%">Producto</th><th style="width:24%">Buscar en Amazon</th><th style="width:26%">Enlace</th></tr>';
   el('pRows').innerHTML=vis.length?vis.map(amzFilaHTML).join(''):
     '<tr><td colspan="4"><div class="empty">No queda ninguno sin enlace de Amazon con estos filtros.</div></td></tr>';
@@ -1262,7 +1267,7 @@ function amzGuardarTodo(){
   });
   amzBorr={};
   pintarProductos();
-  toast(n?(n+' enlace'+(n===1?'':'s')+' en la cola · márcalos abajo en «Editado aquí» y usa «Copiar para publicar»')
+  toast(n?(n+' enlace'+(n===1?'':'s')+' guardado'+(n===1?'':'s')+' · salen de la lista y bajan a «Editado aquí», aquí mismo')
          :(mal?'Ninguno se pudo leer: revisa los avisos':'No había nada que guardar'));
 }
 
@@ -3662,7 +3667,7 @@ el('pRows').addEventListener('input',function(e){
     if(!av&&txt){ av=document.createElement('div'); av.className='sm'; td.appendChild(av) }
     if(av){ av.textContent=txt; av.style.color=col; av.hidden=!txt }
     var todos=amzPendientes(), vis=todos.slice(0,Math.min(pTope,AMZ_TANDA));
-    el('pcount').innerHTML=amzBarraHTML(vis,todos.length);
+    el('pcount').innerHTML=amzBarraHTML(vis,todos.length)+pEditadosHTML();
     return;
   }
 });
