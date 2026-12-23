@@ -1128,6 +1128,27 @@ reparto que el alta de productos: el panel decide, el workflow ejecuta.
 Lo que el módulo trata distinto en cada red, porque no son lo mismo:
 · Facebook lleva enlace que se puede tocar; Instagram **no** (su pie no hace clic en nada), así
   que cada ficha tiene DOS textos y el de Instagram cierra en «link en la bio», no en una URL.
+· **LAS IMÁGENES PROPIAS VIVEN EN EL REPO, NO EN EL CENTRO (23-dic-2026).** Para usar una
+  imagen hecha a mano (Meta AI, Canva) en vez de la foto de ML, el reflejo es «la subo en el
+  Centro», y no se puede: Instagram **no acepta que le subas un archivo**, exige una URL
+  pública y es Meta quien se baja la foto; y el Centro es un artifact publicado, que ni guarda
+  ni sirve archivos. Así que van en **`assets/img/redes/`**, igual que el video de un reel, y
+  se suben arrastrándolas a esa carpeta en GitHub (`Add file → Upload files`, se puede desde
+  el celular). `generar-centro.js` lista lo que hay con sus medidas en `redesImagenes` de
+  `datos.json` —nombre, peso, ancho, alto y si le sirve a Instagram, **sin los bytes**: meter
+  las fotos en base64 engordaría `datos.json` varios MB y la vista previa se resuelve de otra
+  forma— y el Centro las ofrece en un desplegable, con ⚠ en la que no cumple y el motivo
+  repetido en «Antes de publicar», para que el aviso no sea un adorno.
+  Las medidas las lee `_imagen-info.js` parseando la CABECERA del archivo (SOF del JPEG, IHDR
+  del PNG): el repo no tiene build step, así que `sharp` no entra por una docena de líneas.
+  El botón «Revisar un archivo de mi compu» **no sube nada**: lo mide en el navegador para
+  decir antes de nada si Meta lo va a rechazar, y si ese nombre ya está en la carpeta, lo
+  elige. La vista previa sale de ahí (`data:` URI, lo único que pasa la CSP del artifact).
+  Y antes de publicar, `publicar-redes.mjs` comprueba con un HEAD que la imagen **esté de
+  verdad en el sitio**: elegirla en el Centro y olvidarse de subirla daría 404 a mitad de la
+  corrida, quizá con Facebook ya publicado. Un 404 frena esa ficha; un fallo de red **no**,
+  porque frenar por no saber dejaría la cola entera sin salir el día que el runner tenga la
+  red torcida.
 · Instagram EXIGE imagen por URL pública y en **JPEG**. La base guarda la foto de ML en `.webp`,
   y ML sirve la misma imagen cambiando la extensión (comprobado: el mismo `-F.jpg` responde 200
   `image/jpeg`), así que `rJpeg()` la convierte al traerla. Lo que no sea de mlstatic se deja y

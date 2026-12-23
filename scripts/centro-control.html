@@ -6743,6 +6743,10 @@ function rAvisosIg(d){
     else if(!/^https:\/\/(www\.)?comparalo\.mx\//i.test(d.video))a.push('El video tiene que estar alojado en <b>comparalo.mx</b>, no en otro sitio.');
     else a.push('Con video esto sale como <b>reel</b> en las dos redes. Un reel tarda en procesarse: la corrida espera hasta 5 minutos por él.');
   }
+  /* una imagen nuestra que no cumple lo de Instagram: el ⚠ del desplegable tiene que
+     decir también aquí qué le pasa, o es un adorno y Meta la rechaza al publicar */
+  var mia=rImgsRepo().filter(function(x){return x.url===d.imagen})[0];
+  if(mia&&!mia.ok)a.push('<b>'+esc(mia.nombre)+'</b>: '+esc(mia.motivos.join('. '))+'.');
   if(d.redes.indexOf('instagram')<0)return a;
   if(!d.imagen&&!d.video)a.push('Instagram exige una imagen o un video: sin ninguno no se publica.');
   else if(d.imagen&&!/\.(jpe?g)(\?|$)/i.test(d.imagen))a.push('Instagram solo acepta JPEG y esta imagen no lo es. La de Mercado Libre termina en <code>-F.jpg</code>; la de Amazon casi siempre también sirve.');
@@ -6751,9 +6755,60 @@ function rAvisosIg(d){
   return a;
 }
 
+/* ── Imágenes propias de los posts ──────────────────────────────────────────
+   Instagram no acepta que le subas un archivo: exige una URL pública y es Meta
+   quien se baja la foto. El Centro es un artifact publicado, así que no puede
+   guardar ni servir archivos. Por eso las imágenes viven en el repo
+   (assets/img/redes/) y aquí solo se ELIGEN: `generar-centro.js` lista lo que hay
+   con sus medidas, y lo que se ofrece es exactamente lo que ya está en el sitio,
+   no una URL escrita a mano que daría 404 media hora después.
+   El botón de revisar un archivo no sube nada: lo mide en el navegador para decir
+   antes de nada si Instagram lo va a rechazar, y si ya está subido, lo selecciona. */
+var rImgChk=null;
+var R_GH_REDES='https://github.com/alancamachorespaldo-hue/compara.mx/upload/main/assets/img/redes';
+function rImgsRepo(){return (D&&D.redesImagenes)||[]}
+function rKb(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB'}
+/* Las mismas reglas que `_imagen-info.js`, aquí sobre el archivo que elige el usuario */
+function rImgRevisar(file){
+  rImgChk={nombre:file.name,bytes:file.size,motivos:[],prev:'',ancho:0,alto:0,leyendo:true};
+  var lector=new FileReader();
+  lector.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var c=rImgChk; if(!c)return;
+      c.leyendo=false; c.ancho=im.naturalWidth; c.alto=im.naturalHeight; c.prev=lector.result;
+      if(!/jpe?g$/i.test(file.name)||file.type!=='image/jpeg')c.motivos.push('no es JPEG, y es lo único que acepta Instagram');
+      if(file.size>8*1024*1024)c.motivos.push('pesa '+rKb(file.size)+' y el tope son 8 MB');
+      if(c.ancho<320)c.motivos.push('mide '+c.ancho+' px de ancho y el mínimo son 320');
+      var pr=c.ancho/c.alto;
+      if(pr<0.8||pr>1.91)c.motivos.push('la proporción es '+pr.toFixed(2)+' y tiene que estar entre 0.8 (4:5) y 1.91');
+      c.ok=!c.motivos.length;
+      rRefrescar();
+    };
+    im.onerror=function(){ if(rImgChk){rImgChk.leyendo=false;rImgChk.motivos=['no se pudo abrir como imagen'];rImgChk.ok=false;rRefrescar()} };
+    im.src=lector.result;
+  };
+  lector.onerror=function(){ rImgChk={nombre:file.name,bytes:file.size,leyendo:false,ok:false,motivos:['no se pudo leer el archivo']}; rRefrescar() };
+  lector.readAsDataURL(file);
+}
+function rImgChkHTML(d){
+  var c=rImgChk; if(!c)return '';
+  if(c.leyendo)return '<p class="sm" style="margin:0">Midiendo '+esc(c.nombre)+'…</p>';
+  var sub=rImgsRepo().filter(function(x){return x.nombre===c.nombre})[0];
+  var cab=esc(c.nombre)+' · '+c.ancho+'×'+c.alto+' · '+rKb(c.bytes);
+  var cuerpo=c.ok
+    ? (sub
+        ? 'Ya está subida y seleccionada.'
+        : 'Sirve para las dos redes. Todavía NO está en el sitio: súbela a <a href="'+R_GH_REDES+'" target="_blank" rel="noopener">assets/img/redes</a> y vuelve a correr <code>generar-centro.js</code> para que aparezca en la lista.')
+    : c.motivos.join('. ')+'.';
+  return '<div class="alert '+(c.ok?'ok':'warn')+'"><div><b>'+cab+'</b><p>'+cuerpo+'</p></div></div>'+
+    (c.prev?'<div class="r-prev"><img src="'+c.prev+'" alt="Vista previa del archivo elegido"></div>':'');
+}
 function rEditorHTML(){
   var d=rD(); rRegenerar();
   var av=rAvisosIg(d);
+  var sel=d.prod?rProd(d.prod):null, imgsR=rImgsRepo();
+  var enRepo=imgsR.filter(function(x){return x.url===d.imagen})[0];
   return '<div class="card"><div class="hd"><h3>'+(RPUB.filter(function(x){return x.id===d.id}).length?'Editar publicación':'Nueva publicación')+'</h3>'+
       '<span class="note">se guarda en tu cuenta; publicar es otro paso</span>'+
       (RPUB.filter(function(x){return x.id===d.id}).length?'<button type="button" class="btn sm" data-ract="nuevo" style="margin-left:auto">Nueva</button>':'')+'</div>'+
@@ -6775,7 +6830,17 @@ function rEditorHTML(){
           '<textarea class="inp" rows="7" data-rk="textoIg">'+esc(d.textoIg||'')+'</textarea></label>'+
       '</div>'+
       '<div class="r-form">'+
-        '<label class="f">Imagen (URL pública)<input class="inp" data-rk="imagen" value="'+esc(d.imagen||'')+'" placeholder="https://http2.mlstatic.com/…-F.jpg"></label>'+
+        '<label class="f">Imagen de la publicación<select class="inp" data-rimgsel>'+
+          '<option value="">— sin imagen —</option>'+
+          (sel&&sel.imagen?'<option value="'+esc(rJpeg(sel.imagen))+'"'+(d.imagen===rJpeg(sel.imagen)?' selected':'')+'>Foto del producto en Mercado Libre</option>':'')+
+          (imgsR.length?'<optgroup label="Mías (assets/img/redes/)">'+imgsR.map(function(x){
+            return '<option value="'+esc(x.url)+'"'+(d.imagen===x.url?' selected':'')+'>'+(x.ok?'':'⚠ ')+esc(x.nombre)+' · '+x.ancho+'×'+x.alto+'</option>';
+          }).join('')+'</optgroup>':'')+
+          (d.imagen&&!enRepo&&!(sel&&rJpeg(sel.imagen)===d.imagen)?'<option value="'+esc(d.imagen)+'" selected>Otra URL (pegada abajo)</option>':'')+
+        '</select></label>'+
+        '<label class="f">…o pega una URL pública<input class="inp" data-rk="imagen" value="'+esc(d.imagen||'')+'" placeholder="https://comparalo.mx/assets/img/redes/….jpg"></label>'+
+        '<label class="f">Revisar un archivo de mi compu <span class="sm">(no lo sube: lo mide)</span><input class="inp" type="file" accept="image/*" data-rimgfile></label>'+
+        '<p class="sm" style="margin:0;grid-column:1/-1">Las imágenes tuyas van en <a href="'+R_GH_REDES+'" target="_blank" rel="noopener">assets/img/redes</a> (arrastra el archivo ahí y queda en el sitio en 1-2 min). Instagram pide JPEG, de 4:5 a 1.91:1 y menos de 8 MB.</p>'+
         '<label class="f">Video del reel (opcional)<input class="inp" data-rk="video" value="'+esc(d.video||'')+'" placeholder="https://comparalo.mx/assets/video/….mp4"></label>'+
         '<label class="f">Enlace (va solo en Facebook)<input class="inp" data-rk="link" value="'+esc(d.link||'')+'"></label>'+
         (d.link&&d.link.indexOf('#post=')>0
@@ -6783,6 +6848,7 @@ function rEditorHTML(){
           :(d.prod?'<p class="sm" style="margin:0;grid-column:1/-1">Lleva a la categoría. Esta página no usa la plantilla de listado (o el producto no está en su array), así que no se puede abrir en la ficha.</p>':''))+
       '</div>'+
       (d.imagen?'<div class="r-prev"><img src="'+esc(d.imagen)+'" alt="Vista previa de la imagen" onerror="this.closest(\'.r-prev\').innerHTML=\'<span class=sm>Esa imagen no carga aquí (la CSP del Centro bloquea las externas), pero Meta la baja desde sus servidores: lo que importa es que sea una URL pública.</span>\'"></div>':'')+
+      rImgChkHTML(d)+
       (av.length?'<div class="alert warn"><div><b>Antes de publicar</b><p>'+av.join('<br>')+'</p></div></div>':'')+
       '<div class="row" style="gap:7px">'+
         '<button type="button" class="btn" data-ract="regen">Rehacer el texto con la plantilla</button>'+
@@ -6930,6 +6996,19 @@ function rEnganches(){
     }
   });
   v.addEventListener('change',function(e){
+    /* el desplegable de imagen escribe en el mismo campo que la URL a mano */
+    if(e.target.hasAttribute&&e.target.hasAttribute('data-rimgsel')){
+      var di=rD(); di.imagen=e.target.value; di._imgMano=true; rImgChk=null; e.target.blur(); rRefrescar(); return;
+    }
+    /* revisar un archivo del disco: no se sube nada, solo se mide (y si ya está en
+       el repo, se elige: es el caso de «la subí y ahora la quiero usar») */
+    if(e.target.hasAttribute&&e.target.hasAttribute('data-rimgfile')){
+      var f=e.target.files&&e.target.files[0]; if(!f)return;
+      var ya=rImgsRepo().filter(function(x){return x.nombre===f.name})[0];
+      if(ya){var dz=rD(); dz.imagen=ya.url; dz._imgMano=true}
+      rImgRevisar(f);
+      return;
+    }
     var k=e.target.getAttribute&&e.target.getAttribute('data-rk');
     if(k==='plantilla'||k==='cat'||k==='programada'){var d=rD();d[k]=e.target.value;
       if(k!=='programada'){d._txtMano=false;d._igMano=false;d._linkMano=false}

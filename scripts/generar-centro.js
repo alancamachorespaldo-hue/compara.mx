@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { CATEGORIAS } from './categorias.js';
 import { leerArray } from './_html-precios.js';
 import { resolverFamilia, identidadFamiliaAndroid, slugFamilia } from './_familias-alta.js';
+import { imagenInfo } from './_imagen-info.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..');
@@ -139,6 +140,23 @@ const estadoFila = (p) => {
   if (!p.mlId) return 'sin-id';
   return 'ok';
 };
+
+/* Lo que hay hoy en assets/img/redes/, para que el Centro lo ofrezca en un desplegable:
+   la imagen tiene que estar YA en el sitio cuando se publique (Instagram se la baja de
+   comparalo.mx), así que listar la carpeta es la única forma de que el panel sepa cuáles
+   existen de verdad y no se escriba a mano una URL que da 404 media hora después. */
+const DIR_REDES = 'assets/img/redes';
+const redesImagenes = (() => {
+  let archivos = [];
+  try { archivos = fs.readdirSync(path.join(RAIZ, DIR_REDES)); } catch { return []; }
+  return archivos
+    .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
+    .sort()
+    .map((f) => {
+      const i = imagenInfo(path.join(RAIZ, DIR_REDES, f), f);
+      return { ...i, url: 'https://comparalo.mx/' + DIR_REDES + '/' + f };
+    });
+})();
 
 const productos = [];
 const categorias = [];
@@ -735,6 +753,12 @@ const salida = {
     rechazadas: (redesRep.rechazadas || []).slice(0, 100),
     ids: redesRep.ids || [],
   } : null,
+  // Las imágenes propias de los posts (assets/img/redes/). Van APARTE del reporte, que es
+  // null hasta la primera publicación, y sin los bytes: solo nombre, medidas y si le sirven
+  // a Instagram. La vista previa la hace el Centro leyendo el archivo del disco, porque su
+  // CSP bloquea toda imagen externa y meter aquí las fotos enteras en base64 engordaría
+  // datos.json varios MB por nada.
+  redesImagenes,
   nutrimental: nutriResumen,
   categoriasSinRegistrar: sinRegistrar,
   categorias,

@@ -173,6 +173,17 @@ const esDeAmazon = (u) => /(^|\.)(media-amazon|ssl-images-amazon|amazon)\.com/i.
   try { return new URL(u).hostname; } catch { return ''; }
 })());
 
+/* ¿Está esa URL en el sitio? Devuelve 'ok', un motivo si el servidor dice que no, o
+   'nose' si no se pudo preguntar. La diferencia importa: un 404 es una imagen que
+   falta y hay que frenar, pero un fallo de red es no saber, y frenar por no saber
+   dejaría la cola entera sin salir el día que el runner tenga la red torcida. */
+async function estaEnElSitio(url) {
+  try {
+    const r = await fetch(url, { method: 'HEAD' });
+    return r.ok ? { ok: true } : { ok: false, motivo: 'responde ' + r.status };
+  } catch (e) { return { nose: true, motivo: e.message }; }
+}
+
 function validar(p) {
   const malos = [];
   const redes = (p.redes || []).filter((r) => !soloRed.length || soloRed.includes(r));
@@ -464,6 +475,15 @@ for (const p of pendientes) {
   }
 
   const { redes, malos } = validar(p);
+  /* Una imagen nuestra que todavía no se ha subido al sitio da 404 y la publicación
+     se cae a mitad de camino, cuando Facebook quizá ya salió. Se comprueba antes, y
+     solo la nuestra: las de Mercado Libre no son cosa nuestra y un fallo de red de
+     su CDN no puede frenar la corrida. */
+  if (p.imagen && esDelSitio(p.imagen)) {
+    const r = await estaEnElSitio(p.imagen);
+    if (r.ok === false) malos.push('la imagen no está en el sitio (' + r.motivo + '): súbela a assets/img/redes/ antes de publicar');
+    else if (r.nose) console.log('  … ' + etq + ': no se pudo comprobar la imagen (' + r.motivo + '); se sigue');
+  }
   if (malos.length) {
     rep.rechazadas.push({ id: p.id || null, motivos: malos });
     if (COLA && APLICAR) { p.ultimoError = malos.join(' · '); p.revisadaEn = new Date().toISOString(); }
