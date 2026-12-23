@@ -122,12 +122,29 @@ function cambiadasPorLaCorrida() {
 function soloEsLaLinea(rel) {
   try {
     const diff = execFileSync('git', ['diff', '-U0', '--', rel], { cwd: RAIZ, encoding: 'utf8' });
-    const tocadas = diff.split('\n')
-      .filter(l => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l))
-      .map(l => l.slice(1));
-    if (!tocadas.length) return false;
-    return tocadas.every(l => /cmx-verif/.test(l));
+    const lineas = diff.split('\n').filter(l => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
+    if (!lineas.length) return false;
+    // Se comparan quitadas contra agregadas después de borrar en las dos lo que escribe este
+    // script (la línea de verificación, las fechas y el mes del título). Si quedan iguales, el
+    // único cambio fue nuestro. Mirar solo "cmx-verif" ya no basta: desde el 22-dic-2026 el
+    // script también toca «Actualizado», article:modified_time y el <title>, y sin esto una
+    // segunda pasada vería esas líneas como cambio real y movería dateModified sola.
+    const norm = (l) => neutro(l.slice(1));
+    const menos = lineas.filter(l => l[0] === '-').map(norm).filter(Boolean).sort();
+    const mas = lineas.filter(l => l[0] === '+').map(norm).filter(Boolean).sort();
+    return menos.length === mas.length && menos.every((l, i) => l === mas[i]);
   } catch { return false; }
+}
+
+/** Una línea sin nada de lo que escribe este script; '' si la línea entera es nuestra. */
+function neutro(l) {
+  if (/cmx-verif/.test(l)) return '';
+  return l
+    .replace(/"dateModified"\s*:\s*"[^"]*"/g, '"dateModified":""')
+    .replace(/(article:modified_time" content=")[^"]*/g, '$1')
+    .replace(/(Actualizado:?\s*<time datetime=")[^"]*(">)[^<]*/g, '$1$2')
+    .replace(RE_MES_TITULO, '(@)')
+    .trim();
 }
 
 /* ── la línea visible ────────────────────────────────────────────────────── */
@@ -233,6 +250,49 @@ function ponerFechaLd(html, fechaIso) {
   return tocado ? nuevo : null;
 }
 
+/* ── «Actualizado», article:modified_time y el mes del título (22-dic-2026) ──
+ * Por qué: le preguntamos a ChatGPT lo que nos traía visitas y, donde busca en la web, cita
+ * artículos con fecha de esta semana y el mes en el título («… (noviembre 2026)»). Nuestras
+ * guías revisan el precio cada día y aun así decían «Actualizado: noviembre de 2026», y la de
+ * precios de iPhone llevaba «(noviembre 2026)» en el título en pleno diciembre.
+ *
+ * La regla no cambia: todo esto sale del `dateModified` del JSON-LD, que solo se mueve cuando
+ * la página cambió de verdad. Así «Actualizado» dice la fecha del último cambio real y nunca
+ * la de una corrida que no tocó nada; una página que lleva un mes igual sigue diciendo ese mes.
+ *
+ * El mes solo se escribe en títulos que ya llevan el año entre paréntesis — «(2026)» o
+ * «(noviembre 2026)» —, que es la forma de las guías de precios. «Reyes 2027» o «GTA 6 … 2026»
+ * no se tocan: ahí el año es parte del tema, no la fecha del dato. Y nunca si el título nuevo
+ * pasa de 70 caracteres (el límite que check-site.js exige por Bing).
+ */
+const RE_MES_TITULO = new RegExp(`\\((?:(?:${MESES.join('|')}) )?20\\d\\d\\)`, 'g');
+
+function fechaLd(html) {
+  const m = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : null;
+}
+
+function sincronizarFechas(html, iso) {
+  const [a, m] = iso.split('-').map(Number);
+  const mesAnio = `(${MESES[m - 1]} ${a})`;
+  let h = html;
+  // «Actualizado: …» de la cabecera de las guías
+  h = h.replace(/(Actualizado:?\s*)<time datetime="[^"]*">[^<]*<\/time>/,
+    `$1<time datetime="${iso}">${enLetra(iso)}</time>`);
+  h = h.replace(/(<meta property="article:modified_time" content=")[^"]*(")/, `$1${iso}$2`);
+  // el mes en <title>, og:title y twitter:title, cada uno con su tope
+  const conMes = (t) => {
+    if (!RE_MES_TITULO.test(t)) return t;
+    RE_MES_TITULO.lastIndex = 0;
+    const n = t.replace(RE_MES_TITULO, mesAnio);
+    return n.length <= 70 ? n : t;
+  };
+  h = h.replace(/(<title>)([^<]*)(<\/title>)/, (x, i, t, f) => i + conMes(t) + f);
+  h = h.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")([^"]*)(")/g,
+    (x, i, t, f) => i + conMes(t) + f);
+  return h;
+}
+
 /* ── la corrida ──────────────────────────────────────────────────────────── */
 const cambiadas = cambiadasPorLaCorrida();
 const objetivo = objetivos();
@@ -250,7 +310,9 @@ for (const [rel, { fecha, de }] of [...objetivo].sort()) {
   // cambio que este mismo script le haya puesto la fecha de hoy.
   const cambio = cambiadas.has(rel) && !soloEsLaLinea(rel);
   const conFecha = cambio ? ponerFechaLd(conLinea, fecha) : null;
-  const despues = conFecha ?? conLinea;
+  const conLd = conFecha ?? conLinea;
+  const iso = fechaLd(conLd);
+  const despues = iso ? sincronizarFechas(conLd, iso) : conLd;
 
   res.total++;
   if (conFecha) res.conFecha++;
