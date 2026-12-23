@@ -28,8 +28,14 @@ name: 📅 Publicar la cola de redes
 
 on:
   schedule:
-    # 9:00 AM hora Ciudad de México (15:00 UTC; México no cambia de horario)
+    # 9:00, 13:00 y 17:00 hora Ciudad de México (México no cambia de horario).
+    # Son TRES pasadas y no una porque las ofertas del día se desbloquean cuando
+    # Alan sube su imagen, y eso pasa a lo largo del día, no a las 9 de la mañana:
+    # cada pasada vuelve a mirar la carpeta antes de publicar. Con `tope` de 2 por
+    # pasada, el día entero da los 6 posts de ofertas sin soltarlos de golpe.
     - cron: '0 15 * * *'
+    - cron: '0 19 * * *'
+    - cron: '0 23 * * *'
   workflow_dispatch:
     inputs:
       aplicar:
@@ -38,7 +44,7 @@ on:
         default: false
       tope:
         description: 'Máximo de publicaciones en esta corrida'
-        default: '8'
+        default: '2'
       pausa:
         description: 'Segundos de espera entre una publicación y la siguiente'
         default: '45'
@@ -65,6 +71,12 @@ jobs:
         with:
           node-version: '22'
 
+      # ¿Subió ya la imagen de alguna oferta que estaba esperando? Esto es lo que
+      # convierte «subir la imagen a GitHub» en el visto bueno: nada más. No crea
+      # publicaciones nuevas (eso es la corrida de precios) ni publica.
+      - name: Desbloquear las ofertas que ya tienen imagen
+        run: node scripts/generar-redes-ofertas.mjs --revisar --aplicar
+
       # El cron publica de verdad; a mano hay que pedirlo.
       - name: Publicar lo que toca hoy
         id: publicar
@@ -76,7 +88,7 @@ jobs:
           GUARDAR_REPORTE: '1'
         run: |
           node scripts/publicar-redes.mjs scripts/redes-cola.json --cola \
-            --tope=${{ inputs.tope || '8' }} \
+            --tope=${{ inputs.tope || '2' }} \
             --pausa=${{ inputs.pausa || '45' }} \
             ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }} \
             ${{ inputs.red != '' && format('--red={0}', inputs.red) || '' }}

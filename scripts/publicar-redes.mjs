@@ -425,6 +425,10 @@ const HOY = hoyMx();
 function toca(p) {
   if (!COLA) return true;
   if (p.estado === 'publicada' || p.estado === 'error' || p.estado === 'cancelada') return false;
+  /* Lo que está esperando algo NO sale. `espera_imagen` es una oferta del día a la que
+     todavía no le subieron su imagen, y subirla es justo el visto bueno de Alan: sin este
+     candado saldría sola con la foto de Mercado Libre, que es lo contrario de lo que pidió. */
+  if (p.estado === 'espera_imagen' || p.estado === 'borrador') return false;
   if ((p.intentos || 0) >= REINTENTOS) return false;
   return !p.programada || String(p.programada).slice(0, 10) <= HOY;
 }

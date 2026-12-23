@@ -1214,6 +1214,50 @@ tocan. Dos piezas:
   (`content_publishing_limit`), no se supone. Lo que falla se reintenta al día siguiente hasta
   3 veces y luego pasa a `error`.
 
+**LAS OFERTAS DEL DÍA SE PUBLICAN SOLAS, Y SUBIR LA IMAGEN ES EL VISTO BUENO (23-dic-2026,
+decisión de Alan).** Hasta aquí la regla era que nada salía sin que él lo dijera.
+`generar-redes-ofertas.mjs` es la excepción, con condición: corre en `precios-por-link.yml`
+después de `generar-bajadas.js`, toma lo que **bajó HOY** (una por categoría, para que seis
+posts no sean seis videojuegos), arma la publicación y la deja en `scripts/redes-cola.json`.
+**Sale sola la que lleve una imagen suya**; la que no, se queda en `espera_imagen` y no la
+publica nadie. Así que subir el archivo a `assets/img/redes/` ES el visto bueno y no hay
+ningún otro paso. Piezas:
+· **El nombre del archivo lleva categoría e id** (`cafeteras-56.jpg`). Con el id a secas no
+bastaba y el primer ensayo lo enseñó: los ids se repiten entre categorías —ese día había una
+oferta de `streaming` con id 56 y otra de `cafeteras` con id 56—, así que `56.jpg` habría
+servido para las dos y una estaría anunciando el producto equivocado con un enlace de
+afiliado. Por categoría sola o por fecha, lo mismo.
+· **`--revisar` es lo que cierra el círculo.** Él no puede tener la imagen a las 6 de la
+mañana, porque hasta esa hora no se sabe qué bajó; así que cada pasada de `redes-cola.yml`
+vuelve a mirar la carpeta y pasa a `lista` lo que ya la tiene. Por eso ese workflow pasó de
+una corrida a **tres (9:00, 13:00 y 17:00 CDMX)** con `tope=2`: el día entero da los 6 posts
+sin soltarlos de golpe.
+· **Una oferta caduca a los 3 días** (`--dias-vigencia`). Un precio de hace una semana ya no
+es el de hoy, y publicarla tarde sería anunciar una rebaja que puede no existir.
+· **Candados de `toca()`**: `espera_imagen` y `borrador` NO se publican nunca. Sin eso, una
+oferta sin imagen saldría sola con la foto de Mercado Libre, que es lo contrario de lo
+pedido. Tampoco se repite un producto antes de **14 días** (`--dias-repetir`): sigue en
+oferta muchos días seguidos y un seguidor que ve la misma cafetera cada tres días deja de
+mirar.
+· **El Centro lo enseña** en «Cola del repositorio» (`redesCola` de `datos.json`), con el
+**nombre exacto** que debe tener cada archivo: el Centro no puede leer GitHub —su CSP no sale
+fuera— y sin ver ese nombre no hay forma de desbloquear nada. Son dos colas distintas: las
+«Publicaciones» del Centro viven en su base; esta es la del repo, la que publica el workflow.
+· **El texto no se inventa nada**: precio, anterior y porcentaje salen de `bajadas.json`, lo
+mismo que ya anuncia la categoría. El enlace lleva `#post=<id>`, así que cae en la ficha.
+
+**«Síguenos @comparalo.mx» va en TODAS las publicaciones** (23-dic-2026), las que se escriben
+en el Centro y las que arma la corrida, y también dentro de la imagen. Un post que no dice
+dónde seguirte no gana seguidores, que es lo único que hace que el trabajo de hoy sirva para
+el post de dentro de un mes. El usuario es el mismo en las dos redes y vive en `R_USUARIO`
+(Centro) y `USUARIO` (`generar-redes-ofertas.mjs`).
+
+**El prompt de ChatGPT para las imágenes vive en `scripts/redes-prompt-imagenes.md`**: paleta,
+formato (1080×1350, JPEG), qué lleva la tarjeta y las reglas que no se rompen. Lo que NO se le
+pide, a propósito, es **que dibuje el producto**: una foto inventada anunciada con un enlace de
+afiliado es publicidad engañosa aunque quede preciosa, así que el diseño es un marco de marca
+y la foto real se pega encima.
+
 **La UTM es distinta en cada red, y se arregla al publicar (23-dic-2026).** El Centro arma UN
 enlace con `utm_source=facebook`, así que una publicación en las dos redes contaba el tráfico de
 Instagram como de Facebook. `conRed()` lo reescribe justo antes de mandar. Se hace en el script
@@ -1333,8 +1377,11 @@ republicar.
 - `redes-cola-guardar.yml` ("📥 Guardar la cola de redes") — **manual**: recibe en `cola` el JSON
   de «Copiar para publicar» y corre `redes-cola-guardar.mjs --aplicar`, que lo FUSIONA en
   `scripts/redes-cola.json`. No publica nada.
-- `redes-cola.yml` ("📅 Publicar la cola de redes") — **diario a las 9:00 CDMX** (15:00 UTC) y
-  manual. Saca de la cola lo que toca hoy, regenera el Centro y commitea la cola y el reporte.
+- `redes-cola.yml` ("📅 Publicar la cola de redes") — **tres veces al día: 9:00, 13:00 y
+  17:00 CDMX** (15:00, 19:00 y 23:00 UTC) y manual. Son tres y no una porque las ofertas del
+  día se desbloquean cuando Alan sube su imagen, y eso pasa a lo largo del día: cada pasada
+  corre antes `generar-redes-ofertas.mjs --revisar --aplicar`, que vuelve a mirar la carpeta.
+  `tope=2` por pasada. Saca de la cola lo que toca hoy, regenera el Centro y commitea la cola y el reporte.
   **Las 9:00 y no las 6:00 porque el candado `datos-comparalo` lo tiene ocupado el de precios**,
   que empieza a las 6:00 y tarda ~19 min: el 23-dic-2026 una corrida de redes se canceló sola
   por eso, sin llegar a ejecutar un solo job. El paso de publicar lleva `continue-on-error` para

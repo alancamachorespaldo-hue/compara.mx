@@ -33,6 +33,7 @@ const alertasRep = leer('scripts/alertas-report.json', null);
 const linkRep = leer('scripts/precios-link-report.json', {});
 const especsRep = leer('scripts/especs-report.json', {});
 const redesRep = leer('scripts/redes-report.json', null);
+const redesColaRaw = leer('scripts/redes-cola.json', null);
 const bandejaRaw = leer('scripts/bandeja-nuevos.json', { categorias: {} });
 const historialRaw = leer('scripts/busquedas-catalogo.json', { busquedas: [] });
 const bandejaHonor = leer('scripts/bandeja-honor.json', null);
@@ -145,6 +146,30 @@ const estadoFila = (p) => {
    la imagen tiene que estar YA en el sitio cuando se publique (Instagram se la baja de
    comparalo.mx), así que listar la carpeta es la única forma de que el panel sepa cuáles
    existen de verdad y no se escriba a mano una URL que da 404 media hora después. */
+const redesCola = (() => {
+  const lista = Array.isArray(redesColaRaw) ? redesColaRaw
+    : (redesColaRaw && Array.isArray(redesColaRaw.publicaciones) ? redesColaRaw.publicaciones : []);
+  const viva = (p) => p.estado !== 'publicada' && p.estado !== 'cancelada';
+  return {
+    actualizado: (redesColaRaw && redesColaRaw.actualizado) || null,
+    total: lista.length,
+    publicadas: lista.filter((p) => p.estado === 'publicada').length,
+    pendientes: lista.filter(viva).slice(0, 60).map((p) => ({
+      id: p.id,
+      estado: p.estado || 'lista',
+      auto: !!p.auto,
+      cat: p.cat || null,
+      programada: p.programada || null,
+      pct: p._pct ?? null,
+      imagenPropia: !!p.imagenPropia,
+      // el nombre EXACTO que tiene que tener el archivo para desbloquearla
+      archivo: p._imgClave ? p._imgClave + '.jpg' : null,
+      titulo: String(p.texto || '').split('\n').filter(Boolean)[1] || String(p.texto || '').slice(0, 80),
+      error: p.ultimoError || null,
+    })),
+  };
+})();
+
 const DIR_REDES = 'assets/img/redes';
 const redesImagenes = (() => {
   let archivos = [];
@@ -759,6 +784,11 @@ const salida = {
   // CSP bloquea toda imagen externa y meter aquí las fotos enteras en base64 engordaría
   // datos.json varios MB por nada.
   redesImagenes,
+  // La cola de publicaciones del repo (scripts/redes-cola.json). El Centro no puede leerla
+  // —su CSP no sale a GitHub— y sin esto las 6 ofertas que arma sola la corrida de precios
+  // no se verían en ninguna parte: ni cuáles son, ni cuál espera imagen, ni con qué nombre
+  // hay que subirla. Viaja recortada a lo pendiente y sin los textos enteros.
+  redesCola,
   nutrimental: nutriResumen,
   categoriasSinRegistrar: sinRegistrar,
   categorias,

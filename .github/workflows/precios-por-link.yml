@@ -236,6 +236,18 @@ jobs:
           ALERTAS_CRON_SECRET: ${{ secrets.ALERTAS_CRON_SECRET }}
         run: node scripts/alertas-enviar.mjs --aplicar
 
+      # Las 6 publicaciones de ofertas del dia. NO publica nada: deja la publicacion armada
+      # en scripts/redes-cola.json. Sale sola la que lleve una imagen de Alan en
+      # assets/img/redes/ (subir la imagen ES el visto bueno); las demas se quedan en
+      # `espera_imagen` y caducan a los 3 dias, porque un precio de hace una semana ya no es
+      # el de hoy. Va DESPUES de generar-bajadas.js (de ahi salen las ofertas) y ANTES de
+      # generar-centro.js, que es quien le ensena la cola al Centro. Lee el centro-datos.json
+      # de la corrida anterior para el id de pagina y la foto: un producto dado de alta hoy
+      # todavia no esta ahi y se queda para manana, que es preferible a enlazar a ciegas.
+      - name: Armar las publicaciones de las ofertas del dia
+        continue-on-error: true
+        run: node scripts/generar-redes-ofertas.mjs --aplicar
+
       - name: Resumir todo para el Centro de Control
         run: node scripts/generar-centro.js
 
