@@ -298,9 +298,8 @@ async function main() {
   for (const m of previoDefecto) cuenta[m] = Math.max(cuenta[m] || 0, 2);
 
   // 3. Clasificar (sin tocar nada todavía: primero hay que ver los totales, que es lo que mira el freno)
-  const filas = tareas.map((t, i) => {
+  const clasificar = (t, r) => {
     const p = t.p;
-    const r = brutos[i];
     const sim = Math.round(100 * parecido((p.marca || '') + ' ' + p.nombre, r.titulo));
     const base = typeof p.precioML === 'number' && p.precioML > 0 ? p.precioML : null;
 
@@ -367,7 +366,33 @@ async function main() {
       fila.detalle = base ? fmt(base) + ' → ' + fmt(r.precio) : 'precio nuevo: ' + fmt(r.precio);
     }
     return fila;
-  });
+  };
+  const filas = tareas.map((t, i) => clasificar(t, brutos[i]));
+
+  // 3a. VOLVER A ABRIR lo que cayó en la tarjeta por defecto, antes de creérselo. Mercado Libre
+  //     a veces enseña esa tarjeta UN RATO aunque el producto siga a la venta: el 23-dic-2026
+  //     había cinco iPhone borrados así (15, 16, 16 Pro, 15 Pro Max y 16 Pro Max) cuyos enlaces
+  //     volvían a abrir su iPhone con precio. Una tarjeta_defecto borra, así que antes de contarla
+  //     se reintenta dos veces con pausa; si alguna abre el producto, vale esa lectura.
+  const enDefecto = filas.map((f, i) => i).filter(i => filas[i].estado === 'tarjeta_defecto');
+  if (enDefecto.length) {
+    console.log(`\n🔁 Reabriendo ${enDefecto.length} enlace(s) que cayeron en la tarjeta por defecto…`);
+    let salvados = 0;
+    await pool(enDefecto, Math.min(2, CONCURRENCIA), async i => {
+      for (let k = 0; k < 2; k++) {
+        await sleep(2500 * (k + 1));
+        const r = await abrir(tareas[i].p.linkML);
+        const nueva = clasificar(tareas[i], r);
+        if (nueva.estado !== 'tarjeta_defecto' && nueva.estado !== 'error') {
+          nueva.reabierto = true;
+          nueva.detalle = (nueva.detalle ? nueva.detalle + ' · ' : '') + 'a la ' + (k + 2) + 'ª lectura (la 1ª cayó en la tarjeta por defecto)';
+          filas[i] = nueva; brutos[i] = r; salvados++;
+          return;
+        }
+      }
+    });
+    console.log('   ' + salvados + ' resultaron estar vivos al reabrirlos.');
+  }
 
   // 3b. CONFIRMAR CON EL CATÁLOGO lo que el enlace dejó en duda. Solo para esos: el que
   //     resolvió bien ya está confirmado por su propia tarjeta. /products/{id} sigue dando 200
@@ -386,6 +411,11 @@ async function main() {
       if (est === 'no_existe') {
         x.f.estado = 'no_existe';
         x.f.detalle = 'el catálogo ya no existe en Mercado Libre (404)';
+      } else if (est === 'activo' && x.f.estado === 'tarjeta_defecto') {
+        // El catálogo sigue activo: puede ser que murió solo nuestra publicación, o que la
+        // tarjeta por defecto salió de pasada. Se pide una corrida más antes de borrar.
+        x.f.catalogoActivo = true;
+        x.f.detalle += ' · el catálogo sigue activo';
       } else if (est === 'pausado' && x.f.estado !== 'pausada') {
         x.f.catalogoPausado = true;
       }
@@ -487,12 +517,13 @@ async function main() {
         p._dispFallos = fallos;
         p._dispFecha = HOY;
         p._dispDesde ??= HOY;
-        if (fallos >= UMBRAL) {
+        const umbral = f.catalogoActivo ? UMBRAL + 1 : UMBRAL;
+        if (fallos >= umbral) {
           aBorrar.push({ i, motivo: 'tarjeta_defecto' });
           f.accion = 'borrado (el producto ya no existe)';
         } else {
           totales.en_observacion++;
-          f.accion = 'en observación (' + fallos + '/' + UMBRAL + ') · se borraría al confirmarse';
+          f.accion = 'en observación (' + fallos + '/' + umbral + ') · se borraría al confirmarse';
         }
         continue;
       }
