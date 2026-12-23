@@ -1,0 +1,237 @@
+/**
+ * generar-redes-imagen.mjs — dibuja la imagen de cada oferta del día.
+ *
+ *   node scripts/generar-redes-imagen.mjs [--aplicar] [--id=of-…] [--rehacer]
+ *                                         [--chrome=<ruta>] [--calidad=0.92]
+ *
+ * Toma las publicaciones de `scripts/redes-cola.json` que esperan imagen, pinta la
+ * plantilla de `_redes-tarjeta.js` con los datos de la base y guarda un JPEG de
+ * 1080×1350 en `assets/img/redes/auto/`. Con --aplicar las pasa a «lista».
+ *
+ * POR QUÉ ASÍ, que es la pregunta que vuelve: la tarjeta NO se le pide a un modelo
+ * de imagen. Un modelo no escribe bien los números —«$864» sale «$8G4» cada tantas
+ * veces— y un precio equivocado en un anuncio de afiliado es el peor error posible:
+ * nadie lo descubre hasta que alguien hace clic y ve otra cosa. Aquí la cifra es la
+ * de la base, carácter por carácter, y la foto es la del producto.
+ *
+ * SIN DEPENDENCIAS, también a propósito (el repo no tiene build step): el dibujo lo
+ * hace el Chrome que ya trae el runner, con --screenshot, y el PNG se pasa a JPEG
+ * en un canvas dentro del propio Chrome. Nada de sharp ni de ImageMagick, que en
+ * Windows no está y en el runner podría irse en cualquier actualización de imagen.
+ *
+ * LA FOTO SE COMPRUEBA. Chrome dice en el DOM si la cargó (`--dump-dom` a la vez
+ * que `--screenshot`); si no la cargó, la publicación se queda esperando en vez de
+ * salir con el hueco vacío. Una oferta sin foto no se publica sola.
+ *
+ * LO QUE SUBA ALAN MANDA. Si en `assets/img/redes/` hay un archivo con el nombre de
+ * esa oferta, este script no dibuja nada: esa imagen es suya y la respeta
+ * `generar-redes-ofertas.mjs --revisar`. Por eso lo automático vive en la subcarpeta
+ * `auto/`: así nunca se pisan.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { tarjetaHTML } from './_redes-tarjeta.js';
+import { imagenInfo } from './_imagen-info.js';
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const COLA = path.join(RAIZ, 'scripts/redes-cola.json');
+const DIR_MANUAL = path.join(RAIZ, 'assets/img/redes');
+const DIR_AUTO = path.join(DIR_MANUAL, 'auto');
+const SITIO = 'https://comparalo.mx';
+
+const args = process.argv.slice(2);
+const flag = (n, d = null) => {
+  const a = args.find((x) => x.startsWith('--' + n + '='));
+  return a ? a.slice(n.length + 3) : d;
+};
+const APLICAR = args.includes('--aplicar');
+const REHACER = args.includes('--rehacer');
+const SOLO = flag('id');
+const CALIDAD = Number(flag('calidad', '0.92'));
+
+const leer = (rel, def) => {
+  try { return JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8')); } catch { return def; }
+};
+
+/* ── Chrome ──────────────────────────────────────────────────────────────── */
+function buscarChrome() {
+  const puesto = flag('chrome') || process.env.CHROME || process.env.CHROME_PATH;
+  if (puesto) return puesto;
+  const candidatos = process.platform === 'win32'
+    ? [
+      'C:/Program Files/Google/Chrome/Application/chrome.exe',
+      'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+      'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    ]
+    : [
+      '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
+      '/usr/bin/chromium-browser', '/usr/bin/chromium',
+      '/opt/google/chrome/chrome',
+    ];
+  for (const c of candidatos) if (fs.existsSync(c)) return c;
+  /* En el runner `google-chrome` está en el PATH aunque no en esas rutas. */
+  for (const c of ['google-chrome', 'chromium-browser', 'chromium']) {
+    try { execFileSync(c, ['--version'], { stdio: 'ignore' }); return c; } catch { /* siguiente */ }
+  }
+  return null;
+}
+
+function chrome(bin, extra, url) {
+  return execFileSync(bin, [
+    '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
+    '--force-device-scale-factor=1', '--disable-dev-shm-usage',
+    ...extra, url,
+  ], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+}
+
+/** Dibuja el HTML y devuelve el PNG, o null si la foto del producto no cargó. */
+function pintar(bin, html, tmp) {
+  const fHtml = path.join(tmp, 'tarjeta.html');
+  const fPng = path.join(tmp, 'tarjeta.png');
+  fs.writeFileSync(fHtml, html, 'utf8');
+  const dom = chrome(bin, [
+    '--window-size=1080,1350', '--virtual-time-budget=20000',
+    '--screenshot=' + fPng, '--dump-dom',
+  ], 'file:///' + fHtml.replace(/\\/g, '/'));
+  /* El marcador se lee del nodo, no del texto suelto: la palabra 'FOTO-FALLA'
+     también aparece dentro del <script> y buscarla a secas daría siempre falla. */
+  const m = /<pre id="foto"[^>]*>([^<]*)<\/pre>/.exec(dom);
+  const estado = m ? m[1].trim() : 'FOTO-PENDIENTE';
+  if (!fs.existsSync(fPng)) return { error: 'Chrome no escribió la captura' };
+  if (estado !== 'FOTO-OK') return { error: 'la foto del producto no cargó (' + estado + ')' };
+  return { png: fPng };
+}
+
+/** Pasa el PNG a JPEG dentro del propio Chrome (canvas → toDataURL). */
+function aJpeg(bin, png, tmp) {
+  const fConv = path.join(tmp, 'conv.html');
+  fs.writeFileSync(fConv, `<!DOCTYPE html><meta charset="utf-8"><body><pre id="o">-</pre><script>
+var im=new Image();
+im.onload=function(){
+  var c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+  var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
+  document.getElementById('o').textContent=c.toDataURL('image/jpeg',${CALIDAD});
+};
+im.src=${JSON.stringify(path.basename(png))};
+</script></body>`, 'utf8');
+  const dom = chrome(bin, ['--allow-file-access-from-files', '--virtual-time-budget=15000', '--dump-dom'],
+    'file:///' + fConv.replace(/\\/g, '/'));
+  const m = /data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/.exec(dom);
+  if (!m) return null;
+  return Buffer.from(m[1], 'base64');
+}
+
+/* ── datos del producto ──────────────────────────────────────────────────── */
+const datos = leer('scripts/centro-datos.json', { productos: [] });
+const base = leer('scripts/merged-admin.json', {});
+
+function producto(cat, id) {
+  const p = (datos.productos || []).find((x) => x.cat === cat && String(x.id) === String(id));
+  if (!p) return null;
+  const b = (base[cat] || []).find((x) => String(x.id) === String(id));
+  return { ...p, especs: (b && b.especs) || p.especs || null };
+}
+
+/** ¿Alan ya subió una imagen con ese nombre? Entonces aquí no se dibuja nada. */
+function imagenManual(clave) {
+  for (const ext of ['jpg', 'jpeg', 'png', 'webp']) {
+    const f = path.join(DIR_MANUAL, clave + '.' + ext);
+    if (fs.existsSync(f)) return clave + '.' + ext;
+  }
+  return null;
+}
+
+/* ── corrida ─────────────────────────────────────────────────────────────── */
+const cola = leer('scripts/redes-cola.json', null);
+if (!cola || !Array.isArray(cola.publicaciones)) {
+  console.log('No hay cola (scripts/redes-cola.json). Nada que dibujar.');
+  process.exit(0);
+}
+
+const pend = cola.publicaciones.filter((p) => {
+  if (SOLO) return p.id === SOLO;
+  if (p.estado === 'publicada' || p.estado === 'cancelada') return false;
+  if (!p._imgClave) return false;
+  if (p.imagenAuto && !REHACER) return false;
+  /* --rehacer vuelve a dibujar también las que ya están listas con imagen
+     automática: es lo que hace falta al cambiar la plantilla. Lo que subiste tú no
+     se toca nunca (lo filtra `imagenManual` más abajo). */
+  return p.estado === 'espera_imagen' || (REHACER && p.estado === 'lista' && p.imagenAuto);
+});
+
+if (!pend.length) { console.log('Nada que dibujar: ninguna publicación espera imagen.'); process.exit(0); }
+
+const bin = buscarChrome();
+if (!bin) {
+  console.error('No encontré Chrome. Pásalo con --chrome=<ruta> o la variable CHROME.');
+  process.exit(1);
+}
+
+const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(RAIZ, 'logopng.png')).toString('base64');
+const mlIcono = 'data:image/png;base64,' + fs.readFileSync(path.join(RAIZ, 'logomercado-ic.png')).toString('base64');
+fs.mkdirSync(DIR_AUTO, { recursive: true });
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cmx-redes-'));
+
+let hechas = 0; const fallos = [];
+for (const pub of pend) {
+  const etq = pub.id;
+  const suya = imagenManual(pub._imgClave);
+  if (suya) { console.log('  · ' + etq + ': ya subiste ' + suya + ', no dibujo nada'); continue; }
+
+  const p = producto(pub.cat, pub._prodId);
+  if (!p) { fallos.push([etq, 'el producto ya no está en la base']); continue; }
+  if (!p.imagen) { fallos.push([etq, 'el producto no tiene foto']); continue; }
+
+  const html = tarjetaHTML({
+    nombre: pub.titulo || p.nombre,
+    precio: p.precioML,
+    antes: p.precioMLAntes,
+    pct: pub._pct,
+    foto: p.imagen,
+    categoria: p.catTitulo || pub.cat,
+    especs: p.especs,
+    logo, mlIcono,
+  });
+
+  const r = pintar(bin, html, tmp);
+  if (r.error) { fallos.push([etq, r.error]); continue; }
+  const jpg = aJpeg(bin, r.png, tmp);
+  if (!jpg) { fallos.push([etq, 'no se pudo pasar a JPEG']); continue; }
+
+  const destino = path.join(DIR_AUTO, pub._imgClave + '.jpg');
+  fs.writeFileSync(destino, jpg);
+  const info = imagenInfo(destino, path.basename(destino));
+  if (!info.ok) {
+    fs.unlinkSync(destino);
+    fallos.push([etq, 'la imagen no cumple lo de Instagram: ' + info.motivos.join('; ')]);
+    continue;
+  }
+
+  console.log('  ✓ ' + etq + ' → auto/' + pub._imgClave + '.jpg (' + info.ancho + '×' + info.alto +
+    ', ' + Math.round(info.bytes / 1024) + ' KB)');
+  hechas++;
+  if (APLICAR) {
+    pub.imagen = SITIO + '/assets/img/redes/auto/' + pub._imgClave + '.jpg';
+    pub.imagenPropia = false;
+    pub.imagenAuto = true;
+    pub.estado = 'lista';
+  }
+}
+
+try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* da igual */ }
+
+if (APLICAR && hechas) {
+  cola.actualizado = new Date().toISOString();
+  fs.writeFileSync(COLA, JSON.stringify(cola, null, 1) + '\n', 'utf8');
+}
+
+console.log('\nDibujadas ' + hechas + ' de ' + pend.length +
+  (fallos.length ? ' · ' + fallos.length + ' sin imagen' : '') +
+  (APLICAR ? '' : ' · revisión: agrega --aplicar para pasarlas a «lista»'));
+for (const [id, por] of fallos) console.log('  ⚠ ' + id + ': ' + por);
+/* Un fallo NO tumba la corrida: la publicación se queda esperando y se vuelve a
+   intentar en la siguiente pasada. Lo que no puede pasar es que salga a medias. */

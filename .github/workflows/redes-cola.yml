@@ -28,13 +28,20 @@ name: 📅 Publicar la cola de redes
 
 on:
   schedule:
-    # 9:00, 13:00 y 17:00 hora Ciudad de México (México no cambia de horario).
-    # Son TRES pasadas y no una porque las ofertas del día se desbloquean cuando
-    # Alan sube su imagen, y eso pasa a lo largo del día, no a las 9 de la mañana:
-    # cada pasada vuelve a mirar la carpeta antes de publicar. Con `tope` de 2 por
-    # pasada, el día entero da los 6 posts de ofertas sin soltarlos de golpe.
+    # UNA PUBLICACIÓN CADA MEDIA HORA, de 9:00 a 11:30 hora Ciudad de México
+    # (México no cambia de horario), más una pasada tardía a las 17:00 para lo que
+    # se haya desbloqueado después. Son seis crons con `tope` de 1 y no UNA corrida
+    # larga con pausas de media hora a propósito: todos los workflows de datos
+    # comparten el candado `datos-comparalo`, y una corrida de 2½ horas dejaría el
+    # repositorio bloqueado toda la mañana (el 23-dic-2026 una corrida de redes ya
+    # se canceló sola por chocar con la de precios). Además, si una pasada falla,
+    # se pierde un post y no los seis.
     - cron: '0 15 * * *'
-    - cron: '0 19 * * *'
+    - cron: '30 15 * * *'
+    - cron: '0 16 * * *'
+    - cron: '30 16 * * *'
+    - cron: '0 17 * * *'
+    - cron: '30 17 * * *'
     - cron: '0 23 * * *'
   workflow_dispatch:
     inputs:
@@ -44,7 +51,7 @@ on:
         default: false
       tope:
         description: 'Máximo de publicaciones en esta corrida'
-        default: '2'
+        default: '1'
       pausa:
         description: 'Segundos de espera entre una publicación y la siguiente'
         default: '45'
@@ -77,6 +84,12 @@ jobs:
       - name: Desbloquear las ofertas que ya tienen imagen
         run: node scripts/generar-redes-ofertas.mjs --revisar --aplicar
 
+      # Red de seguridad: si la corrida de precios no pudo dibujar alguna tarjeta
+      # (Chrome, la foto del producto), se vuelve a intentar aquí antes de publicar.
+      - name: Dibujar lo que siga sin imagen
+        continue-on-error: true
+        run: node scripts/generar-redes-imagen.mjs --aplicar
+
       # El cron publica de verdad; a mano hay que pedirlo.
       - name: Publicar lo que toca hoy
         id: publicar
@@ -88,7 +101,7 @@ jobs:
           GUARDAR_REPORTE: '1'
         run: |
           node scripts/publicar-redes.mjs scripts/redes-cola.json --cola \
-            --tope=${{ inputs.tope || '2' }} \
+            --tope=${{ inputs.tope || '1' }} \
             --pausa=${{ inputs.pausa || '45' }} \
             ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }} \
             ${{ inputs.red != '' && format('--red={0}', inputs.red) || '' }}
@@ -140,6 +153,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add scripts/redes-cola.json scripts/redes-report.json scripts/centro-datos.json
+          git add assets/img/redes/auto 2>/dev/null || true
           git commit -m "chore(redes): cola publicada $(date -u +%Y-%m-%d)"
           git fetch origin main
           git rebase origin/main || { git rebase --abort; exit 1; }

@@ -40,6 +40,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIAS } from './categorias.js';
 import { nombresDe } from './_nombres.js';
+import { articuloPlural } from './_articulos.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..');
@@ -101,11 +102,45 @@ function suImagen(archivos, clave) {
    de afiliado y `publicar-redes.mjs` rechaza el post que no la traiga— y el «Síguenos»
    también, porque un post que no dice dónde seguirte no gana seguidores. */
 const HASH = ['#Publicidad', '#comparalomx', '#ofertasMexico', '#mercadolibre', '#ofertas'];
+
+/* NI FACEBOOK NI INSTAGRAM TIENEN NEGRITAS NI TACHADO: no existe el formato en un
+   post. Lo único que funciona es escribir con otros CARACTERES Unicode —estos no
+   son letras en negrita, son letras distintas— y superponerle a cada carácter el
+   trazo U+0336 para tacharlo.
+   Se usa SOLO EN LAS CIFRAS, y es decisión de Alan del 23-dic-2026 por dos razones
+   que importan: las vocales con acento NO tienen versión «negrita» (en «Bajó» la ó
+   se quedaría normal, y en español eso pasa a cada frase), y un lector de pantalla
+   lee «$𝟴𝟲𝟰» carácter por carácter. Las cifras no llevan acento y son justo lo que
+   tiene que saltar a la vista, así que ahí el truco sale a cuenta y en el texto no. */
+const NEGRITA = {};
+for (let i = 0; i < 10; i++) NEGRITA[String(i)] = String.fromCodePoint(0x1D7EC + i);
+for (let i = 0; i < 26; i++) {
+  NEGRITA[String.fromCharCode(65 + i)] = String.fromCodePoint(0x1D5D4 + i);
+  NEGRITA[String.fromCharCode(97 + i)] = String.fromCodePoint(0x1D5EE + i);
+}
+const neg = (t) => String(t).split('').map((c) => NEGRITA[c] || c).join('');
+const tachado = (t) => String(t).split('').map((c) => c + '\u0336').join('');
+
+/* Lo que el sitio sabe hacer y la publicación tiene que decir (23-dic-2026): que se
+   puede comparar contra el resto de la categoría, que hay histórico de 30 días y que
+   se puede pedir un aviso cuando vuelva a bajar. Sin esto el post solo anuncia un
+   precio, que es lo que hace cualquiera. */
+function loQuePuedes(o) {
+  const otras = (o.cuantos || 0) - 1;
+  const conQue = otras >= 2 && o.plural
+    ? (o.art || 'las') + ' otr' + ((o.art || 'las') === 'las' ? 'as ' : 'os ') + neg(otras) + ' ' + o.plural
+    : 'los demás modelos';
+  return '\n\nEn comparalo.mx puedes:' +
+    '\n✅ Compararlo con ' + conQue + ' que seguimos' +
+    '\n📊 Ver su historial de precios de los últimos 30 días' +
+    '\n✉️ Pedir un aviso por correo y enterarte en cuanto vuelva a bajar';
+}
+
 function textos(o) {
-  const cab = '📉 Bajó de precio\n\n' + o.nombre + '\n' +
-    pesos(o.ahora) + ' en Mercado Libre · antes ' + pesos(o.antes) + ' (−' + o.pct + '%)';
-  const cuerpo = '\n\nLo tenemos comparado contra ' + (o.plural ? 'las demás ' + o.plural : 'los demás modelos') +
-    ': precio de hoy, características e historial de 30 días para saber si de verdad está barato.';
+  const cab = '📉 Bajó de precio' + (o.plural ? ' en ' + o.plural : '') + '\n\n' + o.nombre +
+    '\nHoy ' + neg(pesos(o.ahora)) + ' en Mercado Libre · antes ' + tachado(pesos(o.antes)) +
+    ' · ' + neg(o.pct + '%') + ' menos';
+  const cuerpo = loQuePuedes(o);
   return {
     /* En Facebook el enlace sí se puede tocar, así que va entero y con su UTM */
     texto: cab + cuerpo + '\n\n' + o.link + '\n\nSíguenos en ' + USUARIO + '\n\n#Publicidad',
@@ -123,6 +158,11 @@ if (!bajadas || !datos) {
   console.log('Faltan bajadas.json o centro-datos.json: no se arma ninguna publicación.');
   process.exit(0);
 }
+/* Cuántos productos se VEN hoy en cada categoría: es el «con las otras 152
+   cafeteras» del texto, y tiene que ser cierto, así que se cuenta lo visible. */
+const visiblesPorCat = {};
+for (const p of datos.productos || []) if (p.visible) visiblesPorCat[p.cat] = (visiblesPorCat[p.cat] || 0) + 1;
+const cuantosEn = (cat) => visiblesPorCat[cat] || 0;
 const porClave = {};
 for (const p of datos.productos || []) porClave[p.cat + '|' + p.id] = p;
 const urlDe = (clave) => {
@@ -152,6 +192,17 @@ if (REVISAR) {
     p.ultimoError = 'caducó: ' + DIAS_VIGENCIA + ' días esperando imagen y el precio ya no es el de ese día';
     caducadas.push(p.id);
   }
+  /* Si subes TU imagen para una oferta que ya tenía la automática, gana la tuya:
+     dijiste «la mía si existe», y eso vale también cuando llega después. */
+  const cambiadas = [];
+  for (const p of lista) {
+    if (p.estado !== 'lista' || !p.imagenAuto || p.imagenPropia || !p._imgClave) continue;
+    const img = suImagen(archivos, p._imgClave);
+    if (!img) continue;
+    p.imagen = img; p.imagenPropia = true; p.imagenAuto = false;
+    cambiadas.push(p.id);
+  }
+
   const esperando = lista.filter((p) => p.estado === 'espera_imagen');
   const listas = [];
   for (const p of esperando) {
@@ -163,7 +214,8 @@ if (REVISAR) {
   guardarCola(envoltorio, lista);
   console.log('Esperando imagen: ' + esperando.length + ' · pasan a lista: ' + listas.length +
     (listas.length ? ' (' + listas.join(', ') + ')' : '') +
-    (caducadas.length ? ' · caducadas: ' + caducadas.length : ''));
+    (caducadas.length ? ' · caducadas: ' + caducadas.length : '') +
+    (cambiadas.length ? ' · cambian a tu imagen: ' + cambiadas.length : ''));
   if (!APLICAR) console.log('Nada se escribió: esto fue una revisión. Agrega --aplicar.');
   process.exit(0);
 }
@@ -210,7 +262,12 @@ for (const c of cands) {
   const nom = nombresDe(c.cat, tituloDe(c.cat));
   const imgClave = c.cat + '-' + c.id;   // categoría e id: los ids se repiten entre categorías
   const mia = suImagen(archivos, imgClave);
-  const t = textos({ nombre: c.nombre, ahora: c.ahora, antes: c.antes, pct: c.pct, link, plural: nom && nom[1] });
+  const plural = nom && nom[1];
+  const t = textos({
+    nombre: c.nombre, ahora: c.ahora, antes: c.antes, pct: c.pct, link, plural,
+    art: plural ? articuloPlural(c.cat, plural) : 'las',
+    cuantos: cuantosEn(c.cat),
+  });
 
   nuevas.push({
     id: 'of-' + HOY + '-' + c.cat + '-' + c.id,
@@ -223,7 +280,9 @@ for (const c of cands) {
     texto: t.texto,
     textoIg: t.textoIg,
     link,
-    imagen: mia || p.imagen || null,
+    /* Sin imagen hasta que la dibuje `generar-redes-imagen.mjs` o la subas tú:
+       la foto de ML servía de respaldo y ya no, porque la tarjeta la lleva dentro. */
+    imagen: mia || null,
     imagenPropia: !!mia,
     _prodClave: clave,
     _prodId: String(c.id),

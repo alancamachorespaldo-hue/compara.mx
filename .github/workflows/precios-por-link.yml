@@ -248,6 +248,14 @@ jobs:
         continue-on-error: true
         run: node scripts/generar-redes-ofertas.mjs --aplicar
 
+      # Dibuja la tarjeta de cada oferta (plantilla + datos de la base) con el Chrome
+      # que ya trae el runner, y las pasa a «lista». Si una imagen falla, esa oferta se
+      # queda esperando y se reintenta en la siguiente pasada: nunca sale a medias.
+      # Una imagen que Alan haya subido a assets/img/redes/ manda sobre la automatica.
+      - name: Dibujar la imagen de cada oferta
+        continue-on-error: true
+        run: node scripts/generar-redes-imagen.mjs --aplicar
+
       - name: Resumir todo para el Centro de Control
         run: node scripts/generar-centro.js
 
@@ -317,6 +325,8 @@ jobs:
           # Sigue sin ser `-A`: son tres rutas concretas con dueño conocido, no el árbol entero.
           git add precios assets/data/precios assets/data/avisos assets/data/buscador.json 2>/dev/null || true
           git add scripts/alertas-report.json 2>/dev/null || true
+          # las tarjetas que acaba de dibujar la corrida (archivos nuevos: `git add -u` no los ve)
+          git add assets/img/redes/auto 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios."
             exit 0

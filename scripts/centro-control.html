@@ -6929,7 +6929,8 @@ function rColaHTML(){
       '<td class="sm">'+esc(x.programada||'')+'</td>'+
       '<td>'+(x.estado==='espera_imagen'
         ? '<span class="chip warn">falta su imagen</span> <code>'+esc(x.archivo||'')+'</code>'
-        : '<span class="chip ok">lista</span>')+'</td></tr>';
+        : '<span class="chip ok">lista</span>'+(x.imagenAuto?' <span class="sm">imagen automática</span>':
+            x.imagenPropia?' <span class="sm">tu imagen</span>':''))+'</td></tr>';
   };
   return '<div class="card"><div class="hd"><h3>Cola del repositorio</h3>'+
     '<span class="note">la publica el workflow, no esta página</span></div><div class="bd stack">'+

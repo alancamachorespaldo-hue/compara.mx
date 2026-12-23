@@ -1219,19 +1219,22 @@ decisión de Alan).** Hasta aquí la regla era que nada salía sin que él lo di
 `generar-redes-ofertas.mjs` es la excepción, con condición: corre en `precios-por-link.yml`
 después de `generar-bajadas.js`, toma lo que **bajó HOY** (una por categoría, para que seis
 posts no sean seis videojuegos), arma la publicación y la deja en `scripts/redes-cola.json`.
-**Sale sola la que lleve una imagen suya**; la que no, se queda en `espera_imagen` y no la
-publica nadie. Así que subir el archivo a `assets/img/redes/` ES el visto bueno y no hay
-ningún otro paso. Piezas:
+**La imagen la dibuja la propia corrida** (ver el bloque siguiente), así que desde el
+23-dic-2026 salen solas sin que Alan toque nada; si él sube una suya con ese nombre,
+la suya manda. Piezas:
 · **El nombre del archivo lleva categoría e id** (`cafeteras-56.jpg`). Con el id a secas no
 bastaba y el primer ensayo lo enseñó: los ids se repiten entre categorías —ese día había una
 oferta de `streaming` con id 56 y otra de `cafeteras` con id 56—, así que `56.jpg` habría
 servido para las dos y una estaría anunciando el producto equivocado con un enlace de
 afiliado. Por categoría sola o por fecha, lo mismo.
-· **`--revisar` es lo que cierra el círculo.** Él no puede tener la imagen a las 6 de la
-mañana, porque hasta esa hora no se sabe qué bajó; así que cada pasada de `redes-cola.yml`
-vuelve a mirar la carpeta y pasa a `lista` lo que ya la tiene. Por eso ese workflow pasó de
-una corrida a **tres (9:00, 13:00 y 17:00 CDMX)** con `tope=2`: el día entero da los 6 posts
-sin soltarlos de golpe.
+· **`--revisar` sigue existiendo** para la imagen que Alan suba a mano: cada pasada de
+`redes-cola.yml` vuelve a mirar la carpeta, pasa a `lista` lo que ya la tiene y **cambia a
+la suya** una oferta que ya tuviera la automática.
+· **Una publicación cada media hora**, de 9:00 a 11:30 CDMX, más una pasada tardía a las
+17:00. Son SEIS crons con `tope=1` y no una corrida larga con pausas: todos los workflows
+de datos comparten el candado `datos-comparalo`, y una corrida de 2½ horas dejaría el
+repositorio bloqueado toda la mañana (el 23-dic-2026 una corrida de redes se canceló sola
+por chocar con la de precios). Además, si una pasada falla se pierde un post y no los seis.
 · **Una oferta caduca a los 3 días** (`--dias-vigencia`). Un precio de hace una semana ya no
 es el de hoy, y publicarla tarde sería anunciar una rebaja que puede no existir.
 · **Candados de `toca()`**: `espera_imagen` y `borrador` NO se publican nunca. Sin eso, una
@@ -1246,17 +1249,57 @@ fuera— y sin ver ese nombre no hay forma de desbloquear nada. Son dos colas di
 · **El texto no se inventa nada**: precio, anterior y porcentaje salen de `bajadas.json`, lo
 mismo que ya anuncia la categoría. El enlace lleva `#post=<id>`, así que cae en la ficha.
 
+**NI FACEBOOK NI INSTAGRAM TIENEN NEGRITAS NI TACHADO (23-dic-2026).** No existe el formato
+en un post: lo único que funciona es escribir con otros CARACTERES Unicode —no son letras en
+negrita, son letras distintas— y superponerle a cada carácter el trazo U+0336 para tacharlo.
+Se usa **solo en las cifras** ($𝟴𝟲𝟰, 𝟰𝟱%, y el precio anterior tachado), decisión de Alan, por
+dos razones: las vocales con acento NO tienen versión «negrita» (en «Bajó» la ó se quedaría
+normal, y en español eso pasa a cada frase) y un lector de pantalla lee «$𝟴𝟲𝟰» carácter por
+carácter. Las cifras no llevan acento y son lo que tiene que saltar a la vista.
+**Y el texto dice lo que el sitio sabe hacer**, no solo el precio: comparar contra el resto de
+la categoría (con la cuenta real de productos visibles), el histórico de 30 días y el aviso
+por correo cuando vuelva a bajar. Un post que solo anuncia un precio es lo que hace cualquiera.
+
 **«Síguenos @comparalo.mx» va en TODAS las publicaciones** (23-dic-2026), las que se escriben
 en el Centro y las que arma la corrida, y también dentro de la imagen. Un post que no dice
 dónde seguirte no gana seguidores, que es lo único que hace que el trabajo de hoy sirva para
 el post de dentro de un mes. El usuario es el mismo en las dos redes y vive en `R_USUARIO`
 (Centro) y `USUARIO` (`generar-redes-ofertas.mjs`).
 
-**El prompt de ChatGPT para las imágenes vive en `scripts/redes-prompt-imagenes.md`**: paleta,
-formato (1080×1350, JPEG), qué lleva la tarjeta y las reglas que no se rompen. Lo que NO se le
-pide, a propósito, es **que dibuje el producto**: una foto inventada anunciada con un enlace de
-afiliado es publicidad engañosa aunque quede preciosa, así que el diseño es un marco de marca
-y la foto real se pega encima.
+**LA IMAGEN LA DIBUJA EL REPO, NO UN MODELO DE IMAGEN (23-dic-2026).** La idea de pedirle
+cada tarjeta a ChatGPT por programa se descartó por una razón que no es de gusto: **los
+modelos de imagen no escriben bien los números**. «$864» sale «$8G4» cada tantas veces, y un
+precio equivocado en un anuncio de afiliado es el peor error posible — no lo detecta nadie
+hasta que alguien hace clic y ve otra cosa. Además volvería a dibujar el producto, que es
+justo lo que el proyecto no hace. Y esa tarjeta no es arte: es una maqueta rellenada.
+· `_redes-tarjeta.js` es **la plantilla**, en HTML, con el diseño que Alan aprobó ese día
+(logo, «Bajó de precio» sobre la mancha verde, el chip de categoría, el lema, la foto, tres
+características, el precio con el anterior tachado, el −%, el botón verde y el pie con
+«Síguenos @comparalo.mx» y «#Publicidad»). Para cambiar el diseño se toca aquí y en ningún
+otro sitio; `scripts/redes-prompt-imagenes.md` es el prompt con el que se le pidió el DISEÑO
+a ChatGPT, no cada imagen.
+· `generar-redes-imagen.mjs [--aplicar] [--rehacer] [--id=] [--chrome=]` la pinta y la deja
+en `assets/img/redes/auto/<categoria>-<id>.jpg`, y pasa esa oferta a `lista`. Corre en
+`precios-por-link.yml` después de armar las ofertas, y otra vez en `redes-cola.yml` como red
+de seguridad. **Lo de Alan vive en `assets/img/redes/` y lo automático en `auto/`**: así una
+imagen suya nunca la pisa la corrida.
+· **Sin una sola dependencia**, porque el repo no tiene build step: dibuja con el **Chrome
+que ya trae el runner** (`--headless --screenshot`) y pasa el PNG a JPEG en un canvas dentro
+del propio Chrome. Nada de `sharp` ni de ImageMagick, que en Windows no está y en el runner
+podría irse en cualquier actualización de la imagen.
+· **La foto se comprueba**: Chrome dice en el DOM si la cargó (`--dump-dom` a la vez que
+`--screenshot`), y si no, esa oferta se queda esperando en vez de salir con el hueco vacío.
+Un fallo no tumba la corrida: se reintenta en la pasada siguiente.
+· **Las tres características salen de `especs` y hay que mirarlas.** Lo que vale 'No' no
+entra (anunciar lo que el producto NO tiene es lo contrario de informar); un número sin
+unidad tampoco (`peso: 7.5` son kilos y `proteinaPct: 31` un porcentaje, pero eso lo sabe
+cada página, no la base: lo que no esté en `UNIDAD` no se pinta, porque una fila que dice
+«31» no informa); lo que IDENTIFICA al producto se descarta (la tele TCL traía «Q5K»,
+«65Q5K» y «65Q5K» —dos repetidas— en vez de las 65 pulgadas y el 4K); y los valores
+repetidos se funden. La base guarda las claves de DOS formas —las cortas de casa
+(`capacidad`) y las etiquetas crudas de ML («Tamaño de la pantalla»)— y la etiqueta cruda
+ya es el nombre del dato, así que va delante del valor. Sin características, la foto ocupa
+todo el ancho: tres cajas vacías dirían que al producto le falta algo.
 
 **La UTM es distinta en cada red, y se arregla al publicar (23-dic-2026).** El Centro arma UN
 enlace con `utm_source=facebook`, así que una publicación en las dos redes contaba el tráfico de
@@ -1377,11 +1420,11 @@ republicar.
 - `redes-cola-guardar.yml` ("📥 Guardar la cola de redes") — **manual**: recibe en `cola` el JSON
   de «Copiar para publicar» y corre `redes-cola-guardar.mjs --aplicar`, que lo FUSIONA en
   `scripts/redes-cola.json`. No publica nada.
-- `redes-cola.yml` ("📅 Publicar la cola de redes") — **tres veces al día: 9:00, 13:00 y
-  17:00 CDMX** (15:00, 19:00 y 23:00 UTC) y manual. Son tres y no una porque las ofertas del
-  día se desbloquean cuando Alan sube su imagen, y eso pasa a lo largo del día: cada pasada
-  corre antes `generar-redes-ofertas.mjs --revisar --aplicar`, que vuelve a mirar la carpeta.
-  `tope=2` por pasada. Saca de la cola lo que toca hoy, regenera el Centro y commitea la cola y el reporte.
+- `redes-cola.yml` ("📅 Publicar la cola de redes") — **una publicación cada media hora, de
+  9:00 a 11:30 CDMX**, más una pasada a las 17:00; seis crons con `tope=1` y manual. Cada
+  pasada corre antes `generar-redes-ofertas.mjs --revisar --aplicar` y
+  `generar-redes-imagen.mjs --aplicar`, así que lo que se desbloquee o no se pudiera dibujar
+  a las 6 de la mañana entra igual. Saca de la cola lo que toca hoy, regenera el Centro y commitea la cola y el reporte.
   **Las 9:00 y no las 6:00 porque el candado `datos-comparalo` lo tiene ocupado el de precios**,
   que empieza a las 6:00 y tarda ~19 min: el 23-dic-2026 una corrida de redes se canceló sola
   por eso, sin llegar a ejecutar un solo job. El paso de publicar lleva `continue-on-error` para
