@@ -6581,7 +6581,10 @@ function rJpeg(u){
 function rPrecio(n){return typeof n==='number'&&n>0?'$'+n.toLocaleString('es-MX',{maximumFractionDigits:0}):''}
 function rHash(clave){
   var h=(R_HASH[clave]||[]).slice(0);
-  return h.concat(['#comparalomx','#ofertasMexico','#mercadolibre']).join(' ');
+  /* #Publicidad va SIEMPRE y va primero: esto es publicidad de afiliado y hay
+     que decirlo en el propio post. publicar-redes.mjs rechaza el que no la
+     traiga, así que quitarla de aquí solo conseguiría que no se publique. */
+  return ['#Publicidad'].concat(h, ['#comparalomx','#ofertasMexico','#mercadolibre']).join(' ');
 }
 /* El enlace que se publica es la PÁGINA del sitio con UTM, no el de afiliado */
 function rLink(clave,plantilla){
@@ -6596,7 +6599,9 @@ function rTexto(d,paraIg){
   var p=d.prod?rProd(d.prod):null, c=rCat(d.cat||(p&&p.cat)||''), link=paraIg?'':d.link;
   var nom=p?p.nombre:'', cn=c?c.titulo:'', vis=c?c.visibles:0;
   var pie=paraIg?'\n\n🔗 Todas las comparativas en comparalo.mx (link en la bio)':(link?'\n\n'+link:'');
-  var tags=paraIg?'\n\n'+rHash(d.cat||(p&&p.cat)||''):'';
+  /* Facebook no lleva la retahíla de hashtags, pero la divulgación sí: es la
+     misma regla en las dos redes y el script la revisa en los dos textos. */
+  var tags=paraIg?'\n\n'+rHash(d.cat||(p&&p.cat)||''):'\n\n#Publicidad';
   var ahora=p?rPrecio(p.precioML):'', antes=p&&p.precioMLAntes>p.precioML?rPrecio(p.precioMLAntes):'';
   switch(d.plantilla){
     case 'oferta':
@@ -6627,7 +6632,7 @@ function rTexto(d,paraIg){
 
 function rDraftNuevo(){
   return {id:'pb-'+Date.now().toString(36),redes:['facebook','instagram'],plantilla:'oferta',
-    prod:'',cat:'',texto:'',textoIg:'',imagen:'',link:'',programada:hoyISO(),estado:'borrador',creado:new Date().toISOString()};
+    prod:'',cat:'',texto:'',textoIg:'',imagen:'',video:'',link:'',programada:hoyISO(),estado:'borrador',creado:new Date().toISOString()};
 }
 function rD(){ if(!rEd)rEd=rDraftNuevo(); return rEd }
 /* rellena lo que el usuario no ha tocado a mano */
@@ -6712,9 +6717,24 @@ function rCuenta(t,tope){
 }
 function rAvisosIg(d){
   var a=[];
+  /* la divulgación se revisa en las dos redes, no solo en Instagram: el script
+     rechaza el texto que no la traiga, y es mejor verlo aquí que media hora
+     después en el resumen de un workflow */
+  if(d.redes.indexOf('facebook')>=0&&!/#publicidad/i.test(String(d.texto||'')))
+    a.push('Al texto de <b>Facebook</b> le falta <code>#Publicidad</code>: así no se publica.');
+  if(d.redes.indexOf('instagram')>=0&&!/#publicidad/i.test(String(d.textoIg||'')))
+    a.push('Al pie de <b>Instagram</b> le falta <code>#Publicidad</code>: así no se publica.');
+  /* el video del reel: tiene que estar en nuestro sitio, que es lo único que
+     controlamos y lo único que podemos quitar si hay que quitarlo */
+  if(d.video){
+    if(!/^https:\/\//i.test(d.video))a.push('El video tiene que ser una URL <code>https</code> pública.');
+    else if(!/\.mp4(\?|$)/i.test(d.video))a.push('El video tiene que ser <code>.mp4</code>.');
+    else if(!/^https:\/\/(www\.)?comparalo\.mx\//i.test(d.video))a.push('El video tiene que estar alojado en <b>comparalo.mx</b>, no en otro sitio.');
+    else a.push('Con video esto sale como <b>reel</b> en las dos redes. Un reel tarda en procesarse: la corrida espera hasta 5 minutos por él.');
+  }
   if(d.redes.indexOf('instagram')<0)return a;
-  if(!d.imagen)a.push('Instagram exige una imagen: sin ella no se publica.');
-  else if(!/\.(jpe?g)(\?|$)/i.test(d.imagen))a.push('Instagram solo acepta JPEG y esta imagen no lo es. La de Mercado Libre termina en <code>-F.jpg</code>; la de Amazon casi siempre también sirve.');
+  if(!d.imagen&&!d.video)a.push('Instagram exige una imagen o un video: sin ninguno no se publica.');
+  else if(d.imagen&&!/\.(jpe?g)(\?|$)/i.test(d.imagen))a.push('Instagram solo acepta JPEG y esta imagen no lo es. La de Mercado Libre termina en <code>-F.jpg</code>; la de Amazon casi siempre también sirve.');
   if(/https?:\/\//.test(d.textoIg))a.push('El pie de Instagram no hace clic en los enlaces: esa URL se verá como texto y nadie la va a teclear.');
   if((String(d.textoIg).match(/#/g)||[]).length>30)a.push('Más de 30 hashtags: Instagram rechaza el pie.');
   return a;
@@ -6745,10 +6765,11 @@ function rEditorHTML(){
       '</div>'+
       '<div class="r-form">'+
         '<label class="f">Imagen (URL pública)<input class="inp" data-rk="imagen" value="'+esc(d.imagen||'')+'" placeholder="https://http2.mlstatic.com/…-F.jpg"></label>'+
+        '<label class="f">Video del reel (opcional)<input class="inp" data-rk="video" value="'+esc(d.video||'')+'" placeholder="https://comparalo.mx/assets/video/….mp4"></label>'+
         '<label class="f">Enlace (va solo en Facebook)<input class="inp" data-rk="link" value="'+esc(d.link||'')+'"></label>'+
       '</div>'+
       (d.imagen?'<div class="r-prev"><img src="'+esc(d.imagen)+'" alt="Vista previa de la imagen" onerror="this.closest(\'.r-prev\').innerHTML=\'<span class=sm>Esa imagen no carga aquí (la CSP del Centro bloquea las externas), pero Meta la baja desde sus servidores: lo que importa es que sea una URL pública.</span>\'"></div>':'')+
-      (av.length?'<div class="alert warn"><div><b>Instagram</b><p>'+av.join('<br>')+'</p></div></div>':'')+
+      (av.length?'<div class="alert warn"><div><b>Antes de publicar</b><p>'+av.join('<br>')+'</p></div></div>':'')+
       '<div class="row" style="gap:7px">'+
         '<button type="button" class="btn" data-ract="regen">Rehacer el texto con la plantilla</button>'+
         '<button type="button" class="btn" data-ract="claude"'+(rGen?' disabled':'')+'>'+(rGen?'Escribiendo…':'✦ Escribir con Claude')+'</button>'+
@@ -6801,7 +6822,7 @@ function rListaHTML(){
 function rJSON(){
   return JSON.stringify({generado:new Date().toISOString(),publicaciones:rListas().map(function(d){
     return {id:d.id,redes:d.redes,texto:d.texto,textoIg:d.textoIg,link:d.link,imagen:d.imagen,
-      cat:d.cat||null,programada:d.programada||null};
+      video:d.video||null,cat:d.cat||null,programada:d.programada||null};
   })},null,2);
 }
 function rConexionHTML(){
