@@ -62,6 +62,20 @@ function marcar(bloque, retirar) {
   return bloque.replace(m[0], m[0] + sangria + 'retirado: true,' + fin);
 }
 
+// Lo mismo que hace el bucle /*PAUSAS*/ de cada página: una pausa de ML o de Amazon apaga esa
+// tienda, y lo que se queda sin ninguna (ni oferta de HONOR vendible) no se pinta.
+function leerPausas(html) {
+  const m = html.match(/<script type="application\/json" id="pausas">([\s\S]*?)<\/script>/);
+  if (!m) return {};
+  try { return JSON.parse(m[1] || '{}'); } catch { return {}; }
+}
+const honorVivo = o => Array.isArray(o.ofertas) && o.ofertas.some(x => x && x.tienda === 'honor' && x.link
+  && typeof x.precio === 'number' && !['pausada', 'agotado', 'omitida', 'no_existe'].includes(x.estado));
+function conTienda(o, pausas) {
+  const z = pausas[o.id] || {};
+  return !!((o.linkML && !z.ml) || (o.linkAmz && !z.amz) || honorVivo(o));
+}
+
 let totalGuias = 0, totalMarcados = 0, totalDevueltos = 0, problemas = 0;
 
 for (const abs of guias(join(ROOT, 'guias')).concat(guias(join(ROOT, 'guias-compra')))) {
@@ -85,7 +99,15 @@ for (const abs of guias(join(ROOT, 'guias')).concat(guias(join(ROOT, 'guias-comp
     continue;
   }
   totalGuias++;
-  const vivos = new Set(arr.datos.flatMap(p => [p.id, p.modeloBase]).filter(v => v != null).map(String));
+  // «Vivo» es lo que el visitante VE, no lo que está escrito en el array: el bloque de pausas
+  // de la página (sync-pausas.js) quita al cargar lo que se queda sin tienda, y en una página de
+  // familias una familia sin ninguna variante comprable desaparece entera. Contar solo el array
+  // dejó el 23-dic-2026 las guías de iPhone anunciando el 16 Pro y el 16e, que el listado ya
+  // escondía porque sus enlaces caían en la tarjeta por defecto del perfil.
+  const pausas = leerPausas(readFileSync(join(ROOT, pagina), 'utf8'));
+  const vivos = new Set(arr.datos.filter(p => Array.isArray(p.variantes)
+    ? p.variantes.some(v => conTienda(v, pausas))
+    : conTienda(p, pausas)).flatMap(p => [p.id, p.modeloBase]).filter(v => v != null).map(String));
 
   // Qué debería decir cada ficha. Una `noComparar` (los juegos de las guías de GTA 6) no
   // vive en ese listado por definición, así que de ella no se puede decir nada aquí.
