@@ -817,8 +817,10 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-card .cl-btn-ml:hover { filter: brightness(.94); box-shadow: 0 3px 8px rgba(0,0,0,.14); }
 /* Dos herramientas distintas, dos pastillas: cada una con su fondo, para que no se lean
    como una sola frase («Histórico · 30 días Ficha completa»). */
-.cl-sec { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.cl-sec .cl-hist-b, .cl-sec .cl-ppag-b { display: inline-flex; align-items: center; width: auto; margin: 0; padding: 5px 10px; gap: 5px;
+/* Una sola fila: histórico a la izquierda, ficha a la derecha, mitad y mitad. */
+.cl-sec { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; margin-top: 10px; }
+.cl-hist-b .xs, .cl-ppag-b .xs { display: none; }
+.cl-sec .cl-hist-b, .cl-sec .cl-ppag-b { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0; width: auto; margin: 0; padding: 5px 10px; gap: 5px;
   background: #F3F6F4; border: 1px solid #E3EAE5; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--cl-text2); text-decoration: none; white-space: nowrap; }
 .cl-sec .cl-hist-b:hover, .cl-sec .cl-ppag-b:hover { background: var(--cl-green-soft); border-color: #BFE3CC; color: var(--cl-green-action); }
 .cl-sec .cl-hist-b span, .cl-sec .cl-ppag-b span { flex: none; }
@@ -834,7 +836,6 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-btn-ml .sm { display: inline; }
   .cl-amz .lg { display: none; }
   .cl-amz .sm { display: inline; }
-  .cl-sec { flex-direction: column; gap: 5px; }
 }
 @container clcard (max-width: 230px) {
   /* La caja ya lleva el logo arriba; en dos columnas el del botón le quitaba sitio a la cifra. */
@@ -892,7 +893,15 @@ body.cmx-hm-open { overflow: hidden; }
 }
 @container clcard (max-width: 150px) {
   .cl-card .cl-price:not(.cl-price--honor) .cl-price-row strong { font-size: 13.5px; }
-  .cl-card .cl-sec .cl-hist-b, .cl-card .cl-sec .cl-ppag-b { padding: 4px 7px; white-space: normal; text-align: center; }
+  .cl-card .cl-sec .cl-hist-b, .cl-card .cl-sec .cl-ppag-b { padding: 4px 3px; gap: 3px; font-size: 10px; letter-spacing: -.2px; }
+  .cl-card .cl-sec .cl-hist-b svg, .cl-card .cl-sec .cl-ppag-b svg { width: 11px; height: 11px; }
+  .cl-card .cl-sec { gap: 4px; }
   /* Celular de 320 px: la cifra de cinco dígitos ya no cabe junto al logo; baja a su renglón. */
   .cl-card .cl-price:not(.cl-price--honor) > .cl-price-row { grid-column: 1 / -1; justify-content: flex-start; text-align: left; }
+}
+/* Tarjeta angosta: las dos pastillas siguen en una fila, con la palabra corta. */
+@container clcard (max-width: 260px) {
+  .cl-card .cl-sec .cl-hist-b .sm, .cl-card .cl-sec .cl-ppag-b .lg { display: none; }
+  .cl-card .cl-sec .cl-hist-b .xs, .cl-card .cl-sec .cl-ppag-b .xs { display: inline; }
+  .cl-card .cl-sec { gap: 5px; }
 }

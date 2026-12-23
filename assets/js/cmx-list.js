@@ -28,6 +28,7 @@
     back: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 6 5 12 11 18"/>',
     filter: '<polygon points="22 3 2 3 10 12.5 10 19 14 21 14 12.5 22 3"/>',
     x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/>',
     chart: '<line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="12" width="3.5" height="7"/><rect x="10.2" y="7" width="3.5" height="12"/><rect x="15.4" y="14" width="3.5" height="5"/>',
     chev: '<polyline points="6 9 12 15 18 9"/>',
     mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
@@ -436,7 +437,7 @@
       if (!slug || !PPAG_SEC) return '';
       return '<a class="cl-ppag-b" href="/precios/' + esc(PPAG_SEC) + '/' + esc(slug) + '/"'
         + ' data-ppag="' + esc(String(p.id)) + '">'
-        + svg(IC.chart, 15, 1.8) + '<span>Ficha completa</span>' + svg(IC.arrow, 14, 2.4) + '</a>';
+        + svg(IC.doc, 15, 1.8) + '<span class="lg">Ficha completa</span><span class="xs">Ficha</span>' + svg(IC.arrow, 14, 2.4) + '</a>';
     }
     /* Histórico de precio: una sola línea al pie de la tarjeta. NO expande la tarjeta: abre una
        ventana superpuesta (cmx-historico.js), donde sí caben las fechas, los precios y el registro. */
@@ -454,7 +455,7 @@
       var hid = cfg.histId ? cfg.histId(p, vv) : p.id;
       if (hid == null || hid === '') return '';
       return '<button type="button" class="cl-hist-b" data-hist="' + esc(hid) + '">'
-        + svg(IC.chart, 16, 1.8) + '<span class="lg">Histórico de precio · 30 días</span><span class="sm">Histórico · 30 días</span>'
+        + svg(IC.chart, 16, 1.8) + '<span class="lg">Histórico de precio · 30 días</span><span class="sm">Histórico · 30 días</span><span class="xs">Histórico</span>'
         + svg(IC.arrow, 15, 2.4) + '</button>';
     }
     function abrirHist(btn) {
