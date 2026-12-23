@@ -48,6 +48,7 @@ const ETIQUETA = {
   tipo: 'de tipo', formato: 'de formato', color: 'en color', garantia: 'de garantía',
   filtro: 'de filtro', presion: 'de presión', proteinaPct: 'de proteína',
   proteinaPorPorcion: 'de proteína por porción', edad: 'de edad',
+  gramosPorPorcion: 'por porción', costoPorPorcion: 'por porción', porciones: 'porciones',
   molienda: 'de molienda', sabor: 'de sabor', talla: 'de talla',
 };
 
