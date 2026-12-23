@@ -224,6 +224,36 @@ function botonTienda(link, t, nom, valor) {
    importa es el ASIN y el tag. Sin tag no paga comisión, así que no se publica
    y se reporta — es la misma regla que `check-site.js` hace cumplir. */
 const TAG_AMZ = 'guiasdecomp01-20';
+function asinDe(u) {
+  const m = /\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Za-z0-9]{10})(?![A-Za-z0-9])/.exec(u)
+         || /[?&]asin=([A-Za-z0-9]{10})(?![A-Za-z0-9])/i.exec(u);
+  return m ? m[1].toUpperCase() : null;
+}
+/* UN ASIN REPARTIDO ENTRE VARIOS PRODUCTOS NO SE PUBLICA (22-dic-2026).
+   En la base hay 34 ASIN que están en dos o tres productos a la vez, y casi
+   todos son imposibles: el mismo código en un omega 3, una creatina y un
+   magnesio. Vienen de altas viejas, no de los enlaces que se pegan hoy. Da
+   igual de dónde vengan: solo UNO puede ser el correcto, no sabemos cuál, y
+   publicar el botón mandaría a comprar otra cosa. Es la misma regla que el
+   Centro ya aplica en la bandeja («un enlace solo puede ser de un producto»),
+   aquí al final del camino. Se cuenta sobre la base ENTERA, no por sección,
+   porque los repetidos cruzan categorías. */
+const ASIN_DE_VARIOS = (() => {
+  const donde = new Map();
+  for (const [cat, lista] of Object.entries(BASE_DB)) {
+    if (!Array.isArray(lista)) continue;
+    for (const pr of lista) {
+      const a = pr && pr.linkAmz ? asinDe(String(pr.linkAmz)) : null;
+      if (!a) continue;
+      if (!donde.has(a)) donde.set(a, new Set());
+      donde.get(a).add(cat + '|' + pr.id);
+    }
+  }
+  const malos = new Set();
+  for (const [a, quienes] of donde) if (quienes.size > 1) malos.add(a);
+  return malos;
+})();
+
 function amazonDe(ficha) {
   const u = String((ficha && ficha.linkAmz) || '').trim();
   if (!u) return null;
@@ -232,6 +262,7 @@ function amazonDe(ficha) {
   if (!m) return { malo: 'no trae un ASIN' };
   if (!u.includes('tag=' + TAG_AMZ)) return { malo: `no lleva tag=${TAG_AMZ}` };
   const asin = m[1].toUpperCase();
+  if (ASIN_DE_VARIOS.has(asin)) return { malo: `apunta al ASIN ${asin}, que en la base está en más de un producto` };
   return { asin, url: `https://www.amazon.com.mx/dp/${asin}?tag=${TAG_AMZ}` };
 }
 
