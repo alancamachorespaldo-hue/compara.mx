@@ -164108,7 +164108,7 @@
         "cam": "50 MP",
         "color": "Grafito"
       },
-      "_modeloBase": "samsung-samsung-galaxy-z-fold8",
+      "_modeloBase": "samsung-galaxy-z-fold8",
       "gtin": [
         "8806099347345"
       ],
@@ -167660,7 +167660,7 @@
       "precioAmz": null,
       "precio": 14000,
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_799846-MLA95488238398_102025-F.jpg",
-      "activo": true,
+      "activo": false,
       "estadoML": "ok",
       "estrellas": 4.9,
       "resenas": null,
@@ -167675,7 +167675,7 @@
         "cam": "50 MP",
         "color": "Negro"
       },
-      "_modeloBase": "nothing-nothing-phone-3a",
+      "_modeloBase": "nothing-nothing-phone-3",
       "gtin": [
         "6974434226135"
       ],
@@ -167742,7 +167742,9 @@
       "_dispEstado": "ok",
       "_dispFecha": "2026-12-22",
       "vendidos": 1000,
-      "_precioFichaFecha": "2026-12-22"
+      "_precioFichaFecha": "2026-12-22",
+      "_motivoBaja": "estaba publicado como variante del Phone (3a) pero la API dice Nothing Phone (3), A024, Snapdragon 8s Gen 4; ese 512/16 ya está en nothing-nothing-phone-3 (MLM60827924, alta del 23-dic)",
+      "_bajaFecha": "2026-12-23"
     },
     {
       "id": "android-nothing-nothing-phone-3a-256gb-12gb-3",
@@ -169523,7 +169525,7 @@
       "precioAmz": null,
       "precio": 3959,
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_725144-MLA116498043999_082026-F.jpg",
-      "activo": true,
+      "activo": false,
       "estadoML": "ok",
       "estrellas": 4.7,
       "resenas": null,
@@ -169589,7 +169591,9 @@
       "_dispEstado": "ok",
       "_dispFecha": "2026-12-22",
       "vendidos": 25,
-      "_precioFichaFecha": "2026-12-22"
+      "_precioFichaFecha": "2026-12-22",
+      "_motivoBaja": "duplicado en xiaomi-redmi-17: ML publica MLM77856082 con «Memoria interna 4 GB / RAM 256 GB», al revés; es el 256/4 que ya está",
+      "_bajaFecha": "2026-12-23"
     },
     {
       "id": "android-doogee-note56plus-256gb-48gb",
@@ -171493,7 +171497,7 @@
       "precioAmz": null,
       "precio": 3606,
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_858080-MLA117021541163_092026-F.jpg",
-      "activo": true,
+      "activo": false,
       "estadoML": "ok",
       "estrellas": 4.8,
       "resenas": null,
@@ -171508,7 +171512,7 @@
         "cam": null,
         "color": "Negro"
       },
-      "_modeloBase": "redmi-17",
+      "_modeloBase": "xiaomi-redmi-17",
       "gtin": [
         "6939093018675"
       ],
@@ -171547,7 +171551,9 @@
       "_dispEstado": "ok",
       "_dispFecha": "2026-12-22",
       "vendidos": 100,
-      "_precioFichaFecha": "2026-12-22"
+      "_precioFichaFecha": "2026-12-22",
+      "_motivoBaja": "familia fusionada con xiaomi-redmi-17: el mismo Redmi 17 4G 128/4 en otra ficha de catálogo (se queda la variante que usan las guías y /precios/)",
+      "_bajaFecha": "2026-12-23"
     },
     {
       "id": "android-motorola-x70-air-5g-256gb-12gb",
@@ -171775,7 +171781,7 @@
       "precioAmz": null,
       "precio": 32999,
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_702178-MLA115240438789_072026-F.jpg",
-      "activo": true,
+      "activo": false,
       "estadoML": "ok",
       "estrellas": null,
       "resenas": null,
@@ -171915,7 +171921,9 @@
       "_enWeb": true,
       "_dispEstado": "ok",
       "_dispFecha": "2026-12-22",
-      "_precioFichaFecha": "2026-12-22"
+      "_precioFichaFecha": "2026-12-22",
+      "_motivoBaja": "duplicado de samsung-galaxy-z-fold8: MLM75829811 es el mismo SM-F971B 512/12 en Lavanda (se queda MLM73313219, Grafito, más barato)",
+      "_bajaFecha": "2026-12-23"
     },
     {
       "id": "android-xiaomi-redmi-17-256gb-6gb-2",
