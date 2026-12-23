@@ -335,6 +335,90 @@ function marcaDe(ficha) {
   return t && t !== '-' ? t : null;
 }
 
+/* EL CODIGO DE BARRAS, Y SOLO SI ES UNO Y ES VALIDO (23-dic-2026). Google pide
+   un identificador universal en Product y `gtin` es el unico que de verdad
+   tenemos: lo trae la API de catalogo de ML y lo guarda el alta. Tres candados,
+   los tres por lo mismo —un identificador equivocado senala OTRO producto, que
+   es peor que no poner ninguno—:
+   · solo 12, 13 o 14 digitos (UPC, EAN, GTIN-14). En la base hay 355 valores de
+     9, 10 u 11 digitos: esos no son GTIN de nada, son codigos internos del
+     vendedor, y se descartan;
+   · se comprueba el DIGITO VERIFICADOR, que es lo que distingue un codigo de
+     barras de trece cifras cualesquiera (de los 1,919 con largura buena, los
+     1,919 pasan: la fuente es limpia, y el candado es para la que no lo sea);
+   · si la ficha trae VARIOS, no se pone ninguno. Varios codigos en un catalogo
+     de ML son el mismo modelo en presentaciones distintas (colores, tamanos) y
+     elegir uno seria decir que nuestra pagina es el de ese color. */
+function gtinDe(ficha) {
+  if (!ficha) return null;
+  /* Dos sitios, el mismo hecho: el campo `gtin` que escribe el alta desde la
+     API, y los atributos crudos, donde ML llama al codigo de barras «Universal
+     product code», «Codigo universal de producto» o «EAN» segun el vendedor y
+     el pais del catalogo. Mirar solo el primero dejaba fuera 42 fichas que lo
+     tenian escrito al lado. */
+  const crudo = [];
+  const campo = ficha.gtin;
+  if (campo) crudo.push(...(Array.isArray(campo) ? campo : [campo]));
+  const a = ficha._mlAtributos;
+  if (a && typeof a === 'object' && !Array.isArray(a)) {
+    for (const [k, v] of Object.entries(a)) {
+      const n = k.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      if (/universal product code|codigo universal de produ|^ean$/.test(n)) crudo.push(v);
+    }
+  }
+  const lista = crudo
+    .map((v) => String(v == null ? '' : v).trim())
+    .filter((v) => /^(\d{12}|\d{13}|\d{14})$/.test(v) && digitoOk(v));
+  const unicos = [...new Set(lista)];
+  return unicos.length === 1 ? unicos[0] : null;
+}
+
+/* El digito verificador de GS1: se suman las cifras de derecha a izquierda sin
+   contar la ultima, pesando 3 y 1 alternando, y la ultima tiene que ser lo que
+   falta para la decena. Vale igual para 12, 13 y 14 cifras. */
+function digitoOk(g) {
+  const d = [...g].map(Number);
+  const cuerpo = d.slice(0, -1).reverse();
+  const suma = cuerpo.reduce((a, v, i) => a + v * (i % 2 === 0 ? 3 : 1), 0);
+  return (10 - (suma % 10)) % 10 === d[d.length - 1];
+}
+
+/* LA CONDICION, SOLO DONDE ML LA DICE. No se pone «nuevo» a todos por defecto,
+   que es la tentacion: el catalogo de ML tambien tiene fichas reacondicionadas
+   —hay una en la base— y afirmar que un reacondicionado es nuevo en los datos
+   estructurados es justo la clase de dato falso por el que Google sanciona.
+   Sale del atributo crudo de la API (`_mlAtributos`), que en las fichas viene
+   con el nombre que ML enseña y en tres idiomas segun el pais del catalogo. */
+const CONDICION = {
+  new: 'NewCondition', nuevo: 'NewCondition', novo: 'NewCondition',
+  used: 'UsedCondition', usado: 'UsedCondition', usada: 'UsedCondition',
+  refurbished: 'RefurbishedCondition', reacondicionado: 'RefurbishedCondition',
+};
+function condicionDe(ficha) {
+  const a = ficha && ficha._mlAtributos;
+  if (!a || typeof a !== 'object' || Array.isArray(a)) return null;
+  for (const [k, v] of Object.entries(a)) {
+    if (!/cond/i.test(k.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) continue;
+    const clave = String(v == null ? '' : v).trim().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (CONDICION[clave]) return 'https://schema.org/' + CONDICION[clave];
+  }
+  return null;
+}
+
+/* HASTA CUANDO VALE EL PRECIO QUE ACABAMOS DE MEDIR. Google trata una oferta
+   con `priceValidUntil` pasado como oferta caducada, asi que la fecha tiene
+   que moverse sola: esto lo regenera `precios-por-link.yml` todos los dias a
+   las 6:00, asi que el precio de hoy se renueva manana. Se dan TRES dias de
+   margen, no uno, por dos razones: una corrida fallida no puede invalidar las
+   419 paginas a la vez, y si fallan tres seguidas el precio SI esta viejo y
+   que Google deje de creerselo es lo correcto, no un fallo. */
+function masDias(iso, n) {
+  const d = new Date(iso + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
 function caracteristicas(ficha, catKey) {
   if (!ficha) return [];
   const fuente = (ficha.especs && Object.keys(ficha.especs).length) ? ficha.especs : ficha;
@@ -749,8 +833,15 @@ function pagina(p, s, r, dias, hoy, vecinos) {
      del que salen las caracteristicas— y NO se deduce del nombre: la primera
      palabra de un titulo de ML es «Cafetera» igual de a menudo que «Oster», y
      una marca inventada en 390 fichas es peor que ninguna. Google la pide como
-     recomendada en Product; `sku` no se pone porque el ID de catalogo de ML no
-     es nuestro SKU y no tenemos otro. */
+     recomendada en Product.
+
+     `sku` SIGUE SIN PONERSE, y la pregunta vuelve cada vez que una auditoria
+     pide «identificadores» (23-dic-2026). Un SKU es el numero con el que un
+     COMERCIO identifica lo que tiene en almacen, y nosotros no vendemos nada:
+     el ID de catalogo de ML es de Mercado Libre, no nuestro, y el slug de la
+     pagina es una URL, no una unidad de inventario. Lo que si es un
+     identificador de verdad del producto es el codigo de barras, y ese va
+     abajo como `gtin`. */
   const marcaP = p.marca ? { '@type': 'Brand', name: p.marca } : undefined;
   const ld = {
     '@context': 'https://schema.org',
@@ -771,12 +862,16 @@ function pagina(p, s, r, dias, hoy, vecinos) {
          ultimo dia de la ventana comparable, la misma que dice el texto. */
       dateModified: HASTA,
     }, {
-      '@type': 'Product', '@id': url + '#producto', name: nom, image: p.i || undefined,
+      '@type': 'Product', '@id': url + '#producto', url: url, name: nom, image: p.i || undefined,
       brand: marcaP,
+      gtin: p.gtin || undefined,
       description: `Historial de precio de ${nom} en Mercado Libre México, registrado por comparalo.mx desde el ${fechaLarga(DESDE)}.`,
       offers: {
         '@type': 'Offer', url: url, priceCurrency: 'MXN', price: String(hoy),
+        /* La fecha se mueve con cada corrida; `masDias` explica por que son tres. */
+        priceValidUntil: masDias(HASTA, 3),
         availability: 'https://schema.org/InStock', seller: { '@type': 'Organization', name: 'Mercado Libre México' },
+        itemCondition: p.condicion || undefined,
       },
       /* Las mismas caracteristicas que se ven en la tabla, para que un buscador
          no tenga que leerlas de la maqueta. Si la tabla esta vacia esto no va. */
@@ -1120,6 +1215,8 @@ for (const s of LISTA) {
       // cuántos de esta sección tienen página; se rellena abajo, cuando se sabe
       conPagina: 0,
       marca: marcaDe(ficha),
+      gtin: gtinDe(ficha),
+      condicion: condicionDe(ficha),
       amz: amz && amz.url ? amz : null,
       especs: caracteristicas(ficha, s.cat),
       tarjeta: specsTarjeta(ficha, s.cat),
