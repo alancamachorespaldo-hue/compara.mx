@@ -45,6 +45,13 @@ const GUIAS = [
 ];
 
 const APLICAR = process.argv.includes('--aplicar');
+// --aceptar=<modeloBase>[:<guía>],… — salta el tope SOLO para esos precios, después de revisarlos a
+// mano (abrir el enlace, mirar el histórico). Sin `:guía` vale en todas las guías que lo citen.
+// Es la salida del tope para una subida real (la PS5 Pro pasó de $21,959 a $42,999 en una semana);
+// nunca entra en un workflow, porque entonces el tope ya no protegería de nada.
+const ACEPTAR = (process.argv.find(a => a.startsWith('--aceptar=')) || '').slice(10).split(',').filter(Boolean)
+  .map(x => { const [mb, g] = x.split(':'); return { mb, g }; });
+const aceptado = (mb, rel) => ACEPTAR.some(a => a.mb === mb && (!a.g || rel.includes(a.g)));
 
 /* Los ids numéricos se repiten entre categorías (el 1 de laptops y el 1 de creatina), así que
    la búsqueda es por categoría: cada guía declara  category: '<clave de merged-admin.json>'  en
@@ -110,7 +117,9 @@ function procesar(rel, base, reporte) {
     if (nuevo === info.precioGuia) continue;
 
     const salto = Math.abs(nuevo - info.precioGuia) / info.precioGuia;
-    if (salto > MAX_SALTO) {
+    if (salto > MAX_SALTO && aceptado(mb, rel)) {
+      console.log('  ✔ ' + mb + ': ' + fmt(info.precioGuia) + ' → ' + fmt(nuevo) + ' (' + Math.round(salto * 100) + '%) · aceptado a mano');
+    } else if (salto > MAX_SALTO) {
       reporte.push({
         guia: rel, modeloBase: mb, motivo: 'salto mayor a ' + Math.round(MAX_SALTO * 100) + '%, no se escribe',
         precioGuia: info.precioGuia, precioBase: nuevo, variacion: Math.round(salto * 100) + '%',
