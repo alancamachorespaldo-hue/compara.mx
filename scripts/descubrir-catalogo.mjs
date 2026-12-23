@@ -334,6 +334,21 @@ export function mapearEspecs(attrs, cfg = {}) {
     if (arr.length) out[destino] = arr;
   }
 
+  /* `noMayorQue`: { clave: otraClave }. Dos casillas que ML intercambia una por otra. Un
+     `rangos` no las ve, porque cada número por separado es creíble: «12 GB» y «512 GB» son los
+     dos capacidades que existen, y lo único imposible es el ORDEN. Y cuando están al revés no
+     se sabe cuál es cuál, así que no se corrige ninguna: se van las DOS y la ficha sale en rojo
+     en el Centro. Medido: el Galaxy Z Flip8 «Crema» (MLM73200236) y el Redmi 17 (MLM77856082)
+     publican la RAM en la memoria interna y al revés, y los dos se colaron hasta la base. */
+  for (const [clave, tope] of Object.entries(cfg.noMayorQue ?? {})) {
+    /* Se comparan en GIGABYTES, con `gbDeTexto`, no con el número a secas: «1 TB» de
+       almacenamiento contra «16 GB» de RAM son 1024 contra 16, y leyendo solo la cifra serían
+       1.024 contra 16 y la ficha buena se tiraría por invertida. */
+    const n = (x) => (x == null ? null : gbDeTexto(x));
+    const a = n(out[clave]), b = n(out[tope]);
+    if (a != null && b != null && a > b) { delete out[clave]; delete out[tope]; }
+  }
+
   return out;
 }
 

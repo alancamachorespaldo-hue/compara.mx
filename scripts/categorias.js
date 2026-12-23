@@ -147,6 +147,11 @@ export const CATEGORIAS = {
       },
       // Una laptop con «1024 GB de RAM» es el almacenamiento puesto en la casilla de al lado.
       rangos: { ram: [2, 256] },
+      /* ML intercambia estas dos casillas en algunas fichas: el Galaxy Z Flip8 «Crema» anuncia
+         «Memoria interna 12 GB / Memoria RAM 512 GB». `rangos` no lo ve, porque cada número por
+         separado es creíble y lo imposible es el orden; y al revés no se sabe cuál es cuál, así
+         que no se corrige ninguna: se van las dos y la ficha sale en rojo en el Centro. */
+      noMayorQue: { ram: 'almacenamiento' },
       obligatorias: ['ram', 'almacenamiento'],
       recomendadas: ['procesador', 'pantalla', 'resolucion', 'gpu', 'so', 'peso', 'touch'],
       firma: ['procesador', 'ram', 'almacenamiento'],
@@ -1043,6 +1048,11 @@ export const CATEGORIAS = {
       valores: {
         so: { android: 'Android', ipados: 'iPadOS', ios: 'iPadOS', harmonyos: 'HarmonyOS', windows: 'Windows' },
       },
+      /* ML intercambia estas dos casillas en algunas fichas: el Galaxy Z Flip8 «Crema» anuncia
+         «Memoria interna 12 GB / Memoria RAM 512 GB». `rangos` no lo ve, porque cada número por
+         separado es creíble y lo imposible es el orden; y al revés no se sabe cuál es cuál, así
+         que no se corrige ninguna: se van las dos y la ficha sale en rojo en el Centro. */
+      noMayorQue: { ram: 'almacenamiento' },
       obligatorias: ['pantalla'],
       recomendadas: ['so', 'ram', 'almacenamiento', 'bateria', 'marca', 'color'],
     },
@@ -1969,6 +1979,11 @@ export const CATEGORIAS = {
       tipos: { almacenamiento: 'gb', ram: 'gb' },
       // Una pantalla de «3.2 Hz» son los GHz del procesador en la casilla equivocada.
       rangos: { hz: [24, 480] },
+      /* ML intercambia estas dos casillas en algunas fichas: el Galaxy Z Flip8 «Crema» anuncia
+         «Memoria interna 12 GB / Memoria RAM 512 GB». `rangos` no lo ve, porque cada número por
+         separado es creíble y lo imposible es el orden; y al revés no se sabe cuál es cuál, así
+         que no se corrige ninguna: se van las dos y la ficha sale en rojo en el Centro. */
+      noMayorQue: { ram: 'almacenamiento' },
       obligatorias: ['almacenamiento', 'ram'],
       recomendadas: ['pantalla', 'camPrincipal', 'chip', 'hz', 'color'],
     },
