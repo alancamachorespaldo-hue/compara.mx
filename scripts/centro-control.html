@@ -101,6 +101,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Un filtro puesto tiene que verse PUESTO (9-dic-2026, Alan): con «Pausado» elegido en el
    desplegable, la barra seguía igual que sin filtro y nada decía que la lista estaba recortada. */
 .inp.act{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac-soft)}
+.btn.act{border-color:var(--ac);background:var(--ac-soft);color:var(--ac)}
+/* `hidden` no escondia un boton: `.btn` trae `display:inline-flex`, que le gana al estilo del
+   navegador para [hidden]. Se veia en el panel «Enlazar Amazon», donde «Mostrar mas (3,643
+   restantes)» seguia ahi debajo de dos filas, ofreciendo ampliar una lista que no es esa. */
+.btn[hidden]{display:none}
 .fchip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
   padding:2px 6px 2px 9px;border-radius:999px;background:var(--ac-soft);color:var(--ac);
   border:1px solid var(--ac)}
@@ -1182,8 +1187,51 @@ function pintarProductos(){
    el campo donde se pega lo que salga. Nada de esto toca el repo: se guarda en la MISMA cola
    de «Editado aquí» que el resto de las ediciones, y de ahí sale con «Copiar para publicar»
    al workflow `aplicar-productos.yml`. */
-var amzPanel=false, AMZ_TANDA=40, amzQ={}, amzBorr={};
+var amzPanel=false, AMZ_TANDA=40, amzQ={}, amzBorr={}, amzModo='sin', amzQuita={};
 function amzKey(p){ return p.cat+'|'+p.id }
+
+/* ── Los enlaces que YA están y están mal (22-dic-2026) ──
+   Al publicar el bloque de Amazon en las páginas de producto salieron 89 fichas con el enlace
+   roto: 12 con la forma `link.amazon/XXXXXXXXX`, que no es un dominio de Amazon y no abre
+   nada, y 77 repartidas en 34 ASIN que están en DOS o TRES productos a la vez —el mismo
+   código en un omega 3, una creatina y un magnesio—. Vienen de cargas viejas que asignaron
+   códigos por posición, no de enlaces pegados a mano.
+   El generador de las páginas ya se niega a publicarlos, así que no mandan a nadie al
+   producto equivocado; pero siguen en la base y en las páginas que los pintan, y hasta ahora
+   no había forma de verlos desde aquí: el panel solo listaba lo que NO tiene enlace.
+   Un ASIN repetido se cuenta sobre la base ENTERA (D.productos), nunca sobre lo filtrado: los
+   grupos cruzan categorías, así que dentro de «Creatina» no se vería que ese código es
+   también de un omega 3. */
+function amzRepetidos(){
+  if(amzRepetidos._c) return amzRepetidos._c;
+  var n={};
+  (D.productos||[]).forEach(function(p){
+    var a=p.linkAmz?amzAsin(p.linkAmz):null;
+    if(a) n[a]=(n[a]||0)+1;
+  });
+  return (amzRepetidos._c=n);
+}
+/** Qué le pasa al enlace que ya tiene. null si está bien o si no tiene. */
+function amzMal(p){
+  if(!p.linkAmz) return null;
+  var u=String(p.linkAmz);
+  var a=amzAsin(u);
+  if(!a) return {por:'no trae un ASIN dentro, así que no abre ninguna ficha', corto:'sin ASIN'};
+  if(amzRepetidos()[a]>1) return {asin:a, cuantos:amzRepetidos()[a],
+    por:'el ASIN '+a+' está en '+amzRepetidos()[a]+' productos de la base, así que lo más seguro es que éste no sea el suyo', corto:'ASIN repetido'};
+  if(u.indexOf('tag='+TAG_AMZ)<0) return {asin:a, por:'no lleva tag='+TAG_AMZ+', así que un clic no paga comisión', corto:'sin tag'};
+  return null;
+}
+/* Lo ya resuelto sale de la lista, igual que en «sin enlace»: un producto con el enlace
+   retirado o sustituido en la cola ya no es trabajo pendiente, y dejarlo ahí invita a
+   marcarlo otra vez. Se sigue viendo en «Editado aquí», que vive dentro de este panel. */
+function amzMalos(){
+  return filtrados().filter(function(p){
+    if(!amzMal(p)) return false;
+    var pend=ediDe(p)||{};
+    return !Object.prototype.hasOwnProperty.call(pend,'linkAmz');
+  });
+}
 /** Lo pendiente: con enlace de ML y sin Amazon, ni en la base ni ya capturado aquí. */
 function amzPendientes(){
   return filtrados().filter(function(p){
@@ -1195,17 +1243,27 @@ function amzPendientes(){
 }
 function amzBarraHTML(lista,total){
   var hechos=0; Object.keys(amzBorr).forEach(function(k){ if(amzBorr[k]&&amzBorr[k].url)hechos++ });
-  var cat=el('pcat').value;
+  var quita=0; Object.keys(amzQuita).forEach(function(k){ if(amzQuita[k])quita++ });
+  var cat=el('pcat').value, nMal=amzMalos().length, nSin=amzPendientes().length;
+  var n=hechos+quita;
   return '<span class="row" style="flex:1 1 100%;gap:8px;align-items:center">'+
     '<b>Enlazar Amazon</b>'+
-    '<span class="chip">'+fmt(total)+' sin enlace'+(cat?'':' · en todas las categorías')+'</span>'+
+    /* Los dos modos son el mismo trabajo visto por sus dos lados: conseguir el enlace que
+       falta, o arreglar el que está mal. Se cambia con un clic y no con un desplegable
+       porque la cuenta de cada uno es lo que dice por dónde empezar. */
+    '<button class="btn sm'+(amzModo==='sin'?' act':'')+'" data-amzmodo="sin" type="button">'+fmt(nSin)+' sin enlace</button>'+
+    '<button class="btn sm'+(amzModo==='mal'?' act':'')+'" data-amzmodo="mal" type="button" title="Enlaces que ya están en la base pero no sirven: sin ASIN, con un ASIN que es de varios productos, o sin el tag de afiliado">'+fmt(nMal)+' con el enlace mal</button>'+
+    (cat?'':'<span class="chip">en todas las categorías</span>')+
     (total>lista.length?'<span class="chip">se ven '+lista.length+'</span>':'')+
-    (hechos?'<span class="chip ok">'+hechos+' listo'+(hechos===1?'':'s')+' para guardar</span>':'')+
+    (hechos?'<span class="chip ok">'+hechos+' enlace'+(hechos===1?'':'s')+' nuevo'+(hechos===1?'':'s')+'</span>':'')+
+    (quita?'<span class="chip bad">'+quita+' por quitar</span>':'')+
     '<span style="margin-left:auto"></span>'+
-    '<button class="btn pri sm" id="amzGuardar" type="button"'+(hechos?'':' disabled')+'>Guardar '+(hechos||'')+' en la cola</button>'+
+    '<button class="btn pri sm" id="amzGuardar" type="button"'+(n?'':' disabled')+'>Guardar '+(n||'')+' en la cola</button>'+
     '<button class="btn sm" id="amzCerrar" type="button">Cerrar</button>'+
     '</span>'+
-    '<span class="sm" style="flex:1 1 100%;order:3">Pega la dirección de la ficha, el enlace largo del SiteStripe o el ASIN solo: de los tres sale el mismo enlace con <code>tag='+TAG_AMZ+'</code>. El acortado <code>amzn.to</code> no sirve, no trae el ASIN dentro.</span>';
+    '<span class="sm" style="flex:1 1 100%;order:3">'+(amzModo==='mal'
+      ?'Pega el enlace bueno encima, o <b>Quitar</b> para dejar el producto sin Amazon. Quitarlo no toca Mercado Libre: la ficha sigue igual, solo pierde el botón de Amazon.'
+      :'Pega la dirección de la ficha, el enlace largo del SiteStripe o el ASIN solo: de los tres sale el mismo enlace con <code>tag='+TAG_AMZ+'</code>. El acortado <code>amzn.to</code> no sirve, no trae el ASIN dentro.')+'</span>';
 }
 function amzFilaHTML(p,i){
   var k=amzKey(p), q=(amzQ[k]!==undefined?amzQ[k]:amzConsulta(p));
@@ -1235,22 +1293,44 @@ function amzFilaHTML(p,i){
       '<input class="inp" data-amzq="'+esc(k)+'" value="'+esc(q)+'" style="flex:1;min-width:0" title="Lo que se va a buscar en Amazon. Corrígelo si no da con el producto.">'+
       '<a class="btn sm" data-amzbusca="'+esc(k)+'" href="https://www.amazon.com.mx/s?k='+encodeURIComponent(q)+'" target="_blank" rel="noopener">Buscar ↗</a>'+
     '</div></td>'+
-    '<td><input class="inp" data-amzlink="'+esc(k)+'" value="'+esc(r&&r.bruto||'')+'" placeholder="Pega aquí el enlace o el ASIN">'+estado+'</td>'+
+    '<td>'+amzCeldaEnlace(p,k,r,estado)+'</td>'+
   '</tr>';
+}
+/* La celda del enlace. En «sin enlace» es el campo de pegar y ya. En «con el enlace mal» va
+   antes lo que HAY y por qué no sirve —tachado cuando se marca, para que se lea de un vistazo
+   que eso se va— y el botón de quitarlo. Las dos salidas conviven a propósito: casi siempre lo
+   que se quiere es pegar el bueno encima, y quitar es para cuando el producto no está en
+   Amazon o no se encuentra cuál es. */
+function amzCeldaEnlace(p,k,r,estado){
+  var campo='<input class="inp" data-amzlink="'+esc(k)+'" value="'+esc(r&&r.bruto||'')+'" placeholder="Pega aquí el enlace o el ASIN">'+estado;
+  if(amzModo!=='mal') return campo;
+  var m=amzMal(p), fuera=!!amzQuita[k];
+  return '<div class="sm" style="margin-bottom:6px">'+
+      '<code style="'+(fuera?'text-decoration:line-through;opacity:.55':'')+'">'+esc(String(p.linkAmz).slice(0,46))+'</code>'+
+      '<div style="color:var(--bad);margin-top:2px">⚠ '+esc(m?m.por:'')+'</div>'+
+    '</div>'+
+    campo+
+    '<div class="row" style="gap:6px;margin-top:6px">'+
+      '<button class="btn sm'+(fuera?' act':'')+'" data-amzquita="'+esc(k)+'" type="button" title="Deja el producto sin enlace de Amazon. No toca Mercado Libre.">'+
+        (fuera?'✓ Se quita':'Quitar enlace')+'</button>'+
+    '</div>';
 }
 function pintarAmzPanel(){
   var caja=document.querySelector('#v-productos .split');
   caja.classList.remove('ban'); caja.classList.add('solo');
-  var todos=amzPendientes(), vis=todos.slice(0,Math.min(pTope,AMZ_TANDA));
+  amzRepetidos._c=null;   // los datos pueden haber cambiado desde el ultimo pintado
+  var todos=(amzModo==='mal'?amzMalos():amzPendientes()), vis=todos.slice(0,Math.min(pTope,AMZ_TANDA));
   /* La cola de «Editado aquí» va TAMBIÉN aquí dentro. El panel ocupa `pcount`, que es donde
      vive esa cola en la vista normal, así que al guardar los enlaces las filas desaparecían
      de la lista —ya no están pendientes— y la cola que los recibió quedaba detrás del panel:
      parecía que se habían perdido (22-dic-2026, Alan). Los manejadores ya escuchan en
      `pcount`, así que marcar y «Copiar para publicar» funcionan sin cerrar el panel. */
   el('pcount').innerHTML=amzBarraHTML(vis,todos.length)+pEditadosHTML();
-  el('pHead').innerHTML='<tr><th style="width:34px">#</th><th style="width:46%">Producto</th><th style="width:24%">Buscar en Amazon</th><th style="width:26%">Enlace</th></tr>';
+  el('pHead').innerHTML='<tr><th style="width:34px">#</th><th style="width:40%">Producto</th><th style="width:22%">Buscar en Amazon</th><th style="width:34%">Enlace</th></tr>';
   el('pRows').innerHTML=vis.length?vis.map(amzFilaHTML).join(''):
-    '<tr><td colspan="4"><div class="empty">No queda ninguno sin enlace de Amazon con estos filtros.</div></td></tr>';
+    '<tr><td colspan="4"><div class="empty">'+(amzModo==='mal'
+      ?'Ningún enlace de Amazon está mal con estos filtros.'
+      :'No queda ninguno sin enlace de Amazon con estos filtros.')+'</div></td></tr>';
   el('pMore').hidden=true;
   el('pDetail').innerHTML='<div class="bd"><div class="empty">Enlazando Amazon.</div></div>';
 }
@@ -1259,16 +1339,26 @@ function pintarAmzPanel(){
    aquí no hay ficha abierta: hay cuarenta filas. */
 function amzGuardarTodo(){
   if(!PDB){toast('El almacenamiento todavía no responde');return}
-  var n=0, mal=0;
-  amzPendientes().forEach(function(p){
-    var r=amzBorr[amzKey(p)];
-    if(!r||!r.url){ if(r&&r.error)mal++; return }
-    if(ediGuardarCampo(p,'linkAmz',r.url)) n++;
+  var n=0, q=0, mal=0;
+  /* Se recorren las DOS listas, no la del modo abierto: se puede pegar enlaces en «sin
+     enlace», cambiar a «con el enlace mal», marcar unas cuantas y guardar una sola vez. */
+  amzPendientes().concat(amzMalos()).forEach(function(p){
+    var k=amzKey(p), r=amzBorr[k];
+    /* Pegar uno nuevo manda sobre quitarlo: si hay las dos cosas, lo que se quiso fue
+       sustituirlo, y la marca de quitar era de antes de encontrarlo. */
+    if(r&&r.url){ if(ediGuardarCampo(p,'linkAmz',r.url)) n++; delete amzQuita[k]; return }
+    if(r&&r.error){ mal++; return }
+    /* Cadena vacía es como `aplicar-productos.mjs` entiende «retira el dato»: el producto se
+       queda sin Amazon, con su Mercado Libre, su precio y su ficha intactos. */
+    if(amzQuita[k]&&ediGuardarCampo(p,'linkAmz','')) q++;
   });
-  amzBorr={};
+  amzBorr={}; amzQuita={};
   pintarProductos();
-  toast(n?(n+' enlace'+(n===1?'':'s')+' guardado'+(n===1?'':'s')+' · salen de la lista y bajan a «Editado aquí», aquí mismo')
-         :(mal?'Ninguno se pudo leer: revisa los avisos':'No había nada que guardar'));
+  var partes=[];
+  if(n) partes.push(n+' enlace'+(n===1?'':'s')+' nuevo'+(n===1?'':'s'));
+  if(q) partes.push(q+' retirado'+(q===1?'':'s'));
+  toast(partes.length?(partes.join(' y ')+' · bajan a «Editado aquí», aquí mismo')
+       :(mal?'Ninguno se pudo leer: revisa los avisos':'No había nada que guardar'));
 }
 
 /* ───────── Ciclo nutrimental de suplementos (14-dic-2026) ─────────
@@ -3472,7 +3562,7 @@ function banLimpiarUI(){
 });
 el('pMore').addEventListener('click',function(){pTope+=300;pintarProductos()});
 el('pAmzBtn').addEventListener('click',function(){
-  amzPanel=!amzPanel; pSel=null; amzBorr={};
+  amzPanel=!amzPanel; pSel=null; amzBorr={}; amzQuita={}; amzModo='sin';
   if(amzPanel&&modoBandeja())el('pest').value='';   // la bandeja es otra lista: no se mezclan
   pintarProductos();
 });
@@ -3487,7 +3577,9 @@ function pFiltrar(v){
 }
 el('pcount').addEventListener('click',function(e){
   if(e.target.id==='amzGuardar'){ amzGuardarTodo(); return }
-  if(e.target.id==='amzCerrar'){ amzPanel=false; amzBorr={}; pintarProductos(); return }
+  if(e.target.id==='amzCerrar'){ amzPanel=false; amzBorr={}; amzQuita={}; pintarProductos(); return }
+  var amod=e.target.closest('[data-amzmodo]');
+  if(amod){ amzModo=amod.getAttribute('data-amzmodo'); pTope=200; pintarProductos(); return }
   var m=e.target.closest('[data-mot]');
   if(m){
     var k=m.getAttribute('data-mot');
@@ -3682,12 +3774,22 @@ el('pRows').addEventListener('input',function(e){
     var col=r.error?'var(--bad)':'var(--ok)';
     if(!av&&txt){ av=document.createElement('div'); av.className='sm'; td.appendChild(av) }
     if(av){ av.textContent=txt; av.style.color=col; av.hidden=!txt }
-    var todos=amzPendientes(), vis=todos.slice(0,Math.min(pTope,AMZ_TANDA));
+    var todos=(amzModo==='mal'?amzMalos():amzPendientes()), vis=todos.slice(0,Math.min(pTope,AMZ_TANDA));
     el('pcount').innerHTML=amzBarraHTML(vis,todos.length)+pEditadosHTML();
     return;
   }
 });
 el('pRows').addEventListener('click',function(e){
+  /* Lo único del panel que se pulsa en una fila: quitar el enlace que está mal. Se MARCA, no
+     se guarda: igual que pegar uno nuevo, no sale nada hacia el repo hasta «Guardar en la
+     cola», y así se repasan los cuarenta y se guarda una vez. */
+  var aq=e.target.closest('[data-amzquita]');
+  if(aq){
+    var kq=aq.getAttribute('data-amzquita');
+    if(amzQuita[kq]) delete amzQuita[kq]; else amzQuita[kq]=true;
+    pintarProductos();
+    return;
+  }
   if(amzPanel) return;   // en el panel las filas no seleccionan producto: son campos
   // ── bandeja: elegir una categoría en el resumen de «Todas» ──
   var bcat=e.target.closest('[data-bcat]');
