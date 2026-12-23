@@ -384,7 +384,9 @@ export const CATEGORIAS = {
         },
       },
       // «Potencia total: 10.8 W» en una parrilla de 5 quemadores son kilovatios mal etiquetados.
-      rangos: { potenciaW: [500, 30000] },
+      /* Una estufa de piso mide ~91 cm de alto y 66 de fondo, y una parrilla de mesa ~11 y 51;
+         la Acros de ML decía 2.311 m y 1.397 m, que es su medida en cm tomada por pulgadas. */
+      rangos: { potenciaW: [500, 30000], alto: [4, 130], profundidad: [20, 100] },
       obligatorias: ['tipo', 'quemadores'],
       recomendadas: ['energia', 'encendido', 'ancho', 'alto', 'profundidad', 'parrillas', 'valvulas', 'gas'],
       firma: ['quemadores', 'ancho'],
