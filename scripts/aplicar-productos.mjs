@@ -93,12 +93,26 @@ function limpiar(campo, bruto) {
       if (!/^https?:\/\//i.test(s)) return { ok: false, error: 'el enlace tiene que empezar con http' };
       return { ok: true, valor: s };
     }
+    /* El enlace de Amazon NO se guarda como viene: se guarda su forma canónica.
+       El ASIN vive dentro de la URL de la ficha (`/dp/B09BG85YDM`) y el tag es una constante
+       nuestra, así que de la dirección de la barra, del enlace largo del SiteStripe o del ASIN
+       pelado sale siempre el mismo enlace. Lo que se tira es el rastro de la BÚSQUEDA en la que
+       se encontró (`crid`, `dib`, `sprefix`, `sp_csd`): son 900 caracteres que mañana apuntan a
+       otra posición de otra lista y que no dicen nada del producto.
+       El acortado (`amzn.to`, `a.co`) se rechaza: no trae el ASIN dentro y averiguarlo pediría
+       abrir el enlace, o sea tráfico automatizado contra Amazon. Y sin ASIN no hay forma de
+       comprobar después que ese enlace sigue llevando a ese producto. */
     case 'enlaceAmz': {
       if (vacio(bruto)) return { ok: true, valor: null };
       const s = String(bruto).trim();
-      if (!/^https?:\/\//i.test(s)) return { ok: false, error: 'el enlace tiene que empezar con http' };
-      if (!s.includes('tag=' + TAG_AMZ)) return { ok: false, error: `le falta tag=${TAG_AMZ}: sin el tag no paga comisión` };
-      return { ok: true, valor: s };
+      if (/^https?:\/\/(?:www\.)?(?:amzn\.to|a\.co|amzn\.eu)\//i.test(s)) {
+        return { ok: false, error: 'es el enlace corto y no trae el ASIN dentro: usa la dirección de la ficha (/dp/…)' };
+      }
+      const m = /\/(?:dp|gp\/product|gp\/aw\/d|product)\/([A-Za-z0-9]{10})(?![A-Za-z0-9])/.exec(s)
+             || /[?&]asin=([A-Za-z0-9]{10})(?![A-Za-z0-9])/i.exec(s)
+             || /^(B[A-Za-z0-9]{9}|\d{10})$/.exec(s);
+      if (!m) return { ok: false, error: `"${s.slice(0, 60)}" no trae un ASIN: pega la dirección de la ficha (/dp/…) o el ASIN solo` };
+      return { ok: true, valor: `https://www.amazon.com.mx/dp/${m[1].toUpperCase()}?tag=${TAG_AMZ}` };
     }
     case 'mlId': {
       if (vacio(bruto)) return { ok: true, valor: null };

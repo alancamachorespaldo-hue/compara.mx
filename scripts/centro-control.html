@@ -534,6 +534,7 @@ button.kpi.an-k[aria-pressed="true"]{border-color:var(--ac);box-shadow:inset 0 0
               <option value="ml">Con link ML</option>
               <option value="amz">Con link Amazon</option>
               <option value="noml">Sin link ML</option>
+              <option value="noamz">Con ML, sin Amazon</option>
             </select>
             <label class="row" style="gap:5px;font-size:12.5px;color:var(--muted);font-weight:600">
               <input type="checkbox" id="pbaj"> Solo bajadas
@@ -551,6 +552,7 @@ button.kpi.an-k[aria-pressed="true"]{border-color:var(--ac);box-shadow:inset 0 0
                        `--categoria=proteina` escrito a mano, que desde que existe iPhone ya era
                        el comando equivocado la mitad de las veces. Ahora copia el comando de lo
                        que estás viendo y lo dice en su propio texto: `pintarCmdBarra()`. -->
+                  <button class="btn sm" id="pAmzBtn" type="button" title="Buscar y pegar el enlace de Amazon de varios productos seguidos">🔗 Enlazar Amazon</button>
                   <button class="btn sm copy" id="pCmd" type="button" data-copy="">Copiar comando</button>
                 </span>
               </div>
@@ -1040,6 +1042,8 @@ function filtrados(o){
     if(ti==='ml'&&!p.linkML)return false;
     if(ti==='amz'&&!p.linkAmz)return false;
     if(ti==='noml'&&p.linkML)return false;
+    // La lista de trabajo del enlazado: lo que ya vendemos en ML y todavía no tiene Amazon.
+    if(ti==='noamz'&&(!p.linkML||p.linkAmz))return false;
     if(q){
       var h=(p.nombre+' '+p.id+' '+(p.marca||'')+' '+(p.mlId||'')).toLowerCase();
       if(h.indexOf(q)<0)return false;
@@ -1133,7 +1137,8 @@ function pintarProductos(){
   pintarCmdBarra();
   // El filtro «Nuevos sin publicar» no mira la base: mira la bandeja, que es otra lista con
   // otras columnas. Se desvía aquí para no mezclar las dos en la misma función.
-  if(modoBandeja()){pintarBandeja();return}
+  if(modoBandeja()){amzPanel=false; pintarBandeja(); return}
+  if(amzPanel){pintarAmzPanel();return}
   if(BSEL){BSEL=null; el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>'}
   document.querySelector('#v-productos .split').classList.remove('solo','ban');
   // La columna «Nutrimental» solo aparece en las categorías de suplementos (nutrimental:true),
@@ -1159,6 +1164,89 @@ function pintarProductos(){
   }).join(''):'<tr><td colspan="'+(nutCol?6:5)+'"><div class="empty">Nada coincide con esos filtros.</div></td></tr>';
   el('pMore').hidden=lista.length<=pTope;
   el('pMore').textContent='Mostrar más ('+fmt(lista.length-vis.length)+' restantes)';
+}
+
+/* ───────── Panel «Enlazar Amazon» (22-dic-2026) ─────────
+   El gemelo de «Pegar enlaces en bloque» de la bandeja, pero para productos que YA están
+   publicados. Por qué un panel y no la ficha de uno en uno: conseguir el enlace de Amazon de
+   una categoría son decenas de productos y el gesto es siempre el mismo —buscar allá, copiar,
+   pegar—; abrir y cerrar la ficha entre cada uno era el paso que hacía que no se hiciera.
+
+   Cada fila lleva LOS DOS BOTONES: la consulta con la que se va a buscar (editable, porque
+   adivinarla desde el título de Mercado Libre acierta casi siempre y «casi» no es siempre) y
+   el campo donde se pega lo que salga. Nada de esto toca el repo: se guarda en la MISMA cola
+   de «Editado aquí» que el resto de las ediciones, y de ahí sale con «Copiar para publicar»
+   al workflow `aplicar-productos.yml`. */
+var amzPanel=false, AMZ_TANDA=40, amzQ={}, amzBorr={};
+function amzKey(p){ return p.cat+'|'+p.id }
+/** Lo pendiente: con enlace de ML y sin Amazon, ni en la base ni ya capturado aquí. */
+function amzPendientes(){
+  return filtrados().filter(function(p){
+    if(!p.linkML) return false;
+    var pend=ediDe(p)||{};
+    var yaCap=Object.prototype.hasOwnProperty.call(pend,'linkAmz')&&pend.linkAmz;
+    return !p.linkAmz && !yaCap;
+  });
+}
+function amzBarraHTML(lista,total){
+  var hechos=0; Object.keys(amzBorr).forEach(function(k){ if(amzBorr[k]&&amzBorr[k].url)hechos++ });
+  var cat=el('pcat').value;
+  return '<span class="row" style="flex:1 1 100%;gap:8px;align-items:center">'+
+    '<b>Enlazar Amazon</b>'+
+    '<span class="chip">'+fmt(total)+' sin enlace'+(cat?'':' · en todas las categorías')+'</span>'+
+    (total>lista.length?'<span class="chip">se ven '+lista.length+'</span>':'')+
+    (hechos?'<span class="chip ok">'+hechos+' listo'+(hechos===1?'':'s')+' para guardar</span>':'')+
+    '<span style="margin-left:auto"></span>'+
+    '<button class="btn pri sm" id="amzGuardar" type="button"'+(hechos?'':' disabled')+'>Guardar '+(hechos||'')+' en la cola</button>'+
+    '<button class="btn sm" id="amzCerrar" type="button">Cerrar</button>'+
+    '</span>'+
+    '<span class="sm" style="flex:1 1 100%;order:3">Pega la dirección de la ficha, el enlace largo del SiteStripe o el ASIN solo: de los tres sale el mismo enlace con <code>tag='+TAG_AMZ+'</code>. El acortado <code>amzn.to</code> no sirve, no trae el ASIN dentro.</span>';
+}
+function amzFilaHTML(p,i){
+  var k=amzKey(p), q=(amzQ[k]!==undefined?amzQ[k]:amzConsulta(p));
+  var r=amzBorr[k];
+  var estado = !r ? '' :
+    r.error ? '<div class="sm" style="color:var(--bad)">⚠ '+esc(r.error)+'</div>' :
+    r.url   ? '<div class="sm" style="color:var(--ok)">✓ '+esc(r.asin)+'</div>' : '';
+  return '<tr>'+
+    '<td class="sm">'+(i+1)+'</td>'+
+    '<td><div class="cel">'+
+      (imgSrc(p)?'<img class="thumb" src="'+esc(imgSrc(p))+'" alt="" loading="lazy">':'<span class="thumb ph">▢</span>')+
+      '<span><span class="nm">'+esc(p.nombre)+'</span>'+
+      '<span class="sm">'+esc(p.catTitulo)+' · ML '+money(p.precioML)+'</span></span></div></td>'+
+    '<td><div class="row" style="gap:6px;flex-wrap:nowrap">'+
+      '<input class="inp" data-amzq="'+esc(k)+'" value="'+esc(q)+'" style="flex:1;min-width:120px" title="Lo que se va a buscar en Amazon. Corrígelo si no da con el producto.">'+
+      '<a class="btn sm" data-amzbusca="'+esc(k)+'" href="https://www.amazon.com.mx/s?k='+encodeURIComponent(q)+'" target="_blank" rel="noopener">Buscar ↗</a>'+
+    '</div></td>'+
+    '<td><input class="inp" data-amzlink="'+esc(k)+'" value="'+esc(r&&r.bruto||'')+'" placeholder="Pega aquí el enlace o el ASIN">'+estado+'</td>'+
+  '</tr>';
+}
+function pintarAmzPanel(){
+  var caja=document.querySelector('#v-productos .split');
+  caja.classList.remove('ban'); caja.classList.add('solo');
+  var todos=amzPendientes(), vis=todos.slice(0,Math.min(pTope,AMZ_TANDA));
+  el('pcount').innerHTML=amzBarraHTML(vis,todos.length);
+  el('pHead').innerHTML='<tr><th style="width:34px">#</th><th style="width:42%">Producto</th><th style="width:26%">Buscar en Amazon</th><th style="width:28%">Enlace</th></tr>';
+  el('pRows').innerHTML=vis.length?vis.map(amzFilaHTML).join(''):
+    '<tr><td colspan="4"><div class="empty">No queda ninguno sin enlace de Amazon con estos filtros.</div></td></tr>';
+  el('pMore').hidden=true;
+  el('pDetail').innerHTML='<div class="bd"><div class="empty">Enlazando Amazon.</div></div>';
+}
+/* Guardar: una entrada por producto en la cola de «Editado aquí», con el enlace YA normalizado.
+   Se reusa ediGuardarCampo y no ediGuardar porque aquél lee los inputs de la ficha abierta, y
+   aquí no hay ficha abierta: hay cuarenta filas. */
+function amzGuardarTodo(){
+  if(!PDB){toast('El almacenamiento todavía no responde');return}
+  var n=0, mal=0;
+  amzPendientes().forEach(function(p){
+    var r=amzBorr[amzKey(p)];
+    if(!r||!r.url){ if(r&&r.error)mal++; return }
+    if(ediGuardarCampo(p,'linkAmz',r.url)) n++;
+  });
+  amzBorr={};
+  pintarProductos();
+  toast(n?(n+' enlace'+(n===1?'':'s')+' en la cola · márcalos abajo en «Editado aquí» y usa «Copiar para publicar»')
+         :(mal?'Ninguno se pudo leer: revisa los avisos':'No había nada que guardar'));
 }
 
 /* ───────── Ciclo nutrimental de suplementos (14-dic-2026) ─────────
@@ -1578,8 +1666,88 @@ function llenarSelects(){
 }
 var pTab='resumen';
 function pMLBusca(p){return 'https://listado.mercadolibre.com.mx/'+encodeURIComponent(p.nombre).replace(/%20/g,'-')}
+
+/* ───────── El enlace de Amazon de un producto que YA está publicado (22-dic-2026) ─────────
+   El cuello de botella de las páginas de producto no es técnico: es conseguir el enlace de
+   Amazon de cada cosa que ya vendemos en Mercado Libre. Son dos gestos por producto —buscarlo
+   allá y pegar lo que salga— y aquí están los dos, uno al lado del otro.
+
+   QUÉ SE PUEDE PEGAR, Y POR QUÉ DA IGUAL. El ASIN vive dentro de la URL de la ficha
+   (`/dp/B09BG85YDM`), así que de un enlace normal se lee solo; el tag es una constante nuestra.
+   Por eso aquí se acepta el enlace de la barra de direcciones, el largo del SiteStripe o el
+   ASIN pelado, y de cualquiera de los tres sale SIEMPRE el mismo enlace canónico. Lo único que
+   no sirve es el acortado (`amzn.to`, `a.co`): el ASIN no está dentro y averiguarlo pediría
+   abrir el enlace, que es tráfico automatizado contra Amazon. Eso se avisa en su sitio en vez
+   de guardar un enlace que después no se puede comprobar. */
+function amzAsin(s){
+  var t=String(s||'').trim();
+  var m=/\/(?:dp|gp\/product|gp\/aw\/d|product)\/([A-Za-z0-9]{10})(?![A-Za-z0-9])/.exec(t)
+     || /[?&]asin=([A-Za-z0-9]{10})(?![A-Za-z0-9])/i.exec(t)
+     // El ASIN pelado solo cuenta si TIENE forma de ASIN: cualquier palabra de diez letras
+     // ("CAFETERAXX") pasaría un filtro de largura y se guardaría un enlace a ninguna parte.
+     || /^(B[A-Za-z0-9]{9}|\d{10})$/.exec(t);
+  return m?m[1].toUpperCase():null;
+}
+function amzAcortado(s){ return /^https?:\/\/(?:www\.)?(?:amzn\.to|a\.co|amzn\.eu|amzn\.com)\//i.test(String(s||'').trim()) }
+/** Devuelve {asin,url} o {error}. El enlace canónico es corto a propósito: el del SiteStripe
+    trae `crid`, `dib`, `sprefix` y demás rastro de la BÚSQUEDA en la que lo encontraste, que
+    mañana apunta a otra posición y que no dice nada del producto. */
+function amzNormaliza(s){
+  var t=String(s||'').trim();
+  if(!t) return {vacio:true};
+  if(amzAcortado(t)) return {error:'Ese es el enlace corto y no trae el ASIN dentro. En SiteStripe elige «Texto» o copia la dirección de la ficha.'};
+  var asin=amzAsin(t);
+  if(!asin) return {error:'No encontré el ASIN. Pega la dirección de la ficha (la que lleva /dp/…) o el ASIN solo.'};
+  return {asin:asin, url:'https://www.amazon.com.mx/dp/'+asin+'?tag='+TAG_AMZ};
+}
+
+/* La búsqueda en Amazon NO se hace con el título de Mercado Libre. Un título de ML es del
+   vendedor y viene cargado de cosas que allá no existen («Color Negro», «+ Cápsulas de
+   regalo», «Con Filtro Permanente»): pegado tal cual en Amazon devuelve cero resultados. Lo
+   que encuentra el producto es MARCA + CÓDIGO DE MODELO, y el código casi siempre está dentro
+   del título, escondido entre el ruido: Bvstdco5, CM771D55, KP3408MX, 40715. */
+var AMZ_RUIDO=/^(de|del|la|el|los|las|con|sin|para|por|y|o|a|en|un|una|color|colores|negro|negra|blanco|blanca|plateado|plateada|gris|rojo|roja|azul|inoxidable|acero|nuevo|nueva|original|incluye|regalo|capsulas|cápsulas|envio|envío|gratis|mas|más)$/i;
+function amzModelo(nombre){
+  var toks=String(nombre||'').replace(/[(),;]/g,' ').split(/\s+/);
+  for(var i=0;i<toks.length;i++){
+    var t=toks[i].replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9-]+$/g,'');
+    if(t.length<4||t.length>16) continue;
+    // Una medida no es un modelo: 800ml, 1500W, 12V, 6L.
+    if(/^\d+(?:[.,]\d+)?\s*(?:ml|l|w|v|gb|kg|g|cm|mm|hz|bar|tazas?)$/i.test(t)) continue;
+    var letras=/[A-Za-z]/.test(t), cifras=/\d/.test(t);
+    if(letras&&cifras) return t;                 // Bvstdco5, CM771D55, RC-CAF1
+    if(!letras&&/^\d{4,6}$/.test(t)) return t;   // 40715, 40519: Hamilton Beach numera así
+  }
+  return '';
+}
+/** Sin acentos y en minúsculas, para comparar palabras sin que «Café» y «cafe» sean distintas. */
+function amzLlano(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'') }
+/** La consulta que se va a buscar, en palabras, para poder leerla —y corregirla— antes de
+    hacer clic. Es una sugerencia, no una decisión: el panel la deja editable. */
+function amzConsulta(p){
+  var marca=(p.marca||'').trim(), mod=amzModelo(p.nombre);
+  if(marca&&mod) return marca+' '+mod;
+  /* Sin código de modelo se buscan las primeras palabras con contenido, que es lo que haría
+     cualquiera a mano. Fuera: las palabras de la MARCA (si no, «Hamilton Beach Cafetera
+     Hamilton Beach Urna»), las del nombre de la categoría (todas las cafeteras dicen
+     «cafetera»: no distingue ninguna) y las medidas sueltas tipo 800ml. */
+  var fuera={};
+  amzLlano(marca).split(/[^a-z0-9]+/).forEach(function(w){ if(w)fuera[w]=1 });
+  amzLlano(p.catTitulo||'').split(/[^a-z0-9]+/).forEach(function(w){ if(w)fuera[w.replace(/s$/,'')]=1 });
+  var resto=String(p.nombre||'').replace(/[(),;+&]/g,' ').split(/\s+/).filter(function(w){
+    var l=amzLlano(w).replace(/[^a-z0-9.]/g,'');
+    if(l.length<2) return false;
+    if(fuera[l]||fuera[l.replace(/s$/,'')]) return false;
+    if(AMZ_RUIDO.test(w)) return false;
+    if(/^\d+(?:[.,]\d+)?(?:ml|l|w|v|gb|kg|g|cm|mm|hz|bar)$/.test(l)) return false;
+    return true;
+  }).slice(0,4).join(' ');
+  return ((marca?marca+' ':'')+resto).trim();
+}
+function pAmzBusca(p){ return 'https://www.amazon.com.mx/s?k='+encodeURIComponent(amzConsulta(p)) }
 function pResumenHTML(p){
   var pendC=ediDe(p), pendLink=!!(pendC&&Object.prototype.hasOwnProperty.call(pendC,'linkML'));
+  var pendAmz=!!(pendC&&Object.prototype.hasOwnProperty.call(pendC,'linkAmz'));
   return nutImgsHTML(p)+
   '<dl class="kv">'+
     '<dt>Categoría</dt><dd>'+esc(p.catTitulo)+' <span class="sm">('+esc(p.cat)+')</span></dd>'+
@@ -1615,6 +1783,21 @@ function pResumenHTML(p){
       '<button class="btn sm pri" id="edi_ok" type="button">Guardar</button>'+
     '</div>'+
     '<div class="sm" style="margin-top:4px">Se guarda en este Centro. Para que llegue al sitio, márcalo abajo en <b>Editado aquí</b> y usa «Copiar para publicar».</div>'+
+  '</div>'+
+  /* El gemelo de Amazon, con sus DOS botones: buscar el producto allá y pegar lo que salga.
+     Va aquí y no en la pestaña Editar por lo mismo que el de ML: es lo que más se hace. */
+  '<div class="why">'+
+    '<b>Enlace de Amazon</b> '+
+    (pendAmz?'<span class="chip warn">sin aplicar</span>':(p.linkAmz?'<span class="chip ok">puesto</span>':'<span class="chip">falta</span>'))+
+    '<div class="row" style="margin-top:6px">'+
+      '<input class="inp" data-edi="linkAmz" data-tipo="texto" style="flex:1" placeholder="Pega el enlace de la ficha, el del SiteStripe o el ASIN" value="'+esc(ediVista(p,'linkAmz')||'')+'">'+
+      '<button class="btn sm pri" id="edi_ok_amz" type="button">Guardar</button>'+
+    '</div>'+
+    '<div class="row" style="margin-top:6px">'+
+      '<a class="btn sm" href="'+esc(pAmzBusca(p))+'" target="_blank" rel="noopener">Buscar en Amazon ↗</a>'+
+      '<span class="sm">buscará <code>'+esc(amzConsulta(p))+'</code></span>'+
+    '</div>'+
+    '<div class="sm" style="margin-top:4px">De las tres formas sale el mismo enlace con <code>tag='+TAG_AMZ+'</code>. El acortado <code>amzn.to</code> no sirve: no trae el ASIN.</div>'+
   '</div>'+
   '<p class="sm" style="margin:0">Para cambiar precio, pausas o el ID de catálogo, abre la pestaña <b>Editar</b>. Lo que guardes ahí vive en este Centro hasta que yo lo aplique a la base con <code>scripts/aplicar-productos.mjs</code>.</p>';
 }
@@ -2919,6 +3102,24 @@ function pEditarHTML(p){
       'Una pausa puesta aquí cuenta como <b>a mano</b>, así que ninguna corrida la levanta sola.</p>' +
   '</div>';
 }
+/* Guardar UN campo de UN producto en la cola, sin pasar por el formulario. Lo necesita el panel
+   «Enlazar Amazon», donde hay cuarenta filas y ninguna ficha abierta que leer. Parte de lo que
+   ya estaba pendiente, igual que ediGuardar, para no borrar un precio o una pausa capturados
+   antes; y si el valor es el que la base ya trae, no ensucia la cola. */
+function ediGuardarCampo(p,campo,valor){
+  if(!PDB) return false;
+  var cambios={}, prev=ediDe(p)||{};
+  Object.keys(prev).forEach(function(k){cambios[k]=prev[k]});
+  if(ediIgual(campo,valor,ediBase(p,campo))) delete cambios[campo]; else cambios[campo]=valor;
+  var key=ediKey(p), n=Object.keys(cambios).length;
+  if(!n){
+    PDB.collection('productos').doc(key).delete().then(function(){},function(){});
+    delete EDI[key]; return false;
+  }
+  EDI[key]={cat:p.cat,id:String(p.id),nombre:p.nombre,cambios:cambios,ts:new Date().toISOString()};
+  PDB.collection('productos').doc(key).set(EDI[key]).then(function(){},function(){});
+  return true;
+}
 function ediGuardar(p){
   if (!PDB) { toast('El almacenamiento todavía no responde'); return false }
   // Se parte de lo que ya estaba pendiente: el Resumen enseña SOLO el enlace, y sin esto
@@ -2933,8 +3134,15 @@ function ediGuardar(p){
       if (!isFinite(num) || num <= 0) { malo = malo || '"' + v + '" no es un precio válido'; return }
       v = num;
     }
+    /* Amazon va ANTES de la comprobación de «empieza con http», porque aquí se acepta también
+       el ASIN pelado. De cualquiera de las tres formas sale el mismo enlace canónico, así que
+       el tag no hay que pegarlo a mano: lo pone amzNormaliza. */
+    if (k === 'linkAmz' && v !== '') {
+      var na = amzNormaliza(v);
+      if (na.error) { malo = malo || na.error; return }
+      v = na.url;
+    }
     if (tipo === 'enlace' && v !== '' && !/^https?:\/\//i.test(v)) { malo = malo || 'el enlace tiene que empezar con http'; return }
-    if (k === 'linkAmz' && v !== '' && String(v).indexOf('tag=' + TAG_AMZ) < 0) { malo = malo || 'el enlace de Amazon necesita tag=' + TAG_AMZ; return }
     if (k === 'mlId' && v !== '' && !/MLM\d{6,12}/i.test(v)) { malo = malo || '"' + v + '" no parece un ID de catálogo'; return }
     if (k === 'nombre' && v === '') { malo = malo || 'el nombre no puede quedar vacío'; return }
     if (!ediIgual(k, v, ediBase(p, k))) cambios[k] = v; else delete cambios[k];
@@ -3141,7 +3349,7 @@ el('pDetail').addEventListener('click',function(e){
   var b=e.target.closest('[data-tab]');
   if(b){pTab=b.getAttribute('data-tab'); pEditEsp=false; detalle(pSel); return}
   var id=e.target.id;
-  if(id==='edi_ok'){ if(ediGuardar(pSel)){pintarProductos(); detalle(pSel);} return }
+  if(id==='edi_ok'||id==='edi_ok_amz'){ if(ediGuardar(pSel)){pintarProductos(); detalle(pSel);} return }
   if(id==='edi_no'){ pTab='resumen'; detalle(pSel); return }
   if(id==='edi_del'){
     if(PDB)PDB.collection('productos').doc(ediKey(pSel)).delete();
@@ -3205,6 +3413,11 @@ function banLimpiarUI(){
   });
 });
 el('pMore').addEventListener('click',function(){pTope+=300;pintarProductos()});
+el('pAmzBtn').addEventListener('click',function(){
+  amzPanel=!amzPanel; pSel=null; amzBorr={};
+  if(amzPanel&&modoBandeja())el('pest').value='';   // la bandeja es otra lista: no se mezclan
+  pintarProductos();
+});
 /* Los contadores son también el filtro: un clic deja solo ese grupo y otro clic lo quita.
    UN solo listener para esto: habia dos sobre #pcount y el segundo volvia a poner el valor que
    el primero acababa de quitar, asi que apagar un chip era imposible (9-dic-2026). */
@@ -3215,6 +3428,8 @@ function pFiltrar(v){
   pTope=200; pintarProductos();
 }
 el('pcount').addEventListener('click',function(e){
+  if(e.target.id==='amzGuardar'){ amzGuardarTodo(); return }
+  if(e.target.id==='amzCerrar'){ amzPanel=false; amzBorr={}; pintarProductos(); return }
   var m=e.target.closest('[data-mot]');
   if(m){
     var k=m.getAttribute('data-mot');
@@ -3376,7 +3591,35 @@ el('pKpis').addEventListener('click',function(e){
   var b=e.target.closest('[data-est]');if(!b)return;
   pFiltrar(b.getAttribute('data-est'));
 });
+/* ── Panel «Enlazar Amazon» ── Se lee al escribir (no al guardar) para que el ✓ con el ASIN,
+   o el aviso de que ese enlace no sirve, salgan en el momento y no cuarenta filas después. */
+el('pRows').addEventListener('input',function(e){
+  var q=e.target.closest('[data-amzq]');
+  if(q){
+    var kq=q.getAttribute('data-amzq');
+    amzQ[kq]=q.value;
+    var a=el('pRows').querySelector('[data-amzbusca="'+kq.replace(/"/g,'\\"')+'"]');
+    if(a)a.href='https://www.amazon.com.mx/s?k='+encodeURIComponent(q.value);
+    return;
+  }
+  var li=e.target.closest('[data-amzlink]');
+  if(li){
+    var k=li.getAttribute('data-amzlink'), r=amzNormaliza(li.value);
+    amzBorr[k]=r.vacio?null:{bruto:li.value,url:r.url,asin:r.asin,error:r.error};
+    // Se repinta solo el aviso de esa fila y la barra: repintar la tabla entera le quitaría
+    // el foco al campo en mitad de un pegado.
+    var td=li.parentNode, av=td.querySelector('.sm');
+    var txt=r.error?'⚠ '+r.error:(r.asin?'✓ '+r.asin:'');
+    var col=r.error?'var(--bad)':'var(--ok)';
+    if(!av&&txt){ av=document.createElement('div'); av.className='sm'; td.appendChild(av) }
+    if(av){ av.textContent=txt; av.style.color=col; av.hidden=!txt }
+    var todos=amzPendientes(), vis=todos.slice(0,Math.min(pTope,AMZ_TANDA));
+    el('pcount').innerHTML=amzBarraHTML(vis,todos.length);
+    return;
+  }
+});
 el('pRows').addEventListener('click',function(e){
+  if(amzPanel) return;   // en el panel las filas no seleccionan producto: son campos
   // ── bandeja: elegir una categoría en el resumen de «Todas» ──
   var bcat=e.target.closest('[data-bcat]');
   if(bcat){
