@@ -6936,7 +6936,7 @@ function rColaHTML(){
     '<span class="note">la publica el workflow, no esta página</span></div><div class="bd stack">'+
     '<p class="sm" style="margin:0">'+c.total+' en la cola · '+lis.length+' listas para salir · '+
       esp.length+' esperando tu imagen'+(c.actualizado?' · al '+esc(String(c.actualizado).slice(0,10)):'')+'</p>'+
-    (esp.length?'<div class="alert warn"><div><b>'+esp.length+' ofertas esperando imagen</b><p>Sube cada archivo con ESE nombre a <a href="'+R_GH_REDES+'" target="_blank" rel="noopener">assets/img/redes</a>. En cuanto esté, la siguiente pasada (9:00, 13:00 y 17:00) la publica sola. Lo que no reciba imagen en 3 días se cancela: el precio ya no sería el de ese día.</p></div></div>':'')+
+    (esp.length?'<div class="alert warn"><div><b>'+esp.length+' ofertas esperando imagen</b><p>Sube cada archivo con ESE nombre a <a href="'+R_GH_REDES+'" target="_blank" rel="noopener">assets/img/redes</a>. En cuanto esté, la siguiente pasada (cada media hora de 9:00 a 11:30, y 17:00) la publica sola. Lo que no reciba imagen en 3 días se cancela: el precio ya no sería el de ese día.</p></div></div>':'')+
     '<table class="tbl"><thead><tr><th>Publicación</th><th>Categoría</th><th>Día</th><th>Estado</th></tr></thead><tbody>'+
       c.pendientes.map(fila).join('')+'</tbody></table>'+
     '</div></div>';
