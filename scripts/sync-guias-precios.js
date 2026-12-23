@@ -34,6 +34,7 @@ const GUIAS = [
   'guias/cafeteras/espresso-menos-2000/index.html',
   'suplementos/creatina/creatina-mexico-cual-comprar/index.html',
   'guias/suplementos/proteina-menos-700/index.html',
+  'suplementos/proteina/proteina-whey-cual-comprar/index.html',
   'guias/videojuegos/que-consola-comprar-gta-6/index.html',
   'guias/videojuegos/gta-6-guia-completa/index.html',
   'guias/videojuegos/gta-6-impacto-economico-industria/index.html',
