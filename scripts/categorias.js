@@ -1950,7 +1950,12 @@ export const CATEGORIAS = {
         // LINE/TRADE_NAME cuando falta MODEL. No es una característica que pinte la página.
         MODEL: 'modeloML',
       },
-      tipos: { almacenamiento: 'numero', ram: 'numero' },
+      /* 'gb', NO 'numero' (23-dic-2026). `aNumero` se queda con la primera cifra y tira la
+         unidad, así que «Memoria interna: 1 TB» entraba como 1 y la página anunciaba ocho
+         celulares de 1 GB de almacenamiento —el Pixel 10 Pro, el Z Fold 7, dos Razr…—, que
+         además caían en el filtro «Hasta 64 GB». 'gb' lee la unidad: «1 TB» → 1024. Vale para
+         `ram` por lo mismo, aunque hoy ninguna venga en otra unidad. */
+      tipos: { almacenamiento: 'gb', ram: 'gb' },
       obligatorias: ['almacenamiento', 'ram'],
       recomendadas: ['pantalla', 'camPrincipal', 'chip', 'hz', 'color'],
     },

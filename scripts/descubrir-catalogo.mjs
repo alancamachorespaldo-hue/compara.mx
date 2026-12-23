@@ -189,6 +189,7 @@ const aSlug = txt => String(txt ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
  *                'wattsTexto' ("1400 W") | 'litros' (entero, null < 3 L) | 'litrosTexto'
  *                ("510 L") | 'cm' (número en cm; la API mezcla «68.4 cm» con «1.01 m») |
  *                'numero1' (número con un decimal: «4.732 L», un galón convertido, → 4.7) |
+ *                'gb' (capacidad en GB con su unidad: «1 TB» → 1024) |
  *                'lista' (texto con comas → array, cada elemento filtrado por `valores`) |
  *                'presente' (existe → 'Sí') | 'horasTexto' ("10 h") | 'pixeles' ("1920×1080") |
  *                'rodada' ('26"', '700c') | 'contiene' (la lista responde sí/no, ver `cfg.contiene`). Los de unidad normalizan: la API mezcla «2.27 kg» con
@@ -230,6 +231,10 @@ export function mapearEspecs(attrs, cfg = {}) {
         : CLAVES_BOOL.has(clave) ? 'bool' : 'texto');
       let val = tipo === 'gramos' ? aGramos(v)
         : tipo === 'numero' ? aNumero(v)
+        // 'gb': capacidad en GIGABYTES, con la unidad que traiga («1 TB» → 1024, «512 GB» →
+        // 512). Es `gbDeTexto` de `_familias-alta.js`, el mismo que lee la capacidad al dar
+        // de alta la variante: un solo dueño para la conversión.
+        : tipo === 'gb' ? gbDeTexto(v)
         : tipo === 'bool' ? aBool(v)
         : tipo === 'slug' ? aSlug(v)
         : tipo === 'gramosTexto' ? (aGramos(v) == null ? null : `${aGramos(v)} g`)

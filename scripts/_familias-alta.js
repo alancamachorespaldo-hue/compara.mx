@@ -67,6 +67,9 @@ export function normalizarModelo(s) {
     .trim();
 }
 
+/** Las capacidades que existen. Solo se usan para redondear un TERABYTE mal escrito (abajo). */
+const CAPACIDADES = [64, 128, 256, 512, 1024, 2048, 4096];
+
 /** "512 GB" | "1 TB" | "1024" → 1024. null si no se entiende: no se adivina. */
 export function gbDeTexto(txt) {
   const m = String(txt ?? '').replace(',', '.').match(/([\d.]+)\s*(tb|gb|mb)?\b/i);
@@ -74,8 +77,20 @@ export function gbDeTexto(txt) {
   let n = parseFloat(m[1]);
   if (!isFinite(n) || n <= 0) return null;
   const u = (m[2] || 'gb').toLowerCase();
-  if (u === 'tb') n *= 1024;
   if (u === 'mb') n /= 1024;
+  if (u === 'tb') {
+    /* ML NO SE PONE DE ACUERDO CONSIGO MISMO EN LOS TERABYTES (23-dic-2026). El mismo atributo
+       llega como «1 TB», «1.024 TB» y «1.02 TB» para el MISMO disco: unos cuentan el tera como
+       1024 GB y otros como 1000, y el tercero viene redondeado a dos decimales. Multiplicar y ya
+       daría 1024, 1049 y 1044 para tres fichas del mismo teléfono. Como las capacidades que se
+       fabrican son una lista corta y conocida, se redondea a la más cercana si está a menos del
+       5%; lo que no caiga cerca de ninguna se deja tal cual, porque entonces no sabemos qué es.
+       Solo se hace al convertir desde TB, que es donde está el desorden: un valor en GB se
+       respeta siempre. */
+    n *= 1024;
+    const cerca = CAPACIDADES.find((c) => Math.abs(n - c) / c <= 0.05);
+    if (cerca) n = cerca;
+  }
   n = Math.round(n);
   return n > 0 ? n : null;
 }
