@@ -48,6 +48,13 @@ export function normalizarModelo(s) {
     .replace(/\bdual\s*sim\b/g, ' ')
     .replace(/\b[45]g\b/g, ' ')
     .replace(/[^a-z0-9]+/g, ' ')
+    /* El espacio entre la palabra y la cifra no significa nada y cada fuente lo pone donde
+       quiere: el feed de HONOR dice «Magic8 Lite» y la familia de la página se llama
+       «Honor Magic 8 lite». Sin esto, el mismo teléfono no se reconocía y el alta pretendía
+       crear una familia que ya estaba. Separar SIEMPRE letra de cifra no afloja la
+       comparación exacta: «16e» sigue siendo «16 e» y no cae en «16». */
+    .replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 

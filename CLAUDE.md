@@ -265,11 +265,56 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   virtual cae a los dos lados del «GB» (`16GB(8+8)+256GB` y `16(8+8)GB+256GB`, que dejó al Pad 9
   sin RAM) y la «B» final a veces falta (`4GB+128G`, que dejó al Pad X7 con «almacenamiento: 4 GB»).
   La usan `importar-honor.mjs`, `aplicar-honor.mjs` y `honor-especs.mjs`.
+- **LAS CARACTERÍSTICAS DE HONOR SALEN DE SU FICHA OFICIAL, NO SOLO DEL NOMBRE (22-dic-2026).**
+  Leerlas del nombre alcanza en laptops y tablets y no alcanza en nada más: «HONOR Watch 2i
+  Black» y «HONOR Earbuds 4» no dicen una sola característica, así que los 8 relojes y los 5
+  audífonos del feed salían en el sitio con **«Especificaciones no disponibles»**. Lo que sí hay
+  es la ficha de honor.com, cuya URL ya trae el feed (`_fichaHonor`). `_honor-ficha.js` la lee
+  por los DOS caminos que publica HONOR, porque ningún producto está en los dos:
+  · la página `…/spec/`, servida ya armada, con pares etiqueta → valor
+  (`<h3 class="…list-item-p1">` + `data-class="p2" data-value="…"`): celulares, tablets,
+  wearables y el audio de la línea HONOR;
+  · el JSON `…/jcr:content.specs.json`, de donde la plantilla vieja se pinta sola: laptops y
+  todo HONOR CHOICE, que en HTML llegan VACÍOS. Ahí no hay pares, hay bloques de texto por
+  sección (`displayContent`, `sizeContent`), una línea por dato.
+  Las dos lecturas devuelven lo mismo —`'Sección · Etiqueta': 'valor'`— y lo crudo se cachea en
+  `scripts/honor-fichas.json`, como `_mlAtributos` guarda lo crudo de ML.
+  **El orden de las fuentes no es capricho: lo que ya está, luego el NOMBRE, y al final la
+  ficha.** El nombre es de nuestro SKU y la ficha es del MODELO, y no siempre son el mismo
+  aparato: la página de la MagicBook 15 anuncia «Ryzen 5 3500U / 8GB» y el producto del feed es
+  el «Ryzen 5 5500U / 16+512GB». Por eso **no se mapean RAM, capacidad ni procesador de
+  laptops**, ni el `formato` de audífonos (es el vocabulario cerrado del filtro y la ficha no lo
+  dice con esas palabras: deducirlo de «Earbuds» metería los de oído abierto en In-ear).
+  Tampoco sale nunca un 'No' de un dato que falta.
+- `honor-ficha.mjs [--categoria=a,b] [--forzar] [--pausa=900] [--mapear=<id>:<url>]` — baja esas
+  fichas y las cachea. **No toca la base ni ninguna página.** Resuelve la URL desde `_fichaHonor`
+  y, cuando esa apunta a `/mx/shop/buy/?skucode=…` (que no dice qué producto es), buscando el
+  slug en el **sitemap** de honor.com. El emparejamiento **no compara palabras**: arma un patrón
+  del slug (el guion vale por cualquier separador, entre letra y cifra puede haber espacio) y lo
+  exige entero y con límites de palabra, que es lo que separa «Pad X9» de «Pad X9a» y «X7» de
+  «X7b»; un slug de una sola palabra sin cifras es el GENÉRICO de la línea («honor-watch») y se
+  descarta, porque casaría con cualquier reloj de la marca. Si dos empatan no elige ninguno: eso
+  sale como `sin_ficha` y se resuelve con `--mapear`. Cuenta como HONOR lo del feed, lo que tiene
+  oferta de la tienda **y lo de la marca que entró por Mercado Libre** (un «Reloj Inteligente
+  Honor Watch X5i» de ML es el mismo aparato). 22-dic-2026: 110 fichas de 118 productos; las 8
+  que faltan son modelos que honor.com MX no publica (X9d, Magic V5, Play 20A, Play 10A,
+  Choice T10) y el HONOR CHOICE Earbuds X5 Pro no publica ni una característica.
+  También es **la fuente con la que el alta crea una familia de Android** (ver más abajo): sin
+  correrlo antes, un celular de HONOR cuyo modelo no esté en la página no se puede publicar.
 - `honor-especs.mjs [--categoria=a,b] [--aplicar] [--corregir-memoria]` — pone al día lo que YA
-  está publicado de HONOR, con esa misma regla. **Solo rellena huecos**, en la base y en la
-  página (por `id` en las planas y por `_modeloBase` en las de familias, donde las
-  características del modelo viven en la FAMILIA y no en la variante, con
-  `escribirEspecsObjeto` de `_html-precios.js`). `--corregir-memoria` es la única excepción y hay
+  está publicado de HONOR, con esa regla **y con la ficha oficial** (`honor-fichas.json`).
+  **Solo rellena huecos**, en la base y en la página (por `id` en las planas y por `_modeloBase`
+  en las de familias, donde las características del modelo viven en la FAMILIA y no en la
+  variante, con `escribirEspecsObjeto` de `_html-precios.js`). `cam` y `camPrincipal` son **el
+  mismo hecho con dos nombres**: si una tiene valor, la otra no se rellena desde la ficha y la
+  diferencia se reporta (el X7d tenía `cam: '50 MP'` de ML y la ficha dice 108, y escribir las
+  dos dejaba el mismo teléfono anunciando dos cámaras). Las familias de **campos planos**
+  (`/celulares/android/`: `chip`, `pantalla`, `hz`, `bateriaMah` en MILES, `nfc` booleano) no las
+  tocaba nadie —`escribirEspecs` se niega en familias y `escribirEspecsObjeto` necesita un objeto
+  `especs`—, así que ahora van con `escribirCamposFamilia`, que empareja por `modeloBase` o por
+  el `id` de una variante y **puede agregar un campo que falte, solo si otra familia del mismo
+  array lo tiene** (prueba de que la página lo pinta: 111 de 151 traen `bateriaMah` y la HONOR
+  600 5G no). `--corregir-memoria` es la única excepción y hay
   que pedirla: pisa una RAM o una capacidad que el lector viejo leyó MAL (no vacía). Las tarjetas
   de **campos planos** (laptops: `procesador`, `os`, y la pantalla como número) no las toca: ahí
   lo dice y el paso es `sync-especs-plana.mjs --categoria=laptops --aplicar`, su dueño.
@@ -913,6 +958,45 @@ atributos trae con qué cobertura. Lo que se aprendió al hacerlo, y que vale pa
   pero 5 de 8 en los nuevos, `DISPLAY_REFRESH_RATE` 0 %. Y **no se mapean `usb` ni `zoom`**: en
   esta página son números editoriales (versión de USB, aumento del tele), no lo que da la API
   («USB-C»), así que volcarlos pintaría basura.
+
+**EL ALTA DE HONOR SÍ CREA FAMILIAS DE ANDROID, CON LA FICHA OFICIAL (22-dic-2026).**
+`aplicar-honor.mjs` se negaba a crear la familia de un celular «porque el feed de Awin no trae
+chip, pantalla ni cámara», y con eso los 54 celulares de la tienda HONOR llevaban semanas sin
+poder publicarse: **ninguno** de sus 31 modelos existía como familia en la página —los HONOR que
+hay vinieron de Mercado Libre y son otros (X7d, X9d, Magic 8 lite, 600 5G)—. Lo que no tenía esos
+datos era el FEED; la **ficha oficial de honor.com los trae todos**, así que la familia se crea
+con ella y solo con ella (`camposFamiliaDeFicha` de `_honor-ficha.js` → `crearFamiliaAndroid`,
+cuya batería y NFC se le entregan con los nombres de atributo de ML, que es su idioma). Si la
+ficha tampoco da **ni chip ni pantalla**, se reporta para escribirla a mano: esa es la regla de
+siempre, porque una familia creada de oficio medio vacía la pinta la página igual que a las
+curadas. La familia nace **con sus variantes dentro y se escribe de una sola vez**
+(`agregarFamilias`): con dos escrituras el simulacro mentiría siempre, porque la segunda fallaría
+al no haberse escrito la primera. Dos fichas del mismo (capacidad, RAM) son dos COLORES del mismo
+teléfono y la variante es una sola: entra la primera y la otra se reporta. El `nombre` lleva la
+marca en MAYÚSCULAS («HONOR 600 Pro») porque el feed la trae en minúsculas y el listado la
+enseñaba junto a «Honor X7d». Una familia **ambigua** no la decide el alta: sigue pidiendo
+`modeloBase`.
+
+«**Magic8 Lite**» y «**Magic 8 lite**» son el mismo teléfono (22-dic-2026). `normalizarModelo()`
+separa ahora letra de cifra en los dos sentidos, porque ese espacio no significa nada y cada
+fuente lo pone donde quiere: sin eso el alta de HONOR iba a crear una familia que YA estaba. No
+afloja la comparación exacta —«16e» sigue siendo «16 e» y no cae en «16»— y lo único que destapó
+en las 151 familias de Android es un duplicado real pendiente de fusionar:
+`samsung-galaxy-z-flip-8` y `samsung-galaxy-z-flip8` son el mismo modelo (ahora sale «ambigua»,
+que es lo seguro: no se publica nada mal).
+
+**UN PRODUCTO AGOTADO NO SE PUBLICA, Y HAY QUE MIRARLO ANTES (22-dic-2026).** El `estado` de la
+oferta en `bandeja-honor.json` es `sin_verificar`: lo escribe el feed y no dice si hoy se vende.
+De los 54 celulares de HONOR, al abrir su enlace con `resolverHonor()` resultaron **7 con stock**,
+29 agotados y 18 cuya ficha ya no publica JSON-LD de oferta (descatalogados). Publicar los 54
+habría metido 47 tarjetas que nadie puede comprar y que `precios-honor.mjs` iba a esconder sola
+dos corridas después. Antes de un alta de HONOR en bloque: abrir los enlaces, publicar lo vivo y
+dejar lo demás en la bandeja, de donde vuelve cuando regrese el stock. Lo medido se guarda ahí
+(`oferta.estado` + `_stockFecha`), así que el panel no vuelve a prometer lo que no hay. Y lo
+publicado **sale del panel**: `aplicar-honor.mjs` no marcaba nada y `generar-centro.js` mandaba la
+bandeja entera, así que un producto ya publicado seguía ofreciéndose y lo único que lo frenaba era
+el candado del EAN duplicado, media hora después y en el resumen de un workflow; ahora lleva
+`estado:'publicado'` y el Centro lo cuenta aparte.
 
 **UNA FAMILIA DE ANDROID NO ES UN NOMBRE, ES UN TELÉFONO (22-dic-2026).** `/celulares/android/`
 tenía el mismo teléfono en dos familias, dos veces, y la API lo zanjó: `oppo-reno14` y

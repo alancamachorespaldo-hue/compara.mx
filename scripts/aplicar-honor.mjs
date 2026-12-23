@@ -41,8 +41,9 @@ import { resolve } from 'path';
 import { CATEGORIAS } from './categorias.js';
 import { tiendaRegistrada, ponerOferta, nuevaOferta, validarOferta } from './tiendas.js';
 import { anotarOfertas, agregarVariantes, agregarProductos, agregarFamilias, leerArray } from './_html-precios.js';
-import { resolverFamilia } from './_familias-alta.js';
+import { resolverFamilia, crearFamiliaAndroid, identidadFamiliaAndroid } from './_familias-alta.js';
 import { especsDeNombre } from './_honor-especs.js';
+import { camposFamiliaDeFicha } from './_honor-ficha.js';
 
 const args = process.argv.slice(2);
 const APLICAR = args.includes('--aplicar');
@@ -63,6 +64,13 @@ if (!entrada || entrada.tienda !== 'honor' || !Array.isArray(entrada.publicar)) 
 
 const BASE = 'scripts/merged-admin.json';
 const base = JSON.parse(readFileSync(BASE, 'utf8'));
+/* Las fichas oficiales de honor.com (honor-ficha.mjs). Son lo que permite CREAR una familia de
+   Android: el feed de Awin no da chip ni pantalla, la ficha sí. Si no están, el alta sigue
+   funcionando exactamente como antes y los modelos sin familia se reportan. */
+let FICHAS = {};
+try { FICHAS = JSON.parse(readFileSync('scripts/honor-fichas.json', 'utf8')).fichas || {}; }
+catch { console.log('ℹ sin scripts/honor-fichas.json: no se podrá crear ninguna familia de Android (corre honor-ficha.mjs)'); }
+
 const hoy = new Date().toISOString().slice(0, 10);
 
 const esFamilias = (cat) => (CATEGORIAS[cat] && CATEGORIAS[cat].tipo === 'familias');
@@ -75,6 +83,11 @@ const paginaLinks = {}; // categoria -> [{ match:{linkML,id}, ofertas }]
 // en la página (familia que no está, capacidad repetida…), ese producto NO entra tampoco en la
 // base, y así nunca queda una ficha huérfana que ninguna tarjeta enseña.
 const famPendientes = []; // { cat, p, o, storage, ram, modeloBase }
+/* Celulares Android cuyo modelo todavía NO es una familia de la página: la familia se crea con
+   la ficha oficial de honor.com y nace con sus variantes dentro, en UNA sola escritura. Se hace
+   así, y no «crear familia y luego añadir variante», para que el simulacro diga la verdad: con
+   dos escrituras la segunda fallaría siempre en seco, porque la primera no llegó a escribirse. */
+const famNuevasAndroid = []; // { cat, p, o, storage, ram, campos }
 // Fichas solo-HONOR de categorías PLANAS (smartwatches, audífonos, laptops): base + tarjeta en la
 // página, acopladas (si la tarjeta no entra, la base tampoco). { cat, baseFicha, pageItem }
 const planoNuevos = [];
@@ -175,8 +188,22 @@ for (const p of entrada.publicar) {
       const fc = leerFamilias(p.categoria);
       if (!fc.ok) { salto(p, `no se pudo leer la página de ${p.categoria} (${fc.motivo})`); continue; }
       const fam = resolverFamilia(fc.familias, { modelo: p.modelo, marca: p.marca, modeloBase: p.modeloBase });
-      if (!fam.ok) { rep.familiaManual++; salto(p, `familia a mano: ${fam.motivo}`); continue; }
-      famPendientes.push({ cat: p.categoria, p, o, storage, ram, modeloBase: fam.familia.modeloBase });
+      if (fam.ok) { famPendientes.push({ cat: p.categoria, p, o, storage, ram, modeloBase: fam.familia.modeloBase }); continue; }
+      /* El modelo no está en la página. Hasta dic-2026 eso era el final del camino —«el feed no
+         trae chip/pantalla/cámara, una familia creada de oficio saldría medio vacía»— y dejó 54
+         celulares sin publicar. Lo que no tenía esos datos era el FEED: la ficha oficial de
+         honor.com los trae, así que la familia se crea con ELLA y solo con ella. Si la ficha
+         tampoco los da, se reporta como antes: ahí sí saldría medio vacía.
+         Solo `no_existe`: una familia ambigua la decide Alan con `modeloBase`, nunca el alta. */
+      if (fam.codigo !== 'no_existe') { rep.familiaManual++; salto(p, `familia a mano: ${fam.motivo}`); continue; }
+      const ficha = FICHAS[p.id];
+      const campos = ficha ? camposFamiliaDeFicha(ficha.atributos) : null;
+      if (!campos) {
+        rep.familiaManual++;
+        salto(p, `"${p.modelo}" no tiene familia en la página y ${ficha ? 'su ficha de honor.com no da chip ni pantalla' : 'no hay ficha de honor.com (corre honor-ficha.mjs)'}: la familia se escribe a mano`);
+        continue;
+      }
+      famNuevasAndroid.push({ cat: p.categoria, p, o, storage, ram, campos });
       continue;
     }
     // Categoría plana: ficha solo-HONOR. Va a la base Y una tarjeta a la página, ACOPLADAS (como en
@@ -208,6 +235,86 @@ for (const p of entrada.publicar) {
   }
 
   salto(p, `decisión desconocida: ${p.decision}`);
+}
+
+// ─── Familias NUEVAS de celulares Android, desde la ficha oficial de honor.com ───
+// Una familia de Android es la ficha editorial del teléfono (chip, pulgadas, Hz, cámara, batería,
+// NFC) y por eso el alta nunca la creaba con el feed de Awin, que no trae nada de eso. La ficha de
+// honor.com sí, así que aquí se crea con ella: la familia nace CON sus variantes dentro y se
+// escribe de una sola vez (`agregarFamilias`), que es lo que hace que el simulacro sea fiel.
+// `usb`, `zoom` y `hz` quedan en null cuando la ficha no los da, igual que en las familias Android
+// escritas a mano: son editoriales y se pulen después.
+const famNuevasFallos = [];
+if (famNuevasAndroid.length) {
+  const porModelo = new Map();
+  for (const d of famNuevasAndroid) {
+    const id = identidadFamiliaAndroid(d.p.marca || 'honor', d.p.modelo);
+    if (!id) { rep.familiaManual++; salto(d.p, 'sin modelo: no se puede nombrar la familia'); continue; }
+    if (!porModelo.has(id.modeloBase)) porModelo.set(id.modeloBase, []);
+    porModelo.get(id.modeloBase).push(d);
+  }
+  for (const [cat, grupos] of [...new Set([...porModelo.values()].map((g) => g[0].cat))].map((c) => [c, [...porModelo.values()].filter((g) => g[0].cat === c)])) {
+    const e = CATEGORIAS[cat];
+    const arr = base[cat] || (base[cat] = []);
+    const fc = leerFamilias(cat);
+    if (!fc.ok) { for (const g of grupos) salto(g[0].p, `no se pudo leer la página de ${cat} (${fc.motivo})`); continue; }
+    const tomados = new Set((fc.familias || []).map((f) => f.modeloBase));
+    const idsPag = new Set((fc.familias || []).flatMap((f) => (f.variantes || []).map((v) => v && String(v.id))).filter(Boolean));
+    const familias = [], fichasBase = [];
+    for (const g of grupos) {
+      const d0 = g[0];
+      const id = identidadFamiliaAndroid(d0.p.marca || 'honor', d0.p.modelo);
+      let mb = id.modeloBase; for (let n = 2; tomados.has(mb); n++) mb = `${id.modeloBase}-${n}`;
+      tomados.add(mb);
+      /* El `nombre` de la familia es el título de la tarjeta, y el feed trae la marca en minúsculas
+         («honor»), así que sin esto el listado diría «honor 600 Pro» junto a «Honor X7d». La
+         comparación de familias no se entera: `normalizarModelo` pasa todo a minúsculas. */
+      const hecha = crearFamiliaAndroid({
+        marca: /^honor$/i.test(d0.p.marca || 'honor') ? 'HONOR' : d0.p.marca, modelo: d0.p.modelo, ...d0.campos,
+        imagen: d0.p.imagen || null, colores: g.map((x) => x.colorCrudo || x.p.colorCrudo).filter(Boolean),
+      });
+      if (!hecha.ok) { rep.familiaManual++; famNuevasFallos.push(`${cat}: ${d0.p.nombre} → ${hecha.motivo}`); continue; }
+      hecha.familia.modeloBase = mb;
+      // Una variante por capacidad+RAM. Dos fichas del mismo (capacidad, RAM) son dos COLORES del
+      // mismo teléfono y la variante es una sola: se queda la primera y la otra se reporta.
+      const vistas = new Set();
+      for (const d of g.sort((a, b) => a.storage - b.storage || a.ram - b.ram)) {
+        const clave = `${d.storage}|${d.ram}`;
+        if (vistas.has(clave)) { famNuevasFallos.push(`${cat}: ${d.p.nombre} → ${d.storage}/${d.ram} GB ya entró con otro color`); continue; }
+        vistas.add(clave);
+        let vid = `honor-${mb}-${d.storage}gb-${d.ram}gb`;
+        for (let n = 2; idsPag.has(vid) || arr.some((x) => String(x.id) === vid); n++) vid = `honor-${mb}-${d.storage}gb-${d.ram}gb-${n}`;
+        idsPag.add(vid);
+        hecha.familia.variantes.push({
+          id: vid, storage: d.storage, ram: d.ram,
+          precio: d.o.precio, precioML: null, precioAmz: null,
+          linkML: null, linkAmz: null, img: d.p.imagen || null,
+          estrellas: null, resenas: null, vendidos: null, mlId: null,
+          ofertas: [d.o],
+        });
+        fichasBase.push({
+          id: vid, nombre: d.p.nombre, marca: d.p.marca || 'honor',
+          mlId: null, linkML: null, precioML: null, linkAmz: null, precioAmz: null,
+          imagen: d.p.imagen || null, especs: especsDe(d.p, d.storage), activo: true, estadoML: 'honor',
+          ofertas: [d.o], _honorNuevo: true, _honorFecha: hoy, _altaFecha: hoy,
+          _fichaHonor: d.p.fichaUrl || null, _modeloBase: mb,
+        });
+      }
+      if (hecha.familia.variantes.length) familias.push(hecha.familia);
+    }
+    if (!familias.length) continue;
+    const r = agregarFamilias(resolve(e.file), e.varName, familias, { dryRun: !APLICAR });
+    if (!r.ok || r.agregadas !== familias.length) {
+      const motivo = (r.fallos && r.fallos[0] && r.fallos[0].motivo) || r.motivo || 'no se pudieron crear las familias';
+      rep.familiaManual += familias.length;
+      famNuevasFallos.push(`${cat}: ${familias.map((f) => f.nombre).join(', ')} → ${motivo}`);
+      continue;
+    }
+    famCache[cat] = null; // la página cambió: que la relea quien venga detrás
+    if (APLICAR) for (const f of fichasBase) arr.push(f);
+    rep.familiaNueva = (rep.familiaNueva || 0) + familias.length;
+    rep.nuevo += fichasBase.length;
+  }
 }
 
 // ─── Variantes solo-HONOR de familias (celulares Android): página + base, por producto ───
@@ -317,6 +424,8 @@ console.log(`  ofertas añadidas a fichas de ML (link): ${rep.link}`);
 console.log(`  fichas nuevas solo-HONOR (planas + familias nuevas + variantes Android): ${rep.nuevo}`);
 console.log(`  variantes de familias para alta MANUAL (iPhone/familia ausente): ${rep.familiaManual}`);
 if (varFallos.length) { console.log('  variantes no colocadas:'); varFallos.slice(0, 40).forEach((m) => console.log('     · ' + m)); }
+if (rep.familiaNueva) console.log(`  familias de Android creadas desde la ficha de honor.com: ${rep.familiaNueva}`);
+if (famNuevasFallos.length) { console.log('  familias de Android no creadas:'); famNuevasFallos.slice(0, 40).forEach((m) => console.log('     · ' + m)); }
 if (famNuevosFallos.length) { console.log('  familias nuevas no creadas:'); famNuevosFallos.slice(0, 40).forEach((m) => console.log('     · ' + m)); }
 if (planoFallos.length) { console.log('  páginas planas con aviso:'); planoFallos.slice(0, 40).forEach((m) => console.log('     · ' + m)); }
 if (rep.saltados.length) {

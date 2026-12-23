@@ -440,10 +440,16 @@ if (bandejaHonor && Array.isArray(bandejaHonor.productos)) {
   const tituloCat = (clave) => (porDatos[clave]?.titulo) || CATEGORIAS[clave]?.titulo || clave;
   const porCat = {};
   const cruce = { seguro: 0, candidato: 0, sin_match: 0 };
-  let accesorios = 0, garantias = 0, productosN = 0;
+  let accesorios = 0, garantias = 0, productosN = 0, publicados = 0;
+  const pendientes = [];
   for (const p of prods) {
     if (p.tipo === 'garantia') { garantias++; continue; }
     if (p.tipo === 'accesorio') { accesorios++; continue; }
+    /* Lo que ya se publicó (aplicar-honor.mjs lo deja en `estado:'publicado'`) sale del panel: si
+       siguiera ahí, el alta se volvería a intentar y el único que lo frenaría sería el candado
+       del EAN duplicado, media hora después y en el resumen de un workflow. Se cuenta aparte. */
+    if (p.estado === 'publicado') { publicados++; continue; }
+    pendientes.push(p);
     productosN++;
     const est = (p._cruce && p._cruce.estado) || 'sin_match';
     if (cruce[est] != null) cruce[est]++;
@@ -451,10 +457,11 @@ if (bandejaHonor && Array.isArray(bandejaHonor.productos)) {
     const r = porCat[c] || (porCat[c] = { clave: c, titulo: tituloCat(c), total: 0, seguro: 0, candidato: 0, sin_match: 0 });
     r.total++; if (r[est] != null) r[est]++;
   }
-  fs.writeFileSync(path.join(RAIZ, 'scripts', 'centro-honor.json'), JSON.stringify({ generado: bandejaHonor.generado, origen: bandejaHonor.origen || null, productos: prods }));
+  const sueltos = prods.filter((p) => p.tipo === 'garantia' || p.tipo === 'accesorio');
+  fs.writeFileSync(path.join(RAIZ, 'scripts', 'centro-honor.json'), JSON.stringify({ generado: bandejaHonor.generado, origen: bandejaHonor.origen || null, productos: pendientes.concat(sueltos) }));
   honorSalida = {
     generado: bandejaHonor.generado || null,
-    total: prods.length, productos: productosN, accesorios, garantias,
+    total: prods.length, productos: productosN, publicados, accesorios, garantias,
     categorias: Object.values(porCat).sort((a, b) => b.total - a.total),
     cruce,
   };

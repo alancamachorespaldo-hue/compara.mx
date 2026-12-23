@@ -1143,6 +1143,88 @@ const _serializaEspecs = (obj, sangria = '      ') => {
  * @param {Array<{id?:string, modeloBase?:string, especs:object}>} items
  * @param {{dryRun?:boolean}} opts
  */
+/**
+ * Lleva CARACTERÍSTICAS a los CAMPOS PLANOS de una FAMILIA, emparejando por `modeloBase`.
+ *
+ * El hueco que llena: `escribirEspecs` se niega en las páginas de familias y
+ * `escribirEspecsObjeto` necesita que la tarjeta tenga un objeto `especs`. `/celulares/android/`
+ * no es ninguna de las dos: su familia guarda `chip`, `pantalla`, `hz`, `bateriaMah`, `nfc`…
+ * como campos sueltos, así que sus huecos no los podía llenar nadie y las fichas de HONOR salían
+ * sin pantalla ni cámara aunque el dato estuviera en la base.
+ *
+ * Las mismas reglas de los otros dos: nunca se pisa un valor puesto a mano, y el array se
+ * re-parsea antes de escribir —con la misma cuenta de familias— o no se toca el archivo.
+ *
+ * LA ÚNICA DIFERENCIA: aquí un campo que FALTA en el bloque sí se puede agregar, pero solo si
+ * otra familia del MISMO array lo tiene. No es inventarse un campo: es prueba de que la página
+ * lo pinta y de que a esta familia le falta el dato, que es lo que pasaba con `bateriaMah` y
+ * `nfc` en las HONOR —111 de 151 familias los traen y la HONOR 600 5G no—. Un nombre de campo
+ * que no aparezca en ninguna otra familia se descarta, como en los otros dos escritores.
+ *
+ * Cada item viaja como { modeloBase, id, campos: { clave: valor } }. El `id` es el de la
+ * VARIANTE y existe porque no todo producto de la base lleva `_modeloBase`: la familia se
+ * reconoce entonces porque una de sus variantes tiene ese id, que es el mismo emparejamiento que
+ * ya hace `escribirPrecios`.
+ */
+export function escribirCamposFamilia(abs, varName, items, opts = {}) {
+  const vacio = { cambios: 0, campos: 0, sinEncontrar: 0, pedidos: items.length };
+  if (!existsSync(abs)) return { ok: false, motivo: 'no existe el archivo', ...vacio };
+  const html = readFileSync(abs, 'utf8');
+  const loc = locateArray(html, varName);
+  if (!loc) return { ok: false, motivo: `sin array ${varName}`, ...vacio };
+
+  const arrayText = html.slice(loc.start, loc.end);
+  const porMB = new Map(items.filter(i => i.modeloBase).map(i => [String(i.modeloBase), i]));
+  const porId = new Map(items.filter(i => i.id).map(i => [String(i.id), i]));
+  const mbDe = b => (b.match(/[{,\s]["'`]?modeloBase["'`]?\s*:\s*["'`]([^"'`]+)["'`]/) || [])[1] ?? null;
+  const idsDe = b => [...b.matchAll(/[{,\s]["'`]?id["'`]?\s*:\s*(?:["'`]([^"'`]+)["'`]|(\d+))/g)].map(m => m[1] ?? m[2]);
+
+  const bloquesOrig = topBlocks(arrayText);
+  /* El vocabulario de campos que la página de verdad pinta: los nombres que aparecen al primer
+     nivel de alguna familia. Es lo que autoriza a AGREGAR un campo que a esta familia le falta. */
+  const conocidos = new Set();
+  for (const b of bloquesOrig) {
+    for (const m of arrayText.slice(b.s, b.e).matchAll(/^\s{2,6}(["'`]?)([A-Za-z_][\w]*)\1\s*:/gm)) conocidos.add(m[2]);
+  }
+  let text = arrayText, cambios = 0, camposEsc = 0;
+  const hallados = new Set();
+  for (const b of [...bloquesOrig].sort((a, x) => x.s - a.s)) {
+    let bloque = text.slice(b.s, b.e);
+    const it = porMB.get(mbDe(bloque)) ?? idsDe(bloque).map(x => porId.get(x)).find(Boolean);
+    if (!it) continue;
+    hallados.add(it);
+    let toco = false;
+    for (const [campo, valor] of Object.entries(it.campos || {})) {
+      if (_vacioValor(valor)) continue;
+      const r = _fijarCampoVacio(bloque, campo, valor);
+      if (r.changed) { bloque = r.block; camposEsc++; toco = true; continue; }
+      if (r.changed === false && !new RegExp(`[{,\\s]["'\`]?${campo}["'\`]?\\s*:`).test(bloque) && conocidos.has(campo)) {
+        /* Falta el campo: se mete justo antes de `variantes`, que es donde acaba la ficha del
+           modelo y empieza lo que se compra. */
+        const v = bloque.match(/\n(\s*)variantes\s*:/);
+        if (!v) continue;
+        const i = bloque.indexOf(v[0]);
+        bloque = `${bloque.slice(0, i)}\n${v[1]}${campo}: ${_lit(valor)},${bloque.slice(i)}`;
+        camposEsc++; toco = true;
+      }
+    }
+    if (!toco) continue;
+    text = text.slice(0, b.s) + bloque + text.slice(b.e);
+    cambios++;
+  }
+
+  const sinEncontrar = items.length - hallados.size;
+  if (!cambios || opts.dryRun) return { ok: true, cambios, campos: camposEsc, sinEncontrar, pedidos: items.length };
+  try {
+    const arr = new Function('return ' + text)();
+    if (!Array.isArray(arr) || arr.length !== bloquesOrig.length) throw new Error('cambió la cuenta de familias');
+  } catch (e) {
+    return { ok: false, motivo: `el array quedaría roto (${e.message}): no se tocó la página`, ...vacio };
+  }
+  writeFileSync(abs, html.slice(0, loc.start) + text + html.slice(loc.end), 'utf8');
+  return { ok: true, cambios, campos: camposEsc, sinEncontrar, pedidos: items.length };
+}
+
 export function escribirEspecsObjeto(abs, varName, items, opts = {}) {
   const vacio = { cambios: 0, campos: 0, sinEncontrar: 0, sinCampo: 0, pedidos: items.length };
   if (!existsSync(abs)) return { ok: false, motivo: 'no existe el archivo', ...vacio };
@@ -1154,7 +1236,9 @@ export function escribirEspecsObjeto(abs, varName, items, opts = {}) {
   const porId = new Map(items.filter(i => i.id).map(i => [String(i.id), i]));
   const porMB = new Map(items.filter(i => i.modeloBase).map(i => [String(i.modeloBase), i]));
   const mbDe = b => (b.match(/[{,\s]["'`]?modeloBase["'`]?\s*:\s*["'`]([^"'`]+)["'`]/) || [])[1] ?? null;
-  const idDe = b => (b.match(/[{,\s]["'`]?id["'`]?\s*:\s*["'`]([^"'`]+)["'`]/) || [])[1] ?? null;
+  /* El id de la tarjeta puede ir sin comillas: en smartwatches la página numera `id: 32`, y
+     exigiendo comillas esas tarjetas no se emparejaban con nada y se quedaban sin escribir. */
+  const idDe = b => (b.match(/[{,\s]["'`]?id["'`]?\s*:\s*(?:["'`]([^"'`]+)["'`]|(\d+))/) || []).slice(1).find(x => x != null) ?? null;
 
   const bloquesOrig = topBlocks(arrayText);
   let text = arrayText, cambios = 0, campos = 0, sinCampo = 0;
