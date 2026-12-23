@@ -63,7 +63,17 @@ const AVISOS = join(ROOT, 'assets/data/avisos');
 const HIST = join(ROOT, 'scripts/historico-precios.json');
 const BASE = 'https://comparalo.mx';
 const RAIZ = join(ROOT, 'precios');
-const MIN_DIAS = 20;            // días observados en la ventana comparable
+/* SIETE DIAS, NO VEINTE NI TRES (23-dic-2026). Eran 20 y eso hacia esperar tres
+   semanas a cada producto nuevo antes de tener pagina. Se midio bajarlo: a 3
+   dias el sitio pasa de 399 paginas a 595, pero 77 de las que entran tienen
+   entre 3 y 6 dias y 55 tienen UN solo cambio de precio — una grafica de tres
+   puntos y un «en estos 3 dias cambio de precio 1 vez» en la FAQ, que es
+   contenido generado a escala sin nada que contar, justo lo que Google demota,
+   y 77 asi pesan sobre las 399 buenas. Con 7 son 518 paginas: casi todo lo que
+   se gana bajando, con una semana de curva en la peor de ellas. Entre 3 y 5 no
+   hay diferencia (595 las dos): lo que de verdad filtra es que el precio se
+   haya movido. */
+const MIN_DIAS = 7;             // días observados en la ventana comparable
 const SVG_W = 620, SVG_H = 170, PAD = 26;
 
 const arg = (n, d) => {
