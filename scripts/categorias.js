@@ -145,6 +145,8 @@ export const CATEGORIAS = {
           tipo: 'texto', formato: 'texto', sep: ' ', requeridas: ['modelo'], sinRepetir: true,
         },
       },
+      // Una laptop con «1024 GB de RAM» es el almacenamiento puesto en la casilla de al lado.
+      rangos: { ram: [2, 256] },
       obligatorias: ['ram', 'almacenamiento'],
       recomendadas: ['procesador', 'pantalla', 'resolucion', 'gpu', 'so', 'peso', 'touch'],
       firma: ['procesador', 'ram', 'almacenamiento'],
@@ -378,6 +380,8 @@ export const CATEGORIAS = {
           multigas: 'Multigas', natural: 'Natural', 'gas natural': 'Natural', butano: 'Butano',
         },
       },
+      // «Potencia total: 10.8 W» en una parrilla de 5 quemadores son kilovatios mal etiquetados.
+      rangos: { potenciaW: [500, 30000] },
       obligatorias: ['tipo', 'quemadores'],
       recomendadas: ['energia', 'encendido', 'ancho', 'alto', 'profundidad', 'parrillas', 'valvulas', 'gas'],
       firma: ['quemadores', 'ancho'],
@@ -463,6 +467,8 @@ export const CATEGORIAS = {
       },
       // El filtro de la página conoce exactamente estos dos valores.
       valores: { tipo: { superior: 'superior', frontal: 'frontal' } },
+      // ML publicó esta lavadora de 20 libras como «Capacidad de la lavadora: 1 kg».
+      rangos: { capacidadKg: [3, 30] },
       obligatorias: ['capacidadKg'],
       recomendadas: ['tipo', 'tinas', 'rpm', 'profundidad'],
       firma: ['capacidadKg', 'tipo'],
@@ -1956,6 +1962,8 @@ export const CATEGORIAS = {
          además caían en el filtro «Hasta 64 GB». 'gb' lee la unidad: «1 TB» → 1024. Vale para
          `ram` por lo mismo, aunque hoy ninguna venga en otra unidad. */
       tipos: { almacenamiento: 'gb', ram: 'gb' },
+      // Una pantalla de «3.2 Hz» son los GHz del procesador en la casilla equivocada.
+      rangos: { hz: [24, 480] },
       obligatorias: ['almacenamiento', 'ram'],
       recomendadas: ['pantalla', 'camPrincipal', 'chip', 'hz', 'color'],
     },
