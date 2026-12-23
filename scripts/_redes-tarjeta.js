@@ -164,6 +164,27 @@ export function caracteristicas(especs, max = 3) {
   return filas.slice(0, max);
 }
 
+/* El marcador con el que `generar-redes-imagen.mjs` sabe si las fotos llegaron a
+   cargar: sin él, una foto caída daría una tarjeta con el hueco vacío y nadie se
+   enteraría hasta verla publicada. Vale para una foto y para las cinco del resumen:
+   basta con que UNA falle para no publicar. */
+const MARCADOR = `<pre id="foto" style="position:fixed;left:-9999px;top:0">FOTO-PENDIENTE</pre>
+  <script>
+    var ims = document.querySelectorAll('img.prodimg'), mk = document.getElementById('foto');
+    var ver = function () {
+      var falta = 0, mal = 0;
+      for (var i = 0; i < ims.length; i++) {
+        if (!ims[i].complete) falta++;
+        else if (!ims[i].naturalWidth) mal++;
+      }
+      if (mal) mk.textContent = 'FOTO-FALLA';
+      else if (!falta) mk.textContent = 'FOTO-OK';
+    };
+    if (!ims.length) mk.textContent = 'FOTO-OK';
+    for (var i = 0; i < ims.length; i++) { ims[i].onload = ver; ims[i].onerror = ver; }
+    ver();
+  </script>`;
+
 /**
  * @param {object} d
  *   nombre, precio, antes, pct, foto, categoria (p. ej. 'Cafeteras'),
@@ -302,7 +323,7 @@ export function tarjetaHTML(d) {
   </div>
 
   <div class="medio${feats.length ? '' : ' solo'}">
-    <div class="foto">${d.foto ? `<img id="prodimg" src="${esc(d.foto)}" alt="">` : ''}</div>
+    <div class="foto">${d.foto ? `<img class="prodimg" src="${esc(d.foto)}" alt="">` : ''}</div>
     ${feats.length ? `<div class="feats">${feats.map(filaFeat).join('')}</div>` : ''}
   </div>
 
@@ -326,13 +347,129 @@ export function tarjetaHTML(d) {
   <!-- El marcador con el que \`generar-redes-imagen.mjs\` sabe si la foto del
        producto llegó a cargar: sin él, una foto caída daría una tarjeta con el
        hueco vacío y nadie se enteraría hasta verla publicada. -->
-  <pre id="foto" style="position:fixed;left:-9999px;top:0">${d.foto ? 'FOTO-PENDIENTE' : 'FOTO-OK'}</pre>
-  <script>
-    var im = document.getElementById('prodimg'), mk = document.getElementById('foto');
-    if (im) {
-      var ok = function () { mk.textContent = im.naturalWidth ? 'FOTO-OK' : 'FOTO-FALLA'; };
-      if (im.complete) ok(); else { im.onload = ok; im.onerror = function(){ mk.textContent = 'FOTO-FALLA'; }; }
-    }
-  </script>
+  ${MARCADOR}
+</body></html>`;
+}
+
+/**
+ * Dibuja el RESUMEN del día: las cinco que más bajaron, en una lista, con el pie
+ * llevando a /ofertas/. Sale a otra hora que las individuales (19:00), así que que
+ * se repita un producto no estorba: refuerza.
+ * @param {object} d  items: [{nombre, precio, antes, pct, foto, categoria}], fecha
+ */
+export function resumenHTML(d) {
+  const items = (d.items || []).slice(0, 5);
+  const logo = d.logo || 'https://comparalo.mx/logopng.png';
+  const usuario = esc(d.usuario || '@comparalo.mx');
+
+  const fila = (it, i) => `<div class="r">
+      <span class="n">${i + 1}</span>
+      <div class="rf">${it.foto ? `<img class="prodimg" src="${esc(it.foto)}" alt="">` : ''}</div>
+      <div class="rt">
+        <b>${esc(it.nombre)}</b>
+        ${it.categoria ? `<span>${esc(it.categoria)}</span>` : ''}
+      </div>
+      <div class="rp">
+        ${typeof it.antes === 'number' && it.antes > it.precio ? `<s>${pesos(it.antes)}</s>` : ''}
+        <b>${pesos(it.precio)}</b>
+      </div>
+      ${it.pct ? `<div class="rd">−${it.pct}%</div>` : ''}
+    </div>`;
+
+  return `<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden}
+  body{
+    font-family:'Satoshi',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color:${TINTA};background:#fff;position:relative;
+    padding:46px 56px 36px;display:flex;flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+  }
+  body>*{flex:0 0 auto;position:relative;z-index:1}
+  .remate,.remate2{position:absolute;z-index:0}
+  .remate{right:-130px;bottom:-120px;width:380px;height:220px;background:${ROJO};
+    border-radius:64% 36% 0 0;transform:rotate(-10deg)}
+  .remate2{right:-170px;bottom:-140px;width:300px;height:190px;background:${VERDE};
+    border-radius:64% 36% 0 0;transform:rotate(-10deg)}
+
+  .marca{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px}
+  .marca img{width:64px;height:64px;object-fit:contain}
+  .marca span{font-size:52px;font-weight:900;letter-spacing:-2.4px;color:${VERDE_OSC}}
+  .marca i{font-style:normal;color:${ROJO}}
+
+  .hero{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+  .blob{
+    background:${VERDE_SUAVE};border-radius:46% 54% 44% 56%/58% 42% 58% 42%;
+    padding:24px 52px 28px 34px;margin:-10px 0 0 -16px;
+  }
+  .gan{font-size:74px;font-weight:900;line-height:.93;letter-spacing:-3px;color:${VERDE_OSC}}
+  .gan em{font-style:normal;color:${ROJO};display:block}
+  .cat{
+    display:inline-block;margin-top:12px;background:${VERDE_CHIP};color:${VERDE_OSC};
+    font-size:26px;font-weight:900;letter-spacing:.6px;
+    padding:9px 26px;border-radius:999px;
+  }
+  .lema{text-align:right;padding-top:12px}
+  .lema b{font-size:26px;font-weight:900;color:${VERDE_OSC};letter-spacing:-.3px}
+  .lema div{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+  .lema s{display:block;width:80px;height:6px;border-radius:3px;background:${VERDE};text-decoration:none}
+  .lema s+s{background:${ROJO}}
+
+  .lista{margin-top:20px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .r{
+    background:${GRIS_CAJA};border-radius:18px;padding:14px 20px;
+    display:flex;align-items:center;gap:16px;min-height:0;flex:1 1 0;
+  }
+  .r .n{
+    flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:${VERDE};color:#fff;
+    font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  }
+  .rf{flex:0 0 104px;height:104px;background:#fff;border-radius:14px;display:flex;
+    align-items:center;justify-content:center;padding:6px}
+  .rf img{max-width:100%;max-height:100%;object-fit:contain}
+  .rt{flex:1 1 auto;min-width:0}
+  .rt b{display:block;font-size:26px;font-weight:900;line-height:1.14;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rt span{display:block;margin-top:4px;font-size:21px;font-weight:500;color:${GRIS}}
+  .rp{flex:0 0 auto;text-align:right}
+  .rp s{display:block;font-size:21px;color:${GRIS};text-decoration-thickness:2px}
+  .rp b{font-size:38px;font-weight:900;color:${VERDE_OSC};letter-spacing:-1.4px}
+  .rd{
+    flex:0 0 auto;background:${ROJO};color:#fff;font-size:27px;font-weight:900;
+    padding:9px 16px;border-radius:12px;min-width:112px;text-align:center;
+  }
+
+  .cta{
+    margin-top:18px;background:${VERDE};color:#fff;border-radius:999px;
+    font-size:34px;font-weight:900;letter-spacing:-.5px;
+    padding:22px;text-align:center;
+  }
+  .pie{margin-top:16px;text-align:center;color:${GRIS};font-size:24px;font-weight:500}
+  .pie b{color:${VERDE_OSC};font-weight:900}
+  .pie i{font-style:normal;color:#C7D0CC;margin:0 14px}
+</style></head>
+<body>
+  <div class="remate"></div><div class="remate2"></div>
+
+  <div class="marca"><img src="${esc(logo)}" alt=""><span>comparalo<i>.mx</i></span></div>
+
+  <div class="hero">
+    <div class="blob">
+      <div class="gan">Lo que bajó<em>hoy</em></div>
+      ${d.fecha ? `<div class="cat">${esc(d.fecha)}</div>` : ''}
+    </div>
+    <div class="lema"><b>Compara. Elige. Ahorra.</b><div><s></s><s></s></div></div>
+  </div>
+
+  <div class="lista">${items.map(fila).join('')}</div>
+
+  <div class="cta">Todas en comparalo.mx/ofertas →</div>
+  <div class="pie"><b>Síguenos ${usuario}</b><i>|</i>#Publicidad</div>
+
+  ${MARCADOR}
 </body></html>`;
 }

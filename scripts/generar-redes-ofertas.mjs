@@ -151,6 +151,33 @@ function textos(o) {
   };
 }
 
+/* El RESUMEN del día: las cinco que más bajaron, en una sola publicación que manda
+   a /ofertas/. Sale a las 19:00, a otra hora que las individuales, así que que un
+   producto aparezca en las dos no estorba: refuerza. El enlace de ofertas va
+   PRIMERO —es el destino que queremos— y después el de cada producto. */
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+  'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const enLetra = (iso) => Number(iso.slice(8, 10)) + ' de ' + MESES[Number(iso.slice(5, 7)) - 1];
+
+function textosResumen(items, linkOfertas) {
+  const cab = '📉 Lo que bajó hoy en comparalo.mx\n\nLas ' + items.length +
+    ' bajadas más grandes del ' + enLetra(HOY) + ':';
+  const linea = (it, i) => (i + 1) + '. ' + it.nombre + '\n   ' + neg(pesos(it.precio)) +
+    ' · antes ' + tachado(pesos(it.antes)) + ' · ' + neg(it.pct + '%') + ' menos';
+  return {
+    texto: cab + '\n\n👉 Todas las ofertas del día: ' + linkOfertas + '\n\n' +
+      items.map((it, i) => linea(it, i) + (it.link ? '\n   ' + it.link : '')).join('\n\n') +
+      '\n\nEn cada ficha tienes su historial de 30 días y puedes pedir un aviso por correo' +
+      ' cuando vuelva a bajar.\n\nSíguenos en ' + USUARIO + '\n\n#Publicidad',
+    /* En Instagram ningún enlace del pie hace clic, así que van los cinco con su
+       precio y el «link en la bio», no cinco URLs que nadie va a teclear. */
+    textoIg: cab + '\n\n' + items.map(linea).join('\n\n') +
+      '\n\n🔗 Todas en comparalo.mx/ofertas (link en la bio), con su historial de 30 días' +
+      ' y avisos por correo cuando vuelvan a bajar.\n\nSíguenos en ' + USUARIO +
+      '\n\n' + HASH.join(' '),
+  };
+}
+
 /* ── de dónde sale cada cosa ───────────────────────────────────────────────── */
 const bajadas = leer('assets/data/bajadas.json', null);
 const datos = leer('scripts/centro-datos.json', null);
@@ -245,9 +272,21 @@ for (const p of lista) {
 
 const nuevas = [];
 const fuera = { sinProducto: 0, repetida: 0, yaEnCola: 0, categoriaRepetida: 0, sinEnlace: 0 };
+
+/* El tope y la regla de una por categoría son POR DÍA, no por corrida. Si no, una
+   segunda corrida del mismo día (un relanzamiento, una prueba) añadiría otras seis
+   y el día acabaría con doce posts y dos de streaming: pasó al armar el resumen el
+   23-dic-2026. Así que se cuenta lo que ya hay en la cola para HOY. */
 const cats = new Set();
+let yaHoy = 0;
+for (const p of lista) {
+  if (!p.auto || String(p.programada || '').slice(0, 10) !== HOY) continue;
+  if (p.estado === 'cancelada' || p.cat === 'resumen') continue;
+  cats.add(p.cat);
+  yaHoy++;
+}
 for (const c of cands) {
-  if (nuevas.length >= TOPE) break;
+  if (yaHoy + nuevas.length >= TOPE) break;
   const clave = c.cat + '|' + c.id;
   if (cats.has(c.cat)) { fuera.categoriaRepetida++; continue; }
   if (recientes.has(clave)) { fuera.repetida++; continue; }
@@ -293,6 +332,63 @@ for (const c of cands) {
 }
 
 for (const n of nuevas) if (!lista.some((x) => x.id === n.id)) lista.push(n);
+
+/* ── el resumen del día ─────────────────────────────────────────────────────
+   Una sola publicación con las CINCO que más bajaron, sin el límite de una por
+   categoría que llevan las individuales: aquí lo que manda es la rebaja. Se arma
+   aunque alguno ya salga suelto por la mañana; sale a otra hora y refuerza. */
+const TOPE_RESUMEN = 5;
+const idResumen = 'of-' + HOY + '-resumen';
+let resumen = null;
+if (!lista.some((x) => x.id === idResumen)) {
+  const items = [];
+  const puestos = new Set();
+  for (const c of cands) {
+    if (items.length >= TOPE_RESUMEN) break;
+    const clave = c.cat + '|' + c.id;
+    if (puestos.has(clave)) continue;
+    const p = porClave[clave];
+    if (!p || !p.visible || !p.imagen) continue;      // sin foto no hay fila que pintar
+    const url = urlDe(c.cat);
+    if (!url) continue;
+    puestos.add(clave);
+    items.push({
+      cat: c.cat, id: String(c.id), nombre: c.nombre, precio: c.ahora, antes: c.antes, pct: c.pct,
+      categoria: p.catTitulo || c.cat,
+      link: SITIO + url + '?utm_source=facebook&utm_medium=social&utm_campaign=resumen-dia-' +
+        HOY.slice(0, 7) + (p.idPagina ? '#post=' + encodeURIComponent(p.idPagina) : ''),
+    });
+  }
+  if (items.length >= 3) {   // con menos de tres no es un resumen, es una oferta suelta
+    const linkOfertas = SITIO + '/ofertas/?utm_source=facebook&utm_medium=social&utm_campaign=resumen-dia-' + HOY.slice(0, 7);
+    const t = textosResumen(items, linkOfertas);
+    const imgClave = 'resumen-' + HOY;
+    const mia = suImagen(archivos, imgClave);
+    resumen = {
+      id: idResumen,
+      estado: mia ? 'lista' : 'espera_imagen',
+      auto: true,
+      agregada: new Date().toISOString(),
+      redes: ['facebook', 'instagram'],
+      cat: 'resumen',
+      programada: HOY,
+      /* A las 19:00, cuando ya pasaron las individuales de la mañana: es «lo que
+         bajó hoy», así que contarlo a las 9 sería contarlo a medias. */
+      hora: '19:00',
+      titulo: 'Resumen del día · ' + items.length + ' bajadas',
+      texto: t.texto,
+      textoIg: t.textoIg,
+      link: linkOfertas,
+      imagen: mia || null,
+      imagenPropia: !!mia,
+      _imgClave: imgClave,
+      _items: items,
+      _pct: items[0].pct,
+    };
+    lista.push(resumen);
+  }
+}
+
 guardarCola(envoltorio, lista);
 
 const conImagen = nuevas.filter((n) => n.imagenPropia).length;
@@ -302,6 +398,11 @@ console.log('Publicaciones armadas: ' + nuevas.length + ' · ' + conImagen + ' c
 for (const n of nuevas) {
   console.log('  ' + (n.imagenPropia ? '✓' : '·') + ' ' + n.cat + ' · −' + n._pct + '% · ' + n.id +
     (n.imagenPropia ? '' : '  → súbela como ' + n._imgClave + '.jpg'));
+}
+if (resumen) {
+  console.log('  ' + (resumen.imagenPropia ? '✓' : '·') + ' resumen del día · ' + resumen._items.length +
+    ' productos · sale a las ' + resumen.hora +
+    (resumen.imagenPropia ? '' : '  → súbela como ' + resumen._imgClave + '.jpg'));
 }
 const dejadas = Object.entries(fuera).filter(([, v]) => v);
 if (dejadas.length) console.log('Fuera: ' + dejadas.map(([k, v]) => v + ' ' + k).join(' · '));

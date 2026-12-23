@@ -43,6 +43,9 @@ on:
     - cron: '0 17 * * *'
     - cron: '30 17 * * *'
     - cron: '0 23 * * *'
+    # 19:00 CDMX (01:00 UTC del día siguiente): el RESUMEN del día, que lleva la
+    # marca `hora: 19:00` y hasta entonces ninguna pasada lo toca.
+    - cron: '0 1 * * *'
   workflow_dispatch:
     inputs:
       aplicar:
@@ -101,7 +104,7 @@ jobs:
           GUARDAR_REPORTE: '1'
         run: |
           node scripts/publicar-redes.mjs scripts/redes-cola.json --cola \
-            --tope=${{ inputs.tope || '1' }} \
+            --tope=${{ inputs.tope || (github.event.schedule == '0 1 * * *' && '2') || '1' }} \
             --pausa=${{ inputs.pausa || '45' }} \
             ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }} \
             ${{ inputs.red != '' && format('--red={0}', inputs.red) || '' }}

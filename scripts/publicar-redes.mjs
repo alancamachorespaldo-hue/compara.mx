@@ -418,7 +418,9 @@ if (DIAGNOSTICO) {
 
 /* ───────── corrida ───────── */
 const { lista, envoltorio } = leerEntrada();
-const HOY = hoyMx();
+const HOY = hoyMx();
+/* la hora en México (HH:MM), por lo mismo que el día: Actions corre en UTC */
+const horaMx = () => new Intl.DateTimeFormat('es-MX', { timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
 
 /* Con --cola solo salen las que ya tocan. Sin fecha = sale ya (el Centro
    siempre pone una, pero una ficha escrita a mano puede no traerla). */
@@ -430,7 +432,12 @@ function toca(p) {
      candado saldría sola con la foto de Mercado Libre, que es lo contrario de lo que pidió. */
   if (p.estado === 'espera_imagen' || p.estado === 'borrador') return false;
   if ((p.intentos || 0) >= REINTENTOS) return false;
-  return !p.programada || String(p.programada).slice(0, 10) <= HOY;
+  if (p.programada && String(p.programada).slice(0, 10) > HOY) return false;
+  /* `hora` es para el resumen del día, que sale a las 19:00: a las 9 de la mañana
+     todavía no se sabe todo lo que bajó, así que contarlo entonces sería contarlo a
+     medias. Se mide en hora de México, como el día, porque el runner va en UTC. */
+  if (p.hora && horaMx() < String(p.hora)) return false;
+  return true;
 }
 
 const pendientes = lista.filter(toca);

@@ -34,7 +34,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { tarjetaHTML } from './_redes-tarjeta.js';
+import { tarjetaHTML, resumenHTML } from './_redes-tarjeta.js';
 import { imagenInfo } from './_imagen-info.js';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -176,17 +176,66 @@ const mlIcono = 'data:image/png;base64,' + fs.readFileSync(path.join(RAIZ, 'logo
 fs.mkdirSync(DIR_AUTO, { recursive: true });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cmx-redes-'));
 
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+  'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const fechaEnLetra = (iso) => {
+  const t = String(iso || '');
+  return /^\d{4}-\d{2}-\d{2}/.test(t) ? Number(t.slice(8, 10)) + ' de ' + MESES[Number(t.slice(5, 7)) - 1] : '';
+};
+
 let hechas = 0; const fallos = [];
+
+/** Guarda el JPEG y, con --aplicar, deja la publicación lista. */
+function guardar(pub, jpg, etq) {
+  const destino = path.join(DIR_AUTO, pub._imgClave + '.jpg');
+  fs.writeFileSync(destino, jpg);
+  const info = imagenInfo(destino, path.basename(destino));
+  if (!info.ok) {
+    fs.unlinkSync(destino);
+    fallos.push([etq, 'la imagen no cumple lo de Instagram: ' + info.motivos.join('; ')]);
+    return false;
+  }
+  console.log('  ✓ ' + etq + ' → auto/' + pub._imgClave + '.jpg (' + info.ancho + '×' + info.alto +
+    ', ' + Math.round(info.bytes / 1024) + ' KB)');
+  if (APLICAR) {
+    pub.imagen = SITIO + '/assets/img/redes/auto/' + pub._imgClave + '.jpg';
+    pub.imagenPropia = false;
+    pub.imagenAuto = true;
+    pub.estado = 'lista';
+  }
+  return true;
+}
 for (const pub of pend) {
   const etq = pub.id;
   const suya = imagenManual(pub._imgClave);
   if (suya) { console.log('  · ' + etq + ': ya subiste ' + suya + ', no dibujo nada'); continue; }
 
+  /* El resumen del día es otra tarjeta: cinco filas en vez de un producto. Lleva
+     sus datos dentro (`_items`), y aquí solo se le pone la foto de cada uno. */
+  let html;
+  if (Array.isArray(pub._items) && pub._items.length) {
+    const items = [];
+    for (const it of pub._items) {
+      const q = producto(it.cat, it.id);
+      if (!q || !q.imagen) { items.length = 0; break; }
+      items.push({ ...it, foto: q.imagen });
+    }
+    if (!items.length) { fallos.push([etq, 'a algún producto del resumen le falta la foto']); continue; }
+    html = resumenHTML({ items, fecha: fechaEnLetra(pub.programada), logo, mlIcono });
+    const r0 = pintar(bin, html, tmp);
+    if (r0.error) { fallos.push([etq, r0.error]); continue; }
+    const jpg0 = aJpeg(bin, r0.png, tmp);
+    if (!jpg0) { fallos.push([etq, 'no se pudo pasar a JPEG']); continue; }
+    if (!guardar(pub, jpg0, etq)) continue;
+    hechas++;
+    continue;
+  }
+
   const p = producto(pub.cat, pub._prodId);
   if (!p) { fallos.push([etq, 'el producto ya no está en la base']); continue; }
   if (!p.imagen) { fallos.push([etq, 'el producto no tiene foto']); continue; }
 
-  const html = tarjetaHTML({
+  html = tarjetaHTML({
     nombre: pub.titulo || p.nombre,
     precio: p.precioML,
     antes: p.precioMLAntes,
@@ -201,25 +250,8 @@ for (const pub of pend) {
   if (r.error) { fallos.push([etq, r.error]); continue; }
   const jpg = aJpeg(bin, r.png, tmp);
   if (!jpg) { fallos.push([etq, 'no se pudo pasar a JPEG']); continue; }
-
-  const destino = path.join(DIR_AUTO, pub._imgClave + '.jpg');
-  fs.writeFileSync(destino, jpg);
-  const info = imagenInfo(destino, path.basename(destino));
-  if (!info.ok) {
-    fs.unlinkSync(destino);
-    fallos.push([etq, 'la imagen no cumple lo de Instagram: ' + info.motivos.join('; ')]);
-    continue;
-  }
-
-  console.log('  ✓ ' + etq + ' → auto/' + pub._imgClave + '.jpg (' + info.ancho + '×' + info.alto +
-    ', ' + Math.round(info.bytes / 1024) + ' KB)');
+  if (!guardar(pub, jpg, etq)) continue;
   hechas++;
-  if (APLICAR) {
-    pub.imagen = SITIO + '/assets/img/redes/auto/' + pub._imgClave + '.jpg';
-    pub.imagenPropia = false;
-    pub.imagenAuto = true;
-    pub.estado = 'lista';
-  }
 }
 
 try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* da igual */ }

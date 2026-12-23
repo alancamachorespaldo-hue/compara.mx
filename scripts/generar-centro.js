@@ -165,7 +165,7 @@ const redesCola = (() => {
         imagenAuto: !!p.imagenAuto,
       // el nombre EXACTO que tiene que tener el archivo para desbloquearla
       archivo: p._imgClave ? p._imgClave + '.jpg' : null,
-      titulo: String(p.texto || '').split('\n').filter(Boolean)[1] || String(p.texto || '').slice(0, 80),
+      titulo: p.titulo || String(p.texto || '').split('\n').filter(Boolean)[1] || String(p.texto || '').slice(0, 80),
       error: p.ultimoError || null,
     })),
   };
