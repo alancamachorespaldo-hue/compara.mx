@@ -1,0 +1,74 @@
+name: 📥 Guardar la cola de redes
+
+# Mete en scripts/redes-cola.json las publicaciones «listas» que exporta el Centro
+# de Control, para que el workflow «📅 Publicar la cola de redes» las vaya sacando
+# cada día en su fecha.
+#
+# Cómo se usa: Centro → Redes sociales → «Copiar para publicar» → Run workflow y
+# pegas eso en `cola`.
+#
+# FUSIONA, no sobrescribe (lo decide scripts/redes-cola-guardar.mjs): el Centro
+# exporta todas las listas cada vez, así que si esto reemplazara el archivo, una
+# publicación que ya salió volvería a la cola y se publicaría dos veces. Una
+# publicación con estado `publicada` no se toca nunca.
+#
+# No publica nada: solo escribe la cola.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cola:
+        description: 'El JSON del botón «Copiar para publicar» del Centro'
+        required: true
+        type: string
+      aplicar:
+        description: '¿Escribir la cola? (sin esto solo dice qué entraría)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: datos-comparalo
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  guardar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Lo pegado viaja por variable de entorno, nunca interpolado en el shell.
+      - name: Guardar el JSON pegado
+        env:
+          PEGADO: ${{ inputs.cola }}
+        run: printf '%s' "$PEGADO" > /tmp/cola-pegada.json
+
+      - name: Meter en la cola
+        run: |
+          node scripts/redes-cola-guardar.mjs /tmp/cola-pegada.json \
+            ${{ inputs.aplicar && '--aplicar' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Validar los datos antes de commitear
+        if: ${{ inputs.aplicar }}
+        run: node scripts/validar-datos.js
+
+      - name: Commitear la cola
+        if: ${{ inputs.aplicar }}
+        run: |
+          if git diff --quiet -- scripts/redes-cola.json; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add scripts/redes-cola.json
+          git commit -m "chore(redes): cola de publicaciones $(date -u +%Y-%m-%d)"
+          git fetch origin main
+          git rebase origin/main || { git rebase --abort; exit 1; }
+          git push origin HEAD:main

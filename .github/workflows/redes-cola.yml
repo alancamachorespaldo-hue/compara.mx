@@ -1,0 +1,142 @@
+name: 📅 Publicar la cola de redes
+
+# Saca cada día lo que toca de scripts/redes-cola.json: las publicaciones cuya
+# fecha «Cuándo» ya llegó y que todavía no han salido.
+#
+# La cola la llena el workflow «📥 Guardar la cola de redes» con lo que exporta
+# el Centro. Aquí no se arma nada: solo se publica lo que ya estaba decidido.
+#
+# POR QUÉ A LAS 9:00 Y NO A LAS 6:00. Todos los workflows que escriben en main
+# comparten `concurrency: datos-comparalo`, y el de precios corre a las 6:00 y
+# tarda ~19 minutos (el 23-dic-2026 una corrida de redes se canceló sola por
+# chocar con él). A las 9:00 el candado está libre y además es buena hora para
+# publicar.
+#
+# CANDADOS, porque publicar no se deshace:
+#  · `tope` por corrida (8 por defecto): un error en la cola no se convierte en
+#    cuarenta publicaciones seguidas.
+#  · el tope de Meta: 100 publicaciones de Instagram por 24 h, que el script
+#    CONSULTA (`content_publishing_limit`) en vez de suponerlo.
+#  · pausa entre publicaciones (45 s): en ráfaga Meta empieza a responder con
+#    límites de frecuencia.
+#  · cada publicación se marca en la cola EN CUANTO sale, no al final, así que
+#    una caída a la mitad no republica lo ya publicado.
+#  · una que falle se reintenta al día siguiente, hasta 3 veces; de ahí pasa a
+#    `error` y deja de intentarlo sola.
+#
+# Correrlo a mano SIN marcar «aplicar» enseña exactamente qué saldría hoy.
+
+on:
+  schedule:
+    # 9:00 AM hora Ciudad de México (15:00 UTC; México no cambia de horario)
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: '¿Publicar de verdad? (sin esto solo dice qué saldría hoy)'
+        type: boolean
+        default: false
+      tope:
+        description: 'Máximo de publicaciones en esta corrida'
+        default: '8'
+      pausa:
+        description: 'Segundos de espera entre una publicación y la siguiente'
+        default: '45'
+      red:
+        description: 'Limitar a una red (vacío = las que diga cada publicación)'
+        type: choice
+        options: ['', 'facebook', 'instagram']
+        default: ''
+
+concurrency:
+  group: datos-comparalo
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # El cron publica de verdad; a mano hay que pedirlo.
+      - name: Publicar lo que toca hoy
+        id: publicar
+        continue-on-error: true
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          GUARDAR_REPORTE: '1'
+        run: |
+          node scripts/publicar-redes.mjs scripts/redes-cola.json --cola \
+            --tope=${{ inputs.tope || '8' }} \
+            --pausa=${{ inputs.pausa || '45' }} \
+            ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }} \
+            ${{ inputs.red != '' && format('--red={0}', inputs.red) || '' }}
+
+      # Siempre, aunque alguna publicación haya fallado: lo que SÍ salió tiene
+      # que quedar marcado en la cola o se republicaría mañana.
+      - name: Resumen
+        if: always()
+        run: |
+          node -e "
+          const fs=require('fs');
+          if(!fs.existsSync('scripts/redes-report.json')){console.log('Sin reporte.');process.exit(0)}
+          const r=JSON.parse(fs.readFileSync('scripts/redes-report.json','utf8'));
+          const L=[];
+          L.push('## Cola de redes · '+(r.dia||''));
+          L.push('');
+          L.push(r.aplicado?'Publicación real.':'Solo revisión: **nada se publicó**.');
+          L.push('');
+          L.push('| | Cuántas |');
+          L.push('|---|---|');
+          L.push('| En la cola | '+(r.enCola!=null?r.enCola:'-')+' |');
+          L.push('| Tocaban hoy | '+r.total+' |');
+          L.push('| Publicadas | '+r.publicadas.length+' |');
+          L.push('| Para la próxima corrida | '+(r.omitidas||[]).length+' |');
+          L.push('| Rechazadas antes de mandar | '+r.rechazadas.length+' |');
+          L.push('| Con error de Meta | '+r.fallidas.length+' |');
+          if(r.publicadas.length){L.push('');L.push('### Salieron');r.publicadas.forEach(p=>L.push('- '+p.red+' · '+(p.url||p.postId||'ok')))}
+          if((r.omitidas||[]).length){L.push('');L.push('### Quedan para mañana');r.omitidas.forEach(p=>L.push('- '+(p.id||'(sin id)')+': '+p.motivo))}
+          if(r.rechazadas.length){L.push('');L.push('### No pasaron la revisión');r.rechazadas.forEach(p=>L.push('- '+(p.id||'(sin id)')+': '+p.motivos.join(' · ')))}
+          if(r.fallidas.length){L.push('');L.push('### Error de Meta');r.fallidas.forEach(p=>L.push('- '+(p.id||'(sin id)')+' → '+p.red+': '+p.motivo))}
+          console.log(L.join('\n'));
+          " >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Regenerar el Centro
+        if: always()
+        run: node scripts/generar-centro.js
+
+      - name: Validar los datos antes de commitear
+        if: always()
+        run: node scripts/validar-datos.js
+
+      - name: Commitear la cola y el reporte
+        if: always()
+        run: |
+          if git diff --quiet -- scripts/redes-cola.json scripts/redes-report.json scripts/centro-datos.json; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add scripts/redes-cola.json scripts/redes-report.json scripts/centro-datos.json
+          git commit -m "chore(redes): cola publicada $(date -u +%Y-%m-%d)"
+          git fetch origin main
+          git rebase origin/main || { git rebase --abort; exit 1; }
+          git push origin HEAD:main
+
+      # El paso de publicar lleva continue-on-error para que la cola se commitee
+      # igual; aquí se recupera el rojo si Meta rechazó algo.
+      - name: Fallar si Meta rechazó alguna
+        if: always() && steps.publicar.outcome == 'failure'
+        run: |
+          echo "Alguna publicación falló: revisa el resumen."
+          exit 1

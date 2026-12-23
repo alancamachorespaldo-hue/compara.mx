@@ -1143,6 +1143,66 @@ Lo que el módulo trata distinto en cada red, porque no son lo mismo:
 · «✦ Escribir con Claude» usa la capacidad `sample`: la página le pide el texto con los datos
   reales del producto. Por eso el Centro ahora se publica con `capabilities: {db, user, sample}`.
 
+**LA CONEXIÓN CON META QUEDÓ HECHA EL 23-DIC-2026, y lo que costó fue esto.** App
+«Comparalo.mx Publicador» (`1409676054437299`), en modo desarrollo —publicar en cuentas propias
+NO pide App Review— y ligada al portafolio `2366915900778854`. Los valores buenos:
+`META_PAGE_ID = 1205859162621886` y `META_IG_USER_ID = 17841432213611123`. Tres trampas, por si
+hay que rehacerlo:
+· **El id de la página NO es el de la URL del perfil.** `facebook.com/61593774911507` es el id
+  del PERFIL; el que entiende la API es el `1205859162621886` que usa Business Suite y que
+  devuelve `GET /me/accounts`. Con el otro, todo responde raro.
+· **Los permisos no se piden en el Explorador de la API.** En el sistema de casos de uso hay
+  que activarlos antes en Casos de uso → Personalizar, uno por uno («Añadir»), en los DOS casos
+  (`PAGES_API` e `INSTAGRAM_BUSINESS`). Si no, el Explorador solo ofrece `pages_show_list` y
+  `business_management` y no hay manera de pedir el resto.
+· **El orden de los tokens.** Ampliar el token de PÁGINA da 60 días. Lo que no caduca nunca es
+  el token de página que se pide con un token de USUARIO ya ampliado:
+  usuario corto → Depurador → «Ampliar» → usuario largo → `GET /me/accounts?fields=access_token`.
+  El botón se llama «Ampliar identificador de acceso», no «Extender».
+
+**La cola: publicar muchos sin estar ahí (23-dic-2026).** `scripts/redes-cola.json` guarda las
+publicaciones «listas» con su fecha, y `redes-cola.yml` saca cada día a las 9:00 CDMX las que
+tocan. Dos piezas:
+· `redes-cola-guardar.mjs <pegado.json> [--aplicar]` — mete en la cola lo que exporta el Centro.
+  **Fusiona, no sobrescribe**, y esto no es un detalle: el Centro exporta TODAS las listas cada
+  vez, así que escribir el archivo tal cual devolvería a la cola lo que ya salió y Meta lo
+  publicaría otra vez. Una ficha `publicada` no se toca jamás; una que está en la cola y no
+  viene en el pegado se queda (que no aparezca en una exportación no prueba que sobre). Para
+  sacar algo, `estado: "cancelada"`.
+· `publicar-redes.mjs <cola> --cola [--tope=8] [--pausa=45] [--reintentos=3]` — publica lo que
+  toca. Los días se cuentan en **hora de Ciudad de México**, no la del runner: Actions corre en
+  UTC y a las 18:00 de México allá ya es mañana. Cada publicación se marca en la cola **en
+  cuanto sale**, antes de seguir con la siguiente, porque una caída a la mitad que republique
+  no se puede deshacer. El tope de Instagram (100 por 24 h) se **consulta**
+  (`content_publishing_limit`), no se supone. Lo que falla se reintenta al día siguiente hasta
+  3 veces y luego pasa a `error`.
+
+**La UTM es distinta en cada red, y se arregla al publicar (23-dic-2026).** El Centro arma UN
+enlace con `utm_source=facebook`, así que una publicación en las dos redes contaba el tráfico de
+Instagram como de Facebook. `conRed()` lo reescribe justo antes de mandar. Se hace en el script
+y no en el Centro **porque el enlace viaja dentro del TEXTO**, no solo en el campo `link` (un
+post con foto no tiene campo `link`), así que hay que tocar los dos; y así queda bien aunque el
+JSON venga de una versión vieja del Centro. Solo se tocan las URL de comparalo.mx.
+
+**Reels (23-dic-2026).** Campo `video`: URL `.mp4` **alojada en comparalo.mx** —lo único que
+controlamos y lo único que podemos quitar—. Las dos redes no lo hacen igual: Instagram es el
+camino de siempre con `media_type=REELS`, y Facebook son TRES pasos contra otro host
+(`rupload.facebook.com`, que lleva la versión en la ruta: al subir la API hay que cambiarla
+ahí también) pasándole la URL en la cabecera `file_url`, sin subir bytes. Un video tarda en
+procesarse, así que la espera del contenedor pasa de 30 s a 5 minutos.
+
+**`#Publicidad` es obligatoria y bloquea (23-dic-2026).** Es publicidad de afiliado y hay que
+decirlo en el post: lo exige Amazon Associates y es regla fija del proyecto. `validar()` revisa
+el texto de CADA red por separado —son dos textos y es fácil ponerla en uno y olvidarla en el
+otro— y las plantillas del Centro ya la escriben solas (`rHash` la pone primera en Instagram;
+en Facebook va al pie). También se rechaza una **imagen de Amazon** y un **enlace de tienda
+dentro del texto**, que antes solo se revisaba en el campo `link` y es justo donde acaba el
+enlace en un post con foto.
+
+**La API es v27.0, no v21.0.** v21 la apaga Meta el 21-ene-2027. Se eligió v27 sobre v25 —que
+también sigue viva— por margen: Meta retira una versión cada ~2 años y nada de lo que usa el
+script cambia entre las dos.
+
 **Un filtro puesto se tiene que ver puesto (9-dic-2026).** Al elegir «Pausado (en cualquier
 tienda)» en el desplegable, la lista salía recortada y nada en la pantalla decía por qué: ni el
 chip de arriba ni el desplegable cambiaban de aspecto. Ahora el control con filtro se marca con
@@ -1233,6 +1293,16 @@ republicar.
   los cuatro permisos; nunca imprime el token, solo su largura. Existe porque la revision en
   seco solo comprueba que los secrets no esten VACIOS, asi que un token mal pegado o caducado
   no se descubriria hasta la publicacion de verdad, que es irreversible.
+- `redes-cola-guardar.yml` ("📥 Guardar la cola de redes") — **manual**: recibe en `cola` el JSON
+  de «Copiar para publicar» y corre `redes-cola-guardar.mjs --aplicar`, que lo FUSIONA en
+  `scripts/redes-cola.json`. No publica nada.
+- `redes-cola.yml` ("📅 Publicar la cola de redes") — **diario a las 9:00 CDMX** (15:00 UTC) y
+  manual. Saca de la cola lo que toca hoy, regenera el Centro y commitea la cola y el reporte.
+  **Las 9:00 y no las 6:00 porque el candado `datos-comparalo` lo tiene ocupado el de precios**,
+  que empieza a las 6:00 y tarda ~19 min: el 23-dic-2026 una corrida de redes se canceló sola
+  por eso, sin llegar a ejecutar un solo job. El paso de publicar lleva `continue-on-error` para
+  que la cola se commitee aunque Meta rechace alguna —si no, lo que SÍ salió no quedaría marcado
+  y se republicaría mañana— y un paso final recupera el rojo.
 - `revisar-disponibilidad.yml` ("Revisar disponibilidad en ML (DORMIDO…)") — **dormido**: su
   capa 1 es la API de precios. Desde el 26-nov-2026 lo dice su propio nombre y además **sondea la
   API en el primer paso**: si sigue cerrada, falla en 5 segundos y el resumen de la corrida

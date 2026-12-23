@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
  * publicar-redes.mjs — publica en Facebook e Instagram lo que se preparó en el
- * Centro de Control (1-dic-2026).
+ * Centro de Control (1-dic-2026; cola, reels y UTM por red, 23-dic-2026).
  *
  *   node scripts/publicar-redes.mjs <archivo.json> [--aplicar] [--red=facebook,instagram]
+ *   node scripts/publicar-redes.mjs --diagnostico
+ *   node scripts/publicar-redes.mjs scripts/redes-cola.json --cola --aplicar
  *
  * POR QUÉ ESTE CAMINO. El Centro es un artifact: corre en un iframe de caja de
  * arena, con una CSP que no deja llamar a `graph.facebook.com`, y sobre todo no
@@ -34,6 +36,37 @@
  *  · Publicar es irreversible: sin `--aplicar` esto solo valida y enseña lo que
  *    saldría, que es el modo por defecto a propósito.
  *
+ * LA VERSIÓN DE LA API ES v27.0 (23-dic-2026). Estaba en v21.0, que Meta apaga
+ * el 21-ene-2027. Se eligió v27.0 y no v25.0 —que también sigue viva— porque
+ * Meta retira una versión cada ~2 años desde que sale: v25 daría menos margen
+ * antes de volver a tocar esto, y nada de lo que usa el script cambia entre las
+ * dos. Al subirla hay que cambiar también `rupload.facebook.com` más abajo, que
+ * lleva la versión en la ruta.
+ *
+ * LA UTM NO ES LA MISMA EN LAS DOS REDES (23-dic-2026). El Centro arma UN enlace
+ * y le escribe `utm_source=facebook`, así que una publicación que salía en las
+ * dos contaba el tráfico de Instagram como si fuera de Facebook. Aquí se
+ * reescribe al vuelo, por red, justo antes de mandar: `conRed()`. Se hace en el
+ * script y no en el Centro a propósito —el enlace viaja DENTRO del texto, no
+ * solo en el campo `link`, así que hay que tocar los dos— y así queda bien
+ * aunque el JSON venga de una versión vieja del Centro.
+ *
+ * LA COLA (`--cola`, 23-dic-2026). `scripts/redes-cola.json` guarda las
+ * publicaciones «listas» con su fecha. Con `--cola` solo salen las que ya
+ * tocan (`programada` <= hoy en Ciudad de México) y que no estén publicadas;
+ * cada una se marca en el archivo EN CUANTO sale, antes de seguir con la
+ * siguiente, para que una caída a la mitad no republique lo ya publicado.
+ * Topes: `--tope` por corrida y el de Meta (100 publicaciones de Instagram por
+ * 24 h), que se consulta de verdad y no se supone. Entre post y post hay pausa
+ * (`--pausa`, 45 s): publicar en ráfaga es la forma más rápida de que Meta
+ * empiece a responder con límites de frecuencia.
+ *
+ * REELS (23-dic-2026). Un video se publica con `video` (URL pública del propio
+ * sitio, .mp4). Instagram y Facebook NO lo hacen igual: Instagram es el mismo
+ * camino de siempre con `media_type=REELS`, y Facebook pide tres pasos contra
+ * otro host (`rupload.facebook.com`). El video tarda en procesarse, así que la
+ * espera es mucho más larga que la de una foto.
+ *
  * Escribe `scripts/redes-report.json` con lo que salió, lo que falló y por qué.
  * `generar-centro.js` lo lleva al Centro, que marca como publicadas las fichas
  * que este script sacó (el workflow no puede escribir en la base del artifact).
@@ -44,16 +77,31 @@ import { fileURLToPath } from 'node:url';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..');
-const API = 'https://graph.facebook.com/v21.0';
+const VERSION = 'v27.0';
+const API = 'https://graph.facebook.com/' + VERSION;
+const RUPLOAD = 'https://rupload.facebook.com/video-upload/' + VERSION;
 
 const args = process.argv.slice(2);
 const APLICAR = args.includes('--aplicar');
 const DIAGNOSTICO = args.includes('--diagnostico');
+const COLA = args.includes('--cola');
 const archivo = args.find((a) => !a.startsWith('--'));
 const soloRed = (args.find((a) => a.startsWith('--red=')) || '').slice(6).split(',').filter(Boolean);
+const opcion = (nombre, porDefecto) => {
+  const a = args.find((x) => x.startsWith('--' + nombre + '='));
+  if (!a) return porDefecto;
+  const n = Number(a.slice(nombre.length + 3));
+  return Number.isFinite(n) ? n : porDefecto;
+};
+/* en una corrida de cola conviene un tope bajo: 8 publicaciones al día ya es
+   mucho para una cuenta de este tamaño, y deja margen si algo sale mal */
+const TOPE = opcion('tope', COLA ? 8 : Infinity);
+const PAUSA = opcion('pausa', 45) * 1000;
+const REINTENTOS = opcion('reintentos', 3);
 
 if (!archivo && !DIAGNOSTICO) {
   console.error('Uso: node scripts/publicar-redes.mjs <archivo.json> [--aplicar] [--red=facebook,instagram]');
+  console.error('     node scripts/publicar-redes.mjs scripts/redes-cola.json --cola --aplicar [--tope=8] [--pausa=45]');
   console.error('     node scripts/publicar-redes.mjs --diagnostico   (comprueba los secrets, no publica nada)');
   process.exit(2);
 }
@@ -64,20 +112,66 @@ const IG_ID = process.env.META_IG_USER_ID || '';
 
 const LIM_IG = 2200;
 const LIM_FB = 5000; // Facebook admite mucho más; de ahí para arriba ya nadie lo lee
+const SITIO = 'comparalo.mx';
+
+/* ───────── fechas ─────────
+   La cola se mide en días de Ciudad de México, no del runner: Actions corre en
+   UTC, así que a las 18:00 de México ya es «mañana» allá y una publicación
+   programada para mañana saldría hoy. */
+const hoyMx = () => new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit'
+}).format(new Date());
 
 /* ───────── entrada ───────── */
 function leerEntrada() {
+  if (COLA && !fs.existsSync(archivo)) {
+    console.log('La cola ' + path.relative(RAIZ, archivo) + ' no existe todavía: no hay nada que publicar.');
+    process.exit(0);
+  }
   const txt = fs.readFileSync(archivo, 'utf8');
   let j;
   try { j = JSON.parse(txt); } catch (e) { console.error('El JSON no se pudo leer: ' + e.message); process.exit(2); }
   const lista = Array.isArray(j) ? j : (j.publicaciones || []);
-  if (!Array.isArray(lista) || !lista.length) { console.error('El JSON no trae publicaciones.'); process.exit(2); }
-  return lista;
+  if (!Array.isArray(lista)) { console.error('El JSON no trae publicaciones.'); process.exit(2); }
+  if (!lista.length) {
+    if (COLA) { console.log('La cola está vacía.'); process.exit(0); }
+    console.error('El JSON no trae publicaciones.'); process.exit(2);
+  }
+  return { lista, envoltorio: Array.isArray(j) ? null : j };
+}
+
+/* Guarda la cola con el estado al día. Se llama después de CADA publicación, no
+   al final: si la corrida se cae a la mitad, lo ya publicado queda marcado y la
+   siguiente no lo repite. Publicar dos veces no se puede deshacer. */
+function guardarCola(envoltorio, lista) {
+  if (!COLA || !APLICAR) return;
+  const salida = envoltorio && !Array.isArray(envoltorio)
+    ? Object.assign({}, envoltorio, { actualizado: new Date().toISOString(), publicaciones: lista })
+    : lista;
+  fs.writeFileSync(archivo, JSON.stringify(salida, null, 2) + '\n');
+}
+
+/* ───────── la UTM, por red ─────────
+   El Centro escribe siempre `utm_source=facebook`. Aquí se corrige para la red
+   que toca, tanto en el campo `link` como dentro del texto (que es donde acaba
+   el enlace en un post con foto). Solo se tocan las URL de comparalo.mx: un
+   enlace a otra parte no es nuestro y no se le reescriben parámetros. */
+function conRed(s, red) {
+  if (!s) return s;
+  return String(s).replace(
+    new RegExp('(https?:\\/\\/[^\\s)]*' + SITIO.replace('.', '\\.') + '[^\\s)]*)', 'gi'),
+    (url) => url.replace(/utm_source=[^&\s]*/i, 'utm_source=' + red)
+  );
 }
 
 /* ───────── validación: lo que no pasa de aquí no se manda ───────── */
 const esHttps = (u) => typeof u === 'string' && /^https:\/\//i.test(u);
 const esJpeg = (u) => /\.(jpe?g)(\?|$)/i.test(String(u || ''));
+const esMp4 = (u) => /\.mp4(\?|$)/i.test(String(u || ''));
+const esDelSitio = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') === SITIO; } catch { return false; } };
+const esDeAmazon = (u) => /(^|\.)(media-amazon|ssl-images-amazon|amazon)\.com/i.test((() => {
+  try { return new URL(u).hostname; } catch { return ''; }
+})());
 
 function validar(p) {
   const malos = [];
@@ -96,18 +190,51 @@ function validar(p) {
     if (!t) malos.push('Instagram sin texto');
     if (t.length > LIM_IG) malos.push('el pie de Instagram pasa de ' + LIM_IG + ' caracteres');
     if ((t.match(/#/g) || []).length > 30) malos.push('más de 30 hashtags en Instagram');
-    if (!p.imagen) malos.push('Instagram exige imagen');
-    else if (!esHttps(p.imagen)) malos.push('la imagen de Instagram tiene que ser una URL https pública');
-    else if (!esJpeg(p.imagen)) malos.push('Instagram solo acepta JPEG y esta imagen no lo es: ' + p.imagen);
+    if (!p.imagen && !p.video) malos.push('Instagram exige imagen o video');
     if (!IG_ID) malos.push('falta META_IG_USER_ID');
   }
-  if (p.imagen && !esHttps(p.imagen)) malos.push('la imagen no es https');
+
+  /* la imagen */
+  if (p.imagen) {
+    if (!esHttps(p.imagen)) malos.push('la imagen tiene que ser una URL https pública');
+    else if (!esJpeg(p.imagen)) malos.push('Instagram solo acepta JPEG y esta imagen no lo es: ' + p.imagen);
+    /* Amazon Associates no permite usar sus imágenes fuera del sitio con sus
+       enlaces; una foto suya en un post de Facebook es justo lo que prohíbe */
+    if (esDeAmazon(p.imagen)) malos.push('la imagen es de Amazon y no puede ir en redes');
+  }
+
+  /* el video de un reel: del propio sitio, porque es lo único que controlamos y
+     lo único que podemos quitar si hay que quitarlo */
+  if (p.video) {
+    if (!esHttps(p.video)) malos.push('el video tiene que ser una URL https pública');
+    else if (!esMp4(p.video)) malos.push('el video tiene que ser .mp4: ' + p.video);
+    else if (!esDelSitio(p.video)) malos.push('el video tiene que estar alojado en ' + SITIO + ', no en ' + p.video);
+  }
+
   if (p.link && !esHttps(p.link)) malos.push('el enlace no es https');
   /* un enlace de afiliado no se pone en redes: la UTM lo rompería y el clic se
      pierde. Las publicaciones llevan la PÁGINA del sitio, que ya lleva el enlace */
-  if (p.link && /meli\.la|mercadolibre\.com|amzn\.to|amazon\./i.test(p.link)) {
+  const TIENDA = /meli\.la|mercadolibre\.com|amzn\.to|amazon\./i;
+  if (p.link && TIENDA.test(p.link)) {
     malos.push('el enlace apunta a la tienda; en redes va la página de comparalo.mx (el enlace de afiliado vive ahí)');
   }
+  /* y también DENTRO del texto: en un post con foto el enlace vive ahí, así que
+     revisar solo el campo `link` dejaba pasar justo el caso que importa */
+  [['texto', p.texto], ['textoIg', p.textoIg]].forEach(([donde, t]) => {
+    (String(t || '').match(/https?:\/\/[^\s)]+/gi) || []).forEach((u) => {
+      if (TIENDA.test(u)) malos.push('el ' + donde + ' lleva un enlace a la tienda (' + u + '); en redes va la página de comparalo.mx');
+    });
+  });
+
+  /* Divulgación. Es publicidad de afiliado y se tiene que decir en el propio
+     post: lo exige Amazon Associates, lo pide la ley de consumo y es la regla
+     fija del proyecto. Se revisa el texto de CADA red, porque son dos textos
+     distintos y es fácil ponerlo en uno y olvidarlo en el otro. */
+  redes.forEach((r) => {
+    const t = String((r === 'instagram' ? (p.textoIg || p.texto) : p.texto) || '');
+    if (!/#publicidad/i.test(t)) malos.push('al texto de ' + r + ' le falta #Publicidad');
+  });
+
   return { redes, malos };
 }
 
@@ -133,31 +260,76 @@ async function metaGet(ruta, params) {
 }
 const espera = (ms) => new Promise((res) => setTimeout(res, ms));
 
+/* cuántas publicaciones de Instagram quedan en las 24 h. Meta lo contesta de
+   verdad, así que no hay que llevar la cuenta a mano ni suponer el tope. */
+async function cupoInstagram() {
+  if (!IG_ID) return 0;
+  try {
+    const l = await metaGet('/' + IG_ID + '/content_publishing_limit', { fields: 'quota_usage,config' });
+    const q = (l.data && l.data[0]) || {};
+    const tope = (q.config && q.config.quota_total) || 100;
+    return Math.max(0, tope - (q.quota_usage || 0));
+  } catch { return 100; } // si no se puede leer, no es motivo para no publicar nada
+}
+
 async function aFacebook(p) {
-  const texto = String(p.texto || '').trim();
+  const texto = conRed(String(p.texto || '').trim(), 'facebook');
+  const link = conRed(p.link || '', 'facebook');
+  if (p.video) return aFacebookReel(p, texto);
   if (p.imagen && esHttps(p.imagen)) {
     /* con foto el post va a /photos; el enlace tiene que ir dentro del texto,
        porque un post de foto no tiene campo `link` */
-    const cap = p.link && !texto.includes(p.link) ? texto + '\n\n' + p.link : texto;
+    const cap = link && !texto.includes(link) ? texto + '\n\n' + link : texto;
     const r = await meta('/' + PAGE_ID + '/photos', { url: p.imagen, caption: cap, published: 'true' });
     return { id: r.post_id || r.id, url: r.post_id ? 'https://facebook.com/' + r.post_id : null };
   }
-  const r = await meta('/' + PAGE_ID + '/feed', { message: texto, link: p.link || '' });
+  const r = await meta('/' + PAGE_ID + '/feed', { message: texto, link });
   return { id: r.id, url: r.id ? 'https://facebook.com/' + r.id : null };
 }
 
+/* Un reel de Facebook son TRES pasos y uno de ellos no va a graph.facebook.com
+   sino a rupload.facebook.com, que es donde Meta recibe el archivo. Como el
+   video ya está publicado en el sitio, no se sube byte a byte: se le pasa la
+   URL en la cabecera `file_url` y Meta lo descarga. */
+async function aFacebookReel(p, texto) {
+  const inicio = await meta('/' + PAGE_ID + '/video_reels', { upload_phase: 'start' });
+  const videoId = inicio.video_id;
+  if (!videoId) throw new Error('Facebook no devolvió el id del reel');
+
+  const sub = await fetch(RUPLOAD + '/' + videoId, {
+    method: 'POST',
+    headers: { Authorization: 'OAuth ' + TOKEN, file_url: p.video }
+  });
+  const js = await sub.json().catch(() => ({}));
+  if (!sub.ok || js.error || js.success === false) {
+    throw new Error('Facebook no pudo tomar el video: ' + (js.error ? js.error.message : 'HTTP ' + sub.status));
+  }
+
+  await meta('/' + PAGE_ID + '/video_reels', {
+    video_id: videoId, upload_phase: 'finish', video_state: 'PUBLISHED', description: texto
+  });
+  return { id: videoId, url: 'https://www.facebook.com/reel/' + videoId };
+}
+
 async function aInstagram(p) {
-  const cap = String(p.textoIg || p.texto || '').trim();
-  const cont = await meta('/' + IG_ID + '/media', { image_url: p.imagen, caption: cap });
+  const cap = conRed(String(p.textoIg || p.texto || '').trim(), 'instagram');
+  const campos = p.video
+    ? { media_type: 'REELS', video_url: p.video, caption: cap, share_to_feed: 'true' }
+    : { image_url: p.imagen, caption: cap };
+  const cont = await meta('/' + IG_ID + '/media', campos);
+
   /* el contenedor tarda en quedar listo; Meta devuelve el id al momento y
-     publicar antes de FINISHED falla con un error que no dice gran cosa */
+     publicar antes de FINISHED falla con un error que no dice gran cosa. Un
+     video tarda MUCHO más que una foto: Meta lo descarga, lo transcodifica y lo
+     revisa, así que aquí se espera hasta 5 minutos en vez de 30 segundos. */
+  const vueltas = p.video ? 100 : 12;
   let estado = '';
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < vueltas; i++) {
     const s = await metaGet('/' + cont.id, { fields: 'status_code,status' });
     estado = s.status_code || '';
     if (estado === 'FINISHED') break;
-    if (estado === 'ERROR') throw new Error('Instagram rechazó la imagen: ' + (s.status || 'sin detalle'));
-    await espera(2500);
+    if (estado === 'ERROR') throw new Error('Instagram rechazó el contenido: ' + (s.status || 'sin detalle'));
+    await espera(3000);
   }
   if (estado !== 'FINISHED') throw new Error('el contenedor de Instagram no quedó listo (status ' + (estado || 'desconocido') + ')');
   const r = await meta('/' + IG_ID + '/media_publish', { creation_id: cont.id });
@@ -181,7 +353,7 @@ if (DIAGNOSTICO) {
   linea(!!IG_ID, 'META_IG_USER_ID' + (IG_ID ? ': ' + IG_ID : ': FALTA (sin el solo se publica en Facebook)'));
   if (!TOKEN) { console.error('\nSin token no hay nada que comprobar.'); process.exit(2); }
 
-  console.log('\nEl token');
+  console.log('\nEl token (API ' + VERSION + ')');
   try {
     const d = await metaGet('/debug_token', { input_token: TOKEN });
     const t = d.data || {};
@@ -234,14 +406,31 @@ if (DIAGNOSTICO) {
 }
 
 /* ───────── corrida ───────── */
-const lista = leerEntrada();
+const { lista, envoltorio } = leerEntrada();
+const HOY = hoyMx();
+
+/* Con --cola solo salen las que ya tocan. Sin fecha = sale ya (el Centro
+   siempre pone una, pero una ficha escrita a mano puede no traerla). */
+function toca(p) {
+  if (!COLA) return true;
+  if (p.estado === 'publicada' || p.estado === 'error' || p.estado === 'cancelada') return false;
+  if ((p.intentos || 0) >= REINTENTOS) return false;
+  return !p.programada || String(p.programada).slice(0, 10) <= HOY;
+}
+
+const pendientes = lista.filter(toca);
 const rep = {
   generado: new Date().toISOString(),
   aplicado: APLICAR,
-  total: lista.length,
+  cola: COLA,
+  version: VERSION,
+  dia: HOY,
+  total: pendientes.length,
+  enCola: COLA ? lista.length : null,
   publicadas: [],   // {id, red, postId, url, cuando}
   fallidas: [],     // {id, red, motivo}
   rechazadas: [],   // {id, motivos}
+  omitidas: [],     // {id, motivo}  — por tope propio o de Meta
   ids: []           // ids de las fichas del Centro que salieron completas
 };
 
@@ -250,23 +439,62 @@ if (!TOKEN && APLICAR) {
   process.exit(2);
 }
 
-for (const p of lista) {
-  const { redes, malos } = validar(p);
+if (COLA) {
+  console.log('Cola: ' + lista.length + ' en total · ' + pendientes.length + ' tocan hoy (' + HOY + ', hora de México)');
+  if (!pendientes.length) {
+    console.log('Nada que publicar hoy.');
+    process.exit(0);
+  }
+}
+
+let cupoIg = APLICAR && IG_ID ? await cupoInstagram() : Infinity;
+if (COLA && APLICAR && Number.isFinite(cupoIg)) console.log('Instagram admite ' + cupoIg + ' publicaciones más en las próximas 24 h');
+
+let salieron = 0;
+let primera = true;
+
+for (const p of pendientes) {
   const etq = p.id || p.producto || '(sin id)';
+
+  if (salieron >= TOPE) {
+    rep.omitidas.push({ id: p.id || null, motivo: 'tope de la corrida (' + TOPE + ') alcanzado; sale en la siguiente' });
+    console.log('  … ' + etq + ': queda para la próxima corrida (tope ' + TOPE + ')');
+    continue;
+  }
+
+  const { redes, malos } = validar(p);
   if (malos.length) {
     rep.rechazadas.push({ id: p.id || null, motivos: malos });
+    if (COLA && APLICAR) { p.ultimoError = malos.join(' · '); p.revisadaEn = new Date().toISOString(); }
     console.log('  ✗ ' + etq + ': ' + malos.join(' · '));
     continue;
   }
+
+  /* el tope de Meta se respeta aunque el nuestro dé margen */
+  if (redes.includes('instagram') && APLICAR && cupoIg <= 0) {
+    rep.omitidas.push({ id: p.id || null, motivo: 'Instagram sin cupo en 24 h; sale en la siguiente corrida' });
+    console.log('  … ' + etq + ': Instagram sin cupo por hoy');
+    continue;
+  }
+
+  /* pausa entre publicaciones: en ráfaga Meta empieza a responder con límites */
+  if (APLICAR && !primera && PAUSA > 0) await espera(PAUSA);
+  primera = false;
+
   let todas = true;
+  const hechas = {};
   for (const red of redes) {
     if (!APLICAR) {
-      const t = red === 'instagram' ? String(p.textoIg || p.texto) : String(p.texto);
-      console.log('  · ' + etq + ' → ' + red + ' (' + t.length + ' caracteres' + (p.imagen ? ', con imagen' : '') + ')');
+      const t = conRed(String(red === 'instagram' ? (p.textoIg || p.texto) : p.texto), red);
+      console.log('  · ' + etq + ' → ' + red + ' (' + t.length + ' caracteres' +
+        (p.video ? ', reel' : p.imagen ? ', con imagen' : '') +
+        (p.programada ? ', programada ' + String(p.programada).slice(0, 10) : '') + ')');
       continue;
     }
     try {
       const r = red === 'facebook' ? await aFacebook(p) : await aInstagram(p);
+      if (red === 'instagram') cupoIg--;
+      hechas[red] = r.url || r.id || 'ok';
       rep.publicadas.push({ id: p.id || null, red, postId: r.id || null, url: r.url, cuando: new Date().toISOString() });
       console.log('  ✓ ' + etq + ' → ' + red + ' · ' + (r.url || r.id || 'ok'));
     } catch (e) {
@@ -275,7 +503,22 @@ for (const p of lista) {
       console.error('  ! ' + etq + ' → ' + red + ': ' + e.message);
     }
   }
-  if (APLICAR && todas && p.id) rep.ids.push(p.id);
+
+  if (APLICAR) {
+    salieron++;
+    if (COLA) {
+      p.resultado = Object.assign({}, p.resultado, hechas);
+      if (todas) { p.estado = 'publicada'; p.publicadaEn = new Date().toISOString(); delete p.ultimoError; }
+      else {
+        p.intentos = (p.intentos || 0) + 1;
+        p.ultimoError = (rep.fallidas.filter((f) => f.id === p.id).pop() || {}).motivo || 'error';
+        if (p.intentos >= REINTENTOS) p.estado = 'error';
+      }
+      /* se guarda AQUÍ, no al final: una caída a la mitad no debe republicar */
+      guardarCola(envoltorio, lista);
+    }
+    if (todas && p.id) rep.ids.push(p.id);
+  }
 }
 
 const destino = path.join(DIR, 'redes-report.json');
@@ -284,8 +527,9 @@ if (APLICAR || process.env.GUARDAR_REPORTE === '1') {
   console.log('\nEscrito ' + path.relative(RAIZ, destino));
 }
 
-console.log('\n' + (APLICAR ? 'Publicadas ' + rep.publicadas.length : 'Validadas ' + (lista.length - rep.rechazadas.length)) +
-  ' de ' + lista.length + ' · ' + rep.rechazadas.length + ' rechazadas · ' + rep.fallidas.length + ' con error');
+console.log('\n' + (APLICAR ? 'Publicadas ' + rep.publicadas.length : 'Validadas ' + (pendientes.length - rep.rechazadas.length)) +
+  ' de ' + pendientes.length + ' · ' + rep.rechazadas.length + ' rechazadas · ' + rep.fallidas.length + ' con error' +
+  (rep.omitidas.length ? ' · ' + rep.omitidas.length + ' para la próxima' : ''));
 if (!APLICAR) console.log('Nada se publicó: esto fue una revisión. Agrega --aplicar para que salga de verdad.');
 
 /* una falla de Meta no debe dejar el workflow en verde */
