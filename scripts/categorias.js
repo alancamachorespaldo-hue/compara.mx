@@ -186,6 +186,9 @@ export const CATEGORIAS = {
         capacidad: 'texto', potencia: 'wattsTexto', canastos: 'texto', tempMax: 'texto',
         ventana: 'texto', antiadherente: 'texto', peso: 'texto', funciones: 'lista',
       },
+      // «Cantidad de canastos: 0» y «Temperatura máxima: 0 °C» son la casilla que el vendedor
+      // dejó en cero, no una freidora sin canasta y sin calor.
+      rangos: { canastos: [1, 6], tempMax: [120, 320] },
       valores: {
         // «Con pantalla táctil: Sí» → 'tactil'. Un «No» no separa perillas de mecánico: vacío.
         panel: { si: 'tactil' },
@@ -1032,7 +1035,7 @@ export const CATEGORIAS = {
       // (capacidad, color, tamaño) salen de los `pickers` del catálogo → `_opcCapacidad` /
       // `_opcColor` / `_opcPantalla`, que escribe el alta/enriquecimiento, no este mapa.
       tipos: {
-        pantalla: 'texto', ram: 'texto', almacenamiento: 'texto', bateria: 'texto', procesador: 'texto', so: 'texto',
+        pantalla: 'texto', ram: 'texto', almacenamiento: 'gbTexto', bateria: 'texto', procesador: 'texto', so: 'texto',
         color: 'texto', resolucionPantalla: 'texto', desbloqueoFacial: 'texto', camaraTrasera: 'texto', camaraFrontal: 'texto', accesorios: 'texto',
       },
       valores: {

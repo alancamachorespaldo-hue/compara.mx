@@ -192,7 +192,7 @@ const aSlug = txt => String(txt ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
  *                'gb' (capacidad en GB con su unidad: «1 TB» → 1024) |
  *                'lista' (texto con comas → array, cada elemento filtrado por `valores`) |
  *                'presente' (existe → 'Sí') | 'horasTexto' ("10 h") | 'pixeles' ("1920×1080") |
- *                'rodada' ('26"', '700c') | 'contiene' (la lista responde sí/no, ver `cfg.contiene`). Los de unidad normalizan: la API mezcla «2.27 kg» con
+ *                'gbTexto' («1 TB», «256 GB») | 'rodada' ('26"', '700c') | 'contiene' (la lista responde sí/no, ver `cfg.contiene`). Los de unidad normalizan: la API mezcla «2.27 kg» con
  *                «450 g» y «1.4 kW» con «1400 W» en el mismo atributo.
  *                Hace falta porque la MISMA clave se guarda distinto según la categoría: en
  *                celulares `pantalla` es el número 6.3 y en laptops y smartwatches es el texto
@@ -235,6 +235,11 @@ export function mapearEspecs(attrs, cfg = {}) {
         // 512). Es `gbDeTexto` de `_familias-alta.js`, el mismo que lee la capacidad al dar
         // de alta la variante: un solo dueño para la conversión.
         : tipo === 'gb' ? gbDeTexto(v)
+        /* 'gbTexto': la misma capacidad, pero escrita como la guarda la página («1 TB»,
+           «256 GB»). Es la regla de `gbTxt` de tablets y celulares: a partir de 1024 se dice
+           en terabytes. Hace falta porque ML escribe el terabyte con separador de miles
+           («1.024 TB») y copiado tal cual se lee como un gigabyte con coma. */
+        : tipo === 'gbTexto' ? ((n => (n == null ? null : n >= 1024 ? `${n / 1024} TB` : `${n} GB`))(gbDeTexto(v)))
         : tipo === 'bool' ? aBool(v)
         : tipo === 'slug' ? aSlug(v)
         : tipo === 'gramosTexto' ? (aGramos(v) == null ? null : `${aGramos(v)} g`)
