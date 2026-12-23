@@ -284,8 +284,68 @@
       + '<div class="cg-price">' + (typeof pr === 'number' ? money(pr) : 'Consulta el precio') + '</div>' + mlBtn(it, 'precios_hoy') + '</div>';
   }
 
+  /* ── «Nuestra elección» (22-dic-2026) ──
+     Quien llega a una guía desde ChatGPT trae una pregunta concreta («¿cuál compro de menos
+     de $5,000?») y la respuesta estaba escrita, pero en una lista de seis líneas sin precio
+     ni botón. Esta caja va justo debajo del encabezado con UN producto, su precio de hoy y
+     el botón a Mercado Libre. No inventa nada: el producto es la PRIMERA recomendación de
+     la «Respuesta rápida» que la guía ya tiene escrita (.cg-quick), con su motivo tal cual
+     («Para rendimiento y 5G»). Una guía puede fijar otra con  eleccion: { id, motivo }.
+     Si la elegida ya no se vende, no tiene enlace o no tiene precio, pasa a la siguiente de
+     la lista; si ninguna sirve, no se pinta caja. */
+  var ELIGE_CANDS = null;
+  function eleccion() {
+    if (!ELIGE_CANDS) {
+      ELIGE_CANDS = [];
+      if (C.eleccion && C.eleccion.id != null) ELIGE_CANDS.push({ id: String(C.eleccion.id), motivo: C.eleccion.motivo || '' });
+      $$('.cg-quick li').forEach(function (li) {
+        var a = li.querySelector('[data-cg-prod]'); if (!a) return;
+        var m = '';
+        for (var n = li.firstChild; n && n !== a; n = n.nextSibling) m += n.textContent || '';
+        ELIGE_CANDS.push({ id: a.getAttribute('data-cg-prod'), motivo: m.replace(/[\s:]+$/, '').trim() });
+      });
+    }
+    for (var i = 0; i < ELIGE_CANDS.length; i++) {
+      var c = ELIGE_CANDS[i], it = REG[c.id];
+      if (!(it && it.own && !it.retirado && link(it) && typeof price(it) === 'number' && price(it) > 0)) continue;
+      /* Una elección que hoy se sale de lo que promete la guía no se anuncia: «Nuestra
+         elección» de una guía de «menos de $5,000» a $5,531 contradice el título. Vale el
+         rango de la guía y también el tope que diga el propio motivo («sin pasar de $5,000»). */
+      var pr = price(it), r = C.rango || {}, tope = /\$\s?([\d,]+)/.exec(c.motivo || '');
+      if ((r.max && pr > r.max) || (r.min && pr < r.min)) continue;
+      if (tope && /sin pasar|menos de|hasta|por debajo/i.test(c.motivo) && pr > Number(tope[1].replace(/,/g, ''))) continue;
+      return { it: it, motivo: c.motivo };
+    }
+    return null;
+  }
+  function pintaEleccion() {
+    var hero = $('.cg-hero'); if (!hero) return;
+    var box = $('[data-cg-elige]'), e = eleccion();
+    if (!e) { if (box) { box.parentNode.removeChild(box); hero.classList.remove('cg-hero--elige'); } return; }
+    var it = e.it, cifra = money(price(it)), ancla = anclaDe(it);
+    var html = '<div class="cg-elige-img"><img src="' + esc(it.img) + '" alt="' + esc(it.nombre) + '" referrerpolicy="no-referrer"></div>'
+      + '<div class="cg-elige-b"><span class="cg-elige-tag">' + svg(IC.check, 13, 3) + 'Nuestra elección</span>'
+      + (e.motivo ? '<p class="cg-elige-mot">' + esc(e.motivo) + '</p>' : '')
+      + '<p class="cg-elige-n">' + esc(it.nombre) + '</p>'
+      + '<p class="cg-elige-p"><strong>' + cifra + ' MXN</strong><span>precio de hoy en Mercado Libre</span></p></div>'
+      + '<div class="cg-elige-cta"><a class="cl-btn-ml cg-elige-btn" href="' + esc(link(it)) + '" target="_blank" rel="sponsored nofollow noopener" data-cg-ml="' + esc(it.id) + '" data-ga-section="eleccion" aria-label="Ver ' + esc(it.nombre) + ' en Mercado Libre por ' + cifra + '">'
+      + ML_IC + '<span>Ver ' + cifra + ' en Mercado Libre</span> <span aria-hidden="true">&#8599;</span></a>'
+      + (ancla ? '<a class="cg-elige-why" href="#sec-' + esc(ancla) + '" data-cg-prod="' + esc(it.id) + '" data-ga-section="eleccion">Por qué la elegimos ↓</a>' : '') + '</div>';
+    if (!box) {
+      box = document.createElement('section');
+      box.className = 'cg-elige';
+      box.setAttribute('data-cg-elige', '');
+      box.setAttribute('aria-label', 'Nuestra elección');
+      hero.parentNode.insertBefore(box, hero.nextSibling);
+      hero.classList.add('cg-hero--elige');
+    }
+    /* paint() corre en cada clic de comparar: no se reescribe si no cambió nada. */
+    if (box.getAttribute('data-k') !== html.length + ':' + it.id + ':' + cifra) { box.innerHTML = html; box.setAttribute('data-k', html.length + ':' + it.id + ':' + cifra); }
+  }
+
   /* ── Pintado ── */
   function paint() {
+    pintaEleccion();
     var n = sel.length, own = F.map(function (f) { return REG[f.modeloBase]; });
     /* Las rejillas y el carrusel son para comprar hoy, así que lo retirado no sale ahí;
        su análisis (data-cg-cardfor) sí lo sigue enseñando, con el aviso de que ya no se vende. */
