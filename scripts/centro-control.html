@@ -1962,14 +1962,18 @@ function banImg(p){return (IMGS&&IMGS['bandeja:'+p.id])||''}
    verdad: pegar enlaces es de 30 en 30 y siempre dentro de una categoría. Las cifras salen del
    índice de datos.json menos lo que quitaste aquí, así que esta vista no cuesta descarga. */
 function banResumen(){
-  var idx=banIndice(), claves=Object.keys(idx).filter(function(c){return (idx[c].nuevos||0)+(idx[c].revisar||0)>0});
+  /* UNA CATEGORÍA RECIÉN DECLARADA TAMBIÉN SE VE (22-dic-2026). Antes la fila existía solo si
+     tenía fichas pendientes, así que una categoría declarada en categorias.js y nunca buscada no
+     salía en ninguna parte: parecía que la actualización de la lista no había llegado al Centro,
+     cuando lo que faltaba era correrle la búsqueda. `sinBuscar` lo marca generar-centro.js. */
+  var idx=banIndice(), claves=Object.keys(idx).filter(function(c){return (idx[c].nuevos||0)+(idx[c].revisar||0)>0||idx[c].sinBuscar});
   var q=el('pq').value.trim().toLowerCase();
   if(q)claves=claves.filter(function(c){return (idx[c].titulo+' '+c).toLowerCase().indexOf(q)>=0});
   /* En orden ALFABÉTICO por nombre de categoría (pedido de Alan): el listado es para encontrar
      una categoría concreta, y buscarla alfabéticamente es más rápido que recordar cuántos
      pendientes tenía. `localeCompare` en español para que los acentos no manden al final. */
   claves.sort(function(a,b){return (idx[a].titulo||a).localeCompare(idx[b].titulo||b,'es',{sensitivity:'base'})});
-  var totPend=0,totQuit=0;
+  var totPend=0,totQuit=0,totNuevas=0;
   el('pHead').innerHTML='<tr><th>Categoría</th><th class="num">Pendientes</th><th class="num">Se venden hoy</th>'+
     '<th class="num">Falta enlace</th><th class="num">Requieren atención</th>'+
     '<th class="num" title="Fichas que quitaste en el Centro y siguen en el repo: esperan el workflow «Eliminar de la bandeja»">Quitados sin aplicar</th><th></th></tr>';
@@ -1980,23 +1984,28 @@ function banResumen(){
     /* Las otras columnas salen del índice del repo, que NO descuenta lo que quitaste aquí. Si
        ya no queda nada pendiente, enseñarlas sería contradecir la primera columna («0
        pendientes · 182 falta enlace»), así que la fila se apaga entera. */
-    var hay=pend>0;
+    var hay=pend>0, nueva=!!i.sinBuscar;
+    if(nueva)totNuevas++;
     return '<tr data-bcat="'+esc(c)+'" style="cursor:pointer'+(hay?'':';opacity:.55')+'">'+
       '<td><span class="nm">'+esc(i.titulo||c)+'</span>'+
         (cargada?' <span class="chip ok" title="Ya bajada en esta sesión">✓ abierta</span>':'')+
-        (hay?'':' <span class="chip mute" title="Lo que trajo la búsqueda lo quitaste tú en el Centro. Vuelve a buscar catálogo para traer más.">nada pendiente</span>')+'</td>'+
+        (nueva?' <span class="chip warn" title="Categoría declarada en categorias.js a la que todavía no se le ha corrido la búsqueda de catálogo. Lánzala con «Buscar catálogo en API de Mercado Libre».">nunca buscada</span>'
+              :(hay?'':' <span class="chip mute" title="Lo que trajo la búsqueda lo quitaste tú en el Centro. Vuelve a buscar catálogo para traer más.">nada pendiente</span>'))+'</td>'+
       '<td class="num"><b>'+fmt(pend)+'</b></td>'+
       '<td class="num">'+(hay&&i.seVenden?'<span class="chip ok">'+fmt(i.seVenden)+'</span>':'—')+'</td>'+
       '<td class="num">'+(hay&&i.sinEnlace?fmt(i.sinEnlace):'—')+'</td>'+
       '<td class="num">'+(hay&&i.atencion?'<span class="chip warn">'+fmt(i.atencion)+'</span>':'—')+'</td>'+
       '<td class="num sm">'+(quit?fmt(quit):'—')+'</td>'+
-      '<td>'+(hay?'<button class="btn sm pri" type="button" data-bcat="'+esc(c)+'">Trabajar ↓</button>':'<button class="btn sm" type="button" data-bcat="'+esc(c)+'">Ver</button>')+'</td></tr>';
+      '<td>'+(hay?'<button class="btn sm pri" type="button" data-bcat="'+esc(c)+'">Trabajar ↓</button>'
+        :(nueva?'<a class="btn sm pri" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/descubrir-catalogo.yml" target="_blank" rel="noopener" title="Corre la búsqueda de catálogo con la categoría '+esc(c)+'">Buscar ↗</a>'
+               :'<button class="btn sm" type="button" data-bcat="'+esc(c)+'">Ver</button>'))+'</td></tr>';
   }).join(''):'<tr><td colspan="7"><div class="empty">La bandeja está vacía. Usa «Buscar catálogo en API de Mercado Libre» para llenarla.</div></td></tr>';
   el('pMore').hidden=true;
   el('pcount').innerHTML=
     '<div class="pbar"><span class="lb">Bandeja</span>'+
-      '<span class="sm"><b>'+fmt(totPend)+'</b> fichas sin publicar en '+claves.length+' categorías'+
-      (totQuit?' · '+fmt(totQuit)+' quitadas aquí':'')+'</span>'+
+      '<span class="sm"><b>'+fmt(totPend)+'</b> fichas sin publicar en '+(claves.length-totNuevas)+' categorías'+
+      (totQuit?' · '+fmt(totQuit)+' quitadas aquí':'')+
+      (totNuevas?' · <b>'+fmt(totNuevas)+'</b> categoría'+(totNuevas>1?'s':'')+' sin buscar todavía':'')+'</span>'+
       (D.bandeja&&D.bandeja.generado?'<span class="sm">· última búsqueda: '+esc(fecha(D.bandeja.generado))+'</span>':'')+
     '</div>'+
     /* EL ATRASO DE BORRADOS, A LA VISTA (21-dic-2026). Marcar «Eliminar» lo esconde aquí al
@@ -2076,7 +2085,13 @@ function pintarBandeja(){
           ' · '+esc(fecha(v.afiliadoFecha))+'</div>':'')+'</td>'+
       '<td><a class="btn sm" href="'+esc(p.urlML)+'" target="_blank" rel="noopener" title="Abrir la ficha en Mercado Libre">↗</a></td></tr>';
   }).join(''):'<tr><td colspan="6"><div class="empty">'+
-    'Nada pendiente con esos filtros.</div></td></tr>';
+    /* Una categoría recién declarada y nunca buscada no tiene «nada pendiente»: no tiene NADA, y
+       decir lo primero manda a revisar filtros que no son el problema (22-dic-2026). */
+    ((banIndice()[catSel]||{}).sinBuscar
+      ? 'A esta categoría todavía no se le ha corrido la búsqueda de catálogo. '+
+        'Lánzala en <a href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/descubrir-catalogo.yml" target="_blank" rel="noopener">Buscar catálogo en API de Mercado Libre ↗</a> '+
+        'con la categoría <code>'+esc(catSel)+'</code>.'
+      : 'Nada pendiente con esos filtros.')+'</div></td></tr>';
   el('pMore').hidden=lista.length<=pTope;
   el('pMore').textContent='Mostrar más ('+fmt(lista.length-vis.length)+' restantes)';
   bUltima=lista;

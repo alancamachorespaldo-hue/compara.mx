@@ -376,6 +376,29 @@ for (const [clave, info] of Object.entries(bandejaRaw.categorias || {})) {
     })),
   };
 }
+/* UNA CATEGORÍA RECIÉN DECLARADA SE VE AUNQUE NADIE LA HAYA BUSCADO (22-dic-2026).
+   El índice de la bandeja salía solo de `bandeja-nuevos.json`, así que una categoría declarada en
+   `categorias.js` con su bloque `descubrir` no aparecía en NINGUNA pantalla del Centro hasta que
+   alguien corría la búsqueda: ni en el resumen de la bandeja ni en su barra. Al declarar las
+   cuatro de mascotas (suplementos, transportadoras, juguetes y ropa) parecía que la actualización
+   no había llegado, cuando lo que faltaba era correr `descubrir-catalogo.yml` para ellas — y no
+   había forma de saberlo desde aquí. Entran al índice con todo a cero y `sinBuscar:true`, que es
+   lo que el Centro usa para enseñarlas como «nunca buscada» con el botón de buscar catálogo.
+   NO se les escribe archivo en `scripts/centro-bandeja/`: no tienen ni una ficha, y el Centro ya
+   no pide el archivo de una categoría cuyo índice dice 0 pendientes. */
+for (const clave of Object.keys(CATEGORIAS)) {
+  if (!CATEGORIAS[clave]?.descubrir) continue;
+  if (bandejaRaw.categorias?.[clave]) continue;
+  bandejaCats.push({
+    clave,
+    titulo: porDatos[clave]?.titulo || CATEGORIAS[clave].titulo || clave,
+    actualizado: null,
+    nuevos: 0, revisar: 0, sinEnlace: 0, seVenden: 0, sinValidar: 0, atencion: 0,
+    publicados: 0, eliminados: 0,
+    ultimaBusqueda: null,
+    sinBuscar: true,
+  });
+}
 /* UN ARCHIVO POR CATEGORÍA (9-dic-2026, Alan), no uno con todas dentro.
    Antes esto era `scripts/centro-bandeja.json`, publicado al lado del Centro como
    `bandeja.json`: 3,550 fichas y 6.5 MB que el panel se bajaba ENTERAS la primera vez que
@@ -681,7 +704,9 @@ console.log(`centro-datos.json escrito (${kb} KB)`);
 console.log(`  ${totales.categorias} categorías · ${totales.productos} productos · ${totales.activos} activos`);
 console.log(`  sin mlId: ${totales.sinMlId} (con link: ${totales.sinMlIdConLink}) · pausados: ${totales.pausados} (auto ${totales.pausadosAuto})`);
 console.log(`  problemas de disponibilidad: ${totales.problemas} · nunca revisados: ${totales.nuncaRevisado}`);
+const sinBuscar = bandejaCats.filter((c) => c.sinBuscar).length;
 console.log(`  bandeja: ${salida.bandeja.pendientes} sin publicar en ${bandejaCats.length} categoría(s) → scripts/centro-bandeja/<clave>.json (${bandejaKB.toFixed(0)} KB en total)`);
+if (sinBuscar) console.log(`  ${sinBuscar} categoría(s) declarada(s) a las que nunca se les corrió la búsqueda: salen en el Centro como «nunca buscada»`);
 console.log('  al republicar el Centro van como bandeja-<clave>.json, uno por categoría');
 console.log(`  índice de pendientes → scripts/centro-bandeja-ids.json (${bandejaIdsKB.toFixed(0)} KB), va como bandeja-ids.json`);
 if (honorSalida) console.log(`  HONOR: ${honorSalida.productos} productos (${honorSalida.cruce.seguro} seguros, ${honorSalida.cruce.candidato} candidatos, ${honorSalida.cruce.sin_match} nuevos) + ${honorSalida.accesorios} accesorios + ${honorSalida.garantias} garantías → scripts/centro-honor.json`);
