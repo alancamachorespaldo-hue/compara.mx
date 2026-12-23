@@ -301,8 +301,10 @@
   }
 
   function btnML(it) {
+    // La cifra dentro del botón, como en los listados (cmx-list.js, 22-dic-2026).
+    var c = it.p > 0 ? money(it.p).replace(' MXN', '') + ' ' : '';
     return '<a class="cl-btn-ml" href="' + esc(it.l) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(it.n)
-      + '" data-v="' + (it.p || 0) + '">' + ML_IC + '<span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>';
+      + '" data-v="' + (it.p || 0) + '">' + ML_IC + '<span class="lg">Ver ' + c + 'en Mercado Libre</span><span class="sm">Ver ' + c + 'en ML</span> <span aria-hidden="true">&#8599;</span></a>';
   }
 
   function cerrarCmp(desdePop) {

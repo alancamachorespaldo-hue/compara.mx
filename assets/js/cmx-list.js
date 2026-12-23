@@ -289,7 +289,7 @@
         + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
         + '<h3 class="cl-card-name">' + name + '</h3>' + bdgHtml + social(p) + chips
         + '<ul class="cl-specs">' + specs + '</ul>'
-        + stores(p, v, vv, d) + histBtn(p, vv) + ppagBtn(p, vv) + extraHtml + '</article>';
+        + stores(p, v, vv, d) + secLinks(p, vv) + extraHtml + '</article>';
     }
     /* Las tiendas de la tarjeta. Con solo Mercado Libre, su caja va a todo lo ancho (como siempre).
        Cuando hay oferta de HONOR, las dos cajas van LADO A LADO en dos columnas. */
@@ -437,10 +437,19 @@
       if (!slug || !PPAG_SEC) return '';
       return '<a class="cl-ppag-b" href="/precios/' + esc(PPAG_SEC) + '/' + esc(slug) + '/"'
         + ' data-ppag="' + esc(String(p.id)) + '">'
-        + svg(IC.chart, 15, 1.8) + '<span>Ver precio e historial</span>' + svg(IC.arrow, 14, 2.4) + '</a>';
+        + svg(IC.chart, 15, 1.8) + '<span>Ficha completa</span>' + svg(IC.arrow, 14, 2.4) + '</a>';
     }
     /* Histórico de precio: una sola línea al pie de la tarjeta. NO expande la tarjeta: abre una
        ventana superpuesta (cmx-historico.js), donde sí caben las fechas, los precios y el registro. */
+    /* Las herramientas de la tarjeta, en UNA fila de enlaces chicos debajo de las
+       tiendas. Antes eran dos botones de ancho completo con borde (uno verde) y se leían
+       tan importantes como «Ver en Mercado Libre». Conservan su clase y su data-*, que
+       es de lo que cuelgan los clics y los eventos. */
+    function secLinks(p, vv) {
+      var h = histBtn(p, vv), g = ppagBtn(p, vv);
+      if (!h && !g) return '';
+      return '<div class="cl-sec">' + h + (h && g ? '<span class="cl-sec-dot" aria-hidden="true">·</span>' : '') + g + '</div>';
+    }
     function histBtn(p, vv) {
       if (!cfg.historico || !window.cmxHist) return '';
       var hid = cfg.histId ? cfg.histId(p, vv) : p.id;
@@ -463,8 +472,17 @@
         link: p ? cfg.link(p, vv) : '', nombreFull: p ? full(p) : '',
       });
     }
+    /* UN SOLO BOTÓN PROTAGONISTA (22-dic-2026). Los clics a tienda por página vista
+       bajaron de 14% a 10% mientras crecía todo lo demás que se puede pulsar en la
+       tarjeta (histórico, aviso, página de precio, comparar). El botón de Mercado Libre
+       lleva ahora la cifra dentro —«Ver $7,999 en Mercado Libre»—, así que dice qué se
+       va a encontrar al otro lado, y las herramientas bajan a una fila de enlaces chicos
+       (secLinks). Sin precio conocido, el texto de siempre. */
     function buy(p, v, vv) {
-      return '<a class="cl-btn-ml" href="' + esc(cfg.link(p, vv)) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>';
+      var cifra = typeof v === 'number' && v > 0 ? money(v).replace(' MXN', '') : '';
+      var lg = cifra ? 'Ver ' + cifra + ' en Mercado Libre' : 'Ver en Mercado Libre';
+      var sm = cifra ? 'Ver ' + cifra + ' en ML' : 'Ver en ML';
+      return '<a class="cl-btn-ml" href="' + esc(cfg.link(p, vv)) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span class="lg">' + lg + '</span><span class="sm">' + sm + '</span> <span aria-hidden="true">&#8599;</span></a>';
     }
 
     /* ¿Este producto se vende también en HONOR? La oferta vive en el producto (páginas planas) o

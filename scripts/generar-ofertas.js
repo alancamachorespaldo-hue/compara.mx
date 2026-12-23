@@ -309,8 +309,8 @@ function tarjeta(sec, o) {
     + `<div class="cl-price"><div class="cl-price-store"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span>Mercado<br>Libre</span></div>`
     + `<div class="cl-price-row"><strong>${esc(money(o.precio))} MXN</strong><s>${esc(money(o.antes))} MXN</s></div>`
     + `<p class="of-note">${nota}</p>${minimo}`
-    + `<a class="cl-btn-ml" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener" data-n="${name}" data-v="${o.precio}"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a></div>`
-    + `${histBtn}</article>`;
+    + `<a class="cl-btn-ml" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener" data-n="${name}" data-v="${o.precio}"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver ${esc(money(o.precio))} en Mercado Libre</span><span class="sm">Ver ${esc(money(o.precio))} en ML</span> <span aria-hidden="true">&#8599;</span></a></div>`
+    + `${histBtn ? `<div class="cl-sec">${histBtn}</div>` : ''}</article>`;
 }
 
 function seccion(sec) {
@@ -356,8 +356,8 @@ function tarjetaSuelta(o, cfg) {
     + `<div class="cl-price"><div class="cl-price-store"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span>Mercado<br>Libre</span></div>`
     + `<div class="cl-price-row"><strong>${esc(money(o.precio))} MXN</strong><s>${esc(money(o.antes))} MXN</s></div>`
     + `<p class="of-note">${cfg.nota}</p>`
-    + `<a class="cl-btn-ml" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener" data-n="${name}" data-v="${o.precio}"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a></div>`
-    + `${histBtn}</article>`;
+    + `<a class="cl-btn-ml" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener" data-n="${name}" data-v="${o.precio}"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver ${esc(money(o.precio))} en Mercado Libre</span><span class="sm">Ver ${esc(money(o.precio))} en ML</span> <span aria-hidden="true">&#8599;</span></a></div>`
+    + `${histBtn ? `<div class="cl-sec">${histBtn}</div>` : ''}</article>`;
 }
 
 function tarjetaMin(o) {
