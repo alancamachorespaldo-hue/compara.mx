@@ -66,3 +66,20 @@ scripts/indexnow-report.json
 # para adjuntarlas a ChatGPT; no las necesita el sitio y, como el repo es el sitio,
 # commitearlas las publicaria en comparalo.mx. Se rehacen corriendo el script.
 scripts/fotos-nutrimental/
+
+# Exportación de la captura de Amazon (scripts/exportar-amazon.mjs). Es un volcado de la
+# base de Supabase que el Centro lee como `amazon.json`, publicado A SU LADO igual que
+# datos.json: por eso nunca hace falta en el repo, y commitearlo publicaría la captura
+# entera en comparalo.mx, que es el sitio. Se rehace corriendo el script desde la copia
+# que tiene .env.local.
+scripts/amazon-datos.json
+
+# Reporte de la corrida de precios de HONOR (scripts/precios-honor.mjs). No lo lee nadie
+# —ni el script en la corrida siguiente, ni generar-centro.js— y precios-por-link.yml no
+# lo agrega a su commit, así que en CI se escribe y se tira. Queda como rastro local de la
+# última corrida, igual que indexnow-report.json.
+scripts/precios-honor-report.json
+
+# Carpeta de trabajo de la CLI de Supabase (cli-latest, linked-project.json). Es estado
+# de la herramienta en esta máquina, no del proyecto.
+supabase/.temp/
