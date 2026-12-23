@@ -1696,6 +1696,28 @@ const productos = [
     imagen: "https://http2.mlstatic.com/D_NQ_NP_881619-MLA107257646597_022026-F.jpg",
     especs: { dispositivosCompatibles: "Nintendo Switch 2", inalambrico: "Sí", vibracion: "Sí", sensorMovimiento: "Sí", barraLuz: "No", alimentacion: "Batería" },
   },
+  {
+    id: 121,
+    nombre: "Control joystick inalámbrico Sony PlayStation Dualshock 4 Wireless controller rose gold",
+    marca: "PlayStation",
+    linkML: "https://meli.la/1Ss8o6m",
+    linkAmz: null,
+    precioML: 440,
+    precioAmz: null,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_658842-MLA99503297868_112025-F.jpg",
+    especs: { dispositivosCompatibles: "PlayStation 4", inalambrico: "Sí", vibracion: "Sí", sensorMovimiento: "Sí", barraLuz: "Sí", alimentacion: "Batería" },
+  },
+  {
+    id: 122,
+    nombre: "Joystick Sony Dualsense Ps5 Color Verde Oliva",
+    marca: "PlayStation",
+    linkML: "https://meli.la/1GNJNkC",
+    linkAmz: null,
+    precioML: 1503,
+    precioAmz: null,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_657675-MLA100857969622_122025-F.jpg",
+    especs: { dispositivosCompatibles: "Android, Apple TV, Juego Remoto de PlayStation, PS5, Pc windows, PlayStation 5, iPad, iPhone, macOS", inalambrico: "Sí", vibracion: "Sí", sensorMovimiento: "Sí", barraLuz: "Sí" },
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 
