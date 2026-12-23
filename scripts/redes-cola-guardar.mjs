@@ -77,7 +77,7 @@ if (fs.existsSync(COLA)) {
 
 const porId = new Map(cola.publicaciones.map((p) => [p.id, p]));
 /* lo que decide la publicación; el estado y el historial son de la cola */
-const CAMPOS = ['redes', 'texto', 'textoIg', 'link', 'imagen', 'video', 'cat', 'programada'];
+const CAMPOS = ['redes', 'texto', 'textoIg', 'link', 'imagen', 'video', 'cat', 'programada', 'hora'];
 
 const nuevas = [], actualizadas = [], intactas = [], sinId = [];
 
@@ -112,7 +112,7 @@ if (sinId.length) linea(sinId.length, 'SIN id: no entran, porque sin id no se pu
 
 const pend = cola.publicaciones.filter((p) => p.estado !== 'publicada' && p.estado !== 'cancelada' && p.estado !== 'error');
 console.log('\nLa cola queda con ' + cola.publicaciones.length + ' publicaciones · ' + pend.length + ' por salir');
-pend.slice(0, 15).forEach((p) => console.log('  · ' + (p.programada || 'sin fecha') + '  ' + p.id + '  [' + (p.redes || []).join(', ') + ']'));
+pend.slice(0, 15).forEach((p) => console.log('  · ' + (p.programada || 'sin fecha') + (p.hora ? ' ' + p.hora : '      ') + '  ' + p.id + '  [' + (p.redes || []).join(', ') + ']'));
 if (pend.length > 15) console.log('  … y ' + (pend.length - 15) + ' más');
 
 if (!APLICAR) {

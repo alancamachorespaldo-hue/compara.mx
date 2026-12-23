@@ -6,11 +6,9 @@ name: 📅 Publicar la cola de redes
 # La cola la llena el workflow «📥 Guardar la cola de redes» con lo que exporta
 # el Centro. Aquí no se arma nada: solo se publica lo que ya estaba decidido.
 #
-# POR QUÉ A LAS 9:00 Y NO A LAS 6:00. Todos los workflows que escriben en main
-# comparten `concurrency: datos-comparalo`, y el de precios corre a las 6:00 y
-# tarda ~19 minutos (el 23-dic-2026 una corrida de redes se canceló sola por
-# chocar con él). A las 9:00 el candado está libre y además es buena hora para
-# publicar.
+# CADA PUBLICACIÓN LLEVA SU HORA. La pasada corre cada media hora de 8:00 a
+# 21:30 (hora de México) y saca lo que ya le toca: su día llegó y su `hora` ya
+# pasó. Una sin hora sale en la primera pasada de su día.
 #
 # CANDADOS, porque publicar no se deshace:
 #  · `tope` por corrida (8 por defecto): un error en la cola no se convierte en
@@ -28,26 +26,21 @@ name: 📅 Publicar la cola de redes
 
 on:
   schedule:
-    # UNA PUBLICACIÓN CADA MEDIA HORA, de 9:00 a 11:30 hora Ciudad de México
-    # (México no cambia de horario), más una pasada tardía a las 17:00 para lo que
-    # se haya desbloqueado después. Son seis crons con `tope` de 1 y no UNA corrida
-    # larga con pausas de media hora a propósito: todos los workflows de datos
-    # comparten el candado `datos-comparalo`, y una corrida de 2½ horas dejaría el
-    # repositorio bloqueado toda la mañana (el 23-dic-2026 una corrida de redes ya
-    # se canceló sola por chocar con la de precios). Además, si una pasada falla,
-    # se pierde un post y no los seis.
-    - cron: '0 15 * * *'
-    - cron: '30 15 * * *'
-    - cron: '0 16 * * *'
-    - cron: '30 16 * * *'
-    - cron: '0 17 * * *'
-    - cron: '30 17 * * *'
-    - cron: '0 23 * * *'
-    # 19:00 CDMX (01:00 UTC del día siguiente): el RESUMEN del día, que lleva la
-    # marca `hora: 19:00` y hasta entonces ninguna pasada lo toca.
-    - cron: '0 1 * * *'
-    # 20:00 CDMX (02:00 UTC): el segundo resumen, del 6º al 10º puesto.
-    - cron: '0 2 * * *'
+    # UNA PASADA CADA MEDIA HORA, de 8:00 a 21:30 hora de Ciudad de México
+    # (México no cambia de horario). La pasada no publica «lo siguiente»: publica
+    # lo que YA le toca por su `hora`, así que la hora la decide cada publicación
+    # —la que Alan eligió en el Centro, o la que la corrida le puso a cada oferta
+    # del día— y no el cron. Antes eran ocho crons y el orden de la cola, y con eso
+    # una publicación suya no podía salir a las 15:00: no había pasada a esa hora.
+    #
+    # Son pasadas cortas y no UNA corrida larga con pausas a propósito: todos los
+    # workflows de datos comparten el candado `datos-comparalo`, y una corrida de
+    # catorce horas dejaría el repositorio bloqueado todo el día (el 23-dic-2026
+    # una corrida de redes se canceló sola por chocar con la de precios). La
+    # ventana empieza a las 8:00 porque la de precios corre a las 6:00 y tarda
+    # ~19 minutos.
+    - cron: '0,30 14-23 * * *'
+    - cron: '0,30 0-3 * * *'
   workflow_dispatch:
     inputs:
       aplicar:
@@ -56,7 +49,7 @@ on:
         default: false
       tope:
         description: 'Máximo de publicaciones en esta corrida'
-        default: '1'
+        default: '2'
       pausa:
         description: 'Segundos de espera entre una publicación y la siguiente'
         default: '45'
@@ -106,7 +99,7 @@ jobs:
           GUARDAR_REPORTE: '1'
         run: |
           node scripts/publicar-redes.mjs scripts/redes-cola.json --cola \
-            --tope=${{ inputs.tope || (github.event.schedule == '0 1 * * *' && '2') || (github.event.schedule == '0 2 * * *' && '2') || '1' }} \
+            --tope=${{ inputs.tope || '2' }} \
             --pausa=${{ inputs.pausa || '45' }} \
             ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }} \
             ${{ inputs.red != '' && format('--red={0}', inputs.red) || '' }}

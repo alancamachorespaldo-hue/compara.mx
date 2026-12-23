@@ -433,9 +433,10 @@ function toca(p) {
   if (p.estado === 'espera_imagen' || p.estado === 'borrador') return false;
   if ((p.intentos || 0) >= REINTENTOS) return false;
   if (p.programada && String(p.programada).slice(0, 10) > HOY) return false;
-  /* `hora` es para el resumen del día, que sale a las 19:00: a las 9 de la mañana
-     todavía no se sabe todo lo que bajó, así que contarlo entonces sería contarlo a
-     medias. Se mide en hora de México, como el día, porque el runner va en UTC. */
+  /* La hora a la que sale: la pone el Centro (la que eligió Alan) o la corrida de
+     ofertas (9:00 en adelante, y 19:00 y 20:00 los resúmenes). Una pasada corre
+     cada media hora y solo saca lo que ya le toca; sin `hora`, la primera de su
+     día. Se mide en hora de México, como el día, porque el runner va en UTC. */
   if (p.hora && horaMx() < String(p.hora)) return false;
   return true;
 }

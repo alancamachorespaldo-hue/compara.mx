@@ -312,8 +312,17 @@ for (const c of cands) {
     cuantos: cuantosEn(c.cat),
   });
 
+  /* Cada una lleva SU hora: de 9:00 en adelante, media hora entre una y otra. La
+     cadencia vivía en los crons (una pasada por post, `tope` de 1), y así no se
+     podía meter una publicación tuya a las 15:00 ni saber de antemano a qué hora
+     saldría cada oferta. Ahora la pasada corre cada media hora y publica lo que
+     ya le toca, que es lo que deja elegir la hora en el Centro. */
+  const min = 9 * 60 + 30 * (yaHoy + nuevas.length);
+  const hora = String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+
   nuevas.push({
     id: 'of-' + HOY + '-' + c.cat + '-' + c.id,
+    hora,
     estado: mia ? 'lista' : 'espera_imagen',
     auto: true,
     agregada: new Date().toISOString(),

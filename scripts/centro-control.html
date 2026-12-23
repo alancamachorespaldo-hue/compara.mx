@@ -6517,7 +6517,10 @@ function pRapidoAplicar(){
    reporte el Centro marca solas las fichas que salieron. */
 var RPUB=[], RCFG={}, rFil='pendientes', rBorra='', rEd=null, rBusca='', rGen=false, rCopiaAviso='';
 var R_SITIO='https://comparalo.mx';
-var R_REDES=[['facebook','Facebook'],['instagram','Instagram']];
+var R_REDES=[['facebook','Facebook'],['instagram','Instagram']];
+/* Las horas a las que puede salir algo: la cola pasa cada media hora de 8:00 a
+   21:00 (hora de México), así que ofrecer 14:17 sería prometer lo que no hay. */
+var R_HORAS=(function(){var a=[];for(var h=8;h<=21;h++){a.push((h<10?'0':'')+h+':00');if(h<21)a.push((h<10?'0':'')+h+':30')}return a})();
 var R_ESTADOS={borrador:['mute','Borrador'],lista:['ac','Lista para publicar'],publicada:['ok','Publicada'],error:['bad','Falló']};
 var R_PLANTILLAS=[
   ['oferta','Bajó de precio','la tarjeta que mejor funciona: precio de hoy, precio de antes y a qué se compara'],
@@ -6648,7 +6651,7 @@ function rTexto(d,paraIg){
 
 function rDraftNuevo(){
   return {id:'pb-'+Date.now().toString(36),redes:['facebook','instagram'],plantilla:'oferta',
-    prod:'',cat:'',texto:'',textoIg:'',imagen:'',video:'',link:'',programada:hoyISO(),estado:'borrador',creado:new Date().toISOString()};
+    prod:'',cat:'',texto:'',textoIg:'',imagen:'',video:'',link:'',programada:hoyISO(),hora:'',estado:'borrador',creado:new Date().toISOString()};
 }
 function rD(){ if(!rEd)rEd=rDraftNuevo(); return rEd }
 /* rellena lo que el usuario no ha tocado a mano */
@@ -6823,7 +6826,11 @@ function rEditorHTML(){
           return '<option value="'+x[0]+'"'+(d.plantilla===x[0]?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')+'</select></label>'+
         '<label class="f">Categoría del sitio<select class="inp" data-rk="cat"><option value="">Sin categoría</option>'+
           (D&&D.categorias||[]).map(function(c){return '<option value="'+esc(c.clave)+'"'+(d.cat===c.clave?' selected':'')+'>'+esc(c.titulo)+'</option>'}).join('')+'</select></label>'+
-        '<label class="f">Cuándo<input class="inp" type="date" data-rk="programada" value="'+esc(d.programada||'')+'"></label>'+
+        '<label class="f">Qué día<input class="inp" type="date" data-rk="programada" value="'+esc(d.programada||'')+'"></label>'+
+        '<label class="f">A qué hora<select class="inp" data-rk="hora">'+
+          '<option value="">En la primera pasada</option>'+
+          R_HORAS.map(function(h){return '<option value="'+h+'"'+(d.hora===h?' selected':'')+'>'+h+'</option>'}).join('')+
+          '</select></label>'+
         '<div class="f"><span class="sm">Dónde</span><div class="row" style="gap:10px;padding-top:4px">'+R_REDES.map(function(r){
           return '<label class="sm" style="display:flex;align-items:center;gap:5px"><input type="checkbox" data-rred="'+r[0]+'"'+(d.redes.indexOf(r[0])>=0?' checked':'')+'> '+r[1]+'</label>'}).join('')+'</div></div>'+
       '</div>'+
@@ -6872,7 +6879,7 @@ function rFilaHTML(d){
     '<div class="row" style="gap:6px">'+
       d.redes.map(function(r){return '<span class="chip '+(r==='facebook'?'ac':'warn')+'">'+(r==='facebook'?'Facebook':'Instagram')+'</span>'}).join('')+
       '<span class="chip '+e[0]+'">'+e[1]+'</span>'+
-      '<span class="chip mute">'+esc(fechaCorta(d.estado==='publicada'?(String(d.publicadaEn||'').slice(0,10)||d.programada):d.programada))+'</span>'+
+      '<span class="chip mute">'+esc(fechaCorta(d.estado==='publicada'?(String(d.publicadaEn||'').slice(0,10)||d.programada):d.programada))+(d.hora&&d.estado!=='publicada'?' · '+esc(d.hora):'')+'</span>'+
       (d.cat&&rCat(d.cat)?'<span class="chip mute">'+esc(rCat(d.cat).titulo)+'</span>':'')+
       (d.publicadaUrl?'<a class="chip ok" href="'+esc(d.publicadaUrl)+'" target="_blank" rel="noopener">Ver el post ↗</a>':'')+
     '</div>'+
@@ -6907,7 +6914,7 @@ function rListaHTML(){
 function rJSON(){
   return JSON.stringify({generado:new Date().toISOString(),publicaciones:rListas().map(function(d){
     return {id:d.id,redes:d.redes,texto:d.texto,textoIg:d.textoIg,link:d.link,imagen:d.imagen,
-      video:d.video||null,cat:d.cat||null,programada:d.programada||null};
+      video:d.video||null,cat:d.cat||null,programada:d.programada||null,hora:d.hora||null};
   })},null,2);
 }
 /* ── La cola del repo (scripts/redes-cola.json) ──────────────────────────────
@@ -6926,7 +6933,7 @@ function rColaHTML(){
     return '<tr><td>'+(x.auto?'<span class="chip">oferta del día</span> ':'')+esc(x.titulo||x.id)+
       (x.pct?' <span class="sm">−'+x.pct+'%</span>':'')+'</td>'+
       '<td class="sm">'+esc(x.cat||'')+'</td>'+
-      '<td class="sm">'+esc(x.programada||'')+'</td>'+
+      '<td class="sm">'+esc(x.programada||'')+(x.hora?' · '+esc(x.hora):'')+'</td>'+
       '<td>'+(x.estado==='espera_imagen'
         ? '<span class="chip warn">falta su imagen</span> <code>'+esc(x.archivo||'')+'</code>'
         : '<span class="chip ok">lista</span>'+(x.imagenAuto?' <span class="sm">imagen automática</span>':
@@ -7048,8 +7055,8 @@ function rEnganches(){
       return;
     }
     var k=e.target.getAttribute&&e.target.getAttribute('data-rk');
-    if(k==='plantilla'||k==='cat'||k==='programada'){var d=rD();d[k]=e.target.value;
-      if(k!=='programada'){d._txtMano=false;d._igMano=false;d._linkMano=false}
+    if(k==='plantilla'||k==='cat'||k==='programada'||k==='hora'){var d=rD();d[k]=e.target.value;
+      if(k!=='programada'&&k!=='hora'){d._txtMano=false;d._igMano=false;d._linkMano=false}
       e.target.blur(); rRefrescar(); return}
     var r=e.target.getAttribute&&e.target.getAttribute('data-rred');
     if(r){

@@ -1230,8 +1230,8 @@ afiliado. Por categoría sola o por fecha, lo mismo.
 · **`--revisar` sigue existiendo** para la imagen que Alan suba a mano: cada pasada de
 `redes-cola.yml` vuelve a mirar la carpeta, pasa a `lista` lo que ya la tiene y **cambia a
 la suya** una oferta que ya tuviera la automática.
-· **Una publicación cada media hora**, de 9:00 a 11:30 CDMX, más una pasada tardía a las
-17:00. Son SEIS crons con `tope=1` y no una corrida larga con pausas: todos los workflows
+· **Una publicación cada media hora**, de 9:00 a 11:30 CDMX, porque cada oferta nace con
+su `hora`. Son pasadas cortas cada media hora y no una corrida larga con pausas: todos los workflows
 de datos comparten el candado `datos-comparalo`, y una corrida de 2½ horas dejaría el
 repositorio bloqueado toda la mañana (el 23-dic-2026 una corrida de redes se canceló sola
 por chocar con la de precios). Además, si una pasada falla se pierde un post y no los seis.
@@ -1248,6 +1248,20 @@ fuera— y sin ver ese nombre no hay forma de desbloquear nada. Son dos colas di
 «Publicaciones» del Centro viven en su base; esta es la del repo, la que publica el workflow.
 · **El texto no se inventa nada**: precio, anterior y porcentaje salen de `bajadas.json`, lo
 mismo que ya anuncia la categoría. El enlace lleva `#post=<id>`, así que cae en la ficha.
+
+**CADA PUBLICACIÓN LLEVA SU HORA, Y LA PASADA CORRE CADA MEDIA HORA (23-dic-2026).**
+La cadencia vivía en los crons —una pasada por post, `tope` de 1, y el orden de la cola
+decidía cuál salía—, así que una publicación escrita en el Centro no podía salir a las 15:00:
+no había pasada a esa hora, y la hora no era un dato de la publicación sino del workflow.
+Ahora el Centro tiene el campo **«A qué hora»** (de 8:00 a 21:00, de media en media, o «en la
+primera pasada»), ese campo viaja en el JSON y `redes-cola-guardar.mjs` lo conserva, y
+`redes-cola.yml` corre **cada media hora de 8:00 a 21:30 CDMX** (dos crons) sacando lo que ya
+le toca: su día llegó y su `hora` pasó. Las ofertas del día que arma la corrida reciben su hora
+al armarse (9:00 en adelante, media hora entre una y otra), y los dos resúmenes la suya (19:00 y
+20:00). La ventana empieza a las 8:00 porque el candado `datos-comparalo` lo tiene ocupado la
+corrida de precios hasta las ~6:20. **Lo que el Centro NO puede hacer es mandarlo a GitHub
+solo**: su CSP no sale fuera y un token suyo sería un token regalado, así que el paso de pegar
+el JSON en el workflow se queda, como en la bandeja y en las ediciones.
 
 **DOS RESÚMENES AL DÍA: 19:00 Y 20:00 (23-dic-2026).** Además de las individuales de la mañana,
 la misma corrida arma UNA publicación con **las cinco que más bajaron**, sin el límite de una

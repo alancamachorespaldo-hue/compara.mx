@@ -160,6 +160,7 @@ const redesCola = (() => {
       auto: !!p.auto,
       cat: p.cat || null,
       programada: p.programada || null,
+      hora: p.hora || null,
       pct: p._pct ?? null,
       imagenPropia: !!p.imagenPropia,
         imagenAuto: !!p.imagenAuto,
