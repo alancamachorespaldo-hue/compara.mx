@@ -191,6 +191,11 @@ tbody tr.sel:hover{background:var(--ac-soft)}
 tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
 .thumb{width:38px;height:38px;flex:none;border-radius:8px;border:1px solid var(--line);object-fit:contain;background:var(--surface2)}
 .thumb.ph{display:grid;place-items:center;color:var(--faint);font-size:16px}
+/* En «Enlazar Amazon» la foto es parte del trabajo: lo que se compara contra el resultado de
+   Amazon para saber si es la misma máquina. A 38 px no se distingue una Oster de otra.
+   Tope: la miniatura que guarda `generar-miniaturas.mjs` mide 90 px de ancho, así que más
+   grande que esto se vería borrosa. */
+.thumb.lg{width:80px;height:80px;border-radius:10px;font-size:30px}
 /* Panel HONOR: casilla «publicar» como pastilla (se ve marcada) y resalte de la tarjeta elegida. */
 .hpub{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--fg);user-select:none}
 .hpub input{accent-color:var(--ac);margin:0}
@@ -1210,12 +1215,24 @@ function amzFilaHTML(p,i){
     r.url   ? '<div class="sm" style="color:var(--ok)">✓ '+esc(r.asin)+'</div>' : '';
   return '<tr>'+
     '<td class="sm">'+(i+1)+'</td>'+
-    '<td><div class="cel">'+
-      (imgSrc(p)?'<img class="thumb" src="'+esc(imgSrc(p))+'" alt="" loading="lazy">':'<span class="thumb ph">▢</span>')+
+    /* La foto grande y, debajo, la FICHA DE CATÁLOGO de Mercado Libre: las dos sirven para lo
+       mismo, comprobar que el de Amazon es esta misma máquina y no una hermana.
+       NUNCA el enlace de afiliado (22-dic-2026, Alan): abrirlo para mirar cuenta como un clic
+       nuestro y ensucia las métricas de afiliados de ML. La ficha `/p/MLM…` no pasa por el
+       enlace, así que mirar no cuesta un clic falso. Sin ID de catálogo se cae a la búsqueda,
+       el mismo criterio que la pestaña Resumen. */
+    '<td><div class="cel" style="align-items:flex-start">'+
+      (imgSrc(p)?'<img class="thumb lg" src="'+esc(imgSrc(p))+'" alt="" loading="lazy">':'<span class="thumb lg ph">▢</span>')+
       '<span><span class="nm">'+esc(p.nombre)+'</span>'+
-      '<span class="sm">'+esc(p.catTitulo)+' · ML '+money(p.precioML)+'</span></span></div></td>'+
+      '<span class="sm">'+esc(p.catTitulo)+' · ML '+money(p.precioML)+'</span>'+
+      '<span class="row" style="gap:6px;margin-top:5px">'+
+        (p.mlId
+          ?'<a class="btn sm" href="https://www.mercadolibre.com.mx/p/'+esc(p.mlId)+'" target="_blank" rel="noopener" title="La ficha de catálogo, no el enlace de afiliado: mirarla no cuenta como clic nuestro">Ficha ML ↗</a>'
+          :'<a class="btn sm" href="'+esc(pMLBusca(p))+'" target="_blank" rel="noopener" title="Este producto no tiene ID de catálogo: se busca por nombre">Buscar en ML ↗</a>')+
+        (p.mlId?'<span class="sm"><code>'+esc(p.mlId)+'</code></span>':'')+
+      '</span></span></div></td>'+
     '<td><div class="row" style="gap:6px;flex-wrap:nowrap">'+
-      '<input class="inp" data-amzq="'+esc(k)+'" value="'+esc(q)+'" style="flex:1;min-width:120px" title="Lo que se va a buscar en Amazon. Corrígelo si no da con el producto.">'+
+      '<input class="inp" data-amzq="'+esc(k)+'" value="'+esc(q)+'" style="flex:1;min-width:0" title="Lo que se va a buscar en Amazon. Corrígelo si no da con el producto.">'+
       '<a class="btn sm" data-amzbusca="'+esc(k)+'" href="https://www.amazon.com.mx/s?k='+encodeURIComponent(q)+'" target="_blank" rel="noopener">Buscar ↗</a>'+
     '</div></td>'+
     '<td><input class="inp" data-amzlink="'+esc(k)+'" value="'+esc(r&&r.bruto||'')+'" placeholder="Pega aquí el enlace o el ASIN">'+estado+'</td>'+
@@ -1226,7 +1243,7 @@ function pintarAmzPanel(){
   caja.classList.remove('ban'); caja.classList.add('solo');
   var todos=amzPendientes(), vis=todos.slice(0,Math.min(pTope,AMZ_TANDA));
   el('pcount').innerHTML=amzBarraHTML(vis,todos.length);
-  el('pHead').innerHTML='<tr><th style="width:34px">#</th><th style="width:42%">Producto</th><th style="width:26%">Buscar en Amazon</th><th style="width:28%">Enlace</th></tr>';
+  el('pHead').innerHTML='<tr><th style="width:34px">#</th><th style="width:46%">Producto</th><th style="width:24%">Buscar en Amazon</th><th style="width:26%">Enlace</th></tr>';
   el('pRows').innerHTML=vis.length?vis.map(amzFilaHTML).join(''):
     '<tr><td colspan="4"><div class="empty">No queda ninguno sin enlace de Amazon con estos filtros.</div></td></tr>';
   el('pMore').hidden=true;
@@ -1856,7 +1873,7 @@ var bComp=false, bCompLote=[];
    motivo. Vive aquí y no en un toast porque el toast se va solo y la pérdida es silenciosa:
    el 30-nov-2026 Alan marcó 19 omega 3, dio de alta y copió 13 sin enterarse de que a 6 les
    faltaba `porciones`. Lo que no se ve, no se arregla. */
-var BALTA=null;
+var BALTA=null, bSoloFuera=false;
 function modoBandeja(){var v=el('pest').value;return v.indexOf('nuevos')===0}
 function banKey(cat,id){return cat+'__'+String(id)}
 function banDe(p){return BEDI[banKey(p.cat,p.id)]||null}
@@ -1948,10 +1965,16 @@ function pedirBandeja(cat){
 /** Las fichas pendientes, ya filtradas por categoría, texto y sub-estado. */
 function banLista(){
   var cat=el('pcat').value, q=el('pq').value.trim().toLowerCase(), est=el('pest').value, out=[];
+  // «Ver solo estos»: los que el último «Dar de alta» dejó fuera, y nadie más.
+  var soloF=null;
+  if(bSoloFuera&&BALTA&&BALTA.fuera.length){
+    soloF={}; BALTA.fuera.forEach(function(f){soloF[f.cat+'|'+f.id]=true});
+  }
   Object.keys(BAN).forEach(function(c){
     if(cat&&c!==cat)return;
     (BAN[c].productos||[]).forEach(function(p){
       var x=Object.assign({},p,{cat:c,catTitulo:BAN[c].titulo||c});
+      if(soloF&&!soloF[c+'|'+x.id])return;
       var v=banVista(x);
       if(v.accion==='eliminar')return;
       if(est==='nuevos-sin-enlace'&&v.linkML)return;
@@ -2399,15 +2422,25 @@ function banAvisoAlta(){
   if(!BALTA.fuera.length)
     return '<div class="why" style="margin-top:8px"><b>Dar de alta</b>Entraron los '+fmt(BALTA.alta)+
       ' a la cola. Ya puedes «Copiar para publicar».</div>';
+  /* Cada línea ABRE su ficha (22-dic-2026, Alan). El aviso daba el ID y el nombre, y para
+     llegar al producto había que buscarlo en la página con Ctrl+F — que no lo encuentra,
+     porque la tabla solo dibuja las primeras filas y el que buscas casi nunca está entre
+     ellas. Ahora el nombre es el camino: un clic y se abre su ficha en el panel. */
   var muestra=BALTA.fuera.slice(0,8).map(function(f){
-    return '<li><code>'+esc(f.id)+'</code> '+esc(f.nombre||'')+' — '+esc(f.por)+'</li>'}).join('');
+    // Se abre en la pestaña donde está el arreglo: si falta una característica, en
+    // «Características»; si lo que falta es el enlace, en «Identificación», que es donde se pega.
+    var tab=/falta\s/i.test(f.por||'')&&!/enlace/i.test(f.por||'')?'carac':'ficha';
+    return '<li><a href="#" data-bfuera="'+esc(f.cat+'|'+f.id)+'" data-bftab="'+tab+'" title="Abrir esta ficha">'+
+      '<code>'+esc(f.id)+'</code> '+esc(f.nombre||'')+'</a> — '+esc(f.por)+'</li>'}).join('');
   return '<div class="why" style="margin-top:8px;border-color:var(--bad)">'+
     '<b>'+fmt(BALTA.alta)+' dados de alta · '+fmt(BALTA.fuera.length)+' se quedaron fuera</b>'+
-    'Estos NO viajan en «Copiar para publicar», así que la página recibiría menos productos de los que marcaste:'+
+    'Estos NO viajan en «Copiar para publicar», así que la página recibiría menos productos de los que marcaste. '+
+    'Haz clic en cualquiera para abrir su ficha:'+
     '<ul style="margin:6px 0 0;padding-left:18px">'+muestra+
-    (BALTA.fuera.length>8?'<li>…y '+fmt(BALTA.fuera.length-8)+' más</li>':'')+'</ul>'+
+    (BALTA.fuera.length>8?'<li>…y '+fmt(BALTA.fuera.length-8)+' más<span class="sm"> (con «Ver solo estos» salen todos en la tabla)</span></li>':'')+'</ul>'+
     '<div class="row" style="gap:6px;margin-top:8px">'+
-      '<button class="btn sm" id="bAltaFuera" type="button">Marcar solo estos</button>'+
+      '<button class="btn sm'+(bSoloFuera?' pri':'')+'" id="bAltaFuera" type="button">'+
+        (bSoloFuera?'Ver todos otra vez':'Ver solo estos ('+fmt(BALTA.fuera.length)+')')+'</button>'+
       (BALTA.soloCarac?'<button class="btn sm pri" id="bAltaForzar" type="button" title="Los publica sin esa característica: entra como vacía, igual que las fichas incompletas que ya tiene esa página.">Dar de alta de todos modos ('+fmt(BALTA.fuera.length)+')</button>':'')+
       '<button class="btn sm" id="bAltaCerrar" type="button">Cerrar aviso</button>'+
     '</div></div>';
@@ -2616,12 +2649,17 @@ function banAltaMotivo(p){
   if(falta.length)return {carac:true,texto:'falta '+falta.join(', ')};
   return null;
 }
-/** Deja marcados SOLO los que el último «Dar de alta» dejó fuera, para verlos y arreglarlos. */
+/* Deja en la tabla SOLO los que el último «Dar de alta» dejó fuera, y marcados.
+   Antes solo los marcaba, así que seguían repartidos entre los 249 de la categoría: para
+   llegar a uno había que dar con su fila, y la tabla dibuja las primeras y nada más. Filtrar
+   es lo que hace que se vean los cuatro juntos —y que Ctrl+F los encuentre—. Se apaga con el
+   mismo botón, que pasa a decir «Ver todos otra vez». */
 function banMarcarFuera(){
   if(!BALTA||!BALTA.fuera.length)return;
-  BMARCA={}; BALTA.fuera.forEach(function(f){BMARCA[f.cat+'|'+f.id]=true});
+  bSoloFuera=!bSoloFuera;
+  BMARCA={}; if(bSoloFuera)BALTA.fuera.forEach(function(f){BMARCA[f.cat+'|'+f.id]=true});
   el('pest').value=''; el('pq').value=''; pTope=200; pintarBandeja();
-  toast('Marcados los '+BALTA.fuera.length+' que quedaron fuera');
+  toast(bSoloFuera?('Viendo solo los '+BALTA.fuera.length+' que quedaron fuera'):'Viendo la bandeja completa');
 }
 /** Quita de la bandeja lo marcado. No toca la base ni ningún producto publicado. */
 function banBorraLote(){
@@ -3395,7 +3433,7 @@ el('pDetail').addEventListener('click',function(e){
    de la categoria que estabas viendo: en smartwatches seguian saliendo los de televisiones, y
    «Copiar para publicar» copiaba aquellos (9-dic-2026, Alan). */
 function banLimpiarUI(){
-  BMARCA={}; BSEL=null; BALTA=null;
+  BMARCA={}; BSEL=null; BALTA=null; bSoloFuera=false;
   bPegar=false; bAfil=false; bComp=false; bCompLote=[]; bAfilLote=[];
   bPorBorrar=null; bSoloVivosPide=false;
 }
@@ -3493,7 +3531,17 @@ el('pcount').addEventListener('click',function(e){
   if(id==='bAlta'){banAltaLote();return}
   if(id==='bAltaFuera'){banMarcarFuera();return}
   if(id==='bAltaForzar'){banAltaLote(true);return}
-  if(id==='bAltaCerrar'){BALTA=null;banBarra();return}
+  if(id==='bAltaCerrar'){BALTA=null; bSoloFuera=false; pintarBandeja(); return}
+  /* Una línea del aviso abre su ficha. `banBuscar` la busca en la bandeja cargada; si ya no
+     está (se publicó o se quitó entre medias) se dice, en vez de no hacer nada. */
+  var bf=e.target.closest('[data-bfuera]');
+  if(bf){
+    e.preventDefault();
+    var kf=bf.getAttribute('data-bfuera').split('|'), pf=banBuscar(kf[0],kf.slice(1).join('|'));
+    if(!pf){toast('Esa ficha ya no está en la bandeja');return}
+    bTab=bf.getAttribute('data-bftab')||'ficha'; banDetalle(pf);   // banDetalle ya trae el panel a la vista
+    return;
+  }
   if(id==='bBorra'){banBorraLote();return}
   if(id==='bTodasCats'){ el('pcat').value=''; banLimpiarUI(); pTope=200; pintarProductos(); return }
   if(id==='bNada'){BMARCA={};pintarBandeja();return}   // aquí sí: hay que destildar las casillas
