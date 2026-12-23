@@ -6586,12 +6586,23 @@ function rHash(clave){
      traiga, así que quitarla de aquí solo conseguiría que no se publique. */
   return ['#Publicidad'].concat(h, ['#comparalomx','#ofertasMexico','#mercadolibre']).join(' ');
 }
-/* El enlace que se publica es la PÁGINA del sitio con UTM, no el de afiliado */
-function rLink(clave,plantilla){
+/* El enlace que se publica es la PÁGINA del sitio con UTM, no el de afiliado.
+   Y cuando el post habla de UN producto, lleva al producto: `#post=<id>` deja el
+   listado con esa ficha y un chip para quitarlo (lo aplica cmx-list.js). Sin eso,
+   quien hace clic en «esta cafetera bajó» aterriza en una lista de sesenta
+   cafeteras a buscar otra vez la que le acabamos de enseñar. Desde la ficha se
+   sigue explorando la categoría entera, así que no se pierde nada.
+   El id es el de la PÁGINA (`idPagina`, que calcula generar-centro.js leyendo el
+   array del HTML), no el de la base: no siempre son el mismo. Si la categoría no
+   usa la plantilla de listado, `idPagina` viene null y el enlace queda como antes. */
+function rLink(clave,plantilla,prod){
   var c=rCat(clave);
   var base=R_SITIO+(c?c.url:'/');
   var mes=hoyISO().slice(0,7);
-  return base+'?utm_source=facebook&utm_medium=social&utm_campaign='+(plantilla||'post')+'-'+mes;
+  var p=prod?rProd(prod):null;
+  /* solo si el producto es de ESTA categoría: si no, el hash no casaría con nada */
+  var ancla=(p&&p.idPagina&&p.cat===clave)?'#post='+encodeURIComponent(p.idPagina):'';
+  return base+'?utm_source=facebook&utm_medium=social&utm_campaign='+(plantilla||'post')+'-'+mes+ancla;
 }
 
 /* ── el texto de arranque: una plantilla con los datos de verdad, nunca inventados ── */
@@ -6641,7 +6652,7 @@ function rRegenerar(){
   var p=d.prod?rProd(d.prod):null;
   if(p&&!d.cat)d.cat=p.cat;
   if(p&&!d._imgMano)d.imagen=rJpeg(p.imagen||'');
-  if(!d._linkMano)d.link=rLink(d.cat||(p&&p.cat)||'',d.plantilla);
+  if(!d._linkMano)d.link=rLink(d.cat||(p&&p.cat)||'',d.plantilla,d.prod);
   if(!d._txtMano)d.texto=rTexto(d,false);
   if(!d._igMano)d.textoIg=rTexto(d,true);
 }
@@ -6767,6 +6778,9 @@ function rEditorHTML(){
         '<label class="f">Imagen (URL pública)<input class="inp" data-rk="imagen" value="'+esc(d.imagen||'')+'" placeholder="https://http2.mlstatic.com/…-F.jpg"></label>'+
         '<label class="f">Video del reel (opcional)<input class="inp" data-rk="video" value="'+esc(d.video||'')+'" placeholder="https://comparalo.mx/assets/video/….mp4"></label>'+
         '<label class="f">Enlace (va solo en Facebook)<input class="inp" data-rk="link" value="'+esc(d.link||'')+'"></label>'+
+        (d.link&&d.link.indexOf('#post=')>0
+          ?'<p class="sm" style="margin:0;grid-column:1/-1;color:var(--ok)">↗ Lleva al producto: el listado se abre con esa ficha sola y un botón para ver las demás.</p>'
+          :(d.prod?'<p class="sm" style="margin:0;grid-column:1/-1">Lleva a la categoría. Esta página no usa la plantilla de listado (o el producto no está en su array), así que no se puede abrir en la ficha.</p>':''))+
       '</div>'+
       (d.imagen?'<div class="r-prev"><img src="'+esc(d.imagen)+'" alt="Vista previa de la imagen" onerror="this.closest(\'.r-prev\').innerHTML=\'<span class=sm>Esa imagen no carga aquí (la CSP del Centro bloquea las externas), pero Meta la baja desde sus servidores: lo que importa es que sea una URL pública.</span>\'"></div>':'')+
       (av.length?'<div class="alert warn"><div><b>Antes de publicar</b><p>'+av.join('<br>')+'</p></div></div>':'')+
@@ -6776,7 +6790,7 @@ function rEditorHTML(){
         '<button type="button" class="btn" data-ract="guardar">Guardar como borrador</button>'+
         '<button type="button" class="btn pri" data-ract="lista">Guardar y marcar lista</button>'+
       '</div>'+
-      '<p class="sm" style="margin:0">La UTM va en la página de comparalo.mx, nunca en el enlace de afiliado: pegarle parámetros a un <code>meli.la</code> lo rompe. El visitante llega a la categoría y de ahí sale a la tienda con nuestro enlace.</p>'+
+      '<p class="sm" style="margin:0">La UTM va en la página de comparalo.mx, nunca en el enlace de afiliado: pegarle parámetros a un <code>meli.la</code> lo rompe. Si el post habla de un producto, el enlace abre su ficha dentro del listado; de ahí se sale a la tienda con nuestro enlace y se puede ver la categoría entera.</p>'+
     '</div></div>';
 }
 

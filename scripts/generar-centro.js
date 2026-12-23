@@ -51,6 +51,51 @@ for (const [clave, c] of Object.entries(CATEGORIAS)) {
   }
 }
 
+/* ── El id con el que la PÁGINA conoce a cada producto ───────────────────────────────────
+   Una publicación de redes enlaza a `<categoria>/?utm…#post=<id>` para dejar el listado con
+   ESE producto (lo aplica `aplicarVer()` de cmx-list.js). El id que hace falta ahí es el del
+   array del HTML, que NO siempre es el de la base —en streaming la base usa `streaming-2` y la
+   página `2`—, así que se resuelve aquí leyendo el array, igual que `sync-pausas.js`: por id y,
+   si no coincide, por `linkML`. En las páginas de familias el id que entiende el listado es el
+   `modeloBase` de la familia, no el de la variante.
+   Si no se encuentra, `idPagina` queda en null y el Centro enlaza a la categoría a secas, que
+   es lo que hacía hasta hoy: mejor la lista entera que un enlace que no filtra nada. */
+const paginaDe = {};
+for (const [clave, meta] of Object.entries(porDatos)) {
+  if (!meta.file || !meta.varName) continue;
+  const abs = path.join(RAIZ, meta.file);
+  let html = '';
+  try { html = fs.readFileSync(abs, 'utf8'); } catch { continue; }
+  /* El filtro de un solo producto lo pinta la plantilla de listado; sin ella el hash no hace
+     nada y no tiene sentido ponerlo. */
+  const lista = /assets\/js\/cmx-list\.js/.test(html);
+  const r = leerArray(abs, meta.varName);
+  if (!r.ok) { paginaDe[clave] = { lista, porId: new Set(), porLink: new Map() }; continue; }
+  const porId = new Set();
+  const porLink = new Map();
+  const anotar = (id, link) => {
+    if (id === undefined || id === null || id === '') return;
+    porId.add(String(id));
+    if (link) porLink.set(String(link), String(id));
+  };
+  for (const it of r.datos) {
+    if (it && Array.isArray(it.variantes)) {
+      const fam = it.modeloBase || it.id;
+      for (const v of it.variantes) anotar(fam, v && (v.linkML || v.link));
+      anotar(fam, null);
+    } else if (it) anotar(it.id, it.linkML || it.link);
+  }
+  paginaDe[clave] = { lista, porId, porLink };
+}
+const idEnPagina = (clave, p) => {
+  const pg = paginaDe[clave];
+  if (!pg || !pg.lista) return null;
+  const id = String(p.id ?? '');
+  if (id && pg.porId.has(id)) return id;
+  if (p.linkML && pg.porLink.has(String(p.linkML))) return pg.porLink.get(String(p.linkML));
+  return null;
+};
+
 const tieneBajada = (p) => {
   if (p._precioMLAntes && p.precioML && p._precioMLAntes > p.precioML) return true;
   if (p._precioAmzAntes && p.precioAmz && p._precioAmzAntes > p.precioAmz) {
@@ -139,6 +184,8 @@ for (const [clave, lista] of Object.entries(base)) {
     dispFallos: p._dispFallos ?? null,
     revisado: p._mlCheckedAt || p._dispFecha || null,
     imagen: p.imagen || null,
+    // El id con el que su página lo conoce, para enlazar al producto desde una publicación.
+    idPagina: idEnPagina(clave, p),
     estado: estadoFila(p),
     visible,
     motivo,

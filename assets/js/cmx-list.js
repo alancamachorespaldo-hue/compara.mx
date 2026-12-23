@@ -880,12 +880,14 @@
        una variante. Si no lo encuentra NO filtra nada: la lista completa es mejor que una
        pagina vacia cuando el producto ya se vendio o se retiro. */
     function aplicarVer() {
-      /* `#ver=` viene del correo de aviso y `#prod=` del buscador del menu: el
-         mismo filtro de un solo producto, pero el chip no puede decir «Tu
-         aviso» a quien acaba de buscarlo. */
-      var vm = /^#(ver|prod)=(.+)$/.exec(location.hash);
+      /* Tres orígenes, el mismo filtro de un solo producto, y el chip tiene que
+         decir de dónde viene: `#ver=` del correo de aviso, `#prod=` del buscador
+         del menu y `#post=` de una publicación nuestra en redes. A quien llega
+         desde Facebook no se le puede decir «Tu aviso» ni «Buscaste». */
+      var vm = /^#(ver|prod|post)=(.+)$/.exec(location.hash);
       if (!vm) return;
-      var desdeBuscador = vm[1] === 'prod';
+      var origen = vm[1];
+      var desdeBuscador = origen === 'prod';
       vm = [vm[0], vm[2]];
       var want = ''; try { want = decodeURIComponent(vm[1]); } catch (e) { want = vm[1]; }
       var hit = byId[want] ? want : '';
@@ -896,8 +898,10 @@
         }
       }
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-      ga(desdeBuscador ? 'buscador_abrir_producto' : 'aviso_abrir_producto', { page_section: cfg.section, search_term: want, encontrado: hit ? 1 : 0 });
-      if (hit) { st.ver = hit; st.verEtq = desdeBuscador ? 'Buscaste: ' : 'Tu aviso: '; st.shown = PAGE; syncFilters(); render(); toResults(); }
+      var EV = { prod: 'buscador_abrir_producto', post: 'redes_abrir_producto', ver: 'aviso_abrir_producto' };
+      var ETQ = { prod: 'Buscaste: ', post: 'De nuestra publicación: ', ver: 'Tu aviso: ' };
+      ga(EV[origen], { page_section: cfg.section, search_term: want, encontrado: hit ? 1 : 0 });
+      if (hit) { st.ver = hit; st.verEtq = ETQ[origen]; st.shown = PAGE; syncFilters(); render(); toResults(); }
     }
     aplicarVer();
     /* #q=<texto>: el buscador del menu. Cuando alguien busca «samsung» y elige

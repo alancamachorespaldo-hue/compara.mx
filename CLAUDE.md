@@ -1136,7 +1136,23 @@ Lo que el módulo trata distinto en cada red, porque no son lo mismo:
   Instagram.
 · **La UTM va en la página de comparalo.mx, NUNCA en el enlace de afiliado**: pegarle parámetros
   a un `meli.la` lo rompe y el clic se pierde. El script rechaza una publicación cuyo enlace
-  apunte a la tienda. El visitante llega a la categoría y de ahí sale con nuestro enlace.
+  apunte a la tienda. El visitante llega a nuestra página y de ahí sale con nuestro enlace.
+· **UN POST DE UN PRODUCTO ENLAZA AL PRODUCTO, NO A LA CATEGORÍA (23-dic-2026).** El primer
+  post real decía «esta cafetera bajó a $7,699» y soltaba a quien hacía clic en una lista de
+  sesenta cafeteras, a buscar otra vez la que le acabábamos de enseñar: la misma fricción que
+  arregló `#ver=` en los correos de aviso. Ahora `rLink()` le pega **`#post=<id>`** y el
+  listado se abre con esa ficha sola y un chip para quitarlo, desde donde se explora la
+  categoría entera. Es el tercer origen del MISMO filtro de `aplicarVer()` en `cmx-list.js`
+  (`#ver=` del correo, `#prod=` del buscador, `#post=` de redes), y lleva su propio chip
+  —«De nuestra publicación: …»— y su propio evento, `redes_abrir_producto`: a quien llega de
+  Facebook no se le puede decir «Tu aviso» ni «Buscaste».
+  **El id es el de la PÁGINA, no el de la base**, que no siempre son el mismo (278 productos
+  difieren hoy; en Android la base dice `android-samsung-a16-128gb-4gb` y la página
+  `samsung-a16`, que es la familia). Lo resuelve `generar-centro.js` leyendo el array del HTML
+  —por id y, si no casa, por `linkML`, igual que `sync-pausas.js`— y lo manda como `idPagina`.
+  Viene `null` cuando la página no usa la plantilla de listado o el producto no está en su
+  array, y entonces el enlace queda en la categoría, como antes: 4,061 de los 4,152 productos
+  visibles se pueden enlazar así, y los 91 que no son sobre todo las bicis.
 · Publicar es irreversible, así que el workflow sin «aplicar» solo valida y enseña lo que
   saldría. Lo que se publicó NO lo marca la página: lo dice `redes-report.json` → `datos.json`,
   y el Centro marca solas esas fichas (el workflow no puede escribir en la base del artifact).
