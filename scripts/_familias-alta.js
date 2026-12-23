@@ -42,11 +42,20 @@ export function normalizarModelo(s) {
   return String(s ?? '')
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
     .toLowerCase()
+    /* Un paréntesis que solo lleva la versión es el NOMBRE: «Nothing Phone (4a)» y «(4b)» son
+       dos teléfonos, y borrarlo los igualaba (23-dic-2026). Los demás paréntesis son ruido de
+       anuncio («(sólo eSIM)», «(Version Global)») y se siguen quitando. */
+    .replace(/\(\s*(\d{1,2}[a-z]{0,2})\s*\)/g, ' $1 ')
     .replace(/\([^)]*\)/g, ' ')
     .replace(/\b(apple|smartphone|celular|telefono|movil|liberado|nuevo|sellado)\b/g, ' ')
     .replace(/\b(solo\s+)?e\s*-?\s*sim\b/g, ' ')
     .replace(/\bdual\s*sim\b/g, ' ')
     .replace(/\b[45]g\b/g, ' ')
+    /* El «+» es parte del nombre: «Galaxy S26+» y «Galaxy S26» son dos teléfonos. La limpieza
+       de abajo lo borraba y los dos quedaban en «samsung galaxy s 26», así que un S26+ salía
+       «ambiguo» o, con una sola de las dos familias escrita, entraba en la del otro (23-dic-2026).
+       Se escribe «plus», que es como lo llaman otras fichas («S25 Plus»): así casan las dos formas. */
+    .replace(/\s*\+/g, ' plus ')
     .replace(/[^a-z0-9]+/g, ' ')
     /* El espacio entre la palabra y la cifra no significa nada y cada fuente lo pone donde
        quiere: el feed de HONOR dice «Magic8 Lite» y la familia de la página se llama
