@@ -79,10 +79,17 @@ const LOCAL = 'location.protocol==="file:"||/^(localhost|127\\.0\\.0\\.1|\\[::1\
  * para que quien revisa sepa en qué modo está. Si localStorage no se puede usar
  * (modo privado, cookies bloqueadas) todo sigue funcionando como antes: el
  * parámetro apaga esa página y el host apaga lo local. */
+/* POR QUÉ TAMBIÉN SE MIRA EL NAVEGADOR Y VALE CUALQUIER VALOR (24-dic-2026). Una
+ * revisión puso la marca a mano con el valor 'claude' en vez de '1', el sitio no la
+ * reconoció y se contaron ~20 páginas vistas nuestras. Ahora cualquier valor apaga, y
+ * el navegador de la app de Claude (`Claude/19.5…` en su user agent) se marca solo. No
+ * confundir con los rastreadores ClaudeBot y Claude-User, que no llevan `Claude/`.
+ * Al emular un celular ese user agent cambia, pero la marca ya quedó guardada: por eso
+ * conviene abrir primero una página del sitio a tamaño normal. */
 const MARCA = 'cmx-bot';
 const GUARD = '<script>(function(){try{var s=null;try{s=localStorage}catch(e){}' +
   'if(/[?&]bot=off/.test(location.search)){if(s)s.removeItem(\'' + MARCA + '\');return}' +
-  'var b=/[?&]bot=claude/.test(location.search)||(s&&s.getItem(\'' + MARCA + '\')===\'1\');' +
+  'var b=/[?&]bot=claude/.test(location.search)||/ Claude\\/\\d/.test(navigator.userAgent)||!!(s&&s.getItem(\'' + MARCA + '\'));' +
   'if(b&&s)s.setItem(\'' + MARCA + '\',\'1\');' +
   'if(b||' + LOCAL + '){window[\'ga-disable-' + ID + '\']=true;' +
   'if(window.console&&console.info)console.info(\'[comparalo] GA4 apagado: revision o fuera de produccion\')}' +

@@ -675,7 +675,10 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   para toda la revisión; `?bot=off` lo quita). Acordarse de pegar un parámetro en cada URL no es
   una defensa: por eso el host y la marca pegajosa. `check-site.js` falla si una página carga
   gtag.js sin el interruptor, o con uno que no cubra el host o no recuerde la marca.
-  **Al revisar el sitio en vivo, abrir primero `https://comparalo.mx/?bot=claude`.**
+  Desde el 24-dic-2026 el navegador de la app de Claude se marca solo (por su user agent) y vale
+  cualquier valor de la marca. Al EMULAR un celular el user agent cambia, así que igual:
+  **Al revisar el sitio en vivo, abrir primero `https://comparalo.mx/?bot=claude`** (a tamaño
+  normal, en una página HTML: `/robots.txt` no guarda nada) y **no escribir `cmx-bot` a mano**.
   · **Que no cuenten lo ya recogido.** Todas las consultas de `analitica.mjs` descartan
   `hostName` local al lado del filtro de país (`FILTRO_MX`), menos una: la tabla de eventos de
   `hechos` usa 8 dimensiones y con país + host serían 10, uno por encima del tope de GA4. Esa se

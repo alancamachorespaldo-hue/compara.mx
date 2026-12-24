@@ -110,6 +110,7 @@ for (const abs of walk(ROOT)) {
   // produccion dentro. No es local ni es comparalo.mx, de modo que sin esta
   // comprobacion el hueco se reabre en silencio la proxima vez que alguien
   // toque el patron de hosts.
+  if (html.includes('ga-disable-G-9TKZ4ER13X') && !html.includes('test(navigator.userAgent)')) err(file, 'el interruptor de GA4 no reconoce el navegador de Claude (corre: node scripts/sync-ga-local.js)');
   if (html.includes('ga-disable-G-9TKZ4ER13X') && !html.includes('netlify')) err(file, 'el interruptor de GA4 no cubre la copia de Netlify (corre: node scripts/sync-ga-local.js)');
   if (!isRedirect && file !== '404.html' && !html.includes('/js/onboarding.js')) err(file, 'falta /js/onboarding.js');
 
