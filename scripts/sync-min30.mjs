@@ -283,6 +283,25 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     }
   }
 
+  // 3. Las cifras sueltas de la guía editorial: `<span data-hoy="…">`. Un precio escrito a mano
+  // caduca en días (el 24-dic-2026 la guía de iPhone anunciaba uno de $5,601 que ya no existía).
+  // Claves: `n` (modelos con oferta), `min`, `max`, o el modeloBase/id de un producto.
+  if (nuevo.includes('data-hoy="')) {
+    const desdeDe = new Map();
+    for (const p of r.datos) {
+      const precios = (Array.isArray(p.variantes) ? p.variantes : [p])
+        .filter((v) => v.linkML && !pausado(v)).map((v) => v.precio ?? v.precioML).filter((x) => x > 0);
+      desdeDe.set(String(p.modeloBase || p.id), precios.length ? Math.min(...precios) : null);
+    }
+    const n = [...desdeDe.values()].filter(Boolean).length;
+    nuevo = nuevo.replace(/(<span data-hoy="([^"]+)">)[^<]*(<\/span>)/g, (todo, abre, k, cierra) => {
+      if (k === 'n') return abre + n + cierra;
+      if (k === 'min' || k === 'max') return filas.length ? abre + pesos(filas[k === 'min' ? 0 : filas.length - 1].hoy) + cierra : todo;
+      const x = desdeDe.get(k);
+      return abre + (x ? 'desde ' + pesos(x) : 'hoy sin oferta') + cierra;
+    });
+  }
+
   if (nuevo === html) continue;
   porEscribir.push(clave);
   if (!soloMirar) fs.writeFileSync(abs, nuevo);
