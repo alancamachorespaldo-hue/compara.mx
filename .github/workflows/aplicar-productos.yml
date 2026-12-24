@@ -95,6 +95,17 @@ jobs:
         if: ${{ inputs.aplicar }}
         run: node scripts/sync-guias-retirados.js --aplicar
 
+      # El catalogo minimo que lee /avisos/ (nombre, foto, precio y enlace por
+      # producto). Faltaba aqui: hasta el 23-dic-2026 solo corria en
+      # precios-por-link.yml, asi que un producto recien publicado no tenia ficha
+      # en Mis avisos hasta la corrida de las 6:00 del dia siguiente, y a quien
+      # pulsaba "Avisame si baja" el alta le quedaba en la base sin nada que
+      # ensenarle. Va DESPUES de sync-pausas: lo que ya no se ve en su pagina
+      # tampoco debe salir ahi.
+      - name: Armar el catalogo de la pagina Mis avisos
+        if: ${{ inputs.aplicar }}
+        run: node scripts/generar-avisos-catalogo.js
+
       # El indice del buscador del menu (producto, marca y categoria de todo el
       # sitio). Va DESPUES de sync-pausas: lo que ya no se ve en su pagina
       # tampoco se puede encontrar buscandolo.
@@ -123,7 +134,9 @@ jobs:
           # -u y no -A: solo lo ya versionado que esta corrida tocó (la base, las páginas de esas
           # categorías y los JSON del Centro).
           git add -u
-          git add scripts/centro-bandeja assets/data/buscador.json 2>/dev/null || true
+          # Y por nombre lo que puede ser NUEVO, que `-u` no ve: el archivo de una categoría de
+          # la bandeja y el catálogo de avisos de una que aún no lo tenía.
+          git add scripts/centro-bandeja assets/data/buscador.json assets/data/avisos 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios: ningún producto se movió (puede que el tope de salto los frenara; mira el paso de arriba)."
             exit 0

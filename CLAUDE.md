@@ -49,7 +49,11 @@ como páginas ni enlazarlos.
 |---|---|---|
 | Inicio | `/index.html` | — (hero con carrusel "Cómo usar", sección "Nuestro método" y leads) |
 | Laptops | `/laptops/` | `productos` |
-| Bicis | `/bicis/` | `ELECTRICAS`, `MONTANA`, `RUTA`, `GRAVEL` |
+| Bicis (hub) | `/bicis/` | `ELECTRICAS`, `MONTANA`, `GRAVELRUTA` — es un HUB: su listado no se ve, pero estos tres arrays son la entrada **principal** de la categoría (de aquí salen el buscador y los contadores) |
+| Bicis eléctricas | `/bicicletas/bici-electricas/` | `ELECTRICAS` (espejo) |
+| Bicis de montaña | `/bicicletas/bici-montana/` | `MONTANA` (espejo) |
+| Bicis gravel y ruta | `/bicicletas/bici-ruta/` | `RUTA` (espejo) — **es la que enlaza el hub**; estuvo sin registrar hasta el 23-dic-2026 |
+| Bicis gravel (huérfana) | `/bicicletas/bici-gravel/` | `GRAVEL` (espejo) — en el sitemap pero **no la enlaza nadie**; pendiente de borrar o redirigir |
 | Electrodomésticos | `/electrodomesticos/` | — (portada) |
 | Freidoras | `/electrodomesticos/freidoras/` | `productos` |
 | Microondas | `/electrodomesticos/microondas/` | `micros` |
@@ -1427,14 +1431,16 @@ republicar.
   `concurrency: datos-comparalo` porque también commitea en main.
 - `publicar-nuevos.yml` ("Publicar productos nuevos") — **manual**: recibe en `cambios` el JSON
   del botón «Copiar para publicar» del Centro y corre `aplicar-nuevos.mjs --aplicar` (un archivo
-  por categoría), `sync-pausas.js`, `sync-hub-counts.js`, `marcar-publicados.js`,
-  `generar-centro.js`, `check-site.js` y `validar-datos.js`, y hace commit. Es el camino por el
+  por categoría), `sync-pausas.js`, `sync-hub-counts.js`, `generar-avisos-catalogo.js`,
+  `generar-buscador.js`, `marcar-publicados.js`, `generar-centro.js`, `check-site.js` y
+  `validar-datos.js`, y hace commit. Es el camino por el
   que un producto de la bandeja llega al sitio sin tocar la máquina. Lo pegado viaja por variable
   de entorno, no interpolado en el shell.
 - `aplicar-productos.yml` ("Aplicar cambios de producto (Centro)") — **manual**: recibe en
   `cambios` el JSON del botón «Copiar para publicar» de la sección **«Editado aquí»** del Gestor
   y corre `aplicar-productos.mjs` (con `aplicar` y `forzar` como casillas), `sync-pausas.js`,
-  `sync-hub-counts.js`, `generar-centro.js`, `check-site.js` y `validar-datos.js`, y hace commit.
+  `sync-hub-counts.js`, `generar-avisos-catalogo.js`, `generar-buscador.js`,
+  `generar-centro.js`, `check-site.js` y `validar-datos.js`, y hace commit.
   Existe desde el 9-dic-2026: hasta entonces un cambio hecho en la pestaña «Editar» solo podía
   aplicarse corriendo el script en la máquina, así que **pegarle un enlace nuevo a un producto
   que lo había perdido** —el caso de todos los días, los que el Gestor marca «necesita un link
@@ -1630,7 +1636,13 @@ devuelve `{categoria, id, url, personas, avisado}` y los correos no salen de Sup
   al suscribirse, sino de `assets/data/avisos/<favKey>.json`.
 - `scripts/generar-avisos-catalogo.js` — escribe esos 24 archivos desde **el array de cada
   página** (no desde `merged-admin.json`: el id de la base no siempre es el de la página, y el
-  precio que importa es el que ve el visitante). Corre tras `sync-pausas.js`. **La clave del
+  precio que importa es el que ve el visitante). Corre tras `sync-pausas.js` en
+  `precios-por-link.yml`, `publicar-nuevos.yml` y `aplicar-productos.yml`. **A los dos últimos les
+  faltaba hasta el 23-dic-2026**, así que un producto recién publicado o rescatado no tenía ficha
+  en `/avisos/` hasta la corrida de las 6:00 del día siguiente: a quien pulsaba «Avísame si baja»
+  el alta le quedaba en la base y la página no tenía nada que enseñarle. Se vio al dar de alta 12
+  bicis de montaña y encontrar que el iPhone 18 Pro 1TB y el iPhone 16 256GB, publicados el día
+  anterior, seguían fuera de `avisos/celulares-iphone.json`. **La clave del
   archivo es el `favKey` de la página**, porque es la que viaja a la base de alertas y lo único
   que `/avisos/` recibe: magnesio es `suplementos_magnesio` y iPhone es `celulares-iphone`.
   Dentro va además la clave del HISTÓRICO —una tercera forma: `magnesio`, `celulares_iphone`— y
