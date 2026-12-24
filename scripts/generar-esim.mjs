@@ -37,11 +37,22 @@ import { HUB_URL } from './esim/_layout.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DRY = process.argv.includes('--dry-run');
 const BASE = 'https://comparalo.mx';
-const DESTINOS = ['MX', 'US', 'CA', 'ES', 'FR', 'IT', 'GB', 'DE', 'JP', 'CO', 'PE', 'AR'];
+// Los 12 primeros son los de siempre (y los que enseña la tabla del hub); el resto entró el 24-dic-2026
+// en una segunda tanda de los destinos de más demanda: no son todos los que cumplen el mínimo (206), a
+// propósito. Cientos de páginas casi iguales de golpe, con Google sin haber indexado ni las primeras,
+// diluyen más de lo que suman; se amplía por tandas, mirando qué indexa Search Console.
+const DESTINOS = ['MX', 'US', 'CA', 'ES', 'FR', 'IT', 'GB', 'DE', 'JP', 'CO', 'PE', 'AR',
+  'TH', 'TR', 'GR', 'PT', 'AE', 'KR', 'SG', 'ID', 'VN', 'CH', 'NL', 'AT', 'AU', 'IN', 'CR', 'DO', 'BR', 'CL', 'EC', 'PA', 'CN', 'HK', 'PH', 'MY', 'MA', 'EG', 'HR', 'IE', 'IS', 'CZ'];
+const HUB_TABLA = 12;
 const POPULARES = { es: ['US', 'ES', 'CA', 'JP', 'FR', 'IT', 'GB', 'CO'], en: ['MX', 'US', 'CA', 'JP', 'ES', 'FR', 'IT', 'GB'], de: ['MX', 'US', 'ES', 'IT', 'FR', 'JP', 'CA', 'GB'] };
 const CC_DEFECTO = { es: 'US', en: 'MX', de: 'MX' };
 const MONEDA_DEFECTO = { es: 'MXN', en: 'USD', de: 'EUR' };
 const MIN_PLANES = 8, MIN_PROPIOS = 4, SSR_MAX = 24;
+// Enlace de salto del hero a la tabla de precios (que va debajo del comparador, 24-dic-2026).
+const IR_RESP = {
+  destino: { es: '¿Cuánto cuesta? Ver resumen de precios ↓', en: 'How much does it cost? See the price summary ↓', de: 'Was kostet es? Preisübersicht ansehen ↓' },
+  hub: { es: 'Ver precios de partida por destino ↓', en: 'See starting prices by destination ↓', de: 'Einstiegspreise nach Reiseziel ansehen ↓' },
+};
 const MANIFIESTO = join(ROOT, 'scripts/esim/paginas.json');
 
 // ── datos ──────────────────────────────────────────────────────────────────────
@@ -84,7 +95,7 @@ const CMXE = sandbox.window.CMXE;
 
 const slugify = (s) => s.normalize('NFD').replace(/ä/g, 'ae').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const slugDe = (cc) => SLUG_FIJO.de?.[cc] || new Intl.DisplayNames(['de'], { type: 'region' }).of(cc).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const slug = (lang, cc) => lang === 'de' ? slugDe(cc) : slugify(new Intl.DisplayNames([lang === 'es' ? 'es' : 'en'], { type: 'region' }).of(cc));
+const slug = (lang, cc) => SLUG_FIJO[lang]?.[cc] ? SLUG_FIJO[lang][cc] : lang === 'de' ? slugDe(cc) : slugify(new Intl.DisplayNames([lang === 'es' ? 'es' : 'en'], { type: 'region' }).of(cc));
 const urlDestino = (lang, cc) => `${HUB_URL[lang]}${slug(lang, cc)}/`;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const jsonScript = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -281,7 +292,8 @@ ${bc(lang, bcItems)}
       <p class="es-kicker">${esc(kicker)}</p>
       <h1 id="es-h1">${esc(heroH1)} <em>${esc(heroEm)}</em></h1>
       <p class="cl-hero-lead">${esc(lead)}</p>
-      <div class="es-pick">
+${respHtml ? `      <a class="es-resp-jump" href="#es-resp">${esc(cc ? IR_RESP.destino[lang] : IR_RESP.hub[lang])}</a>
+` : ''}      <div class="es-pick">
         <div class="es-pick-row">
           <div class="es-pick-f"><label for="es-orig">${esc(t.origen)}</label>
           <select id="es-orig"><option value="">${esc(t.origenNo)}</option>${selectDestinos(lang, null).replace(/^<option value="">[^<]*<\/option>/, '')}</select></div>
@@ -299,8 +311,8 @@ ${bc(lang, bcItems)}
   </div>
 </section>
 <div class="es-disc"><p>${esc(t.disclosure)} <a href="/aviso-afiliados/"${lang !== 'es' ? ' hreflang="es"' : ''}>${esc(t.avisoCompleto)}</a></p></div>
-${respHtml || ''}
 ${appHtml(lang, cc)}
+${respHtml || ''}
 <article class="es-ed">
 ${edHtml}
 ${faqHtml(lang, faq)}
@@ -332,7 +344,7 @@ for (const lang of LANGS) {
   const H = HUB[lang];
   const alt = { ...HUB_URL };
   const bcItems = [BC_HOME[lang], [H.bc, HUB_URL[lang]]];
-  const filasHub = conPagina.filter(indexable).map((cc) => {
+  const filasHub = conPagina.filter(indexable).slice(0, HUB_TABLA).map((cc) => {
     const r = resumen(lang, cc);
     return r.minimo && { nombre: esc(nombre(lang, cc, 't')), url: paginasPorLang[lang][cc], precio: r.money(r.minimo.precio, r.minimo.mon), conv: r.minimo.conv, plan: `${esc(r.gbTxt(r.minimo.gb))}, ${esc(r.diasTxt(r.minimo.dias))}`, prov: esc(r.minimo.prov) };
   }).filter(Boolean);

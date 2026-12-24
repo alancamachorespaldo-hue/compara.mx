@@ -18,7 +18,7 @@ IP: se sugiere con una barra según el idioma del navegador, el selector está s
 elección se guarda en `localStorage.cmx-lang`.
 
 **Qué se indexa:** un destino con ≥2 proveedores (y siempre México). Con Simbye, Wanderly, EVASIM y Sim Local,
-hoy son las 39 páginas; con un solo proveedor lleva `noindex,follow`, porque no compara nada. Un destino solo tiene
+hoy son las 129 páginas (42 destinos × 3 idiomas + 3 hubs); con un solo proveedor lleva `noindex,follow`, porque no compara nada. Un destino solo tiene
 página con ≥8 planes y ≥4 que cubran solo ese país.
 
 ## Imagen del destino en la tarjeta
@@ -455,3 +455,20 @@ Un clic en cualquier parte de la tarjeta la elige (o la quita) para comparar, me
    fuente viva por tienda es otro contrato que mantener. Si se usa, el enlace de afiliado sigue
    saliendo del feed: la API no da ninguno.
 6. co:sim y Vodafone eSIM MX: cada una es una entrada en `tiendas.js` + su lector en `importar-esim.mjs`.
+
+## Destinos con página: por tandas (24-dic-2026)
+
+`DESTINOS` en `generar-esim.mjs` es una lista a mano, no «todo lo que cumple el mínimo». 206 países
+cumplen ≥8 planes y ≥4 propios, pero publicar 600 páginas casi iguales de golpe, con Google sin haber
+indexado ni las primeras 39, diluye más de lo que suma. Los 12 primeros son los de siempre (y los que
+enseña la tabla del hub, `HUB_TABLA`); la segunda tanda son 30 destinos de más demanda. Para sumar otra
+tanda: añadir códigos a `DESTINOS`, correr el generador, el sitemap y `check-site.js`, y mandar las URLs
+nuevas a IndexNow. Antes de ampliar, mirar en Search Console cuántas de las existentes se indexaron.
+Un nombre o slug que Intl escribe raro (Hong Kong, Turquía en inglés) se corrige en `NOMBRE` y
+`SLUG_FIJO` de `esim/editorial.mjs`.
+
+## La respuesta de precios va debajo del comparador
+
+El bloque «¿Cuánto cuesta una eSIM para X?» (`destinoRespuesta`/`hubRespuesta`) es para buscadores y
+asistentes de IA, no para quien viene a comparar: va DEBAJO del listado, y el hero lleva un botón de
+salto (`es-resp-jump`) que baja hasta él. Sigue en el HTML, así que se rastrea igual.

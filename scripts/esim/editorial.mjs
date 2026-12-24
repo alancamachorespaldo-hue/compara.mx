@@ -12,9 +12,10 @@ const lista = (lang, a) => { try { return new Intl.ListFormat(lang === 'es' ? 'e
 /* Nombres de país en el texto. Intl da el nombre de CLDR; aquí solo se corrigen los que en la
    frase necesitan artículo o una forma más usada (en alemán «für die USA», no «für Vereinigte Staaten»). */
 const NOMBRE = {
-  en: { US: { a: 'the United States', t: 'United States' }, GB: { a: 'the United Kingdom', t: 'UK' } },
-  de: { US: { a: 'die USA', t: 'USA', d: 'den USA' }, GB: { a: 'Großbritannien', t: 'Großbritannien' } },
-  es: {},
+  en: { US: { a: 'the United States', t: 'United States' }, GB: { a: 'the United Kingdom', t: 'UK' }, TR: { a: 'Turkey', t: 'Turkey' }, HK: { a: 'Hong Kong', t: 'Hong Kong' } },
+  de: { US: { a: 'die USA', t: 'USA', d: 'den USA' }, GB: { a: 'Großbritannien', t: 'Großbritannien' }, HK: { a: 'Hongkong', t: 'Hongkong' } },
+  // Intl nombra a Hong Kong «RAE de Hong Kong (China)», que nadie escribe en un buscador ni cabe en un título.
+  es: { HK: { a: 'Hong Kong', t: 'Hong Kong' } },
 };
 // AN (Antillas Neerlandesas) es un código ISO retirado en 2010 que Wanderly sigue usando, sin
 // decir qué islas cubre. Intl lo nombra «Curazao», que no es lo mismo: se nombra como lo que es.
@@ -26,7 +27,7 @@ export function nombre(lang, cc, forma = 'a') {
   if (o && forma === 'd' && o.a) return o.a;
   return new Intl.DisplayNames([lang === 'es' ? 'es-MX' : lang], { type: 'region' }).of(cc);
 }
-export const SLUG_FIJO = { de: { US: 'usa', GB: 'grossbritannien' } };
+export const SLUG_FIJO = { de: { US: 'usa', GB: 'grossbritannien', HK: 'hongkong' }, es: { HK: 'hong-kong' }, en: { HK: 'hong-kong', TR: 'turkey' } };
 
 /* ───────────────────────────── HUB ───────────────────────────── */
 export const HUB = {
@@ -261,7 +262,7 @@ export function destinoRespuesta(lang, cc, r) {
   const cap = { es: `Plan de datos más barato por tamaño para ${a}`, en: `Cheapest data plan by size for ${a}`, de: `Günstigster Datentarif je Größe für ${a}` }[lang];
   const tabla = r.tiers.length >= 2 ? `<table><caption>${cap}</caption><thead><tr>${col.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${
     r.tiers.map((x) => `<tr><th scope="row">${r.gbTxt(x.gb)}</th><td>${r.money(x.precio, x.mon)}${x.conv != null ? `<br><small>≈ ${r.money(x.conv, r.monedaConv)}</small>` : ''}</td><td>${r.diasTxt(x.dias)}</td><td>${x.prov}</td></tr>`).join('')}</tbody></table>` : '';
-  const html = `<section class="es-ed es-resp" aria-labelledby="es-resp-h"><h2 id="es-resp-h">${H}</h2><p>${frase.replace(r.money(m.precio, m.mon), `<strong>${r.money(m.precio, m.mon)}</strong>`)}</p>${tabla}<p class="es-resp-pie"><small>${pie}</small></p></section>`;
+  const html = `<section class="es-ed es-resp" id="es-resp" aria-labelledby="es-resp-h"><h2 id="es-resp-h">${H}</h2><p>${frase.replace(r.money(m.precio, m.mon), `<strong>${r.money(m.precio, m.mon)}</strong>`)}</p>${tabla}<p class="es-resp-pie"><small>${pie}</small></p></section>`;
   void d;
   const tierTxt = r.tiers.map((x) => `${r.gbTxt(x.gb)}: ${{ es: 'desde', en: 'from', de: 'ab' }[lang]} ${r.money(x.precio, x.mon)} (${r.diasTxt(x.dias)}, ${x.prov})`).join('; ');
   return { html, q: H, a: `${frase}${tierTxt ? ' ' + tierTxt + '.' : ''} ${pie}` };
@@ -283,7 +284,7 @@ export function hubRespuesta(lang, filas, fechaCatalogo, monedaConv, money) {
     en: `Indicative conversion; catalogues as of ${f}. Confirm the total on the provider’s page.`,
     de: `Unverbindliche Umrechnung; Kataloge vom ${f}. Prüfe den Gesamtbetrag auf der Seite des Anbieters.`,
   }[lang];
-  const html = `<section class="es-ed es-resp" aria-labelledby="es-resp-h"><h2 id="es-resp-h">${H}</h2><p>${intro}</p><table><thead><tr>${col.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${
+  const html = `<section class="es-ed es-resp" id="es-resp" aria-labelledby="es-resp-h"><h2 id="es-resp-h">${H}</h2><p>${intro}</p><table><thead><tr>${col.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${
     filas.map((x) => `<tr><th scope="row"><a href="${x.url}">${x.nombre}</a></th><td>${x.precio}${x.conv != null ? `<br><small>≈ ${money(x.conv, monedaConv)}</small>` : ''}</td><td>${x.plan}</td><td>${x.prov}</td></tr>`).join('')}</tbody></table><p class="es-resp-pie"><small>${pie}</small></p></section>`;
   const a = filas.slice(0, 5).map((x) => `${x.nombre}: ${{ es: 'desde', en: 'from', de: 'ab' }[lang]} ${x.precio} (${x.plan})`).join('; ');
   return { html, q: H, a: `${intro} ${a}. ${pie}` };
