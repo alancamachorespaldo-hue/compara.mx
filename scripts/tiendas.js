@@ -174,7 +174,7 @@ export const TIENDAS = {
     // 5% para el cliente en productos eSIM y planes regionales elegibles. El 10% de comisión es interno
     // y NUNCA se enseña como descuento. El enlace directo que mandaron (evasim.com/discount/COMPARALO) no
     // lleva seguimiento de Awin, así que no se publica: el código se escribe al pagar, tras nuestro enlace.
-    cupon: { codigo: 'COMPARALO', descuento: 5, activo: true, confirmado: '2026-12-22', nota: 'Confirmado por EVASIM en Awin el 22-dic-2026.' },
+    cupon: { codigo: 'COMPARALO', descuento: 5, activo: true, tarjeta: true, confirmado: '2026-12-22', nota: 'Confirmado por EVASIM en Awin el 22-dic-2026.' },
     condiciones: 'Comisión 10% por venta validada, cookie 30 días; prohíbe pujar por la marca (EVASIM, EvaSim, evasim.com y términos de marca); solo códigos autorizados por EVASIM.',
   },
   simlocal: {
@@ -284,7 +284,7 @@ export function cuponDe(id) {
 /**
  * promoDe(id) — la TARJETA de promocion de una tienda, o null: el mismo codigo publicable de
  * cuponDe() mas el enlace rastreado por el que se llega a la tienda desde esa tarjeta. Solo la
- * tienen las tiendas con `cupon.tarjeta` (hoy Sim Local); las demas se quedan con su chip en
+ * tienen las tiendas con `cupon.tarjeta` (hoy EVASIM y Sim Local); las demas se quedan con su chip en
  * cada tarjeta de plan y nada mas, para no convertir el listado en una pared de anuncios.
  *
  * El enlace es el de la creatividad oficial de Awin (`cread.php` con nuestro `r=`), no una URL
