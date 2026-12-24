@@ -504,7 +504,7 @@ function normalizarSimlocal(r, ctx) {
 
 const ADAPTADORES = {
   simbye: { normalizar: normalizarSimbye, columnas: ['id', 'title', 'price', 'aw_deep_link', 'product_detail', 'link'], env: 'ESIM_SIMBYE_FEED_URL', feedAwin: true },
-  wanderly: { normalizar: normalizarWanderly, columnas: ['product_id', 'sku', 'name', 'coverage', 'data_gb', 'data_type', 'plan_kind', 'validity_days', 'price', 'currency', 'free', 'terms', 'buy_url'], env: 'ESIM_WANDERLY_CATALOG_URL', feedAwin: true },
+  wanderly: { normalizar: normalizarWanderly, columnas: ['product_id', 'sku', 'name', 'coverage', 'data_gb', 'data_type', 'plan_kind', 'validity_days', 'price', 'currency', 'free', 'terms', 'buy_url'], env: 'ESIM_WANDERLY_CATALOG_URL' },
   evasim: { normalizar: normalizarEvasim, columnas: ['aw_deep_link', 'product_name', 'search_price', 'currency', 'merchant_product_id', 'merchant_deep_link', 'last_updated'], env: 'ESIM_EVASIM_FEED_URL', feedAwin: true },
   simlocal: { normalizar: normalizarSimlocal, columnas: ['aw_deep_link', 'product_name', 'search_price', 'currency', 'merchant_product_id', 'description', 'custom_4', 'custom_5', 'custom_6', 'custom_7', 'custom_8'], env: 'ESIM_SIMLOCAL_FEED_URL', feedAwin: true },
 };

@@ -132,10 +132,10 @@ export const TIENDAS = {
     // importar-esim.mjs arma el enlace de Awin con awinDeepLink() y `buy_url` como destino.
     advertiserId: '132005',
     publisherId: '3148038',
-    // Awin SÍ publica su catálogo: feed 119536 («Wanderly eSIM plans», formato clásico). Se
-    // declara el id porque, sin él, se exige el formato Google que necesita Simbye y el de
-    // Wanderly no existe en ese formato. Hasta el 24-dic-2026 su catalog.csv llegaba a mano.
-    feedId: '119536',
+    // Awin publica su catálogo (feed 119536, «Wanderly eSIM plans», formato clásico), pero NO con
+    // las columnas de Wanderly: los datos del plan van dentro de `specifications` y de una
+    // `description` generada, así que leerlo pide un adaptador propio. Hasta entonces el feedId
+    // se queda sin declarar y su catalog.csv sigue llegando a mano (24-dic-2026).
     fuente: 'catalogo-publico',
     moneda: 'USD',                 // catalog.csv trae currency=USD en las 6,870 filas
     // Deep link estándar de Awin (el mismo formato que trae el feed de Simbye):
