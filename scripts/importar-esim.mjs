@@ -539,6 +539,16 @@ function importar(tienda, fuente) {
     if (p.act && (!maxAct || p.act > maxAct)) maxAct = p.act;
   }
   rep.validas = planes.size;
+  // Ni una fila válida teniendo filas: el archivo no es el que espera el adaptador (otro juego de
+  // columnas, otro idioma, otra tienda). Sin ver la cabecera y una fila no hay forma de saber con
+  // qué mapearlo, y la descarga no se puede repetir a mano: la URL lleva la llave de Awin.
+  if (!rep.validas && datos.length) {
+    const r0 = datos[0];
+    rep.cabecera = H;
+    rep.primeraFila = Object.fromEntries(H.map((h, i) => [h, String(r0?.o?.[h] ?? r0?.c?.[i] ?? '')]).filter(([, v]) => v !== ''));
+    console.log(`· ${tienda}: ninguna fila válida. Cabecera (${H.length}): ${H.join(', ')}`);
+    console.log(`· ${tienda}: primera fila con datos: ${JSON.stringify(rep.primeraFila).slice(0, 1200)}`);
+  }
   // Fecha del catálogo: la más nueva de las filas si el catálogo trae fecha; si no, la del archivo.
   rep.fechaCatalogo = maxAct || fuente.fechaArchivo;
   rep.fechaCatalogoOrigen = maxAct ? 'last_updated más reciente del catálogo' : 'fecha del archivo descargado (el feed no trae fecha por fila)';
