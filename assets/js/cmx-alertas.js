@@ -35,7 +35,7 @@
   /* Llave PÚBLICA para las notificaciones: la que devuelve la acción `push_clave`.
      Vacía = la función del servidor todavía no las atiende, y entonces la opción no
      se enseña en ningún sitio: nunca un botón que no pueda cumplir. */
-  var PUSH_KEY = window.CMX_PUSH_KEY || '';
+  var PUSH_KEY = window.CMX_PUSH_KEY || 'BOReNVNEBbZCZJK2pd2VnNpAKFmKu_yiArCoNOlmgo816p7xbI_VCoIh21yo8THPWmTml1d5z8eSo69uWSduXZg';
 
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
