@@ -76,8 +76,36 @@ function campo(html, nombre) {
   return m ? m[1] : '';
 }
 
+/* Lo que la página OCULTA no se busca. `sync-pausas.js` no saca del array lo pausado o
+   sin enlace: deja la ficha y escribe un `<script id="pausas">` que la página aplica al
+   abrir. Leer solo el array metía en el buscador 243 productos que su propia página no
+   enseña (24-dic-2026). Es la misma regla del bloque PAUSAS de las páginas: se cae el
+   que se queda sin ninguna tienda, y una oferta vigente de HONOR cuenta como tienda. */
+const HONOR_CAIDA = ['pausada', 'agotado', 'omitida', 'no_existe'];
+const ofertaHonor = (p) => (Array.isArray(p.ofertas) ? p.ofertas : []).find((o) => o && o.tienda === 'honor'
+  && o.link && typeof o.precio === 'number' && !HONOR_CAIDA.includes(o.estado));
+
+function pausasDe(html, file) {
+  const m = /<script[^>]*id="pausas"[^>]*>([\s\S]*?)<\/script>/.exec(html);
+  if (!m) return {};
+  try { return JSON.parse(m[1] || '{}'); } catch (e) { throw new Error(file + ': el bloque de pausas no se puede leer'); }
+}
+
+/** El producto como queda tras las pausas, o null si su página no lo enseña. */
+function trasPausa(p, z) {
+  if (!z) return p;
+  const q = { ...p };
+  if (z.ml) {
+    const h = ofertaHonor(p);
+    q.linkML = null; q.precioML = null; q.precio = h ? h.precio : null;
+  }
+  if (z.amz) q.linkAmz = null;
+  return q.linkML || q.linkAmz || ofertaHonor(q) ? q : null;
+}
+
 const cats = [];
 const prods = [];
+let ocultos = 0;
 const marcas = [];           // marca tal como se escribe
 const marcaIdx = new Map();  // marca normalizada → índice
 const saltadas = [];
@@ -119,10 +147,14 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
   const lista = htmlDestino.includes('CmxList') ? 1 : 0;
   const url = '/' + destino.replace(/index\.html$/, '');
 
+  const pausas = pausasDe(destino === file ? htmlDestino : fs.readFileSync(path.join(RAIZ, file), 'utf8'), file);
+
   const ci = cats.length;
   let n = 0;
-  for (const p of planos) {
-    if (p.id == null) continue;
+  for (const crudo of planos) {
+    if (crudo.id == null) continue;
+    const p = trasPausa(crudo, pausas[crudo.id]);
+    if (!p) { ocultos++; continue; }
     const precio = typeof p.precioML === 'number' ? p.precioML
       : (typeof p.precio === 'number' ? p.precio : null);
     // Sin enlace y sin precio el producto está oculto de su propia página.
@@ -169,4 +201,5 @@ for (const c of cats) {
   console.log(`  ${c.k.padEnd(26)} ${String(n).padStart(4)} productos · ${c.u}${c.l ? '' : ' (sin listado: no abre el producto)'}`);
 }
 console.log(`${aplicar ? 'Escrito' : 'Se escribiría'} assets/data/buscador.json · ${prods.length} productos · ${marcas.length} marcas · ${kb} KB`);
+if (ocultos) console.log(`Ocultos en su página, fuera del buscador: ${ocultos}`);
 if (saltadas.length) console.log(`Fuera (${saltadas.length}): ${saltadas.join(', ')}`);
