@@ -999,10 +999,8 @@ ${JSON.stringify(ld)}
 
   <div class="pp-cols">
   <article class="pp-main">
-    <!-- ENCABEZADO COMPACTO: la foto, el nombre, el botón de compra y el campo
-         de correo en el mismo bloque. Lo que trae a alguien a esta página es
-         «¿cuánto cuesta y me avisas si baja?», así que las dos acciones están
-         arriba, sin tener que desplazar. -->
+    <!-- ENCABEZADO COMPACTO: la foto, el nombre y el botón de compra en el
+         mismo bloque, para que el precio y su gráfica entren en la primera pantalla. -->
     <header class="pp-hd">
       ${p.i ? `<img class="pp-img" src="${esc(p.i)}" alt="${esc(nom)}" width="112" height="112" loading="eager">` : ''}
       <div class="pp-hd-tx">
@@ -1010,7 +1008,6 @@ ${JSON.stringify(ld)}
         <p class="pp-sub">Abrimos su publicación en ${esc(tienda.nombre)} todos los días y anotamos lo que cuesta: <strong>${r.n} días registrados</strong> desde el ${fechaLarga(DESDE)}${r.cambios === 0 ? ', sin un solo cambio de precio' : `, con ${r.cambios} ${r.cambios === 1 ? 'cambio' : 'cambios'} de precio`}.</p>
       </div>
       <div class="pp-hd-cta">${botonTienda(p.l, tienda, nom, hoy)}</div>
-      <div class="pp-hd-al"><div class="pp-alerta" data-pp-alerta></div></div>
     </header>
 
     <section class="pp-cifras" aria-label="Precio de hoy y del periodo">
@@ -1041,6 +1038,11 @@ ${JSON.stringify(ld)}
         ? 'No cambió de precio en todo el periodo.'
         : `Cambió de precio ${r.cambios} ${r.cambios === 1 ? 'vez' : 'veces'}.`}${r.huecos ? ` ${r.huecos} ${r.huecos === 1 ? 'día sin registro' : 'días sin registro'} (pausado o sin stock): la línea se corta ahí y no se rellena.` : ''}</figcaption>
     </figure>
+
+    <!-- EL AVISO, DESPUÉS DE LA GRÁFICA (dic-2026). Iba en el encabezado, pero quien llega
+         viene de un enlace que dice «Historial de precios»: primero se le enseña eso y
+         luego se le ofrece el correo. -->
+    <div class="pp-alerta" data-pp-alerta></div>
 
     <section class="pp-tabla">
       <h2>Historial de precio de ${esc(nom)}, día por día</h2>

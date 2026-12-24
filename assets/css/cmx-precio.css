@@ -114,7 +114,7 @@
    LOS DOS VALORES ESTAN MEDIDOS EN EL NAVEGADOR, no estimados: 178 px a 1280
    de ancho y 217 px a 375, donde la caja se apila. Si el formulario cambia,
    esto se queda corto y vuelve el salto: volver a medirlo y cambiar los dos. */
-.pp-alerta { margin: 20px 0 0; }
+.pp-alerta { margin: 20px 0 26px; }
 .cmx-js .pp-alerta { min-height: 180px; }
 @media (max-width: 560px) { .cmx-js .pp-alerta { min-height: 218px; } }
 .pp-alerta .cmx-al { margin: 0; }
@@ -186,12 +186,11 @@
    que alguien viene a hacer —comprar o pedir aviso— quedan en la primera
    pantalla, sin desplazar. En móvil se apilan: foto y nombre en una fila, y
    cada acción a lo ancho debajo. */
-.pp-hd { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "img tx cta" "al al al";
+.pp-hd { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "img tx cta";
   gap: 12px 16px; align-items: center; border: 1px solid #e3e9e6; border-radius: 16px; padding: 16px; background: #fff; }
 .pp-img { grid-area: img; width: 112px; height: 112px; object-fit: contain; align-self: start; }
 .pp-hd-tx { grid-area: tx; min-width: 0; }
 .pp-hd-cta { grid-area: cta; }
-.pp-hd-al { grid-area: al; }
 .pp-hd h1 { margin: 0 0 4px; font-size: 25px; font-weight: 800; letter-spacing: -.7px; line-height: 1.15; }
 .pp-sub { margin: 0; font-size: 13.5px; color: #5d6b65; line-height: 1.5; }
 /* El aviso de afiliados va al FINAL de la página: tiene que estar y estar
@@ -268,7 +267,7 @@
 .pp-v-otra:hover { text-decoration: underline; color: #006847; }
 
 @media (max-width: 760px) {
-  .pp-hd { grid-template-areas: "img tx" "cta cta" "al al"; grid-template-columns: auto minmax(0, 1fr); padding: 14px; }
+  .pp-hd { grid-template-areas: "img tx" "cta cta"; grid-template-columns: auto minmax(0, 1fr); padding: 14px; }
   .pp-img { width: 84px; height: 84px; }
   .pp-hd h1 { font-size: 21px; }
   .pp-ejeY, .pp-plot { height: 148px; }
