@@ -86,6 +86,8 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Punto de partida para IndexNow (ver el último paso): lo que había antes de este commit.
+          echo "INDEXNOW_DESDE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           # Por nombre: solo lo que produce esta corrida (incluye páginas nuevas y borradas
           # dentro de esas rutas).
           git add esim en/esim de/esim assets/data/esim scripts/esim sitemap.xml
@@ -105,3 +107,14 @@ jobs:
             echo "Push rechazado (intento $intento de 3); vuelvo a traer el remoto."
           done
           exit 1
+
+      # Igual que en precios-por-link.yml: DESPUÉS del push y con espera, porque GitHub Pages
+      # tarda 1-2 min y avisar antes mandaría a Bing a leer la página vieja. Las páginas de eSIM
+      # las regenera este workflow (no el de precios), así que sin este paso nadie le dice a
+      # Bing que cambiaron. Nunca tumba la corrida; un aviso perdido se manda solo mañana.
+      - name: Avisar a IndexNow qué páginas de eSIM cambiaron
+        if: success()
+        continue-on-error: true
+        run: |
+          sleep 150
+          node scripts/indexnow.mjs --desde="$INDEXNOW_DESDE" --hasta=HEAD --aplicar
