@@ -2,7 +2,8 @@
 
 Comparador de eSIM de viaje dentro de comparalo.mx. Mismo sitio, mismo estilo (`cmx-list.css` +
 `assets/css/cmx-esim.css`), mismo registro de tiendas (`scripts/tiendas.js`). No hay módulo de
-Awin aparte: Simbye, Wanderly y EVASIM son tres entradas más del registro, con `vertical:'esim'`.
+Awin aparte: Simbye, Wanderly, EVASIM y Sim Local son cuatro entradas más del registro, con
+`vertical:'esim'`.
 
 ## Rutas
 
@@ -16,7 +17,7 @@ porque quien no habla español ni alemán entiende antes el inglés. El idioma *
 IP: se sugiere con una barra según el idioma del navegador, el selector está siempre visible y la
 elección se guarda en `localStorage.cmx-lang`.
 
-**Qué se indexa:** un destino con ≥2 proveedores (y siempre México). Con Simbye, Wanderly y EVASIM,
+**Qué se indexa:** un destino con ≥2 proveedores (y siempre México). Con Simbye, Wanderly, EVASIM y Sim Local,
 hoy son las 39 páginas; con un solo proveedor lleva `noindex,follow`, porque no compara nada. Un destino solo tiene
 página con ≥8 planes y ≥4 que cubran solo ese país.
 
@@ -50,9 +51,10 @@ con `loading="lazy"`, el contenedor reserva el alto con `aspect-ratio` (nada sal
 ## Flujo de datos
 
 ```
-feed Simbye (Awin, EUR) ─┐
-feed EVASIM (Awin, EUR) ─┤─ importar-esim.mjs ─► scripts/esim/planes.json      (con la fila y el texto crudo de origen)
-catalog.csv Wanderly ────┘                      scripts/esim/esim-report.json (errores y avisos por fila)
+feed Simbye   (Awin, EUR) ─┐
+feed EVASIM   (Awin, EUR) ─┤
+feed Sim Local(Awin, USD) ─┤─ importar-esim.mjs ─► scripts/esim/planes.json      (con la fila y el texto crudo de origen)
+catalog.csv Wanderly ──────┘                      scripts/esim/esim-report.json (errores y avisos por fila)
                                                 scripts/esim/historico-esim.json (puntos de cambio de precio)
                                                 assets/data/esim/destinos.json + planes/<CC>.json  (lo que baja el navegador)
 Frankfurter (BCE) ─ esim-tipos-cambio.mjs ─► assets/data/esim/tipos-cambio.json
@@ -63,7 +65,7 @@ Frankfurter (BCE) ─ esim-tipos-cambio.mjs ─► assets/data/esim/tipos-cambio
 
 ```
 node scripts/esim-tipos-cambio.mjs
-node scripts/importar-esim.mjs --simbye=<feed.csv|.zip|.gz> --wanderly=<catalog.csv> --evasim=<feed.csv|.zip>
+node scripts/importar-esim.mjs --simbye=<feed.csv|.zip|.gz> --wanderly=<catalog.csv> --evasim=<feed.csv|.zip> --simlocal=<feed.csv|.zip>
 node scripts/generar-esim.mjs
 node scripts/generar-sitemap.js
 node scripts/check-site.js
@@ -87,6 +89,16 @@ node scripts/check-site.js
   (`pclick.php?p=<producto>&a=3148038&m=130691`), no el `cread.php?…&ued=` de Simbye. Se publica
   tal cual; por eso `esEnlaceAwinDe()` reconoce los DOS formatos (si no, los 2,687 planes se
   caían en el candado final). Cada enlace abre la VARIANTE exacta del plan en evasim.com.
+- **Sim Local:** el feed trae `aw_deep_link` en el mismo formato corto que EVASIM
+  (`pclick.php?p=…&a=3148038&m=87123`) en las 497 filas, y cada uno abre el PLAN exacto. Se
+  publica tal cual. **No se le pega el `?discount=COMPARALO`** que documenta su guía de
+  onboarding: ese parámetro es para una URL de `simlocal.com` y aquí lo que se publica es el
+  enlace de Awin, cuyo destino resuelve Awin; añadírselo sin poder comprobar que la redirección
+  conserva la atribución se jugaría la comisión del clic. El código se escribe al pagar. Por lo
+  mismo **no se publican los `tidd.ly`** que mandó el anunciante (uno para todos los planes y
+  otro para México): son enlaces cortos que `esEnlaceAwinDe()` no puede verificar como nuestros.
+  Donde hacía falta un enlace de marca —la tarjeta de promoción— va el `cread.php` de su
+  creatividad oficial, que sí lleva nuestro `r=3148038`.
 - **Wanderly:** `url` y `buy_url` del catálogo **no son enlaces de afiliado**. El importador arma
   el enlace de Awin con `awinDeepLink('wanderly', buy_url)` y el awinmid **132005** (el `v=` de su
   código de banner en Awin, 21-dic-2026).
@@ -94,8 +106,27 @@ node scripts/check-site.js
   www.awin1.com, awinmid y awinaffid de esa tienda, con `ued`). `check-site.js` lo vuelve a
   comprobar sobre `assets/data/esim/planes/*.json`.
 - El aviso de afiliados aparece en cada página (bloque bajo el hero y en el pie) y en
-  `/aviso-afiliados/` (la tarjeta «Proveedores de eSIM» nombra a Simbye y Wanderly: actualizarla
-  al sumar un proveedor).
+  `/aviso-afiliados/` (la tarjeta «Proveedores de eSIM» nombra a los cuatro proveedores y los
+  códigos autorizados: actualizarla al sumar un proveedor o un código).
+
+## La tarjeta de promoción (Sim Local, 23-dic-2026)
+
+Un código confirmado ya salía como chip en CADA tarjeta de esa tienda (`cuponDe()`). Sim Local
+tiene además una **tarjeta propia dentro del listado**, con la misma caja que las de plan
+(`.cl-card .es-card`), marcada «Promoción»: logo, «10% de descuento en Sim Local», el código en
+un recuadro con botón de copiar, la nota de que lo aplica la tienda al pagar y un botón al
+enlace rastreado. Reglas:
+
+- La enciende **solo** `cupon.tarjeta: true` en `tiendas.js` (`promoDe()`), así que hoy la tiene
+  Sim Local y nadie más: con una por proveedor el listado sería una pared de anuncios.
+- Sale **solo si esa tienda tiene planes en la lista que se está viendo**. Anunciar el descuento
+  de un proveedor que no cubre este destino es ruido.
+- La pinta el navegador (`ponerPromos`), como los banners, porque es publicidad y no contenido
+  indexable. Es UN nodo que se mueve entre repintados, igual que el banner.
+- **El precio de las tarjetas no se rebaja**, y la nota lo dice: el descuento lo aplica la tienda
+  al pagar, así que restarlo aquí enseñaría un precio que no existe. La misma regla de EVASIM.
+- Eventos GA4: `affiliate_click_esim` con `page_section: 'esim_promo'` en el botón, y
+  `esim_cupon_copiar` al copiar el código.
 - **Banners:** `banner: {s, q}` en `tiendas.js` + `awinBanner(id)` reproducen el código de Awin tal
   cual. `cmx-esim.js` los mete como **una tarjeta más del listado** (posiciones 4, 12 y 20, un
   proveedor en cada una, solo si ese proveedor tiene planes en la lista), marcada **Publicidad**.
@@ -155,6 +186,11 @@ Simbye (5-dic-2026), Wanderly (13-nov-2026) y EVASIM (guía de afiliación, 22-d
 - **Simbye, puntos 2 y 4:** solo se publican códigos que Simbye nos asigne en Awin (hoy ninguno);
   cashback o incentivos, solo con su permiso por escrito.
 - **Simbye, punto 8:** logos sin modificar; los banners del media kit se pueden recortar o escalar.
+- **Sim Local** (programa de Awin, aceptado el 23-dic-2026, anunciante 87123). Código
+  **`COMPARALO`, 10% en todos sus planes**, confirmado por el anunciante: vive en `tiendas.js`
+  (`simlocal.cupon.activo: true`, `confirmado: '2026-12-23'`) y para apagarlo basta `activo:
+  false` y volver a correr `generar-esim.mjs`. Como en EVASIM, el descuento **no se resta del
+  precio**. Nada de búsqueda pagada, por la regla del sitio.
 - **EVASIM:** comisión 10% por venta validada, cookie 30 días. Prohíbe **pujar por la marca**
   («EVASIM», «EvaSim», «evasim.com» y términos de marca) —ya cubierto por la regla del sitio de
   no pagar búsqueda— y solo permite publicar **códigos de descuento expresamente autorizados**.
@@ -289,6 +325,68 @@ fr 119062) y se importa el **español**, así que el `n` que sale bajo el títul
 en español también en `/en/esim/` y `/de/esim/` (Simbye ya hace lo contrario: sus nombres están en
 inglés en las páginas en español). El dato comparable —GB, días, precio— no depende del idioma.
 
+### Sim Local (feed clásico de Awin `87123-95639-en_MX`, 497 filas, 86 columnas, 29 con datos)
+
+Es el feed **más rico de los cuatro** en lo que de verdad se compara: el país en ISO, los GB, los
+días y el precio vienen en COLUMNAS, no escondidos en el nombre como en EVASIM.
+
+| Columna | Campo | Nota |
+|---|---|---|
+| `merchant_product_id` (si falta, `mpn`, luego `aw_product_id`) | `sku` | único en las 497 filas |
+| `product_name` | `n` | «Mexico 1 GB», «EE 15Gb United Kingdom» |
+| `search_price`, `currency` | `precio`, `mon` | USD en las 497 filas (de USD 4 a USD 84.50) |
+| `aw_deep_link` | `link` | `pclick.php` con `a=3148038&m=87123`, en las 497 filas |
+| `merchant_deep_link` | `fuentes.destino` | `shop.simlocal.com/plan-details/…`; **no es de afiliado** |
+| `custom_7` (+ `custom_5` para desempatar) | `paises` | ISO de 2 o de 3 letras |
+| `custom_6` × `custom_4` | `gb` | unidad `GB` en las 497 |
+| `custom_8` | `dias` | 3, 7, 14, 15 o 30 |
+| `description` | `ops`, `red`, `hotspot`, `recarga`, `tel` | solo lo que AFIRMA (ver abajo) |
+| `is_for_sale`, `in_stock` | — | hoy `1` en las 497; si llegan en `0`, el plan no se publica |
+| — | `act` | el feed no trae fecha por fila: vale la del archivo |
+
+**Lo que no se publica (9 filas de 497):** `custom_7 = NA` sin ser Namibia y `custom_7 = EU`. Las
+dos son el «no aplica» de los paquetes REGIONALES —Global, Latin America, Orange Holiday EU,
+Orange World, Wisesim—, que el feed no enumera: un plan regional sin su lista de países no se
+puede poner en la página de ningún destino ni comparar con nada. Misma regla que en EVASIM.
+Dos cuidados que no son teóricos:
+
+- **`NA` es Namibia en ISO**, y aquí marca «no aplica». Se distingue por el NOMBRE del destino
+  (`custom_5`), no por el código: si alguna vez llega una Namibia de verdad, entra.
+- **`EU` lo da Intl por bueno** como «región», así que sin el filtro `NO_PAIS` los dos «Orange
+  Holiday EU» (36 países que el feed no lista) creaban un destino «EU» con su página y su
+  bandera. La primera corrida los publicó así; de ahí el filtro.
+
+**Los códigos de tres letras** (`BHS`, `BES`, `VGB`, `CIV`, `MAC`, `ANT`, `PSE`, `COD`, `TCA`) son
+una tabla de GRAFÍAS del mismo país, como `ALIAS_PAIS_ES` en EVASIM. `MAF` viene en dos filas que
+son dos sitios distintos —la mitad francesa (`MF`) y la neerlandesa (`SX`) de la isla—, así que
+esas dos las decide el nombre del destino y no el código.
+
+**De la descripción solo se lee lo que AFIRMA.** Tiene dos plantillas y ninguna cubre todo, así
+que lo que no dice queda en `null` y la tarjeta escribe «dato no proporcionado»:
+
+| | Plantilla A (303 filas, Smartroam) | Plantilla B (192 filas) |
+|---|---|---|
+| ejemplo | «…runs on the ONE Telecommunications and VODAFONE ALBANIA SH.A. mobile networks in Albania… Data tethering is allowed… data only and so does not come with a local number.» | «This eSIM doesn't come with a phone number. LTE Data-only eSIM. Rechargeable online with no expiry. Operates on the Flow network in Anguilla.» |
+| da | `ops`, `hotspot`, `tel` | `tel`, `red`, `recarga`, `ops` |
+
+Hoy: 438 con operador, 308 con hotspot, 144 con red, 140 recargables, 463 que dicen algo sobre el
+número. Tres cosas que **no** se escriben, y cada una por un motivo:
+
+- «runs on **multiple** mobile networks» no nombra a nadie: no es un operador, queda en `null`.
+- «The access to 5G **depends on** the coverage available in the location» no es una red
+  prometida: solo se lee la generación cuando el propio producto la declara
+  (`LTE|5G|4G|3G Data-only eSIM`, `up to 4G speeds`). `LTE` se guarda como `4G`.
+- `kyc` siempre `null`: ninguna de las 497 descripciones habla de verificación de identidad.
+
+**`tel: true`, el caso nuevo.** Los tres planes `EE … United Kingdom` dicen «This eSim comes with
+a UK phone number» pero **no dan el prefijo**, y `p.tel` se pintaba como el prefijo (`+33`, `+44`
+de Simbye). Con el valor `true` la tarjeta y la comparativa escriben «Sí» con la etiqueta llana
+(sin la de «con prefijo»), en vez de «Incluye número con prefijo: true». Caen en el segmento
+`numero`, que es donde tienen que caer: no se comparan con un plan de solo datos.
+
+**Un aviso vivo:** «Egypt 5GB 30 Days» trae `custom_6` vacío y los GB se leen de su nombre, que es
+del propio comercio y coincide con `custom_6` en las otras 496 filas. Sale en el reporte.
+
 ## Monedas
 
 Precio y moneda originales siempre visibles; al lado, «≈» en MXN (o la moneda elegida, guardada
@@ -308,6 +406,9 @@ conversión (y lo dice).
   del botón «Ver en»** (en una pastilla blanca, porque el verde de Simbye se perdería sobre el del
   botón; en alemán va en medio de la frase, «Bei [logo] ansehen»), en la portada y la tabla de la
   comparativa, y en la barra de planes elegidos. Nunca recortados ni redondeados.
+- `assets/img/tiendas/simlocal.png`: el ícono oficial del perfil de Awin (87123.png, 168×84), sin
+  modificar. Ya trae el nombre dentro («sim LOCAL»), así que sirve de `logo` y de `logotipo` a la
+  vez y la tarjeta no escribe «Sim Local» dos veces, igual que con EVASIM.
 - `assets/img/tiendas/evasim.png` (ícono oficial del perfil de Awin, 130691.png) y
   `evasim-logotipo.png`: el mismo archivo recortado a su contenido (157×78), porque el logo
   oficial de evaSIM YA trae el nombre y repetirlo al lado se leía «evaSIM EVASIM». Solo se quitó
@@ -328,4 +429,14 @@ Un clic en cualquier parte de la tarjeta la elige (o la quita) para comparar, me
    `feedId` (120265, el español): su catálogo solo existe en formato clásico de Awin, así que la
    regla de «formato Google» de Simbye no le sirve. `ESIM_EVASIM_FEED_URL` queda como opción
    para fijar la URL a mano. Falta comprobar la primera corrida en Actions.
-3. co:sim y Vodafone eSIM MX: cada una es una entrada en `tiendas.js` + su lector en `importar-esim.mjs`.
+3. Sim Local se baja como EVASIM, con `AWIN_FEED_API_KEY` y eligiendo el feed por su `feedId`
+   (95639, el LATAM en inglés y USD). `ESIM_SIMLOCAL_FEED_URL` queda como opción para fijar la
+   URL a mano. Falta comprobar la primera corrida en Actions: la importación del 23-dic-2026 se
+   hizo con el CSV que mandó el anunciante.
+4. **La API pública de Sim Local** (`api.gw-ecommerce.esimulatorservices.com/ecommerce/
+   product_offerings`, sin autenticación, cabeceras `X-APP-VERSION: 99.99.99` y `X-LOCALE`) da
+   lo mismo que el feed y además los países de los paquetes REGIONALES, que es justo lo que hoy
+   deja fuera a 9 planes. Queda anotada, no cableada: el apartado importa feeds de Awin y una
+   fuente viva por tienda es otro contrato que mantener. Si se usa, el enlace de afiliado sigue
+   saliendo del feed: la API no da ninguno.
+5. co:sim y Vodafone eSIM MX: cada una es una entrada en `tiendas.js` + su lector en `importar-esim.mjs`.

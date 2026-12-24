@@ -197,6 +197,21 @@ html:not([lang^="es"]) #sitenav-bar { display: none !important; }
 .es-bancard img { display: block; max-width: 100%; height: auto; border: 0; }
 .es-ban-ph { display: block; width: 100%; min-height: 160px; padding: 18px; border: 2px dashed #CBD5E1; border-radius: 12px; color: #64748b; font-size: 13.5px; line-height: 1.4; display: flex; align-items: center; justify-content: center; }
 
+/* Tarjeta de promocion de un proveedor (codigo de descuento confirmado). Misma caja que las
+   tarjetas de plan: cambia el contenido, no el molde. */
+.es-promocard { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: linear-gradient(180deg, #F4FBFA 0%, #fff 62%); border-color: #BDE3DF; }
+.es-promocard .es-ban-tag { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #64748b; }
+.es-promocard-logo { display: block; max-width: 150px; max-height: 44px; width: auto; height: auto; }
+.es-promocard-marca { font-size: 16px; font-weight: 800; color: #0f172a; }
+.es-promocard h3 { margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -.3px; color: #0B3B2A; }
+.es-promocard-cod { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; }
+.es-promocard-cod span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #64748b; }
+.es-promocard-cod code { font: 800 16px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; background: #fff; border: 1px dashed #45b2aa; border-radius: 10px; padding: 8px 12px; color: #0B3B2A; }
+.es-promocard-cod button { border: 1px solid #CBD5E1; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; }
+.es-promocard-cod button:hover { background: #F1F5F9; }
+.es-promocard-nota { margin: 0; font-size: 12.5px; line-height: 1.45; color: #475569; }
+.es-promocard .es-btn { margin-top: auto; width: 100%; justify-content: center; }
+
 /* Comparativa al estilo de la casa (cmx-list): piezas propias de eSIM, que no tiene fotos */
 .es-cmp-art .es-cmp-pill { display: grid; justify-items: center; gap: 2px; min-width: 104px; background: #fff; color: #0B3B2A; border-radius: 16px; padding: 12px 14px; font-weight: 800; font-size: 16px; }
 .es-cmp-art .es-cmp-pill small { font-size: 12.5px; font-weight: 600; color: #334155; }

@@ -125,7 +125,11 @@
     if (p.ops) specs += li(t.c_ops, esc(p.ops));
     specs += li(t.c_hotspot, p.hotspot ? esc(t.si) : nd);
     specs += li(t.c_recarga, p.recarga === true ? esc(p.recargaTipo === 'dias' ? t.c_recargaDias : p.recargaTipo === 'datos' ? t.c_recargaDatos : t.si) : p.recarga === false ? esc(t.no) : nd);
-    if (p.tel) specs += li(t.c_telPref || t.c_tel, esc(p.tel));
+    // p.tel es el PREFIJO cuando el proveedor lo dice (+33, +44) y `true` cuando solo afirma
+    // que incluye número sin decir cuál (los planes EE de Sim Local). Sin esta rama la tarjeta
+    // escribía «Incluye número con prefijo: true».
+    if (p.tel === true) specs += li(t.c_tel, esc(t.si));
+    else if (p.tel) specs += li(t.c_telPref || t.c_tel, esc(p.tel));
     if (p.kyc === false) specs += li(t.c_kyc, esc(t.c_kycNo));
     var tienda = (c.tiendas && c.tiendas[p.t] && c.tiendas[p.t].nombre) || p.t;
     /* Código de descuento del proveedor. Solo sale si el anunciante lo tiene AUTORIZADO y activo
@@ -360,6 +364,45 @@
     });
   }
 
+  /* ── Tarjeta de promoción, dentro del listado ──
+     Una tienda con código CONFIRMADO y `cupon.tarjeta` en tiendas.js (hoy solo Sim Local) tiene
+     además de su chip en cada tarjeta una tarjeta propia en el flujo, con la misma caja que las
+     demás (.cl-card .es-card). Solo sale si esa tienda tiene planes en la lista que se está
+     viendo: anunciar un descuento de un proveedor que no cubre este destino sería ruido.
+     El botón va al enlace RASTREADO de la creatividad oficial de Awin (cread.php con nuestro
+     r=3148038), no a un enlace directo de la tienda: un clic sin tracking no paga comisión. Y no
+     se le pega el ?discount=<codigo> que documenta la guía del proveedor, porque el destino de
+     ese enlace lo decide Awin y no podemos comprobar que la redirección conserve la atribución:
+     el código se escribe al pagar, que es lo que dice la nota. */
+  var PRO = {};
+  function promoNodo(k) {
+    if (PRO[k]) return PRO[k];
+    var pr = C.promos && C.promos[k]; if (!pr || !pr.codigo || !pr.href) return null;
+    var nom = (C.tiendas[k] || {}).nombre || k, lg = (C.tiendas[k] || {}).logotipo || (C.tiendas[k] || {}).logo;
+    var el = document.createElement('aside');
+    el.className = 'cl-card es-card es-promocard';
+    el.setAttribute('aria-label', fmt(t.promoTitulo, { pct: num(lang, pr.descuento, 0), tienda: nom }));
+    el.innerHTML = '<p class="es-ban-tag">' + esc(t.promoEtiqueta) + '</p>'
+      + (lg ? '<img class="es-promocard-logo" src="' + esc(lg) + '" alt="' + esc(nom) + '" loading="lazy" decoding="async">' : '<b class="es-promocard-marca">' + esc(nom) + '</b>')
+      + '<h3>' + esc(fmt(t.promoTitulo, { pct: num(lang, pr.descuento, 0), tienda: nom })) + '</h3>'
+      + '<p class="es-promocard-cod"><span>' + esc(t.promoCodigo) + '</span><code>' + esc(pr.codigo) + '</code>'
+      + '<button type="button" data-copiar="' + esc(pr.codigo) + '">' + esc(t.promoCopiar) + '</button></p>'
+      + '<p class="es-promocard-nota">' + esc(fmt(t.promoNota, { tienda: nom })) + '</p>'
+      + '<a class="es-btn es-btn--marca" href="' + esc(pr.href) + '" target="_blank" rel="sponsored nofollow noopener" data-promo="' + esc(k) + '">'
+      + esc(fmt(t.promoBoton, { tienda: nom })) + ' <span aria-hidden="true">&#8599;</span></a>';
+    return (PRO[k] = el);
+  }
+  function ponerPromos(grid, lst) {
+    Object.keys(PRO).forEach(function (k) { if (PRO[k].parentNode) PRO[k].parentNode.removeChild(PRO[k]); });
+    if (!lst.length || !C.promos) return;
+    uniq(lst.map(function (p) { return p.t; })).filter(function (k) { return C.promos[k]; }).forEach(function (k, i) {
+      var n = promoNodo(k); if (!n) return;
+      var cards = grid.querySelectorAll('.es-card:not(.es-bancard):not(.es-promocard)');
+      var ref = cards[6 + i * 8] || null;      // arriba, pero después de ver unos planes
+      if (ref) grid.insertBefore(n, ref); else grid.appendChild(n);
+    });
+  }
+
   /* Barra de viaje sobre el listado (el hueco de la fila de «Ordenar» en escritorio): los
      mismos origen, destino y «otro país» del hero, para cambiarlos sin volver arriba. Las
      opciones se copian del hero en vez de ir otra vez en el HTML (son ~200 países por lista). */
@@ -423,6 +466,7 @@
     else if (!lst.length) grid.innerHTML = '<div class="cl-empty es-empty"><p>' + esc(t.sinFiltro) + '</p><button type="button" class="cl-f-clear" data-clear>' + esc(t.quitarFiltros) + '</button></div>';
     else { var c = ctx(); grid.innerHTML = lst.map(function (p) { return card(p, c); }).join(''); }
     ponerBanners(grid, lst);
+    ponerPromos(grid, lst);
     var fxNote = '';
     if (S.fx && S.mon !== 'orig' && S.vis.some(function (p) { return p.mon !== S.mon; })) {
       var vieja = diasDesde(S.fx.fecha) > FX_VIEJA_DIAS;
@@ -477,7 +521,7 @@
       { ic: 'ops', l: t.c_ops, get: function (p) { return p.ops ? esc(p.ops) : null; } },
       { ic: 'hot', l: t.c_hotspot, w: 'hot', get: function (p) { return p.hotspot ? esc(t.si) : null; }, score: function (p) { return p.hotspot ? 1 : null; } },
       { ic: 'rec', l: t.c_recarga, w: 'rec', get: function (p) { return p.recarga === true ? esc(t.si) : p.recarga === false ? esc(t.no) : null; }, score: function (p) { return p.recarga === true ? 1 : p.recarga === false ? 0 : null; } },
-      { ic: 'tel', l: t.c_tel, get: function (p) { return p.tel ? esc(p.tel) : p.tel === false ? esc(t.no) : null; } },
+      { ic: 'tel', l: t.c_tel, get: function (p) { return p.tel === true ? esc(t.si) : p.tel ? esc(p.tel) : p.tel === false ? esc(t.no) : null; } },
       { ic: 'id', l: t.c_kyc, w: 'kyc', get: function (p) { return p.kyc === false ? esc(t.c_kycNo) : null; }, score: function (p) { return p.kyc === false ? 1 : null; } }
     ];
     var wins = ps.map(function () { return []; }), nFilas = 0;
@@ -618,7 +662,7 @@
     // otra cosa: el botón «Ver en», el de comparar y los desplegables (países, términos).
     var tarjeta = e.target.closest && e.target.closest('#es-grid .es-card[data-id]');
     if (tarjeta && !e.target.closest('a,button,summary,details,input,select,label')) { alternarSel(tarjeta.getAttribute('data-id')); return; }
-    var el = e.target.closest ? e.target.closest('[data-seg],[data-cmp],[data-cmpgo],[data-cmpclose],[data-cmpclear],[data-clear],[data-go],[data-banner],[data-dest],[data-quitar],#es-add,#es-fopen,#es-fclose,#es-fback') : null;
+    var el = e.target.closest ? e.target.closest('[data-seg],[data-cmp],[data-cmpgo],[data-cmpclose],[data-cmpclear],[data-clear],[data-go],[data-banner],[data-promo],[data-copiar],[data-dest],[data-quitar],#es-add,#es-fopen,#es-fclose,#es-fback') : null;
     if (!el) return;
     if (el.hasAttribute('data-seg')) { S.seg = el.getAttribute('data-seg'); pintar(); return; }
     if (el.hasAttribute('data-dest')) { e.preventDefault(); var s = $('es-dest'); s.value = el.getAttribute('data-dest'); s.dispatchEvent(new Event('change', { bubbles: true })); $('es-app').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -637,6 +681,15 @@
     // Banner de Awin: mismo evento que el botón de un plan, con page_section propia para
     // distinguir en GA4 si el clic vino del banner o de una tarjeta.
     if (el.hasAttribute('data-banner')) { ga('affiliate_click_esim', { platform: el.getAttribute('data-banner'), destino: S.cc, idioma: lang, page_section: 'esim_banner' }); return; }
+    // Tarjeta de promoción: el mismo evento, con su propia page_section.
+    if (el.hasAttribute('data-promo')) { ga('affiliate_click_esim', { platform: el.getAttribute('data-promo'), destino: S.cc, idioma: lang, page_section: 'esim_promo' }); return; }
+    if (el.hasAttribute('data-copiar')) {
+      var cod = el.getAttribute('data-copiar');
+      try { navigator.clipboard.writeText(cod); } catch (err) {}
+      el.textContent = t.promoCopiado; setTimeout(function () { el.textContent = t.promoCopiar; }, 1800);
+      ga('esim_cupon_copiar', { codigo: cod, destino: S.cc, idioma: lang });
+      return;
+    }
     if (el.id === 'es-fopen') { $('es-filters').classList.add('is-open'); $('es-fback').classList.add('is-on'); return; }
     if (el.id === 'es-fclose' || el.id === 'es-fback') { $('es-filters').classList.remove('is-open'); $('es-fback').classList.remove('is-on'); }
   });

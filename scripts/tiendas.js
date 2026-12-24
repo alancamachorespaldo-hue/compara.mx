@@ -173,6 +173,40 @@ export const TIENDAS = {
     cupon: { codigo: 'COMPARALO', descuento: 5, activo: true, confirmado: '2026-12-22', nota: 'Confirmado por EVASIM en Awin el 22-dic-2026.' },
     condiciones: 'Comisión 10% por venta validada, cookie 30 días; prohíbe pujar por la marca (EVASIM, EvaSim, evasim.com y términos de marca); solo códigos autorizados por EVASIM.',
   },
+  simlocal: {
+    nombre: 'Sim Local',
+    // Logo oficial del perfil de Awin (87123.png), sin modificar. Ya trae el nombre dentro
+    // («sim LOCAL»), así que sirve también de logotipo y la tarjeta no escribe la marca dos
+    // veces: el mismo caso de EVASIM.
+    logo: '/assets/img/tiendas/simlocal.png',
+    logotipo: '/assets/img/tiendas/simlocal.png',
+    color: '#45b2aa',              // verde azulado de la marca Sim Local
+    boton: 'Ver en Sim Local',
+    botonCorto: 'Sim Local',
+    afiliacion: 'awin',
+    vertical: 'esim',
+    advertiserId: '87123',         // el `m=` que trae cada aw_deep_link del feed
+    publisherId: '3148038',        // el `a=`, el mismo de las demás
+    feedId: '95639',               // feed LATAM en inglés y USD (87123-95639-en_MX)
+    fuente: 'awin-feed',
+    moneda: 'USD',                 // currency=USD en las 497 filas del feed
+    // El feed trae el enlace rastreado hecho, en el formato CORTO de Awin, igual que EVASIM:
+    // pclick.php?p=<producto>&a=<publisher>&m=<anunciante>. Se usa TAL CUAL. No se le pega el
+    // ?discount=COMPARALO que documenta la guía de Sim Local: ese parámetro es para una URL de
+    // simlocal.com, y aquí lo que se publica es el enlace de Awin, cuyo destino no controlamos.
+    // Añadírselo sin poder comprobar que la redirección conserva la atribución se jugaría la
+    // comisión del clic; por eso el código se escribe al pagar (ver `cupon`).
+    tracking: { modo: 'feed', columna: 'aw_deep_link', formato: 'pclick' },
+    // Creatividad oficial que mandó Sim Local por Awin (23-dic-2026), tal cual la da su
+    // generador de código: cread.php = clic, cshow.php = imagen e impresión.
+    banner: { s: '3690906', q: '495229' },
+    // Confirmado por Sim Local al aceptarnos en su programa de Awin (23-dic-2026): 10% para el
+    // cliente en todos sus planes. Como en EVASIM, el descuento NO se resta del precio (lo
+    // aplica la tienda al pagar) y el código se escribe allá. `tarjeta: true` es lo único que
+    // enciende además la tarjeta de promoción dentro del listado; las otras tiendas no la tienen.
+    cupon: { codigo: 'COMPARALO', descuento: 10, activo: true, tarjeta: true, confirmado: '2026-12-23', nota: 'Confirmado por Sim Local en Awin el 23-dic-2026: 10% en todos sus planes.' },
+    condiciones: 'Comisión por venta validada vía Awin; prohíbe pujar por la marca (regla del sitio: nada de búsqueda pagada).',
+  },
 };
 
 // Estados válidos de una oferta (ver cabecera).
@@ -241,6 +275,26 @@ export function cuponDe(id) {
   const c = TIENDAS[id]?.cupon;
   if (!c || !c.activo || !c.codigo) return null;
   return { codigo: c.codigo, descuento: c.descuento ?? null };
+}
+
+/**
+ * promoDe(id) — la TARJETA de promocion de una tienda, o null: el mismo codigo publicable de
+ * cuponDe() mas el enlace rastreado por el que se llega a la tienda desde esa tarjeta. Solo la
+ * tienen las tiendas con `cupon.tarjeta` (hoy Sim Local); las demas se quedan con su chip en
+ * cada tarjeta de plan y nada mas, para no convertir el listado en una pared de anuncios.
+ *
+ * El enlace es el de la creatividad oficial de Awin (`cread.php` con nuestro `r=`), no una URL
+ * de la tienda: un clic sin tracking no paga comision. No se le agrega el `?discount=<codigo>`
+ * que documentan algunas guias (Sim Local, por ejemplo), porque el destino de ese enlace lo
+ * resuelve Awin y no podemos comprobar que la redireccion conserve la atribucion; el codigo se
+ * escribe al pagar.
+ */
+export function promoDe(id) {
+  const t = TIENDAS[id], c = cuponDe(id);
+  if (!c || !t?.cupon?.tarjeta) return null;
+  const b = awinBanner(id);
+  if (!b) return null;
+  return { ...c, href: b.href };
 }
 
 /**

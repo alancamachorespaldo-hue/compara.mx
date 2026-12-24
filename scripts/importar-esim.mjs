@@ -376,10 +376,121 @@ function normalizarEvasim(r, ctx) {
   return { p, avisos, fuente: { archivo: ctx.archivo, fila: r.fila, destino: o.merchant_deep_link, idFeed: o.aw_product_id, crudo: { product_name: o.product_name, model_number: o.model_number, destino } } };
 }
 
+/**
+ * SIM LOCAL — feed clásico de Awin LATAM en inglés (87123-95639-en_MX), 497 filas, 86 columnas,
+ * 29 con datos. Es el feed MÁS RICO de los cuatro en lo que de verdad importa comparar: trae el
+ * país en ISO, los GB, los días y el precio en COLUMNAS, no escondidos en el nombre como EVASIM.
+ *
+ *   custom_4 unidad de datos (GB en las 497)   custom_5 nombre del destino en inglés
+ *   custom_6 cantidad de datos                 custom_7 país (ISO de 2 o de 3 letras)
+ *   custom_8 días de vigencia                  search_price + currency el precio (USD)
+ *
+ * Lo demás sale de `description`, que tiene dos plantillas y solo se lee lo que AFIRMA; lo que
+ * no dice queda en null y la tarjeta escribe «dato no proporcionado»:
+ *   A (303 filas, Smartroam) «…runs on the ONE Telecommunications and VODAFONE ALBANIA SH.A.
+ *      mobile networks in Albania… Data tethering is allowed… data only and so does not come
+ *      with a local number.»                      → ops, hotspot, tel
+ *   B (192 filas)            «This eSIM doesn't come with a phone number. LTE Data-only eSIM.
+ *      Rechargeable online with no expiry. Operates on the Flow network in Anguilla.»
+ *                                                 → tel, red, recarga, ops
+ * «runs on multiple mobile networks» NO es un operador: queda en null. El «access to 5G depends
+ * on the coverage available» tampoco es una red prometida: no se escribe 5G.
+ *
+ * LO QUE NO SE PUBLICA
+ *   · `custom_7 = NA` sin ser Namibia: es el «no aplica» de los paquetes REGIONALES (Global,
+ *     Latin America, Orange Holiday EU, Wisesim). El feed no dice qué países cubren, y un plan
+ *     regional sin su lista de países no se puede poner en la página de ningún destino ni
+ *     comparar con nada. Misma regla que en EVASIM. Namibia sí es NA y se publicaría: se
+ *     distingue por el nombre del destino, no por el código.
+ *   · `is_for_sale=0` / `in_stock=0`: hoy vienen en 1 en las 497 filas (no informan, como el
+ *     availability de Simbye), pero si alguna vez llegan en 0 se respeta, como en EVASIM.
+ */
+const ENTIDADES = { nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', '#39': "'", rsquo: '\u2019' };
+const txtHtml = (s) => String(s || '').replace(/&([a-z]+|#\d+);/gi, (m, k) => ENTIDADES[k.toLowerCase()] ?? m).replace(/\s+/g, ' ').trim();
+// Sim Local escribe algunos países con el ISO de TRES letras. Es una tabla de GRAFÍAS del mismo
+// país, no de criterio. MAF viene en dos filas que son dos sitios distintos (la mitad francesa y
+// la neerlandesa de la isla), así que esas dos se deciden por el nombre del destino.
+const ISO3_SIMLOCAL = { BHS: 'BS', BES: 'BQ', VGB: 'VG', CIV: 'CI', MAC: 'MO', ANT: 'AN', PSE: 'PS', COD: 'CD', TCA: 'TC' };
+const MAF_POR_NOMBRE = { 'saint martin': 'MF', 'sint maarten': 'SX' };
+// Códigos que Intl reconoce como «región» y NO son un país: EU son los dos «Orange Holiday EU»,
+// que cubren 36 países que el feed no enumera. Sin ese filtro se publicaban como si existiera un
+// destino «EU», con su propia página y su bandera. Se omiten como cualquier otro regional.
+const NO_PAIS = new Set(['EU', 'EZ', 'UN', 'QO', 'ZZ']);
+
+function normalizarSimlocal(r, ctx) {
+  const o = r.o; const avisos = [];
+  if (o.is_for_sale === '0' || o.in_stock === '0') return { omitir: 'no_a_la_venta', motivo: 'el feed lo marca is_for_sale=0 / in_stock=0' };
+  const precio = num(o.search_price);
+  if (!(precio > 0)) return { error: `precio ilegible: "${o.search_price}"` };
+  if (!/^[A-Z]{3}$/.test(o.currency)) return { error: `moneda ilegible: "${o.currency}"` };
+
+  // País. El código de 2 letras manda; los de 3 pasan por la tabla de grafías.
+  const cod = String(o.custom_7 || '').toUpperCase().trim();
+  const destino = String(o.custom_5 || '').trim();
+  const nd = normNombre(destino);
+  let cc = cod.length === 3 ? (cod === 'MAF' ? MAF_POR_NOMBRE[nd] || null : ISO3_SIMLOCAL[cod] || null) : cod;
+  // NA es Namibia en ISO, pero en este feed marca «no aplica» en los paquetes regionales. Se
+  // distingue por el destino: si no dice Namibia, no hay país.
+  if (cc === 'NA' && nd !== 'namibia') cc = null;
+  if (cc && NO_PAIS.has(cc)) cc = null;
+  if (!cc || !esISO(cc)) {
+    return { omitir: 'sin_cobertura', motivo: `«${destino || o.product_name}» no es un país (paquete regional o código que el feed no trae en ISO): sin la lista de países no se puede publicar` };
+  }
+
+  // Datos. La unidad y la cantidad vienen en columnas; si falta la cantidad (1 fila), se lee del
+  // nombre, que es del propio comercio y dice lo mismo en las otras 496.
+  const unidad = String(o.custom_4 || 'GB').toUpperCase();
+  let v = num(o.custom_6);
+  if (v == null || v <= 0) {
+    const m = String(o.product_name).match(/([\d.,]+)\s*(GB|MB)\b/i);
+    if (!m) return { error: `datos ilegibles: custom_6="${o.custom_6}" y el nombre no dice los GB ("${o.product_name}")` };
+    v = num(m[1]);
+    avisos.push(`custom_6 vacío: los ${v} ${m[2].toUpperCase()} se leyeron del nombre del producto`);
+    if (/mb/i.test(m[2])) v = v / 1024;
+  } else if (unidad === 'MB') v = v / 1024;
+  else if (unidad !== 'GB') return { error: `unidad de datos que no se reconoce: "${o.custom_4}"` };
+  if (!(v > 0)) return { error: `datos ilegibles: "${o.custom_6} ${o.custom_4}"` };
+
+  const dias = num(o.custom_8);
+  if (!(dias > 0)) return { error: `vigencia ilegible: "${o.custom_8}"` };
+
+  const link = o.aw_deep_link;
+  if (!esEnlaceAwinDe('simlocal', link)) return { omitir: 'sin_tracking', motivo: 'aw_deep_link ausente o de otra cuenta/anunciante' };
+  const sku = o.merchant_product_id || o.mpn || o.aw_product_id;
+  if (!sku) return { error: 'sin identificador de producto' };
+
+  // ── lo que AFIRMA la descripción, y nada más ──
+  const d = txtHtml(o.description);
+  const tel = /comes with a (?:local |uk |[a-z]+ )?(?:phone |mobile )?number/i.test(d) ? true
+    : /does(?:n't| not) come with a (?:local |phone |mobile )?number/i.test(d) ? false
+      : null;
+  const hotspot = /tethering (?:is )?allowed/i.test(d) ? true : null;
+  const recarga = /rechargeable online/i.test(d) ? true : null;
+  // Generación de red solo cuando la describe el propio producto. LTE es 4G.
+  const g = d.match(/\b(LTE|5G|4G|3G)\s+Data-only/i) || d.match(/up to (5G|4G|3G) speeds/i);
+  const redTxt = g ? (/lte/i.test(g[1]) ? '4G' : g[1].toUpperCase()) : null;
+  // Operador(es). «multiple mobile networks» no nombra a nadie: no es un operador.
+  const opsM = d.match(/\bOperates on (?:the )?(.+?) networks? in /i) || d.match(/\bruns on the (.+?) (?:mobile )?networks? in /i);
+  const ops = opsM && !/^multiple$/i.test(opsM[1].trim()) ? opsM[1].trim() : null;
+
+  const p = {
+    id: `simlocal:${sku}`, t: 'simlocal', sku, n: o.product_name,
+    cob: 'pais', region: null, paises: [cc],
+    tipoDatos: 'total', gb: v,
+    fup: null, dias, precio, mon: o.currency,
+    red: red(redTxt), ops, hotspot, recarga, recargaTipo: recarga ? 'online' : null,
+    tel, kyc: null, gratis: null, link,
+    act: null,
+  };
+  p.seg = segmento(p);
+  return { p, avisos, fuente: { archivo: ctx.archivo, fila: r.fila, destino: o.merchant_deep_link, idFeed: o.aw_product_id, crudo: { product_name: o.product_name, custom_5: o.custom_5, custom_7: o.custom_7, description: d.slice(0, 300) } } };
+}
+
 const ADAPTADORES = {
   simbye: { normalizar: normalizarSimbye, columnas: ['id', 'title', 'price', 'aw_deep_link', 'product_detail', 'link'], env: 'ESIM_SIMBYE_FEED_URL', feedAwin: true },
   wanderly: { normalizar: normalizarWanderly, columnas: ['product_id', 'sku', 'name', 'coverage', 'data_gb', 'data_type', 'plan_kind', 'validity_days', 'price', 'currency', 'free', 'terms', 'buy_url'], env: 'ESIM_WANDERLY_CATALOG_URL' },
   evasim: { normalizar: normalizarEvasim, columnas: ['aw_deep_link', 'product_name', 'search_price', 'currency', 'merchant_product_id', 'merchant_deep_link', 'last_updated'], env: 'ESIM_EVASIM_FEED_URL', feedAwin: true },
+  simlocal: { normalizar: normalizarSimlocal, columnas: ['aw_deep_link', 'product_name', 'search_price', 'currency', 'merchant_product_id', 'description', 'custom_4', 'custom_5', 'custom_6', 'custom_7', 'custom_8'], env: 'ESIM_SIMLOCAL_FEED_URL', feedAwin: true },
 };
 
 function importar(tienda, fuente) {

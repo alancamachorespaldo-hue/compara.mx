@@ -1729,12 +1729,32 @@ Comparador de eSIM de viaje en `/esim/`, `/en/esim/` y `/de/esim/` (primer pilot
 de una vertical nueva). Todo el detalle —mapeo de columnas, modelo, flujo, pendientes— está en
 `scripts/README-esim.md`. Lo que no se rompe:
 
-- **Simbye, Wanderly y EVASIM son entradas de `scripts/tiendas.js`** (`vertical:'esim'`), no un
+- **Simbye, Wanderly, EVASIM y Sim Local son entradas de `scripts/tiendas.js`** (`vertical:'esim'`), no un
   módulo de Awin aparte. Cada plan publicado pasa `esEnlaceAwinDe()`; `check-site.js` lo vuelve a
   comprobar. **`url`/`buy_url` de Wanderly NO son de afiliado**: el enlace se arma con su
   awinmid 132005. Una tienda sin awinmid se omite (`sin_tracking`), nunca se publica sin comisión.
   **Awin tiene DOS formatos de enlace y los dos valen**: `cread.php?…&ued=` (Simbye, Wanderly) y
   `pclick.php?p=…&a=…&m=…` (EVASIM, 22-dic-2026).
+- **SIM LOCAL (23-dic-2026, anunciante 87123, feed 95639).** Cuarto proveedor, 488 planes de
+  170 países en USD. Su feed es el más rico de los cuatro: el país en ISO (`custom_7`), los GB
+  (`custom_6`), los días (`custom_8`) y el precio vienen en COLUMNAS, no dentro del nombre como
+  en EVASIM. De la `description` solo se lee lo que AFIRMA (operador, hotspot, recarga, red,
+  número), y lo que no dice queda «dato no proporcionado»: «runs on **multiple** networks» no es
+  un operador y «el acceso a 5G **depende de** la cobertura» no es una red prometida.
+  **Los 9 que no entran son los regionales**, por la misma regla de EVASIM: sin la lista de
+  países un plan regional no cabe en la página de ningún destino. Dos trampas que costaron una
+  corrida: **`NA` es Namibia en ISO** y aquí marca «no aplica» (se distingue por el nombre del
+  destino, no por el código), y **`EU` lo da Intl por bueno** como región, así que los dos
+  «Orange Holiday EU» llegaron a publicarse como un destino «EU» con su página y su bandera; de
+  ahí el filtro `NO_PAIS`. **Código `COMPARALO`, 10%, confirmado y encendido**, con la misma
+  regla de siempre: el descuento NO se resta del precio, lo aplica la tienda al pagar. El
+  `?discount=COMPARALO` que documenta su guía **no se usa** —es para una URL de simlocal.com y
+  nuestro enlace es el de Awin, cuya redirección no podemos comprobar— y los `tidd.ly` que
+  mandaron **tampoco**: `esEnlaceAwinDe()` no puede verificarlos como nuestros. Sim Local es la
+  única tienda con **tarjeta de promoción** en el listado (`cupon.tarjeta: true` → `promoDe()`),
+  y solo sale donde tiene planes. Sus tres planes `EE … United Kingdom` estrenan **`tel: true`**
+  (incluyen número pero el feed no da el prefijo): la tarjeta escribe «Sí» en vez de pintar
+  `true` donde iría un +44.
 - **Términos de Simbye:** un número +33 nunca se llama «local» del destino, sin precios ni
   «gratis» junto a los banners, solo códigos asignados en Awin. **Ninguna** de las tres tiendas
   admite búsqueda pagada con su marca. Detalle en `README-esim.md`.

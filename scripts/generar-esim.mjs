@@ -29,7 +29,7 @@ import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import vm from 'vm';
-import { TIENDAS, awinBanner, cuponDe } from './tiendas.js';
+import { TIENDAS, awinBanner, cuponDe, promoDe } from './tiendas.js';
 import { UI, LANGS, HTML_LANG, OG_LOCALE, LOCALE, fmt } from './esim/i18n.mjs';
 import { HUB, hubSecciones, hubFaq, destinoMeta, destinoDesc, destinoLead, destinoIntro, destinoExtra, destinoFaq, nombre, SLUG_FIJO, NOMBRE_RETIRADO } from './esim/editorial.mjs';
 import { HUB_URL } from './esim/_layout.mjs';
@@ -56,6 +56,10 @@ const provsPublicados = Object.keys(indice.tiendas).filter((k) => indice.tiendas
 // tiendas.js). Hoy está vacío: el de EVASIM espera su confirmación, así que no sale en ninguna
 // página. Cuando se encienda, entra solo en las tarjetas y en el HTML estático.
 const cuponesPub = Object.fromEntries(provsPublicados.map((k) => [k, cuponDe(k)]).filter(([, c]) => c));
+// Tarjeta de promoción dentro del listado: solo las tiendas con `cupon.tarjeta` en tiendas.js
+// (hoy Sim Local). Lleva el enlace rastreado de su creatividad de Awin; la pinta el navegador,
+// como los banners, porque es publicidad y no contenido indexable.
+const promosPub = Object.fromEntries(provsPublicados.map((k) => [k, promoDe(k)]).filter(([, v]) => v));
 // Imagen de destino de las tarjetas: los montajes que entrega Alan (editorial, en
 // assets/data/esim/imagenes.json) más la lista de banderas que de verdad existen en el repo,
 // leída de la carpeta: así ninguna tarjeta pide un archivo que no está y no hay 404.
@@ -205,6 +209,7 @@ function pagina({ lang, path, alt, title, desc, robots, heroH1, heroEm, kicker, 
     alt, paginas: paginasPorLang[lang], tiendas: tiendasPub, cupones: cuponesPub, imgs, t,
     // Banners de Awin tal como los da su generador; cmx-esim.js los mete como tarjeta del listado.
     banners: Object.fromEntries(provsPublicados.map((k) => [k, awinBanner(k)]).filter(([, b]) => b)),
+    promos: promosPub,
     otros: Object.fromEntries(LANGS.filter((l) => l !== lang).map((l) => [l, { sugerirIdioma: UI[l].sugerirIdioma, langName: UI[l].langName, cambiar: UI[l].cambiar }])),
   };
   const pop = POPULARES[lang].filter((x) => x !== cc && indice.destinos[x]).slice(0, 7);

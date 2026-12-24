@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-23T19:01:10.705Z",
+ "generado": "2026-12-24T00:57:05.993Z",
  "tiendas": {
   "simbye": {
    "tienda": "simbye",
@@ -16,7 +16,8 @@
     "EUR": 784
    },
    "fechaCatalogo": "2026-12-23T19:01:13.750Z",
-   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
+   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)",
+   "estaCorrida": "sin catálogo: se conserva la importación anterior"
   },
   "wanderly": {
    "tienda": "wanderly",
@@ -365,7 +366,36 @@
     "EUR": 2532
    },
    "fechaCatalogo": "2026-12-23T04:10:32Z",
-   "fechaCatalogoOrigen": "last_updated más reciente del catálogo"
+   "fechaCatalogoOrigen": "last_updated más reciente del catálogo",
+   "estaCorrida": "sin catálogo: se conserva la importación anterior"
+  },
+  "simlocal": {
+   "tienda": "simlocal",
+   "archivo": "87123-95639-en_MX-SIM_Local_-_LATAM.csv",
+   "fechaArchivo": "2026-12-24T03:34:54.000Z",
+   "columnas": 86,
+   "leidas": 497,
+   "validas": 488,
+   "omitidas": {
+    "sin_cobertura": {
+     "n": 9,
+     "motivo": "«Global» no es un país (paquete regional o código que el feed no trae en ISO): sin la lista de países no se puede publicar"
+    }
+   },
+   "errores": [],
+   "avisos": [
+    {
+     "fila": 118,
+     "id": "simlocal:44-FLX-1-019-100",
+     "aviso": "custom_6 vacío: los 5 GB se leyeron del nombre del producto"
+    }
+   ],
+   "duplicados": [],
+   "monedas": {
+    "USD": 488
+   },
+   "fechaCatalogo": "2026-12-24T03:34:54.000Z",
+   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
   }
  },
  "pendientes": []
