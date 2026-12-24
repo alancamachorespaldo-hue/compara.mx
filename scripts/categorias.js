@@ -533,6 +533,7 @@ export const CATEGORIAS = {
   proteina: {
     titulo: 'Proteína', file: 'suplementos/proteina/index.html', varName: 'productos', nutrimental: true,
     nutriPublicar: true, // compuerta de la etiqueta nutrimental abierta (ver omega3)
+    nutriPorcion: 'g', // en la etiqueta de un polvo: `porcion` = gramos y `unidades` = porciones del bote
     descuentos: 'suplementos/proteina/descuentos.json',
     // Lo que una guía de proteína necesita para hablar de costo real: el precio no basta, porque
     // el argumento es «cuánto cuestan 25 g de proteína» y eso sale de las porciones y de los
@@ -612,6 +613,7 @@ export const CATEGORIAS = {
     // nutrimental si está en true. Las demás categorías de suplementos entran sin él —apagadas— hasta
     // que Alan apruebe cada una. Apagarlo NO borra la base: solo deja de pintarse en la página.
     nutriPublicar: true,
+    nutriPorcion: 'capsulas', // `porcion` = cápsulas por porción y `unidades` = cápsulas del envase
     descuentos: 'suplementos/omega3/descuentos.json',
     descubrir: {
       terminos: [

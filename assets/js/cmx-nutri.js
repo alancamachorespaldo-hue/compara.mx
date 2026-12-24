@@ -54,6 +54,14 @@
     vitamina_b9_mcg: 'Vitamina B9 / Ácido fólico (mcg)', vitamina_b12_mcg: 'Vitamina B12 (mcg)',
     acido_folico_mcg: 'Ácido fólico (mcg)', biotina_mcg: 'Biotina (mcg)', acido_pantotenico_mg: 'Ácido pantoténico (mg)', niacina_mg: 'Niacina (mg)',
     vitamina_c_mg: 'Vitamina C (mg)', zinc_mg: 'Zinc (mg)',
+    // minerales, aminoácidos y otros que traen las etiquetas
+    grasas_trans_mg: 'Grasas trans (mg)', otras_grasas_g: 'Otras grasas (g)', aceite_aguacate_g: 'Aceite de aguacate (g)',
+    fosforo_mg: 'Fósforo (mg)', cobre_mg: 'Cobre (mg)', cloruro_mg: 'Cloruro (mg)', probioticos_ufc: 'Probióticos (UFC)',
+    acido_aspartico_mg: 'Ácido aspártico (mg)', arginina_mg: 'Arginina (mg)', lisina_mg: 'Lisina (mg)', fenilalanina_mg: 'Fenilalanina (mg)',
+    valina_mg: 'Valina (mg)', isoleucina_mg: 'Isoleucina (mg)', serina_mg: 'Serina (mg)', prolina_mg: 'Prolina (mg)', alanina_mg: 'Alanina (mg)',
+    glicina_mg: 'Glicina (mg)', tirosina_mg: 'Tirosina (mg)', treonina_mg: 'Treonina (mg)', histidina_mg: 'Histidina (mg)', cisteina_mg: 'Cisteína (mg)',
+    metionina_mg: 'Metionina (mg)', triptofano_mg: 'Triptófano (mg)', asparagina_mg: 'Asparagina (mg)', acido_hialuronico_mg: 'Ácido hialurónico (mg)',
+    myo_inositol_g: 'Myo-inositol (g)', d_chiro_inositol_mg: 'D-chiro-inositol (mg)',
   };
   function nlabel(k) { return NLAB[k] || String(k).replace(/_/g, ' '); }
 
@@ -66,15 +74,25 @@
     var n = de(p); if (!n) return '';
     var rows = '';
     Object.keys(n.valores || {}).forEach(function (k) { var v = n.valores[k]; if (v === '' || v == null) return; rows += '<tr><th>' + esc(nlabel(k)) + '</th><td>' + esc(v) + '</td></tr>'; });
-    var serv = (n.unidades && n.porcion) ? Math.round(Number(n.unidades) / Number(n.porcion)) : null;
-    var pr = priceFn ? priceFn(p) : null;
+    /* `porcion` y `unidades` no significan lo mismo en todas las categorías (n.medida, de
+       nutriPorcion en categorias.js): en cápsulas son «2 cápsulas» y «60 cápsulas por envase»; en
+       polvo son «30.5 gramos» y ya las PORCIONES del bote. Dividir gramos entre porciones daba
+       «30.5 cápsulas · 1 porción» y un costo por porción disparatado. Sin medida no se calcula. */
+    var uni = num(n.unidades), por = num(n.porcion);
+    var serv = n.medida === 'g' ? uni : (n.medida === 'capsulas' && uni && por) ? Math.round(uni / por) : null;
+    /* La tarjeta ya enseña su costo por porción con p.porciones: si la etiqueta dice otra cantidad,
+       aquí no se da un segundo costo distinto del mismo producto. */
+    var cuadra = serv && (!p.porciones || Math.round(Number(p.porciones)) === Math.round(serv));
+    var pr = priceFn && cuadra ? priceFn(p) : null;
     var epadha = (Number(n.valores && n.valores.epa_mg) || 0) + (Number(n.valores && n.valores.dha_mg) || 0);
-    var cps = (pr && serv) ? pr / serv : null;
+    var cps = (pr && serv) ? pr / Math.round(serv) : null; // porciones enteras, igual que la tarjeta
     var cpg = (cps != null && epadha > 0) ? cps / epadha * 1000 : null;
     var eco = '';
     if (cps != null) eco += '<li><b>Costo por porción:</b> ' + peso(cps) + '</li>';
     if (cpg != null) eco += '<li><b>Costo por 1 g de EPA+DHA:</b> ' + peso(cpg) + '</li>';
-    var porcTxt = (n.porcion ? 'Porción: ' + esc(n.porcion) + ' cápsula(s)' : '') + (n.unidades ? ((n.porcion ? ' · ' : '') + esc(n.unidades) + ' por envase' + (serv ? ' (' + serv + ' porciones)' : '')) : '');
+    var porcTxt = n.medida === 'g'
+      ? [por ? 'Porción: ' + esc(n.porcion) + ' g' : '', serv ? esc(n.unidades) + ' porciones por envase' : ''].filter(Boolean).join(' · ')
+      : (n.porcion ? 'Porción: ' + esc(n.porcion) + (n.medida === 'capsulas' ? (por === 1 ? ' cápsula' : ' cápsulas') : '') : '') + (n.unidades ? ((n.porcion ? ' · ' : '') + esc(n.unidades) + ' por envase' + (serv ? ' (' + serv + ' porciones)' : '')) : '');
     var vit = (n.vitaminas || []).map(function (v) { return esc((v.nombre || '') + (v.cantidad ? ' (' + v.cantidad + ')' : '')); }).filter(Boolean).join(', ');
     var ing = (n.ingredientes || []).map(esc).filter(Boolean).join(', ');
     var img = n.etiquetaImg ? '<button type="button" class="cl-nutri-img" data-nutimg="' + esc(n.etiquetaImg) + '" data-nutname="' + esc(p.nombre) + '"><img src="' + esc(n.etiquetaImg) + '" alt="Etiqueta nutrimental de ' + esc(p.nombre) + '" loading="lazy" referrerpolicy="no-referrer"><span>Ampliar etiqueta</span></button>' : '';

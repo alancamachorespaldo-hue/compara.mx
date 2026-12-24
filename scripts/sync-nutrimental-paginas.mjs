@@ -42,36 +42,39 @@ const edDe = val => { const t = (num(val && val.epa_mg) || 0) + (num(val && val.
 const miles = n => n.toLocaleString('es-MX');
 
 /** Lo que viaja inline a la tarjeta: sin `observaciones` (son notas internas de revisión). */
-function publico(nutri) {
+function publico(nutri, medida) {
   return {
+    medida: medida || '',
     etiquetaImg: nutri.etiquetaImg || '', porcion: nutri.porcion || '', unidades: nutri.unidades || '',
     valores: nutri.valores || {}, vitaminas: nutri.vitaminas || [], ingredientes: nutri.ingredientes || [],
   };
 }
 
 /** Una línea de datos por producto, como texto indexable. */
-function lineaSeo(v) {
+function lineaSeo(v, medida) {
   const n = v.nutri, val = n.valores || {};
   const epa = num(val.epa_mg), dha = num(val.dha_mg), ed = (epa || 0) + (dha || 0), o3 = num(val.omega3_mg);
   const datos = [];
   if (epa) datos.push('EPA ' + miles(epa) + ' mg');
   if (dha) datos.push('DHA ' + miles(dha) + ' mg');
   if (ed > 0) datos.push('EPA+DHA ' + miles(ed) + ' mg'); else if (o3) datos.push('omega 3 ' + miles(o3) + ' mg');
-  const porc = n.porcion ? ' por porción de ' + escHtml(n.porcion) + ' cápsula(s)' : '';
-  const serv = (num(n.unidades) && num(n.porcion)) ? Math.round(num(n.unidades) / num(n.porcion)) : null;
+  // Qué miden `porcion` y `unidades` lo dice nutriPorcion (categorias.js): en polvo son gramos y porciones.
+  const porc = n.porcion ? ' por porción de ' + escHtml(n.porcion) + (medida === 'g' ? ' g' : medida === 'capsulas' ? ' cápsula(s)' : '') : '';
+  const serv = medida === 'g' ? num(n.unidades)
+    : (medida === 'capsulas' && num(n.unidades) && num(n.porcion)) ? Math.round(num(n.unidades) / num(n.porcion)) : null;
   const envase = serv ? '; ' + serv + ' porciones por envase' : (num(n.unidades) ? '; ' + miles(num(n.unidades)) + ' por envase' : '');
   const cuerpo = datos.length ? datos.join(', ') + porc + envase + '.' : 'etiqueta nutrimental verificada.';
   return '<li><strong>' + escHtml(v.nombre) + ':</strong> ' + cuerpo + '</li>';
 }
 
 /** Bloque SEO estático para el área editorial. */
-function seoSection(clave, titulo, verif) {
+function seoSection(clave, titulo, verif, medida) {
   const noun = titulo.toLowerCase();
   let art = 'los'; try { art = articuloPlural(clave, noun) || 'los'; } catch (e) { /* default */ }
   const eds = verif.map(v => edDe(v.nutri.valores)).filter(x => x != null).sort((a, b) => a - b);
   const rango = eds.length ? ' El EPA+DHA por porción va de <strong>' + miles(eds[0]) + ' mg</strong> a <strong>' + miles(eds[eds.length - 1]) + ' mg</strong>.' : '';
   const intro = 'De ' + art + ' ' + noun + ' que comparamos, <strong>' + verif.length + '</strong> traen su etiqueta nutrimental verificada a mano desde la foto del bote.' + rango + ' Estos son sus valores por porción:';
-  const items = verif.map(lineaSeo).join('');
+  const items = verif.map(v => lineaSeo(v, medida)).join('');
   return '<section class="cmx-histxt cmx-nutri-seo" aria-labelledby="cmx-nutri-h">' +
     '<h2 id="cmx-nutri-h">Datos nutrimentales de ' + art + ' ' + noun + ' (etiqueta verificada)</h2>' +
     '<p>' + intro + '</p><ul class="cmx-nutri-list">' + items + '</ul>' +
@@ -121,7 +124,7 @@ for (const [clave, c] of cats) {
     const b = porId[String(p.id)] || (p.linkML && porLink[p.linkML]);
     if (!b || !b.nutri) return;
     if (!b.nutri.verificado) { saltados++; return; }
-    NUTRI[p.id] = publico(b.nutri);
+    NUTRI[p.id] = publico(b.nutri, c.nutriPorcion);
     verif.push({ id: p.id, nombre: p.nombre || b.nombre || String(p.id), nutri: b.nutri });
   });
 
@@ -144,7 +147,7 @@ for (const [clave, c] of cats) {
   // 2) Bloque SEO estático (Fase 4): vacío si no se publica
   const reSeo = /<!-- cmx-nutri:start[\s\S]*?cmx-nutri:end -->/;
   if (reSeo.test(html)) {
-    const cuerpo = (publicar && verif.length) ? '\n      ' + seoSection(clave, c.titulo, verif) + '\n      ' : '\n      ';
+    const cuerpo = (publicar && verif.length) ? '\n      ' + seoSection(clave, c.titulo, verif, c.nutriPorcion) + '\n      ' : '\n      ';
     const nuevo = '<!-- cmx-nutri:start (lo escribe scripts/sync-nutrimental-paginas.mjs; no editar a mano) -->' +
       cuerpo + '<!-- cmx-nutri:end -->';
     html = html.replace(reSeo, () => nuevo);
