@@ -1,0 +1,31 @@
+name: "🔔 Avisar solo a los celulares"
+
+# Manual. Manda las notificaciones pendientes sin esperar a la corrida de precios.
+# No manda ni un correo, no escribe precios y no hace commit: sirve para probar.
+on:
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: Mandar de verdad (sin marcar, solo dice a cuantos)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Notificaciones al celular
+        env:
+          ALERTAS_CRON_SECRET: ${{ secrets.ALERTAS_CRON_SECRET }}
+          APLICAR: ${{ inputs.aplicar }}
+        run: |
+          if [ "$APLICAR" = "true" ]; then node scripts/alertas-enviar.mjs --solo-celular --aplicar
+          else node scripts/alertas-enviar.mjs --solo-celular; fi

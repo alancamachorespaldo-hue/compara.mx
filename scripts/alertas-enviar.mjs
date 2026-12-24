@@ -22,6 +22,9 @@
  *   node scripts/alertas-enviar.mjs --prueba=tu@correo.com   # un correo de prueba
  *                                                            # a esa direccion y nada mas
  *
+ *   node scripts/alertas-enviar.mjs --solo-celular [--aplicar]  # solo notificaciones,
+ *                                        # sin mandar un solo correo ni tocar el reporte
+ *
  * Variables: ALERTAS_CRON_SECRET (obligatoria), ALERTAS_FN_URL (opcional).
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
@@ -37,6 +40,7 @@ const FN = process.env.ALERTAS_FN_URL || 'https://rrmojaeophhprkhrgevl.supabase.
 const CLAVE = process.env.ALERTAS_CRON_SECRET || '';
 const APLICAR = process.argv.includes('--aplicar');
 const PRUEBA = (process.argv.find((a) => a.startsWith('--prueba=')) || '').slice(9).trim().toLowerCase();
+const SOLO_CELULAR = process.argv.includes('--solo-celular');
 const DIAS = 30;
 
 const p = (...x) => join(RAIZ, ...x);
@@ -268,6 +272,28 @@ function main() {
       console.log(`✓ Prueba a ${PRUEBA}: ${r.fichas} ficha(s), ${r.conFoto} con foto.`);
       console.log(`  Asunto con [prueba] delante. No se marcó ningún aviso como enviado: el correo de verdad sigue pendiente.`);
       if (!r.suscrito) console.log('  (esa dirección no está suscrita: los enlaces del pie dirán que el token no existe)');
+      return;
+    }
+
+    // Fuera de la corrida diaria: producto por producto, y solo si en seco ningún correo saldría
+    // con él. Así una prueba a un celular no adelanta los correos de los demás.
+    if (SOLO_CELULAR) {
+      const res = await api('resumen');
+      console.log('Celulares registrados: ' + (res.push ? res.push.dispositivos + ' · productos que siguen: ' + res.push.productos : 'la función no lo reporta'));
+      if (!res.push || !res.push.dispositivos) return;
+      let mandadas = 0, conCorreo = 0;
+      bajas.sort((a, b) => (b.pct || 0) - (a.pct || 0));
+      for (const b of bajas) {
+        const s = await api('enviar', { bajas: [b], aplicar: false });
+        if (!s.push || !s.push.dispositivos) continue;
+        if (s.personas) { conCorreo++; continue; }
+        console.log(`  ${b.categoria}|${b.id} ${b.nombre} · ${b.antes} → ${b.ahora} · ${s.push.dispositivos} celular(es) · ${b.pagina || 'sin historial'}`);
+        if (!APLICAR) continue;
+        const e = await api('enviar', { bajas: [b], aplicar: true });
+        mandadas += (e.push && e.push.mandados) || 0;
+        console.log('    ' + JSON.stringify(e.push) + ' · correos: ' + (e.mandados || 0));
+      }
+      console.log(`Notificaciones mandadas: ${mandadas}` + (conCorreo ? ` · ${conCorreo} producto(s) saltados porque también tocaba correo` : ''));
       return;
     }
 
