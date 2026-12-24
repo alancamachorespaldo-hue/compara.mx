@@ -906,3 +906,50 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-card .cl-sec .cl-hist-b .xs, .cl-card .cl-sec .cl-ppag-b .xs { display: inline; }
   .cl-card .cl-sec { gap: 5px; }
 }
+
+/* ── Tarjeta de veredicto (dic-2026, piloto en consolas) ─────────────────────
+   Una sola señal de precio, un solo botón fuerte y dos acciones que se pueden
+   tocar con el dedo (44px). La pinta cardVeredicto() de cmx-list.js. */
+.cl-v-nota { margin: 4px 0 12px; font-size: 13px; line-height: 1.45; color: var(--cl-text2); }
+.cl-card--v { cursor: default; }
+.cl-card--v .cl-card-name { margin-bottom: 3px; }
+.cl-v-res { margin: 0 0 6px; font-size: 13px; line-height: 1.35; color: var(--cl-text2); }
+.cl-v-box { position: relative; margin-top: auto; padding-top: 4px; }
+.cl-v-precio { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.8px; line-height: 1.15; color: var(--cl-text); }
+.cl-v-ver { display: grid; gap: 1px; margin: 7px 0 0; padding: 7px 10px; border-radius: 10px; font-size: 13px; line-height: 1.3; }
+.cl-v-ver b { font-size: 14px; font-weight: 800; }
+.cl-v-ver.is-bien { background: #E6F6EC; color: #00573A; }
+.cl-v-ver.is-igual { background: #F1F4F6; color: #3B4754; }
+.cl-v-ver.is-alto { background: #FDF0DC; color: #7A4100; }
+.cl-v-rango { position: relative; height: 6px; margin: 14px 7px 0; border-radius: 4px; background: #E3E8EB; }
+.cl-v-rango i { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(15,23,42,.18); }
+.cl-v-rango i.is-bien { background: #00843D; }
+.cl-v-rango i.is-igual { background: #64748B; }
+.cl-v-rango i.is-alto { background: #C46A00; }
+.cl-v-ext { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; margin: 8px 0 0; font-size: 12px; color: var(--cl-text2); }
+.cl-card--v .cl-btn-ml { height: 46px; margin-top: 10px; }
+.cl-card--v .cl-btn-ml::after { content: ''; position: absolute; inset: 0; }
+.cl-v-hist { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--cl-green-action); text-decoration: none; cursor: pointer; }
+.cl-v-hist:hover { text-decoration: underline; }
+.cl-v-acc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.cl-v-b { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 4px; border: 1.5px solid #D5DDE1; border-radius: 12px; background: #fff; color: var(--cl-text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.cl-v-b svg { flex: 0 0 auto; color: var(--cl-green-action); }
+.cl-v-b:hover { border-color: var(--cl-green-action); }
+.cl-v-b.is-on { background: var(--cl-green-action); border-color: var(--cl-green-action); color: #fff; }
+.cl-v-b.is-on svg { color: #fff; }
+.cl-v-b:focus-visible, .cl-v-hist:focus-visible { outline: 2px solid var(--cl-green); outline-offset: 2px; }
+@container clcard (max-width: 230px) {
+  .cl-v-precio { font-size: 21px; }
+  .cl-v-ver { padding: 6px 8px; font-size: 12px; }
+  .cl-v-ext { font-size: 11.5px; letter-spacing: -.2px; }
+  .cl-card.cl-card--v .cl-btn-ml { font-size: 12px; padding: 0 5px; gap: 5px; letter-spacing: -.4px; }
+  .cl-card.cl-card--v .cl-btn-ml .cl-ml-ic { display: block; width: 22px; height: 16px; flex: 0 0 auto; }
+  .cl-v-hist { font-size: 13px; letter-spacing: -.2px; }
+  .cl-v-b { line-height: 1.15; }
+  .cl-v-b { flex-direction: column; gap: 1px; min-height: 50px; font-size: 12px; }
+}
+@container clcard (max-width: 150px) {
+  .cl-card.cl-card--v .cl-btn-ml { font-size: 11.5px; padding: 0 3px; gap: 4px; letter-spacing: -.5px; line-height: 1.1; white-space: normal; text-align: left; }
+  .cl-v-hist { font-size: 12px; gap: 3px; }
+  .cl-v-b { font-size: 11px; padding: 4px 2px; }
+}

@@ -95,6 +95,7 @@ function minComparable(serie) {
   const tramos = serie.r || [];
   if (!cambios.length || !tramos.length) return null;
   let min = null, fecha = '', n = 0;
+  const vistos = [];
   for (const f of VENTANA) {
     // Un día fuera de todo tramo es un hueco real (pausado, sin stock): no cuenta.
     if (!tramos.some(([a, b]) => f >= a && f <= b)) continue;
@@ -102,9 +103,14 @@ function minComparable(serie) {
     for (const [cf, cp] of cambios) { if (cf <= f) precio = cp; else break; }
     if (precio == null) continue;
     n++;
+    vistos.push(precio);
     if (min == null || precio < min) { min = precio; fecha = f; }
   }
-  return min == null ? null : { min, fecha, n };
+  if (min == null) return null;
+  // Lo «habitual» es la MEDIANA de los días registrados, no el promedio: un solo
+  // día disparado movería el promedio y el veredicto con él.
+  vistos.sort((a, b) => a - b);
+  return { min, fecha, n, max: vistos[vistos.length - 1], habitual: vistos[Math.floor((vistos.length - 1) / 2)] };
 }
 
 /** Registros mínimos para enseñar una cifra. El mismo de `graficable()`. */
@@ -182,6 +188,7 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
   // equivalencias que se desincronice en silencio.
   const hk = campo(html, 'historico');
   if (!hk) { saltadas.push(`${clave} (la página no declara histórico)`); continue; }
+  const conVeredicto = campo(html, 'tarjeta') === 'veredicto';
   const fh = path.join(HIST, hk + '.json');
   if (!fs.existsSync(fh)) { saltadas.push(`${clave} (sin ${hk}.json)`); continue; }
 
@@ -207,7 +214,9 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     const m = minComparable(CANON.series[clave + '|' + p.id]) ||
       (series[p.id] ? minComparable(CANON.series[clave + '|' + (series[p.id].dbId || p.id)]) : null);
     const vale = m && m.n >= MIN_REGISTROS;
-    if (vale) blob[p.id] = [m.min, m.fecha, m.n];
+    // El máximo y lo habitual solo viajan en las páginas con la tarjeta de veredicto
+    // (`tarjeta: 'veredicto'` en su CmxList.init); en las demás el bloque no cambia.
+    if (vale) blob[p.id] = conVeredicto ? [m.min, m.fecha, m.n, m.max, m.habitual] : [m.min, m.fecha, m.n];
     if (typeof hoy === 'number' && hoy > 0) {
       filas.push({
         nombre: p.nombre || p.name || p.modelo || String(p.id),
