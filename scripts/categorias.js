@@ -1890,7 +1890,7 @@ export const CATEGORIAS = {
       categoriasML: [],
       dominios: ['MLM-STUFFED_TOYS'],
       // Deja fuera los peluches de otras marcas y los kits genéricos «Pikachu y amigos».
-      clase: { atributos: ['BRAND', 'LICENSE'], rx: /pok[eé]mon/i },
+      clase: { atributos: ['BRAND', 'LICENSE', '@nombre'], rx: /pok[eé]mon/i },
       mapa: {
         BRAND: 'marca',
         HEIGHT: 'altura',

@@ -507,7 +507,7 @@ async function descubrir(cat, base, bandejaPrevia) {
       continue;
     }
     if (cfg.clase) {
-      const txt = cfg.clase.atributos.map(a => attrsDe(it)[a] ?? '').join(' ');
+      const txt = cfg.clase.atributos.map(a => (a === '@nombre' ? it.name : attrsDe(it)[a]) ?? '').join(' ');
       if (!cfg.clase.rx.test(txt)) {
         descartes.clase++;
         if (ejemplosDescarte.length < 8) ejemplosDescarte.push({ id: it.id, motivo: `clase "${txt.trim() || '(sin clase)'}"`, nombre: it.name });
