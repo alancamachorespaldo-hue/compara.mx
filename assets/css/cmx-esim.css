@@ -350,3 +350,12 @@ html:not([lang^="es"]) #sitenav-bar { display: none !important; }
   .es-card .es-bmarca--logotipo img { height: 19px; }
   .es-card .es-price > p, .es-card .es-price small { font-size: 10.5px; }
 }
+
+/* Respuesta directa bajo el hero (23-dic-2026): «¿Cuánto cuesta una eSIM para X?» */
+.es-resp { margin-top: 22px; }
+.es-resp h2 { margin-top: 0; }
+.es-resp strong { color: var(--cl-green); }
+.es-resp table { margin-top: 12px; }
+.es-resp caption { text-align: left; font-weight: 700; font-size: 13px; color: #4B5563; padding: 0 0 6px; }
+.es-resp td small { color: #6B7280; }
+.es-resp-pie { margin-top: 6px; color: #6B7280; }

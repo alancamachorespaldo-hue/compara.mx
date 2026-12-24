@@ -31,7 +31,7 @@ import { execFileSync } from 'child_process';
 import vm from 'vm';
 import { TIENDAS, awinBanner, cuponDe, promoDe } from './tiendas.js';
 import { UI, LANGS, HTML_LANG, OG_LOCALE, LOCALE, fmt } from './esim/i18n.mjs';
-import { HUB, hubSecciones, hubFaq, destinoMeta, destinoDesc, destinoLead, destinoIntro, destinoExtra, destinoFaq, nombre, SLUG_FIJO, NOMBRE_RETIRADO } from './esim/editorial.mjs';
+import { HUB, hubSecciones, hubFaq, destinoMeta, destinoDesc, destinoLead, destinoIntro, destinoExtra, destinoFaq, destinoRespuesta, hubRespuesta, nombre, SLUG_FIJO, NOMBRE_RETIRADO } from './esim/editorial.mjs';
 import { HUB_URL } from './esim/_layout.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,6 +48,14 @@ const MANIFIESTO = join(ROOT, 'scripts/esim/paginas.json');
 const leer = (f) => JSON.parse(readFileSync(join(ROOT, f), 'utf8'));
 const planes = leer('scripts/esim/planes.json');
 const indice = leer('assets/data/esim/destinos.json');
+const FX = leer('assets/data/esim/tipos-cambio.json');
+/** Convierte entre dos monedas con la tasa del BCE guardada; null si falta alguna (nunca se inventa una). */
+function convFX(n, de, a) {
+  if (de === a) return null;
+  const r = FX.tasas || {}, b = FX.base;
+  if ((!r[de] && de !== b) || (!r[a] && a !== b)) return null;
+  return (de === b ? n : n / r[de]) * (a === b ? 1 : r[a]);
+}
 const porPais = {};
 for (const p of planes.planes) for (const c of p.paises) (porPais[c] || (porPais[c] = [])).push(p);
 const tiendasPub = Object.fromEntries(Object.entries(indice.tiendas).map(([k, v]) => [k, { nombre: v.nombre, logo: TIENDAS[k]?.logo || null, logotipo: TIENDAS[k]?.logotipo || null, fechaCatalogo: v.fechaCatalogo }]));
@@ -103,7 +111,19 @@ function resumen(lang, cc) {
     if (!porGB[k] || v < porGB[k].v) porGB[k] = { v, mon: p.mon, gb: p.gb, dias: p.dias, precio: p.precio };
   }
   const t = UI[lang];
+  // Respuesta directa: el plan de datos totales más barato entre TODOS los proveedores (se compara en
+  // euros, que es la base de las tasas) y el más barato de cada tamaño exacto. Si falta la tasa de
+  // una moneda, ese plan no entra al ranking: comparar dólares con euros a ojo daría una cifra falsa.
+  const monConv = MONEDA_DEFECTO[lang];
+  const enEUR = (p) => (p.mon === FX.base ? p.precio : convFX(p.precio, p.mon, FX.base));
+  const clasif = tot.map((p) => ({ p, e: enEUR(p) })).filter((x) => x.e != null);
+  const masBarato = (xs) => xs.reduce((m, x) => (!m || x.e < m.e || (x.e === m.e && x.p.dias > m.p.dias) ? x : m), null);
+  const fila = (x) => x && ({ precio: x.p.precio, mon: x.p.mon, gb: x.p.gb, dias: x.p.dias, prov: nombreT(x.p.t), conv: convFX(x.p.precio, x.p.mon, monConv) });
+  const tiers = [1, 3, 5, 10, 20].map((g) => fila(masBarato(clasif.filter((x) => x.p.gb === g)))).filter(Boolean);
+  const fechas = [...new Set(l.map((p) => p.t))].map((k) => indice.tiendas[k]?.fechaCatalogo).filter(Boolean).sort();
   return {
+    // «Desde» = el más barato de al menos 1 GB: un plan de 100 MB por un día existe, pero no es la respuesta a «cuánto cuesta una eSIM».
+    minimo: fila(masBarato(clasif.filter((x) => x.p.gb >= 1)) || masBarato(clasif)), tiers, monedaConv: monConv, fechaCatalogo: fechas[fechas.length - 1] || FX.obtenido,
     cc, n: l.length, propios: l.filter((p) => p.cob === 'pais').length,
     regionales: [...new Set(l.filter((p) => p.cob === 'region').map((p) => p.region).filter(Boolean))],
     provs: [...new Set(l.map((p) => nombreT(p.t)))],
@@ -201,7 +221,7 @@ function jsonLd({ lang, url, name, desc, bcItems, faq, cc }) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }, null, 1);
 }
 
-function pagina({ lang, path, alt, title, desc, robots, heroH1, heroEm, kicker, lead, side, bcItems, cc, edHtml, faq, extraDests }) {
+function pagina({ lang, path, alt, title, desc, robots, heroH1, heroEm, kicker, lead, side, bcItems, cc, edHtml, faq, extraDests, respHtml }) {
   const url = BASE + path;
   const t = UI[lang];
   const cfg = {
@@ -279,6 +299,7 @@ ${bc(lang, bcItems)}
   </div>
 </section>
 <div class="es-disc"><p>${esc(t.disclosure)} <a href="/aviso-afiliados/"${lang !== 'es' ? ' hreflang="es"' : ''}>${esc(t.avisoCompleto)}</a></p></div>
+${respHtml || ''}
 ${appHtml(lang, cc)}
 <article class="es-ed">
 ${edHtml}
@@ -311,10 +332,18 @@ for (const lang of LANGS) {
   const H = HUB[lang];
   const alt = { ...HUB_URL };
   const bcItems = [BC_HOME[lang], [H.bc, HUB_URL[lang]]];
+  const filasHub = conPagina.filter(indexable).map((cc) => {
+    const r = resumen(lang, cc);
+    return r.minimo && { nombre: esc(nombre(lang, cc, 't')), url: paginasPorLang[lang][cc], precio: r.money(r.minimo.precio, r.minimo.mon), conv: r.minimo.conv, plan: `${esc(r.gbTxt(r.minimo.gb))}, ${esc(r.diasTxt(r.minimo.dias))}`, prov: esc(r.minimo.prov) };
+  }).filter(Boolean);
+  const fechasHub = Object.values(indice.tiendas).map((v) => v.fechaCatalogo).filter(Boolean).sort();
+  const respHub = hubRespuesta(lang, filasHub, fechasHub[fechasHub.length - 1] || FX.obtenido, MONEDA_DEFECTO[lang], (n, mon) => CMXE.money(lang, n, mon));
+  const faqHub = hubFaq(lang);
+  if (respHub) faqHub.unshift([respHub.q, respHub.a.replace(/<[^>]+>/g, '')]);
   salida.push({
     path: HUB_URL[lang], indexable: true, html: pagina({
       lang, path: HUB_URL[lang], alt, title: H.title, desc: H.desc, robots: 'index, follow', heroH1: H.h1, heroEm: H.h1em, kicker: H.kicker, lead: H.lead,
-      side: { h: H.sideH, items: H.side }, bcItems, cc: null, edHtml: hubSecciones(lang, { prov: nombresProv, conQR }), faq: hubFaq(lang),
+      side: { h: H.sideH, items: H.side }, bcItems, cc: null, edHtml: hubSecciones(lang, { prov: nombresProv, conQR }), faq: faqHub, respHtml: respHub && respHub.html,
     }),
   });
 }
@@ -330,7 +359,7 @@ for (const cc of conPagina) {
     salida.push({
       path: alt[lang], indexable: idx, html: pagina({
         lang, path: alt[lang], alt, title: meta.title, desc, robots: idx ? 'index, follow' : 'noindex, follow', heroH1: meta.h1[0], heroEm: meta.h1[1], kicker: HUB[lang].kicker,
-        lead: destinoLead(lang, cc), side: null, bcItems, cc, edHtml: ed, faq: destinoFaq(lang, cc, r),
+        lead: destinoLead(lang, cc), side: null, bcItems, cc, edHtml: ed, faq: destinoFaq(lang, cc, r), respHtml: destinoRespuesta(lang, cc, r)?.html,
       }),
     });
   }

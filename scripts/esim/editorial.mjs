@@ -230,11 +230,72 @@ export function destinoExtra(lang, cc, r) {
 <ul><li>Kaufe und installiere die eSIM vor der Abreise im WLAN; aktiviere sie nach der Ankunft.</li><li>Wenn du deine heimische SIM für SMS aktiv lässt, schalte dort das Daten-Roaming aus, um Kosten deines Anbieters zu vermeiden.</li><li>Geht die Reise in weitere Länder, prüfe die Regionaltarife: Jede Karte listet die enthaltenen Länder.</li>${ops ? `<li>Angegebene Netze der reinen Tarife: ${ops}.</li>` : ''}</ul>`;
 }
 
+/* ───────────────────── RESPUESTA DIRECTA (23-dic-2026) ─────────────────────
+   «¿Cuánto cuesta una eSIM para Japón?» contestada en el primer párrafo, con la cifra, el proveedor,
+   la fecha y una tabla por tamaño de plan. Es lo que un asistente de IA puede citar tal cual y lo que
+   un buscador puede sacar como respuesta: antes esa cifra existía, pero tres párrafos más abajo y
+   repartida por proveedor. Todo sale de `r` (los catálogos): `r.minimo` es el plan de datos totales
+   más barato entre todos los proveedores (comparado en euros con el tipo de cambio del BCE) y
+   `r.tiers` el más barato de cada tamaño exacto. El precio va SIEMPRE en la moneda del proveedor y
+   la conversión, marcada como orientativa, solo acompaña. */
+const FECHA = (lang, iso) => { try { return new Intl.DateTimeFormat(lang === 'es' ? 'es-MX' : lang === 'de' ? 'de-DE' : 'en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso)); } catch { return iso; } };
+const conv = (r, x) => (x.conv != null ? ` (≈ ${r.money(x.conv, r.monedaConv)})` : '');
+const lineaMin = (lang, r, x) => `${r.money(x.precio, x.mon)}${conv(r, x)} — ${x.prov}, ${r.gbTxt(x.gb)}, ${r.diasTxt(x.dias)}`;
+
+export function destinoRespuesta(lang, cc, r) {
+  if (!r.minimo) return null;
+  const a = nombre(lang, cc, 'a'), d = nombre(lang, cc, 'd');
+  const m = r.minimo, f = FECHA(lang, r.fechaCatalogo);
+  const H = { es: `¿Cuánto cuesta una eSIM para ${a}?`, en: `How much does an eSIM for ${a} cost?`, de: `Was kostet eine eSIM für ${a}?` }[lang];
+  const frase = {
+    es: `Una eSIM para ${a} cuesta desde ${lineaMin(lang, r, m)}. Hoy comparamos ${r.n} planes de ${lista(lang, r.provs)}; los de datos totales van de ${r.gbTxt(r.gbMin)} a ${r.gbTxt(r.gbMax)}.`,
+    en: `An eSIM for ${a} costs from ${lineaMin(lang, r, m)}. We currently compare ${r.n} plans from ${lista(lang, r.provs)}; total-data plans range from ${r.gbTxt(r.gbMin)} to ${r.gbTxt(r.gbMax)}.`,
+    de: `Eine eSIM für ${a} kostet ab ${lineaMin(lang, r, m)}. Derzeit vergleichen wir ${r.n} Tarife von ${lista(lang, r.provs)}; Tarife mit Gesamtvolumen reichen von ${r.gbTxt(r.gbMin)} bis ${r.gbTxt(r.gbMax)}.`,
+  }[lang];
+  const pie = {
+    es: `Precios en la moneda del proveedor; la conversión es orientativa. Catálogos al ${f}. Confirma el total en la página del proveedor.`,
+    en: `Prices in the provider’s currency; the conversion is indicative. Catalogues as of ${f}. Confirm the total on the provider’s page.`,
+    de: `Preise in der Währung des Anbieters; die Umrechnung ist unverbindlich. Kataloge vom ${f}. Prüfe den Gesamtbetrag auf der Seite des Anbieters.`,
+  }[lang];
+  const col = { es: ['Datos', 'Desde', 'Vigencia', 'Proveedor'], en: ['Data', 'From', 'Validity', 'Provider'], de: ['Datenvolumen', 'Ab', 'Laufzeit', 'Anbieter'] }[lang];
+  const cap = { es: `Plan de datos más barato por tamaño para ${a}`, en: `Cheapest data plan by size for ${a}`, de: `Günstigster Datentarif je Größe für ${a}` }[lang];
+  const tabla = r.tiers.length >= 2 ? `<table><caption>${cap}</caption><thead><tr>${col.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${
+    r.tiers.map((x) => `<tr><th scope="row">${r.gbTxt(x.gb)}</th><td>${r.money(x.precio, x.mon)}${x.conv != null ? `<br><small>≈ ${r.money(x.conv, r.monedaConv)}</small>` : ''}</td><td>${r.diasTxt(x.dias)}</td><td>${x.prov}</td></tr>`).join('')}</tbody></table>` : '';
+  const html = `<section class="es-ed es-resp" aria-labelledby="es-resp-h"><h2 id="es-resp-h">${H}</h2><p>${frase.replace(r.money(m.precio, m.mon), `<strong>${r.money(m.precio, m.mon)}</strong>`)}</p>${tabla}<p class="es-resp-pie"><small>${pie}</small></p></section>`;
+  void d;
+  const tierTxt = r.tiers.map((x) => `${r.gbTxt(x.gb)}: ${{ es: 'desde', en: 'from', de: 'ab' }[lang]} ${r.money(x.precio, x.mon)} (${r.diasTxt(x.dias)}, ${x.prov})`).join('; ');
+  return { html, q: H, a: `${frase}${tierTxt ? ' ' + tierTxt + '.' : ''} ${pie}` };
+}
+
+/** Hub: «¿Cuánto cuesta una eSIM de viaje?» con el desde-precio de cada destino que tiene página. */
+export function hubRespuesta(lang, filas, fechaCatalogo, monedaConv, money) {
+  if (!filas.length) return null;
+  const f = FECHA(lang, fechaCatalogo);
+  const H = { es: '¿Cuánto cuesta una eSIM de viaje?', en: 'How much does a travel eSIM cost?', de: 'Was kostet eine Reise-eSIM?' }[lang];
+  const intro = {
+    es: 'Depende del destino, de los GB y de los días. Estos son los precios de partida de los planes de datos totales que comparamos hoy, en la moneda de cada proveedor:',
+    en: 'It depends on the destination, the GB and the days. These are the starting prices of the total-data plans we compare today, in each provider’s currency:',
+    de: 'Das hängt vom Reiseziel, vom Datenvolumen und von der Laufzeit ab. Das sind die Einstiegspreise der Tarife mit Gesamtvolumen, die wir heute vergleichen, in der Währung des jeweiligen Anbieters:',
+  }[lang];
+  const col = { es: ['Destino', 'Desde', 'Plan', 'Proveedor'], en: ['Destination', 'From', 'Plan', 'Provider'], de: ['Reiseziel', 'Ab', 'Tarif', 'Anbieter'] }[lang];
+  const pie = {
+    es: `Conversión orientativa; catálogos al ${f}. Confirma el total en la página del proveedor.`,
+    en: `Indicative conversion; catalogues as of ${f}. Confirm the total on the provider’s page.`,
+    de: `Unverbindliche Umrechnung; Kataloge vom ${f}. Prüfe den Gesamtbetrag auf der Seite des Anbieters.`,
+  }[lang];
+  const html = `<section class="es-ed es-resp" aria-labelledby="es-resp-h"><h2 id="es-resp-h">${H}</h2><p>${intro}</p><table><thead><tr>${col.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${
+    filas.map((x) => `<tr><th scope="row"><a href="${x.url}">${x.nombre}</a></th><td>${x.precio}${x.conv != null ? `<br><small>≈ ${money(x.conv, monedaConv)}</small>` : ''}</td><td>${x.plan}</td><td>${x.prov}</td></tr>`).join('')}</tbody></table><p class="es-resp-pie"><small>${pie}</small></p></section>`;
+  const a = filas.slice(0, 5).map((x) => `${x.nombre}: ${{ es: 'desde', en: 'from', de: 'ab' }[lang]} ${x.precio} (${x.plan})`).join('; ');
+  return { html, q: H, a: `${intro} ${a}. ${pie}` };
+}
+
 export function destinoFaq(lang, cc, r) {
   const a = nombre(lang, cc, 'a'), d = nombre(lang, cc, 'd');
   const baratos = Object.entries(r.barato).map(([p, b]) => `${p}, ${r.money(b.precio, b.mon)} (${r.gbTxt(b.gb)}, ${r.diasTxt(b.dias)})`);
   const regs = r.regionales.length ? lista(lang, r.regionales) : null;
   const f = [];
+  const resp = destinoRespuesta(lang, cc, r);
+  if (resp) f.push([resp.q, resp.a]);
   if (lang === 'es') {
     if (baratos.length) f.push([`¿Cuál es la eSIM más barata para ${a}?`, `Entre los planes de datos totales que comparamos hoy, el más barato de cada proveedor es: ${baratos.join('; ')}. Los precios están en la moneda del proveedor; confirma el total en su página.`]);
     f.push([`¿Hay planes que incluyan ${a} y otros países?`, regs ? `Sí: ${r.n - r.propios} planes regionales lo incluyen (${regs}). En cada tarjeta puedes ver la lista completa de países.` : `Hoy no tenemos planes regionales que incluyan ${a}; todos los que ves son solo para ese país.`]);
