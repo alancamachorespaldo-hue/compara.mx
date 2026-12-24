@@ -586,7 +586,9 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   descarta una capacidad que no se cree, como el `storage: 1` del Pixel 10 Pro y el del 11 Pro
   —un 1 TB leído como 1 GB, dato de la base pendiente de arreglar—. Vale para las 24 categorías
   con `cmx-list`.
-- **LAS DE HONOR VAN PRIMERO EN EL LISTADO (22-dic-2026, decisión de Alan).** HONOR es la segunda
+- **LAS DE HONOR VAN PRIMERO EN EL LISTADO (22-dic-2026, decisión de Alan).** Salvo en las páginas
+  con `tarjeta: 'veredicto'` (Consolas, Celulares Android): ahí el orden es «Buen precio primero» y
+  manda el precio (24-dic-2026). HONOR es la segunda
   tienda del sitio y sus fichas quedaban repartidas por el listado según lo completas que
   estuvieran, así que quien venía buscando una HONOR tenía que bajar a encontrarla. `sorted()` de
   `cmx-list.js` las sube, con `conHonor(p)`, que mira la oferta de HONOR en el producto (páginas
@@ -1628,7 +1630,13 @@ librerías), `supabase/alertas-push.sql` (3 tablas), `/sw.js`, `/manifest.webman
 - **El botón se enciende cuando el aviso quedó pedido, no al tocarlo** (listados, guías y ofertas).
   Antes, quien salía con la ventana abierta se quedaba con un «Te avisamos» que era mentira.
 
-**Tarjeta «veredicto» y `<main class="cl cl--v">`** (Consolas, para copiar a las demás): en escritorio
+**EN LAS PÁGINAS DE FAMILIAS EL AVISO VA CON EL ID DE LA VARIANTE (24-dic-2026).** Celulares y tablets
+guardaban el aviso con el id del MODELO (`samsung-a16`) y `bajadas.json` lleva ids de variante, así que
+no casaba con ninguna bajada y ese aviso no salía nunca. `idPrecio()` de `cmx-list.js` resuelve el id
+(con `cfg.histId`) y `cmx-aviso-var:<favKey>` recuerda cuál se pidió, para poder quitarlo. Los pedidos
+antes, y los de las guías, se resuelven con `modelos` de `assets/data/avisos/<favKey>.json`.
+
+**Tarjeta «veredicto» y `<main class="cl cl--v">`** (Consolas y Celulares Android, para copiar a las demás): en escritorio
 de 1200 px o más, el contador y las notas suben al hueco junto a «Filtros» y las tarjetas empiezan
 debajo de la barra. Con chips de filtro puestos, el texto vuelve a su renglón.
 

@@ -205,7 +205,12 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
   // comparar contra su mínimo.
   const blob = {};
   const filas = [];
-  for (const p of r.datos) {
+  /* En las páginas de familias lo que tiene precio e historial es cada variante. Solo entran las que
+     usan la tarjeta de veredicto: las demás se quedan como estaban. */
+  const lista = r.datos.flatMap((p) => (!Array.isArray(p.variantes) ? [p]
+    : !conVeredicto ? []
+      : p.variantes.filter((v) => v.linkML).map((v) => ({ ...v, nombre: p.nombre + (v.storage >= 16 ? ' ' + (v.storage >= 1000 ? Math.round(v.storage / 1024) + ' TB' : v.storage + ' GB') : '') }))));
+  for (const p of lista) {
     // El precio de HOY sale del array de la página: es el que ve el visitante.
     const hoy = p.precio ?? p.precioML ?? null;
     // El mínimo, de la ventana comparable del histórico canónico. La clave allí

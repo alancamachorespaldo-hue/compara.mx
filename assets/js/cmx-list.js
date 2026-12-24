@@ -258,8 +258,15 @@
        regla de veredicto(). Solo la usa la página que declara `tarjeta: 'veredicto'`; las cifras
        las escribe sync-min30.mjs. Sin historial suficiente no hay veredicto: se ve el precio y ya. */
     var V_MARGEN = 0.03;
-    function veredicto(p, v) {
-      var m = min30Datos()[p.id];
+    /* En las páginas de familias (Android, iPhone) lo que tiene precio es la VARIANTE, así que el
+       historial y el aviso van con su id (`cfg.histId`) y no con el del modelo. Con el del modelo
+       el aviso nunca casaba con ninguna bajada: bajadas.json lleva ids de variante. */
+    function idPrecio(p, vv) {
+      var x = vmap && cfg.histId ? cfg.histId(p, vv) : null;
+      return String(x == null || x === '' ? p.id : x);
+    }
+    function veredicto(p, v, vv) {
+      var m = min30Datos()[idPrecio(p, vv)];
       if (!m || m.length < 5 || typeof v !== 'number' || v <= 0) return null;
       var hab = m[4], min = Math.min(m[0], v), max = Math.max(m[3], v), dif = Math.abs(v - hab);
       if (!(hab > 0)) return null;
@@ -273,41 +280,7 @@
       else { r.k = 'igual'; r.t = 'Precio normal'; r.s = 'Cerca de lo habitual'; }
       return r;
     }
-    function cardVeredicto(p, on, fav, vv, v) {
-      var name = esc(cfg.name(p)), r = veredicto(p, v), pp = ppagBtn(p, vv), c = function (n) { return money(n).replace(' MXN', ''); };
-      var res = (cfg.resumen ? cfg.resumen(p) : []).filter(Boolean).map(esc).join(' · ');
-      var hist = pp ? pp.replace('cl-ppag-b', 'cl-v-hist').replace(/>[\s\S]*<\/a>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</a>')
-        : histBtn(p, vv).replace('cl-hist-b', 'cl-v-hist').replace(/>[\s\S]*<\/button>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</button>');
-      return '<article class="cl-card cl-card--v' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
-        + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
-        + '<h3 class="cl-card-name">' + name + '</h3>'
-        + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(p)
-        + '<div class="cl-v-box"><p class="cl-v-precio">' + (typeof v === 'number' ? c(v) : 'Consulta el precio') + '</p>'
-        + (r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>'
-          + (r.pos == null ? '' : '<div class="cl-v-rango" role="img" aria-label="Entre un mínimo de ' + c(r.min) + ' y un máximo de ' + c(r.max) + ' desde el ' + dia(MIN30_DESDE) + '"><i class="is-' + r.k + '" style="left:' + r.pos + '%"></i></div>'
-          + '<p class="cl-v-ext" aria-hidden="true"><span>Mín. ' + c(r.min) + '</span><span>Máx. ' + c(r.max) + '</span></p>') : '')
-        + '<a class="cl-btn-ml" href="' + esc(cfg.link(p, vv)) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span></a></div>'
-        + amzTira(p, vv) + hist
-        + '<div class="cl-v-acc"><button type="button" class="cl-v-b' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '">' + svg(on ? IC.check : IC.sliders, 17, 2.2) + '<span>' + (on ? 'Elegido' : 'Comparar') + '</span></button>'
-        + '<button type="button" class="cl-v-b' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme si baja de precio: ') + name + '">' + svg(fav ? IC.check : IC.bell, 17, 2.2) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si&nbsp;baja') + '</span></button></div>'
-        + '</article>';
-    }
-    function card(p) {
-      var on = st.picked.indexOf(String(p.id)) >= 0, fav = favs.has(String(p.id)), vv = V(p), d = vv !== undefined ? dropOf(p, vv) : getDrop(p), v = price(p, vv);
-      // Con HONOR, sin enlace de ML o con variantes, la tarjeta de siempre: esta no pinta eso.
-      if (cfg.tarjeta === 'veredicto' && !vmap && !honorOf(p, vv) && cfg.link(p, vv)) return cardVeredicto(p, on, fav, vv, v);
-      var specs = cfg.specs.map(function (s) {
-        // La calificación/opiniones se pinta arriba (social), así que no se repite como spec.
-        if (/calificaci|opinion|estrella|rese/i.test(s.label)) return '';
-        var val = s.get(p, vv); return val == null || val === '' ? '' : '<li>' + svg(IC[s.icon] || IC.tag, 15) + '<span><b>' + esc(s.label) + ':</b> ' + esc(val) + '</span></li>';
-      }).join('');
-      if (!specs) specs = '<li class="is-none">Especificaciones no disponibles</li>';
-      var name = esc(cfg.name(p));
-      // Hooks opcionales (los usa hoy el ciclo nutrimental de suplementos). Aditivos: una página
-      // que no define badge/extra no cambia en nada.
-      var bdg = cfg.badge ? cfg.badge(p) : null;
-      var bdgHtml = bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : '';
-      var extraHtml = cfg.extra ? (cfg.extra(p) || '') : '';
+    function chipsDe(p, vv) {
       var vopt = vmap ? vopts(p) : [];
       /* Cada opción con SU precio: el chip decía «256 GB» y «512 GB» sin decir qué costaba cada
          una, así que para comparar había que pulsarlos uno por uno y acordarse. El precio solo se
@@ -325,6 +298,45 @@
         var pr = o.label && hayDistintos && vprecios[i] != null ? '<em>' + esc(money(vprecios[i]).replace(' MXN', '')) + '</em>' : '';
         return '<button type="button" class="cl-var' + (act ? ' is-on' : '') + '" data-var="' + esc(o.label) + '" aria-pressed="' + act + '">' + esc(o.label) + pr + '</button>';
       }).join('') + '</div>' : '';
+      return chips;
+    }
+    function cardVeredicto(p, on, fav, vv, v) {
+      var ml = cfg.link(p, vv), ho = honorOf(p, vv), solo = !ml && ho;
+      var name = esc(cfg.name(p)), r = solo ? null : veredicto(p, v, vv), pp = ppagBtn(p, vv), c = function (n) { return money(n).replace(' MXN', ''); };
+      var res = (cfg.resumen ? cfg.resumen(p, vv) : []).filter(Boolean).map(esc).join(' · ');
+      var hist = pp ? pp.replace('cl-ppag-b', 'cl-v-hist').replace(/>[\s\S]*<\/a>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</a>')
+        : histBtn(p, vv).replace('cl-hist-b', 'cl-v-hist').replace(/>[\s\S]*<\/button>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</button>');
+      return '<article class="cl-card cl-card--v' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
+        + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
+        + '<h3 class="cl-card-name">' + name + '</h3>'
+        + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(vmap && vv ? vv : p) + chipsDe(p, vv)
+        + '<div class="cl-v-box"><p class="cl-v-precio">' + (solo ? c(ho.precio) + (ho.precioAntes > ho.precio ? ' <s>' + c(ho.precioAntes) + '</s>' : '') : typeof v === 'number' ? c(v) : 'Consulta el precio') + '</p>'
+        + (r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>'
+          + (r.pos == null ? '' : '<div class="cl-v-rango" role="img" aria-label="Entre un mínimo de ' + c(r.min) + ' y un máximo de ' + c(r.max) + ' desde el ' + dia(MIN30_DESDE) + '"><i class="is-' + r.k + '" style="left:' + r.pos + '%"></i></div>'
+          + '<p class="cl-v-ext" aria-hidden="true"><span>Mín. ' + c(r.min) + '</span><span>Máx. ' + c(r.max) + '</span></p>') : '')
+        + (ml ? '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span></a>' : '') + '</div>'
+        + (ho ? '<a class="cl-btn-honor cl-v-honor" href="' + esc(ho.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (ho.precio || 0) + '"><b>' + (solo ? 'Ver en' : c(ho.precio) + ' en') + '</b>' + HONOR_IC + '</a>' : '')
+        + amzTira(p, vv) + hist
+        + '<div class="cl-v-acc"><button type="button" class="cl-v-b' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '">' + svg(on ? IC.check : IC.sliders, 17, 2.2) + '<span>' + (on ? 'Elegido' : 'Comparar') + '</span></button>'
+        + '<button type="button" class="cl-v-b' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme si baja de precio: ') + name + '">' + svg(fav ? IC.check : IC.bell, 17, 2.2) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si&nbsp;baja') + '</span></button></div>'
+        + '</article>';
+    }
+    function card(p) {
+      var on = st.picked.indexOf(String(p.id)) >= 0, fav = favs.has(String(p.id)), vv = V(p), d = vv !== undefined ? dropOf(p, vv) : getDrop(p), v = price(p, vv);
+      if (cfg.tarjeta === 'veredicto' && (cfg.link(p, vv) || honorOf(p, vv))) return cardVeredicto(p, on, fav, vv, v);
+      var specs = cfg.specs.map(function (s) {
+        // La calificación/opiniones se pinta arriba (social), así que no se repite como spec.
+        if (/calificaci|opinion|estrella|rese/i.test(s.label)) return '';
+        var val = s.get(p, vv); return val == null || val === '' ? '' : '<li>' + svg(IC[s.icon] || IC.tag, 15) + '<span><b>' + esc(s.label) + ':</b> ' + esc(val) + '</span></li>';
+      }).join('');
+      if (!specs) specs = '<li class="is-none">Especificaciones no disponibles</li>';
+      var name = esc(cfg.name(p));
+      // Hooks opcionales (los usa hoy el ciclo nutrimental de suplementos). Aditivos: una página
+      // que no define badge/extra no cambia en nada.
+      var bdg = cfg.badge ? cfg.badge(p) : null;
+      var bdgHtml = bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : '';
+      var extraHtml = cfg.extra ? (cfg.extra(p) || '') : '';
+      var chips = chipsDe(p, vv);
       return '<article class="cl-card' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
         + '<div class="cl-card-top"><button type="button" class="cl-cmp" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '"><i></i>' + (on ? 'Comparando' : 'Comparar') + '</button>'
         + '<button type="button" class="cl-fav' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme por correo si baja de precio: ') + name + '">'
@@ -511,7 +523,7 @@
         /* Para las alertas por correo: la MISMA pareja (categoría, id) con la que
            esta página escribe los guardados, que no siempre es la del histórico
            (ahí el id puede ser el de una variante). */
-        favKey: cfg.favKey || cfg.section, favId: pid,
+        favKey: cfg.favKey || cfg.section, favId: p ? idPrecio(p, vv) : pid,
         link: p ? cfg.link(p, vv) : '', nombreFull: p ? full(p) : '',
       });
     }
@@ -536,6 +548,17 @@
       var l = vmap ? (vmap.list(p) || []) : [];
       for (var i = 0; i < l.length; i++) if (hvend(l[i])) return true;
       return false;
+    }
+
+    /* Con qué id quedó pedido el aviso de cada modelo: la persona puede cambiar de capacidad
+       después, y apagarlo tiene que quitar el que pidió, no el que tiene delante. */
+    function avisoVar(pid, val) {
+      var k = 'cmx-aviso-var:' + (cfg.favKey || cfg.section), m = {};
+      try { m = JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { m = {}; }
+      if (val === undefined) return m[pid] || '';
+      if (val) m[pid] = val; else delete m[pid];
+      try { localStorage.setItem(k, JSON.stringify(m)); } catch (e) {}
+      return val;
     }
 
     /* ── Listado ── */
@@ -565,7 +588,9 @@
          precio manda su orden, que ahí lo que importa es la cifra y no la tienda. `sort` es
          estable, así que dentro del grupo se conserva el orden que acaba de fijar `cfg.rank`. */
       if (st.sort === 'default' && cfg.tarjeta === 'veredicto') a.sort(function (x, y) { return escalon(x) - escalon(y); });
-      if (st.sort === 'default') a.sort(function (x, y) { return (conHonor(y) ? 1 : 0) - (conHonor(x) ? 1 : 0); });
+      /* Con la tarjeta de veredicto el orden se llama «Buen precio primero» y manda el precio:
+         ahí HONOR queda en el lugar que le toque (decisión de Alan, 24-dic-2026). */
+      else if (st.sort === 'default') a.sort(function (x, y) { return (conHonor(y) ? 1 : 0) - (conHonor(x) ? 1 : 0); });
       return a;
     }
     function render() {
@@ -812,24 +837,27 @@
           try { localStorage.setItem(favKey, JSON.stringify(Array.from(favs))); } catch (err) {}
           syncMeta(); render();
         };
+        var vf = p ? V(p) : undefined, yaVar = avisoVar(id);
         var ficha = function () {
-          var pr = p ? price(p) : null;
+          var pr = p ? price(p, vf) : null;
           return {
-            categoria: cfg.favKey || cfg.section, id: id, nombre: p ? cfg.name(p) : '',
+            categoria: cfg.favKey || cfg.section, id: favs.has(id) ? yaVar || id : p ? idPrecio(p, vf) : id, nombre: p ? full(p) : '',
             url: location.pathname, precio: typeof pr === 'number' ? pr : null,
           };
         };
         if (favs.has(id)) {
-          marca(false);
+          var quita = ficha();
+          marca(false); avisoVar(id, null);
           ga('avisame_quitar', { product_name: p ? cfg.name(p) : '', value: favs.size, page_section: cfg.section });
-          conAlertas(function (A) { if (A) A.olvida(ficha(), 'usuario'); });
+          conAlertas(function (A) { if (A) A.olvida(quita, 'usuario'); });
           return;
         }
         ga('avisame_si_baja', { product_name: p ? cfg.name(p) : '', value: favs.size + 1, page_section: cfg.section });
         el.disabled = true;
         conAlertas(function (A) {
           if (!A) { el.disabled = false; return; }
-          A.pedir(ficha(), 'tarjeta', { push: cfg.tarjeta === 'veredicto' }).then(function (ok) { el.disabled = false; if (ok) marca(true); });
+          var pide = ficha();
+          A.pedir(pide, 'tarjeta', { push: cfg.tarjeta === 'veredicto' }).then(function (ok) { el.disabled = false; if (ok) { if (pide.id !== id) avisoVar(id, pide.id); marca(true); } });
         });
         return;
       }
@@ -953,6 +981,13 @@
       vm = [vm[0], vm[2]];
       var want = ''; try { want = decodeURIComponent(vm[1]); } catch (e) { want = vm[1]; }
       var hit = byId[want] ? want : '';
+      if (!hit && vmap) {
+        items.some(function (p) {
+          var x = vopts(p).filter(function (o) { return o.v && String(o.v.id) === want; })[0];
+          if (x) { hit = String(p.id); st.vsel[hit] = x.label; }
+          return !!x;
+        });
+      }
       if (!hit && cfg.link) {
         for (var vi = 0; vi < items.length; vi++) {
           var vl = ''; try { vl = cfg.link(items[vi]) || ''; } catch (e) { vl = ''; }
