@@ -146,7 +146,7 @@ body { background: #fff; color: var(--hm-text); }
   .hm-head h2.bar::before { width: 4px; height: 19px; }
   .hm-head h2 svg { width: 24px; height: 24px; }
   .hm-head p { display: none; }
-  .hm-more { font-size: 14.5px; }
+  .hm-more { font-size: 14.5px; white-space: normal; text-align: right; }
   .hm-more .lg { display: none; }
   .hm-rule { display: none; }
 

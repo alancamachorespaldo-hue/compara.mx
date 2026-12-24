@@ -81,7 +81,7 @@
 @media (max-width: 480px) {
   .cmx-hd-act { gap: 6px; }
   .cmx-hd .nav-fav-txt { display: none; }
-  .cmx-hd-act:has(.nav-fav-btn) .cmx-hd-guias { display: none; }
+  .cmx-hd-act:has(.nav-fav-btn) .cmx-hd-guias, .cmx-hd-act:has(.cmx-sv-btn) .cmx-hd-guias { display: none; }
 }
 /* Pantallas muy angostas (~320px, iPhone SE 1.ª gen. y similares): el botón "Guías" se
    quita del encabezado (sigue disponible en el menú de categorías) para que no se desborde. */
@@ -336,6 +336,11 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
   .cmx-hd2 .cmx-hd-logo img { width: 42px; height: 42px; margin: 0 -3px 0 -6px; }
   .cmx-hd2 .cmx-hd-logo span { font-size: 28px; letter-spacing: -1.3px; }
 }
+/* Con el botón de avisos el encabezado pedía 376px y empujaba la página a lo ancho. */
+@media (max-width: 400px) {
+  .cmx-hd2 .cmx-hd-logo img { width: 36px; height: 36px; }
+  .cmx-hd2 .cmx-hd-logo span { font-size: 24px; letter-spacing: -1.1px; }
+}
 
 /* ── Pie del rediseño (.cmx-ft2) ──
    Lo llevan solo las páginas listadas en FOOTER_V2 de scripts/sync-site.js. */
@@ -408,7 +413,7 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
   .cl-ofcta-tx h2 { font-size: 17px; }
   .cl-ofcta-tx p { font-size: 13.5px; }
   .cl-ofcta-btns { width: 100%; }
-  .cl-ofcta-go, .cl-ofcta-alt { flex: 1 1 100%; justify-content: center; text-align: center; }
+  .cl-ofcta-go, .cl-ofcta-alt { flex: 1 1 100%; justify-content: center; text-align: center; white-space: normal; }
 }
 
 /* La banda fuera de la plantilla de listado (páginas que aún no usan cmx-list): se centra sola. */
