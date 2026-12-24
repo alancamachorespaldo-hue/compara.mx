@@ -31,6 +31,7 @@
     doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/>',
     chart: '<line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="12" width="3.5" height="7"/><rect x="10.2" y="7" width="3.5" height="12"/><rect x="15.4" y="14" width="3.5" height="5"/>',
     chev: '<polyline points="6 9 12 15 18 9"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
     mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
     check: '<polyline points="4 12.5 9.5 18 20 6"/>',
     sliders: '<line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/><circle cx="8" cy="7" r="2.6" fill="currentColor"/><circle cx="16" cy="12" r="2.6" fill="currentColor"/><circle cx="10" cy="17" r="2.6" fill="currentColor"/>'
@@ -288,7 +289,7 @@
         + '<a class="cl-btn-ml" href="' + esc(cfg.link(p, vv)) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span></a></div>'
         + amzTira(p, vv) + hist
         + '<div class="cl-v-acc"><button type="button" class="cl-v-b' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '">' + svg(on ? IC.check : IC.sliders, 17, 2.2) + '<span>' + (on ? 'Elegido' : 'Comparar') + '</span></button>'
-        + '<button type="button" class="cl-v-b' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme por correo si baja de precio: ') + name + '">' + svg(fav ? IC.check : IC.mail, 17, 2.2) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si&nbsp;baja') + '</span></button></div>'
+        + '<button type="button" class="cl-v-b' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme si baja de precio: ') + name + '">' + svg(fav ? IC.check : IC.bell, 17, 2.2) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si&nbsp;baja') + '</span></button></div>'
         + '</article>';
     }
     function card(p) {
@@ -541,7 +542,14 @@
     /* BUEN PRECIO PRIMERO (decisión de Alan, dic-2026), en las páginas con tarjeta de veredicto.
        Escalones: con rebaja real frente a lo habitual, en su mínimo sin esa rebaja, normal, y al
        final lo que hoy está alto. Dentro de cada uno se conserva el orden de `cfg.rank`. */
-    function escalon(p) {
+    /* El módulo de avisos se carga aparte y en un celular lento puede llegar después del
+     primer toque: se le espera (10 s) en vez de encender un «Te avisamos» sin aviso. */
+  function conAlertas(fn) {
+    var n = 0;
+    (function mira() { if (window.cmxAlertas || n++ > 100) fn(window.cmxAlertas || null); else setTimeout(mira, 100); })();
+  }
+
+  function escalon(p) {
       var r = veredicto(p, price(p));
       if (!r) return 2;
       return r.k === 'alto' ? 3 : r.k === 'igual' ? 2 : r.ahorra ? 0 : 1;
@@ -794,12 +802,11 @@
       if (t.closest('#cl-empty [data-clear]')) { clearAll(true); return; }
       if (t.closest('[data-clear-chips]')) { clearAll(); return; }
       if ((el = t.closest('[data-fav]'))) {
-        /* El botón ya no guarda y punto: pide el aviso por correo. Se enciende
-           al instante (nadie espera a la red para ver que su clic sirvió) y se
-           apaga solo si el alta no llegó a hacerse, para que no quede diciendo
-           "Te avisamos" cuando no avisamos de nada. */
+        /* El botón pide el aviso y se enciende SOLO cuando quedó pedido. Antes se
+           encendía al tocarlo y se apagaba si el alta fallaba, pero quien se iba con la
+           ventana abierta se quedaba con un «Te avisamos» guardado y sin ningún aviso. */
         var id = String(el.closest('.cl-card').getAttribute('data-id'));
-        var A = window.cmxAlertas, p = byId[id];
+        var p = byId[id];
         var marca = function (on) {
           if (on) favs.add(id); else favs.delete(id);
           try { localStorage.setItem(favKey, JSON.stringify(Array.from(favs))); } catch (err) {}
@@ -815,12 +822,15 @@
         if (favs.has(id)) {
           marca(false);
           ga('avisame_quitar', { product_name: p ? cfg.name(p) : '', value: favs.size, page_section: cfg.section });
-          if (A) A.olvida(ficha(), 'usuario');
+          conAlertas(function (A) { if (A) A.olvida(ficha(), 'usuario'); });
           return;
         }
-        marca(true);
-        ga('avisame_si_baja', { product_name: p ? cfg.name(p) : '', value: favs.size, page_section: cfg.section });
-        if (A) A.pedir(ficha(), 'tarjeta').then(function (ok) { if (!ok) marca(false); });
+        ga('avisame_si_baja', { product_name: p ? cfg.name(p) : '', value: favs.size + 1, page_section: cfg.section });
+        el.disabled = true;
+        conAlertas(function (A) {
+          if (!A) { el.disabled = false; return; }
+          A.pedir(ficha(), 'tarjeta', { push: cfg.tarjeta === 'veredicto' }).then(function (ok) { el.disabled = false; if (ok) marca(true); });
+        });
         return;
       }
       if ((el = t.closest('[data-nutimg]'))) { nutLightbox(el.getAttribute('data-nutimg'), el.getAttribute('data-nutname') || ''); return; }

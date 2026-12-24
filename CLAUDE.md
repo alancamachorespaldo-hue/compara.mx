@@ -1575,8 +1575,7 @@ le devuelve nada a quien lo pulsa. Así que el corazón se convirtió en **«✉
 (encendido: «✓ Te avisamos»), en los tres sitios donde existía: los listados (`cmx-list.js`),
 las guías (`cmx-guia.js`) y `/ofertas/` (`cmx-ofertas.js` + `generar-ofertas.js`). Reglas:
 · **El favorito y el aviso son lo mismo.** Guardar sin avisar ya no existe: el botón se enciende
-  al instante (nadie espera a la red para ver que su clic sirvió) y `pedir()` lo **apaga** si el
-  alta no se hizo. Un botón que dice «Te avisamos» cuando no se avisó de nada es peor que no
+  **cuando `pedir()` confirma el alta**, no al tocarlo (24-dic-2026). Un botón que dice «Te avisamos» cuando no se avisó de nada es peor que no
   tenerlo. Por eso `pedir()` devuelve `true` solo si quedó pedido.
 · **La ventana del correo aparece UNA vez.** Con el correo ya en `localStorage`, el clic
   siguiente no abre nada: da de alta y lo dice en un aviso de una línea (`aviso()`). Volver a
@@ -1600,6 +1599,32 @@ ventana). El histórico y los guardados siguen funcionando igual si ese script n
 La pareja que identifica un producto en la base de alertas es **(favKey, favId)**, la misma con la
 que la página escribe los guardados, y no la del histórico —ahí el id puede ser el de una variante—.
 `cmx-list.js` la pasa en el `ctx`.
+
+### Notificaciones al celular (Web Push, 24-dic-2026)
+
+La misma alerta sin correo: la persona toca «Avísame si baja», elige «Notificarme en este celular»
+y el permiso del navegador hace de confirmación. No cuesta nada: la entrega Google, Mozilla, Apple
+o Microsoft. Piezas: `supabase/functions/alertas/push.ts` (cifrado RFC 8291 y firma VAPID, sin
+librerías), `supabase/alertas-push.sql` (3 tablas), `/sw.js`, `/manifest.webmanifest` y
+`cmx-alertas.js`. Lo que no se rompe:
+
+- **La opción solo existe si `PUSH_KEY` de `cmx-alertas.js` tiene la llave pública** que devuelve la
+  acción `push_clave`. Vacía, la ventana enseña solo el correo: nunca un botón que no pueda cumplir.
+  La privada la crea la función y vive en `push_llave`; si se borra esa fila, **todas** las
+  suscripciones dejan de servir y hay que cambiar `PUSH_KEY`.
+- **Se ofrece donde la página declara `tarjeta: 'veredicto'`** (hoy Consolas), que además enlaza el
+  manifest. Al pasar otra categoría a esa tarjeta entra sola; falta solo la línea del manifest.
+- **`/sw.js` no guarda nada en caché ni intercepta peticiones**: enseñaría precios viejos.
+- **En iPhone solo funciona desde la pantalla de inicio** (lo impone Apple). En Safari se ofrece el
+  correo y los tres pasos para agregarla.
+- Mismas reglas que el correo: ni el mismo precio dos veces, uno cada 48 h agrupado, y el enlace va
+  a comparalo.mx con `#ver=<id>`, nunca al de afiliado. Si las tablas nuevas fallan, el correo sigue.
+- **El botón se enciende cuando el aviso quedó pedido, no al tocarlo** (listados, guías y ofertas).
+  Antes, quien salía con la ventana abierta se quedaba con un «Te avisamos» que era mentira.
+
+**Tarjeta «veredicto» y `<main class="cl cl--v">`** (Consolas, para copiar a las demás): en escritorio
+de 1200 px o más, el contador y las notas suben al hueco junto a «Filtros» y las tarjetas empiezan
+debajo de la barra. Con chips de filtro puestos, el texto vuelve a su renglón.
 
 ### El envío diario (fase 2, dic-2026)
 

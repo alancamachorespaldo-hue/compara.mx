@@ -165,32 +165,41 @@
   }
   function esFav(it) { var f = favDe(it); return !!f && cajon(f).has(it.id); }
   function totalFavs() { var n = 0; for (var k in cajones) n += cajones[k].size; return n; }
-  function toggleFav(id, section) {
-    var it = REG[id]; if (!it) return;
-    var FV = favDe(it); if (!FV) return;
-    var favs = cajon(FV);
-    if (favs.has(id)) favs.delete(id); else favs.add(id);
+  /* El módulo de avisos se carga aparte y en un celular lento puede llegar después del
+     primer toque: se le espera (10 s) en vez de encender un «Te avisamos» sin aviso. */
+  function conAlertas(fn) {
+    var n = 0;
+    (function mira() { if (window.cmxAlertas || n++ > 100) fn(window.cmxAlertas || null); else setTimeout(mira, 100); })();
+  }
+  function ponFav(it, FV, v) {
+    var id = it.id, favs = cajon(FV);
+    if (v) favs.add(id); else favs.delete(id);
     try {
       localStorage.setItem(claveFav(FV), JSON.stringify(Array.from(favs)));
       var all = JSON.parse(localStorage.getItem('comparalo:favmeta') || '{}') || {};
       var cat = all[FV.key] || { t: FV.title, u: FV.url, s: FV.section, items: {} };
       cat.items = cat.items || {};
-      if (favs.has(id)) cat.items[id] = { n: it.nombre, i: it.img, p: typeof price(it) === 'number' ? price(it) : null, l: link(it) || '' };
+      if (v) cat.items[id] = { n: it.nombre, i: it.img, p: typeof price(it) === 'number' ? price(it) : null, l: link(it) || '' };
       else delete cat.items[id];
       if (Object.keys(cat.items).length) all[FV.key] = cat; else delete all[FV.key];
       localStorage.setItem('comparalo:favmeta', JSON.stringify(all));
     } catch (e) {}
     window.dispatchEvent(new CustomEvent('cmx:favs', { detail: { src: 'list' } }));
-    ev(favs.has(id) ? 'avisame_si_baja' : 'avisame_quitar', { product_name: it.nombre, item_id: it.dbId || it.id, value: totalFavs(), page_section: section, categoria_aviso: FV.key });
     paint();
-    /* Igual que en los listados: el boton pide el aviso por correo. El toast
-       lo pone cmx-alertas.js con el resultado real, asi que aqui solo se
-       anuncia la baja. */
-    var A = window.cmxAlertas;
+  }
+  /* Igual que en los listados: el botón pide el aviso y se enciende SOLO cuando quedó
+     pedido. El mensaje con el resultado lo pone cmx-alertas.js. */
+  function toggleFav(id, section) {
+    var it = REG[id]; if (!it) return;
+    var FV = favDe(it); if (!FV) return;
+    var quita = cajon(FV).has(id);
     var ficha = { categoria: FV.key, id: id, nombre: it.nombre, url: FV.url || location.pathname, precio: typeof price(it) === 'number' ? price(it) : null };
-    if (!favs.has(id)) { if (A) A.olvida(ficha, 'usuario'); else toast('Ya no te avisamos de este producto.'); return; }
-    if (!A) { toast('Guardado. Lo encuentras arriba, en \u00abAvisos\u00bb.'); return; }
-    A.pedir(ficha, 'guia').then(function (ok) { if (!ok) { favs.delete(id); try { localStorage.setItem(claveFav(FV), JSON.stringify(Array.from(favs))); } catch (e) {} paint(); } });
+    ev(quita ? 'avisame_quitar' : 'avisame_si_baja', { product_name: it.nombre, item_id: it.dbId || it.id, value: totalFavs() + (quita ? -1 : 1), page_section: section, categoria_aviso: FV.key });
+    if (quita) { ponFav(it, FV, false); conAlertas(function (A) { if (A) A.olvida(ficha, 'usuario'); }); return; }
+    conAlertas(function (A) {
+      if (!A) { toast('No pudimos abrir los avisos. Revisa tu conexión e inténtalo otra vez.'); return; }
+      A.pedir(ficha, 'guia').then(function (ok) { if (ok) ponFav(it, FV, true); });
+    });
   }
   window.addEventListener('cmx:favs', function (e) { if (e.detail && e.detail.src === 'panel') { cajones = {}; paint(); } });
 

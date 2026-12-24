@@ -32,6 +32,10 @@
   var FN = SB + '/functions/v1/alertas';
   var LS = 'comparalo:alertas';
   var META = 'comparalo:favmeta';
+  /* Llave PÚBLICA para las notificaciones: la que devuelve la acción `push_clave`.
+     Vacía = la función del servidor todavía no las atiende, y entonces la opción no
+     se enseña en ningún sitio: nunca un botón que no pueda cumplir. */
+  var PUSH_KEY = window.CMX_PUSH_KEY || '';
 
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -45,7 +49,7 @@
   function mem() { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } }
   function guardaMem(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
   function correoGuardado() { return mem().email || ''; }
-  function yaPedido(cat, id) { var m = mem(); return !!(m.hechos && m.hechos[cat + ':' + id]); }
+  function yaPedido(cat, id) { var m = mem(), k = cat + ':' + id; return !!((m.hechos && m.hechos[k]) || (m.push && m.push[k])); }
   function marca(email, productos) {
     var m = mem(); m.email = email; m.hechos = m.hechos || {};
     productos.forEach(function (p) { m.hechos[p.categoria + ':' + p.id] = 1; });
@@ -72,6 +76,8 @@
     red: 'No hubo conexión. Inténtalo otra vez.',
     servidor: 'Algo falló de nuestro lado. Inténtalo más tarde.',
     token: 'Ese enlace ya no sirve.',
+    permiso: 'No diste permiso para las notificaciones. Puedes dejar tu correo aquí abajo.',
+    push: 'Tu navegador no pudo activar las notificaciones. Puedes dejar tu correo aquí abajo.',
   };
   var errorDe = function (r) { return MENSAJE[r && r.error] || MENSAJE.servidor; };
 
@@ -93,6 +99,52 @@
         }
         return r;
       });
+  }
+
+  /* ── Notificación en el dispositivo (Web Push) ───────────────────────────
+     Sin correo y sin confirmar nada: el permiso lo da el navegador. En iPhone solo
+     existe si el sitio está agregado a la pantalla de inicio (lo impone Apple), así
+     que en una pestaña de Safari se ofrece el correo y se explica cómo activarla. */
+  var esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var esMovil = esIOS || /Android/i.test(navigator.userAgent);
+  function pushPuede() {
+    return !!PUSH_KEY && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && Notification.permission !== 'denied';
+  }
+  function pushActivo() { return pushPuede() && Notification.permission === 'granted' && !!mem().push; }
+  function bytes(s) {
+    var c = atob(s.replace(/-/g, '+').replace(/_/g, '/')), o = new Uint8Array(c.length);
+    for (var i = 0; i < c.length; i++) o[i] = c.charCodeAt(i);
+    return o;
+  }
+  function pushAlta(productos, origen) {
+    var primera = !mem().push, reg;
+    // El permiso se pide lo primero: el navegador exige que salga del propio toque.
+    return Notification.requestPermission().then(function (p) {
+      if (p !== 'granted') return { ok: false, error: 'permiso' };
+      var alta = navigator.serviceWorker.register('/sw.js').then(function () { return navigator.serviceWorker.ready; })
+        .then(function (r) { reg = r; return r.pushManager.getSubscription(); })
+        .then(function (s) { return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(PUSH_KEY) }); })
+        .then(function (s) { return api('push_alta', { sub: s.toJSON(), productos: productos }); });
+      // Hay navegadores que dicen poder y nunca contestan: sin tope, el botón se quedaría trabado.
+      return Promise.race([alta, new Promise(function (res) { setTimeout(function () { res({ ok: false, error: 'push' }); }, 20000); })]);
+    }).catch(function () { return { ok: false, error: 'push' }; }).then(function (r) {
+      ga('push_activar', { origen: origen, resultado: r && r.ok ? 'ok' : (r && r.error) || 'servidor', page_section: productos[0].categoria });
+      if (!r || !r.ok) return r;
+      var m = mem(); m.push = m.push || {};
+      productos.forEach(function (p) { m.push[p.categoria + ':' + p.id] = 1; });
+      guardaMem(m);
+      if (primera) reg.showNotification('Listo, te avisamos por aquí', { body: 'Te llega una notificación cuando baje de precio.', icon: '/logopng.png' });
+      return r;
+    });
+  }
+  function pushQuita(producto) {
+    var m = mem(), k = producto.categoria + ':' + producto.id;
+    if (!m.push || !m.push[k]) return;
+    delete m.push[k]; if (!Object.keys(m.push).length) delete m.push;
+    guardaMem(m);
+    navigator.serviceWorker.getRegistration('/').then(function (r) { return r && r.pushManager.getSubscription(); })
+      .then(function (s) { if (s) return api('push_quitar', { endpoint: s.endpoint, producto: { categoria: producto.categoria, id: producto.id } }); })
+      .catch(function () {});
   }
 
   /* ── Formulario (se usa en los dos sitios) ───────────────────────────── */
@@ -260,7 +312,9 @@
 
   /* La ventana solo aparece cuando falta el correo: una vez dado, el resto de
      la sesión —y de las visitas siguientes— es un clic y ya. */
-  function ventana(producto, origen) {
+  function ventana(producto, origen, op) {
+    var conPush = !!(op && op.push) && pushPuede();
+    var pasosIOS = !!(op && op.push) && !!PUSH_KEY && esIOS && !conPush && !navigator.standalone;
     return new Promise(function (resolve) {
       var listo = false;
       var bd = document.createElement('div');
@@ -283,21 +337,46 @@
         id: 'cmx-al-card',
         titulo: 'Avísame si baja de precio',
         texto: (producto.nombre ? '«' + producto.nombre + '». ' : '')
-          + 'Déjanos tu correo y te escribimos el día que baje en Mercado Libre, con su histórico de 30 días. Nada de correos diarios.',
+          + (conPush ? 'Elige cómo quieres enterarte el día que baje en Mercado Libre.' : 'Déjanos tu correo y te escribimos el día que baje en Mercado Libre, con su histórico de 30 días. Nada de correos diarios.'),
         cta: 'Avísame',
         origen: origen,
         productos: function () { return [producto]; },
         hecho: function (r) {
           listo = !!(r && r.ok);
+          if (listo) { var pu = win.querySelector('.cmx-al-push'); if (pu) pu.hidden = true; resolve(true); }   // el botón se enciende ya, sin esperar a que cierre
           setTimeout(cierra, r && r.estado === 'activo' ? 1200 : 3200);
         },
       }));
+
+      if (conPush) {
+        var caja = document.createElement('div');
+        caja.className = 'cmx-al-push';
+        caja.innerHTML = '<button type="button" class="cmx-al-pb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>'
+          + '<span><b>' + (esMovil ? 'Notificarme en este celular' : 'Notificarme en esta computadora') + '</b><small>Sin dejar tu correo</small></span></button>'
+          + '<p class="cmx-al-msg" role="status" aria-live="polite" hidden></p><p class="cmx-al-o"><span>o por correo</span></p>';
+        win.querySelector('.cmx-al-tx').insertAdjacentElement('afterend', caja);
+        caja.querySelector('.cmx-al-pb').addEventListener('click', function () {
+          var bt = this, av = caja.querySelector('.cmx-al-msg');
+          bt.disabled = true;
+          pushAlta([producto], origen).then(function (r) {
+            if (r && r.ok) { listo = true; cierra(); aviso('Listo: te llega una notificación si baja de precio.'); return; }
+            bt.disabled = Notification.permission === 'denied';
+            av.hidden = false; av.className = 'cmx-al-msg is-mal'; av.textContent = errorDe(r);
+          });
+        });
+      } else if (pasosIOS) {
+        var d = document.createElement('details');
+        d.className = 'cmx-al-ios';
+        d.innerHTML = '<summary>¿Prefieres una notificación en tu iPhone?</summary><ol><li>Toca <b>Compartir</b> en Safari.</li><li>Elige <b>Agregar a pantalla de inicio</b>.</li><li>Abre comparalo.mx desde ese icono y toca «Avísame si baja».</li></ol>';
+        win.appendChild(d);
+      }
 
       bd.addEventListener('click', function (e) { if (e.target === bd) cierra(); });
       bd.querySelector('.cmx-al-x').addEventListener('click', cierra);
       document.addEventListener('keydown', tecla);
       document.body.appendChild(bd);
-      var inp = bd.querySelector('.cmx-al-in'); if (inp) inp.focus();
+      // Con la notificación arriba no se abre el teclado: taparía justo ese botón.
+      var inp = bd.querySelector(conPush ? '.cmx-al-pb' : '.cmx-al-in'); if (inp) inp.focus();
       ga('alerta_ver', { origen: origen, page_section: producto.categoria || '' });
     });
   }
@@ -305,11 +384,18 @@
   /* Devuelve true solo si el aviso quedó pedido de verdad. Quien llama apaga
      el botón cuando sale false: un botón que dice "Te avisamos" después de un
      error es peor que no tenerlo. */
-  function pedir(producto, origen) {
+  function pedir(producto, origen, op) {
     if (!producto || !producto.categoria || !producto.id) return Promise.resolve(false);
     if (yaPedido(producto.categoria, producto.id)) return Promise.resolve(true);
+    if (op && op.push && pushActivo()) {
+      return pushAlta([producto], origen || 'tarjeta').then(function (r) {
+        if (!r || !r.ok) { aviso(MENSAJE[r && r.error === 'red' ? 'red' : 'servidor'], 'mal'); return false; }
+        aviso('Listo: te llega una notificación si baja de precio.');
+        return true;
+      });
+    }
     var email = correoGuardado();
-    if (!email) return ventana(producto, origen || 'tarjeta');
+    if (!email) return ventana(producto, origen || 'tarjeta', op);
     return alta(email, [producto], origen || 'tarjeta').then(function (r) {
       if (!r || !r.ok) { aviso(errorDe(r), 'mal'); return false; }
       aviso(r.estado === 'activo'
@@ -322,6 +408,7 @@
   /* Apagar el aviso. Sin correo en este dispositivo no hay nada que pedirle a
      la base: nunca se dio de alta desde aquí. */
   function olvida(producto, motivo) {
+    pushQuita(producto);
     var m = mem();
     if (m.hechos) { delete m.hechos[producto.categoria + ':' + producto.id]; guardaMem(m); }
     var email = correoGuardado();

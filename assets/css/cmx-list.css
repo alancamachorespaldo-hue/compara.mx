@@ -953,3 +953,19 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-v-hist { font-size: 12px; gap: 3px; }
   .cl-v-b { font-size: 11px; padding: 4px 2px; }
 }
+
+/* El número de consolas y sus notas ocupan el hueco que quedaba junto a «Filtros»:
+   así las tarjetas empiezan justo debajo de la barra. Con filtros puestos ese sitio es
+   de los chips, y el texto vuelve a su renglón. */
+@media (min-width: 1200px) {
+  .cl--v .cl-sticky:not(.is-stuck), .cl--v .cl-sticky:not(.is-stuck) .cl-bar-wrap, .cl--v .cl-sticky:not(.is-stuck) .cl-bar { pointer-events: none; }
+  .cl--v .cl-sticky .cl-bar > * { pointer-events: auto; }
+  .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout > .cl-main { margin-top: -84px; }
+  .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout .cl-mainhd,
+  .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout .cmx-verif,
+  .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout .cl-v-nota { margin: 0 480px 0 0; min-height: 0; }
+  .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout .cl-grid { margin-top: 18px; }
+  .cl--v .cl-v-nota { font-size: 12.5px; }
+  /* Con los filtros cerrados la lista ocupa todo el ancho: el texto se aparta del botón. */
+  .cl-nofilters .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout :is(.cl-mainhd, .cmx-verif, .cl-v-nota) { margin-left: 288px; }
+}

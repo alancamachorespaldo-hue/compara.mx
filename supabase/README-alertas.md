@@ -182,3 +182,13 @@ siempre: dice a cuántas personas escribiría y no manda nada.
   proteina…) pero no está garantizado en las 32. El script de envío tiene que
   validar cada clave contra el registro y reportar las que no casen, en vez de
   callarse y no avisarle a nadie.
+
+## 5. Notificaciones al celular
+
+1. SQL Editor → New query → pegar `supabase/alertas-push.sql` → Run.
+2. Desplegar la función otra vez. Ahora son **dos** archivos (`index.ts` y `push.ts`):
+   `npx supabase functions deploy alertas --project-ref rrmojaeophhprkhrgevl --no-verify-jwt`
+3. Pedirle la llave pública (acción `push_clave`) y ponerla en `PUSH_KEY` de
+   `assets/js/cmx-alertas.js`. Es pública: puede ir en el repo. La privada nunca sale de la base.
+
+Hasta el paso 3 el sitio solo ofrece el correo.

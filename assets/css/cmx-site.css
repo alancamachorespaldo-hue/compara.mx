@@ -549,3 +549,19 @@ li.cmx-verif::before { content: none; }
 .cg-sec tr.is-off, .cg-sec .cg-pick.is-off { opacity: .55; }
 .cg-sec tr.is-off td:first-child, .cg-sec .cg-pick.is-off h3 { text-decoration: line-through; }
 .cg-sec [data-cg-sel]:disabled, .cg-quick [data-cg-sel]:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Notificación en el dispositivo, dentro de la ventana «Avísame si baja». */
+.cmx-al-pb { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 10px 16px; border: 0; border-radius: 12px; background: var(--ac, #006847); color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.cmx-al-pb:hover { background: var(--ac2, #004D34); }
+.cmx-al-pb:disabled { opacity: .6; cursor: progress; }
+.cmx-al-pb:focus-visible { outline: 3px solid #9AD6B5; outline-offset: 2px; }
+.cmx-al-pb svg { flex: 0 0 auto; }
+.cmx-al-pb span { display: grid; line-height: 1.3; }
+.cmx-al-pb b { font-size: 15.5px; font-weight: 800; }
+.cmx-al-pb small { font-size: 12.5px; opacity: .9; }
+.cmx-al-o { display: flex; align-items: center; gap: 10px; margin: 14px 0 10px; font-size: 12.5px; color: var(--tx3, #64748B); }
+.cmx-al-o::before, .cmx-al-o::after { content: ''; flex: 1; height: 1px; background: #E2E8E4; }
+.cmx-al-push ~ .cmx-al-form .cmx-al-go { background: #fff; color: var(--ac, #006847); box-shadow: inset 0 0 0 1.5px var(--ac, #006847); }
+.cmx-al-ios { margin-top: 12px; padding-top: 10px; border-top: 1px solid #E2E8E4; font-size: 13.5px; line-height: 1.55; }
+.cmx-al-ios summary { cursor: pointer; font-weight: 700; color: var(--ac, #006847); min-height: 32px; }
+.cmx-al-ios ol { margin: 4px 0 0; padding-left: 20px; }

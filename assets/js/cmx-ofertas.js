@@ -353,17 +353,17 @@
         if (v) s2.add(id); else s2.delete(id);
         favGuardar(cat, s2); favMeta(cat, id, v); pintaFav(el, v);
       };
-      ponFav(on);
       var it = de(cat, id);
       ga(on ? 'avisame_si_baja' : 'avisame_quitar', { product_name: it ? it.n : '', page_section: 'ofertas', categoria: cat });
-      /* El botón pide el aviso por correo, igual que en los listados: se apaga
-         solo si el alta no llegó a hacerse. */
-      var A = window.cmxAlertas;
-      if (A) {
-        var ficha = { categoria: cat, id: id, nombre: it ? it.n : '', url: (CAT[cat] && CAT[cat].u) || location.pathname, precio: it && typeof it.p === 'number' ? it.p : null };
+      /* El botón pide el aviso por correo, igual que en los listados: se enciende
+         solo cuando el aviso quedó pedido. */
+      var ficha = { categoria: cat, id: id, nombre: it ? it.n : '', url: (CAT[cat] && CAT[cat].u) || location.pathname, precio: it && typeof it.p === 'number' ? it.p : null };
+      if (!on) ponFav(false);
+      conAlertas(function (A) {
+        if (!A) return;
         if (!on) A.olvida(ficha, 'usuario');
-        else A.pedir(ficha, 'ofertas').then(function (ok) { if (!ok) ponFav(false); });
-      }
+        else A.pedir(ficha, 'ofertas').then(function (ok) { if (ok) ponFav(true); });
+      });
       return;
     }
     if ((el = t.closest('[data-ix]'))) { ga('ofertas_indice', { categoria: el.getAttribute('data-ix').replace(/^of-/, '') }); return; }
@@ -371,6 +371,13 @@
       pick(el.getAttribute('data-cat'), el.getAttribute('data-id'));
     }
   });
+
+  /* El módulo de avisos se carga aparte y en un celular lento puede llegar después del
+     primer toque: se le espera (10 s) en vez de encender un «Te avisamos» sin aviso. */
+  function conAlertas(fn) {
+    var n = 0;
+    (function mira() { if (window.cmxAlertas || n++ > 100) fn(window.cmxAlertas || null); else setTimeout(mira, 100); })();
+  }
 
   var on = function (id, ev, fn) { var el = $(id); if (el) el.addEventListener(ev, fn); };
   on('cl-dock-go', 'click', comparar);

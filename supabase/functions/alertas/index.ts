@@ -11,6 +11,9 @@
  *   estado     { t }                      → qué sigue esa persona (para /alertas/baja/)
  *   baja       { t, producto?, motivo? }  → baja total, o de un producto ("comprado")
  *   quitar     { email, producto }        → quitar un aviso desde la propia página
+ *   push_clave {}                         → la llave PÚBLICA para suscribir un navegador
+ *   push_alta  { sub, productos }         → avisos por notificación en ese dispositivo
+ *   push_quitar { endpoint, producto? }   → quita un producto, o el dispositivo entero
  *   seguidos   { clave }                  → qué productos sigue alguien (sin correos)
  *   enviar     { clave, bajas[], aplicar }→ manda los avisos de bajada
  *   prueba     { clave, email, bajas[] } → un correo de prueba a UNA direccion
@@ -28,6 +31,8 @@
  *
  * Desplegar:  supabase functions deploy alertas --project-ref <ref>
  */
+
+import { creaVapid, manda, suscripcionOk, type Vapid } from './push.ts';
 
 const SITIO = 'https://comparalo.mx';
 const ORIGENES_OK = [SITIO, 'https://www.comparalo.mx', 'http://localhost:8765'];
@@ -412,10 +417,122 @@ function claveOk(c: unknown) {
   return d === 0;
 }
 
+/* ── Notificaciones al dispositivo ─────────────────────────────────────────
+   El gemelo del correo sin dato personal: lo que identifica a alguien es la
+   dirección que da su navegador. El permiso del navegador hace aquí de
+   confirmación, así que no hay estado 'pendiente'. */
+
+const CONTACTO = 'mailto:contacto@comparalo.mx';
+
+async function llave(): Promise<Vapid> {
+  const lee = async () => ((await db('push_llave?id=eq.1&select=publica,privada')) || [])[0] as Vapid | undefined;
+  const hay = await lee();
+  if (hay) return hay;
+  // Si dos llamadas llegan a la vez, gana la primera y las dos leen la misma.
+  await db('push_llave?on_conflict=id', {
+    method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+    body: JSON.stringify({ id: 1, ...(await creaVapid()) }),
+  });
+  return (await lee())!;
+}
+
+async function pushAlta(b: Record<string, unknown>) {
+  const s = suscripcionOk(b.sub);
+  if (!s) return { ok: false, error: 'suscripcion' };
+  const productos = limpiaProductos(b.productos);
+  if (!productos.length) return { ok: false, error: 'sin_productos' };
+  const d = (await db('push_dispositivos?on_conflict=endpoint', {
+    method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+    body: JSON.stringify(s),
+  }))[0];
+  await db('push_productos?on_conflict=dispositivo_id,categoria,producto_id', {
+    method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify(productos.map((p) => ({ ...p, dispositivo_id: d.id }))),
+  });
+  return { ok: true, estado: 'activo' };
+}
+
+async function pushQuitar(endpoint: string | null, producto: Record<string, unknown> | null) {
+  if (!endpoint) return { ok: true };
+  const d = ((await db('push_dispositivos?endpoint=eq.' + encodeURIComponent(endpoint) + '&select=id')) || [])[0];
+  if (!d) return { ok: true };
+  const borra = { method: 'DELETE', headers: { Prefer: 'return=minimal' } };
+  if (producto && producto.categoria && producto.id) {
+    await db('push_productos?dispositivo_id=eq.' + d.id + '&categoria=eq.' + encodeURIComponent(String(producto.categoria))
+      + '&producto_id=eq.' + encodeURIComponent(String(producto.id)), borra);
+    const queda = await db('push_productos?dispositivo_id=eq.' + d.id + '&select=id&limit=1');
+    if (queda && queda.length) return { ok: true };
+  }
+  await db('push_dispositivos?id=eq.' + d.id, borra);
+  return { ok: true };
+}
+
+function mensajePush(lista: Baja[]) {
+  const p = (n: number) => '$' + Math.round(n).toLocaleString('es-MX');
+  const b = lista[0];
+  const url = conUtm(b.url, b.id).replace('utm_source=correo&utm_medium=alerta', 'utm_source=notificacion&utm_medium=push');
+  return lista.length === 1
+    ? { titulo: 'Bajó a ' + p(b.ahora), texto: b.nombre + ' (antes ' + p(b.antes) + ')', url, tag: 'bajada' }
+    : { titulo: lista.length + ' productos que sigues bajaron', texto: lista.slice(0, 3).map((x) => x.nombre.slice(0, 40) + ': ' + p(x.ahora)).join(' · '), url, tag: 'bajada' };
+}
+
+/** Mismas reglas que el correo: ni el mismo precio dos veces, ni más de uno cada 48 h. */
+async function enviarPush(porClave: Map<string, Baja>, seco: boolean) {
+  const filas = await db('push_productos?select=id,categoria,producto_id,nombre,url,ultimo_aviso_precio,push_dispositivos!inner(id,endpoint,p256dh,auth,creado,ultimo_envio,envios)') as Record<string, unknown>[];
+  const porDisp = new Map<string, { d: Record<string, unknown>; xs: { fila: string; b: Baja }[] }>();
+  for (const f of filas || []) {
+    const b = porClave.get(String(f.categoria) + '|' + String(f.producto_id));
+    if (!b) continue;
+    const ya = f.ultimo_aviso_precio == null ? null : Number(f.ultimo_aviso_precio);
+    if (ya != null && b.ahora >= ya) continue;
+    const d = f.push_dispositivos as Record<string, unknown>;
+    if (d.ultimo_envio && Date.now() - Date.parse(String(d.ultimo_envio)) < HORAS_ENTRE_ENVIOS * 3600e3) continue;
+    const g = porDisp.get(String(d.id)) || { d, xs: [] };
+    g.xs.push({ fila: String(f.id), b: { ...b, nombre: String(f.nombre || b.nombre || ''), url: String(f.url || b.url || '') } });
+    porDisp.set(String(d.id), g);
+  }
+  const r = { dispositivos: porDisp.size, mandados: 0, fallos: 0, retirados: 0 };
+  if (seco || !porDisp.size) return r;
+
+  const v = await llave();
+  for (const [id, g] of porDisp) {
+    g.xs.sort((a, b) => (b.b.pct || 0) - (a.b.pct || 0));
+    try {
+      const s = { endpoint: String(g.d.endpoint), p256dh: String(g.d.p256dh), auth: String(g.d.auth) };
+      const est = await manda(v, s, mensajePush(g.xs.map((x) => x.b)), CONTACTO);
+      // Una suscripción recién creada responde 410 durante un segundo (medido con
+      // Google el 24-dic-2026): en su primera hora no se borra, se reintenta mañana.
+      if (est === 'muerta' && Date.now() - Date.parse(String(g.d.creado)) < 3600e3) { r.fallos++; continue; }
+      if (est === 'muerta') {
+        await db('push_dispositivos?id=eq.' + id, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+        r.retirados++; continue;
+      }
+      if (est === 'fallo') { r.fallos++; continue; }
+      r.mandados++;
+      const iso = new Date().toISOString();
+      await db('push_dispositivos?id=eq.' + id, {
+        method: 'PATCH', headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ ultimo_envio: iso, envios: Number(g.d.envios || 0) + 1 }),
+      });
+      for (const x of g.xs) await db('push_productos?id=eq.' + x.fila, {
+        method: 'PATCH', headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ ultimo_aviso_precio: x.b.ahora, ultimo_aviso: iso }),
+      });
+    } catch (e) { console.error('push:', e); r.fallos++; }
+  }
+  return r;
+}
+
+/** Las notificaciones son un canal aparte: si algo suyo falla, el correo sigue. */
+async function sinTumbar<T>(f: () => Promise<T>): Promise<T | null> {
+  try { return await f(); } catch (e) { console.error('push:', e); return null; }
+}
+
 async function seguidos() {
   const filas = await db('alertas_productos?estado=eq.activo&select=categoria,producto_id,url,ultimo_aviso_precio,suscriptor_id,alertas_suscriptores!inner(estado)&alertas_suscriptores.estado=eq.activo');
+  const enCelular = await sinTumbar(() => db('push_productos?select=categoria,producto_id,url,ultimo_aviso_precio'));
   const vistos = new Map<string, { categoria: string; id: string; url: string; personas: number; avisado: number | null }>();
-  for (const f of (filas || []) as Record<string, unknown>[]) {
+  for (const f of [...(filas || []), ...(enCelular || [])] as Record<string, unknown>[]) {
     const k = String(f.categoria) + '|' + String(f.producto_id);
     const y = vistos.get(k);
     const precio = f.ultimo_aviso_precio == null ? null : Number(f.ultimo_aviso_precio);
@@ -468,6 +585,7 @@ async function enviar(bajas: Baja[], seco: boolean) {
       ok: true, seco: true,
       personas: porPersona.size,
       avisos: [...porPersona.values()].reduce((n, p) => n + p.bajas.length, 0),
+      push: await sinTumbar(() => enviarPush(porClave, true)),
     };
   }
 
@@ -511,7 +629,8 @@ async function enviar(bajas: Baja[], seco: boolean) {
       });
     }
   }
-  return { ok: true, personas: porPersona.size, mandados, fallos };
+  const push = await sinTumbar(() => enviarPush(porClave, false));
+  return { ok: true, personas: porPersona.size, mandados, fallos, push };
 }
 
 /**
@@ -578,12 +697,15 @@ async function resumen() {
     for (const x of xs || []) o[String(x[k] ?? '?')] = (o[String(x[k] ?? '?')] || 0) + 1;
     return o;
   };
+  const disp = await sinTumbar(() => db('push_dispositivos?select=id')) as unknown[] | null;
+  const dispProd = await sinTumbar(() => db('push_productos?select=id')) as unknown[] | null;
   const porCat = cuenta((prod || []).filter((p) => p.estado === 'activo'), 'categoria');
   return {
     ok: true,
     suscriptores: cuenta(sus, 'estado'),
     productos: cuenta(prod, 'estado'),
     porCategoria: porCat,
+    push: disp && dispProd ? { dispositivos: disp.length, productos: dispProd.length } : null,
     envios: {
       total: (env || []).length,
       conError: (env || []).filter((e) => e.error).length,
@@ -709,17 +831,9 @@ async function purgaPendientes() {
   } catch (e) { console.error('purga:', e); }
 }
 
-async function alta(b: Record<string, unknown>) {
-  // Trampa para robots: un campo oculto que una persona nunca llena.
-  if (limpio(b.hp)) return { ok: true };
-
-  purgaPendientes();   // sin await: no debe retrasar la respuesta
-
-  const email = String(b.email || '').trim().toLowerCase();
-  if (!correoOk(email)) return { ok: false, error: 'correo' };
-
-  const crudos = Array.isArray(b.productos) ? b.productos : [];
-  const productos = crudos.slice(0, MAX_PRODUCTOS).map((p: Record<string, unknown>) => ({
+function limpiaProductos(x: unknown) {
+  const crudos = Array.isArray(x) ? x : [];
+  return crudos.slice(0, MAX_PRODUCTOS).map((p: Record<string, unknown>) => ({
     categoria: limpio(p.categoria, 60),
     producto_id: limpio(p.id, 80),
     nombre: limpio(p.nombre, 180),
@@ -731,6 +845,18 @@ async function alta(b: Record<string, unknown>) {
     })(),
     precio_alta: typeof p.precio === 'number' && isFinite(p.precio) && p.precio > 0 ? Math.round(p.precio) : null,
   })).filter((p) => p.categoria && p.producto_id);
+}
+
+async function alta(b: Record<string, unknown>) {
+  // Trampa para robots: un campo oculto que una persona nunca llena.
+  if (limpio(b.hp)) return { ok: true };
+
+  purgaPendientes();   // sin await: no debe retrasar la respuesta
+
+  const email = String(b.email || '').trim().toLowerCase();
+  if (!correoOk(email)) return { ok: false, error: 'correo' };
+
+  const productos = limpiaProductos(b.productos);
 
   if (!productos.length) return { ok: false, error: 'sin_productos' };
 
@@ -908,6 +1034,9 @@ Deno.serve(async (req) => {
       case 'estado':    return json(await estado(t), 200, origen);
       case 'baja':      return json(await baja(t, (b.producto as Record<string, unknown>) || null, limpio(b.motivo, 20)), 200, origen);
       case 'quitar':    return json(await quitar(limpio(b.email, 160), (b.producto as Record<string, unknown>) || null, limpio(b.motivo, 20)), 200, origen);
+      case 'push_clave':  return json({ ok: true, clave: (await llave()).publica }, 200, origen);
+      case 'push_alta':   return json(await pushAlta(b), 200, origen);
+      case 'push_quitar': return json(await pushQuitar(limpio(b.endpoint, 1000), (b.producto as Record<string, unknown>) || null), 200, origen);
       /* Las tres de abajo las llama el workflow de precios, no el navegador. */
       case 'seguidos':  return claveOk(b.clave) ? json(await seguidos(), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);
       case 'enviar':    return claveOk(b.clave) ? json(await enviar((b.bajas as Baja[]) || [], !b.aplicar), 200, origen) : json({ ok: false, error: 'clave' }, 401, origen);

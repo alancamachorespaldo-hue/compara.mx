@@ -257,6 +257,7 @@ function main() {
     } else {
       console.log(`✓ Correos mandados: ${r.mandados || 0} · fallos: ${r.fallos || 0} · personas: ${r.personas || 0}`);
     }
+    if (r.push) console.log(`  Notificaciones: ${r.push.mandados} mandadas · ${r.push.dispositivos} dispositivo(s) · ${r.push.fallos} fallos · ${r.push.retirados} retirados`);
 
     reporte({ seguidos: productos.length, conBajada: bajas.length, envio: r, personas: await tablaPersonas() });
   })();
@@ -274,7 +275,7 @@ async function reporte(extra) {
     generado: new Date().toISOString(),
     aplicado: APLICAR,
     ...extra,
-    ...(res ? { suscriptores: res.suscriptores, productos: res.productos, porCategoria: res.porCategoria, envios: res.envios } : {}),
+    ...(res ? { suscriptores: res.suscriptores, productos: res.productos, porCategoria: res.porCategoria, envios: res.envios, push: res.push } : {}),
   };
   writeFileSync(p('scripts', 'alertas-report.json'), JSON.stringify(salida, null, 2) + '\n');
   console.log('  → scripts/alertas-report.json');
