@@ -136,6 +136,22 @@ async function urlFeedAwin(tienda) {
   console.log(`· ${tienda}: feed de Awin ${desc(elegido)}, tomado de la lista de la cuenta`);
   return String(elegido[cUrl]).trim();
 }
+/**
+ * La URL de descarga de Awin lleva dentro la lista de columnas que pidió quien armó el feed
+ * («…/columns/aw_deep_link,product_name,…/»), y esa lista NO es la del archivo que manda el
+ * anunciante: el 95639 de Sim Local llega con 31 columnas y sin `currency`, aunque su propio CSV
+ * la traiga. Así que se le piden a Awin las que declara el adaptador, además de las que ya venían.
+ * Si la URL no tiene ese tramo se devuelve tal cual: mejor descargar de más que no descargar.
+ */
+function conColumnas(url, cols, nombre) {
+  const m = /\/columns\/([^/]+)\//.exec(url);
+  if (!m) { console.log(`· ${nombre}: la URL del feed no lleva lista de columnas; se baja como viene`); return url; }
+  const hay = decodeURIComponent(m[1]).split(',').map((c) => c.trim()).filter(Boolean);
+  const faltan = cols.filter((c) => !hay.includes(c));
+  if (!faltan.length) return url;
+  console.log(`· ${nombre}: se le piden a Awin ${faltan.length} columnas que su feed no listaba (${faltan.join(', ')})`);
+  return url.replace(m[0], `/columns/${encodeURIComponent([...hay, ...faltan].join(','))}/`);
+}
 async function leerFuente(valor, envUrl, nombre) {
   if (valor && valor !== true) {
     const ruta = resolve(String(valor));
@@ -146,7 +162,7 @@ async function leerFuente(valor, envUrl, nombre) {
   let url = process.env[envUrl];
   // Sin URL propia, el feed de Awin (solo Simbye: Wanderly es otro CSV) se busca con la llave de feeds de la cuenta (AWIN_FEED_API_KEY,
   // la misma de HONOR): así no hay un secret por tienda que mantener.
-  if (!url && ADAPTADORES[nombre]?.feedAwin && process.env.AWIN_FEED_API_KEY) url = await urlFeedAwin(nombre);
+  if (!url && ADAPTADORES[nombre]?.feedAwin && process.env.AWIN_FEED_API_KEY) url = conColumnas(await urlFeedAwin(nombre), ADAPTADORES[nombre].columnas, nombre);
   if (!url) return null;
   const res = await fetch(url, { headers: { 'user-agent': 'comparalo-esim-import/1.0' } });
   // La URL de Awin lleva la API key: nunca se imprime, ni en el error.
