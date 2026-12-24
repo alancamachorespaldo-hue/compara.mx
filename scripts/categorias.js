@@ -1823,6 +1823,55 @@ export const CATEGORIAS = {
       firma: ['marca', 'tipo', 'talla'],
     },
   },
+  pokemon_tarjetas: {
+    titulo: 'Tarjetas Pokémon TCG', file: 'pokemon/tarjetas-tcg/index.html', varName: 'productos',
+    /* Alta manual (24-dic-2026): 25 catálogos de ML que pasó Alan, casi todos PRODUCTOS SELLADOS
+       (sobres, bundles, Elite Trainer Box, cajas de sobres, latas). La carta suelta entra después
+       por la bandeja, con este mismo bloque.
+
+       EL FORMATO NO SALE DE LA API, A PROPÓSITO. `PRODUCT_TYPE` existe pero ML lo llena sin
+       criterio: una Elite Trainer Box dice «Caja de colección», una Poster Collection dice «Caja
+       de entrenador élite» y un sobre suelto dice «Sobre de cartas» igual que una caja de 36.
+       Volcarlo escondería productos de su propio filtro, así que `formato` se escribe a mano al
+       dar de alta y NO está en el `mapa` (sale en rojo en el Centro, que es lo correcto). Lo
+       mismo la colección/expansión: `MODEL` y `LINE` traen «Bundle», «Inglés» o «Booster». El
+       IDIOMA sí sale de la API (`LANGUAGE`) y es el dato que más decide: una caja en japonés no
+       se puede jugar con un mazo en español.
+
+       `CARDS_NUMBER` mezcla cartas con sobres («1» en un sobre suelto de ~10 cartas), por eso
+       lleva rango: lo que cae fuera se deja vacío. */
+    descubrir: {
+      terminos: [
+        'pokemon tcg', 'cartas pokemon', 'sobres pokemon', 'booster pokemon',
+        'elite trainer box pokemon', 'booster bundle pokemon', 'booster box pokemon',
+        'mini tin pokemon', 'collection box pokemon', 'mazo pokemon tcg',
+        'carta pokemon', 'pokemon trading card game',
+      ],
+      categoriasML: [],
+      dominios: ['MLM-TRADING_CARD_GAMES'],
+      // Deja fuera Magic, Yu-Gi-Oh!, Lorcana, One Piece… que comparten el dominio.
+      clase: { atributos: ['BRAND', 'CARD_GAME_NAME', 'MODEL', 'LINE'], rx: /pok[eé]mon/i },
+      mapa: {
+        BRAND: 'marca',
+        LANGUAGE: 'idioma',
+        CARDS_NUMBER: 'cartas',
+        IS_HOLOGRAPHIC: 'holografica',
+        YEAR: 'anio',
+      },
+      tipos: { cartas: 'numero', anio: 'numero' },
+      valores: {
+        idioma: {
+          ingles: 'Inglés', espanol: 'Español', japones: 'Japonés', 'ingles 9': 'Inglés',
+          'ingles 18': 'Inglés', coreano: 'Coreano', 'chino tradicional': 'Chino', frances: 'Francés',
+        },
+        holografica: { si: 'Sí', no: 'No' },
+      },
+      rangos: { cartas: [5, 2000], anio: [1996, 2030] },
+      obligatorias: ['marca', 'idioma'],
+      recomendadas: ['formato', 'coleccion', 'cartas'],
+      firma: ['marca', 'idioma', 'formato', 'coleccion'],
+    },
+  },
   hogar_salas: {
     titulo: 'Salas y sofás', file: 'hogar/salas/index.html', varName: 'productos',
     descuentos: 'hogar/salas/descuentos.json',

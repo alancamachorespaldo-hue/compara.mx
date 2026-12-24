@@ -12,7 +12,7 @@ import vm from 'vm';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
-const HUBS = ['electrodomesticos/index.html', 'suplementos/index.html', 'tecnologia/index.html', 'entretenimiento/index.html', 'celulares/index.html', 'videojuegos/index.html', 'hogar/index.html', 'mascotas/index.html', 'mascotas/perros/index.html'];
+const HUBS = ['electrodomesticos/index.html', 'suplementos/index.html', 'tecnologia/index.html', 'entretenimiento/index.html', 'celulares/index.html', 'videojuegos/index.html', 'hogar/index.html', 'mascotas/index.html', 'mascotas/perros/index.html', 'pokemon/index.html'];
 const ARRAYS = ['productos', 'micros', 'PRODUCTOS', 'familias'];
 
 function contar(ruta) {

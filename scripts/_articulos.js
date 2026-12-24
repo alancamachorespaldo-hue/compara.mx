@@ -27,6 +27,7 @@ const ARTICULO = {
   // OJO: aquí va el artículo PLURAL ('las', no 'la'), porque articuloSingular() deduce el género
   // comparando contra 'las'; con 'la' escribiría «un prenda para perro».
   mascotas_perros_juguetes: 'los', mascotas_perros_ropa: 'las',
+  pokemon_tarjetas: 'los',
 };
 
 /**

@@ -39,6 +39,7 @@ export const NOMBRES = {
   mascotas_perros_juguetes: ['juguete para perro', 'juguetes para perro'],
   // En plural «prendas de ropa» y no «ropa»: el texto que lo usa dice «Solo … que bajaron».
   mascotas_perros_ropa: ['prenda para perro', 'prendas de ropa para perro'],
+  pokemon_tarjetas: ['producto de cartas Pokémon', 'productos de cartas Pokémon'],
   celulares_iphone: ['iPhone', 'iPhone'],
 };
 
