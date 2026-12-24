@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-23",
+  "fecha": "2026-12-24",
   "aplicado": true,
   "paginas": [
     {
@@ -19,7 +19,7 @@
     {
       "archivo": "electrodomesticos/microondas/index.html",
       "clave": "microondas",
-      "n": 147,
+      "n": 144,
       "conContraste": true,
       "faq": true
     },
@@ -31,23 +31,30 @@
       "faq": true
     },
     {
+      "archivo": "electrodomesticos/estufas/index.html",
+      "clave": "estufas",
+      "n": 41,
+      "conContraste": true,
+      "faq": true
+    },
+    {
       "archivo": "electrodomesticos/refrigeradores/index.html",
       "clave": "refrigeradores",
-      "n": 160,
+      "n": 155,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "electrodomesticos/lavadoras/index.html",
       "clave": "lavadoras",
-      "n": 104,
+      "n": 103,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "electrodomesticos/ollas/index.html",
       "clave": "ollas",
-      "n": 99,
+      "n": 97,
       "conContraste": true,
       "faq": true
     },
@@ -66,9 +73,16 @@
       "faq": true
     },
     {
+      "archivo": "suplementos/magnesio/index.html",
+      "clave": "magnesio",
+      "n": 36,
+      "conContraste": true,
+      "faq": true
+    },
+    {
       "archivo": "suplementos/creatina/index.html",
       "clave": "creatina",
-      "n": 65,
+      "n": 64,
       "conContraste": false,
       "faq": true
     },
@@ -94,16 +108,9 @@
       "faq": true
     },
     {
-      "archivo": "tecnologia/bocinas/index.html",
-      "clave": "tecnologia_bocinas",
-      "n": 70,
-      "conContraste": true,
-      "faq": true
-    },
-    {
       "archivo": "tecnologia/audifonos/index.html",
       "clave": "tecnologia_audifonos",
-      "n": 173,
+      "n": 174,
       "conContraste": false,
       "faq": true
     },
@@ -124,21 +131,21 @@
     {
       "archivo": "tecnologia/lentes-inteligentes/index.html",
       "clave": "tecnologia_lentes",
-      "n": 38,
+      "n": 37,
       "conContraste": false,
       "faq": true
     },
     {
       "archivo": "entretenimiento/streaming/index.html",
       "clave": "streaming",
-      "n": 36,
-      "conContraste": true,
+      "n": 37,
+      "conContraste": false,
       "faq": true
     },
     {
       "archivo": "entretenimiento/televisiones/index.html",
       "clave": "televisiones",
-      "n": 218,
+      "n": 217,
       "conContraste": true,
       "faq": true
     },
@@ -147,28 +154,14 @@
       "clave": "bicis",
       "n": 32,
       "conContraste": false,
-      "faq": true
-    },
-    {
-      "archivo": "bicicletas/bici-electricas/index.html",
-      "clave": "bicis",
-      "n": 32,
-      "conContraste": false,
-      "faq": true
+      "faq": false
     },
     {
       "archivo": "bicis/index.html",
       "clave": "bicisMontana",
       "n": 40,
       "conContraste": false,
-      "faq": true
-    },
-    {
-      "archivo": "bicicletas/bici-montana/index.html",
-      "clave": "bicisMontana",
-      "n": 40,
-      "conContraste": false,
-      "faq": true
+      "faq": false
     },
     {
       "archivo": "bicis/index.html",
@@ -185,6 +178,13 @@
       "faq": true
     },
     {
+      "archivo": "bicicletas/bici-ruta/index.html",
+      "clave": "bicisGravelRuta",
+      "n": 20,
+      "conContraste": false,
+      "faq": false
+    },
+    {
       "archivo": "mascotas/perros/croquetas/index.html",
       "clave": "mascotas_perros_croquetas",
       "n": 428,
@@ -194,7 +194,7 @@
     {
       "archivo": "mascotas/perros/suplementos/index.html",
       "clave": "mascotas_perros_suplementos",
-      "n": 39,
+      "n": 115,
       "conContraste": false,
       "faq": true
     },
@@ -206,16 +206,9 @@
       "faq": true
     },
     {
-      "archivo": "mascotas/perros/ropa/index.html",
-      "clave": "mascotas_perros_ropa",
-      "n": 615,
-      "conContraste": false,
-      "faq": true
-    },
-    {
-      "archivo": "hogar/salas/index.html",
-      "clave": "hogar_salas",
-      "n": 335,
+      "archivo": "pokemon/tarjetas-tcg/index.html",
+      "clave": "pokemon_tarjetas",
+      "n": 24,
       "conContraste": false,
       "faq": true
     },
@@ -229,7 +222,7 @@
     {
       "archivo": "celulares/iphone/index.html",
       "clave": "celulares_iphone",
-      "n": 13,
+      "n": 15,
       "conContraste": true,
       "faq": true
     }
@@ -250,6 +243,18 @@
     {
       "clave": "bicisGravelDed",
       "motivo": "solo 0 producto(s) vendibles"
+    },
+    {
+      "clave": "bicisRutaDed",
+      "motivo": "solo 0 producto(s) vendibles"
+    },
+    {
+      "clave": "pokemon_peluches",
+      "motivo": "solo 8 producto(s) vendibles"
+    },
+    {
+      "clave": "pokemon_tazos",
+      "motivo": "solo 3 producto(s) vendibles"
     }
   ]
 }
