@@ -345,6 +345,7 @@
         productos: function () { return [producto]; },
         hecho: function (r) {
           listo = !!(r && r.ok);
+          if (listo && op && op.push) { var mc = mem(); mc.canal = 'correo'; guardaMem(mc); }
           if (listo) { var pu = win.querySelector('.cmx-al-push'); if (pu) pu.hidden = true; resolve(true); }   // el botón se enciende ya, sin esperar a que cierre
           setTimeout(cierra, r && r.estado === 'activo' ? 1200 : 3200);
         },
@@ -397,7 +398,10 @@
       });
     }
     var email = correoGuardado();
-    if (!email) return ventana(producto, origen || 'tarjeta', op);
+    // Quien ya dejó su correo también tiene que poder elegir la notificación: se le pregunta
+    // UNA vez (`mem().canal`) y, si sigue con el correo, vuelve a ser un solo toque.
+    var ofrece = !!(op && op.push) && !mem().canal && (pushPuede() || (!!PUSH_KEY && esIOS && !navigator.standalone));
+    if (!email || ofrece) return ventana(producto, origen || 'tarjeta', op);
     return alta(email, [producto], origen || 'tarjeta').then(function (r) {
       if (!r || !r.ok) { aviso(errorDe(r), 'mal'); return false; }
       aviso(r.estado === 'activo'
