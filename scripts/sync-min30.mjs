@@ -174,6 +174,10 @@ ${cuerpo}
     ${Z}`;
 }
 
+const hoyDe = (p) => ('precioML' in p ? p.precioML : p.precio) ?? null;
+/** Los nombres son los del anuncio: hasta 200 caracteres. En la tabla caben 80. */
+const corta = (s) => (s.length > 80 ? s.slice(0, 78).replace(/[\s,;:+]+\S*$/, '') + '…' : s);
+
 const hechas = [];
 const saltadas = [];
 const porEscribir = [];
@@ -221,12 +225,13 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
         const g = v.storage ?? v.almacenamientoGB; // Android y iPhone lo llaman distinto
         // En tablets el nombre es el del anuncio: larguísimo y ya con la capacidad dentro.
         const ya = new RegExp('(^|\\D)' + g + '\\s?g', 'i').test(p.nombre) || (g >= 1000 && /\d\s?tb/i.test(p.nombre));
-        const corto = p.nombre.length > 80 ? p.nombre.slice(0, 78).replace(/[\s,;:+]+\S*$/, '') + '…' : p.nombre;
-        return { ...v, nombre: corto + (g >= 16 && !ya ? ' ' + (g >= 1000 ? Math.round(g / 1024) + ' TB' : g + ' GB') : '') };
+        return { ...v, nombre: corta(p.nombre) + (g >= 16 && !ya ? ' ' + (g >= 1000 ? Math.round(g / 1024) + ' TB' : g + ' GB') : '') };
       })));
   for (const p of lista) {
-    // El precio de HOY sale del array de la página: es el que ve el visitante.
-    const hoy = p.precio ?? p.precioML ?? null;
+    // El precio de HOY sale del array de la página: es el que ve el visitante, o sea `precioML`.
+    // `precio` es un campo viejo que la corrida ya no toca en las páginas planas: leerlo primero
+    // publicó precios atrasados en la tabla de 14 categorías (laptops, 80 de 127; 24-dic-2026).
+    const hoy = hoyDe(p);
     // El mínimo, de la ventana comparable del histórico canónico. La clave allí
     // es "<categoria>|<id de la base>", y el id de la página no siempre es el de
     // la base, así que se prueba con el de la página y, si no, con el publicado.
@@ -238,7 +243,7 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     if (vale) blob[p.id] = conVeredicto ? [m.min, m.fecha, m.n, m.max, m.habitual] : [m.min, m.fecha, m.n];
     if (typeof hoy === 'number' && hoy > 0 && !pausado(p)) {
       filas.push({
-        nombre: p.nombre || p.name || p.modelo || String(p.id),
+        nombre: Array.isArray(p.variantes) || p.nombre?.length > 95 ? corta(p.nombre) : p.nombre || p.name || p.modelo || String(p.id),
         hoy,
         // El precio de hoy puede ser más bajo que todo lo registrado: entonces el mínimo es hoy.
         min: vale ? Math.min(m.min, hoy) : null,
@@ -293,7 +298,7 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     const desdeDe = new Map();
     for (const p of r.datos) {
       const precios = (Array.isArray(p.variantes) ? p.variantes : [p])
-        .filter((v) => v.linkML && !pausado(v)).map((v) => v.precio ?? v.precioML).filter((x) => x > 0);
+        .filter((v) => v.linkML && !pausado(v)).map(hoyDe).filter((x) => x > 0);
       desdeDe.set(String(p.modeloBase || p.id), precios.length ? Math.min(...precios) : null);
     }
     const n = [...desdeDe.values()].filter(Boolean).length;
