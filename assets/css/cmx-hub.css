@@ -6,7 +6,7 @@
 .hub-page { --hb-green: #006847; --hb-green-dark: #004D38; --hb-green-deep: #013A2B; --hb-green-action: #00843D;
   --hb-green-soft: #EAF7EF; --hb-ml: #F0C000; --hb-amz: #FF9900; --hb-red: #EF1B24; --hb-text: #111827; --hb-text2: #64748B;
   --hb-border: #E5E7EB; --hb-max: 1760px; --cmx-shell-max: 1760px;
-  background: #fff; color: var(--hb-text); font-family: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif; display: block; }
+  background: #fff; color: var(--hb-text); font-family: 'Asap', system-ui, -apple-system, 'Segoe UI', sans-serif; display: block; }
 .hub a, .hub-leads a { text-decoration: none; }
 
 /* Breadcrumb: el bloque compartido se monta sobre el hero */
@@ -132,8 +132,8 @@
 .hub-form h3 { font-size: 21px; font-weight: 800; letter-spacing: -.7px; margin: 0 0 4px; }
 .hub-field { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border: 1.5px solid #D5DAE0; border-radius: 12px; background: #fff; color: #64748B; }
 .hub-field:focus-within { border-color: var(--hb-green-action); box-shadow: 0 0 0 3px rgba(0,132,61,.15); }
-.hub-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 500 15px 'Satoshi', system-ui, sans-serif; color: var(--hb-text); }
-.hub-form button { height: 46px; border: 0; border-radius: 12px; background: var(--hb-green-action); color: #fff; font: 800 17px 'Satoshi', system-ui, sans-serif; letter-spacing: -.3px; cursor: pointer; }
+.hub-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 500 15px 'Asap', system-ui, sans-serif; color: var(--hb-text); }
+.hub-form button { height: 46px; border: 0; border-radius: 12px; background: var(--hb-green-action); color: #fff; font: 800 17px 'Asap', system-ui, sans-serif; letter-spacing: -.3px; cursor: pointer; }
 .hub-form button:hover { background: var(--hb-green); }
 .hub-form button:disabled { opacity: .6; cursor: wait; }
 .hub-form-msg { font-size: 13.5px; line-height: 1.4; margin: 0; min-height: 0; }

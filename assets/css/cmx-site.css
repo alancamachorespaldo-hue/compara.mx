@@ -1,3 +1,8 @@
+/* El logotipo conserva su letra; el resto del sitio usa Asap (24-dic-2026). Solo se baja este
+   peso y solo donde aparece el nombre, por eso el unicode-range. */
+@font-face { font-family: 'Logo comparalo'; font-weight: 800; font-display: swap; unicode-range: U+2E, U+61, U+63, U+6C-70, U+72, U+78;
+  src: url('https://cdn.fontshare.com/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2') format('woff2'); }
+.cmx-hd-logo span, .cmx-ft2-logo span, .cmx-ft-brand { font-family: 'Logo comparalo', 'Asap', sans-serif; }
 /* comparalo.mx — encabezado, breadcrumb, "Sigue explorando" y pie compartidos.
    Todo con prefijo cmx- para no chocar con el CSS inline de cada página.
    El HTML lo escribe scripts/sync-site.js; no editar los bloques a mano. */
@@ -23,13 +28,13 @@
 :where(:root) {
   --ac: #006847; --ac2: #004D34; --tx: #0F172A; --tx2: #475569; --tx3: #64748B;
   --bd: #E2E8E4; --s1: #F2F4F7; --s2: #EAF2EE; --amz: #FF9900; --ml: #F0C000;
-  --font: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Asap', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 .cmx-hd, .cmx-bc, .cmx-rel, .cmx-ft {
   --c-ac: #006847; --c-ac2: #004D34; --c-tx: #0F172A; --c-tx2: #475569; --c-tx3: #64748B;
   --c-bd: #E2E8E4; --c-s1: #F2F4F7; --c-s2: #EAF2EE;
-  font-family: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Asap', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased; text-align: left; line-height: 1.5;
 }
 .cmx-hd, .cmx-bc, .cmx-rel, .cmx-ft,
@@ -120,7 +125,7 @@ html[data-cmx-layout="v2"] .card.selected { background: #fff; }
 html[data-cmx-layout="v2"] .card .card-btns-dual { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; flex-direction: row !important; margin-top: 4px; overflow: visible; }
 html[data-cmx-layout="v2"] .card .card-btns-dual .card-btn-col { position: relative; display: flex !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start; gap: 6px !important; min-width: 0; padding: 16px 8px 10px !important; background: #fff !important; border: 1.5px solid #E2E8E4 !important; border-radius: 12px !important; text-align: center; }
 html[data-cmx-layout="v2"] .card .card-btns-dual .card-btn-col:has(.cmx-cheap) { border-color: #006847 !important; }
-html[data-cmx-layout="v2"] .card .card-btn-col-plat { font: 600 10.5px 'Satoshi', system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-cmx-layout="v2"] .card .card-btn-col-plat { font: 600 10.5px 'Asap', system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html[data-cmx-layout="v2"] .card .card-btn-col-price { font-size: 20px !important; font-weight: 800 !important; letter-spacing: -.02em; color: #0F172A !important; flex: none !important; line-height: 1.1; white-space: nowrap; text-align: center; }
 html[data-cmx-layout="v2"] .card .card-btns-dual .btn-ml,
 html[data-cmx-layout="v2"] .card .card-btns-dual .btn-amz { width: 100% !important; flex: none !important; padding: 8px 4px !important; font-size: 12px !important; min-height: 38px; }
@@ -143,7 +148,7 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 .cmx-fp-layout { max-width: 1800px; margin: 0 auto; padding: 16px 24px 24px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: start; }
 .cmx-fp-main { min-width: 0; }
 .cmx-fp-main .result-info { display: none; }
-.cmx-fp { font-family: 'Satoshi', system-ui, sans-serif; background: #fff; border: 1px solid var(--c-bd, #E2E8E4); border-radius: 14px; position: sticky; top: 80px; max-height: calc(100vh - 96px); overflow-y: auto; scrollbar-width: thin; min-height: 200px; }
+.cmx-fp { font-family: 'Asap', system-ui, sans-serif; background: #fff; border: 1px solid var(--c-bd, #E2E8E4); border-radius: 14px; position: sticky; top: 80px; max-height: calc(100vh - 96px); overflow-y: auto; scrollbar-width: thin; min-height: 200px; }
 .cmx-fp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px 12px; border-bottom: 1px solid #E2E8E4; position: sticky; top: 0; background: #fff; z-index: 2; }
 .cmx-fp-title { font-size: 14px; font-weight: 700; color: #0F172A; }
 .cmx-fp-clear { all: unset; cursor: pointer; color: #006847; font-size: 12px; font-weight: 600; visibility: hidden; padding: 4px 0; }
@@ -153,7 +158,7 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 .cmx-fp-sec { padding: 14px 16px; border-bottom: 1px solid #E2E8E4; }
 .cmx-fp-sec:last-child { border-bottom: none; }
 .cmx-fp-sec h3 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #64748B; margin: 0 0 10px; font-family: inherit; }
-.cmx-fp-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; min-height: 28px; cursor: pointer; user-select: none; font: 400 13px 'Satoshi', system-ui, sans-serif; color: #0F172A; }
+.cmx-fp-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; min-height: 28px; cursor: pointer; user-select: none; font: 400 13px 'Asap', system-ui, sans-serif; color: #0F172A; }
 .cmx-fp-row input { width: 15px; height: 15px; accent-color: #006847; cursor: pointer; flex-shrink: 0; margin: 0; }
 .cmx-fp-row:hover .cmx-fp-lbl { color: #006847; }
 .cmx-fp-row.cmx-zero { opacity: .45; }
@@ -161,10 +166,10 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 .cmx-fp-n { margin-left: auto; font-size: 11px; font-weight: 500; color: #64748B; }
 .cmx-fp-extra { display: none; }
 .cmx-fp-expanded .cmx-fp-extra { display: flex; }
-.cmx-fp-more { all: unset; cursor: pointer; margin-top: 4px; font: 600 12px 'Satoshi', system-ui, sans-serif; color: #006847; }
+.cmx-fp-more { all: unset; cursor: pointer; margin-top: 4px; font: 600 12px 'Asap', system-ui, sans-serif; color: #006847; }
 .cmx-fp-more:hover { text-decoration: underline; }
 .cmx-fp input.precio-max-input,
-.cmx-fp-search { width: 100%; padding: 8px 10px; border: 1.5px solid #CBD5E1; border-radius: 8px; font: 400 13px 'Satoshi', system-ui, sans-serif; color: #0F172A; background: #fff; outline: none; box-sizing: border-box; margin-bottom: 8px; }
+.cmx-fp-search { width: 100%; padding: 8px 10px; border: 1.5px solid #CBD5E1; border-radius: 8px; font: 400 13px 'Asap', system-ui, sans-serif; color: #0F172A; background: #fff; outline: none; box-sizing: border-box; margin-bottom: 8px; }
 .cmx-fp input.precio-max-input:focus,
 .cmx-fp-search:focus { border-color: #006847; }
 .cmx-fp-price-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
@@ -172,11 +177,11 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 .cmx-fp-price-sep { color: #94A3B8; font-size: 12px; text-align: center; }
 /* Disponibilidad: pills de selección única, como en proteína */
 .cmx-fp-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.cmx-fp-pill { all: unset; box-sizing: border-box; cursor: pointer; padding: 7px 12px; border: 1.5px solid #CBD5E1; border-radius: 999px; font: 600 12.5px 'Satoshi', system-ui, sans-serif; color: #475569; text-align: center; }
+.cmx-fp-pill { all: unset; box-sizing: border-box; cursor: pointer; padding: 7px 12px; border: 1.5px solid #CBD5E1; border-radius: 999px; font: 600 12.5px 'Asap', system-ui, sans-serif; color: #475569; text-align: center; }
 .cmx-fp-pill:hover { border-color: #006847; color: #006847; }
 .cmx-fp-pill.on { background: #006847; border-color: #006847; color: #fff; }
 /* Guardados: botón ancho con corazón, como en proteína */
-.cmx-fp-favtoggle { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; cursor: pointer; padding: 8px 10px; min-height: 36px; border: 1.5px solid #CBD5E1; border-radius: 8px; font: 600 13px 'Satoshi', system-ui, sans-serif; color: #475569; }
+.cmx-fp-favtoggle { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; cursor: pointer; padding: 8px 10px; min-height: 36px; border: 1.5px solid #CBD5E1; border-radius: 8px; font: 600 13px 'Asap', system-ui, sans-serif; color: #475569; }
 .cmx-fp-favtoggle:hover { border-color: #006847; color: #006847; }
 .cmx-fp-favtoggle.on { background: #006847; border-color: #006847; color: #fff; }
 .cmx-fp-favtoggle .cmx-fp-n { margin-left: 0; color: inherit; opacity: .8; }
@@ -186,9 +191,9 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 .fav-btn.on { color: #006847; }
 .fav-btn.on svg { fill: #006847; }
 @media (max-width: 480px) { .fav-btn { width: 30px; height: 30px; top: 8px; right: 8px; } }
-.cmx-fp-sort { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 4px 0 10px; font: 400 12px 'Satoshi', system-ui, sans-serif; color: #64748B; }
-.cmx-fp-sort select { border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 7px 10px; font: 400 12px 'Satoshi', system-ui, sans-serif; color: #0F172A; background: #fff; cursor: pointer; }
-.cmx-fp-open { display: none; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 8px 14px; min-height: 40px; font: 600 13px 'Satoshi', system-ui, sans-serif; color: #0F172A; cursor: pointer; margin: 0 0 10px; }
+.cmx-fp-sort { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 4px 0 10px; font: 400 12px 'Asap', system-ui, sans-serif; color: #64748B; }
+.cmx-fp-sort select { border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 7px 10px; font: 400 12px 'Asap', system-ui, sans-serif; color: #0F172A; background: #fff; cursor: pointer; }
+.cmx-fp-open { display: none; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 8px 14px; min-height: 40px; font: 600 13px 'Asap', system-ui, sans-serif; color: #0F172A; cursor: pointer; margin: 0 0 10px; }
 .cmx-fp-open .n { display: none; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #006847; color: #fff; font-size: 11px; font-weight: 700; }
 .cmx-fp-open .n.show { display: inline-flex; }
 .cmx-fp-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 299; }
@@ -217,19 +222,19 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 /* ── "Mostrar más" en listados largos ── */
 .cmx-more { text-align: center; padding: 24px 16px 40px; }
 .cmx-more[hidden] { display: none; }
-.cmx-more-btn { font-family: 'Satoshi', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: #006847; background: #fff; border: 1.5px solid #006847; border-radius: 10px; padding: 12px 24px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+.cmx-more-btn { font-family: 'Asap', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: #006847; background: #fff; border: 1.5px solid #006847; border-radius: 10px; padding: 12px 24px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
 .cmx-more-btn:hover, .cmx-more-btn:focus-visible { background: #006847; color: #fff; outline: none; }
 
 /* ── Bajada de precio: etiqueta en la tarjeta y chip de filtro ── */
-.cmx-drop { position: absolute; top: 8px; left: 8px; z-index: 2; display: flex; flex-direction: column; gap: 1px; background: #D92D20; color: #fff; border-radius: 10px; padding: 5px 9px; font-family: 'Satoshi', system-ui, sans-serif; line-height: 1.25; pointer-events: none; box-shadow: 0 2px 6px rgba(217,45,32,.28); }
+.cmx-drop { position: absolute; top: 8px; left: 8px; z-index: 2; display: flex; flex-direction: column; gap: 1px; background: #D92D20; color: #fff; border-radius: 10px; padding: 5px 9px; font-family: 'Asap', system-ui, sans-serif; line-height: 1.25; pointer-events: none; box-shadow: 0 2px 6px rgba(217,45,32,.28); }
 .cmx-drop b { font-size: 13px; font-weight: 800; }
 .cmx-drop span { font-size: 10.5px; font-weight: 600; }
 .cmx-drop s { font-size: 10px; opacity: .85; }
-.cmx-drop-chip { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 8px 14px; min-height: 40px; background: #fff; border: 1.5px solid #D92D20; border-radius: 999px; color: #D92D20; font: 700 13px 'Satoshi', system-ui, sans-serif; cursor: pointer; }
+.cmx-drop-chip { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 8px 14px; min-height: 40px; background: #fff; border: 1.5px solid #D92D20; border-radius: 999px; color: #D92D20; font: 700 13px 'Asap', system-ui, sans-serif; cursor: pointer; }
 .cmx-drop-chip.on { background: #D92D20; color: #fff; }
 
 /* ── Chip "Más barato" en tarjetas con dos tiendas ── */
-.cmx-cheap { display: block; width: max-content; max-width: 100%; margin: 3px auto 0; font-family: 'Satoshi', system-ui, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #006847; background: #EAF2EE; border-radius: 999px; padding: 1px 8px; }
+.cmx-cheap { display: block; width: max-content; max-width: 100%; margin: 3px auto 0; font-family: 'Asap', system-ui, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #006847; background: #EAF2EE; border-radius: 999px; padding: 1px 8px; }
 
 /* ── Breadcrumb ── */
 .cmx-bc { background: #fff; border-bottom: 1px solid var(--c-bd); }
@@ -293,7 +298,7 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
   border-radius: 8px;
   background: #FFF7ED;
   color: #9A3412;
-  font: 600 11.5px/1.45 'Satoshi', system-ui, sans-serif;
+  font: 600 11.5px/1.45 'Asap', system-ui, sans-serif;
 }
 
 /* ── Encabezado del rediseño (.cmx-hd2) ──
@@ -305,14 +310,14 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 .cmx-hd2 .cmx-hd-logo span { font-size: 39px; font-weight: 800; letter-spacing: -1.9px; color: #0B3B2A; line-height: 1; }
 .cmx-hd2 .cmx-hd-logo i { color: #EF1B24; font-size: .74em; letter-spacing: -.5px; }
 .cmx-hd2-nav { display: flex; align-items: center; gap: 46px; margin: 0 26px 0 auto; }
-.cmx-hd2-nav > a, .cmx-hd2-ddbtn { font: 700 17px/1 'Satoshi', system-ui, sans-serif; letter-spacing: -.4px; color: #111827; background: none; border: 0; padding: 10px 2px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.cmx-hd2-nav > a, .cmx-hd2-ddbtn { font: 700 17px/1 'Asap', system-ui, sans-serif; letter-spacing: -.4px; color: #111827; background: none; border: 0; padding: 10px 2px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .cmx-hd2-nav > a:hover, .cmx-hd2-ddbtn:hover { color: #006847; }
 .cmx-hd2-nav > a.cmx-hd2-ofertas { background: #F6D94A; border-radius: 999px; padding: 10px 18px; color: #111827; }
 .cmx-hd2-nav > a.cmx-hd2-ofertas:hover { background: #F0C000; color: #111827; }
 .cmx-hd2-dd { position: relative; }
 .cmx-hd2-menu { display: none; position: absolute; top: 100%; left: -14px; min-width: 220px; background: #fff; border: 1px solid #E5E7EB; border-radius: 14px; box-shadow: 0 14px 34px rgba(15,23,42,.14); padding: 8px; z-index: 120; }
 .cmx-hd2-dd:hover .cmx-hd2-menu, .cmx-hd2-dd:focus-within .cmx-hd2-menu { display: grid; }
-.cmx-hd2-menu a { font: 600 14.5px/1.2 'Satoshi', system-ui, sans-serif; color: #111827; padding: 10px 12px; border-radius: 9px; }
+.cmx-hd2-menu a { font: 600 14.5px/1.2 'Asap', system-ui, sans-serif; color: #111827; padding: 10px 12px; border-radius: 9px; }
 .cmx-hd2-menu a:hover, .cmx-hd2-menu a:focus-visible { background: #EAF7EF; color: #006847; outline: none; }
 .cmx-hd2 .cmx-hd-act { gap: 6px; margin-left: 8px; }
 .cmx-hd2 .cmx-hd-searchbtn, .cmx-hd2-burger { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: #111827; cursor: pointer; }
@@ -321,7 +326,7 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 /* Buscador visible: parece un campo de texto, pero al tocarlo abre el panel de categorías */
 .cmx-hd2-searchtx { display: none; }
 @media (min-width: 1280px) {
-  .cmx-hd2 .cmx-hd-searchbtn { width: auto; min-width: 250px; height: 46px; justify-content: flex-start; gap: 10px; padding: 0 18px 0 14px; border: 1.5px solid #D5DAE0; border-radius: 999px; background: #F6F8F7; color: #475569; font: 500 15.5px/1 'Satoshi', system-ui, sans-serif; letter-spacing: -.2px; }
+  .cmx-hd2 .cmx-hd-searchbtn { width: auto; min-width: 250px; height: 46px; justify-content: flex-start; gap: 10px; padding: 0 18px 0 14px; border: 1.5px solid #D5DAE0; border-radius: 999px; background: #F6F8F7; color: #475569; font: 500 15.5px/1 'Asap', system-ui, sans-serif; letter-spacing: -.2px; }
   .cmx-hd2 .cmx-hd-searchbtn:hover { background: #fff; border-color: #00843D; }
   .cmx-hd2 .cmx-hd-searchbtn svg { width: 20px; height: 20px; color: #111827; flex-shrink: 0; }
   .cmx-hd2-searchtx { display: inline; white-space: nowrap; }
@@ -344,7 +349,7 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 
 /* ── Pie del rediseño (.cmx-ft2) ──
    Lo llevan solo las páginas listadas en FOOTER_V2 de scripts/sync-site.js. */
-.cmx-ft2 { background: #10182D; color: rgba(255,255,255,.78); font-family: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; padding: 40px 28px 26px; font-size: 14.5px; line-height: 1.5; text-align: left; }
+.cmx-ft2 { background: #10182D; color: rgba(255,255,255,.78); font-family: 'Asap', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; padding: 40px 28px 26px; font-size: 14.5px; line-height: 1.5; text-align: left; }
 .cmx-ft2, .cmx-ft2 * { box-sizing: border-box; }
 .cmx-ft2-in { max-width: var(--cmx-shell-max, 1240px); margin: 0 auto; }
 .cmx-ft2 a { color: rgba(255,255,255,.82); text-decoration: none; }
@@ -357,7 +362,7 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 .cmx-ft2-logo i { font-style: normal; color: #EF1B24; font-size: .74em; letter-spacing: -.4px; }
 .cmx-ft2-brand p { margin: 14px 0 0; max-width: 300px; font-size: 14.5px; line-height: 1.55; color: rgba(255,255,255,.85); }
 .cmx-ft2 h3 { margin: 0 0 14px; }
-.cmx-ft2 h3 button { all: unset; display: flex; align-items: center; justify-content: space-between; width: 100%; font: 800 12px/1.2 'Satoshi', system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.7); cursor: default; }
+.cmx-ft2 h3 button { all: unset; display: flex; align-items: center; justify-content: space-between; width: 100%; font: 800 12px/1.2 'Asap', system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.7); cursor: default; }
 .cmx-ft2 h3 svg { display: none; }
 .cmx-ft2 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
 .cmx-ft2-cats ul { grid-template-columns: 1fr 1fr; column-gap: 28px; grid-auto-flow: column; grid-template-rows: repeat(4, auto); }

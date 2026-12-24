@@ -4,7 +4,7 @@ Especificación visual: `img/escritorio.webp` (manda), `img/movil-1.webp`, `img/
 Las imágenes móviles se pueden adaptar para leer mejor; la de escritorio no se reinterpreta.
 No sustituir componentes del mockup por equivalentes genéricos.
 
-Tokens de la casa: `--ac:#006847` (verde), `--ml:#f0c000` (amarillo ML), fuente Satoshi.
+Tokens de la casa: `--ac:#006847` (verde), `--ml:#f0c000` (amarillo ML), fuente Asap.
 Encabezados de sección con el doble chevrón verde/rojo del logotipo, como en el mockup.
 
 ## 1. Escritorio (≥1200 px): tres columnas

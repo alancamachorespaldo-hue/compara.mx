@@ -37,7 +37,7 @@ La guía no pinta sus tarjetas/tabla por JS: trae su propio HTML y declara los d
 `window.CMX_GUIA_AMZ`, justo antes de `<script src="/assets/js/cmx-guia-amz.js" defer></script>`.
 Carga, en el `<head>`: `assets/css/cmx-site.css`, `assets/css/cmx-guia.css`,
 `assets/css/cmx-guia-amz.css`. Más lo de siempre: GA4 `G-9TKZ4ER13X`, `/js/onboarding.js`,
-canonical, OG, JSON-LD Article+Breadcrumb+FAQPage, Satoshi.
+canonical, OG, JSON-LD Article+Breadcrumb+FAQPage, Asap.
 
 ```js
 window.CMX_GUIA_AMZ = {

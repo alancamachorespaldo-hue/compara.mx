@@ -3,14 +3,14 @@
   css.textContent = [
     '.btn-share{background:none;border:1px solid var(--bd,#e2e2dc);border-radius:8px;padding:5px 10px;',
     'cursor:pointer;color:var(--tx2,#64748b);display:inline-flex;align-items:center;gap:5px;',
-    'font-size:12px;font-weight:600;font-family:"Satoshi",sans-serif;',
+    'font-size:12px;font-weight:600;font-family:"Asap",sans-serif;',
     'transition:background .15s,color .15s,border-color .15s;white-space:nowrap;flex-shrink:0}',
     '.btn-share:hover{background:var(--s1,#f7f7f5);color:var(--tx,#0F172A);border-color:var(--bd2,#d0d0c8)}',
     '.btn-share svg{display:block;flex-shrink:0}',
     '@media(max-width:640px){.btn-share .share-txt{display:none}}',
     '.share-toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(12px);',
     'background:#0F172A;color:#fff;padding:9px 18px;border-radius:10px;',
-    'font-size:13px;font-weight:500;font-family:"Satoshi",sans-serif;',
+    'font-size:13px;font-weight:500;font-family:"Asap",sans-serif;',
     'opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;',
     'z-index:9999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.18)}',
     '.share-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}'

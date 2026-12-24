@@ -1924,5 +1924,5 @@ la base con marcas de conflicto sin que nada fallara.
 ## Diseño
 
 Plantilla de referencia: `/electrodomesticos/freidoras/`. Colores `--ac:#006847`, `--ml:#f0c000`,
-`--amz:#f90`. Fuente Satoshi (fontshare). Antes de dar por terminado un cambio visual, probarlo en el
+`--amz:#f90`. Fuente **Asap** (Google Fonts, 24-dic-2026: Satoshi se veía hecha con IA); solo el logotipo y las tarjetas de redes siguen con Satoshi. Antes de dar por terminado un cambio visual, probarlo en el
 navegador (`.claude/launch.json` levanta el sitio en http://localhost:8765).

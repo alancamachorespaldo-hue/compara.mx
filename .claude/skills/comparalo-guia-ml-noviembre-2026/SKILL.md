@@ -229,7 +229,7 @@ La guía debe verse y funcionar como el listado de su categoría madre (referenc
 
 - **Encabezado**: el del rediseño (`.cmx-hd2`: Categorías · Comparativas · Guías de compra · Ofertas ·
   Guardados · buscador). Se activa agregando la ruta de la guía a `GUIAS_V2` en `scripts/sync-site.js`.
-- **Tipografía**: Satoshi en peso 800 para títulos, nombres, precios y botones; texto en 500. Nada delgado.
+- **Tipografía**: Asap en peso 800 para títulos, nombres, precios y botones; texto en 500. Nada delgado.
 - **Logotipo real** (`/logopng.png`) en los títulos de sección, en el módulo «Compáralo» y en la barra
   móvil. No dibujar chevrones propios ni usar la balanza.
 - **Tarjeta de producto**: la `cl-card` del listado (`/assets/css/cmx-list.css`), pintada por

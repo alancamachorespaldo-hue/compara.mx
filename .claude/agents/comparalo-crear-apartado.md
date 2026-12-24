@@ -12,7 +12,7 @@ La estructura evoluciona. **No te fíes de ejemplos de memoria ni de páginas an
 - **Molde estructural (el stack moderno completo):** `suplementos/magnesio/index.html`. Trae todo: `data-cmx-layout="v2"` + `data-cmx-filters="panel"`, el CTA `how-strip`, el layout `cmx-fp-layout` con `<aside id="cmx-fp">` a la izquierda y `#grid` a la derecha, tarjetas de doble tienda (`.pcard-plats`/`.pplat`), favoritos y bajadas.
 - **Capa compartida que NO se duplica** (se reutiliza tal cual): `assets/css/cmx-site.css`, `assets/css/cards.css`, `assets/js/filters-panel.js`, `scripts/sync-site.js`.
 
-Ojo: la "plantilla de referencia: freidoras" del CLAUDE.md es solo para **colores y estilo visual** (`--ac:#006847`, `--ml:#f0c000`, `--amz:#f90`, fuente Satoshi). Freidoras NO usa v2 ni panel; no la copies como estructura. Si Alan nombra otra categoría como molde, usa esa.
+Ojo: la "plantilla de referencia: freidoras" del CLAUDE.md es solo para **colores y estilo visual** (`--ac:#006847`, `--ml:#f0c000`, `--amz:#f90`, fuente Asap). Freidoras NO usa v2 ni panel; no la copies como estructura. Si Alan nombra otra categoría como molde, usa esa.
 
 ## Qué debe tener el apartado nuevo (verifícalo contra el molde, no contra esta lista)
 

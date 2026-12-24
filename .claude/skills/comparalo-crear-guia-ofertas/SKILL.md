@@ -135,7 +135,7 @@ Alan pega un HTML o texto. Extrae de ahí (pregunta solo si falta algo esencial)
 ## 2. MAQUETAR EN LA PLANTILLA DE LA CASA
 
 1. Crea `guias/<cat>/<slug>/index.html` siguiendo `crear-guia` (head completo con GA4
-   `G-9TKZ4ER13X`, canonical, OG, JSON-LD Article+Breadcrumb+FAQ, Satoshi, `onboarding.js`, bloque
+   `G-9TKZ4ER13X`, canonical, OG, JSON-LD Article+Breadcrumb+FAQ, Asap, `onboarding.js`, bloque
    `<style>` copiado de la guía de referencia `/guias/celulares/mejores-celulares-menos-5000/`).
 2. Vierte el contenido de Alan **dentro** de las secciones de la casa (`.ed-section`, `.section`,
    fichas `.prd-card`, FAQ con `<details>`), no como HTML suelto. Respeta su texto; tú solo maquetas.

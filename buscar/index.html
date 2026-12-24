@@ -8,9 +8,10 @@
 <!-- Resultados de busqueda: no se indexa ni va al sitemap. -->
 <meta name="robots" content="noindex, follow">
 <link rel="icon" type="image/png" href="/logopng.png">
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,800,500,400,300&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,800,500,400,300&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@300..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Asap:wght@300..900&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
 <link rel="stylesheet" href="/assets/css/cmx-list.css">
 <script>(function(){try{var s=null;try{s=localStorage}catch(e){}if(/[?&]bot=off/.test(location.search)){if(s)s.removeItem('cmx-bot');return}var b=/[?&]bot=claude/.test(location.search)||(s&&s.getItem('cmx-bot')==='1');if(b&&s)s.setItem('cmx-bot','1');if(b||location.protocol==="file:"||/^(localhost|127\.0\.0\.1|\[::1\]|::1)$|\.local$|\.test$|\.netlify\.app$/.test(location.hostname)){window['ga-disable-G-9TKZ4ER13X']=true;if(window.console&&console.info)console.info('[comparalo] GA4 apagado: revision o fuera de produccion')}}catch(e){}})();</script>
@@ -23,7 +24,7 @@
    clase del <body> de un listado. Esta página no lo es (tiene su propio diseño),
    así que sin esto el botón de Mercado Libre salía sin su amarillo. Se copian
    las variables, no la maqueta. */
-body{font-family:'Satoshi',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;
+body{font-family:'Asap',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;
 --cl-green:#006847;--cl-green-dark:#004D38;--cl-green-action:#00843D;--cl-green-soft:#EAF7EF;
 --cl-ml:#F0C000;--cl-ml-soft:#FFF9E6;--cl-red:#EF1B24;--cl-text:#111827;--cl-text2:#64748B;--cl-border:#E5E7EB}
 a{color:var(--ac);text-decoration:none}

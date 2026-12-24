@@ -388,7 +388,7 @@ const block = (s, name) => {
 const DROP_PATHS = new Set(['/suplementos/proteina/', '/suplementos/creatina/', '/suplementos/magnesio/', '/suplementos/omega3/', '/suplementos/complejo-b/', '/suplementos/vitamina-d/',
   '/laptops/', '/bicis/', '/electrodomesticos/freidoras/', '/electrodomesticos/microondas/', '/electrodomesticos/cafeteras/', '/electrodomesticos/refrigeradores/', '/tecnologia/audifonos/', '/tecnologia/bocinas/',
   '/videojuegos/consolas/', '/videojuegos/controles/', '/videojuegos/juegos/', '/celulares/android/', '/celulares/iphone/']);
-const FONT ='<link href="https://api.fontshare.com/v2/css?f[]=satoshi@800,700,600,500,400,300&display=swap" rel="stylesheet">';
+const FONT ='<link href="https://fonts.googleapis.com/css2?family=Asap:wght@300..900&display=swap" rel="stylesheet">';
 // Páginas con el panel genérico (filters-panel.js) que no traen ya su propio sistema de favoritos
 // (proteína y creatina tienen el suyo, nativo, y no cargan este módulo).
 const FAV_PATHS = new Set(['/suplementos/magnesio/', '/suplementos/omega3/', '/suplementos/complejo-b/', '/suplementos/vitamina-d/', '/electrodomesticos/refrigeradores/']);
@@ -418,7 +418,7 @@ function processPage(pg) {
 
   if (ONLY.includes('head')) {
     if (!s.includes('cmx-site.css')) s = s.replace(/<\/head>/i, put('<link rel="stylesheet" href="/assets/css/cmx-site.css">\n</head>'));
-    if (!/fontshare/.test(s)) s = s.replace(/<\/head>/i, put(FONT + '\n</head>'));
+    if (!/family=Asap/.test(s)) s = s.replace(/<\/head>/i, put(FONT + '\n</head>'));
     if (s.includes('cmxPaginate(') && !/paginate\.js/.test(s)) s = s.replace(/<\/head>/i, put('<script src="/assets/js/paginate.js"></script>\n</head>'));
     if (s.includes('data-cmx-filters="panel"') && !/filters-panel\.js/.test(s)) {
       const t = '<script src="/js/onboarding.js" defer></script>';

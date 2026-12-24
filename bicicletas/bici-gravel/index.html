@@ -64,10 +64,11 @@
 </script>
 
 <meta name="theme-color" content="#006847">
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@800,700,600,500,400,300&display=swap">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@800,700,600,500,400,300&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://api.fontshare.com/v2/css?f[]=satoshi@800,700,600,500,400,300&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Asap:wght@300..900&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@300..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Asap:wght@300..900&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" type="image/png" href="/logopng.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'%3E%3Cpath d='M1,0 L15,14 L1,28 L7,28 L21,14 L7,0 Z' fill='%23006847'/%3E%3Ccircle cx='23' cy='14' r='3.8' fill='%23006847'/%3E%3Cpath d='M25,0 L39,14 L25,28 L31,28 L45,14 L31,0 Z' fill='%23CE1126'/%3E%3C/svg%3E">
 
@@ -92,7 +93,7 @@
   --r:10px;
 }
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font-family:'Satoshi',sans-serif;font-size:15px;line-height:1.6}
+body{background:var(--bg);color:var(--tx);font-family:'Asap',sans-serif;font-size:15px;line-height:1.6}
 
 /* ── how-strip ─────────────────────────────────────────────────── */
 .how-strip{display:flex;align-items:center;gap:20px;background:#006847;color:#fff;padding:11px 2rem;flex-wrap:wrap;position:sticky;top:64px;z-index:90}
@@ -134,7 +135,7 @@ body{background:var(--bg);color:var(--tx);font-family:'Satoshi',sans-serif;font-
 .pplat{background:var(--s1);border-radius:10px;padding:8px 6px 6px;display:flex;flex-direction:column;gap:4px}
 .pplat-label{font-size:9px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.07em;text-align:center}
 .pplat-price{font-size:15px;font-weight:800;color:var(--tx);text-align:center;letter-spacing:-.02em;line-height:1.1;margin-bottom:2px}
-.btn-ml{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;text-align:center;background:var(--ml);color:#3a2e00;border:none;border-radius:8px;padding:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Satoshi',sans-serif;text-decoration:none;transition:opacity .15s;white-space:nowrap}
+.btn-ml{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;text-align:center;background:var(--ml);color:#3a2e00;border:none;border-radius:8px;padding:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Asap',sans-serif;text-decoration:none;transition:opacity .15s;white-space:nowrap}
 .btn-ml:hover{opacity:.9}
 .btn-logo-img{height:20px;width:auto;object-fit:contain;flex-shrink:0}
 
@@ -172,8 +173,8 @@ body{background:var(--bg);color:var(--tx);font-family:'Satoshi',sans-serif;font-
 .cmp-bar-txt{font-size:14px;color:var(--tx);font-weight:600}
 .cmp-bar-sub{font-size:11px;color:var(--tx2)}
 .cmp-bar-actions{display:flex;gap:8px}
-.btn-do-cmp{background:var(--ac);color:#fff;border:none;border-radius:var(--r);padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Satoshi',sans-serif}
-.btn-clear{background:transparent;color:var(--tx2);border:1px solid var(--bd2);border-radius:var(--r);padding:9px 14px;font-size:13px;cursor:pointer;font-family:'Satoshi',sans-serif}
+.btn-do-cmp{background:var(--ac);color:#fff;border:none;border-radius:var(--r);padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Asap',sans-serif}
+.btn-clear{background:transparent;color:var(--tx2);border:1px solid var(--bd2);border-radius:var(--r);padding:9px 14px;font-size:13px;cursor:pointer;font-family:'Asap',sans-serif}
 
 /* compare modal */
 .cmp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
@@ -223,10 +224,10 @@ body{background:var(--bg);color:var(--tx);font-family:'Satoshi',sans-serif;font-
 
 /* search + sort bar */
 .gravel-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:.75rem 0 .5rem;border-bottom:1px solid var(--bd);margin-bottom:12px}
-.search-input{flex:1;min-width:160px;max-width:440px;padding:9px 14px;border:1.5px solid var(--bd2);border-radius:10px;font-size:.84rem;font-family:'Satoshi',sans-serif;color:var(--tx);outline:none;transition:border-color .15s}
+.search-input{flex:1;min-width:160px;max-width:440px;padding:9px 14px;border:1.5px solid var(--bd2);border-radius:10px;font-size:.84rem;font-family:'Asap',sans-serif;color:var(--tx);outline:none;transition:border-color .15s}
 .search-input:focus{border-color:var(--ac)}
 .sort-label{font-size:12px;color:var(--tx3)}
-.sort-sel{font-size:12px;background:var(--bg);border:1px solid var(--bd2);border-radius:8px;color:var(--tx2);padding:4px 8px;font-family:'Satoshi',sans-serif;cursor:pointer}
+.sort-sel{font-size:12px;background:var(--bg);border:1px solid var(--bd2);border-radius:8px;color:var(--tx2);padding:4px 8px;font-family:'Asap',sans-serif;cursor:pointer}
 .result-info{font-size:12px;color:var(--tx3)}
 
 /* precio-max input (oculto pero necesario para filters-panel.js) */
@@ -262,7 +263,7 @@ body{background:var(--bg);color:var(--tx);font-family:'Satoshi',sans-serif;font-
   --cl-text2:#64748B;--cl-border:#E5E7EB;--cl-bg:#F8F9FA;}
 .cl-hm,.cl-hm *{box-sizing:border-box}
 .card-hist{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:8px;
-  padding:8px 10px;font:600 13px 'Satoshi',system-ui,sans-serif;color:var(--cl-text);background:#fff;
+  padding:8px 10px;font:600 13px 'Asap',system-ui,sans-serif;color:var(--cl-text);background:#fff;
   border:1px solid var(--cl-border);border-radius:10px;cursor:pointer}
 .card-hist:hover{background:var(--cl-green-soft);border-color:#BFE3CC}
 .card-hist svg{color:var(--cl-green-action);flex:none}

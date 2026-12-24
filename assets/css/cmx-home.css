@@ -22,9 +22,9 @@ body { background: #fff; color: var(--hm-text); }
 .hm-search-wrap { position: relative; max-width: 590px; }
 .hm-search { display: flex; align-items: center; gap: 12px; height: 64px; background: #fff; border-radius: 999px; padding: 0 6px 0 22px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
 .hm-search svg { flex-shrink: 0; color: var(--hm-text); }
-.hm-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 500 17px 'Satoshi', system-ui, sans-serif; color: var(--hm-text); }
+.hm-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 500 17px 'Asap', system-ui, sans-serif; color: var(--hm-text); }
 .hm-search input::placeholder { color: #475569; }
-.hm-search button { flex-shrink: 0; height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--hm-green-action); color: #fff; font: 700 17px 'Satoshi', system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.hm-search button { flex-shrink: 0; height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--hm-green-action); color: #fff; font: 700 17px 'Asap', system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 .hm-search button:hover { background: var(--hm-green); }
 .hm-search:focus-within { outline: 3px solid rgba(255,255,255,.55); outline-offset: 2px; }
 .hm-search-wrap .search-dropdown { top: calc(100% + 8px); border-radius: 16px; max-height: 340px; overflow-y: auto; }
@@ -37,14 +37,14 @@ body { background: #fff; color: var(--hm-text); }
 .hm-art .a2 { left: 31%; bottom: 0; height: 56%; width: 37%; }
 .hm-art .a3 { left: 64%; bottom: 2%; height: 54%; width: 21%; }
 .hm-art .a4 { left: 83%; bottom: 0; height: 56%; width: 14%; }
-.hm-bubble { position: absolute; right: 60px; top: 22px; margin: 0; z-index: 2; display: flex; align-items: center; gap: 12px; background: #EFFBF1; color: var(--hm-text); border-radius: 22px; padding: 12px 18px 12px 14px; box-shadow: 0 10px 24px rgba(0,0,0,.18); font: 800 17px/1.16 'Satoshi', system-ui, sans-serif; letter-spacing: -.4px; max-width: 262px; }
+.hm-bubble { position: absolute; right: 60px; top: 22px; margin: 0; z-index: 2; display: flex; align-items: center; gap: 12px; background: #EFFBF1; color: var(--hm-text); border-radius: 22px; padding: 12px 18px 12px 14px; box-shadow: 0 10px 24px rgba(0,0,0,.18); font: 800 17px/1.16 'Asap', system-ui, sans-serif; letter-spacing: -.4px; max-width: 262px; }
 .hm-bubble svg { flex-shrink: 0; color: var(--hm-green-action); }
 .hm-spark { position: absolute; right: 22px; top: 8px; z-index: 2; }
 .hm-br-m { display: none; }
 
 /* ── Franja de beneficios ─────────────────────────────────── */
 .hm-ben { position: relative; z-index: 3; max-width: calc(var(--hm-max) - 56px); margin: -46px auto 0; background: #fff; border-radius: 18px; box-shadow: 0 6px 22px rgba(15,23,42,.10); display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; padding: 14px 26px; }
-.hm-ben > div { display: flex; align-items: center; gap: 12px; padding: 4px 18px 4px 0; font: 700 15px/1.2 'Satoshi', system-ui, sans-serif; letter-spacing: -.3px; color: var(--hm-text); }
+.hm-ben > div { display: flex; align-items: center; gap: 12px; padding: 4px 18px 4px 0; font: 700 15px/1.2 'Asap', system-ui, sans-serif; letter-spacing: -.3px; color: var(--hm-text); }
 .hm-ben > div + div { border-left: 1px solid var(--hm-border); padding-left: 22px; }
 .hm-ben svg { flex-shrink: 0; color: var(--hm-green-action); }
 .hm-ben-m { display: none; }
@@ -56,14 +56,14 @@ body { background: #fff; color: var(--hm-text); }
 .hm-head h2.bar::before { content: ''; width: 6px; height: 26px; border-radius: 3px; background: var(--hm-green-action); }
 .hm-head h2 svg { flex-shrink: 0; }
 .hm-head p { font-size: 15.5px; color: #334155; margin: 0 0 0 12px; }
-.hm-more { margin-left: auto; font: 800 16px 'Satoshi', system-ui, sans-serif; letter-spacing: -.3px; color: var(--hm-green-action); background: none; border: 0; cursor: pointer; white-space: nowrap; padding: 6px 0; }
+.hm-more { margin-left: auto; font: 800 16px 'Asap', system-ui, sans-serif; letter-spacing: -.3px; color: var(--hm-green-action); background: none; border: 0; cursor: pointer; white-space: nowrap; padding: 6px 0; }
 .hm-more:hover { color: var(--hm-green); text-decoration: underline; }
 .hm-rule { max-width: calc(var(--hm-max) - 56px); margin: 22px auto 0; border: 0; border-top: 1px solid var(--hm-border); }
 
 /* Categorías */
 .hm-cats-wrap { position: relative; }
 .hm-cats { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 9px; }
-.hm-cat { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 104px; padding: 8px 4px 9px; border-radius: 14px; background: var(--c, #EAF7EF); color: var(--hm-text); text-align: center; font: 700 13px/1.12 'Satoshi', system-ui, sans-serif; letter-spacing: -.3px; border: 0; cursor: pointer; transition: transform .16s, box-shadow .16s; }
+.hm-cat { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 104px; padding: 8px 4px 9px; border-radius: 14px; background: var(--c, #EAF7EF); color: var(--hm-text); text-align: center; font: 700 13px/1.12 'Asap', system-ui, sans-serif; letter-spacing: -.3px; border: 0; cursor: pointer; transition: transform .16s, box-shadow .16s; }
 .hm-cat:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(15,23,42,.12); color: var(--hm-text); }
 .hm-cat img { width: 54px; height: 54px; object-fit: contain; mix-blend-mode: multiply; flex-shrink: 0; }
 .hm-cat span { min-height: 2.2em; display: flex; align-items: center; }
@@ -137,7 +137,7 @@ body { background: #fff; color: var(--hm-text); }
 
   .hm-ben { display: none; }
   .hm-ben-m { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: -52px 12px 0; }
-  .hm-ben-m > div { display: flex; flex-direction: column; align-items: center; gap: 5px; font: 700 12px/1.1 'Satoshi', system-ui, sans-serif; letter-spacing: -.3px; color: var(--hm-text); }
+  .hm-ben-m > div { display: flex; flex-direction: column; align-items: center; gap: 5px; font: 700 12px/1.1 'Asap', system-ui, sans-serif; letter-spacing: -.3px; color: var(--hm-text); }
   .hm-ben-m i { width: 46px; height: 46px; border-radius: 13px; background: #fff; box-shadow: 0 3px 10px rgba(15,23,42,.14); display: grid; place-items: center; color: var(--hm-green-action); }
 
   .hm-sec { padding: 20px 14px 0; }
