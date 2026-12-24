@@ -1460,8 +1460,9 @@ republicar.
 - `redes-cola-guardar.yml` ("📥 Guardar la cola de redes") — **manual**: recibe en `cola` el JSON
   de «Copiar para publicar» y corre `redes-cola-guardar.mjs --aplicar`, que lo FUSIONA en
   `scripts/redes-cola.json`. No publica nada.
-- `redes-cola.yml` ("📅 Publicar la cola de redes") — **una publicación cada media hora, de
-  9:00 a 11:30 CDMX**, más una pasada a las 17:00; seis crons con `tope=1` y manual. Cada
+- `redes-cola.yml` ("📅 Publicar la cola de redes") — **una pasada cada media hora, de
+  8:00 a 21:30 CDMX** (dos crons, `0,30 14-23` y `0,30 0-3` UTC), `tope=2`, y manual. La hora
+  la decide cada publicación por su campo `hora`, no el cron. Cada
   pasada corre antes `generar-redes-ofertas.mjs --revisar --aplicar` y
   `generar-redes-imagen.mjs --aplicar`, así que lo que se desbloquee o no se pudiera dibujar
   a las 6 de la mañana entra igual. Saca de la cola lo que toca hoy, regenera el Centro y commitea la cola y el reporte.
@@ -1470,6 +1471,27 @@ republicar.
   por eso, sin llegar a ejecutar un solo job. El paso de publicar lleva `continue-on-error` para
   que la cola se commitee aunque Meta rechace alguna —si no, lo que SÍ salió no quedaría marcado
   y se republicaría mañana— y un paso final recupera el rojo.
+
+  **QUIEN LA DESPIERTA ES LA MÁQUINA, NO EL CRON DE GITHUB (23-dic-2026).** GitHub entrega
+  los crons de este repo con horas de retraso: la corrida de precios, puesta a las 6:00, lleva
+  días arrancando entre las 10:30 y las 14:50 CDMX, y el día que se escribieron estos crons la
+  primera pasada de redes del día llegó a las 21:00 —cuatro horas después del inicio de la
+  ventana—. A la de precios el retraso no le hace nada porque es una al día; aquí la gracia es
+  justo la hora, así que se quedaron sin salir a la suya los dos resúmenes del día y dos
+  publicaciones del Centro. Por eso la despierta una **tarea programada de Windows**,
+  «Comparalo - pasada de redes», cada media hora, que corre
+  `scripts/redes-pasada-local.ps1`. Ese script **solo toca el timbre**
+  (`gh workflow run`): publicar sigue pasando en Actions, que es donde viven los secrets de
+  Meta, así que en la máquina no hay ni un token. Qué publicación sale lo sigue decidiendo
+  `toca()` de `publicar-redes.mjs` y nadie más — el script no lee la cola, porque hacerlo
+  obligaría a reescribir esa regla en PowerShell y dos copias de una regla se separan—. La
+  ventana se convierte a hora de México dentro del script y no se deja escrita en la hora de
+  la tarea: el reloj de la máquina va en Mountain Time, una hora menos que CDMX en invierno y
+  la misma en verano. Corre **solo con la sesión de Windows iniciada**, porque el token de
+  `gh` vive en el llavero del usuario. **Los crons de GitHub se quedan como red**: si la
+  máquina está apagada llegarán tarde, pero llegarán, y dos pasadas a la vez no publican dos
+  veces (cada publicación se marca `publicada` en cuanto sale, y el `concurrency` las pone en
+  fila). Deja un cuaderno en `scripts/.redes-pasada.log`, que está en `.gitignore`.
 - `revisar-disponibilidad.yml` ("Revisar disponibilidad en ML (DORMIDO…)") — **dormido**: su
   capa 1 es la API de precios. Desde el 26-nov-2026 lo dice su propio nombre y además **sondea la
   API en el primer paso**: si sigue cerrada, falla en 5 segundos y el resumen de la corrida
