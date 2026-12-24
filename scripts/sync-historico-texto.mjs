@@ -67,6 +67,11 @@ function nombreDe(clave, id) {
   const pr = lista.find(x => String(x.id) === String(id));
   return pr && pr.nombre ? String(pr.nombre) : '';
 }
+/* Solo lo que hoy se puede comprar, el mismo criterio de sync-respuestas.mjs. El histórico
+ * conserva la serie de lo pausado y el texto dice «hoy»: el 24-dic-2026 /celulares/iphone/
+ * presumía un iPhone 16 Pro a $10,000 que llevaba días pausado. */
+const vendible = (p) => p && p.activo !== false && !p._eliminado && !p.pausaML && p.linkML && p.precioML > 0;
+const enVenta = (clave) => new Set((Array.isArray(BASE[clave]) ? BASE[clave] : []).filter(vendible).map(p => String(p.id)));
 
 
 /* ── la ventana comparable ───────────────────────────────────────────────── */
@@ -117,7 +122,7 @@ function parrafo(st, nombres) {
   if (conDatos >= 1 && movidos >= 1) {
     // Solo se cuentan los que SE HAN MOVIDO: un precio plano está a la vez en su mínimo y en
     // su máximo, así que meterlo en "está en su precio más bajo" infla la cifra sin decir nada.
-    p.push(`De ${conDatos} con registro suficiente, <strong>${movidos}</strong> ${movidos === 1 ? 'ha cambiado' : 'han cambiado'} de precio en ese tiempo y el resto sigue igual que el primer día.`);
+    p.push(`De ${conDatos} con registro suficiente, <strong>${movidos}</strong> ${movidos === 1 ? 'ha cambiado' : 'han cambiado'} de precio en ese tiempo${movidos < conDatos ? ' y el resto sigue igual que el primer día' : ''}.`);
     if (bajaron || enMinimo) {
       p.push(`De los que se movieron, <strong>${bajaron}</strong> ${bajaron === 1 ? 'está hoy por debajo' : 'están hoy por debajo'} del precio más alto que ${bajaron === 1 ? 'le' : 'les'} hemos visto y <strong>${enMinimo}</strong> ${enMinimo === 1 ? 'está' : 'están'} en su precio más bajo del periodo.`);
     } else {
@@ -158,8 +163,9 @@ function respuestaFaq(st, nombres) {
 const res = { fecha: new Date().toISOString().slice(0, 10), desde: DESDE, hasta: HASTA, dias: VENTANA.length, aplicado: APLICAR, paginas: [], quitadas: [], sin: [] };
 
 for (const [clave] of entradas()) {
-  const series = Object.entries(H.series).filter(([k]) => k.split('|')[0] === clave);
-  if (!series.length) { res.sin.push({ clave, motivo: 'sin series en el histórico' }); continue; }
+  const venta = enVenta(clave);
+  const series = Object.entries(H.series).filter(([k]) => k.split('|')[0] === clave && venta.has(k.slice(k.indexOf('|') + 1)));
+  if (!series.length) { res.sin.push({ clave, motivo: 'sin series de productos en venta' }); continue; }
 
   let conDatos = 0, movidos = 0, bajaron = 0, enMinimo = 0, mayor = null;
   for (const [k, s] of series) {
