@@ -581,7 +581,7 @@ const productos = [
     marca: "Coriumae",
     modelo: null,
     tipo: "freidora-aire",
-    precio: 972,
+    precio: 973,
     capacidad: 7.5,
     tempMax: 200,
     potencia: 2000,
@@ -617,7 +617,7 @@ const productos = [
     marca: "Welikera",
     modelo: null,
     tipo: "freidora-aire",
-    precio: 982,
+    precio: 964,
     capacidad: 7.5,
     tempMax: 200,
     potencia: 1500,
@@ -654,7 +654,7 @@ const productos = [
     marca: "Ninja",
     modelo: "FN101GY",
     tipo: "freidora-aire",
-    precio: 3513,
+    precio: 3399,
     capacidad: 3.8,
     tempMax: 232,
     potencia: 1500,
@@ -690,7 +690,7 @@ const productos = [
     marca: "Welikera",
     modelo: "Horno freidora 8L",
     tipo: "freidora-aire",
-    precio: 1105,
+    precio: 1123,
     capacidad: 8,
     tempMax: 220,
     potencia: 1600,
@@ -2492,7 +2492,12 @@ const productos = [
     panel: null,
     ventana: true,
     antiadherente: null,
-    funciones: ["freir", "asar", "recalentar", "deshidratar"],
+    funciones: [
+      "freir",
+      "asar",
+      "recalentar",
+      "deshidratar"
+    ],
     programas: null,
     estrellas: 4.4,
     resenas: null,
@@ -2502,9 +2507,8 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_931859-MLA122932040121_122026-F.jpg",
     videoResena: null,
     precioML: 1298,
-    vendidos: 1000,
+    vendidos: 1000
   },
-  
   {
     id: 97,
     nombre: "Freidora de aire PATBRELA Horno freidora de aire AF013 de 33L color negro",
@@ -2520,7 +2524,12 @@ const productos = [
     panel: null,
     ventana: true,
     antiadherente: true,
-    funciones: ["asar", "deshidratar", "freir", "recalentar"],
+    funciones: [
+      "asar",
+      "deshidratar",
+      "freir",
+      "recalentar"
+    ],
     programas: null,
     estrellas: null,
     resenas: null,
@@ -2530,7 +2539,7 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_607301-MLA123802579909_122026-F.jpg",
     videoResena: null,
     precioML: 3909,
-    vendidos: null,
+    vendidos: null
   },
   {
     id: 98,
@@ -2557,7 +2566,7 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_706169-MLA100070742829_122025-F.jpg",
     videoResena: null,
     precioML: 3099,
-    vendidos: 100,
+    vendidos: 100
   },
   {
     id: 99,
@@ -2584,7 +2593,7 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_923132-MLA121249903199_112026-F.jpg",
     videoResena: null,
     precioML: 1049,
-    vendidos: 100,
+    vendidos: 100
   },
   {
     id: 100,
@@ -2601,7 +2610,13 @@ const productos = [
     panel: null,
     ventana: true,
     antiadherente: null,
-    funciones: ["asar", "hornear", "tostar", "freir", "deshidratar"],
+    funciones: [
+      "asar",
+      "hornear",
+      "tostar",
+      "freir",
+      "deshidratar"
+    ],
     programas: null,
     estrellas: 5,
     resenas: null,
@@ -2611,8 +2626,8 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_799933-MLA111083627597_042026-F.jpg",
     videoResena: null,
     precioML: 2404,
-    vendidos: 100,
-  },
+    vendidos: 100
+  }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 

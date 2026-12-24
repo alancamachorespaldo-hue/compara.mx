@@ -485,7 +485,7 @@ const productos = [
     nombre: "HP OmniBook 17 Core Ultra 7-258V 32GB 1TB Touch FHD",
     marca: "HP",
     color: "Plateado",
-    precio: 25002,
+    precio: 26825,
     precioML: 26825,
     vendidos: 100,
     precioAmz: null,
@@ -524,7 +524,7 @@ const productos = [
     nombre: "Lenovo Legion Pro 7 Ryzen 9 9955HX3D 32GB 1TB RTX 5080 OLED Gaming",
     marca: "Lenovo",
     color: "Negro",
-    precio: 106332,
+    precio: 93999,
     precioML: 93999,
     precioAmz: null,
     procesador: "AMD Ryzen 9 9955HX3D",
@@ -560,7 +560,7 @@ const productos = [
     nombre: "HP Pavilion 15 Intel N200 4GB 128GB",
     marca: "HP",
     color: "Plateado",
-    precio: 7480,
+    precio: 7582,
     precioML: 7582,
     vendidos: 1000,
     precioAmz: null,
@@ -598,7 +598,7 @@ const productos = [
     nombre: "HP 15 Pentium N200 4GB 128GB Azul FD0082",
     marca: "HP",
     color: "Azul",
-    precio: 6993,
+    precio: 7169,
     precioML: 7169,
     vendidos: 1000,
     precioAmz: null,
@@ -674,7 +674,7 @@ const productos = [
     nombre: "Apple MacBook Pro 14\" M5 10CPU 10GPU 16GB 1TB Negro Espacial (2025)",
     marca: "Apple",
     color: "Negro Espacial",
-    precio: 43326,
+    precio: 43436,
     precioML: 43436,
     vendidos: 100,
     precioAmz: null,
@@ -1762,7 +1762,7 @@ const productos = [
     nombre: "Lenovo IdeaPad Slim 3 Ryzen 5 7520U 8GB 256GB Azul",
     marca: "Lenovo",
     color: "Azul",
-    precio: 8047,
+    precio: 9199,
     precioML: 9199,
     vendidos: 1000,
     precioAmz: null,
@@ -4809,7 +4809,18 @@ const productos = [
     linkML: null,
     linkAmz: null,
     img: "https://s04.honorfile.com/ap/mx/honor/pms/product/6973316855463/800_800_DD3243FC4780CB90F0AC284DEDC0CD60CFE3F22C61B3EDA6mp.png",
-    ofertas: [{"tienda":"honor","precio":19999,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=43152976811&a=3148038&m=50221","idExterno":"6973316855463","estado":"agotado","fecha":"2026-12-23","_fallos":7}]
+    ofertas: [
+      {
+        tienda: "honor",
+        precio: 19999,
+        precioAntes: null,
+        link: "https://www.awin1.com/pclick.php?p=43152976811&a=3148038&m=50221",
+        idExterno: "6973316855463",
+        estado: "agotado",
+        fecha: "2026-12-23",
+        _fallos: 7
+      }
+    ]
   },
   {
     id: "honor-6973316854343",
@@ -4983,7 +4994,18 @@ const productos = [
     linkML: null,
     linkAmz: null,
     img: "https://s04.honorfile.com/ap/mx/honor/pms/product/6936520810741/800_800_A9494BFE3AB10083CF61F4000402DB35E52E09B899EFA846mp.png",
-    ofertas: [{"tienda":"honor","precio":21999,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=43152976815&a=3148038&m=50221","idExterno":"6936520810741","estado":"agotado","fecha":"2026-12-23","_fallos":7}]
+    ofertas: [
+      {
+        tienda: "honor",
+        precio: 21999,
+        precioAntes: null,
+        link: "https://www.awin1.com/pclick.php?p=43152976815&a=3148038&m=50221",
+        idExterno: "6936520810741",
+        estado: "agotado",
+        fecha: "2026-12-23",
+        _fallos: 7
+      }
+    ]
   },
   {
     id: 190,
@@ -5018,7 +5040,7 @@ const productos = [
     badges: null,
     linkML: "https://meli.la/1HY4fE7",
     linkAmz: null,
-    img: "https://http2.mlstatic.com/D_NQ_NP_621689-MLA94957682116_102025-F.jpg",
+    img: "https://http2.mlstatic.com/D_NQ_NP_621689-MLA94957682116_102025-F.jpg"
   },
   {
     id: 191,
@@ -5053,8 +5075,8 @@ const productos = [
     badges: null,
     linkML: "https://meli.la/1kB2nKf",
     linkAmz: null,
-    img: "https://http2.mlstatic.com/D_NQ_NP_737600-MLA113527661361_062026-F.jpg",
-  },
+    img: "https://http2.mlstatic.com/D_NQ_NP_737600-MLA113527661361_062026-F.jpg"
+  }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 
