@@ -122,6 +122,8 @@ function main() {
   // viaja en el mismo payload que el precio y el histórico, y es un dato
   // público del catálogo, no de la persona.
   const fotos = { porClave: new Map(), porUrl: new Map() };
+  // Modelo → su variante más barata, para los avisos que llevan el id del modelo.
+  const modelos = new Map();
   {
     const dir = p('assets', 'data', 'avisos');
     const archivos = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
@@ -131,6 +133,7 @@ function main() {
       const clave = f.replace(/\.json$/, '');
       fotos.porClave.set(clave, d.items);
       const u = norm(d.url || '');
+      if (d.modelos) modelos.set(u, d.modelos);
       if (!fotos.porUrl.has(u)) fotos.porUrl.set(u, []);
       fotos.porUrl.get(u).push(d.items);
     }
@@ -172,6 +175,9 @@ function main() {
 
   // La página de historial de cada producto, para la notificación. Sale del mismo
   // mapa id → slug con el que el listado pinta su enlace, y solo vale si existe.
+  // El id con el que ese producto está en las bajadas, el histórico y las fotos.
+  const real = (id, url) => (modelos.get(norm(url)) || {})[String(id)] || String(id);
+
   const mapas = new Map();
   const paginaDe = (url, id) => {
     const u = norm(url);
@@ -194,7 +200,7 @@ function main() {
   // `seguidos`: por la clave propia (favKey) y por las claves de la página.
   const tieneBaja = (c, id, u) => {
     const cands = [c, ...(porPagina.get(norm(u)) || [])];
-    return cands.some((cc) => indice.has(cc + '|' + String(id)));
+    return cands.some((cc) => indice.has(cc + '|' + real(id, u)));
   };
 
   // La tabla por persona del Centro. Correos ENMASCARADOS: los enmascara la
@@ -237,19 +243,20 @@ function main() {
     const bajas = [];
     const sinCruce = [];
     for (const s of productos) {
-      const id = String(s.id);
+      const id = String(s.id);          // con el que lo guardó la persona: viaja tal cual
+      const rid = real(id, s.url);
       const candidatas = [s.categoria, ...(porPagina.get(norm(s.url)) || [])];
       let b = null;
-      for (const c of candidatas) { b = indice.get(c + '|' + id); if (b) break; }
+      for (const c of candidatas) { b = indice.get(c + '|' + rid); if (b) break; }
       if (!b) { sinCruce.push(s.categoria + '|' + id); continue; }
-      const serie = hist.series ? hist.series[b._cat + '|' + id] : null;
+      const serie = hist.series ? hist.series[b._cat + '|' + rid] : null;
       bajas.push({
         categoria: s.categoria, id,
         nombre: b.nombre || '', url: s.url || '',
         antes: b.antes, ahora: b.ahora, pct: b.pct,
         serie: serie ? expandir(serie, fechas) : [],
-        img: imagenDe(s.categoria, s.url, id),
-        pagina: paginaDe(s.url, id),
+        img: imagenDe(s.categoria, s.url, rid),
+        pagina: paginaDe(s.url, rid),
       });
     }
 

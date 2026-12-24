@@ -63,9 +63,17 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
   // Las páginas de familias (celulares) guardan variantes dentro del modelo; cada
   // variante es un producto con su propio id, precio y enlace.
   const planos = [];
+  /* Los avisos pedidos antes del 24-dic-2026 en esas páginas (y los de las guías) llevan el id del
+     MODELO, que no es ningún producto: aquí se dice cuál es su variante más barata, que es la que la
+     tarjeta enseñaba. Va aparte de `items` porque de ahí salen las páginas de precio. */
+  const modelos = {};
   for (const p of r.datos) {
     if (Array.isArray(p.variantes) && p.variantes.length) {
       for (const v of p.variantes) planos.push({ ...p, ...v, nombre: v.nombre || p.nombre });
+      const base = p.id ?? p.modeloBase;
+      const barata = p.variantes.filter((v) => v.id != null && v.linkML && typeof (v.precioML ?? v.precio) === 'number')
+        .sort((a, b) => (a.precioML ?? a.precio) - (b.precioML ?? b.precio))[0];
+      if (base != null && barata) modelos[String(base)] = String(barata.id);
     } else planos.push(p);
   }
   for (const p of planos) {
@@ -81,7 +89,7 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     };
   }
 
-  const salida = { cat: clave, titulo: cat.titulo || clave, url, hist: historico || null, items };
+  const salida = { cat: clave, titulo: cat.titulo || clave, url, hist: historico || null, ...(Object.keys(modelos).length ? { modelos } : {}), items };
   if (aplicar) {
     fs.mkdirSync(SALIDA, { recursive: true });
     fs.writeFileSync(path.join(SALIDA, favKey + '.json'), JSON.stringify(salida) + '\n');

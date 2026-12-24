@@ -122,9 +122,15 @@ main{flex:1}
       .then(function (d) { cats[favKey] = d || { items: {} }; return cats[favKey]; });
   }
 
+  /* Un aviso puede llevar el id del modelo (celulares): entonces vale su variante más barata. */
+  function deCat(c, id) {
+    var t = c.items || {};
+    return t[String(id)] || t[(c.modelos || {})[String(id)]] || {};
+  }
+
   function ficha(p, i) {
     var c = cats[p.categoria] || { items: {} };
-    var it = (c.items || {})[String(p.id)] || {};
+    var it = deCat(c, p.id);
     var nombre = it.n || p.nombre || (p.categoria + ' · ' + p.id);
     var hoy = typeof it.p === 'number' ? it.p : null;
     var alta = typeof p.precio === 'number' ? p.precio : null;
@@ -203,9 +209,9 @@ main{flex:1}
         if (!p) return;
         if (b.hasAttribute('data-h')) {
           var c = cats[p.categoria] || { items: {} };
-          var it = (c.items || {})[String(p.id)] || {};
+          var it = deCat(c, p.id);
           ga('historico_abrir', { page_section: p.categoria, origen: 'avisos' });
-          window.cmxHist.abrir(p.id, {
+          window.cmxHist.abrir((c.items || {})[p.id] ? p.id : (c.modelos || {})[p.id] || p.id, {
             nombre: it.n || p.nombre || '', img: it.i || '', precio: typeof it.p === 'number' ? it.p : null,
             section: p.categoria, origen: 'avisos', favKey: p.categoria, favId: String(p.id),
             link: it.l || '', nombreFull: it.n || p.nombre || '',
