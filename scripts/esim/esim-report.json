@@ -1,10 +1,10 @@
 {
- "generado": "2026-12-24T01:32:39.088Z",
+ "generado": "2026-12-24T01:35:40.735Z",
  "tiendas": {
   "simbye": {
    "tienda": "simbye",
    "archivo": "simbye (descargado de ESIM_SIMBYE_FEED_URL)",
-   "fechaArchivo": "2026-12-24T01:32:41.676Z",
+   "fechaArchivo": "2026-12-24T01:35:43.148Z",
    "columnas": 69,
    "leidas": 784,
    "validas": 784,
@@ -15,7 +15,7 @@
    "monedas": {
     "EUR": 784
    },
-   "fechaCatalogo": "2026-12-24T01:32:41.676Z",
+   "fechaCatalogo": "2026-12-24T01:35:43.148Z",
    "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
   },
   "wanderly": {
@@ -340,7 +340,7 @@
   "evasim": {
    "tienda": "evasim",
    "archivo": "evasim (descargado de ESIM_EVASIM_FEED_URL)",
-   "fechaArchivo": "2026-12-24T01:32:43.781Z",
+   "fechaArchivo": "2026-12-24T01:35:45.592Z",
    "columnas": 28,
    "leidas": 2804,
    "validas": 2532,
@@ -370,22 +370,30 @@
   "simlocal": {
    "tienda": "simlocal",
    "archivo": "simlocal (descargado de ESIM_SIMLOCAL_FEED_URL)",
-   "fechaArchivo": "2026-12-24T01:32:46.039Z",
-   "columnas": 31,
+   "fechaArchivo": "2026-12-24T01:35:47.758Z",
+   "columnas": 32,
    "leidas": 497,
-   "validas": 0,
-   "omitidas": {},
-   "errores": [
+   "validas": 488,
+   "omitidas": {
+    "sin_cobertura": {
+     "n": 9,
+     "motivo": "«Global» no es un país (paquete regional o código que el feed no trae en ISO): sin la lista de países no se puede publicar"
+    }
+   },
+   "errores": [],
+   "avisos": [
     {
-     "fila": 1,
-     "error": "faltan columnas: currency (vienen: data_feed_id, merchant_id, merchant_name, aw_product_id, aw_deep_link, aw_image_url, aw_thumb_url, category_id, category_name, brand_id, brand_name, merchant_product_id, merchant_category, mpn, product_name, description, merchant_deep_link, search_price, delivery_cost, in_stock, condition, custom_1, custom_2, custom_3, custom_4, custom_5, alternate_image, custom_6, custom_7, custom_8, product_GTIN)"
+     "fila": 118,
+     "id": "simlocal:44-FLX-1-019-100",
+     "aviso": "custom_6 vacío: los 5 GB se leyeron del nombre del producto"
     }
    ],
-   "avisos": [],
    "duplicados": [],
-   "monedas": {},
-   "fechaCatalogo": null,
-   "frenado": "solo 0 planes válidos contra 488 de la corrida anterior: no se escribe esta tienda (usa --forzar si es a propósito)"
+   "monedas": {
+    "USD": 488
+   },
+   "fechaCatalogo": "2026-12-24T01:35:47.758Z",
+   "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
   }
  },
  "pendientes": []
