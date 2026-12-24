@@ -280,6 +280,14 @@
       else { r.k = 'igual'; r.t = 'Precio normal'; r.s = 'Cerca de lo habitual'; }
       return r;
     }
+    function specsDe(p, vv) {
+      var specs = cfg.specs.map(function (s) {
+        // La calificación/opiniones se pinta arriba (social), así que no se repite como spec.
+        if (/calificaci|opinion|estrella|rese/i.test(s.label)) return '';
+        var val = s.get(p, vv); return val == null || val === '' ? '' : '<li>' + svg(IC[s.icon] || IC.tag, 15) + '<span><b>' + esc(s.label) + ':</b> ' + esc(val) + '</span></li>';
+      }).join('');
+      return specs;
+    }
     function chipsDe(p, vv) {
       var vopt = vmap ? vopts(p) : [];
       /* Cada opción con SU precio: el chip decía «256 GB» y «512 GB» sin decir qué costaba cada
@@ -304,16 +312,22 @@
       var ml = cfg.link(p, vv), ho = honorOf(p, vv), solo = !ml && ho;
       var name = esc(cfg.name(p)), r = solo ? null : veredicto(p, v, vv), pp = ppagBtn(p, vv), c = function (n) { return money(n).replace(' MXN', ''); };
       var res = (cfg.resumen ? cfg.resumen(p, vv) : []).filter(Boolean).map(esc).join(' · ');
+      /* Sin veredicto (menos de 7 días de precios, o se vende solo en HONOR) quedaba un hueco en su
+         lugar: ahí van las características, que sustituyen al renglón de resumen. */
+      var sp = r ? '' : specsDe(p, vv);
+      if (sp) res = '';
+      var junta = !r && !solo && (sp.match(/<li>/g) || []).length < 4;
       var hist = pp ? pp.replace('cl-ppag-b', 'cl-v-hist').replace(/>[\s\S]*<\/a>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</a>')
         : histBtn(p, vv).replace('cl-hist-b', 'cl-v-hist').replace(/>[\s\S]*<\/button>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</button>');
       return '<article class="cl-card cl-card--v' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
         + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
         + '<h3 class="cl-card-name">' + name + '</h3>'
-        + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(vmap && vv ? vv : p) + chipsDe(p, vv)
+        + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(vmap && vv ? vv : p) + chipsDe(p, vv) + (sp ? '<ul class="cl-specs cl-v-specs">' + sp + '</ul>' : '')
         + '<div class="cl-v-box"><p class="cl-v-precio">' + (solo ? c(ho.precio) + (ho.precioAntes > ho.precio ? ' <s>' + c(ho.precioAntes) + '</s>' : '') : typeof v === 'number' ? c(v) : 'Consulta el precio') + '</p>'
         + (r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>'
           + (r.pos == null ? '' : '<div class="cl-v-rango" role="img" aria-label="Entre un mínimo de ' + c(r.min) + ' y un máximo de ' + c(r.max) + ' desde el ' + dia(MIN30_DESDE) + '"><i class="is-' + r.k + '" style="left:' + r.pos + '%"></i></div>'
-          + '<p class="cl-v-ext" aria-hidden="true"><span>Mín. ' + c(r.min) + '</span><span>Máx. ' + c(r.max) + '</span></p>') : '')
+          + '<p class="cl-v-ext" aria-hidden="true"><span>Mín. ' + c(r.min) + '</span><span>Máx. ' + c(r.max) + '</span></p>')
+          : junta ? '<p class="cl-v-ver is-igual"><b>Historial en camino</b><span>Aún juntamos sus precios</span></p>' : '')
         + (ml ? '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span></a>' : '') + '</div>'
         + (ho ? '<a class="cl-btn-honor cl-v-honor" href="' + esc(ho.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (ho.precio || 0) + '"><b>' + (solo ? 'Ver en' : c(ho.precio) + ' en') + '</b>' + HONOR_IC + '</a>' : '')
         + amzTira(p, vv) + hist
@@ -324,11 +338,7 @@
     function card(p) {
       var on = st.picked.indexOf(String(p.id)) >= 0, fav = favs.has(String(p.id)), vv = V(p), d = vv !== undefined ? dropOf(p, vv) : getDrop(p), v = price(p, vv);
       if (cfg.tarjeta === 'veredicto' && (cfg.link(p, vv) || honorOf(p, vv))) return cardVeredicto(p, on, fav, vv, v);
-      var specs = cfg.specs.map(function (s) {
-        // La calificación/opiniones se pinta arriba (social), así que no se repite como spec.
-        if (/calificaci|opinion|estrella|rese/i.test(s.label)) return '';
-        var val = s.get(p, vv); return val == null || val === '' ? '' : '<li>' + svg(IC[s.icon] || IC.tag, 15) + '<span><b>' + esc(s.label) + ':</b> ' + esc(val) + '</span></li>';
-      }).join('');
+      var specs = specsDe(p, vv);
       if (!specs) specs = '<li class="is-none">Especificaciones no disponibles</li>';
       var name = esc(cfg.name(p));
       // Hooks opcionales (los usa hoy el ciclo nutrimental de suplementos). Aditivos: una página
