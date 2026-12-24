@@ -686,6 +686,10 @@ const salida = {
       // De la ultima corrida: cuantos productos seguidos bajaron y a cuantas personas se
       // escribio. `conBajada` por encima de `avisos` es lo normal: el tope de 48 h por
       // persona agrupa, y no se repite el aviso del mismo precio.
+      // Notificaciones al celular: `push` es lo que hay guardado (sin correo ni nombre) y
+      // `pushEnvio`, la última corrida. null = la función todavía no lo reporta.
+      push: r.push || null,
+      pushEnvio: e.push || null,
       seguidosRevisados: r.seguidos ?? null,
       conBajada: r.conBajada ?? null,
       personas: e.personas ?? 0,

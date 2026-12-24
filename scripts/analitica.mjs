@@ -114,7 +114,11 @@ const EV_ALTA_OK = ['alerta_confirmada'];
 /* banner de Compáralo eSIM en el inicio (22-dic-2026): cuánta gente llega a /esim/ por ahí.
    Evento clave con contador propio en el Centro; tampoco es un clic a tienda. */
 const EV_ESIM_BANNER = ['click_banner_eSIM_inicio'];
-const EV_CLAVE = [].concat(EV_ML, EV_AMZ, EV_LEAD, EV_ALTA, EV_ALTA_OK, EV_ESIM_BANNER,
+/* notificaciones al celular (24-dic-2026): `push_activado` sale solo si aceptaron el permiso
+   Y el aviso quedó guardado; `push_toque`, cuando llegan al sitio tocando una. */
+const EV_PUSH_OK = ['push_activado'];
+const EV_PUSH_TOQUE = ['push_toque'];
+const EV_CLAVE = [].concat(EV_ML, EV_AMZ, EV_LEAD, EV_ALTA, EV_ALTA_OK, EV_ESIM_BANNER, EV_PUSH_OK, EV_PUSH_TOQUE,
   ['click_ofertas_cta', 'filtro_bajada_precio', 'guide_open', 'compare_start',
    /* Compáralo eSIM (dic-2026): clic al proveedor de eSIM. NO se suma a «clics a tienda»
       (ML + Amazon) para no cambiar en silencio la definición de ese KPI; se reporta aparte. */
@@ -421,7 +425,7 @@ async function hechosGA4(tk, prop, hoy) {
       columnas: ['fecha', 'canal', 'fuente', 'entrada', 'ciudad', 'estado', 'evento', 'pagina', 'conteo', 'usuarios'],
       filas: filasEv
     },
-    eventosTienda: { ml: EV_ML, amazon: EV_AMZ, leads: EV_LEAD, altas: EV_ALTA, altasOk: EV_ALTA_OK, esimBanner: EV_ESIM_BANNER }
+    eventosTienda: { ml: EV_ML, amazon: EV_AMZ, leads: EV_LEAD, altas: EV_ALTA, altasOk: EV_ALTA_OK, esimBanner: EV_ESIM_BANNER, pushOk: EV_PUSH_OK, pushToque: EV_PUSH_TOQUE }
   };
 }
 
