@@ -564,6 +564,7 @@ button.kpi.an-k[aria-pressed="true"]{border-color:var(--ac);box-shadow:inset 0 0
                        el comando equivocado la mitad de las veces. Ahora copia el comando de lo
                        que estás viendo y lo dice en su propio texto: `pintarCmdBarra()`. -->
                   <button class="btn sm" id="pAmzBtn" type="button" title="Buscar y pegar el enlace de Amazon de varios productos seguidos">🔗 Enlazar Amazon</button>
+                  <button class="btn sm" id="pMlBtn" type="button" title="Copia las URLs /p/MLM de los que no tienen enlace, para generarlos en bloque en el panel de afiliados de Mercado Libre y pegar aquí el resultado">🔗 Enlazar ML</button>
                   <button class="btn sm copy" id="pCmd" type="button" data-copy="">Copiar comando</button>
                 </span>
               </div>
@@ -1360,6 +1361,84 @@ function amzGuardarTodo(){
   if(q) partes.push(q+' retirado'+(q===1?'':'s'));
   toast(partes.length?(partes.join(' y ')+' · bajan a «Editado aquí», aquí mismo')
        :(mal?'Ninguno se pudo leer: revisa los avisos':'No había nada que guardar'));
+}
+
+/* ───────── «Enlazar ML» para lo que YA está publicado (24-dic-2026, Alan) ─────────
+   El gemelo de «Copiar IDs para generar enlaces» de la bandeja, pero para los productos de la
+   BASE que se quedaron sin enlace: los «necesita un link nuevo», los «sin ninguna tienda»,
+   cualquiera cuyo `meli.la` se retiró. Hasta hoy la bandeja podía copiar sus treinta URLs
+   `/p/MLM…` de golpe, pegarlas en el generador de afiliados de Mercado Libre y repartir el
+   resultado, y aquí había que abrir ficha por ficha para copiar un ID a mano: el mismo trabajo
+   por el camino largo, y por eso no se hacía.
+   Lo que escribe: el enlace baja a la cola de «Editado aquí», que es de donde sale con «Copiar
+   para publicar» al workflow `aplicar-productos.yml` —el único camino—, y ése además levanta la
+   pausa automática vieja y devuelve la tarjeta al array de la página (rescatar son tres cosas,
+   no una). Aquí no se publica nada.
+   Candado de conteo, igual que en la bandeja: los renglones pegados tienen que ser EXACTAMENTE
+   los copiados o no se escribe ni uno; emparejar de memoria treinta enlaces corridos es justo
+   el error que deja un producto apuntando a otro. Y el enlace lo vuelve a verificar
+   `aplicar-productos.mjs` al aplicarlo. */
+var mlAfil=false, mlAfilLote=null, ML_AFIL_TOPE=30;
+/** Lo pendiente: sin enlace de ML en la base y sin uno ya capturado en la cola. */
+function mlAfilPendientes(){
+  return filtrados().filter(function(p){
+    if(p.linkML)return false;
+    var pend=ediDe(p)||{};
+    return !(Object.prototype.hasOwnProperty.call(pend,'linkML')&&pend.linkML);
+  });
+}
+function mlAfilBuscar(cat,id){
+  var r=null;
+  (D.productos||[]).forEach(function(p){ if(p.cat===cat&&String(p.id)===String(id))r=p });
+  return r;
+}
+function mlAfilPanel(){
+  var pend=mlAfilPendientes();
+  var conId=pend.filter(function(p){return p.mlId}), sinId=pend.length-conId.length;
+  var lote=conId.slice(0,ML_AFIL_TOPE);
+  mlAfilLote=lote.map(function(p){return {cat:p.cat,id:String(p.id),mlId:p.mlId,nombre:p.nombre}});
+  var urls=lote.map(function(p){return 'https://www.mercadolibre.com.mx/p/'+p.mlId}).join('\n');
+  var falta=conId.length-lote.length;
+  el('pDetail').innerHTML='<div class="hd"><h3>Enlazar afiliados de Mercado Libre</h3>'+
+      '<span class="note">'+lote.length+(falta?' de '+conId.length:'')+' sin enlace, con ID de catálogo</span></div>'+
+    '<div class="bd stack">'+
+    (lote.length?
+      '<div class="why"><b>Cómo funciona</b>Copia estas URLs <code>/p/MLM…</code>, pégalas de una en el generador de enlaces del panel de afiliados de Mercado Libre (acepta ~30) y pega aquí abajo <b>todo</b> lo que devuelva, en el mismo orden. Cada enlace baja a la cola de «Editado aquí»; cada «no cumple con los requisitos» no toca nada —ese producto no es apto hoy—.</div>'+
+      '<textarea id="mlafil_urls" rows="6" readonly spellcheck="false">'+esc(urls)+'</textarea>'+
+      '<div class="row"><button class="btn pri" id="mlafil_copy" type="button">Copiar las '+lote.length+' URLs</button>'+
+        (falta?'<span class="sm">Van de '+ML_AFIL_TOPE+' en '+ML_AFIL_TOPE+': al guardar éstas aparecen las siguientes '+falta+'.</span>':'')+'</div>'+
+      '<ul class="pre" style="margin:0;padding:10px 12px;max-height:190px;overflow:auto;white-space:normal;list-style:none">'+
+        lote.map(function(p,i){return '<li><b>'+(i+1)+'</b> · <code>'+esc(p.mlId)+'</code> · '+esc(p.nombre)+' <i style="color:var(--faint);font-style:normal">('+esc(p.catTitulo||p.cat)+')</i></li>'}).join('')+
+      '</ul>'+
+      '<textarea id="mlafil_txt" rows="8" spellcheck="false" placeholder="Pega aquí lo que devolvió el generador, un renglón por URL…"></textarea>'+
+      '<div class="row"><button class="btn pri" id="mlafil_ok" type="button">Guardar los enlaces en la cola</button>'+
+        '<button class="btn" id="mlafil_no" type="button">Cerrar</button></div>'
+      :'<div class="empty">Con estos filtros no queda ninguno sin enlace que tenga ID de catálogo. Filtra por «necesita un link nuevo» o por «sin ninguna tienda».</div>'+
+       '<div class="row"><button class="btn" id="mlafil_no" type="button">Cerrar</button></div>')+
+    (sinId?'<div class="why"><b>'+sinId+' sin ID de catálogo</b>No pueden ir al generador: sin <code>mlId</code> no hay ficha <code>/p/MLM…</code> que pegarle. Ésos se buscan a mano y se les pega el enlace en el Resumen de su ficha.</div>':'')+
+    '</div>';
+  verPanel('mlafil_urls');
+}
+/** Reparte lo que devolvió el generador y lo deja en la cola de «Editado aquí». */
+function mlAfilAplicar(){
+  var lote=mlAfilLote||[];
+  if(!lote.length){toast('No hay URLs copiadas');return}
+  var crudo=el('mlafil_txt').value.split(/[\r\n]+/).map(function(s){return s.trim()}).filter(function(s){return s});
+  if(crudo.length!==lote.length){
+    toast('Pegaste '+crudo.length+', esperaba '+lote.length+' · copia TODO lo que devolvió el generador y vuelve a intentar');
+    return;
+  }
+  var con=0, noApto=0, faltan=0;
+  lote.forEach(function(x,i){
+    var p=mlAfilBuscar(x.cat,x.id); if(!p){faltan++;return}
+    var url=(crudo[i].match(/https?:\/\/\S+/)||[])[0];
+    var esEnlace=url&&(/meli\.la\//i.test(url)||/\/social\//i.test(url));
+    if(esEnlace){ if(ediGuardarCampo(p,'linkML',url.replace(/[),.;]+$/,'')))con++; }
+    else noApto++;
+  });
+  pintarProductos();
+  mlAfilPanel();
+  toast(con+' enlace'+(con===1?'':'s')+' en la cola · '+noApto+' no aptos'+(faltan?' · '+faltan+' ya no están en la base':'')+(con?' · ahora «Copiar para publicar»':''));
 }
 
 /* ───────── Ciclo nutrimental de suplementos (14-dic-2026) ─────────
@@ -3389,7 +3468,7 @@ function pWebHTML(p){
   '<p class="sm" style="margin:0">Este corte es del '+fecha(D.generado)+'. La revisión de enlaces corre sola los domingos y la de catálogo a diario; para lanzarla ahora usa el botón <b>Revisar todos los enlaces</b> de arriba.</p>';
 }
 function detalle(p){
-  pSel=p;
+  pSel=p; mlAfil=false;   // elegir una ficha cierra el panel de enlazado en bloque
   var tabs=[['resumen','Resumen'],['especs','Características'],['web','En la web'],['editar','Editar']];
   var cuerpo=pTab==='especs'?pEspecsHTML(p):(pTab==='web'?pWebHTML(p):(pTab==='editar'?pEditarHTML(p):pResumenHTML(p)));
   el('pDetail').innerHTML='<div class="hd"><h3>'+esc(p.nombre)+'</h3>'+chipWeb(p)+(p.bajada?' <span class="chip ok">↓ bajada</span>':'')+(ediDe(p)?' <span class="chip warn">editado aquí · falta aplicarlo</span>':'')+'</div>'+
@@ -3398,6 +3477,12 @@ function detalle(p){
     '<div class="bd stack">'+cuerpo+'</div>';
 }
 el('pDetail').addEventListener('click',function(e){
+  if(mlAfil){
+    if(e.target.id==='mlafil_no'){ mlAfil=false; el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>'; return }
+    if(e.target.id==='mlafil_copy'){ copiar(el('mlafil_urls').value); return }
+    if(e.target.id==='mlafil_ok'){ mlAfilAplicar(); return }
+    return;
+  }
   // ── bandeja: pestañas y acciones de una ficha nueva ──
   if(bAfil){
     if(e.target.id==='afil_no'){ bAfil=false; el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>'; return }
@@ -3566,6 +3651,16 @@ el('pAmzBtn').addEventListener('click',function(){
   amzPanel=!amzPanel; pSel=null; amzBorr={}; amzQuita={}; amzModo='sin';
   if(amzPanel&&modoBandeja())el('pest').value='';   // la bandeja es otra lista: no se mezclan
   pintarProductos();
+});
+/* «Enlazar ML» vive en el panel de la derecha y no en la tabla: la lista de los que no tienen
+   enlace es la que ya estás viendo con tu filtro, y el panel solo le pone al lado las URLs y el
+   hueco donde pegar lo que devuelva el generador. */
+el('pMlBtn').addEventListener('click',function(){
+  if(modoBandeja()){ toast('En la bandeja esto es «Copiar IDs para generar enlaces»'); return }
+  mlAfil=!mlAfil; pSel=null; BSEL=null;
+  if(!mlAfil){ el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>'; return }
+  if(amzPanel){ amzPanel=false; pintarProductos(); }
+  mlAfilPanel();
 });
 /* Los contadores son también el filtro: un clic deja solo ese grupo y otro clic lo quita.
    UN solo listener para esto: habia dos sobre #pcount y el segundo volvia a poner el valor que
