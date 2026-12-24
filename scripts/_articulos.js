@@ -28,6 +28,8 @@ const ARTICULO = {
   // comparando contra 'las'; con 'la' escribiría «un prenda para perro».
   mascotas_perros_juguetes: 'los', mascotas_perros_ropa: 'las',
   pokemon_tarjetas: 'los',
+  pokemon_peluches: 'los',
+  pokemon_tazos: 'los',
 };
 
 /**

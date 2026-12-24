@@ -1872,6 +1872,68 @@ export const CATEGORIAS = {
       firma: ['marca', 'idioma', 'formato', 'coleccion'],
     },
   },
+  pokemon_peluches: {
+    titulo: 'Peluches Pokémon', file: 'pokemon/peluches/index.html', varName: 'productos',
+    /* Alta manual (24-dic-2026): catálogos de ML pasados por Alan, con enlace de afiliado.
+
+       EL PERSONAJE SE CAPTURA A MANO AL DAR DE ALTA y no sale del atributo `CHARACTER`: en una
+       ficha de Eevee de Pokémon Center Japón, ML dice `CHARACTER=Umbreon` (y en otra, `COLOR=Eevee`).
+       Por eso `personaje` no está en el `mapa`: volcarlo mandaría un Eevee al filtro de Umbreon.
+       `HEIGHT` sí se lee —es una medida— y es lo que decide el tamaño. `STUFFED_TOY_SIZE` no:
+       dice «Pequeño» en 15 cm y «Mediano» en 18 y en 25, y en un caso trae «68 cm» como talla. */
+    descubrir: {
+      terminos: [
+        'peluche pokemon', 'peluches pokemon', 'peluche pikachu', 'peluche charizard',
+        'peluche eevee', 'peluche snorlax', 'peluche gengar', 'pokemon center peluche',
+        'jazwares pokemon peluche', 'pokemon plush', 'peluche pokemon grande',
+      ],
+      categoriasML: [],
+      dominios: ['MLM-STUFFED_TOYS'],
+      // Deja fuera los peluches de otras marcas y los kits genéricos «Pikachu y amigos».
+      clase: { atributos: ['BRAND', 'LICENSE'], rx: /pok[eé]mon/i },
+      mapa: {
+        BRAND: 'marca',
+        HEIGHT: 'altura',
+        IS_HYPOALLERGENIC_MATERIAL: 'hipoalergenico',
+        MATERIALS: 'material',
+      },
+      tipos: { altura: 'cm' },
+      valores: {
+        hipoalergenico: { si: 'Sí', no: 'No' },
+        material: { felpa: 'Felpa', poliester: 'Poliéster', algodon: 'Algodón', terciopelo: 'Terciopelo' },
+      },
+      rangos: { altura: [3, 200] },
+      obligatorias: ['marca'],
+      recomendadas: ['personaje', 'altura', 'hipoalergenico', 'material'],
+      firma: ['marca', 'personaje', 'altura'],
+    },
+  },
+  pokemon_tazos: {
+    titulo: 'Tazos Pokémon', file: 'pokemon/tazos/index.html', varName: 'productos',
+    /* Alta manual (24-dic-2026). Los tazos viejitos viven en el dominio `MLM-POGS` (las búsquedas
+       por texto casi no los traen: 3 de 20 variantes) y uno en `MLM-STICKER_ALBUMS`, donde ML
+       archivó un set de 1.ª generación. `BRAND` no se mapea: dice «Inside Store Chile» o «C&A»,
+       que es quien lo vende, no una marca de tazo. */
+    descubrir: {
+      terminos: [
+        'tazos pokemon', 'tazos pokemon 1ra generacion', 'tazos pokemon coleccion completa',
+        'tazos pokemon 3d', 'pogs pokemon', 'tazos pokemon sabritas', 'tazos pokemon vintage',
+      ],
+      categoriasML: [],
+      dominios: ['MLM-POGS', 'MLM-STICKER_ALBUMS'],
+      clase: { atributos: ['POG_THEME', 'NAME', 'BRAND'], rx: /pok[eé]mon/i },
+      mapa: {
+        POGS_NUMBER: 'piezas',
+        IS_3D: 'estilo',
+      },
+      tipos: { piezas: 'numero' },
+      valores: { estilo: { si: '3D' } },
+      rangos: { piezas: [10, 2000] },
+      obligatorias: [],
+      recomendadas: ['piezas', 'estilo', 'coleccion'],
+      firma: ['coleccion', 'piezas', 'estilo'],
+    },
+  },
   hogar_salas: {
     titulo: 'Salas y sofás', file: 'hogar/salas/index.html', varName: 'productos',
     descuentos: 'hogar/salas/descuentos.json',

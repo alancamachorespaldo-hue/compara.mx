@@ -50,6 +50,8 @@ const ICONOS = {
   mascotas_perros_croquetas: '🐶', mascotas_perros_suplementos: '🦴', mascotas_perros_transportadoras: '🧳',
   mascotas_perros_juguetes: '🧸', mascotas_perros_ropa: '🧥',
   pokemon_tarjetas: '🃏',
+  pokemon_peluches: '🧸',
+  pokemon_tazos: '🪙',
   hogar_salas: '🛋️',
   celulares_android: '🤖', celulares_iphone: '🍎',
 };
