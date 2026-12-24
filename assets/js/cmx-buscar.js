@@ -56,6 +56,9 @@
     var precio = (ficha && typeof ficha.p === 'number') ? ficha.p : p.precio;
     var img = ficha && ficha.i ? ficha.i : '';
     var link = ficha && ficha.l ? ficha.l : '';
+    var honor = !link && ficha && ficha.h ? ficha.h : '';   // solo lo vende HONOR
+    var datos = '" target="_blank" rel="sponsored nofollow noopener" data-n="' + nom + '" data-v="' + (precio != null ? precio : '') + '"';
+    var hIc = '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">';
     var verFicha = cat.u + (cat.l ? '#prod=' + encodeURIComponent(p.id) : '');
     return '<article class="cl-card bu-card">'
       + (img
@@ -63,11 +66,12 @@
         : '<div class="cl-card-img bu-noimg" aria-hidden="true">' + cat.ic + '</div>')
       + '<h3 class="cl-card-name">' + nom + '</h3>'
       + '<p class="bu-cat">' + esc(cat.t) + (p.marca ? ' · ' + esc(p.marca) : '') + '</p>'
-      + '<div class="cl-price">'
-      + '<div class="cl-price-store"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span>Mercado<br>Libre</span></div>'
+      + '<div class="cl-price' + (honor ? ' cl-price--honor' : '') + '">'
+      + '<div class="cl-price-store">' + (honor ? hIc : '<img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span>Mercado<br>Libre</span>') + '</div>'
       + '<div class="cl-price-row"><strong>' + (precio != null ? esc(money(precio)) + ' MXN' : 'Consulta el precio') + '</strong></div>'
       + (link
         ? '<a class="cl-btn-ml" href="' + esc(link) + '" target="_blank" rel="sponsored nofollow noopener" data-ml="1" data-n="' + nom + '" data-v="' + (precio != null ? precio : '') + '"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver en Mercado Libre</span><span class="sm">Ver en ML</span> <span aria-hidden="true">&#8599;</span></a>'
+        : honor ? '<a class="cl-btn-honor" href="' + esc(honor) + datos + ' data-honor="1"><span>Ver en</span> ' + hIc + ' <span aria-hidden="true">&#8599;</span></a>'
         : '')
       + '</div>'
       + '<a class="bu-ficha" href="' + esc(verFicha) + '" data-ficha="' + esc(cat.k) + '">Ver la ficha y su histórico &rsaquo;</a>'
@@ -104,7 +108,7 @@
     resumen.innerHTML = '<h1 class="bu-h1">' + esc(q) + '</h1>'
       + '<p class="bu-lead"><b>' + res.total + '</b> ' + (res.total === 1 ? 'producto' : 'productos')
       + ' en ' + nCats + (nCats === 1 ? ' categoría' : ' categorías')
-      + ', con el precio de Mercado Libre que verificamos a diario.</p>';
+      + ', con su precio y el enlace a la tienda.</p>';
 
     indice.innerHTML = res.cats.map(function (f) {
       return '<a class="bu-chip" href="#bu-' + esc(f.cat.k) + '">' + f.cat.ic + ' ' + esc(f.cat.t)
@@ -323,6 +327,8 @@
     window.addEventListener('popstate', function () { buscar(consulta()); });
     // Los clics a tienda se miden igual que en los listados.
     document.addEventListener('click', function (e) {
+      var hb = e.target.closest ? e.target.closest('[data-honor]') : null;
+      if (hb) ga('affiliate_click_honor', { page_section: 'buscar', product_name: hb.getAttribute('data-n') || '', price: Number(hb.getAttribute('data-v')) || undefined, platform: 'honor' });
       var a = e.target.closest ? e.target.closest('[data-ml]') : null;
       if (a) ga('affiliate_click_ml', { page_section: 'buscar', product_name: a.getAttribute('data-n') || '', price: Number(a.getAttribute('data-v')) || undefined, platform: 'mercadolibre' });
       var f = e.target.closest ? e.target.closest('[data-ficha]') : null;

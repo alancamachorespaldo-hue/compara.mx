@@ -30,6 +30,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { CATEGORIAS } from './categorias.js';
 import { leerArray } from './_html-precios.js';
+import { pausasDe, trasPausa, precioVisible, ofertaHonor } from './_pausas-pagina.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..');
@@ -76,9 +77,13 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
       if (base != null && barata) modelos[String(base)] = String(barata.id);
     } else planos.push(p);
   }
-  for (const p of planos) {
-    if (p.id == null) continue;
-    const precio = typeof p.precioML === 'number' ? p.precioML : (typeof p.precio === 'number' ? p.precio : null);
+  const pausas = pausasDe(html, file);
+  for (const crudo of planos) {
+    if (crudo.id == null) continue;
+    // Lo oculto se queda como estaba: aquí sirve a quien ya pidió aviso de ese producto.
+    const p = trasPausa(crudo, pausas[crudo.id]) || crudo;
+    const honor = !p.linkML && ofertaHonor(p);
+    const precio = precioVisible(p);
     // Sin enlace no hay nada que ofrecer: el producto está oculto de su propia página.
     if (!p.linkML && precio == null) continue;
     items[String(p.id)] = {
@@ -86,6 +91,8 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
       i: String(p.img || p.imagen || ''),
       p: precio,
       l: String(p.linkML || ''),
+      // Solo lo vende HONOR: su enlace va aparte, porque `l` es siempre el de Mercado Libre.
+      ...(honor ? { h: honor.link } : {}),
     };
   }
 
