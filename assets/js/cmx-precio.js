@@ -51,12 +51,14 @@
     try { ya = !!(window.cmxAlertas.yaPedido && window.cmxAlertas.yaPedido(CAT, ID)); } catch (e) {}
 
     function pintaYaPedido() {
+      var cel = window.cmxAlertas.porPush && window.cmxAlertas.porPush(CAT, ID);
       hueco.innerHTML = '<div class="pp-al-ok"><b>✓ Ya te avisamos de este producto</b>'
-        + '<p>Te escribimos en cuanto baje de precio. Si no te llegan nuestros correos, '
-        + 'revisa la carpeta de spam y márcalos como «no es spam».</p>'
+        + (cel ? '<p>Te llega una notificación a este dispositivo cuando baje de precio.</p>'
+          : '<p>Te escribimos en cuanto baje de precio. Si no te llegan nuestros correos, '
+        + 'revisa la carpeta de spam y márcalos como «no es spam».</p>')
         + '<button type="button" class="pp-al-quitar">Dejar de seguirlo</button></div>';
       hueco.querySelector('.pp-al-quitar').addEventListener('click', function () {
-        window.cmxAlertas.olvida(CAT, ID);
+        window.cmxAlertas.olvida({ categoria: CAT, id: ID }, 'usuario');
         ga('avisame_quitar', { page_section: 'pagina_producto', product_name: datos().nombre });
         pintaForm();
       });

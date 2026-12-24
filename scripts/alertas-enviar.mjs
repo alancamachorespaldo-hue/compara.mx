@@ -166,6 +166,26 @@ function main() {
     return '';
   };
 
+  // La página de historial de cada producto, para la notificación. Sale del mismo
+  // mapa id → slug con el que el listado pinta su enlace, y solo vale si existe.
+  const mapas = new Map();
+  const paginaDe = (url, id) => {
+    const u = norm(url);
+    const existe = (x) => (existsSync(p(...x.split('/').filter(Boolean), 'index.html')) ? x : '');
+    if (u.startsWith('/precios/')) return existe(u);
+    if (!mapas.has(u)) {
+      let m = null;
+      try {
+        const html = readFileSync(p(...u.split('/').filter(Boolean), 'index.html'), 'utf8');
+        const x = /id="cl-ppag" data-sec="([^"]+)">([^<]*)</.exec(html);
+        if (x) m = { sec: x[1], slugs: JSON.parse(x[2]) };
+      } catch { /* sin mapa: la notificación abre el listado */ }
+      mapas.set(u, m);
+    }
+    const m = mapas.get(u);
+    return m && m.slugs[id] ? existe(`/precios/${m.sec}/${m.slugs[id]}/`) : '';
+  };
+
   // ¿Alguno de los productos que sigue esta persona bajó hoy? Mismo cruce que
   // `seguidos`: por la clave propia (favKey) y por las claves de la página.
   const tieneBaja = (c, id, u) => {
@@ -225,6 +245,7 @@ function main() {
         antes: b.antes, ahora: b.ahora, pct: b.pct,
         serie: serie ? expandir(serie, fechas) : [],
         img: imagenDe(s.categoria, s.url, id),
+        pagina: paginaDe(s.url, id),
       });
     }
 

@@ -130,6 +130,8 @@
     }).catch(function () { return { ok: false, error: 'push' }; }).then(function (r) {
       ga('push_activar', { origen: origen, resultado: r && r.ok ? 'ok' : (r && r.error) || 'servidor', page_section: productos[0].categoria });
       if (!r || !r.ok) return r;
+      // Evento propio para lo que SÍ quedó: permiso aceptado y aviso guardado en la base.
+      ga('push_activado', { product_name: productos[0].nombre || '', item_id: productos[0].id, value: productos.length, origen: origen, page_section: productos[0].categoria });
       var m = mem(); m.push = m.push || {};
       productos.forEach(function (p) { m.push[p.categoria + ':' + p.id] = 1; });
       guardaMem(m);
@@ -421,5 +423,12 @@
   window.addEventListener('cmx:saved-body', function (e) { pintaEnPanel(e.detail && e.detail.body); });
   window.addEventListener('cmx:hist-open', function (e) { pintaEnHistorico(e.detail); });
 
-  window.cmxAlertas = { api: api, alta: alta, pedir: pedir, olvida: olvida, aviso: aviso, formulario: formulario, guardados: guardados, yaPedido: yaPedido, correoGuardado: correoGuardado, correoOk: correoOk, errorDe: errorDe };
+  /* Quien llega tocando la notificación. Una vez por pestaña: recargar no es otro toque. */
+  if (/[?&]utm_source=notificacion(&|$)/.test(location.search)) {
+    var tq = 'cmx-push-toque:' + location.pathname, h1 = document.querySelector('.pp-hd h1'), yaT = false;
+    try { yaT = !!sessionStorage.getItem(tq); sessionStorage.setItem(tq, '1'); } catch (e) {}
+    if (!yaT) ga('push_toque', { product_name: h1 ? h1.textContent.trim() : '', page_section: h1 ? 'pagina_producto' : 'listado' });
+  }
+
+  window.cmxAlertas = { api: api, porPush: function (cat, id) { var m = mem(); return !!(m.push && m.push[cat + ':' + id]); }, alta: alta, pedir: pedir, olvida: olvida, aviso: aviso, formulario: formulario, guardados: guardados, yaPedido: yaPedido, correoGuardado: correoGuardado, correoOk: correoOk, errorDe: errorDe };
 })();

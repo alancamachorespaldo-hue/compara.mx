@@ -280,6 +280,7 @@ type Baja = {
   antes: number; ahora: number; pct: number;
   serie?: { f: string; p: number }[];
   img?: string;
+  pagina?: string;   // su historial de precios (/precios/…/), si tiene
 };
 
 /**
@@ -470,7 +471,8 @@ async function pushQuitar(endpoint: string | null, producto: Record<string, unkn
 function mensajePush(lista: Baja[]) {
   const p = (n: number) => '$' + Math.round(n).toLocaleString('es-MX');
   const b = lista[0];
-  const url = conUtm(b.url, b.id).replace('utm_source=correo&utm_medium=alerta', 'utm_source=notificacion&utm_medium=push');
+  // Al historial del producto: ahí se ve si el precio es bueno. Sin él, al listado con esa ficha.
+  const url = (b.pagina ? conUtm(b.pagina) : conUtm(b.url, b.id)).replace('utm_source=correo&utm_medium=alerta', 'utm_source=notificacion&utm_medium=push');
   return lista.length === 1
     ? { titulo: 'Bajó a ' + p(b.ahora), texto: b.nombre + ' (antes ' + p(b.antes) + ')', url, tag: 'bajada' }
     : { titulo: lista.length + ' productos que sigues bajaron', texto: lista.slice(0, 3).map((x) => x.nombre.slice(0, 40) + ': ' + p(x.ahora)).join(' · '), url, tag: 'bajada' };
@@ -697,7 +699,7 @@ async function resumen() {
     for (const x of xs || []) o[String(x[k] ?? '?')] = (o[String(x[k] ?? '?')] || 0) + 1;
     return o;
   };
-  const disp = await sinTumbar(() => db('push_dispositivos?select=id')) as unknown[] | null;
+  const disp = await sinTumbar(() => db('push_dispositivos?select=envios')) as { envios: number }[] | null;
   const dispProd = await sinTumbar(() => db('push_productos?select=id')) as unknown[] | null;
   const porCat = cuenta((prod || []).filter((p) => p.estado === 'activo'), 'categoria');
   return {
@@ -705,7 +707,10 @@ async function resumen() {
     suscriptores: cuenta(sus, 'estado'),
     productos: cuenta(prod, 'estado'),
     porCategoria: porCat,
-    push: disp && dispProd ? { dispositivos: disp.length, productos: dispProd.length } : null,
+    push: disp && dispProd ? {
+      dispositivos: disp.length, productos: dispProd.length,
+      avisos: disp.reduce((n, d) => n + Number(d.envios || 0), 0),
+    } : null,
     envios: {
       total: (env || []).length,
       conError: (env || []).filter((e) => e.error).length,

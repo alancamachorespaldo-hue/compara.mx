@@ -1619,6 +1619,12 @@ librerías), `supabase/alertas-push.sql` (3 tablas), `/sw.js`, `/manifest.webman
   correo y los tres pasos para agregarla.
 - Mismas reglas que el correo: ni el mismo precio dos veces, uno cada 48 h agrupado, y el enlace va
   a comparalo.mx con `#ver=<id>`, nunca al de afiliado. Si las tablas nuevas fallan, el correo sigue.
+- **La notificación abre el historial del producto** (`/precios/<sec>/<slug>/`), que `alertas-enviar.mjs`
+  resuelve con el mapa `cl-ppag` del listado y manda como `pagina`; sin historial, el listado con `#ver=`.
+  Si bajaron varios, abre el que más bajó.
+- **Medición:** `push_activar` es cada intento (con `resultado`); `push_activado`, solo permiso aceptado Y
+  aviso guardado; `push_toque`, quien llega tocando una. En el Centro son `pushOk` y `pushToque`, y la vista
+  Avisos enseña los celulares activos y los envíos, que salen de la base y no de GA4.
 - **El botón se enciende cuando el aviso quedó pedido, no al tocarlo** (listados, guías y ofertas).
   Antes, quien salía con la ventana abierta se quedaba con un «Te avisamos» que era mentira.
 
