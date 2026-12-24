@@ -73,6 +73,8 @@ const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..');
 const HIST = path.join(RAIZ, 'assets', 'data', 'historico');
 
+/** `--categoria=a,b`: solo esas páginas (las claves de categorias.js). */
+const SOLO = (process.argv.find((a) => a.startsWith('--categoria=')) || '').slice(12).split(',').filter(Boolean);
 const soloMirar = process.argv.includes('--check') || process.argv.includes('--dry-run');
 
 /* ── la ventana comparable ─────────────────────────────────────────────────
@@ -177,6 +179,7 @@ const saltadas = [];
 const porEscribir = [];
 
 for (const [clave, cat] of Object.entries(CATEGORIAS)) {
+  if (SOLO.length && !SOLO.includes(clave)) continue;
   const file = cat.file;
   if (!file || !fs.existsSync(path.join(RAIZ, file))) { saltadas.push(`${clave} (sin página)`); continue; }
   const abs = path.join(RAIZ, file);
@@ -200,16 +203,24 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
   const r = leerArray(abs, cat.varName || 'productos');
   if (!r || !r.ok) { saltadas.push(`${clave} (${(r && r.motivo) || 'sin array'})`); continue; }
 
-  // El array ya viene depurado por sync-pausas.js, así que lo que está aquí es
-  // lo que el visitante ve. Un producto sin precio no entra: no hay nada que
-  // comparar contra su mínimo.
+  // Lo pausado SIGUE en el array: lo quita el navegador al leer el bloque `pausas`.
+  // Aquí hay que quitarlo a mano o la tabla anuncia productos que ya no se venden
+  // (24-dic-2026: 25 filas en 13 páginas, entre ellas un iPhone 16 Pro a $10,000).
+  // Un producto sin precio tampoco entra: no hay nada que comparar.
+  let pausas = {};
+  try { pausas = JSON.parse((/id="pausas">([\s\S]*?)<\/script>/.exec(html) || [])[1] || '{}'); }
+  catch { saltadas.push(`${clave} (bloque de pausas ilegible)`); continue; }
+  const pausado = (p) => !!(pausas[p.id] && pausas[p.id].ml);
   const blob = {};
   const filas = [];
   /* En las páginas de familias lo que tiene precio e historial es cada variante. Solo entran las que
      usan la tarjeta de veredicto: las demás se quedan como estaban. */
   const lista = r.datos.flatMap((p) => (!Array.isArray(p.variantes) ? [p]
     : !conVeredicto ? []
-      : p.variantes.filter((v) => v.linkML).map((v) => ({ ...v, nombre: p.nombre + (v.storage >= 16 ? ' ' + (v.storage >= 1000 ? Math.round(v.storage / 1024) + ' TB' : v.storage + ' GB') : '') }))));
+      : p.variantes.filter((v) => v.linkML).map((v) => {
+        const g = v.storage ?? v.almacenamientoGB; // Android y iPhone lo llaman distinto
+        return { ...v, nombre: p.nombre + (g >= 16 ? ' ' + (g >= 1000 ? Math.round(g / 1024) + ' TB' : g + ' GB') : '') };
+      })));
   for (const p of lista) {
     // El precio de HOY sale del array de la página: es el que ve el visitante.
     const hoy = p.precio ?? p.precioML ?? null;
@@ -222,12 +233,13 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     // El máximo y lo habitual solo viajan en las páginas con la tarjeta de veredicto
     // (`tarjeta: 'veredicto'` en su CmxList.init); en las demás el bloque no cambia.
     if (vale) blob[p.id] = conVeredicto ? [m.min, m.fecha, m.n, m.max, m.habitual] : [m.min, m.fecha, m.n];
-    if (typeof hoy === 'number' && hoy > 0) {
+    if (typeof hoy === 'number' && hoy > 0 && !pausado(p)) {
       filas.push({
         nombre: p.nombre || p.name || p.modelo || String(p.id),
         hoy,
-        min: vale ? m.min : null,
-        minFecha: vale ? m.fecha : '',
+        // El precio de hoy puede ser más bajo que todo lo registrado: entonces el mínimo es hoy.
+        min: vale ? Math.min(m.min, hoy) : null,
+        minFecha: !vale ? '' : hoy < m.min ? HASTA_V : m.fecha,
         link: p.linkML || '',
       });
     }

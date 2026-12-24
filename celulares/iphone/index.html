@@ -85,6 +85,7 @@
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
 <link rel="stylesheet" href="/assets/css/cmx-list.css">
 <link rel="stylesheet" href="/assets/css/cmx-hub.css">
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body class="list-page" data-category="celulares_iphone">
 
@@ -124,7 +125,7 @@
 <div class="cmx-bc"><ol aria-label="Ruta de navegación"><li><a href="/">Inicio</a></li><li><a href="/celulares/">Celulares</a></li><li aria-current="page">iPhone</li></ol></div>
 <!-- cmx-bc:end -->
 
-<main class="cl">
+<main class="cl cl--v">
 <section class="cl-hero" aria-labelledby="cl-h1">
   <div class="cl-hero-in">
     <div class="cl-hero-tx">
@@ -163,7 +164,7 @@
     <div class="cl-chips" id="cl-chips" aria-live="polite"></div>
     <label class="cl-sort">Ordenar<span class="cl-sr"> resultados</span>:
         <select id="cl-sort">
-          <option value="default">Recomendados</option>
+          <option value="default">Buen precio primero</option>
           <option value="precio-asc">Precio más bajo</option>
           <option value="precio-desc">Precio más alto</option>
         </select>
@@ -185,6 +186,7 @@
     <!-- cmx-verif:start (lo escribe scripts/sync-verificado.mjs; no editar a mano) -->
     <p class="cmx-verif">Precios de Mercado Libre verificados el <time datetime="2026-12-24">24 de diciembre de 2026</time></p>
     <!-- cmx-verif:end -->
+    <p class="cl-v-nota">«Buen precio»: al menos 3 % menos de lo habitual. Mensualidades, envío y devolución se confirman en la tienda.</p>
     <div class="cl-grid" id="cl-grid" data-ga-section="comparison"></div>
     <div class="cl-empty" id="cl-empty" hidden></div>
     <div class="cl-more" id="cl-more" hidden><button type="button" id="cl-more-btn">Mostrar más</button></div>
@@ -192,6 +194,28 @@
 
 <div class="cl-below">
   <div class="cl-below-main">
+    <!-- tabla30:start -->
+    <section class="cl-t30" aria-labelledby="cl-t30-h">
+      <h2 id="cl-t30-h">Precios de hoy y mínimo desde el 25 de noviembre</h2>
+      <p class="cl-t30-sub">Los 10 iPhone más baratos que seguimos, con lo que cuestan hoy y lo más barato que los hemos visto desde el 25 de noviembre. Registro propio de comparalo.mx: 27 días medidos con la misma regla, hasta el 24 de diciembre. Los días sin registro no se rellenan.</p>
+      <table>
+        <caption>Precios en Mercado Libre, en pesos mexicanos. Actualizado el 24 de diciembre.</caption>
+        <thead><tr><th scope="col">Producto</th><th scope="col">Precio de hoy</th><th scope="col">Mínimo del periodo</th></tr></thead>
+        <tbody>
+        <tr><th scope="row"><a href="https://meli.la/2usLB7N" target="_blank" rel="sponsored nofollow noopener">iPhone 15 128 GB</a></th><td>$15,389</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
+        <tr><th scope="row"><a href="https://meli.la/1THU9GK" target="_blank" rel="sponsored nofollow noopener">iPhone 16 128 GB</a></th><td>$17,272</td><td><b>$15,195</b> <span class="cl-t30-d">el 26 de noviembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/2oX2CcE" target="_blank" rel="sponsored nofollow noopener">iPhone Air 256 GB</a></th><td>$19,699</td><td><b>$19,699</b> <span class="cl-t30-d">el 24 de diciembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/1boaVdH" target="_blank" rel="sponsored nofollow noopener">iPhone 17 256 GB</a></th><td>$19,999</td><td><b>$18,483</b> <span class="cl-t30-d">el 26 de noviembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/26EWnjJ" target="_blank" rel="sponsored nofollow noopener">iPhone 16 256 GB</a></th><td>$19,999</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
+        <tr><th scope="row"><a href="https://meli.la/2wAcuNj" target="_blank" rel="sponsored nofollow noopener">iPhone 16 Pro 512 GB</a></th><td>$22,070</td><td><b>$21,993</b> <span class="cl-t30-d">el 29 de noviembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/22b9B5f" target="_blank" rel="sponsored nofollow noopener">iPhone 15 Pro Max 256 GB</a></th><td>$22,299</td><td><b>$20,331</b> <span class="cl-t30-d">el 23 de diciembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/1FbYLmf" target="_blank" rel="sponsored nofollow noopener">iPhone 16 Pro Max 256 GB</a></th><td>$24,699</td><td><b>$22,099</b> <span class="cl-t30-d">el 11 de diciembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/2zqDZQt" target="_blank" rel="sponsored nofollow noopener">iPhone 17 Pro 256 GB</a></th><td>$28,499</td><td><b>$25,649</b> <span class="cl-t30-d">el 10 de diciembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/1TLmVyc" target="_blank" rel="sponsored nofollow noopener">iPhone 18 Pro 256 GB</a></th><td>$28,999</td><td><b>$28,499</b> <span class="cl-t30-d">el 14 de diciembre</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <!-- tabla30:end -->
     <!-- cmx-resp:start (lo escribe scripts/sync-respuestas.mjs; no editar a mano) -->
     <section class="cmx-histxt cmx-resp" aria-labelledby="cmx-resp-h">
       <h2 id="cmx-resp-h">¿Cuánto cuesta un iPhone en México?</h2>
@@ -332,6 +356,7 @@
 <script src="/assets/js/cmx-historico.js"></script>
 <script src="/assets/js/cmx-list.js"></script>
 <script type="application/json" id="pausas">{"apple-iphone-17e-512gb-esim-ml-1":{"ml":1,"amz":1},"apple-iphone-17-512gb":{"ml":1,"amz":1},"apple-iphone-air-512gb":{"ml":1,"amz":1},"apple-iphone-air-1tb-2":{"ml":1,"amz":1},"apple-iphone-17-pro-512gb-esim":{"ml":1,"amz":1},"apple-iphone-17-pro-max-1tb-2":{"ml":1,"amz":1},"apple-iphone-18-pro-512gb":{"ml":1,"amz":1},"apple-iphone-18-pro-max-512gb-2":{"ml":1,"amz":1},"apple-iphone-16e-128gb":{"ml":1,"amz":1},"apple-iphone-16e-256gb":{"ml":1,"amz":1},"apple-iphone-16e-512gb-2":{"ml":1,"amz":1},"apple-iphone-16-plus-128gb-6":{"ml":1,"amz":1},"apple-iphone-16-plus-256gb-ml-3":{"ml":1,"amz":1},"apple-iphone-16-plus-512gb-2":{"ml":1,"amz":1},"apple-iphone-16-pro-128gb-2":{"ml":1,"amz":1},"apple-iphone-16-pro-256gb":{"ml":1,"amz":1},"apple-iphone-16-pro-max-512gb-2":{"ml":1,"amz":1},"apple-iphone-15-512gb":{"ml":1,"amz":1},"apple-iphone-15-pro-128gb":{"ml":1,"amz":1},"apple-iphone-15-pro-256gb":{"ml":1,"amz":1},"apple-iphone-15-pro-512gb-2":{"ml":1,"amz":1},"apple-iphone-15-pro-max-512gb":{"ml":1,"amz":1}}</script>
+<script type="application/json" id="cl-min30" data-dias="27" data-desde="2026-11-25">{"apple-iphone-17e-512gb-esim-ml-1":[17999,"2026-12-04",27,23999,17999],"apple-iphone-17-256gb-esim-ml-2":[18483,"2026-11-26",27,22304,19499],"apple-iphone-17-512gb":[23999,"2026-12-04",27,26999,23999],"apple-iphone-air-256gb-esim-ml-1":[24399,"2026-12-04",25,25999,24399],"apple-iphone-air-512gb":[23400,"2026-11-27",25,23400,23400],"apple-iphone-air-1tb-2":[23099,"2026-11-27",25,23699,23699],"apple-iphone-17-pro-256gb-esim":[25649,"2026-12-10",27,28499,28499],"apple-iphone-17-pro-512gb-esim":[30149,"2026-12-12",27,33499,33499],"apple-iphone-17-pro-max-256gb-esim-ml-2":[27799,"2026-11-25",27,32199,28499],"apple-iphone-17-pro-max-512gb-esim-ml-2":[29999,"2026-12-09",27,35999,35999],"apple-iphone-17-pro-max-1tb-2":[39999,"2026-11-27",25,39999,39999],"apple-iphone-18-pro-256gb-esim":[28499,"2026-12-14",27,29999,29999],"apple-iphone-18-pro-512gb":[34999,"2026-11-25",27,34999,34999],"apple-iphone-18-pro-max-256gb-esim-ml-1":[30399,"2026-12-12",27,31999,31999],"apple-iphone-18-pro-max-512gb-2":[37999,"2026-11-29",25,38999,37999],"apple-iphone-16e-128gb":[11839,"2026-12-10",27,14799,14799],"apple-iphone-16e-256gb":[12458,"2026-12-04",25,13499,13499],"apple-iphone-16e-512gb-2":[13579,"2026-11-27",25,13579,13579],"apple-iphone-16-128gb":[15195,"2026-11-26",27,17497,15799],"apple-iphone-16-plus-128gb-6":[17264,"2026-12-09",25,18221,17264],"apple-iphone-16-plus-256gb-ml-3":[25499,"2026-11-25",27,25499,25499],"apple-iphone-16-plus-512gb-2":[17613,"2026-11-27",25,17613,17613],"apple-iphone-16-pro-128gb-2":[10000,"2026-12-08",25,19499,10000],"apple-iphone-16-pro-256gb":[20299,"2026-12-01",25,29999,21999],"apple-iphone-16-pro-512gb":[21993,"2026-11-29",25,29999,29999],"apple-iphone-16-pro-max-256gb-5":[22099,"2026-12-11",25,24699,22499],"apple-iphone-16-pro-max-512gb-2":[26999,"2026-12-08",25,27499,26999],"apple-iphone-15-512gb":[17999,"2026-11-27",25,17999,17999],"apple-iphone-15-pro-128gb":[15183,"2026-11-27",25,15183,15183],"apple-iphone-15-pro-256gb":[19999,"2026-12-16",25,25999,23399],"apple-iphone-15-pro-512gb-2":[16164,"2026-11-27",25,16164,16164],"apple-iphone-15-pro-max-256gb-3":[20331,"2026-12-23",25,24999,24999],"apple-iphone-15-pro-max-512gb":[23499,"2026-11-27",25,27499,27499]}</script>
 <script type="application/json" id="cl-ppag" data-sec="iphone">{"apple-iphone-17e-512gb-esim-ml-1":"iphone-17e","apple-iphone-17-256gb-esim-ml-2":"iphone-17-256-gb","apple-iphone-17-512gb":"iphone-17","apple-iphone-air-1tb-2":"iphone-air-1024-gb","apple-iphone-17-pro-256gb-esim":"iphone-17-pro-256-gb","apple-iphone-17-pro-512gb-esim":"iphone-17-pro-512-gb","apple-iphone-17-pro-max-256gb-esim-ml-2":"iphone-17-pro-max-256-gb","apple-iphone-17-pro-max-512gb-esim-ml-2":"iphone-17-pro-max-512-gb","apple-iphone-18-pro-256gb-esim":"iphone-18-pro-256-gb","apple-iphone-18-pro-max-256gb-esim-ml-1":"iphone-18-pro-max-256-gb","apple-iphone-18-pro-max-512gb-2":"iphone-18-pro-max-512-gb","apple-iphone-16e-128gb":"iphone-16e-128-gb","apple-iphone-16e-256gb":"iphone-16e-256-gb","apple-iphone-16-128gb":"iphone-16-128-gb","apple-iphone-16-plus-128gb-6":"iphone-16-plus-128-gb","apple-iphone-16-pro-128gb-2":"iphone-16-pro-128-gb","apple-iphone-16-pro-256gb":"iphone-16-pro-256-gb","apple-iphone-16-pro-512gb":"iphone-16-pro-512-gb","apple-iphone-16-pro-max-256gb-5":"iphone-16-pro-max-256-gb","apple-iphone-16-pro-max-512gb-2":"iphone-16-pro-max-512-gb","apple-iphone-15-128gb":"iphone-15-128-gb","apple-iphone-15-pro-256gb":"iphone-15-pro-256-gb","apple-iphone-15-pro-max-256gb-3":"iphone-15-pro-max-256-gb","apple-iphone-15-pro-max-512gb":"iphone-15-pro-max-512-gb"}</script>
 <script>
 /* ─── DATOS ────────────────────────────────────────────────── */
@@ -676,6 +701,11 @@ window.productos = familias.flatMap(function(f) { return f.variantes.map(functio
     histId: function (p, v) { var x = pick(p, v); return x && x.id; },
     favKey: 'celulares-iphone',
     title: 'iPhone',
+    tarjeta: 'veredicto',
+    resumen: function (p, v) {
+      var n = pulg(p);
+      return [stTxt(p, v), p.chip ? 'Chip ' + p.chip : null, n ? n + '″' : null, p.camPrincipal ? p.camPrincipal + ' MP' : null, estado(p, v)];
+    },
     noun: { one: 'iPhone', many: 'iPhone', all: 'Ver todos los iPhone' },
     name: function (p) { return p.nombre; },
     img: function (p) { return p.img || ''; },

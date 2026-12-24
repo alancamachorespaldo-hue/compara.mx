@@ -587,7 +587,7 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   —un 1 TB leído como 1 GB, dato de la base pendiente de arreglar—. Vale para las 24 categorías
   con `cmx-list`.
 - **LAS DE HONOR VAN PRIMERO EN EL LISTADO (22-dic-2026, decisión de Alan).** Salvo en las páginas
-  con `tarjeta: 'veredicto'` (Consolas, Celulares Android): ahí el orden es «Buen precio primero» y
+  con `tarjeta: 'veredicto'` (Consolas, Celulares Android, iPhone): ahí el orden es «Buen precio primero» y
   manda el precio (24-dic-2026). HONOR es la segunda
   tienda del sitio y sus fichas quedaban repartidas por el listado según lo completas que
   estuvieran, así que quien venía buscando una HONOR tenía que bajar a encontrarla. `sorted()` de
@@ -1636,7 +1636,7 @@ no casaba con ninguna bajada y ese aviso no salía nunca. `idPrecio()` de `cmx-l
 (con `cfg.histId`) y `cmx-aviso-var:<favKey>` recuerda cuál se pidió, para poder quitarlo. Los pedidos
 antes, y los de las guías, se resuelven con `modelos` de `assets/data/avisos/<favKey>.json`.
 
-**Tarjeta «veredicto» y `<main class="cl cl--v">`** (Consolas y Celulares Android, para copiar a las demás): en escritorio
+**Tarjeta «veredicto» y `<main class="cl cl--v">`** (Consolas, Celulares Android e iPhone, para copiar a las demás): en escritorio
 de 1200 px o más, el contador y las notas suben al hueco junto a «Filtros» y las tarjetas empiezan
 debajo de la barra. Con chips de filtro puestos, el texto vuelve a su renglón.
 
