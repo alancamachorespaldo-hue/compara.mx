@@ -136,6 +136,67 @@ function producto(cat, id) {
   return { ...p, especs: (b && b.especs) || p.especs || null };
 }
 
+/* ── las publicaciones escritas en el Centro ─────────────────────────────── */
+/* Una oferta del día nace en `espera_imagen` y por eso pasa por la plantilla. Una
+   publicación escrita en el Centro nace en `lista` con la FOTO DEL PRODUCTO (la del
+   catálogo de Mercado Libre), así que hasta el 23-dic-2026 no pasaba por aquí nunca
+   y salía sin marca: sin logo, sin la mancha verde, sin «Bajó de precio» y sin
+   «Síguenos» dentro de la imagen. Lo que decide si le toca tarjeta no es su estado
+   sino DE QUIÉN ES LA IMAGEN: una foto que no está en comparalo.mx no la hemos
+   maquetado nosotros. La que Alan elige en el Centro sí vive en el sitio
+   (/assets/img/redes/…), así que esa no se toca, igual que la que sube a mano. */
+const esNuestra = (u) => /^(https:\/\/comparalo\.mx)?\/assets\//.test(String(u || ''));
+
+/* Último recurso para emparejar por foto: ML sirve la misma imagen en dos tamaños
+   y el Centro guarda la grande (`D_NQ_NP_2X_…`) donde la base tiene la normal. */
+const normFoto = (u) => String(u || '').replace('/D_NQ_NP_2X_', '/D_NQ_NP_');
+
+/** De qué producto habla una publicación del Centro. Por el `#post=` de su enlace,
+ *  que es el id de la PÁGINA y no siempre el de la base (por eso se prueban los dos),
+ *  y si no, por la foto. Devuelve el id de la base, que es con el que busca
+ *  `producto()`. */
+function prodIdDelCentro(pub) {
+  const lista = (datos.productos || []).filter((x) => x.cat === pub.cat);
+  if (!lista.length) return null;
+  const m = /[#&?]post=([^&#]+)/.exec(pub.link || '');
+  if (m) {
+    const ref = decodeURIComponent(m[1]);
+    const q = lista.find((x) => String(x.idPagina) === ref) || lista.find((x) => String(x.id) === ref);
+    if (q) return q.id;
+  }
+  /* Solo si no hay duda: dos productos con la misma foto no dicen cuál es. */
+  const foto = normFoto(pub.imagen);
+  const porFoto = foto ? lista.filter((x) => normFoto(x.imagen) === foto) : [];
+  return porFoto.length === 1 ? porFoto[0].id : null;
+}
+
+/** Le pone a una publicación del Centro lo que la plantilla necesita. En memoria:
+ *  si al final se dibuja, `guardar()` es quien escribe la cola. */
+function prepararDelCentro(pub) {
+  if (pub.estado === 'publicada' || pub.estado === 'cancelada') return false;
+  if (pub._imgClave || pub.imagenAuto) return false;                 // ya es de las nuestras
+  if (Array.isArray(pub._items) && pub._items.length) return false;  // es un resumen
+  if (esNuestra(pub.imagen)) return false;                           // la imagen es suya
+  if (pub.video) return false;                                       // un reel no es una tarjeta
+  if (!pub.cat) return false;
+  const pid = prodIdDelCentro(pub);
+  if (pid == null) return false;
+  const p = producto(pub.cat, pid);
+  if (!p || typeof p.precioML !== 'number') return false;
+  pub._prodId = pid;
+  /* La clave es el id de la publicación y no `<cat>-<id>`: ese nombre ya es el de la
+     tarjeta de la oferta del día del mismo producto, y se pisarían. */
+  pub._imgClave = pub.id;
+  pub._pct = (typeof p.precioMLAntes === 'number' && p.precioMLAntes > p.precioML)
+    ? Math.round((1 - p.precioML / p.precioMLAntes) * 100)
+    : null;
+  /* Una publicación del Centro no siempre anuncia una bajada (una guía de compra no
+     lo es), y la tarjeta no puede gritar «Bajó de precio» si no bajó nada. */
+  pub._gancho = pub._pct ? 'Bajó de precio' : 'Precio de hoy';
+  pub._delCentro = true;
+  return true;
+}
+
 /** ¿Alan ya subió una imagen con ese nombre? Entonces aquí no se dibuja nada. */
 function imagenManual(clave) {
   for (const ext of ['jpg', 'jpeg', 'png', 'webp']) {
@@ -152,6 +213,10 @@ if (!cola || !Array.isArray(cola.publicaciones)) {
   process.exit(0);
 }
 
+/* Antes de elegir: a las del Centro se les resuelve el producto, porque es eso lo
+   que las hace dibujables (y lo que les pone `_imgClave`, que el filtro exige). */
+for (const p of cola.publicaciones) prepararDelCentro(p);
+
 const pend = cola.publicaciones.filter((p) => {
   if (SOLO) return p.id === SOLO;
   if (p.estado === 'publicada' || p.estado === 'cancelada') return false;
@@ -160,6 +225,10 @@ const pend = cola.publicaciones.filter((p) => {
   /* --rehacer vuelve a dibujar también las que ya están listas con imagen
      automática: es lo que hace falta al cambiar la plantilla. Lo que subiste tú no
      se toca nunca (lo filtra `imagenManual` más abajo). */
+  /* Una del Centro está en 'lista' desde que se guardó —nadie la puso a esperar—,
+     así que entra por ser suya y no por su estado. Dibujarla no la publica antes ni
+     después: la pasada de `redes-cola.yml` dibuja y luego publica, en ese orden. */
+  if (p._delCentro) return true;
   return p.estado === 'espera_imagen' || (REHACER && p.estado === 'lista' && p.imagenAuto);
 });
 
@@ -247,6 +316,7 @@ for (const pub of pend) {
     foto: p.imagen,
     categoria: p.catTitulo || pub.cat,
     especs: p.especs,
+    gancho: pub._gancho || undefined,
     logo, mlIcono,
   });
 
@@ -262,7 +332,10 @@ try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* da igual */
 
 if (APLICAR && hechas) {
   cola.actualizado = new Date().toISOString();
-  fs.writeFileSync(COLA, JSON.stringify(cola, null, 1) + '\n', 'utf8');
+  /* Con dos espacios, como la escriben `redes-cola-guardar.mjs` y la corrida de
+     ofertas: con uno, aplicar una sola imagen reindentaba el archivo entero y el
+     commit salía con 400 líneas cambiadas para un cambio de dos. */
+  fs.writeFileSync(COLA, JSON.stringify(cola, null, 2) + '\n', 'utf8');
 }
 
 console.log('\nDibujadas ' + hechas + ' de ' + pend.length +

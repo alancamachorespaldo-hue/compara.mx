@@ -120,6 +120,14 @@ const FUERA = new Set([
   'origen del dato del paquete de fabrica', 'formato de venta', 'unidades por envase',
 ]);
 
+/* Una característica que no cabe en dos líneas deja de ser una característica. El
+   OBY Magnesio guarda en `tipos` la fórmula entera («Citrato 200 mg · Gluconato
+   200 mg · Bisglicinato quelado 100 mg · L-Treonato 100 mg · Taurato 100 mg»): es
+   un dato cierto y en la tarjeta ocupaba cinco líneas, se comía las otras dos cajas
+   y empujaba el precio. Lo que no se lee de un vistazo no va en una imagen de
+   redes; está en la página, que es a donde lleva el post. */
+const LARGO_MAX = 48;
+
 export function caracteristicas(especs, max = 3) {
   if (!especs || typeof especs !== 'object') return [];
   const malo = new Set(['no', 'sin dato', 'n/a', 'na', '-', '', 'null', 'undefined']);
@@ -153,6 +161,7 @@ export function caracteristicas(especs, max = 3) {
     const crudaDeML = /\s/.test(k) || /^[A-ZÁÉÍÓÚÑ]/.test(k);
     const pre = crudaDeML ? k : (ETIQUETA_PRE[k] || '');
     const etq = pre ? '' : (ETIQUETA[k] || '');
+    if ([pre, val, etq].filter(Boolean).join(' ').length > LARGO_MAX) continue;
     vistos.add(val.toLowerCase());
     filas.push({ k, pre, valor: val, etiqueta: etq, icono: ICONO_DE(kn) });
   }
