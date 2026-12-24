@@ -219,7 +219,10 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     : !conVeredicto ? []
       : p.variantes.filter((v) => v.linkML).map((v) => {
         const g = v.storage ?? v.almacenamientoGB; // Android y iPhone lo llaman distinto
-        return { ...v, nombre: p.nombre + (g >= 16 ? ' ' + (g >= 1000 ? Math.round(g / 1024) + ' TB' : g + ' GB') : '') };
+        // En tablets el nombre es el del anuncio: larguísimo y ya con la capacidad dentro.
+        const ya = new RegExp('(^|\\D)' + g + '\\s?g', 'i').test(p.nombre) || (g >= 1000 && /\d\s?tb/i.test(p.nombre));
+        const corto = p.nombre.length > 80 ? p.nombre.slice(0, 78).replace(/[\s,;:+]+\S*$/, '') + '…' : p.nombre;
+        return { ...v, nombre: corto + (g >= 16 && !ya ? ' ' + (g >= 1000 ? Math.round(g / 1024) + ' TB' : g + ' GB') : '') };
       })));
   for (const p of lista) {
     // El precio de HOY sale del array de la página: es el que ve el visitante.
