@@ -93,6 +93,7 @@
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
 <link rel="stylesheet" href="/assets/css/cmx-list.css">
 <link rel="stylesheet" href="/assets/css/cmx-hub.css">
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body class="list-page" data-category="suplementos_omega3">
 
@@ -132,7 +133,7 @@
 <div class="cmx-bc"><ol aria-label="Ruta de navegación"><li><a href="/">Inicio</a></li><li><a href="/suplementos/">Suplementos</a></li><li aria-current="page">Omega 3</li></ol></div>
 <!-- cmx-bc:end -->
 
-<main class="cl">
+<main class="cl cl--v">
 <section class="cl-hero" aria-labelledby="cl-h1">
   <div class="cl-hero-in">
     <div class="cl-hero-tx">
@@ -171,7 +172,7 @@
     <div class="cl-chips" id="cl-chips" aria-live="polite"></div>
     <label class="cl-sort">Ordenar<span class="cl-sr"> resultados</span>:
         <select id="cl-sort">
-          <option value="default">Recomendados</option>
+          <option value="default">Buen precio primero</option>
           <option value="precio-asc">Precio más bajo</option>
           <option value="precio-desc">Precio más alto</option>
           <option value="costog">Menor costo por 1 g de EPA+DHA</option>
@@ -194,6 +195,7 @@
     <!-- cmx-verif:start (lo escribe scripts/sync-verificado.mjs; no editar a mano) -->
     <p class="cmx-verif">Precios de Mercado Libre verificados el <time datetime="2026-12-24">24 de diciembre de 2026</time></p>
     <!-- cmx-verif:end -->
+    <p class="cl-v-nota">«Buen precio»: al menos 3 % menos de lo habitual. Mensualidades, envío y devolución se confirman en la tienda.</p>
     <div class="cl-grid" id="cl-grid" data-ga-section="comparison"></div>
     <div class="cl-empty" id="cl-empty" hidden></div>
     <div class="cl-more" id="cl-more" hidden><button type="button" id="cl-more-btn">Mostrar más</button></div>
@@ -365,7 +367,7 @@
 <script src="/assets/js/cmx-list.js"></script>
 <script src="/assets/js/cmx-nutri.js"></script>
 <script type="application/json" id="pausas">{}</script>
-<script type="application/json" id="cl-min30" data-dias="27" data-desde="2026-11-25">{"1":[345,"2026-12-19",27],"5":[613,"2026-12-02",27],"6":[225,"2026-12-18",27],"7":[340,"2026-12-19",27],"8":[379,"2026-12-13",27],"9":[309,"2026-12-13",27],"10":[130,"2026-11-25",27],"16":[176,"2026-12-08",27],"17":[249,"2026-11-25",27],"18":[426,"2026-11-26",27],"40":[268,"2026-12-02",20],"41":[299,"2026-12-02",20],"42":[622,"2026-12-02",20],"43":[770,"2026-12-02",20],"45":[1018,"2026-12-02",20],"46":[1133,"2026-12-02",20],"47":[555,"2026-12-02",20],"48":[1199,"2026-12-02",20],"49":[399,"2026-12-02",20],"50":[199,"2026-12-02",20],"51":[399,"2026-12-02",20],"52":[460,"2026-12-02",20],"54":[918,"2026-12-16",8],"55":[1095,"2026-12-16",8],"56":[398,"2026-12-16",8],"57":[649,"2026-12-16",8],"58":[399,"2026-12-16",8],"59":[969,"2026-12-16",8],"60":[590,"2026-12-16",8],"61":[597,"2026-12-16",8],"62":[1099,"2026-12-16",8],"63":[458,"2026-12-16",8],"64":[489,"2026-12-16",8],"65":[3329,"2026-12-16",8],"66":[1299,"2026-12-16",8],"67":[320,"2026-12-16",8],"68":[331,"2026-12-19",8],"69":[1099,"2026-12-16",8],"70":[599,"2026-12-16",8],"71":[539,"2026-12-16",8],"72":[1007,"2026-12-16",8],"73":[499,"2026-12-16",8],"74":[821,"2026-12-17",8]}</script>
+<script type="application/json" id="cl-min30" data-dias="27" data-desde="2026-11-25">{"1":[345,"2026-12-19",27,389,389],"5":[613,"2026-12-02",27,749,613],"6":[225,"2026-12-18",27,245,228],"7":[340,"2026-12-19",27,409,389],"8":[379,"2026-12-13",27,549,500],"9":[309,"2026-12-13",27,600,509],"10":[130,"2026-11-25",27,130,130],"16":[176,"2026-12-08",27,202,176],"17":[249,"2026-11-25",27,419,285],"18":[426,"2026-11-26",27,485,485],"40":[268,"2026-12-02",20,268,268],"41":[299,"2026-12-02",20,299,299],"42":[622,"2026-12-02",20,622,622],"43":[770,"2026-12-02",20,1140,1127],"45":[1018,"2026-12-02",20,1018,1018],"46":[1133,"2026-12-02",20,1133,1133],"47":[555,"2026-12-02",20,555,555],"48":[1199,"2026-12-02",20,1669,1509],"49":[399,"2026-12-02",20,399,399],"50":[199,"2026-12-02",20,199,199],"51":[399,"2026-12-02",20,399,399],"52":[460,"2026-12-02",20,460,460],"54":[918,"2026-12-16",8,918,918],"55":[1095,"2026-12-16",8,1095,1095],"56":[398,"2026-12-16",8,398,398],"57":[649,"2026-12-16",8,649,649],"58":[399,"2026-12-16",8,399,399],"59":[969,"2026-12-16",8,969,969],"60":[590,"2026-12-16",8,590,590],"61":[597,"2026-12-16",8,597,597],"62":[1099,"2026-12-16",8,1099,1099],"63":[458,"2026-12-16",8,590,505],"64":[489,"2026-12-16",8,489,489],"65":[3329,"2026-12-16",8,3329,3329],"66":[1299,"2026-12-16",8,1519,1367],"67":[320,"2026-12-16",8,320,320],"68":[331,"2026-12-19",8,499,331],"69":[1099,"2026-12-16",8,1099,1099],"70":[599,"2026-12-16",8,599,599],"71":[539,"2026-12-16",8,539,539],"72":[1007,"2026-12-16",8,1119,1007],"73":[499,"2026-12-16",8,499,499],"74":[821,"2026-12-17",8,931,898]}</script>
 <script type="application/json" id="cl-ppag" data-sec="omega-3">{"1":"omega-3-forte-2000mg-60-softgels","2":"omega-3-ultra-premium-epa-360mg-dha-240mg-tg-60-capsulas","5":"omega-3-platinum-1000mg-180-capsulas","6":"now-foods-omega-3-1000mg-sin-metales-pesados-100-softgels","7":"omega-3-aceite-de-salmon-vitamina-e-365-capsulas","8":"vitanna-omega-3-epax-salmon-noruego-epa-600mg-dha-400mg-120-capsulas","9":"vitatu-omega-3-salmon-noruego-90-softgels","16":"upmer-omega-3-premium-5-en-1-krill-pescado-90-capsulas","17":"omega-3-aceite-de-salmon-vitamina-e-180-capsulas","18":"wellthy-omega-3-noruego-alta-concentracion-epax-90-capsulas","43":"bronson-aceite-krill-antartico-omega-3-epa-dha-1000mg-astaxantina-120","48":"naturewise-omega-3-fish-oil-360-capsulas","63":"aceite-de-krill-carlyle-2000-mg-120-capsulas-sin-sabor","66":"suplemento-en-softgel-sports-research-omega-3-de-alaskan-omega-3-salmo","68":"omega-3-300mg-fish-oil-1000mg-60-capsulas-spring-valley-sabor-limon","72":"gnc-triple-strength-fish-oil-resveratrol-aceite-de-pescado-resveratrol","74":"lysi-omega-3-forte-aceite-de-pescado"}</script>
 <script>
 const productos = [
@@ -1518,6 +1520,8 @@ const productos = [
     historico: 'omega3',
     favKey: 'suplementos_omega3',
     title: 'Omega 3',
+    tarjeta: 'veredicto',
+    resumen: function (p) { var o = omega(p), n = porc(p), c = costo(p); return [fuente(p), o != null ? mg(o) + ' EPA + DHA' : null, n ? n + ' porciones' : null, c != null ? peso(c) + ' por porción' : null]; },
     noun: { one: 'omega 3', many: 'omega 3', all: 'Ver todos los omega 3' },
     name: function (p) { return p.nombre; },
     img: function (p) { return p.img || ''; },

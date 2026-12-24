@@ -937,6 +937,8 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-card--v .cl-vars { margin: 2px 0 4px; }
 .cl-v-hist { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--cl-green-action); text-decoration: none; cursor: pointer; }
 .cl-v-hist:hover { text-decoration: underline; }
+.cl-card--v .cl-nutri-trigger { position: relative; z-index: 1; font-size: 12.5px; line-height: 1.2; text-align: left; }
+.cl-card--v .cl-nutri-badge { align-self: flex-start; font-size: 11.5px; line-height: 1.2; }
 .cl-v-acc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .cl-v-b { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 4px; border: 1.5px solid #D5DDE1; border-radius: 12px; background: #fff; color: var(--cl-text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .cl-v-b svg { flex: 0 0 auto; color: var(--cl-green-action); }
@@ -971,6 +973,7 @@ body.cmx-hm-open { overflow: hidden; }
   .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout .cmx-verif,
   .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout .cl-v-nota { margin: 0 480px 0 0; min-height: 0; }
   .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout .cl-grid { margin-top: 18px; }
+  .cl--v .cl-sort select { max-width: 172px; text-overflow: ellipsis; } /* una opción larga no empuja el texto de al lado */
   .cl--v .cl-v-nota { font-size: 12.5px; }
   /* Con los filtros cerrados la lista ocupa todo el ancho: el texto se aparta del botón. */
   .cl-nofilters .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout :is(.cl-mainhd, .cmx-verif, .cl-v-nota) { margin-left: 288px; }

@@ -77,6 +77,7 @@
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
 <link rel="stylesheet" href="/assets/css/cmx-list.css">
 <link rel="stylesheet" href="/assets/css/cmx-hub.css">
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body class="list-page" data-category="suplementos_complejo_b">
 
@@ -116,7 +117,7 @@
 <div class="cmx-bc"><ol aria-label="Ruta de navegación"><li><a href="/">Inicio</a></li><li><a href="/suplementos/">Suplementos</a></li><li aria-current="page">Complejo B</li></ol></div>
 <!-- cmx-bc:end -->
 
-<main class="cl">
+<main class="cl cl--v">
 <section class="cl-hero" aria-labelledby="cl-h1">
   <div class="cl-hero-in">
     <div class="cl-hero-tx">
@@ -155,7 +156,7 @@
     <div class="cl-chips" id="cl-chips" aria-live="polite"></div>
     <label class="cl-sort">Ordenar<span class="cl-sr"> resultados</span>:
         <select id="cl-sort">
-          <option value="default">Recomendados</option>
+          <option value="default">Buen precio primero</option>
           <option value="precio-asc">Precio más bajo</option>
           <option value="precio-desc">Precio más alto</option>
           <option value="costoporcion">Menor costo por porción</option>
@@ -178,6 +179,7 @@
     <!-- cmx-verif:start (lo escribe scripts/sync-verificado.mjs; no editar a mano) -->
     <p class="cmx-verif">Precios de Mercado Libre verificados el <time datetime="2026-12-24">24 de diciembre de 2026</time></p>
     <!-- cmx-verif:end -->
+    <p class="cl-v-nota">«Buen precio»: al menos 3 % menos de lo habitual. Mensualidades, envío y devolución se confirman en la tienda.</p>
     <div class="cl-grid" id="cl-grid" data-ga-section="comparison"></div>
     <div class="cl-empty" id="cl-empty" hidden></div>
     <div class="cl-more" id="cl-more" hidden><button type="button" id="cl-more-btn">Mostrar más</button></div>
@@ -345,7 +347,7 @@
 <script src="/assets/js/cmx-list.js"></script>
 <script src="/assets/js/cmx-nutri.js"></script>
 <script type="application/json" id="pausas">{"108":{"ml":1,"amz":1},"109":{"ml":1,"amz":1}}</script>
-<script type="application/json" id="cl-min30" data-dias="27" data-desde="2026-11-25">{"101":[199,"2026-11-25",27],"102":[250,"2026-11-26",27],"104":[349,"2026-11-30",27],"106":[181,"2026-11-25",27],"107":[244,"2026-12-13",27],"108":[159,"2026-12-14",27],"109":[149,"2026-11-25",27],"110":[359,"2026-12-02",27],"111":[179,"2026-11-25",27],"112":[398,"2026-11-27",27],"113":[145,"2026-11-25",27],"115":[269,"2026-11-25",27],"116":[138,"2026-11-29",27],"117":[299,"2026-11-25",27],"118":[383,"2026-11-27",27],"136":[254,"2026-12-22",19],"137":[239,"2026-12-03",19],"139":[599,"2026-12-03",19],"140":[349,"2026-12-03",19],"141":[150,"2026-12-21",19],"142":[224,"2026-12-22",19],"143":[180,"2026-12-13",19],"145":[135,"2026-12-03",19]}</script>
+<script type="application/json" id="cl-min30" data-dias="27" data-desde="2026-11-25">{"101":[199,"2026-11-25",27,212,212],"102":[250,"2026-11-26",27,299,250],"104":[349,"2026-11-30",27,629,629],"106":[181,"2026-11-25",27,181,181],"107":[244,"2026-12-13",27,345,345],"108":[159,"2026-12-14",27,245,226],"109":[149,"2026-11-25",27,149,149],"110":[359,"2026-12-02",27,399,399],"111":[179,"2026-11-25",27,299,199],"112":[398,"2026-11-27",27,449,449],"113":[145,"2026-11-25",27,145,145],"115":[269,"2026-11-25",27,269,269],"116":[138,"2026-11-29",27,149,149],"117":[299,"2026-11-25",27,399,349],"118":[383,"2026-11-27",27,499,387],"136":[254,"2026-12-22",19,369,320],"137":[239,"2026-12-03",19,239,239],"139":[599,"2026-12-03",19,599,599],"140":[349,"2026-12-03",19,349,349],"141":[150,"2026-12-21",19,153,153],"142":[224,"2026-12-22",19,230,230],"143":[180,"2026-12-13",19,216,216],"145":[135,"2026-12-03",19,135,135]}</script>
 <script>
 const PRODUCTOS = [
   {
@@ -1012,6 +1014,8 @@ const PRODUCTOS = [
     historico: 'complejo_b',
     favKey: 'suplementos_complejo-b',
     title: 'Complejo B',
+    tarjeta: 'veredicto',
+    resumen: function (p) { var b = dosis(p.b12), n = porc(p), c = costo(p); return [forma(p), b ? 'B12 ' + b : null, n ? n + ' porciones' : null, c != null ? peso(c) + ' por porción' : null]; },
     noun: { one: 'complejo B', many: 'complejos B', all: 'Ver todos los complejos B' },
     name: function (p) { return p.nombre; },
     img: function (p) { return p.img || ''; },

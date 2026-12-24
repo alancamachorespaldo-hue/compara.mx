@@ -196,6 +196,8 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
   const hk = campo(html, 'historico');
   if (!hk) { saltadas.push(`${clave} (la página no declara histórico)`); continue; }
   const conVeredicto = campo(html, 'tarjeta') === 'veredicto';
+  // Las páginas dedicadas de bicis leen los productos de otra categoría (`datos`): su serie lleva ESA clave.
+  const datos = cat.datos || clave;
   const fh = path.join(HIST, hk + '.json');
   if (!fs.existsSync(fh)) { saltadas.push(`${clave} (sin ${hk}.json)`); continue; }
 
@@ -235,8 +237,8 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     // El mínimo, de la ventana comparable del histórico canónico. La clave allí
     // es "<categoria>|<id de la base>", y el id de la página no siempre es el de
     // la base, así que se prueba con el de la página y, si no, con el publicado.
-    const m = minComparable(CANON.series[clave + '|' + p.id]) ||
-      (series[p.id] ? minComparable(CANON.series[clave + '|' + (series[p.id].dbId || p.id)]) : null);
+    const m = minComparable(CANON.series[datos + '|' + p.id]) ||
+      (series[p.id] ? minComparable(CANON.series[datos + '|' + (series[p.id].dbId || p.id)]) : null);
     const vale = m && m.n >= MIN_REGISTROS;
     // El máximo y lo habitual solo viajan en las páginas con la tarjeta de veredicto
     // (`tarjeta: 'veredicto'` en su CmxList.init); en las demás el bloque no cambia.
@@ -277,8 +279,8 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
   // El género lo decide `_articulos.js` y el nombre `_nombres.js`: son las mismas
   // piezas que usan las ofertas y las respuestas, y existen porque deducir el
   // género por la terminación falla en cuatro de 29 («los laptops»).
-  const [, plural] = nombresDe(clave, cat.titulo);
-  const art = articuloPlural(clave, plural);
+  const [, plural] = nombresDe(datos, cat.titulo);
+  const art = articuloPlural(datos, plural);
   const bloque = diez.length ? tabla(diez, art, plural, DESDE_V, HASTA_V, VENTANA.length) : '';
   if (bloque) {
     const re = new RegExp(A.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\s\\S]*?' + Z.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));

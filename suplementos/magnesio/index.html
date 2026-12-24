@@ -76,6 +76,7 @@
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
 <link rel="stylesheet" href="/assets/css/cmx-list.css">
 <link rel="stylesheet" href="/assets/css/cmx-hub.css">
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body class="list-page" data-category="suplementos_magnesio">
 
@@ -109,7 +110,7 @@
 <div class="cmx-bc"><ol aria-label="Ruta de navegación"><li><a href="/">Inicio</a></li><li><a href="/suplementos/">Suplementos</a></li><li aria-current="page">Magnesio</li></ol></div>
 <!-- cmx-bc:end -->
 
-<main class="cl">
+<main class="cl cl--v">
 <section class="cl-hero" aria-labelledby="cl-h1">
   <div class="cl-hero-in">
     <div class="cl-hero-tx">
@@ -148,7 +149,7 @@
     <div class="cl-chips" id="cl-chips" aria-live="polite"></div>
     <label class="cl-sort">Ordenar<span class="cl-sr"> resultados</span>:
         <select id="cl-sort">
-          <option value="default">Recomendados</option>
+          <option value="default">Buen precio primero</option>
           <option value="precio-asc">Precio más bajo</option>
           <option value="precio-desc">Precio más alto</option>
           <option value="costoporcion">Menor costo por porción</option>
@@ -171,6 +172,7 @@
     <!-- cmx-verif:start (lo escribe scripts/sync-verificado.mjs; no editar a mano) -->
     <p class="cmx-verif">Precios de Mercado Libre verificados el <time datetime="2026-12-24">24 de diciembre de 2026</time></p>
     <!-- cmx-verif:end -->
+    <p class="cl-v-nota">«Buen precio»: al menos 3 % menos de lo habitual. Mensualidades, envío y devolución se confirman en la tienda.</p>
     <div class="cl-grid" id="cl-grid" data-ga-section="comparison"></div>
     <div class="cl-empty" id="cl-empty" hidden></div>
     <div class="cl-more" id="cl-more" hidden><button type="button" id="cl-more-btn">Mostrar más</button></div>
@@ -334,7 +336,7 @@
 <script src="/assets/js/cmx-list.js"></script>
 <script src="/assets/js/cmx-nutri.js"></script>
 <script type="application/json" id="pausas">{"19":{"ml":1}}</script>
-<script type="application/json" id="cl-min30" data-dias="27" data-desde="2026-11-25">{"5":[120,"2026-11-26",27],"6":[178,"2026-12-10",27],"7":[408,"2026-11-25",27],"8":[399,"2026-11-25",27],"9":[448,"2026-11-25",27],"11":[159,"2026-11-25",27],"12":[264,"2026-11-25",27],"13":[169,"2026-11-26",27],"14":[419,"2026-11-27",27],"15":[406,"2026-12-10",27],"16":[138,"2026-11-25",27],"17":[280,"2026-11-26",27],"18":[174,"2026-11-25",27],"19":[149,"2026-12-18",27],"101":[329,"2026-12-01",27],"102":[204,"2026-11-25",27],"103":[429,"2026-12-18",27],"104":[351,"2026-11-26",27],"105":[199,"2026-12-02",20],"106":[305,"2026-12-16",20],"108":[319,"2026-12-04",20],"109":[591,"2026-12-13",20],"111":[119,"2026-12-02",20],"112":[266,"2026-12-22",20],"113":[712,"2026-12-02",20],"114":[199,"2026-12-02",20],"115":[369,"2026-12-17",20],"116":[339,"2026-12-02",20],"117":[949,"2026-12-22",20],"118":[399,"2026-12-02",20],"120":[698,"2026-12-02",20],"121":[147,"2026-12-19",20],"122":[215,"2026-12-02",20],"123":[760,"2026-12-02",20],"124":[589,"2026-12-02",20],"125":[659,"2026-12-02",20],"126":[698,"2026-12-02",20]}</script>
+<script type="application/json" id="cl-min30" data-dias="27" data-desde="2026-11-25">{"5":[120,"2026-11-26",27,149,149],"6":[178,"2026-12-10",27,198,198],"7":[408,"2026-11-25",27,609,549],"8":[399,"2026-11-25",27,499,499],"9":[448,"2026-11-25",27,599,599],"11":[159,"2026-11-25",27,179,179],"12":[264,"2026-11-25",27,264,264],"13":[169,"2026-11-26",27,199,199],"14":[419,"2026-11-27",27,446,446],"15":[406,"2026-12-10",27,699,416],"16":[138,"2026-11-25",27,142,142],"17":[280,"2026-11-26",27,349,349],"18":[174,"2026-11-25",27,189,189],"19":[149,"2026-12-18",27,189,179],"101":[329,"2026-12-01",27,369,369],"102":[204,"2026-11-25",27,289,289],"103":[429,"2026-12-18",27,562,562],"104":[351,"2026-11-26",27,450,415],"105":[199,"2026-12-02",20,199,199],"106":[305,"2026-12-16",20,348,348],"108":[319,"2026-12-04",20,399,319],"109":[591,"2026-12-13",20,799,591],"111":[119,"2026-12-02",20,164,164],"112":[266,"2026-12-22",20,295,280],"113":[712,"2026-12-02",20,712,712],"114":[199,"2026-12-02",20,199,199],"115":[369,"2026-12-17",20,599,599],"116":[339,"2026-12-02",20,339,339],"117":[949,"2026-12-22",20,999,999],"118":[399,"2026-12-02",20,399,399],"120":[698,"2026-12-02",20,699,698],"121":[147,"2026-12-19",20,299,299],"122":[215,"2026-12-02",20,229,229],"123":[760,"2026-12-02",20,760,760],"124":[589,"2026-12-02",20,589,589],"125":[659,"2026-12-02",20,659,659],"126":[698,"2026-12-02",20,748,704]}</script>
 <script>
 const productos = [
   {
@@ -1541,6 +1543,8 @@ const productos = [
     historico: 'magnesio',
     favKey: 'suplementos_magnesio',
     title: 'Magnesio',
+    tarjeta: 'veredicto',
+    resumen: function (p) { var n = porc(p), c = costo(p); return [forma(p), mgPorcion(p), n ? n + ' porciones' : null, c != null ? peso(c) + ' por porción' : null]; },
     noun: { one: 'magnesio', many: 'magnesios', all: 'Ver todos los magnesios' },
     name: function (p) { return p.nombre; },
     img: function (p) { return p.img || ''; },

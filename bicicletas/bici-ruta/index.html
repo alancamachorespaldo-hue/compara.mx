@@ -69,6 +69,7 @@
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
 <link rel="stylesheet" href="/assets/css/cmx-list.css">
 <link rel="stylesheet" href="/assets/css/cmx-hub.css">
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body class="list-page" data-category="bicis_ruta">
 
@@ -108,14 +109,11 @@
 <div class="cmx-bc"><ol aria-label="Ruta de navegación"><li><a href="/">Inicio</a></li><li><a href="/bicis/">Bicicletas</a></li><li aria-current="page">Bicicletas de Ruta</li></ol></div>
 <!-- cmx-bc:end -->
 
-<main class="cl">
+<main class="cl cl--v">
 <section class="cl-hero" aria-labelledby="cl-h1">
   <div class="cl-hero-in">
     <div class="cl-hero-tx">
       <h1 id="cl-h1">Bicicletas de ruta <em>en México</em></h1>
-      <!-- cmx-verif:start (lo escribe scripts/sync-verificado.mjs; no editar a mano) -->
-      <p class="cmx-verif">Precios de Mercado Libre verificados el <time datetime="2026-12-24">24 de diciembre de 2026</time></p>
-      <!-- cmx-verif:end -->
       <p class="cl-hero-lead">Modelos disponibles en Mercado Libre con tipo, rodada, velocidades, peso y precio en un solo lugar.</p>
       <form class="cl-search" id="cl-search-form" role="search">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
@@ -150,7 +148,7 @@
     <div class="cl-chips" id="cl-chips" aria-live="polite"></div>
     <label class="cl-sort">Ordenar<span class="cl-sr"> resultados</span>:
         <select id="cl-sort">
-          <option value="default">Recomendadas</option>
+          <option value="default">Buen precio primero</option>
           <option value="precio-asc">Precio más bajo</option>
           <option value="precio-desc">Precio más alto</option>
         </select>
@@ -164,7 +162,14 @@
 <div class="cl-layout" id="cl-layout">
   <aside class="cl-filters" id="cl-filters" aria-label="Filtros"></aside>
   <div class="cl-main">
-    <p class="cl-count" id="cl-count" aria-live="polite"></p>
+    <div class="cl-mainhd">
+      <p class="cl-count" id="cl-count" aria-live="polite"></p>
+      <a class="cl-oflink" href="/ofertas/" onclick="if(typeof gtag==='function')gtag('event','click_ofertas_cta',{page_section:'bicisGravelRuta',origen:'listado_top'})"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/></svg> Ofertas de hoy en todo el sitio <span aria-hidden="true">&#8594;</span></a>
+    </div>
+    <!-- cmx-verif:start (lo escribe scripts/sync-verificado.mjs; no editar a mano) -->
+    <p class="cmx-verif">Precios de Mercado Libre verificados el <time datetime="2026-12-24">24 de diciembre de 2026</time></p>
+    <!-- cmx-verif:end -->
+    <p class="cl-v-nota">«Buen precio»: al menos 3 % menos de lo habitual. Mensualidades, envío y devolución se confirman en la tienda.</p>
     <div class="cl-grid" id="cl-grid" data-ga-section="comparison"></div>
     <div class="cl-empty" id="cl-empty" hidden></div>
     <div class="cl-more" id="cl-more" hidden><button type="button" id="cl-more-btn">Mostrar más</button></div>
@@ -172,6 +177,18 @@
 
   <div class="cl-below">
     <div class="cl-below-main">
+      <!-- cmx-ofcta (lo escribe scripts/sync-ofertas-cta.js; no editar a mano) -->
+      <aside class="cl-ofcta" aria-labelledby="cl-ofcta-h">
+        <span class="cl-ofcta-ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.4" fill="currentColor"/></svg></span>
+        <div class="cl-ofcta-tx">
+          <h2 id="cl-ofcta-h">¿Solo quieres ver lo que bajó de precio?</h2>
+          <p>En <b>Ofertas</b> juntamos las bajadas de los últimos 30 días de todas las categorías del sitio —bicis de gravel y ruta incluidas— cada una con su histórico de precios de Mercado Libre.</p>
+        </div>
+        <div class="cl-ofcta-btns">
+          <a class="cl-ofcta-go" href="/ofertas/" onclick="if(typeof gtag==='function')gtag('event','click_ofertas_cta',{page_section:'bicisGravelRuta',origen:'listado_banda'})">Ver todas las ofertas <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a>
+          <button type="button" class="cl-ofcta-alt" onclick="var c=document.getElementById('cl-drop');if(c){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}">Solo bicis de gravel y ruta que bajaron</button>
+        </div>
+      </aside>
       <!-- cmx-histxt:start (lo escribe scripts/sync-historico-texto.mjs; no editar a mano) -->
       <section class="cmx-histxt" aria-labelledby="cmx-histxt-h">
         <h2 id="cmx-histxt-h">¿Cuándo bajan de precio las bicis de gravel y ruta en México?</h2>
@@ -187,21 +204,21 @@
     <!-- tabla30:start -->
     <section class="cl-t30" aria-labelledby="cl-t30-h">
       <h2 id="cl-t30-h">Precios de hoy y mínimo desde el 25 de noviembre</h2>
-      <p class="cl-t30-sub">Los 10 bicis gravel y ruta (página dedicada) más baratos que seguimos, con lo que cuestan hoy y lo más barato que los hemos visto desde el 25 de noviembre. Registro propio de comparalo.mx: 27 días medidos con la misma regla, hasta el 24 de diciembre. Los días sin registro no se rellenan.</p>
+      <p class="cl-t30-sub">Las 10 bicis de gravel y ruta más baratas que seguimos, con lo que cuestan hoy y lo más barato que las hemos visto desde el 25 de noviembre. Registro propio de comparalo.mx: 27 días medidos con la misma regla, hasta el 24 de diciembre. Los días sin registro no se rellenan.</p>
       <table>
         <caption>Precios en Mercado Libre, en pesos mexicanos. Actualizado el 24 de diciembre.</caption>
         <thead><tr><th scope="col">Producto</th><th scope="col">Precio de hoy</th><th scope="col">Mínimo del periodo</th></tr></thead>
         <tbody>
         <tr><th scope="row"><a href="https://meli.la/2dttyWs" target="_blank" rel="sponsored nofollow noopener">Bicicleta De Montaña 21 Vel. Suspension Frenos De Disco R-26 Color Verde Tamaño del cuadro 26</a></th><td>$3,499</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
-        <tr><th scope="row"><a href="https://meli.la/2HfaRso" target="_blank" rel="sponsored nofollow noopener">Alemine Bicicleta De Montaña Color Azul r26</a></th><td>$3,899</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
-        <tr><th scope="row"><a href="https://meli.la/1mn6PB3" target="_blank" rel="sponsored nofollow noopener">Bicicleta Strike R29 Shimano 21v Disco Suspensión Mtb V1per Negro</a></th><td>$4,073</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
+        <tr><th scope="row"><a href="https://meli.la/2HfaRso" target="_blank" rel="sponsored nofollow noopener">Alemine Bicicleta De Montaña Color Azul r26</a></th><td>$3,899</td><td><b>$3,899</b> <span class="cl-t30-d">el 16 de diciembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/1mn6PB3" target="_blank" rel="sponsored nofollow noopener">Bicicleta Strike R29 Shimano 21v Disco Suspensión Mtb V1per Negro</a></th><td>$4,073</td><td><b>$4,044</b> <span class="cl-t30-d">el 16 de diciembre</span></td></tr>
         <tr><th scope="row"><a href="https://meli.la/2x6cC66" target="_blank" rel="sponsored nofollow noopener">Bicicleta Raptor R29 21v Mtb Freno Disco Suspensión V1per Gris</a></th><td>$4,599</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
-        <tr><th scope="row"><a href="https://meli.la/1rPCU7T" target="_blank" rel="sponsored nofollow noopener">Bicicleta Montaña R26 Neon XTRAIL Freno De Disco 21 Velocidades Shimano…</a></th><td>$4,999</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
-        <tr><th scope="row"><a href="https://meli.la/2Y9tw8J" target="_blank" rel="sponsored nofollow noopener">Bicicleta Ruta Rodada 700 Pegaso Kubor Aluminio Carreras Color Azul Tamaño del cuadro 53 cm</a></th><td>$5,999</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
-        <tr><th scope="row"><a href="https://meli.la/2tPt7YZ" target="_blank" rel="sponsored nofollow noopener">Bicicleta De Montaña Galaxy R29 21v Color Azul Kubor</a></th><td>$5,999</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
+        <tr><th scope="row"><a href="https://meli.la/1rPCU7T" target="_blank" rel="sponsored nofollow noopener">Bicicleta Montaña R26 Neon XTRAIL Freno De Disco 21 Velocidades Shimano…</a></th><td>$4,999</td><td><b>$4,999</b> <span class="cl-t30-d">el 24 de diciembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/2Y9tw8J" target="_blank" rel="sponsored nofollow noopener">Bicicleta Ruta Rodada 700 Pegaso Kubor Aluminio Carreras Color Azul Tamaño del cuadro 53 cm</a></th><td>$5,999</td><td><b>$5,999</b> <span class="cl-t30-d">el 16 de diciembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/2tPt7YZ" target="_blank" rel="sponsored nofollow noopener">Bicicleta De Montaña Galaxy R29 21v Color Azul Kubor</a></th><td>$5,999</td><td><b>$5,998</b> <span class="cl-t30-d">el 16 de diciembre</span></td></tr>
         <tr><th scope="row"><a href="https://meli.la/24tiVFP" target="_blank" rel="sponsored nofollow noopener">Bicicleta Montaña Rocatomic Vortex R29 21 V Shimano Mtb Azul/plateado S</a></th><td>$6,938</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
-        <tr><th scope="row"><a href="https://meli.la/1ExwJFV" target="_blank" rel="sponsored nofollow noopener">Bicicleta De Montaña Rodada 29 Aluminio Kubor Calipso Frenos Disco Shimano color Naranja</a></th><td>$7,051</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
-        <tr><th scope="row"><a href="https://meli.la/16qSVsg" target="_blank" rel="sponsored nofollow noopener">Bicicleta de Montaña Octopus color azul/blanco/rojo R29 9V Shimano…</a></th><td>$8,349</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
+        <tr><th scope="row"><a href="https://meli.la/1ExwJFV" target="_blank" rel="sponsored nofollow noopener">Bicicleta De Montaña Rodada 29 Aluminio Kubor Calipso Frenos Disco Shimano color Naranja</a></th><td>$7,051</td><td><b>$6,222</b> <span class="cl-t30-d">el 22 de diciembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/16qSVsg" target="_blank" rel="sponsored nofollow noopener">Bicicleta de Montaña Octopus color azul/blanco/rojo R29 9V Shimano…</a></th><td>$8,349</td><td><b>$8,287</b> <span class="cl-t30-d">el 21 de diciembre</span></td></tr>
         </tbody>
       </table>
     </section>
@@ -306,7 +323,7 @@
 <script src="/assets/js/cmx-historico.js"></script>
 <script src="/assets/js/cmx-list.js"></script>
 <script type="application/json" id="pausas">{"109":{"ml":1,"amz":1},"308":{"ml":1,"amz":1},"327":{"ml":1,"amz":1},"328":{"ml":1,"amz":1},"329":{"ml":1,"amz":1},"330":{"ml":1,"amz":1}}</script>
-<script type="application/json" id="cl-min30" data-dias="27" data-desde="2026-11-25">{}</script>
+<script type="application/json" id="cl-min30" data-dias="27" data-desde="2026-11-25">{"109":[9999,"2026-11-25",27,9999,9999],"303":[12494,"2026-11-25",27,13579,12494],"304":[15189,"2026-11-25",27,23549,15189],"308":[5737,"2026-11-25",27,5737,5737],"311":[15499,"2026-12-02",27,24999,15499],"312":[6222,"2026-12-22",8,7238,7051],"314":[3899,"2026-12-16",8,3899,3899],"316":[4999,"2026-12-24",8,6999,6999],"317":[5999,"2026-12-16",8,5999,5999],"318":[14739,"2026-12-01",27,24999,14739],"319":[8287,"2026-12-21",8,9238,8349],"320":[9319,"2026-12-16",8,9319,9319],"321":[5998,"2026-12-16",8,5999,5998],"322":[13094,"2026-11-25",21,14999,14999],"323":[13094,"2026-11-25",21,14999,14999],"324":[35243,"2026-11-25",9,35243,35243],"326":[4044,"2026-12-16",8,4199,4073],"327":[69600,"2026-11-25",27,69600,69600],"328":[78330,"2026-11-25",27,78330,78330],"329":[31475,"2026-11-25",27,31475,31475],"330":[30420,"2026-11-25",27,30420,30420],"333":[22000,"2026-11-25",27,22000,22000]}</script>
 <script>
 const RUTA = [
   {id:308,nombre:"Bicicleta Ruta Rodada 700 Pegaso Kubor Aluminio Carreras Color Blanco Tamaño del cuadro 53 cm",marca:"Kubor",
@@ -490,6 +507,8 @@ const RUTA = [
     historico: 'bicisGravelRuta',
     favKey: 'bici-ruta',
     title: 'Bicicletas de ruta',
+    tarjeta: 'veredicto',
+    resumen: function (p) { var r = rodada(p); return [tipo(p), r ? 'rodada ' + r : null, vel(p), peso(p)]; },
     noun: { one: 'bicicleta', many: 'bicicletas', all: 'Ver todas las bicicletas' },
     name: function (p) { return p.nombre; },
     img: function (p) { return p.img || ''; },
