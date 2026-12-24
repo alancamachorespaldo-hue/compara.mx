@@ -498,7 +498,10 @@ function importar(tienda, fuente) {
   const { H, datos } = filas(fuente.txt);
   const faltan = ad.columnas.filter((c) => !H.includes(c));
   const rep = { tienda, archivo: fuente.archivo, fechaArchivo: fuente.fechaArchivo, columnas: H.length, leidas: datos.length, validas: 0, omitidas: {}, errores: [], avisos: [], duplicados: [], monedas: {}, fechaCatalogo: null };
-  if (faltan.length) { rep.errores.push({ fila: 1, error: `faltan columnas: ${faltan.join(', ')}` }); return { rep, planes: [], fuentes: {} }; }
+  // Qué columnas TRAE, no solo cuáles faltan: el archivo que manda el anunciante y el que sirve
+  // Awin del mismo feed no tienen el mismo juego de columnas (el 95639 de Sim Local llega con 31
+  // y sin `currency`), y sin ver la cabecera no hay forma de saber con qué reemplazarla.
+  if (faltan.length) { rep.errores.push({ fila: 1, error: `faltan columnas: ${faltan.join(', ')} (vienen: ${H.join(', ')})` }); return { rep, planes: [], fuentes: {} }; }
   const planes = new Map(); const fuentes = {};
   let maxAct = null;
   for (const r of datos) {
