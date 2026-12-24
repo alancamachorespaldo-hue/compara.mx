@@ -171,6 +171,16 @@
   .es-dock-items { display: none; }
   .es-lang a { padding: 5px 7px; }
 }
+/* El selector de idioma comparte renglón con el logo y el buscador: aquí cede para que quepan. */
+@media (max-width: 480px) { .es-lang .es-flag { display: none; } }
+@media (min-width: 1280px) {
+  .es-hd .cmx-hd2-nav { gap: 26px; margin-right: 14px; }
+  .es-hd .cmx-hd-searchbtn { min-width: 0; }
+}
+@media (min-width: 1280px) and (max-width: 1359px) {
+  .es-hd .cmx-hd-searchbtn { width: 46px; padding: 0; justify-content: center; }
+  .es-hd .cmx-hd2-searchtx { display: none; }
+}
 
 /* En inglés y alemán no hay buscador de categorías (las categorías del sitio están en español):
    site-nav.js agrega su barra móvil cuando el encabezado no trae botón de búsqueda; aquí se oculta. */
