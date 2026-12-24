@@ -424,19 +424,34 @@ Un clic en cualquier parte de la tarjeta la elige (o la quita) para comparar, me
 
 ## Pendiente de configurar
 
-1. Simbye se descarga con `AWIN_FEED_API_KEY` (el mismo secret de HONOR): el script pide la lista de feeds de la cuenta (`ui.awin.com/productdata-darwin-download/publisher/3148038/<llave>/1/feedList`) y toma el de Simbye en formato **Google** (Enhanced), que es el que trae `product_detail`; el clásico no sirve. El enlace de Create-a-Feed salía con un fid con letra («F4390») que la propia descarga rechaza. `ESIM_SIMBYE_FEED_URL` queda como opción para fijar una URL. Falta `ESIM_WANDERLY_CATALOG_URL`.
-2. EVASIM se baja igual que Simbye, con `AWIN_FEED_API_KEY`, pero eligiendo el feed por su
+1. Simbye se descarga con `AWIN_FEED_API_KEY` (el mismo secret de HONOR): el script pide la lista de feeds de la cuenta (`ui.awin.com/productdata-darwin-download/publisher/3148038/<llave>/1/feedList`) y toma el de Simbye en formato **Google** (Enhanced), que es el que trae `product_detail`; el clásico no sirve. El enlace de Create-a-Feed salía con un fid con letra («F4390») que la propia descarga rechaza. `ESIM_SIMBYE_FEED_URL` queda como opción para fijar una URL.
+2. **Wanderly no tiene URL que pegar en `ESIM_WANDERLY_CATALOG_URL`, y es a propósito dejarlo
+   vacío** (revisado dentro de Awin el 24-dic-2026). Su `catalog.csv` —el de las columnas
+   `coverage`, `data_gb`, `validity_days`— no se publica en ninguna parte: llega a mano. Lo que
+   sí existe es su feed de Awin, **119536**, formato clásico, que trae `aw_deep_link` propio
+   (mejor que el enlace que armamos con `awinDeepLink()`) pero NO esas columnas: los datos del
+   plan van dentro de `specifications` (`SKU: AF_1_Daily | Country code: AF | Data type: Daily`)
+   y de una `description` generada, así que leerlo pide un adaptador propio. Y hoy no compensa
+   escribirlo: ese feed dice **Last Updated 18/11/2026 con 6,818 productos**, la misma fecha en
+   que lanzó el programa —o sea que el anunciante lo subió una vez y no lo ha vuelto a tocar—,
+   contra las 6,870 filas del archivo del 21-dic-2026 que ya está publicado. Cablearlo sería
+   cambiar datos buenos por datos más viejos. El paso que destraba esto no es de código: pedirle
+   a Wanderly (Andrew, andrew@getwanderly.com) que actualice su feed en Awin, o que dé una URL
+   de descarga del catalog.csv.
+   **Al abrir Create-a-Feed, cuidado con la pantalla**: enseña en claro la llave de feeds de la
+   cuenta (la misma del secret `AWIN_FEED_API_KEY`), así que esa captura no se comparte.
+3. EVASIM se baja igual que Simbye, con `AWIN_FEED_API_KEY`, pero eligiendo el feed por su
    `feedId` (120265, el español): su catálogo solo existe en formato clásico de Awin, así que la
    regla de «formato Google» de Simbye no le sirve. `ESIM_EVASIM_FEED_URL` queda como opción
    para fijar la URL a mano. Falta comprobar la primera corrida en Actions.
-3. Sim Local se baja como EVASIM, con `AWIN_FEED_API_KEY` y eligiendo el feed por su `feedId`
+4. Sim Local se baja como EVASIM, con `AWIN_FEED_API_KEY` y eligiendo el feed por su `feedId`
    (95639, el LATAM en inglés y USD). `ESIM_SIMLOCAL_FEED_URL` queda como opción para fijar la
    URL a mano. Falta comprobar la primera corrida en Actions: la importación del 23-dic-2026 se
    hizo con el CSV que mandó el anunciante.
-4. **La API pública de Sim Local** (`api.gw-ecommerce.esimulatorservices.com/ecommerce/
+5. **La API pública de Sim Local** (`api.gw-ecommerce.esimulatorservices.com/ecommerce/
    product_offerings`, sin autenticación, cabeceras `X-APP-VERSION: 99.99.99` y `X-LOCALE`) da
    lo mismo que el feed y además los países de los paquetes REGIONALES, que es justo lo que hoy
    deja fuera a 9 planes. Queda anotada, no cableada: el apartado importa feeds de Awin y una
    fuente viva por tienda es otro contrato que mantener. Si se usa, el enlace de afiliado sigue
    saliendo del feed: la API no da ninguno.
-5. co:sim y Vodafone eSIM MX: cada una es una entrada en `tiendas.js` + su lector en `importar-esim.mjs`.
+6. co:sim y Vodafone eSIM MX: cada una es una entrada en `tiendas.js` + su lector en `importar-esim.mjs`.
