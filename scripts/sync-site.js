@@ -28,6 +28,10 @@ vm.runInNewContext(readFileSync(join(ROOT, 'js/categorias.js'), 'utf8'), ctx);
 const BY_URL = {};
 [...ctx.window.CMX_CATS, ...ctx.window.CMX_SUBS].forEach((c) => { BY_URL[c.url] = c; });
 
+/* eSIM de viaje (23-dic-2026): hasta hoy solo 2 de ~700 páginas enlazaban /esim/ y Google tenía sus destinos
+   como «descubierta, sin indexar». Va en el desplegable, el pie y «Sigue explorando», no en NAV_LINKS: ese
+   también pinta el menú plano del encabezado viejo y un octavo enlace no cabe. */
+const ESIM_LINK = ['eSIM de viaje', '/esim/'];
 const NAV_LINKS = [
   ['Celulares', '/celulares/'], ['Laptops', '/laptops/'], ['Electrodomésticos', '/electrodomesticos/'],
   ['Suplementos', '/suplementos/'], ['Bicicletas', '/bicis/'], ['Videojuegos', '/videojuegos/'],
@@ -213,7 +217,7 @@ const FOOTER_V2 = new Set([...HUBS_V2, ...LISTS_V2, ...OFERTAS_V2]);
 /* Páginas que solo publican precios de Mercado Libre: su pie no menciona Amazon. */
 const ML_ONLY = new Set([...LISTS_V2, ...OFERTAS_V2]);
 function headerV2Html(extra) {
-  const cats = NAV_LINKS.filter(([n]) => n !== 'Guías').map(([n, u]) => `<a href="${u}">${n}</a>`).join('\n          ');
+  const cats = NAV_LINKS.filter(([n]) => n !== 'Guías').concat([ESIM_LINK]).map(([n, u]) => `<a href="${u}">${n}</a>`).join('\n          ');
   /* SALTAR AL CONTENIDO (22-dic-2026). Quien navega con teclado o con lector
      de pantalla se come el logo, el desplegable de categorias, Ofertas, el
      buscador y el menu ANTES de llegar al contenido, y eso en cada pagina que
@@ -324,8 +328,9 @@ function relatedHtml(p) {
   // /ofertas/ cierra la lista en todas las páginas: es la puerta a lo que bajó de precio en todo el sitio.
   const ofertas = p === '/ofertas/' ? '' : card('/ofertas/', 'Ofertas', 'Lo que bajó de precio hoy',
     'Bajadas de 30 días de todas las categorías, con histórico', '🏷️');
+  const esim = card('/esim/', 'Nuevo', 'eSIM de viaje', 'Compara planes de datos por país y precio', '🌐');
   if (cats.length || ofertas) {
-    out += `<h3>Sigue con otras categorías</h3><div class="cmx-rel-grid">${cats.map((c) => card(c.url, 'Categoría', c.name, c.sub, c.icon)).join('')}${ofertas}</div>`;
+    out += `<h3>Sigue con otras categorías</h3><div class="cmx-rel-grid">${cats.map((c) => card(c.url, 'Categoría', c.name, c.sub, c.icon)).join('')}${esim}${ofertas}</div>`;
   }
   const lead = guide ? 'Pasa de la guía a la comparativa o sigue con otros temas.' : 'Guías de compra y categorías que combinan con esta.';
   return `<!-- cmx-related:start -->
@@ -333,7 +338,7 @@ function relatedHtml(p) {
 <!-- cmx-related:end -->`;
 }
 
-const FOOT_CATS = [['Celulares', '/celulares/'], ['Android', '/celulares/android/'], ['iPhone', '/celulares/iphone/'], ['Laptops', '/laptops/'], ['Electrodomésticos', '/electrodomesticos/'], ['Suplementos', '/suplementos/'], ['Bicicletas', '/bicis/'], ['Videojuegos', '/videojuegos/'], ['Tecnología', '/tecnologia/']];
+const FOOT_CATS = [['Celulares', '/celulares/'], ['Android', '/celulares/android/'], ['iPhone', '/celulares/iphone/'], ['Laptops', '/laptops/'], ['Electrodomésticos', '/electrodomesticos/'], ['Suplementos', '/suplementos/'], ['Bicicletas', '/bicis/'], ['Videojuegos', '/videojuegos/'], ['Tecnología', '/tecnologia/'], ESIM_LINK];
 function footerV2Html(mlOnly) {
   const li = (a) => a.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('');
   const col = (title, items, cls) => `<div class="cmx-ft2-col${cls || ''}"><h3><button type="button" aria-expanded="false" onclick="var c=this.closest('.cmx-ft2-col');this.setAttribute('aria-expanded',c.classList.toggle('open'))">${title}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></h3><ul>${li(items)}</ul></div>`;
@@ -341,7 +346,7 @@ function footerV2Html(mlOnly) {
 <div class="cmx-ft2" role="contentinfo" id="cmx-ft"><div class="cmx-ft2-in">
 <div class="cmx-ft2-grid">
 <div class="cmx-ft2-brand"><a class="cmx-ft2-logo" href="/" aria-label="comparalo.mx, inicio"><img src="/logopng.png" alt="" width="40" height="40" loading="lazy"><span>comparalo<i>.mx</i></span></a><p>Seguimos los precios de Mercado Libre a diario, con histórico, para que decidas con datos qué comprar y cuándo.</p></div>
-${col('Categorías', [['Celulares', '/celulares/'], ['Laptops', '/laptops/'], ['Electrodomésticos', '/electrodomesticos/'], ['Suplementos', '/suplementos/'], ['Bicicletas', '/bicis/'], ['Videojuegos', '/videojuegos/'], ['Tecnología', '/tecnologia/'], ['Todas las categorías', '/#categorias']], ' cmx-ft2-cats')}
+${col('Categorías', [['Celulares', '/celulares/'], ['Laptops', '/laptops/'], ['Electrodomésticos', '/electrodomesticos/'], ['Suplementos', '/suplementos/'], ['Bicicletas', '/bicis/'], ['Videojuegos', '/videojuegos/'], ['Tecnología', '/tecnologia/'], ESIM_LINK, ['Todas las categorías', '/#categorias']], ' cmx-ft2-cats')}
 ${col('Recursos', [['Guías y artículos', '/guias/'], ['Cómo comparamos', '/#metodo'], ['Quiénes somos', '/sobre-nosotros/'], ['Contacto', '/contacto/']])}
 ${col('Legal', [['Aviso de afiliados', '/aviso-afiliados/'], ['Privacidad', '/privacidad/'], ['Términos', '/terminos/']])}
 </div>
