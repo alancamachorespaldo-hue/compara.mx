@@ -328,7 +328,7 @@
           + (r.pos == null ? '' : '<div class="cl-v-rango" role="img" aria-label="Entre un mínimo de ' + c(r.min) + ' y un máximo de ' + c(r.max) + ' desde el ' + dia(MIN30_DESDE) + '"><i class="is-' + r.k + '" style="left:' + r.pos + '%"></i></div>'
           + '<p class="cl-v-ext" aria-hidden="true"><span>Mín. ' + c(r.min) + '</span><span>Máx. ' + c(r.max) + '</span></p>')
           : junta ? '<p class="cl-v-ver is-igual"><b>Historial en camino</b><span>Aún juntamos sus precios</span></p>' : '')
-        + (ml ? '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span></a>' : '') + '</div>'
+        + (ml ? '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' : '') + '</div>'
         + (ho ? '<a class="cl-btn-honor cl-v-honor" href="' + esc(ho.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (ho.precio || 0) + '"><b>' + (solo ? 'Ver en' : c(ho.precio) + ' en') + '</b>' + HONOR_IC + '</a>' : '')
         + amzTira(p, vv) + hist
         + '<div class="cl-v-acc"><button type="button" class="cl-v-b' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '">' + svg(on ? IC.check : IC.sliders, 17, 2.2) + '<span>' + (on ? 'Elegido' : 'Comparar') + '</span></button>'
