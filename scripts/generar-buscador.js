@@ -63,6 +63,7 @@ const ICONOS = {
 const DESTINO = {
   bicis: 'bicicletas/bici-electricas/index.html',
   bicisMontana: 'bicicletas/bici-montana/index.html',
+  bicisGravelRuta: 'bicicletas/bici-ruta/index.html',
 };
 
 /* Categorías cuya página no guarda `marca` porque no hace falta ahí: en

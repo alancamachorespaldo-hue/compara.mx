@@ -619,13 +619,17 @@ if (paraPagina.length) {
      falle no deshace nada: la base ya está pareja con la principal, y se avisa. */
   if (!ES_FAMILIAS) {
     const clave = cat.datos ?? cambios.categoria;
+    /* Una bici sin `tipo` se quedaba fuera de su página aunque la principal fuera TODA de montaña:
+       el 24-dic-2026 había 4 así, que el buscador ofrecía y el listado no enseñaba. */
+    const prin = leerArray(PAGINA, cat.varName);
+    const unSoloTipo = prin.ok && new Set(prin.datos.map(p => p.tipo).filter(Boolean)).size === 1;
     for (const [k, esp] of entradas()) {
       if (esp.principal !== false || (esp.datos ?? k) !== clave) continue;
       const absEsp = resolve(ROOT, esp.file);
       const actual = leerArray(absEsp, esp.varName);
       if (!actual.ok) { console.warn(`  ⚠ espejo ${esp.file}: ${actual.motivo}`); continue; }
       const tipos = new Set(actual.datos.map(p => p.tipo).filter(Boolean));
-      const paraEspejo = tipos.size === 1 ? paraPagina.filter(p => tipos.has(p.tipo)) : paraPagina;
+      const paraEspejo = tipos.size === 1 ? paraPagina.filter(p => tipos.has(p.tipo) || (!p.tipo && unSoloTipo)) : paraPagina;
       if (!paraEspejo.length) continue;
       const r2 = agregarProductos(absEsp, esp.varName, esp.tipo ?? 'plano', paraEspejo);
       console.log(r2.ok ? `✓ espejo ${esp.file}: ${r2.agregados} producto(s)` : `  ⚠ espejo ${esp.file}: ${r2.motivo}`);
