@@ -66,7 +66,7 @@ const CATS = {
       /* Vocabulario cerrado del filtro (In-ear / On-ear / Over-ear). Un TWS que se anuncia
          «On-Ear» es de clip u oreja abierta, así que con TWS solo vale In-ear explícito. */
       if (/over-?ear/i.test(n) && !tws(n)) e.formato = 'Over-ear';
-      else if (/supra-?aural|on-?ear/i.test(n) && !tws(n) && !/no in-?ear/i.test(n)) e.formato = 'On-ear';
+      else if (/supra-?a?ural|on-?ear/i.test(n) && !tws(n) && !/no in-?ear/i.test(n)) e.formato = 'On-ear';
       else if (/\bin-?ear\b|intracanal|intraudit/i.test(n) && !/semi|oreja abierta|clip/i.test(n)) e.formato = 'In-ear';
       if (/bluetooth|inal[aá]mbric/i.test(n) || tws(n)) e.inalambrico = 'Sí';
       if (/micr[oó]fono/i.test(n)) e.microfono = 'Sí';
