@@ -55,9 +55,9 @@
         if (vivo == null) {
           // Sin dato vivo no se deja una cifra vieja: deja de haber precio en ese punto.
           aviso(el, null);
-          if (el.classList.contains('cmx-precio-nd')) continue;
+          if (el.classList.contains('cmx-precio-nd') || /ya no se vende/i.test(el.textContent)) continue;
           el.classList.add('cmx-precio-nd');
-          el.textContent = 'Ver en Amazon';
+          el.textContent = 'Ya no se vende';
           continue;
         }
 

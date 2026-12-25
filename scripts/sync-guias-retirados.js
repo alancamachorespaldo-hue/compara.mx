@@ -30,6 +30,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from '
 import { join, resolve, dirname, relative } from 'path';
 import { fileURLToPath } from 'url';
 import { entradas } from './categorias.js';
+import { guias as todas, cargarBase, enVenta } from './_guias.js';
 import { leerArray, locateArray, topBlocks } from './_html-precios.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -38,14 +39,12 @@ const SOLO = (process.argv.find(a => a.startsWith('--guia=')) || '').split('=')[
 
 const MOD_RX = /(?:^|[{,\s])["']?modeloBase["']?\s*:\s*["'`]?([^,"'`\s}]+)/;
 
-function guias(dir, out = []) {
-  if (!existsSync(dir)) return out;
-  for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) guias(p, out);
-    else if (name === 'index.html' && readFileSync(p, 'utf8').includes('window.CMX_GUIA')) out.push(p);
-  }
-  return out;
+const base = cargarBase();
+/** La ficha de la base que declara la guía (dbCat, o la categoría de la guía). */
+function enBase(f, cat) {
+  if (f.dbId == null) return undefined;
+  if (f.dbCat) return base.porCat.get(f.dbCat)?.get(String(f.dbId)) || null;
+  return base.porCat.get(cat)?.get(String(f.dbId)) || base.global.get(String(f.dbId)) || null;
 }
 
 /** Pone o quita `retirado: true` en el bloque de una ficha, conservando el formato. */
@@ -78,7 +77,7 @@ function conTienda(o, pausas) {
 
 let totalGuias = 0, totalMarcados = 0, totalDevueltos = 0, problemas = 0;
 
-for (const abs of guias(join(ROOT, 'guias')).concat(guias(join(ROOT, 'guias-compra')), guias(join(ROOT, 'suplementos', 'proteina', 'proteina-concentrada-vs-aislada-vs-vegana')), guias(join(ROOT, 'suplementos', 'proteina', 'mejor-proteina-vegana')), guias(join(ROOT, 'laptops', 'como-elegir-laptop')), guias(join(ROOT, 'laptops', 'laptop-para-universidad')), guias(join(ROOT, 'laptops', 'laptop-gamer-menos-20000-pesos')))) {
+for (const { abs } of todas().filter(g => g.cg)) {
   const file = relative(ROOT, abs).replace(/\\/g, '/');
   if (SOLO && !file.includes(SOLO)) continue;
   const html = readFileSync(abs, 'utf8');
@@ -91,6 +90,7 @@ for (const abs of guias(join(ROOT, 'guias')).concat(guias(join(ROOT, 'guias-comp
   const reg = entradas().find(([, c]) => c.file === pagina);
   if (!reg) continue;
 
+  const catGuia = (html.match(/category: *'([^']+)'/) || [])[1];
   const fam = leerArray(abs, nomFam);
   const arr = leerArray(join(ROOT, pagina), reg[1].varName);
   if (!fam.ok || !arr.ok) {
@@ -113,8 +113,13 @@ for (const abs of guias(join(ROOT, 'guias')).concat(guias(join(ROOT, 'guias-comp
   // vive en ese listado por definición, así que de ella no se puede decir nada aquí.
   const quiere = new Map();
   for (const f of fam.datos) {
-    if (f.modeloBase == null || f.noComparar) continue;
-    quiere.set(String(f.modeloBase), !vivos.has(String(f.modeloBase)));
+    if (f.modeloBase == null) continue;
+    // Dos preguntas: ¿sigue en el listado? y ¿se puede comprar por NUESTRO enlace? La segunda
+    // cubre lo que la primera no ve: los `noComparar` (viven en otro listado) y el modelo que
+    // sigue publicado en otra capacidad mientras la que anuncia la guía ya murió.
+    const b = enBase(f, catGuia);
+    if (f.noComparar && b === undefined) continue;
+    quiere.set(String(f.modeloBase), (b !== undefined && !enVenta(b)) || (!f.noComparar && !vivos.has(String(f.modeloBase))));
   }
 
   const loc = locateArray(html, nomFam);
@@ -149,7 +154,7 @@ for (const abs of guias(join(ROOT, 'guias')).concat(guias(join(ROOT, 'guias-comp
   if (mal) { console.log(`  ✗ ${file}: el array no quedó como se pedía — no se escribe nada`); problemas++; continue; }
 
   console.log(`  ${file}`);
-  if (marcados.length) console.log(`     ⏹ retirado(s): ${marcados.join(', ')} (ya no están en ${pagina})`);
+  if (marcados.length) console.log(`     ⏹ retirado(s): ${marcados.join(', ')} (ya no se venden)`);
   if (devueltos.length) console.log(`     ▶ de vuelta: ${devueltos.join(', ')}`);
   totalMarcados += marcados.length;
   totalDevueltos += devueltos.length;

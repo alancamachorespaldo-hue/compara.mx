@@ -9,10 +9,15 @@
  *   · cada precio del HTML lleva `data-cmx-precio="<modeloBase>"`
  * Nada se empareja por nombre ni por número de id.
  *
- * Tope de seguridad: si el precio de la base se aleja más de MAX_SALTO del que tiene la guía,
- * NO se escribe. Un mlId mal asignado en la base (p. ej. un Pixel 9a a $20,794) no debe
- * colarse a una guía de "calidad-precio". Esos casos salen en guias-precios-report.json
- * para revisarlos a mano.
+ * Tope de seguridad: SOLO para un precio que la base no haya leído del enlace. Los precios salen
+ * desde nov-2026 de abrir la publicación a la que lleva nuestro enlace (`_precioLinkFecha`), y
+ * ese es ya el que enseña la categoría: frenarlo aquí dejaba dos cifras del mismo producto en el
+ * sitio (25-dic-2026: la PS5 a $20,999 en su listado y a $15,563 en tres guías). Un precio
+ * confirmado se escribe siempre, y si el salto pasa de MAX_SALTO además se reporta, porque
+ * alguna frase de la guía puede haber dejado de ser cierta.
+ *
+ * También lleva el ENLACE: si al producto se le pegó otro en la base, la guía lo cambia. Y un
+ * producto que ya no se vende no deja escrita su última cifra: dice «Ya no se vende».
  *
  * Uso:  node scripts/sync-guias-precios.js [--aplicar]      (sin --aplicar solo informa)
  */
@@ -20,34 +25,15 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { guias, cargarBase, enVenta, fmt, preciosLd } from './_guias.js';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '..');
 const MAX_SALTO = 0.25; // 25%
 
-const GUIAS = [
-  'guias/celulares/precios-iphone-mexico/index.html',
-  'guias/celulares/iphone-menos-20000-mexico/index.html',
-  'guias/celulares/mejores-celulares-menos-5000/index.html',
-  'guias/celulares/celulares-menos-3000-mexico/index.html',
-  'guias/celulares/mejores-celulares-calidad-precio/index.html',
-  'guias/cafeteras/espresso-menos-2000/index.html',
-  'suplementos/creatina/creatina-mexico-cual-comprar/index.html',
-  'guias/suplementos/proteina-menos-700/index.html',
-  'suplementos/proteina/proteina-whey-cual-comprar/index.html',
-  'suplementos/proteina/proteina-por-precio-mexico-2026/index.html',
-  'guias/videojuegos/que-consola-comprar-gta-6/index.html',
-  'guias/videojuegos/gta-6-guia-completa/index.html',
-  'guias/videojuegos/gta-6-impacto-economico-industria/index.html',
-  'guias/televisiones/smart-tv-menos-5000/index.html',
-  'guias/televisiones/smart-tv-menos-3000/index.html',
-  'guias/laptops/mejores-laptops-menos-10000/index.html',
-  'suplementos/proteina/proteina-concentrada-vs-aislada-vs-vegana/index.html',
-  'suplementos/proteina/mejor-proteina-vegana/index.html',
-  'laptops/como-elegir-laptop/index.html',
-  'laptops/laptop-para-universidad/index.html',
-  'laptops/laptop-gamer-menos-20000-pesos/index.html',
-];
+/* Las guías se descubren solas (_guias.js). Hasta el 25-dic-2026 esto era una lista escrita a
+   mano, y la guía que no estuviera en ella se quedaba con los precios del día que se publicó. */
+const GUIAS = guias().filter(g => g.cg && /dbId: *'/.test(readFileSync(g.abs, 'utf8'))).map(g => g.rel);
 
 const APLICAR = process.argv.includes('--aplicar');
 // --aceptar=<modeloBase>[:<guía>],… — salta el tope SOLO para esos precios, después de revisarlos a
@@ -63,23 +49,6 @@ const aceptado = (mb, rel) => ACEPTAR.some(a => a.mb === mb && (!a.g || rel.incl
    su CMX_GUIA. Solo si esa clave no existe en la base se cae al mapa global, que es como se
    comportaba antes (las guías de celulares declaran 'celulares' y la base tiene
    'celulares_android', pero sus dbId son cadenas únicas y no colisionan). */
-function cargarBase() {
-  const db = JSON.parse(readFileSync(join(AQUI, 'merged-admin.json'), 'utf8'));
-  const porCat = new Map();
-  const global = new Map();
-  for (const cat of Object.keys(db)) {
-    const m = new Map();
-    for (const p of db[cat] || []) if (p.id) { m.set(String(p.id), p); global.set(String(p.id), p); }
-    porCat.set(cat, m);
-  }
-  return { porCat, global };
-}
-
-/* Redondeado a pesos, igual que money() de cmx-guia.js: la base guarda precios con centavos
-   (televisiones: 4559.24) y una guía que escribiera "$4,559.24" dejaría al siguiente paso un
-   precio imposible de volver a emparejar. */
-const fmt = (n) => '$' + Math.round(Number(n)).toLocaleString('es-MX');
-
 function procesar(rel, base, reporte) {
   const abs = join(RAIZ, rel);
   let s = readFileSync(abs, 'utf8');
@@ -116,13 +85,37 @@ function procesar(rel, base, reporte) {
     const propio = info.dbCat ? base.porCat.get(info.dbCat) : null;
     const p = info.dbCat ? (propio && propio.get(String(info.dbId))) || null
       : (mapaCat && mapaCat.get(String(info.dbId))) || base.global.get(String(info.dbId));
-    if (!p) { reporte.push({ guia: rel, modeloBase: mb, motivo: 'dbId no existe en la base', dbId: info.dbId }); continue; }
+    if (!p) reporte.push({ guia: rel, modeloBase: mb, motivo: 'dbId no existe en la base: el producto se borró', dbId: info.dbId });
+    // Los textos marcados con el precio de esta ficha, tenga hoy una cifra o el aviso de agotado.
+    const reTexto = new RegExp('(<[^<>]*data-cmx-precio="' + mb + '"[^>]*>)(?:\\$[\\d,.]+|Ya no se vende|un precio que cambia a diario)', 'g');
+    if (!enVenta(p)) {
+      const sin = s.replace(reTexto, (_, abre) => abre + (/cg-p-inline/.test(abre) ? 'un precio que cambia a diario' : 'Ya no se vende'));
+      if (sin !== s) { s = sin; cambios++; console.log('  ⏹ ' + mb + ': ya no se vende'); }
+      continue;
+    }
+    // Enlace: manda el de la base, en el array y en cualquier botón escrito en la página.
+    const desde = s.search(new RegExp("modeloBase: *'" + mb + "'"));
+    const viejo = (s.slice(desde, desde + 2600).match(/linkML: *'(https:[^']+)'/) || [])[1];
+    if (viejo && viejo !== p.linkML) {
+      s = s.split(viejo).join(p.linkML);
+      cambios++;
+      console.log('  ↻ ' + mb + ': enlace nuevo ' + viejo + ' → ' + p.linkML);
+    }
     const nuevo = p.precioML;
     if (!nuevo || nuevo <= 0) { reporte.push({ guia: rel, modeloBase: mb, motivo: 'la base no tiene precioML' }); continue; }
-    if (nuevo === info.precioGuia) continue;
+    if (nuevo === info.precioGuia) {
+      const puesto = s.replace(reTexto, (_, abre) => abre + fmt(nuevo));
+      if (puesto !== s) { s = puesto; cambios++; console.log('  ✓ ' + mb + ': texto puesto en ' + fmt(nuevo)); }
+      continue;
+    }
 
     const salto = Math.abs(nuevo - info.precioGuia) / info.precioGuia;
-    if (salto > MAX_SALTO && aceptado(mb, rel)) {
+    if (salto > MAX_SALTO && p._precioLinkFecha) {
+      reporte.push({
+        guia: rel, modeloBase: mb, motivo: 'salto grande ya escrito (precio leído del enlace): revisa si algún texto dejó de ser cierto',
+        precioGuia: info.precioGuia, precioBase: nuevo, variacion: Math.round(salto * 100) + '%',
+      });
+    } else if (salto > MAX_SALTO && aceptado(mb, rel)) {
       console.log('  ✔ ' + mb + ': ' + fmt(info.precioGuia) + ' → ' + fmt(nuevo) + ' (' + Math.round(salto * 100) + '%) · aceptado a mano');
     } else if (salto > MAX_SALTO) {
       reporte.push({
@@ -140,9 +133,8 @@ function procesar(rel, base, reporte) {
     s = s.replace(reArr, (_, pre) => pre + nuevo);
 
     // Precios estáticos marcados con data-cmx-precio
-    const reHtml = new RegExp('(data-cmx-precio="' + mb + '"[^>]*>)\\$[\\d,.]+', 'g');
-    const n = (s.match(reHtml) || []).length;
-    s = s.replace(reHtml, (_, abre) => abre + fmt(nuevo));
+    const n = (s.match(reTexto) || []).length;
+    s = preciosLd(s.replace(reTexto, (_, abre) => abre + fmt(nuevo)), [[fmt(info.precioGuia), fmt(nuevo)]]);
 
     console.log('  ✓ ' + mb + ': ' + fmt(info.precioGuia) + ' → ' + fmt(nuevo) + '  (' + n + ' en el HTML + 1 en el array)');
     cambios++;

@@ -585,6 +585,11 @@
     if (typeof window.cmxPreciosGuia === 'function') window.cmxPreciosGuia(F.concat(C.preciosExtra || []), map, C.rango);
     /* guias-precios.js es compartido: aquí se ajusta lo propio de las guías de Mercado Libre */
     $$('.cmx-precio-nd').forEach(function (el) { el.textContent = el.classList.contains('cg-p-inline') ? 'un precio que cambia a diario' : 'Consulta el precio en Mercado Libre'; });
+    /* Lo retirado no enseña su última cifra, aunque el catálogo todavía la recuerde. */
+    $$('[data-cmx-precio]').forEach(function (el) {
+      var it = REG[el.getAttribute('data-cmx-precio')];
+      if (it && it.retirado && !el.classList.contains('cg-p-inline')) el.textContent = 'Ya no se vende';
+    });
     $$('[data-cmx-precio] + .cmx-rango').forEach(function (el) { el.parentNode.removeChild(el); });
     OFFERS = buildOffers(cat, baj); VERIFIED = OFFERS.length > 0;
     paint();
