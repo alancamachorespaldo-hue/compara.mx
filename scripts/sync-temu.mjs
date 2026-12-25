@@ -40,7 +40,7 @@ const MARCAS = [[/zealot/i, 'ZEALOT'], [/xiaomi/i, 'Xiaomi'], [/link\s?bits/i, '
   [/kbroad/i, 'KBroad'], [/newrixing/i, 'Newrixing'], [/aek-?cyber/i, 'AEK-CYBER'], [/philips/i, 'Philips'],
   [/\bacer\b/i, 'Acer'], [/\bwosd\b/i, 'WOSD'], [/senyang/i, 'Senyang'], [/moreka/i, 'MOREKA'],
   [/realme/i, 'Realme'], [/\bhonor\b/i, 'HONOR'], [/coanr/i, 'COANR'], [/coiusor/i, 'COIUSOR'], [/\berun\b/i, 'ERUN'],
-  [/jinmiyun/i, 'Jinmiyun']];
+  [/jinmiyun/i, 'Jinmiyun'], [/gamesir/i, 'GameSir'], [/easysmx/i, 'EasySMX'], [/flydigi/i, 'Flydigi']];
 const marcaDe = n => (MARCAS.find(([re]) => re.test(n)) || [, null])[1];
 const num = s => parseFloat(String(s).replace(',', '.'));
 /* La foto que da el panel puede ser un PNG de 4167 px (varios MB): se le pide al propio CDN
@@ -153,6 +153,29 @@ const CATS = {
       if (/t[aá]ctil|digital|pantalla/i.test(n)) f.displayDigital = true;
       if (/mantenimiento al calor|mantener (?:el )?calor|mantener caliente/i.test(n)) f.mantenerCaliente = true;
       return f;
+    },
+  },
+  videojuegos_controles: {
+    pagina: 'videojuegos/controles/index.html',
+    ficha(p) {
+      /* Lo que el título NIEGA no cuenta: «(Aviso) No compatible con Xbox, PS5», y «emuladores
+         para consolas PS5» no es compatibilidad con la consola. */
+      const n = p.nombre.replace(/no compatible con[^.|,(]*(?:,[^.|,(]*)?/gi, ' ').replace(/emuladores? para consolas?[^,.]*/gi, ' ').replace(/xbox cloud gaming/gi, ' ');
+      /* «sin varillas» es la traducción automática de Temu para «wireless»: así sale en mandos
+         que el propio título describe con receptor de 2.4G. */
+      const e = {}, pl = [];
+      if (/xbox|x-box|\bxb\b/i.test(n)) pl.push('Xbox');
+      if (/switch|\bns\b/i.test(n)) pl.push('Nintendo Switch');
+      if (/\bpc\b|windows|steam/i.test(n)) pl.push('PC');
+      if (/android|harmonyos/i.test(n)) pl.push('Android');
+      if (/\bios\b|iphone/i.test(n)) pl.push('iOS');
+      if (/m[oó]vil|tel[eé]fono/i.test(n) && !pl.includes('Android')) pl.push('celular');
+      if (pl.length) e.dispositivosCompatibles = pl.join(', ');
+      if (/inal[aá]mbric|sin varillas|2[.,]4\s?g|\bbt\b|bluetooth|triple modo|tri-?mode/i.test(n)) e.inalambrico = 'Sí';
+      else if (/con cable|cableado/i.test(n)) e.inalambrico = 'No';
+      if (/vibraci/i.test(n)) e.vibracion = 'Sí';
+      if (/giroscopio/i.test(n)) e.sensorMovimiento = 'Sí';
+      return { imagen: p.img, especs: e };
     },
   },
   freidoras: {
