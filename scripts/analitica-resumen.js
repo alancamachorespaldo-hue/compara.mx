@@ -38,6 +38,7 @@ if (s) {
   console.log('| Clics a tienda | ' + n(s.clicsTienda) + ' | ' + pc(s.cambio.clicsTienda) + ' |');
   console.log('| · Mercado Libre | ' + n(s.clicsML) + ' | — |');
   console.log('| · Amazon | ' + n(s.clicsAmz) + ' | — |');
+  console.log('| · HONOR | ' + n(s.clicsHonor) + ' | — |');
   console.log('| Impresiones en Google | ' + n(s.impresiones) + ' | ' + pc(s.cambio.impresiones) + ' |');
   console.log('| Clics desde Google | ' + n(s.clicsBusqueda) + ' | ' + pc(s.cambio.clicsBusqueda) + ' |');
   console.log('| CTR | ' + (typeof s.ctr === 'number' ? (s.ctr * 100).toFixed(1) + '%' : '—') + ' | — |');
