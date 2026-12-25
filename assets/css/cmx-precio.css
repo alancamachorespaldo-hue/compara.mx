@@ -397,3 +397,11 @@
   .pp-amz-cta { width: 100%; }
   .pp-amz-cta .pp-ml { width: 100%; }
 }
+
+/* Página conservada sin historial: el botón a su categoría, en el verde de la casa. */
+.pp-ml--cat, .pp-ml--cat:hover { background: #006847; color: #fff; }
+.pp-veredicto .pp-ml--cat { display: flex; width: fit-content; margin-top: 12px; }
+.pp-cifras--una { grid-template-columns: minmax(0, 220px); }
+.pp-hd + .pp-cifras--una, .pp-hd + .pp-veredicto { margin-top: 16px; }
+.pp-veredicto a:not(.pp-ml) { color: #006847; }
+@media (max-width: 760px) { .pp-veredicto .pp-ml--cat { width: 100%; } }

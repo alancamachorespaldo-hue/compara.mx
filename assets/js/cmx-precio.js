@@ -185,7 +185,7 @@
         + '<img src="/favicon.svg" alt="" width="16" height="11">Compáralo</a>'
       : '';
     var dif = o.p - MI_PRECIO;
-    var txt = dif === 0 ? 'cuesta lo mismo'
+    var txt = !MI_PRECIO ? '' : dif === 0 ? 'cuesta lo mismo'
       : (dif < 0 ? pesos.format(-dif) + ' más barato' : pesos.format(dif) + ' más caro');
     var esp = (o.e || []).map(function (par) {
       return '<span class="pp-f-e"><b>' + esc(par[0]) + ':</b> ' + esc(par[1]) + '</span>';
@@ -224,7 +224,7 @@
       return;
     }
     lista.innerHTML = '<p class="pp-sheet-n">' + hay.length + (hay.length === 1 ? ' producto' : ' productos')
-      + (q ? ' con «' + esc(campo.value) + '»' : ' con historial, del más parecido en precio')
+      + (q ? ' con «' + esc(campo.value) + '»' : (MI_PRECIO ? ' con historial, del más parecido en precio' : ' con historial, del más barato al más caro'))
       + '</p>' + hay.map(fila).join('');
   }
 

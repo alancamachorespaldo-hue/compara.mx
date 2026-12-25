@@ -548,6 +548,11 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   precios solo abre los de la base). Corre antes de `sync-pausas.js` en los tres workflows de datos, y
   `check-site.js` **falla** si una página enseña un enlace de ML que no está en su categoría de la base.
   Un producto que en la base perdió el de ML y conserva el de Amazon pierde solo la tienda de ML.
+- **Páginas de historial que se conservan (25-dic-2026).** `generar-paginas-producto.mjs` borra la página
+  de un producto que deja de tener historial suficiente. Las de su lista `CONSERVADAS` no se borran: ya
+  estaban indexadas, así que se escriben sin curva ni cifras viejas, con el precio de hoy solo si su enlace
+  es el de la base, y con un botón a su categoría. Cuando el producto vuelve a cumplir, la página completa
+  se escribe sola en la misma dirección.
 - `extraer-artifact.js <archivo.html>` — pasa los datos de un artifact guardado a `merged-admin.json`. Además detecta
   bajadas de precio de Amazon capturadas con una versión del artifact que no las registraba (compara contra la base
   actual y escribe `_precioAmzAntes`/`_precioAmzFecha`). La base de comparación es `merged-admin.json` tal como está:

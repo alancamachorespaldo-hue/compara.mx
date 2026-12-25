@@ -476,6 +476,23 @@ const SLUG_FIJO = {
   'proteina|164': 'birdman-birdman-creatina-monohidratada-proteina-performance-1-14kg-sab',
 };
 
+/* PÁGINAS QUE SE CONSERVAN AUNQUE HOY NO TENGAN HISTORIAL (25-dic-2026, decisión de Alan). Ya estaban
+ * indexadas: a cinco se les corrigió el enlace y su serie empezó de cero, y una se quedó sin enlace.
+ * Borrarlas dejaría un 404 a quien llega de Google. Van sin curva ni cifras viejas, y con el precio
+ * de hoy solo si su enlace es el que se revisa a diario. En cuanto el producto vuelve a cumplir, su
+ * página completa se escribe en la misma dirección: no hay que quitarlo de aquí. */
+const CONSERVADAS = {
+  'celulares_iphone|apple-iphone-18-pro-256gb-esim': 'iphone-18-pro-256-gb',
+  'celulares_iphone|apple-iphone-18-pro-max-256gb-esim-ml-1': 'iphone-18-pro-max-256-gb',
+  'celulares_android|android-motorola-edge-70-fusion-256gb-8gb': 'motorola-edge-70-fusion-256-gb-8-gb-ram',
+  'omega3|8': 'vitanna-omega-3-epax-salmon-noruego-epa-600mg-dha-400mg-120-capsulas',
+  'creatina|6': 'dragon-pharma-creatina-monohidratada-micronizada-sin-sabor-300-g',
+  'proteina|21': 'birdman-falcon-performance-chocolate',
+};
+/* ¿El enlace de la página es el que la corrida de precios abre a diario? */
+const enlaceVigente = (ficha, it) => !!(ficha && it.l && ficha.linkML === it.l && !ficha.pausaML
+  && ficha.activo !== false && !ficha._eliminado);
+
 function slugificar(s) {
   return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70).replace(/-+$/g, '');
@@ -741,6 +758,63 @@ function enlacesListado(s, cat, aptos) {
   }
   if (nuevo !== antes && !DRY) writeFileSync(ruta, nuevo);
   if (nuevo !== antes) listados++;
+}
+
+/* La página de una CONSERVADA: la misma de siempre —cabecera, características, comparables y
+   panel— sin nada que dependa de un historial que hoy no existe. */
+function paginaConservada(p, s, vecinos, vivo) {
+  const url = `${BASE}/precios/${s.sec}/${p.slug}/`;
+  const nomD = cortarPalabras(p.n, 52);
+  const cola = vivo ? ': precio de hoy' : ': otras opciones';
+  p.titulo = cortarPalabras(p.n, 68 - cola.length) + cola;
+  const f = { f: HASTA, v: p.hoy };
+  let html = pagina(p, s, { n: 1, huecos: 0, min: f, max: f, cambios: 0, ultimo: f, primero: f }, [f], p.hoy, vecinos);
+  const entre = (a, b, nuevo) => {
+    const i = html.indexOf(a), j = html.indexOf(b, i);
+    if (i < 0 || j < 0) throw new Error(`${p.slug}: no encuentro «${a}» … «${b}»`);
+    html = html.slice(0, i) + nuevo + html.slice(j);
+  };
+  const desc = vivo
+    ? `${nomD} cuesta hoy ${money(p.hoy)} en Mercado Libre. Compáralo con ${p.todas} ${p.plural} que seguimos a diario.`
+    : `Hoy no tenemos un enlace para comprar ${nomD}. Compara otras opciones con precio de hoy.`;
+  html = html.replace(/(<meta (?:name|property)="(?:og:|twitter:)?description" content=")[^"]*/g, (_, a) => a + esc(desc));
+
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">\n([\s\S]*?)\n<\/script>/)[1]);
+  ld['@graph'] = ld['@graph'].filter((n) => n['@type'] !== 'FAQPage' && (vivo || n['@type'] !== 'Product'));
+  for (const n of ld['@graph']) {
+    if (n['@type'] === 'WebPage') { n.description = desc; if (!vivo) delete n.about; }
+    if (n['@type'] === 'Product') n.description = desc;
+  }
+  entre('<script type="application/ld+json">', '</script>\n<link rel="stylesheet"', `<script type="application/ld+json">\n${JSON.stringify(ld)}\n`);
+
+  const aCategoria = `<a class="pp-ml pp-ml--cat" href="${p.listado}">Ver ${p.todas} ${esc(p.plural)}</a>`;
+  entre('<p class="pp-sub">', '\n      </div>', vivo
+    ? `<p class="pp-sub">Precio de su publicación en Mercado Libre, comprobado el ${fechaLarga(HASTA)}.</p>`
+    : '<p class="pp-sub">Hoy no tenemos un enlace para comprarlo, así que no mostramos precio.</p>');
+  if (!vivo) entre('<div class="pp-hd-cta">', '\n    </header>', `<div class="pp-hd-cta">${aCategoria}</div>`);
+  /* De las cifras a las características solo queda el precio de hoy, y el aviso si hay enlace:
+     sin él no se le mide el precio y ese aviso no saldría nunca. */
+  entre('<section class="pp-cifras"', p.especs.length ? '<section class="pp-especs">' : '<section class="pp-ofrece">', vivo
+    ? `<section class="pp-cifras pp-cifras--una" aria-label="Precio de hoy">
+      <div class="pp-c pp-c-hoy"><span>Hoy</span><strong>${money(p.hoy)}</strong></div>
+    </section>
+
+    <p class="pp-veredicto">Todavía no tenemos suficientes días registrados de esta publicación para mostrar su historial. La gráfica aparecerá aquí cuando los tengamos. ${aCategoria}</p>
+
+    <div class="pp-alerta" data-pp-alerta></div>
+
+    ` : `<p class="pp-veredicto">Mientras vuelve, compara <a href="${p.listado}">${p.todas} ${esc(p.plural)}</a>: tienen enlace y precio de hoy.</p>
+
+    `);
+  entre('<section class="pp-ofrece">', '<p class="pp-volver">', '');
+  if (!vivo) {
+    entre('<p class="pp-nota">', '</p>', '<p class="pp-nota">Los enlaces son de afiliado: si compras ahí, nos pagan una comisión sin que a ti te cueste más.');
+    if (p.especs.length) entre('<p class="pp-fuente">Características', '</p>', '<p class="pp-fuente">Características de la ficha de catálogo de Mercado Libre.');
+    // El precio de este producto ya no se sabe: nada se compara contra él.
+    entre('<p class="pp-rail-int">', '</p>', '<p class="pp-rail-int">Otras opciones, cada una con su propio historial.');
+    html = html.replace(/\n *<span class="pp-v-d">[^<]*<\/span>/g, '').replace(/ data-precio="[^"]*"/, ' data-precio=""');
+  }
+  return html;
 }
 
 function pagina(p, s, r, dias, hoy, vecinos) {
@@ -1208,21 +1282,28 @@ for (const s of LISTA) {
 
   const usados = new Map();
   const aptos = [];
+  const sinHistorial = [];   // las CONSERVADAS que hoy no llegan a página completa
   for (const id of Object.keys(cat.items || {})) {
     total++;
     const it = cat.items[id];
     const hoy = Number(it.p);
+    const slugC = CONSERVADAS[s.cat + '|' + id];
+    const vivoC = slugC ? enlaceVigente(fichaDe(s.cat, id, it.l), it) : true;
+    if (slugC && !vivoC && it.n) { sinHistorial.push({ id, it, slug: slugC, vivo: false }); fue++; continue; }
     if (!it.n || !it.l || !(hoy > 0)) { fue++; continue; }
     const dias = serieDiaria(serieDe(cat.hist, id));
     const r = resumen(dias);
     /* El doble filtro: datos suficientes y algo que contar. */
-    if (!r || r.n < MIN_DIAS || r.min.v === r.max.v) { fue++; continue; }
+    if (!r || r.n < MIN_DIAS || r.min.v === r.max.v) {
+      if (slugC) sinHistorial.push({ id, it, slug: slugC, vivo: true });
+      fue++; continue;
+    }
 
     const ficha = fichaDe(s.cat, id, it.l);
     const amz = amazonDe(ficha);
     if (amz && amz.malo) avisos.push(`${s.sec}: el enlace de Amazon de «${(ficha.nombre || id).slice(0, 44)}» ${amz.malo}; la página va sin el bloque de Amazon`);
     const nombre = nombreDe(it, ficha, s);
-    let slug = SLUG_FIJO[s.cat + '|' + id] || slugificar(nombre);
+    let slug = SLUG_FIJO[s.cat + '|' + id] || slugC || slugificar(nombre);
     if (!slug) slug = 'producto-' + id;
     /* Si DESPUES de nombrar la variante dos siguen llamandose igual, es que no
        tenemos con que distinguirlos: dos fichas del mismo producto. Entonces se
@@ -1273,6 +1354,29 @@ for (const s of LISTA) {
     if (antes !== html) {
       esc_++;
       if (!DRY) { mkdirSync(join(dir, p.slug), { recursive: true }); writeFileSync(destino, html); }
+    }
+  }
+  for (const c of sinHistorial) {
+    const ficha = fichaDe(s.cat, c.id, c.it.l);
+    const nombre = nombreDe(c.it, ficha, s);
+    const [, plural] = nombresDe(s.cat, cat.titulo);
+    const art = articuloPlural(s.cat, plural);
+    const hoy = Number(c.it.p) || 0;
+    const p = { ...c.it, n: nombre, id: c.id, slug: c.slug, favKey: cat.cat, catTitulo: cat.titulo, listado: cat.url,
+      plural, art, todas: art === 'las' ? 'todas las' : 'todos los', hoy, conPagina: aptos.length,
+      marca: marcaDe(ficha), gtin: gtinDe(ficha), condicion: condicionDe(ficha), amz: null,
+      // Sin precio de hoy tampoco hay costo por porción ni por gramo.
+      especs: caracteristicas(ficha, s.cat).filter(([k]) => c.vivo || !/costo|precio/i.test(k)),
+      listadoId: c.vivo ? (DEL_LISTADO.get(String(c.id)) || {}).listadoId || null : null, oferta: null };
+    const vecinos = aptos.slice().sort((a, b) => Math.abs(a.hoy - hoy) - Math.abs(b.hoy - hoy)).slice(0, 5)
+      .map((o) => ({ ...o, url: `/precios/${s.sec}/${o.slug}/`, dif: o.hoy - hoy }));
+    const html = paginaConservada(p, s, vecinos, c.vivo);
+    const destino = join(dir, c.slug, 'index.html');
+    vistos.add(c.slug);
+    urls.push(`${BASE}/precios/${s.sec}/${c.slug}/`);
+    if (!existsSync(destino) || readFileSync(destino, 'utf8') !== html) {
+      esc_++;
+      if (!DRY) { mkdirSync(join(dir, c.slug), { recursive: true }); writeFileSync(destino, html); }
     }
   }
   /* El puente para que el listado pueda enlazar cada tarjeta a su pagina: el
