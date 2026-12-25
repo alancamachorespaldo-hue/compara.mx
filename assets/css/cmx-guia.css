@@ -366,7 +366,7 @@ body.cg{--cl-green:#006847;--cl-green-dark:#004D38;--cl-green-deep:#013A2B;--cl-
    encima y lleva al análisis. */
 .cg-elige{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff;border:2px solid var(--ml);border-radius:var(--r);padding:14px 18px;margin:18px 0 6px;box-shadow:var(--sh);cursor:pointer;transition:box-shadow .15s,border-color .15s}
 .cg-elige:hover{border-color:#e0b400;box-shadow:0 4px 16px rgba(240,192,0,.28)}
-.cg-elige-img{width:112px;height:112px;display:grid;place-items:center;background:#fff;border-radius:10px}
+.cg-elige-img{width:112px;height:112px;display:grid;grid-template:100% / 100%;place-items:center;background:#fff;border-radius:10px}
 .cg-elige-img img{max-width:100%;max-height:100%;object-fit:contain}
 .cg-elige-b{min-width:0}
 .cg-elige-tag{display:inline-flex;align-items:center;gap:5px;background:var(--ac);color:#fff;font-size:12px;font-weight:800;letter-spacing:.2px;padding:3px 10px 3px 8px;border-radius:999px}
