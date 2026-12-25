@@ -100,6 +100,49 @@ const CATS = {
       return { imagen: p.img, especs: e };
     },
   },
+  mascotas_perros_juguetes: {
+    pagina: 'mascotas/perros/juguetes/index.html',
+    ficha(p) {
+      const n = p.nombre, e = {};
+      if (/dispensador|alimentaci[oó]n|premio|puzzle|rompecabezas/i.test(n)) e.tipo = 'Dispensador de premios';
+      else if (/(\d+)\s?(?:piezas|pcs)|juego de|set de/i.test(n)) e.tipo = 'Kit de varios juguetes';
+      else if (/peluche|felpa/i.test(n)) e.tipo = 'Peluche';
+      else if (/pelota/i.test(n)) e.tipo = 'Pelota';
+      const k = /(\d+)\s?(?:piezas|pcs)/i.exec(n) || /(?:juego|set) de (\d+)/i.exec(n); if (k && +k[1] > 1) e.piezas = +k[1];
+      if (/chirri|sonor|graznador|squeak/i.test(n)) e.sonido = 'Sí';
+      if (/interactiv/i.test(n)) e.interactivo = 'Sí';
+      return { imagen: p.img, especs: e };
+    },
+  },
+  mascotas_perros_ropa: {
+    pagina: 'mascotas/perros/ropa/index.html',
+    ficha(p) {
+      const n = p.nombre, e = {};
+      if (/impermeable|cortavientos/i.test(n)) e.impermeable = 'Sí';
+      if (/^impermeable/i.test(n)) e.tipo = 'Impermeable';
+      else if (/vestido|\bmono\b|mameluco/i.test(n)) e.tipo = 'Vestido o mameluco';
+      else if (/chaleco/i.test(n)) e.tipo = 'Chaleco';
+      else if (/chaqueta|chamarra/i.test(n)) e.tipo = 'Chamarra';
+      else if (/sudadera|buzo|capucha/i.test(n)) e.tipo = 'Sudadera';
+      else if (/su[eé]ter|jersey/i.test(n)) e.tipo = 'Suéter';
+      else if (/abrigo/i.test(n)) e.tipo = 'Abrigo';
+      if (/reversible/i.test(n)) e.reversible = 'Sí';
+      if (/forro polar|polar/i.test(n)) e.material = 'Polar';
+      else if (/poli[eé]ster/i.test(n)) e.material = 'Poliéster';
+      return { imagen: p.img, especs: e };
+    },
+  },
+  mascotas_perros_transportadoras: {
+    pagina: 'mascotas/perros/transportadoras/index.html',
+    ficha(p) {
+      const n = p.nombre, e = {};
+      if (/cochecito|carriola/i.test(n)) e.tipo = 'Carriola';
+      else if (/mochila/i.test(n)) e.tipo = 'Mochila';
+      else if (/bols[ao]|transport[ií]n suave|bandolera/i.test(n)) e.tipo = 'Bolso';
+      if (/aerol[ií]nea|avi[oó]n/i.test(n)) e.avion = 'Sí';
+      return { imagen: p.img, especs: e };
+    },
+  },
   freidoras: {
     pagina: 'electrodomesticos/freidoras/index.html',
     ficha(p) {
