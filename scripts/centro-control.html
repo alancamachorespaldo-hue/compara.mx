@@ -1492,9 +1492,8 @@ function mlAfilAplicar(){
     var url=(crudo[i].match(/https?:\/\/\S+/)||[])[0];
     var esEnlace=url&&(/meli\.la\//i.test(url)||/\/social\//i.test(url));
     if(esEnlace){ if(ediGuardarCampo(p,'linkML',url.replace(/[),.;]+$/,'')))con++; }
-    else { noApto++; noAp[mlAfilKey(p)]=Date.now(); }
+    else { noApto++; noAp[mlAfilKey(p)]=Date.now(); store('mlafil-noapto',noAp); }
   });
-  store('mlafil-noapto',noAp);
   pintarProductos();
   mlAfilPanel();
   toast(con+' enlace'+(con===1?'':'s')+' en la cola · '+noApto+' no aptos (se saltan)'+(faltan?' · '+faltan+' ya no están en la base':'')+' · ya tienes la siguiente tanda');
@@ -3529,7 +3528,7 @@ function pWebHTML(p){
     (p.cat&&D.categorias.filter(function(c){return c.clave===p.cat})[0]&&D.categorias.filter(function(c){return c.clave===p.cat})[0].url?
       '<a class="btn sm" href="https://comparalo.mx'+esc(D.categorias.filter(function(c){return c.clave===p.cat})[0].url)+'" target="_blank" rel="noopener">Ver la página ↗</a>':'')+
   '</div>'+
-  '<p class="sm" style="margin:0">Este corte es del '+fecha(D.generado)+'. La revisión de enlaces corre sola los domingos y la de catálogo a diario; la de precios y enlaces corre sola cada mañana; para lanzarla ahora está en <b>Más ▾ → Revisar precios ahora</b>.</p>';
+  '<p class="sm" style="margin:0">Este corte es del '+fecha(D.generado)+'. La revisión de precios y enlaces corre sola cada mañana; para lanzarla ya, está en <b>Más ▾ → Revisar precios ahora</b>.</p>';
 }
 function detalle(p){
   pSel=p; mlAfil=false;   // elegir una ficha cierra el panel de enlazado en bloque
