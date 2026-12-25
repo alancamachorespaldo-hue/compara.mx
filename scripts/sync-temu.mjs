@@ -42,7 +42,10 @@ const MARCAS = [[/zealot/i, 'ZEALOT'], [/xiaomi/i, 'Xiaomi'], [/link\s?bits/i, '
   [/jinmiyun/i, 'Jinmiyun']];
 const marcaDe = n => (MARCAS.find(([re]) => re.test(n)) || [, null])[1];
 const num = s => parseFloat(String(s).replace(',', '.'));
-const tws = n => /\btws\b|true wireless|verdaderamente inal/i.test(n);
+/* La foto que da el panel puede ser un PNG de 4167 px (varios MB): se le pide al propio CDN
+   de Temu en 600 px, que es lo que pinta una tarjeta. */
+const imgChica = u => /^https:\/\/img\.kwcdn\.com\//.test(u || '') && !u.includes('?') ? u + '?imageView2/2/w/600/q/80' : u;
+const tws = n =>/\btws\b|true wireless|verdaderamente inal/i.test(n);
 
 /* Una entrada por categoría: la página y cómo se arma la ficha con la forma que YA usa esa
    página (cada una guarda sus datos distinto: `especs` o campos planos, `imagen` o `img`). */
@@ -83,6 +86,19 @@ const CATS = {
       return { imagen: p.img, especs: e };
     },
   },
+  hogar_salas: {
+    pagina: 'hogar/salas/index.html',
+    ficha(p) {
+      const n = p.nombre, e = {}, fmt = [];
+      if (/esquiner|en l\b|forma de l/i.test(n)) fmt.push('Esquinera / en L');
+      if (/sof[aá] ?cama/i.test(n)) fmt.push('Sofá cama');
+      if (/modula/i.test(n)) fmt.push('Modular');
+      if (/reclinable/i.test(n)) { fmt.push('Reclinable'); e.reclinable = 'Sí'; }
+      if (fmt.length) e.formato = fmt;
+      const c = /(\d)\s?(?:plazas|cuerpos)/i.exec(n); if (c) e.cuerpos = +c[1];
+      return { imagen: p.img, especs: e };
+    },
+  },
   freidoras: {
     pagina: 'electrodomesticos/freidoras/index.html',
     ficha(p) {
@@ -108,15 +124,23 @@ for (const cat of cats) {
   const fecha = cap.capturado.slice(0, 10);
   const prods = cap.productos.filter(p => p.linkTemu && /^https:\/\/temu\.to\/k\//.test(p.linkTemu) && typeof p.precio === 'number' && p.precio > 0);
 
-  const fichas = prods.map(p => Object.assign({
-    id: 'temu-' + p.goodsId,
-    nombre: p.nombre,
-    marca: marcaDe(p.nombre),
-    linkML: null, precioML: null, linkAmz: null, precioAmz: null,
-  }, cfg.ficha(p), {
-    estrellas: p.calificacion, resenas: p.resenas, vendidos: p.ventas,
-    ofertas: [{ tienda: 'temu', goodsId: p.goodsId, link: p.linkTemu, precio: p.precio, fecha }],
-  }));
+  const fichas = prods.map(p => {
+    const q = Object.assign({}, p, { img: imgChica(p.img) });
+    const f = Object.assign({
+      id: 'temu-' + p.goodsId,
+      nombre: p.nombre,
+      marca: p.marca || marcaDe(p.nombre),
+      linkML: null, precioML: null, linkAmz: null, precioAmz: null,
+    }, cfg.ficha(q), {
+      estrellas: p.calificacion, resenas: p.resenas, vendidos: p.ventas,
+      ofertas: [{ tienda: 'temu', goodsId: p.goodsId, link: p.linkTemu, precio: p.precio, fecha }],
+    });
+    /* Lo LEÍDO de las fotos de la galería (medidas, ficha técnica) viene en `p.especs` de la
+       captura y manda sobre lo deducido del título: es el dato que el vendedor publica con su
+       número, no texto de anuncio. En las páginas de campos planos (freidoras) va al producto. */
+    if (p.especs) { if (f.especs) Object.assign(f.especs, p.especs); else Object.assign(f, p.especs); }
+    return f;
+  });
 
   const bloque = `/*TEMU:start (lo escribe scripts/sync-temu.mjs desde scripts/temu/${cat}.json; no editar a mano)*/\n`
     + 'productos.push(\n' + fichas.map(f => '  ' + JSON.stringify(f)).join(',\n') + '\n);\n/*TEMU:end*/\n';
