@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-/* sync-temu.mjs [--aplicar] — PILOTO (25-dic-2026).
+/* sync-temu.mjs [--categoria=a,b] [--aplicar] — Temu como tercera tienda (25-dic-2026).
+
    Mete en el listado de una categoría los productos de Temu que dejó la captura del panel de
-   afiliado (scripts/temu-captura.json), ENTREMEZCLADOS con los de Mercado Libre (decisión de
-   Alan, 25-dic-2026).
+   afiliado (scripts/temu/<categoria>.json), ENTREMEZCLADOS con los de Mercado Libre (decisión de
+   Alan, 25-dic-2026). Sin --categoria hace todas las que tengan captura.
 
    Cómo: un bloque propio entre `/*TEMU:start*\/` y `/*TEMU:end*\/`, justo antes del bloque de
    pausas, que hace `productos.push(...)`. No toca el array de ML a propósito: ese array lo
@@ -11,74 +12,137 @@
    `ofertas: [{ tienda: 'temu', link, precio, fecha }]`, que es lo que pinta `cmx-list.js`
    (temuBox), y la página declara `intercalar: N` para que no se vayan todas al final.
 
+   De dónde sale la captura: NO hay API. Se saca del panel de afiliado con la sesión de Alan,
+   en el navegador de la app (el panel firma cada petición con un token antibots, así que no
+   corre en GitHub Actions). Reglas de la política de Temu que mandan aquí:
+   · Nunca abrir los `temu.to` por programa para comprobarlos: es tráfico inválido.
+   · Sin la marca Temu en correos: por eso estas tarjetas no llevan «Avísame si baja».
+
    Lo que NO se escribe, a propósito:
    · `precioLista` («precio de mercado», −77 %, −88 %): no es un precio anterior medido.
-   · Asistente de voz: ninguna lo trae y no se deduce.
-   · Características que el título no dice con un número o una palabra clara.
+   · La marca, si el título no nombra una conocida: Temu no da el dato y no se inventa.
+   · Características que el título no dice con un número o una palabra clara. Los títulos de
+     Temu son texto de vendedor; ante la duda, el dato se queda vacío («Sin dato»).
    El precio es el del día de la captura y la tarjeta lo dice («Precio del 25 dic»).
 */
 import fs from 'node:fs';
 import path from 'node:path';
 
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..');
-const APLICAR = process.argv.includes('--aplicar');
-const PAGINA = 'tecnologia/bocinas/index.html';
+const ARGS = process.argv.slice(2);
+const APLICAR = ARGS.includes('--aplicar');
+const SOLO = (ARGS.find(a => a.startsWith('--categoria=')) || '').split('=')[1];
 const INTERCALAR = 3;   // una de Temu cada 3 de Mercado Libre
 
+/* Marcas que se reconocen en el título. Lo que no está aquí queda sin marca. */
 const MARCAS = [[/zealot/i, 'ZEALOT'], [/xiaomi/i, 'Xiaomi'], [/link\s?bits/i, 'Linkbits'], [/t&g|\btg\d/i, 'T&G'],
-  [/kbroad/i, 'KBroad'], [/newrixing/i, 'Newrixing'], [/aek-?cyber/i, 'AEK-CYBER']];
-const marcaDe = n => (MARCAS.find(([re]) => re.test(n)) || [, 'Sin marca'])[1];
-const potenciaDe = n => { const m = /(\d+(?:\.\d+)?)\s?W\b/.exec(n); return m ? `${m[1]} W` : null; };
-const alimentacionDe = n => /barra de sonido para tv/i.test(n) ? null : /port[aá]til|recargable|bater[ií]a/i.test(n) ? 'Batería' : null;
+  [/kbroad/i, 'KBroad'], [/newrixing/i, 'Newrixing'], [/aek-?cyber/i, 'AEK-CYBER'], [/philips/i, 'Philips'],
+  [/\bacer\b/i, 'Acer'], [/\bwosd\b/i, 'WOSD'], [/senyang/i, 'Senyang'], [/moreka/i, 'MOREKA'],
+  [/realme/i, 'Realme'], [/\bhonor\b/i, 'HONOR'], [/coanr/i, 'COANR'], [/coiusor/i, 'COIUSOR'], [/\berun\b/i, 'ERUN'],
+  [/jinmiyun/i, 'Jinmiyun']];
+const marcaDe = n => (MARCAS.find(([re]) => re.test(n)) || [, null])[1];
+const num = s => parseFloat(String(s).replace(',', '.'));
+const tws = n => /\btws\b|true wireless|verdaderamente inal/i.test(n);
 
-const cap = JSON.parse(fs.readFileSync(path.join(RAIZ, 'scripts/temu-captura.json'), 'utf8'));
-const fecha = cap.capturado.slice(0, 10);
-const prods = cap.productos.filter(p => p.linkTemu && /^https:\/\/temu\.to\/k\//.test(p.linkTemu) && typeof p.precio === 'number' && p.precio > 0);
+/* Una entrada por categoría: la página y cómo se arma la ficha con la forma que YA usa esa
+   página (cada una guarda sus datos distinto: `especs` o campos planos, `imagen` o `img`). */
+const CATS = {
+  tecnologia_bocinas: {
+    pagina: 'tecnologia/bocinas/index.html',
+    ficha(p) {
+      const e = {};
+      const w = /(\d+(?:\.\d+)?)\s?W\b/.exec(p.nombre); if (w) e.potencia = `${w[1]} W`;
+      if (!/barra de sonido para tv/i.test(p.nombre) && /port[aá]til|recargable|bater[ií]a/i.test(p.nombre)) e.alimentacion = 'Batería';
+      return { imagen: p.img, especs: e };
+    },
+  },
+  tecnologia_audifonos: {
+    pagina: 'tecnologia/audifonos/index.html',
+    ficha(p) {
+      const n = p.nombre, e = {};
+      /* Vocabulario cerrado del filtro (In-ear / On-ear / Over-ear). Un TWS que se anuncia
+         «On-Ear» es de clip u oreja abierta, así que con TWS solo vale In-ear explícito. */
+      if (/over-?ear/i.test(n) && !tws(n)) e.formato = 'Over-ear';
+      else if (/supra-?aural|on-?ear/i.test(n) && !tws(n) && !/no in-?ear/i.test(n)) e.formato = 'On-ear';
+      else if (/\bin-?ear\b|intracanal|intraudit/i.test(n) && !/semi|oreja abierta|clip/i.test(n)) e.formato = 'In-ear';
+      if (/bluetooth|inal[aá]mbric/i.test(n) || tws(n)) e.inalambrico = 'Sí';
+      if (/micr[oó]fono/i.test(n)) e.microfono = 'Sí';
+      const h = /(\d{1,3})\s?(?:h|horas)\s+de\s+(?:reproducci|duraci|bater)/i.exec(n); if (h) e.bateria = `${h[1]} h`;
+      return { imagen: p.img, especs: e };
+    },
+  },
+  tecnologia_smartwatches: {
+    pagina: 'tecnologia/smartwatches/index.html',
+    ficha(p) {
+      const n = p.nombre, e = {};
+      const pul = /(\d[.,]\d{1,2})\s?(?:pulgadas|")/i.exec(n); if (pul && num(pul[1]) >= 1 && num(pul[1]) <= 2.5) e.pantalla = `${num(pul[1])} "`;
+      if (/android/i.test(n) && /iphone|\bios\b/i.test(n)) e.compatibilidad = 'Android e iOS';
+      if (/\bgps\b/i.test(n)) e.gps = 'Sí';
+      if (/\bnfc\b/i.test(n)) e.nfc = 'Sí';
+      const b = /bater[ií]a de (\d{1,2}) d[ií]as/i.exec(n); if (b) e.bateria = `${b[1]} días`;
+      return { imagen: p.img, especs: e };
+    },
+  },
+  freidoras: {
+    pagina: 'electrodomesticos/freidoras/index.html',
+    ficha(p) {
+      const n = p.nombre, f = { img: p.img, tipo: 'freidora-aire' };
+      const l = /(\d+(?:[.,]\d+)?)\s?(?:l|litros)\b/i.exec(n); if (l) f.capacidad = num(l[1]);
+      const w = /(\d{3,4})\s?W\b/.exec(n); if (w) f.potencia = +w[1];
+      const t = /(\d{3})\s?°\s?C/.exec(n); if (t) f.tempMax = +t[1];
+      if (/t[aá]ctil/i.test(n)) f.panel = 'tactil';
+      if (/ventana/i.test(n)) f.ventana = true;
+      if (/antiadherente/i.test(n)) f.antiadherente = true;
+      return f;
+    },
+  },
+};
 
-const fichas = prods.map(p => {
-  const especs = {};
-  const pot = potenciaDe(p.nombre); if (pot) especs.potencia = pot;
-  const ali = alimentacionDe(p.nombre); if (ali) especs.alimentacion = ali;
-  return {
+let fallo = false;
+const cats = Object.keys(CATS).filter(c => (!SOLO || SOLO.split(',').includes(c)) && fs.existsSync(path.join(RAIZ, `scripts/temu/${c}.json`)));
+if (!cats.length) { console.error('No hay capturas en scripts/temu/ para', SOLO || 'ninguna categoría'); process.exit(1); }
+
+for (const cat of cats) {
+  const cfg = CATS[cat];
+  const cap = JSON.parse(fs.readFileSync(path.join(RAIZ, `scripts/temu/${cat}.json`), 'utf8'));
+  const fecha = cap.capturado.slice(0, 10);
+  const prods = cap.productos.filter(p => p.linkTemu && /^https:\/\/temu\.to\/k\//.test(p.linkTemu) && typeof p.precio === 'number' && p.precio > 0);
+
+  const fichas = prods.map(p => Object.assign({
     id: 'temu-' + p.goodsId,
     nombre: p.nombre,
     marca: marcaDe(p.nombre),
     linkML: null, precioML: null, linkAmz: null, precioAmz: null,
-    imagen: p.img,
+  }, cfg.ficha(p), {
     estrellas: p.calificacion, resenas: p.resenas, vendidos: p.ventas,
-    especs,
     ofertas: [{ tienda: 'temu', goodsId: p.goodsId, link: p.linkTemu, precio: p.precio, fecha }],
-  };
-});
+  }));
 
-const bloque = '/*TEMU:start (lo escribe scripts/sync-temu.mjs desde scripts/temu-captura.json; no editar a mano)*/\n'
-  + 'productos.push(\n' + fichas.map(f => '  ' + JSON.stringify(f)).join(',\n') + '\n);\n/*TEMU:end*/\n';
+  const bloque = `/*TEMU:start (lo escribe scripts/sync-temu.mjs desde scripts/temu/${cat}.json; no editar a mano)*/\n`
+    + 'productos.push(\n' + fichas.map(f => '  ' + JSON.stringify(f)).join(',\n') + '\n);\n/*TEMU:end*/\n';
+  try { new Function('productos', bloque); } catch (e) { console.error(cat, 'el bloque generado no es JS válido:', e.message); fallo = true; continue; }
 
-const file = path.join(RAIZ, PAGINA);
-let html = fs.readFileSync(file, 'utf8');
+  const file = path.join(RAIZ, cfg.pagina);
+  let html = fs.readFileSync(file, 'utf8');
+  // Restos del primer piloto de bocinas (sección aparte), si siguieran ahí.
+  html = html.replace(/\n?\s*<!-- cmx-temu:start[\s\S]*?<!-- cmx-temu:end -->/, '');
+  html = html.replace(/\n<link rel="stylesheet" href="\/assets\/css\/cmx-temu\.css">/, '');
 
-// 1) Quita la sección aparte del primer piloto, si sigue ahí.
-html = html.replace(/\n?\s*<!-- cmx-temu:start[\s\S]*?<!-- cmx-temu:end -->/, '');
-html = html.replace(/\n<link rel="stylesheet" href="\/assets\/css\/cmx-temu\.css">/, '');
+  const re = /\/\*TEMU:start[\s\S]*?\/\*TEMU:end\*\/\r?\n/;
+  if (re.test(html)) html = html.replace(re, bloque);
+  else {
+    const i = html.indexOf('/*PAUSAS*/');
+    if (i < 0) { console.error(cat, ': no encontré /*PAUSAS*/ en', cfg.pagina); fallo = true; continue; }
+    html = html.slice(0, i) + bloque + html.slice(i);
+  }
+  if (!/intercalar:\s*\d+/.test(html)) {
+    html = html.replace(/(CmxList\.init\(\{\s*\r?\n\s*items: productos,)/, `$1\n    intercalar: ${INTERCALAR},`);
+    if (!/intercalar:\s*\d+/.test(html)) { console.error(cat, ': no pude poner `intercalar` en CmxList.init'); fallo = true; continue; }
+  }
 
-// 2) El bloque de productos, antes del de pausas.
-const re = /\/\*TEMU:start[\s\S]*?\/\*TEMU:end\*\/\n/;
-if (re.test(html)) html = html.replace(re, bloque);
-else {
-  const i = html.indexOf('/*PAUSAS*/');
-  if (i < 0) { console.error('No encontré /*PAUSAS*/ en', PAGINA); process.exit(1); }
-  html = html.slice(0, i) + bloque + html.slice(i);
+  const conDato = fichas.filter(f => Object.keys(f.especs || {}).length || f.capacidad || f.potencia).length;
+  console.log(`${cfg.pagina}: ${fichas.length} productos de Temu (${conDato} con alguna característica del título), 1 de cada ${INTERCALAR + 1}`);
+  if (APLICAR) fs.writeFileSync(file, html);
 }
-
-// 3) Intercalar en el orden por defecto.
-if (!/intercalar:\s*\d+/.test(html)) {
-  html = html.replace(/(CmxList\.init\(\{\s*\n\s*items: productos,)/, `$1\n    intercalar: ${INTERCALAR},`);
-  if (!/intercalar:\s*\d+/.test(html)) { console.error('No pude poner `intercalar` en CmxList.init'); process.exit(1); }
-}
-
-// Comprobación: el bloque tiene que ser JS válido antes de escribir.
-try { new Function('productos', bloque); } catch (e) { console.error('El bloque generado no es JS válido:', e.message); process.exit(1); }
-
-console.log(`${PAGINA}: ${fichas.length} productos de Temu, intercalados 1 de cada ${INTERCALAR + 1}`);
-if (APLICAR) { fs.writeFileSync(file, html); console.log('escrito'); }
-else console.log('(simulacro: --aplicar para escribir)');
+console.log(APLICAR ? 'escrito' : '(simulacro: --aplicar para escribir)');
+if (fallo) process.exit(1);
