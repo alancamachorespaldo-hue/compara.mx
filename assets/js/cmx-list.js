@@ -52,7 +52,8 @@
      La clave es `cfg.section`. Guía nueva = una línea aquí; `check-site.js` no la valida, así que
      la URL se prueba a mano. */
   var GUIAS_AMZ = {
-    freidoras: [{ t: 'Freidoras Oster: cuál comprar', d: 'Tres tamaños y para quién es cada uno.', p: ['Digital de 7.5 L', 'Manual de 4 L', 'Flex de 11 L'], u: '/guias-compra/freidoras/oster-freidoras-vale-la-pena/', i: '/fotos/freidoras/oster-freidoras-vale-la-pena/oster-ckstaf401mdf.jpg' }],
+    freidoras: [{ t: 'Freidoras Oster: cuál comprar', d: 'Tres tamaños y para quién es cada uno.', p: ['Digital de 7.5 L', 'Manual de 4 L', 'Flex de 11 L'], u: '/guias-compra/freidoras/oster-freidoras-vale-la-pena/', i: '/fotos/freidoras/oster-freidoras-vale-la-pena/oster-ckstaf401mdf.jpg' },
+      { t: '¿De cuántos litros la necesito?', d: 'Según cuántos comen en casa.', p: ['1 o 2 personas: 4 L', '3 o 4 personas: 6 L', 'Más: 7.5 o 9.5 L'], u: '/guias-compra/freidoras/freidoras-de-aire-por-capacidad/', i: '/fotos/freidoras/freidoras-de-aire-por-capacidad/oster-ckstaf60wddf.jpg' }],
     celulares_android: [{ t: 'Samsung plegables: cuál comprar', d: 'Nuevos y reacondicionados.', p: ['Galaxy Z Flip8', 'Galaxy Z Fold8', 'Galaxy Z Fold8 Ultra'], u: '/guias/celulares/samsung-plegables/', i: '/fotos/celulares/samsung-plegables/flip6.jpg' }],
     laptops: [
       { t: 'MacBook reacondicionadas: cuál comprar', d: 'Qué revisar antes de pagar.', p: ['Air M2 de 13.6″', 'Air M2 de 15.3″', 'Pro M1 y Air M1'], u: '/guias/laptops/macbook-reacondicionadas/', i: 'https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111883_macbookair.png' },
