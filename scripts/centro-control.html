@@ -1192,7 +1192,10 @@ function pintarProductos(){
       (p.mlId?' · '+esc(p.mlId):' · <b>sin ID</b>')+'</span></span></div></td>'+
       '<td class="sm">'+esc(p.catTitulo)+'</td>'+
       '<td class="num">'+money(p.precioML)+'</td><td class="num">'+money(p.precioAmz)+'</td>'+
-      '<td>'+chipWeb(p)+(p.bajada?' <span class="chip ok">↓</span>':'')+'</td>'+
+      '<td>'+chipWeb(p)+(p.bajada?' <span class="chip ok" title="Bajó de precio">↓</span>':'')+
+        /* Un enlace pegado y todavía sin aplicar no se ve en la base, así que la fila seguía
+           diciendo «necesita un link nuevo» sin más (24-dic-2026, Alan: «hay 7 y solo me copia 3»). */
+        (!p.linkML&&mlAfilEnCola(p)?'<div class="sm" style="margin-top:3px;color:var(--ok)" title="Ya le pegaste su enlace. Llega al sitio con «1 · Copiar para publicar» y «2 · Pegarlo en GitHub».">✓ enlace pegado · falta publicar</div>':'')+'</td>'+
       (nutCol?'<td>'+nutCelda(p)+'</td>':'')+'</tr>';
   }).join(''):'<tr><td colspan="'+(nutCol?6:5)+'"><div class="empty">Nada coincide con esos filtros.</div></td></tr>';
   el('pMore').hidden=lista.length<=pTope;
@@ -1413,13 +1416,14 @@ function mlAfilNoAptos(){
   return limpio;
 }
 function mlAfilKey(p){ return p.cat+'|'+p.id }
+/** ¿Ya tiene un enlace pegado en la cola de «Editado aquí»? */
+function mlAfilEnCola(p){
+  var pend=ediDe(p)||{};
+  return !!(Object.prototype.hasOwnProperty.call(pend,'linkML')&&pend.linkML);
+}
 /** Lo pendiente: sin enlace de ML en la base y sin uno ya capturado en la cola. */
 function mlAfilPendientes(){
-  return filtrados().filter(function(p){
-    if(p.linkML)return false;
-    var pend=ediDe(p)||{};
-    return !(Object.prototype.hasOwnProperty.call(pend,'linkML')&&pend.linkML);
-  });
+  return filtrados().filter(function(p){ return !p.linkML&&!mlAfilEnCola(p) });
 }
 /* El acceso vive tambien AQUI, en la misma barra donde se filtra, y no solo arriba entre los
    cinco botones de la cabecera: filtrar por «necesita un link nuevo» y no encontrar como
@@ -1452,9 +1456,21 @@ function mlAfilPanel(){
   mlAfilLote=lote.map(function(p){return {cat:p.cat,id:String(p.id),mlId:p.mlId,nombre:p.nombre}});
   var urls=lote.map(function(p){return 'https://www.mercadolibre.com.mx/p/'+p.mlId}).join('\n');
   var falta=conId.length-lote.length;
+  /* EL DESGLOSE, DICHO (24-dic-2026, Alan: «dice 7 y solo me copia 3»). Los otros cuatro ya
+     tenían su enlace pegado en «Editado aquí»: no se piden otra vez, pero callarlo hacía que el
+     panel pareciera roto. Ahora la cuenta suma y cada parte dice dónde está. */
+  var enCola=filtrados().filter(function(p){return !p.linkML&&mlAfilEnCola(p)}).length;
+  var totalSin=pend.length+enCola;
+  var partes=['<b>'+lote.length+'</b> en esta tanda'];
+  if(falta)partes.push('<b>'+falta+'</b> en las tandas siguientes');
+  if(enCola)partes.push('<b>'+enCola+'</b> ya con enlace pegado, esperando «1 · Copiar para publicar»');
+  if(nNoAp)partes.push('<b>'+nNoAp+'</b> «no cumple», saltados');
+  if(nSalt)partes.push('<b>'+nSalt+'</b> saltados ahora');
+  if(sinId)partes.push('<b>'+sinId+'</b> sin ID de catálogo');
   el('pDetail').innerHTML='<div class="hd"><h3>Enlazar afiliados de Mercado Libre</h3>'+
-      '<span class="note">'+lote.length+(falta?' de '+conId.length:'')+' sin enlace, con ID de catálogo</span></div>'+
+      '<span class="note">'+lote.length+' en esta tanda</span></div>'+
     '<div class="bd stack">'+
+    '<div class="sm" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px">De los <b>'+totalSin+'</b> sin enlace que estás viendo: '+partes.join(' · ')+'.</div>'+
     (lote.length?
       '<div class="why"><b>Cómo funciona</b>Copia estas URLs <code>/p/MLM…</code>, pégalas de una en el generador de enlaces del panel de afiliados de Mercado Libre (acepta ~30) y pega aquí abajo <u>todo</u> lo que devuelva, en el mismo orden. Cada enlace baja a la cola de «Editado aquí»; cada «no cumple con los requisitos» no toca nada —ese producto no es apto hoy—.</div>'+
       '<textarea id="mlafil_urls" rows="6" readonly spellcheck="false">'+esc(urls)+'</textarea>'+
@@ -2119,7 +2135,7 @@ function pedirBanIds(){
    artifact corre en un iframe de caja de arena y ahí confirm() no abre nada y devuelve
    false, así que el botón Eliminar parecía no hacer nada. Ahora el primer clic pone el
    botón en «¿Seguro?» y el segundo borra. */
-var BMARCA={}, bPorBorrar=null, bUltima=null, bPegar=false, bSoloVivosPide=false, bAfil=false, bAfilLote=[];
+var BMARCA={}, bPorBorrar=null, bUltima=null, bPegar=false, bSoloVivosPide=false, bAfil=false, bAfilLote=[], bAfilSaltados={};
 var bComp=false, bCompLote=[];
 /* El resultado del último «Dar de alta»: qué entró a la cola y qué se quedó fuera, con su
    motivo. Vive aquí y no en un toast porque el toast se va solo y la pérdida es silenciosa:
@@ -2608,8 +2624,8 @@ function banBarra(){
       /* El enlace repetido va en ROJO y con su propio chip: es el único fallo que no se ve en la
          ficha ni lo dice la API, y el que hizo que los Android no subieran (21-dic-2026). */
       (hay.linkRepetido?tab('nuevos-link-repetido','⚠ Enlace repetido',hay.linkRepetido,'bad'):'')+
-      (hay.afilEnlace?tab('nuevos-afil-enlace','✓ Afiliado',hay.afilEnlace,'ok'):'')+
-      (hay.afilProblema?tab('nuevos-afil-problema','⚠ Problemas afiliación',hay.afilProblema,'warn'):'')+
+      /* «✓ Afiliado» se quitó: un enlace del generador ya cuenta en «✓ Con enlace». */
+      (hay.afilProblema?tab('nuevos-afil-problema','⚠ No cumple (generador)',hay.afilProblema,'warn'):'')+
     '</div>'+
     '<div class="pbar"><span class="lb">Esta lista</span>'+
       '<span class="sm"><b>'+fmt(lista.length)+'</b> '+(est&&est!=='nuevos'?'con este filtro':'pendientes')+'</span>'+
@@ -2620,49 +2636,40 @@ function banBarra(){
       (hay.quitados?'<span class="chip mute" title="Los quitaste en este Centro («No está disponible» o «Dejar solo los que se venden»). No se volverán a traer, pero la última búsqueda del repo todavía los cuenta.">'+fmt(hay.quitados)+' quitados aquí</span>':'')+
       (info&&info.actualizado?'<span class="sm">· búsqueda del '+esc(fecha(info.actualizado))+'</span>':'')+
     '</div>'+
-    '<div class="pbar"><span class="lb">Capturar</span>'+
-      '<button class="btn sm" id="bPegarBtn" type="button" title="Pegar de una vez los enlaces de varios productos">Pegar enlaces en bloque</button>'+
-      /* El gemelo del anterior para el otro cuello de botella del alta: la característica que
-         falta. Solo aparece cuando hay alguna en lo que se está viendo. */
-      (hay.validar?'<button class="btn sm" id="bCompBtn" type="button" title="Teclear de corrido las características que faltan, con la pista de la ficha de ML al lado">Completar características en bloque</button>':'')+
-      /* Generar enlaces de afiliado en bloque (29-nov-2026, Alan). El generador de afiliados de ML
-         recibe hasta 30 URLs /p/MLM… y devuelve, por cada una, su enlace meli.la o «no cumple con
-         los requisitos» —que es la señal de «no se vende» que la API no da—. Este botón abre el
-         panel para pegar ese resultado y repartirlo a los IDs que copiaste. */
-      '<button class="btn sm pri" id="bCopiaIds" type="button" title="Copia HASTA 30 URLs /p/MLM para generar sus enlaces en el generador de afiliados de Mercado Libre. De 30 en 30: si no marcas nada, toma los pendientes de este filtro; si marcas, usa los marcados (tope 30). La etiqueta dice qué números copia; vuelve a darle para los siguientes.">'+esc(banAfilEtiqueta())+'</button>'+
-      '<button class="btn sm" id="bAfilBtn" type="button" title="Pega lo que devolvió el generador de afiliados de ML para los IDs que copiaste">Enlazar afiliados</button>'+
-      /* El camino corto de «ya pegué los enlaces que pude» a «copiar el JSON» (27-nov-2026, Alan).
-         De una búsqueda salen cientos de fichas y solo unas pocas acaban con enlace —las demás ni
-         se venden—, así que ir marcándolas una por una entre 225 filas es el paso que estorba.
-         Este botón deja a la vista solo las que tienen enlace y las marca todas de una vez: queda
-         «Dar de alta» y «Copiar para publicar». Marca la lista ENTERA, no solo las filas pintadas,
-         que se cortan en las primeras 200. */
-      (hay.conEnlace?'<button class="btn sm pri" id="bSoloEnlace" type="button" title="Deja en la tabla solo los que ya tienen enlace de afiliado y los marca todos">✓ Marcar los '+fmt(hay.conEnlace)+' con enlace</button>':'')+
-      (hay.porComprobar?'<button class="btn sm" id="bSoloVivos" type="button" title="Quita de la bandeja todo lo que no sabemos si se vende"'+
-        (bSoloVivosPide?' style="border-color:var(--bad);color:var(--bad)">¿Quitar '+fmt(hay.porComprobar)+'?':'>Dejar solo los que se venden')+'</button>':'')+
+    /* CUATRO RENGLONES POR LO QUE SE HACE, EN EL ORDEN EN QUE SE HACE (24-dic-2026, Alan: «muchos
+       botones y muy pocos sirven»): conseguir enlaces → publicar → limpiar. Los pasos de publicar
+       van numerados porque son una cadena y antes vivían repartidos en dos renglones. «Enlazar
+       afiliados» ya no es un botón aparte: lo abre «Generar enlaces», que es la misma vuelta. */
+    '<div class="pbar"><span class="lb">Enlaces</span>'+
+      '<button class="btn sm pri" id="bCopiaIds" type="button" title="Copia de 30 en 30 las URLs /p/MLM de las fichas sin enlace (o de las marcadas) para el generador de afiliados de Mercado Libre, y abre el panel donde pegar el resultado. Al guardar sale sola la tanda siguiente.">'+esc(banAfilEtiqueta())+'</button>'+
+      '<button class="btn sm" id="bPegarBtn" type="button" title="Pegar pares ID + enlace que ya tengas, por ejemplo copiados de Excel">Pegar ID + enlace</button>'+
+      (hay.validar?'<button class="btn sm" id="bCompBtn" type="button" title="Teclear de corrido las características que faltan, con la pista de la ficha de ML al lado">Completar características ('+fmt(hay.validar)+')</button>':'')+
     '</div>'+
-    '<div class="pbar"><span class="lb">Lo marcado</span>'+
+    '<div class="pbar"><span class="lb">Publicar</span>'+
+      (hay.conEnlace?'<button class="btn sm'+(marcados.length?'':' pri')+'" id="bSoloEnlace" type="button" title="Deja en la tabla solo los que ya tienen enlace de afiliado y los marca todos">1 · Marcar los '+fmt(hay.conEnlace)+' con enlace</button>':'')+
       (marcados.length
         ? '<b class="sm">'+marcados.length+' marcados</b>'+
-          '<button class="btn sm pri" id="bAlta" type="button">Dar de alta</button>'+
+          '<button class="btn sm'+(enCola?'':' pri')+'" id="bAlta" type="button">2 · Dar de alta</button>'+
           '<button class="btn sm" id="bBorra" type="button">Eliminar</button>'+
           '<button class="btn sm" id="bNada" type="button">Quitar marcas</button>'
-        : '<span class="sm">Marca las casillas para dar de alta o eliminar varios de una vez.</span>')+
-      (enCola?'<span class="chip ok">'+fmt(selPub)+' a publicar · '+cambiosSel.length+(cambiosSel.length===1?' categoría':' categorías')+'</span>'+
-        '<button class="btn sm pri" id="bCopia" type="button">Copiar para publicar</button>'+
-        '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/publicar-nuevos.yml" target="_blank" rel="noopener">Publicar en GitHub ↗</a>':'')+
-      /* El aviso que faltaba: cuántos de los marcados NO viajan en «Copiar para publicar». Antes
-         solo estaba el chip verde «N a publicar», y nadie compara 13 contra 19 de memoria. */
+        : (hay.conEnlace?'':'<span class="sm">Cuando alguna ficha tenga enlace, aquí la publicas en tres pasos.</span>'))+
+      (enCola?'<span class="chip ok">'+fmt(selPub)+' listos · '+cambiosSel.length+(cambiosSel.length===1?' categoría':' categorías')+'</span>'+
+        '<button class="btn sm pri" id="bCopia" type="button">3 · Copiar para publicar</button>'+
+        '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/publicar-nuevos.yml" target="_blank" rel="noopener" title="Abre el workflow, pega lo copiado en «cambios», marca «aplicar» y córrelo">4 · Pegarlo en GitHub ↗</a>':'')+
       (marcados.length>enCola
         ? '<span class="chip bad" title="Estos están marcados pero no entrarían al workflow: o no les has dado de alta, o no pasan las validaciones.">⚠ '+fmt(marcados.length-enCola)+' marcados que NO van</span>'
         : '')+
     '</div>'+
-    (cat?'<div class="pbar"><span class="lb">Eliminar</span>'+
-      (elimN
-        ? '<b class="sm">'+fmt(elimN)+' marcados para eliminar</b>'+
+    /* «Limpiar» solo sale cuando hay algo que limpiar: un renglón que solo explica cómo se usa
+       otro botón es ruido. */
+    ((hay.porComprobar||elimN)?'<div class="pbar"><span class="lb">Limpiar</span>'+
+      (hay.porComprobar?'<button class="btn sm" id="bSoloVivos" type="button" title="Quita de la bandeja todo lo que no sabemos si se vende (incluye los «no cumple» del generador)"'+
+        (bSoloVivosPide?' style="border-color:var(--bad);color:var(--bad)">¿Quitar '+fmt(hay.porComprobar)+'? Clic otra vez':'>Dejar solo los que se venden')+'</button>':'')+
+      (elimN&&cat
+        ? '<b class="sm">'+fmt(elimN)+' apartados para eliminar</b>'+
           '<button class="btn sm" id="bCopiaElim" type="button" title="Copia el JSON de los marcados como eliminados de esta categoría, para el workflow «Eliminar de la bandeja»">Copiar para eliminar ('+fmt(elimN)+')</button>'+
           '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/eliminar-bandeja.yml" target="_blank" rel="noopener">Eliminar en GitHub ↗</a>'
-        : '<span class="sm">Marca fichas y dale «Eliminar» para apartarlas aquí; luego «Copiar para eliminar» y corre el workflow de borrado.</span>')+
+        : '')+
     '</div>':'')+
     banAvisoAlta();
 }
@@ -3077,10 +3084,14 @@ function banCompletarAplicar(){
    coincidan siempre (29-nov-2026, Alan). */
 function banAfilProximo(){
   var tope=30, marcados=Object.keys(BMARCA).filter(function(k){return BMARCA[k]});
+  /* Lo marcado que YA tiene enlace no va al generador: con las fichas marcadas para publicar, el
+     botón ofrecía «Generar enlaces del #1 al #15» de quince que ya los tenían (24-dic-2026). Si
+     ninguna marcada necesita enlace, la tanda es la de siempre, la de los pendientes. */
+  marcados=marcados.filter(function(kk){var s=kk.split('|'),q=banBuscar(s[0],s[1]);if(!q)return false;var v=banVista(q);return !v.linkML&&!v.afiliadoEstado});
   var orden=[], vistos={};
   (bUltima||[]).forEach(function(p,idx){
     var kk=p.cat+'|'+p.id, v=banVista(p);
-    var tomar=marcados.length?BMARCA[kk]:(!v.linkML&&!v.afiliadoEstado);
+    var tomar=marcados.length?(marcados.indexOf(kk)>=0):(!v.linkML&&!v.afiliadoEstado&&!bAfilSaltados[kk]);
     if(tomar&&!vistos[kk]){orden.push({p:p,num:idx+1}); vistos[kk]=1}
   });
   if(marcados.length){   // marcados fuera de la lista a la vista: sin número de fila, al final
@@ -3091,10 +3102,11 @@ function banAfilProximo(){
 /** Etiqueta del botón: «Copiar del 1 al 30 para generar enlaces», y así de 30 en 30. */
 function banAfilEtiqueta(){
   var prox=banAfilProximo();
-  if(!prox.items.length)return 'Sin IDs pendientes para generar';
+  if(!prox.items.length)return '🔗 Sin fichas por enlazar';
   var ns=prox.items.map(function(x){return x.num}).filter(function(n){return n});
-  return ns.length?('Copiar del '+ns[0]+' al '+ns[ns.length-1]+' para generar enlaces')
-                  :('Copiar '+prox.items.length+' IDs para generar enlaces');
+  if(prox.marcados)return '🔗 Generar enlaces de '+prox.items.length+' marcado'+(prox.items.length===1?'':'s');
+  return ns.length?('🔗 Generar enlaces · del #'+ns[0]+' al #'+ns[ns.length-1])
+                  :('🔗 Generar enlaces de '+prox.items.length+' marcados');
 }
 function banAfilCopiarIds(){
   var prox=banAfilProximo();
@@ -3104,26 +3116,40 @@ function banAfilCopiarIds(){
   var urls=bAfilLote.map(function(x){return 'https://www.mercadolibre.com.mx/p/'+x.id}).join('\n');
   copiar(urls);
   var nums=bAfilLote.map(function(x){return x.num}).filter(function(n){return n});
-  toast(bAfilLote.length+' IDs copiados'+(nums.length?' · del #'+nums[0]+' al #'+nums[nums.length-1]:'')+(cortado?' (de '+prox.total+' pendientes)':'')+' · pégalos en el generador');
-  bAfil=true; BSEL=null; banAfilPanel();
+  toast(bAfilLote.length+' URLs copiadas'+(nums.length?' · del #'+nums[0]+' al #'+nums[nums.length-1]:'')+(cortado?' (de '+prox.total+' pendientes)':'')+' · pégalas en el generador');
+  bAfil=true; bPegar=false; bComp=false; BSEL=null; banAfilPanel(prox.total-bAfilLote.length);
 }
-function banAfilPanel(){
+/* UN SOLO PANEL PARA TODA LA VUELTA (24-dic-2026, Alan). Eran dos botones —«Copiar del 1 al 30»
+   copiaba a ciegas y «Enlazar afiliados» abría donde pegar—, y al guardar el panel se cerraba:
+   para la tanda siguiente había que volver a la barra y adivinar cuál de los dos tocar. Ahora el
+   panel enseña las URLs (por si el portapapeles del artifact no copió), tiene su propio «Copiar»
+   y «Saltar estos 30», y al guardar se queda abierto con la tanda siguiente. */
+function banAfilPanel(quedan){
   var lote=bAfilLote||[];
+  if(quedan===undefined){ var pr=banAfilProximo(); quedan=Math.max(0,pr.total-lote.length); }
+  var nSalt=Object.keys(bAfilSaltados).length;
+  var urls=lote.map(function(x){return 'https://www.mercadolibre.com.mx/p/'+x.id}).join('\n');
   var lista=lote.length
     ? '<ul class="pre" style="margin:0;padding:10px 12px;max-height:210px;overflow:auto;white-space:normal;list-style:none">'+
         lote.map(function(x){return '<li>'+(x.num?'<b>#'+x.num+'</b> · ':'')+'<code>'+esc(x.id)+'</code> · '+esc(x.nombre||'')+'</li>'}).join('')+'</ul>'
-    : '<div class="why"><b>Primero copia los IDs</b>Usa «Copiar 30 IDs para generar enlaces». Aquí verás su lista con su número de fila (#) y pegarás lo que te devuelva el generador.</div>';
+    : '<div class="empty">No quedan fichas sin enlace ni revisar con este filtro.'+(nSalt?' Saltaste '+nSalt+'.':'')+'</div>';
   var nums=lote.map(function(x){return x.num}).filter(function(n){return n});
   var rango=nums.length?(' (#'+nums[0]+(nums.length>1?'–#'+nums[nums.length-1]:'')+')'):'';
   el('pDetail').innerHTML='<div class="hd"><h3>Enlazar afiliados</h3>'+
-      (lote.length?'<span class="note">'+lote.length+' IDs copiados'+rango+', en este orden</span>':'')+'</div>'+
+      (lote.length?'<span class="note">'+lote.length+' en esta tanda'+rango+'</span>':'')+'</div>'+
     '<div class="bd stack">'+
-    '<div class="why"><b>Cómo funciona</b>Pega abajo TODO lo que devolvió el generador de afiliados de Mercado Libre (los enlaces y los «no cumple con los requisitos»), en el mismo orden en que copiaste los IDs. Cada enlace se guarda en su producto y lo deja comprobado; cada «no cumple» queda marcado como problema de afiliación. Tienen que ser '+(lote.length||'los mismos')+' renglones.</div>'+
+    (lote.length?'<div class="why"><b>Cómo funciona</b>1) Copia estas URLs y pégalas en el generador de enlaces del panel de afiliados de Mercado Libre. 2) Pega aquí abajo <u>todo</u> lo que devuelva —enlaces y «no cumple con los requisitos»—, en el mismo orden ('+lote.length+' renglones). Cada enlace se guarda en su ficha; cada «no cumple» queda marcado y ya no vuelve a salir en las tandas.</div>'+
+      '<textarea id="afil_urls" rows="4" readonly spellcheck="false">'+esc(urls)+'</textarea>'+
+      '<div class="row"><button class="btn pri" id="afil_copy" type="button">Copiar las '+lote.length+' URLs</button>'+
+        (quedan?'<button class="btn" id="afil_salta" type="button" title="Deja esta tanda para después y enseña la siguiente, sin guardar nada">Saltar estos '+lote.length+' →</button>'+
+          '<span class="sm">Después quedan <b>'+fmt(quedan)+'</b>. Al guardar aparece sola la siguiente tanda.</span>':'')+'</div>':'')+
     lista+
-    '<textarea id="afil_txt" rows="10" spellcheck="false" placeholder="Pega aquí lo que devolvió el generador, un renglón por ID…"></textarea>'+
-    '<div class="row"><button class="btn pri" id="afil_ok" type="button">Enlazar enlaces de afiliado</button>'+
-      '<button class="btn" id="afil_no" type="button">Cerrar</button></div>'+
-    '<div class="why"><b>Después</b>Los «con enlace» ya pueden publicarse (márcalos, «Dar de alta», «Copiar para publicar»): al publicar, <code>aplicar-nuevos.mjs</code> resuelve cada enlace y comprueba que abra ese mismo producto. Los «con problemas de afiliación» quedan marcados con su fecha para que decidas si los quitas.</div>'+
+    (nSalt?'<div class="row sm" style="gap:8px"><span>'+nSalt+' saltados en esta sesión.</span><button class="btn sm" id="afil_dessalta" type="button">Volver al principio</button></div>':'')+
+    (lote.length?'<textarea id="afil_txt" rows="8" spellcheck="false" placeholder="Pega aquí lo que devolvió el generador, un renglón por URL…"></textarea>'+
+    '<div class="row"><button class="btn pri" id="afil_ok" type="button">Guardar y pasar a la siguiente tanda</button>'+
+      '<button class="btn" id="afil_no" type="button">Cerrar</button></div>'
+    :'<div class="row"><button class="btn" id="afil_no" type="button">Cerrar</button></div>')+
+    '<div class="why"><b>Después</b>Los «con enlace» se publican desde el renglón <b>Publicar</b>, en sus pasos 1 a 4: al publicar, <code>aplicar-nuevos.mjs</code> resuelve cada enlace y comprueba que abra ese mismo producto. Los «no cumple» quedan marcados con su fecha; «Dejar solo los que se venden» los quita de una.</div>'+
     '</div>';
   verPanel('afil_txt');
 }
@@ -3143,9 +3169,15 @@ function banAfilAplicar(){
     if(esEnlace){ url=url.replace(/[),.;]+$/,''); if(banAfiliado(p,'con_enlace',url,hoy))con++; }
     else { if(banAfiliado(p,'no_apto',null,hoy))prob++; }
   });
-  bAfil=false;
   pintarBandeja();
-  toast(con+' con enlace · '+prob+' con problemas de afiliación'+(faltan?' · '+faltan+' ya no están en la bandeja':''));
+  banAfilSiguiente();
+  toast(con+' con enlace · '+prob+' «no cumple»'+(faltan?' · '+faltan+' ya no están en la bandeja':'')+' · ya tienes la siguiente tanda');
+}
+/** Arma la tanda siguiente SIN copiarla (copiar sin que lo pidas pisaría tu portapapeles). */
+function banAfilSiguiente(){
+  var prox=banAfilProximo();
+  bAfilLote=prox.items.map(function(o){return {cat:o.p.cat,id:o.p.id,nombre:o.p.nombre,num:o.num}});
+  bAfil=true; BSEL=null; banAfilPanel(prox.total-bAfilLote.length);
 }
 /** Guarda el enlace de una ficha sin pasar por el formulario del panel. */
 function banEnlace(p,link){
@@ -3553,6 +3585,9 @@ el('pDetail').addEventListener('click',function(e){
   if(bAfil){
     if(e.target.id==='afil_no'){ bAfil=false; el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>'; return }
     if(e.target.id==='afil_ok'){ banAfilAplicar(); return }
+    if(e.target.id==='afil_copy'){ copiar(el('afil_urls').value); return }
+    if(e.target.id==='afil_salta'){ (bAfilLote||[]).forEach(function(x){bAfilSaltados[x.cat+'|'+x.id]=1}); banAfilSiguiente(); banBarra(); return }
+    if(e.target.id==='afil_dessalta'){ bAfilSaltados={}; banAfilSiguiente(); banBarra(); return }
     return;
   }
   if(bComp){
@@ -3695,7 +3730,7 @@ el('pDetail').addEventListener('click',function(e){
    «Copiar para publicar» copiaba aquellos (9-dic-2026, Alan). */
 function banLimpiarUI(){
   BMARCA={}; BSEL=null; BALTA=null; bSoloFuera=false;
-  bPegar=false; bAfil=false; bComp=false; bCompLote=[]; bAfilLote=[];
+  bPegar=false; bAfil=false; bComp=false; bCompLote=[]; bAfilLote=[]; bAfilSaltados={};
   bPorBorrar=null; bSoloVivosPide=false;
 }
 ['pq','pcat','pest','ptienda','pbaj'].forEach(function(id){
@@ -3722,7 +3757,11 @@ el('pAmzBtn').addEventListener('click',function(){
    enlace es la que ya estás viendo con tu filtro, y el panel solo le pone al lado las URLs y el
    hueco donde pegar lo que devuelva el generador. */
 el('pMlBtn').addEventListener('click',function(){
-  if(modoBandeja()){ toast('En la bandeja esto es «Copiar IDs para generar enlaces»'); return }
+  if(modoBandeja()){
+    if(!el('pcat').value){ toast('Elige primero una categoría de la bandeja'); return }
+    if(!BAN||!BAN[el('pcat').value]){ toast('Espera a que bajen las fichas de esta categoría'); return }
+    banAfilCopiarIds(); return;
+  }
   mlAfil=!mlAfil; pSel=null; BSEL=null;
   if(!mlAfil){ el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>'; return }
   if(amzPanel){ amzPanel=false; pintarProductos(); }
@@ -3837,7 +3876,6 @@ el('pcount').addEventListener('click',function(e){
   if(id==='bPegarBtn'){ bPegar=true; bAfil=false; bComp=false; BSEL=null; banPegarPanel(); return }
   if(id==='bCompBtn'){ bComp=true; bPegar=false; bAfil=false; BSEL=null; banCompletarPanel(); return }
   if(id==='bCopiaIds'){ banAfilCopiarIds(); return }
-  if(id==='bAfilBtn'){ bAfil=true; bPegar=false; BSEL=null; banAfilPanel(); return }
   /* Deja la bandeja con lo único que sabemos vendible: lo que salió del ranking de más vendidos
      y lo que Alan marcó a mano. Todo lo demás sale. Es brusco a propósito: una bandeja con 300
      fichas de las que no sabemos nada cuesta más tiempo del que ahorra. */
