@@ -392,3 +392,7 @@ body.cg{--cl-green:#006847;--cl-green-dark:#004D38;--cl-green-deep:#013A2B;--cl-
   .cg .cg-elige-btn{height:44px;font-size:15px}
   .cg .cg-elige-why{justify-self:center}
 }
+
+/* Con varios productos en la misma sección, las tarjetas fijas se encimaban al bajar:
+   la que acompaña al texto solo se queda fija cuando es la única. */
+.cg-model:has(.cg-pcw ~ .cg-pcw) .cg-pcw { position: static !important; }
