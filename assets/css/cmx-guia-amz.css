@@ -40,3 +40,50 @@
 #cg-compare-verdict{background:var(--acd);border:1px solid var(--acl);border-left:4px solid var(--ac);border-radius:0 10px 10px 0;padding:12px 14px;margin:0 0 14px;font-size:14px;color:var(--tx2)}
 #cg-compare-verdict strong{display:block;color:var(--tx);font-size:15px;margin-bottom:3px}
 #cg-compare-output{scroll-margin-top:92px}
+
+/* ── Plantilla «respuesta primero» (dic-2026) ──
+   La recomendación y el botón de Amazon van al principio, en una tarjeta por modelo.
+   Molde: /guias-compra/smartwatches/mejores-smartwatches-xiaomi-en-mexico/ */
+.cg-hero--corto{display:block}
+.cg-hero--corto .cg-intro{margin-bottom:4px}
+.cg-amz-linea{font-size:13px;line-height:1.45;color:#5b4413;margin:10px 0 0;padding:0 0 0 10px;border-left:3px solid var(--amz)}
+.cg-tops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cg-topc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 12px;border:1px solid var(--bd);border-radius:14px;background:#fff;padding:14px;align-content:space-between}
+.cg-topc.is-pick{border:2px solid var(--ac)}
+.cg-topc-img img{width:96px;height:112px;object-fit:contain;display:block}
+.cg-topc-para{display:block;color:var(--ac);font-size:14px;font-weight:800;line-height:1.25}
+.cg-sec .cg-topc h3{margin:2px 0 4px;font-size:18px;line-height:1.2}
+.cg-topc h3 a{color:var(--tx);text-decoration:none}
+.cg-sec .cg-topc p{margin:0 0 4px;font-size:14px;line-height:1.4}
+.cg-sec .cg-topc .cg-topc-no{color:#5a6572;font-size:13px;margin:0}
+.cg-topc-act{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.cg-topc-act .cg-btn{min-height:46px}
+.cg-procon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.cg-procon .cg-pros,.cg-cons{margin:0;border-radius:10px;padding:10px 12px}
+.cg-cons{background:#f6f7f8;border:1px solid var(--bd)}
+.cg-procon h4{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--ac2)}
+.cg-cons h4{color:var(--tx)}
+.cg-cons ul{list-style:none;padding:0;margin:0}
+.cg-cons li{position:relative;padding-left:18px;margin:3px 0}
+.cg-cons li::before{content:"–";position:absolute;left:3px;font-weight:800}
+.cg-sec .cg-ojo{background:#fff9ed;border:1px solid #f5dfb8;border-radius:10px;padding:10px 12px;font-size:14px;color:#5f4415}
+.cg-tbl--cabe{min-width:0;table-layout:fixed}
+.cg-tbl--cabe th,.cg-tbl--cabe td{white-space:normal;overflow-wrap:break-word;line-height:1.25}
+.cg-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:760px){
+  .cg-tops,.cg-procon{grid-template-columns:minmax(0,1fr)}
+  .cg-tbl--cabe{font-size:12.5px}
+  .cg-tbl--cabe th,.cg-tbl--cabe td{padding:8px 4px}
+  .cg-tbl--cabe th:first-child,.cg-tbl--cabe td:first-child{padding-left:8px}
+}
+
+/* Comparador en celular: las 2 o 3 columnas caben sin deslizar */
+@media (max-width:760px){
+  #cg-compare-table .cg-tbl{min-width:0;table-layout:fixed;font-size:13px}
+  #cg-compare-table .cg-tbl th,#cg-compare-table .cg-tbl td{white-space:normal;overflow-wrap:break-word;line-height:1.3;padding:8px 5px}
+  #cg-compare-table .cg-tbl th:first-child,#cg-compare-table .cg-tbl td:first-child{width:29%;padding-left:9px}
+  #cg-compare-table .cg-btn-amz{flex-wrap:wrap;gap:2px 4px;padding:8px 4px;font-size:12px;border-radius:12px}
+  #cg-compare-table .cg-btn-amz img{max-width:100%;height:14px}
+}
+.compare-output{display:none}
+.compare-output.show{display:block}

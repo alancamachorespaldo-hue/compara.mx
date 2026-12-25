@@ -33,6 +33,7 @@
 
   C.productos.forEach(function (p, i) { REG[p.id] = { id: p.id, nombre: p.nombre, corto: p.corto || p.nombre, img: p.img, link: p.link, especs: p.especs || [], pos: i + 1 }; });
 
+  $$('a[data-cg-variante]').forEach(function (el) { if (!REG[el.getAttribute('data-cg-variante')]) el.remove(); });
   $$('[data-cg-sel],[data-cg-prod],[data-cg-card]').forEach(function (el) {
     var id = el.getAttribute('data-cg-sel') || el.getAttribute('data-cg-prod') || el.getAttribute('data-cg-card');
     if (!id || REG[id] || id === 'comparativa-row') return;
@@ -84,6 +85,10 @@
     var id = sel.slice().sort().join('__');
     ev('compare_start', { comparison_id: id, count: sel.length, page_section: section });
     if (sel.length === 2 || sel.length === 3) ev(sel.length === 2 ? 'compare_2_products' : 'compare_3_products', { comparison_id: id });
+    // Una guía sin el hueco de la comparativa dejaba el botón muerto: se crea tras la tabla
+    if (!$('#cg-compare-output') && $('#sec-comparativa')) {
+      $('#sec-comparativa').insertAdjacentHTML('afterend', '<div class="cg-sec compare-output" id="cg-compare-output"><h3>Tu comparativa</h3><div id="cg-compare-verdict"></div><div id="cg-compare-table" class="cg-tblw"></div></div>');
+    }
     var out = $('#cg-compare-output'), tbl = $('#cg-compare-table'), ver = $('#cg-compare-verdict');
     if (!out || !tbl) return;
     var rows = [], seen = {};
@@ -155,7 +160,7 @@
 
     var sl = $('#cg-sel-list');
     if (sl) {
-      sl.innerHTML = C.productos.map(function (p) {
+      sl.innerHTML = C.productos.filter(function (p) { return !p.variante; }).map(function (p) { // un color extra no se compara
         var it = REG[p.id], on = sel.indexOf(p.id) !== -1;
         return '<button type="button" class="cg-sel-row' + (on ? ' is-sel' : '') + '" data-cg-sel="' + esc(it.id) + '" data-ga-section="panel_comparar" aria-pressed="' + on + '">'
           + '<img src="' + esc(it.img) + '" alt="" referrerpolicy="no-referrer"><span>' + esc(it.nombre) + '</span><i aria-hidden="true">' + (on ? '✓' : '') + '</i></button>';

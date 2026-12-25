@@ -108,7 +108,17 @@ function sincronizar(html, fuera) {
     if (deseado !== todo) cambios++;
     return deseado;
   });
-  return { salida, cambios, saltados };
+  /* Otro color del mismo modelo: un botón dentro del bloque de su producto, en una sola línea con
+   * data-cg-variante="<id>". No lleva cg-prod porque dos bloques anidados no se pueden comentar;
+   * al caer, el <a> pasa a <template> con el enlace en data-href: no se ve ni se sigue. */
+  const final = salida.replace(/<(a|template) data-cg-variante="([\w-]+)"([^\n]*)<\/\1>/g, (todo, _tag, id, resto) => {
+    const deseado = fuera.has(id)
+      ? `<template data-cg-variante="${id}"${resto.replace(/ href="/, ' data-href="')}</template>`
+      : `<a data-cg-variante="${id}"${resto.replace(/ data-href="/, ' href="')}</a>`;
+    if (deseado !== todo) cambios++;
+    return deseado;
+  });
+  return { salida: final, cambios, saltados };
 }
 
 /* ── Corre ── */
