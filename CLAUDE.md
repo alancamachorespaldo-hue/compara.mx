@@ -639,8 +639,11 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   eventos, consultas, y un bloque `semana` ya resumido que es el que usará el Planificador como KPI.
   **Search Console cierra con ~3 días de retraso**, así que sus periodos terminan en hoy-3: si no, el
   último tramo siempre se vería cayendo. Clics a tienda = `affiliate_click_ml` + `click_ml` +
-  `affiliate_click_amazon` + `affiliate_click_amz`; es lo más cerca de una venta que vemos, porque la
-  conversión ocurre ya dentro de ML o de Amazon. `analitica-resumen.js` imprime en Markdown cómo le fue
+  `affiliate_click_amazon` + `affiliate_click_amz` **+ `affiliate_click_honor`** (HONOR entró el
+  24-dic-2026: su botón ya mandaba el evento desde dic-2026, pero aquí no se sumaba y el Centro no
+  enseñaba ni un clic a HONOR; si el KPI sube ese día, es el escalón, no una mejora); es lo más cerca
+  de una venta que vemos, porque la conversión ocurre ya dentro de la tienda. Va también por separado
+  como `clicsHonor` y como «Clics a HONOR» en el Centro (métrica de metas y desglose de la tarjeta). `analitica-resumen.js` imprime en Markdown cómo le fue
   a la última corrida (lo usa el resumen del workflow). Si falta la credencial no se inventa ni un
   número: el Centro enseña los pasos exactos para conectarla.
   **Solo México (28-nov-2026, decisión de Alan):** todo GA4 (`countryId=MX`) y todo Search Console
@@ -1862,7 +1865,15 @@ de una vertical nueva). Todo el detalle —mapeo de columnas, modelo, flujo, pen
 - El feed de Awin no se commitea. Se baja con `AWIN_FEED_API_KEY` (el secret de HONOR): el script
   busca en la lista de feeds de la cuenta el de Simbye en formato Google (Enhanced) y nunca imprime
   la llave ni la URL. `ESIM_SIMBYE_FEED_URL`, si existe, fija la URL a mano. Workflow: `esim-catalogos.yml` (diario 6:20 CDMX).
-- El evento `affiliate_click_esim` **no** se suma a «clics a tienda» en `analitica.mjs`.
+- El evento `affiliate_click_esim` **no** se suma a «clics a tienda» en `analitica.mjs`. La tienda va
+  en `platform` (`simbye`, `wanderly`, `evasim`, `simlocal`) y el sitio del clic en `page_section`
+  (`esim`, `esim_comparativa`, `esim_banner`, `esim_promo`). Un clic antes de que carguen los planes
+  sale igual, con la tienda sacada de `data-go` y `sin_datos: true`.
+- **Eventos de uso de `/esim/`** (todos en `cmx-esim.js`, con `destino` e `idioma`): `esim_destino`,
+  `esim_origen`, `esim_viaje`, `esim_quitar_pais`, `esim_precio`, `esim_moneda`, `esim_filtro`
+  (`filtro`, `valor`, `activo`), `esim_filtros_limpiar`, `esim_filtros_abrir`, `esim_orden`,
+  `esim_tipo`, `esim_seleccionar` (`accion`: agregar | quitar | tope), `esim_comparar_limpiar`,
+  `esim_cupon_copiar`, `compare_start` e `idioma_cambio`. El Centro los nombra en `AN_EV_NOM`.
 - El banner del inicio manda `click_banner_eSIM_inicio` (con `destino`). Es evento clave con
   contador propio en el Centro (`esimBanner`: tarjeta en Analítica y KPI con meta en el
   Planificador), definido en `EV_ESIM_BANNER` de `analitica.mjs`; tampoco es un clic a tienda.

@@ -626,7 +626,7 @@
       if (nc && nc !== S.cc && S.extra.indexOf(nc) < 0 && S.extra.length < MAX_EXTRA) { S.extra.push(nc); ga('esim_viaje', { destino: S.cc, otro: nc, paises: S.extra.length + 1, page_section: 'esim' }); urlViaje(); pintar(); }
       return;
     }
-    if (el.id === 'es-conorig') { S.conOrigen = el.checked; pintar(); return; }
+    if (el.id === 'es-conorig') { S.conOrigen = el.checked; ga('esim_filtro', { filtro: 'con_origen', valor: 'si', activo: el.checked, destino: S.cc, idioma: lang, page_section: 'esim' }); pintar(); return; }
     if (el.id === 'es-pmin' || el.id === 'es-pmax') {
       var v = parseFloat(String(el.value).replace(',', '.')), k2 = el.id === 'es-pmin' ? 'pmin' : 'pmax';
       S[k2] = isFinite(v) && v >= 0 ? v : null;
@@ -642,18 +642,21 @@
     if (el.matches && el.matches('input[data-f]')) {
       var k = el.getAttribute('data-f'), a = S.f[k] || (S.f[k] = []), i = a.indexOf(el.value);
       if (el.checked && i < 0) a.push(el.value); if (!el.checked && i >= 0) a.splice(i, 1);
+      ga('esim_filtro', { filtro: k, valor: el.value, activo: el.checked, destino: S.cc, idioma: lang, page_section: 'esim' });
       pintar(); return;
     }
-    if (el.id === 'es-orden') { S.orden = el.value; pintar(); return; }
+    if (el.id === 'es-orden') { S.orden = el.value; ga('esim_orden', { orden: S.orden, destino: S.cc, idioma: lang, page_section: 'esim' }); pintar(); return; }
     if (el.id === 'es-moneda') { var mAntes = monPrecio(); S.mon = el.value; var mDesp = monPrecio(); ['pmin', 'pmax'].forEach(function (k) { if (S[k] != null) { var c = convA(S[k], mAntes, mDesp); S[k] = c == null ? null : Math.round(c * 100) / 100; } }); put('cmx-esim-moneda', S.mon); ga('esim_moneda', { moneda: S.mon, page_section: 'esim' }); pintar(); }
   });
   function alternarSel(id) {
-    if (S.sel[id]) { delete S.sel[id]; delete S.selP[id]; }
+    var p, accion;
+    if (S.sel[id]) { p = S.selP[id]; delete S.sel[id]; delete S.selP[id]; accion = 'quitar'; }
     else {
-      if (Object.keys(S.sel).length >= MAX_CMP) { alerta(t.maxComparar); return; }
-      var p = S.planes.filter(function (x) { return x.id === id; })[0]; if (!p) return;
-      S.sel[id] = true; S.selP[id] = p;
+      if (Object.keys(S.sel).length >= MAX_CMP) { alerta(t.maxComparar); ga('esim_seleccionar', { accion: 'tope', n: MAX_CMP, destino: S.cc, idioma: lang, page_section: 'esim' }); return; }
+      p = S.planes.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+      S.sel[id] = true; S.selP[id] = p; accion = 'agregar';
     }
+    ga('esim_seleccionar', { accion: accion, platform: p ? p.t : '', product_name: p ? p.n : '', price: p ? p.precio : undefined, currency: p ? p.mon : undefined, n: Object.keys(S.sel).length, destino: S.cc, idioma: lang, page_section: 'esim' });
     pintar();
   }
   document.addEventListener('click', function (e) {
@@ -664,18 +667,22 @@
     if (tarjeta && !e.target.closest('a,button,summary,details,input,select,label')) { alternarSel(tarjeta.getAttribute('data-id')); return; }
     var el = e.target.closest ? e.target.closest('[data-seg],[data-cmp],[data-cmpgo],[data-cmpclose],[data-cmpclear],[data-clear],[data-go],[data-banner],[data-promo],[data-copiar],[data-dest],[data-quitar],#es-add,#es-fopen,#es-fclose,#es-fback') : null;
     if (!el) return;
-    if (el.hasAttribute('data-seg')) { S.seg = el.getAttribute('data-seg'); pintar(); return; }
+    if (el.hasAttribute('data-seg')) { S.seg = el.getAttribute('data-seg'); ga('esim_tipo', { tipo: S.seg, destino: S.cc, idioma: lang, page_section: 'esim' }); pintar(); return; }
     if (el.hasAttribute('data-dest')) { e.preventDefault(); var s = $('es-dest'); s.value = el.getAttribute('data-dest'); s.dispatchEvent(new Event('change', { bubbles: true })); $('es-app').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (el.id === 'es-add') { var as = $('es-addsel'); as.hidden = false; el.hidden = true; as.focus(); return; }
-    if (el.hasAttribute('data-quitar')) { var q = el.getAttribute('data-quitar'); S.extra = S.extra.filter(function (x) { return x !== q; }); urlViaje(); pintar(); return; }
+    if (el.hasAttribute('data-quitar')) { var q = el.getAttribute('data-quitar'); ga('esim_quitar_pais', { destino: S.cc, otro: q, paises: S.extra.length, page_section: 'esim' }); S.extra = S.extra.filter(function (x) { return x !== q; }); urlViaje(); pintar(); return; }
     if (el.hasAttribute('data-cmp')) { alternarSel(el.getAttribute('data-cmp')); return; }
     if (el.hasAttribute('data-cmpgo')) { abrirComparacion(); return; }
     if (el.hasAttribute('data-cmpclose')) { cerrarComparacion(); return; }
-    if (el.hasAttribute('data-cmpclear')) { S.sel = {}; S.selP = {}; pintar(); return; }
-    if (el.hasAttribute('data-clear')) { S.f = {}; S.conOrigen = false; S.pmin = S.pmax = null; pintar(); return; }
+    if (el.hasAttribute('data-cmpclear')) { ga('esim_comparar_limpiar', { n: Object.keys(S.sel).length, destino: S.cc, idioma: lang, page_section: 'esim' }); S.sel = {}; S.selP = {}; pintar(); return; }
+    if (el.hasAttribute('data-clear')) { ga('esim_filtros_limpiar', { destino: S.cc, idioma: lang, page_section: 'esim' }); S.f = {}; S.conOrigen = false; S.pmin = S.pmax = null; pintar(); return; }
     if (el.hasAttribute('data-go')) {
       var pid = el.getAttribute('data-go'), pl = S.selP[pid] || S.planes.filter(function (x) { return x.id === pid; })[0];
-      if (pl) ga('affiliate_click_esim', { platform: pl.t, product_name: pl.n, price: pl.precio, currency: pl.mon, destino: S.cc, idioma: lang, page_section: $('cl-cmp-view').classList.contains('is-on') ? 'esim_comparativa' : 'esim' });
+      /* Antes de que carguen los planes (o si su carga falla) el botón es el del HTML
+         estático y no está en S.planes: el clic se iba sin evento. Lo que sí trae el botón
+         es la tienda (`data-go="evasim:…"`), así que se manda con eso y sin precio. */
+      if (!pl) { ga('affiliate_click_esim', { platform: pid.split(':')[0], destino: S.cc, idioma: lang, page_section: 'esim', sin_datos: true }); return; }
+      ga('affiliate_click_esim', { platform: pl.t, product_name: pl.n, price: pl.precio, currency: pl.mon, destino: S.cc, idioma: lang, page_section: $('cl-cmp-view').classList.contains('is-on') ? 'esim_comparativa' : 'esim' });
       return;
     }
     // Banner de Awin: mismo evento que el botón de un plan, con page_section propia para
@@ -690,7 +697,7 @@
       ga('esim_cupon_copiar', { codigo: cod, destino: S.cc, idioma: lang });
       return;
     }
-    if (el.id === 'es-fopen') { $('es-filters').classList.add('is-open'); $('es-fback').classList.add('is-on'); return; }
+    if (el.id === 'es-fopen') { ga('esim_filtros_abrir', { destino: S.cc, idioma: lang, page_section: 'esim' }); $('es-filters').classList.add('is-open'); $('es-fback').classList.add('is-on'); return; }
     if (el.id === 'es-fclose' || el.id === 'es-fback') { $('es-filters').classList.remove('is-open'); $('es-fback').classList.remove('is-on'); }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('cl-cmp-view').classList.contains('is-on')) cerrarComparacion(); });
