@@ -44,7 +44,8 @@
     tecnologia_audifonos: 'Encuentra tus audífonos ideales'
   };
   var ML_IC = '<img class="cl-ml-ic" src="/logomercado-ic.png" alt="">';
-  var TEMU_IC = '<img class="cl-temu-logo" src="/assets/img/tiendas/temu.png" alt="" width="25" height="22">';
+    var TEMU_COD = 'alw469626';
+    var TEMU_IC = '<img class="cl-temu-logo" src="/assets/img/tiendas/temu.png" alt="" width="25" height="22">';
   var HONOR_IC = '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">';
   /* GUÍAS DE AMAZON DENTRO DEL LISTADO (24-dic-2026). Una ficha por guía, entre los productos, que
      lleva a la guía y no a Amazon: ahí están los botones de cada producto y su aviso. No es un
@@ -525,7 +526,12 @@
       return '<div class="cl-price cl-price--honor cl-price--temu"><div class="cl-price-store">' + TEMU_IC + '<span class="cl-temu-ic">Temu</span></div>'
         + '<div class="cl-price-row"><strong>' + money(o.precio) + '</strong></div>'
         + (cuando ? '<p class="cl-temu-f">' + cuando + '</p>' : '')
-        + '<a class="cl-btn-temu" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '">' + TEMU_IC + '<span>Ver en Temu</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a></div>';
+        + '<a class="cl-btn-temu" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '">' + TEMU_IC + '<span>Ver en Temu</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>'
+        /* Código de referido de la cuenta de afiliado (25-dic-2026). Temu exige verlo publicado para
+           verificar el sitio como fuente de tráfico. El 30 % es para usuarios NUEVOS de la app y lo
+           aplica Temu al pagar: el precio de la tarjeta no se rebaja, igual que los cupones de eSIM. */
+        + '<p class="cl-temu-cod">¿Primera compra en la app de Temu? Código <b>' + TEMU_COD + '</b>: 30% de descuento '
+        + '<button type="button" class="cl-temu-copy" data-cod="' + TEMU_COD + '">Copiar</button></p></div>';
     }
     /* Enlace a la PAGINA de precio del producto (/precios/<sec>/<slug>/).
        El mapa id -> slug lo deja `generar-paginas-producto.mjs` en un blob,
@@ -909,6 +915,11 @@
       if ((el = t.closest('[data-guia-amz]'))) { ga('click_guia_amazon', { page_section: cfg.section, guia: el.getAttribute('data-guia-amz') }); return; }
       if (t.closest('[data-cmp-guia]')) { ga('comparativa_volver_guia', { page_section: cfg.section }); return; }
       if ((el = t.closest('.cl-btn-ml[data-n]'))) { ga('affiliate_click_ml', { platform: 'mercado_libre', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
+      if ((el = t.closest('.cl-temu-copy'))) {
+        var cod = el.getAttribute('data-cod'), ok = function () { el.textContent = '¡Copiado!'; setTimeout(function () { el.textContent = 'Copiar'; }, 1800); };
+        try { navigator.clipboard.writeText(cod).then(ok, ok); } catch (x) { ok(); }
+        ga('temu_codigo_copiar', { platform: 'temu', page_section: cfg.section }); return;
+      }
       if ((el = t.closest('.cl-btn-temu[data-n]'))) { ga('affiliate_click_temu', { platform: 'temu', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
       if ((el = t.closest('.cl-btn-honor[data-n]'))) { ga('affiliate_click_honor', { platform: 'honor', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
       /* `affiliate_click_amazon` es uno de los cuatro eventos que `analitica.mjs` suma como

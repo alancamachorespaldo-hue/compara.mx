@@ -33,6 +33,7 @@ const ARGS = process.argv.slice(2);
 const APLICAR = ARGS.includes('--aplicar');
 const SOLO = (ARGS.find(a => a.startsWith('--categoria=')) || '').split('=')[1];
 const INTERCALAR = 3;   // una de Temu cada 3 de Mercado Libre
+const TEMU_COD = 'alw469626';   // código de referido de la cuenta (lo enseña también cmx-list.js)
 
 /* Marcas que se reconocen en el título. Lo que no está aquí queda sin marca. */
 const MARCAS = [[/zealot/i, 'ZEALOT'], [/xiaomi/i, 'Xiaomi'], [/link\s?bits/i, 'Linkbits'], [/t&g|\btg\d/i, 'T&G'],
@@ -163,6 +164,14 @@ for (const cat of cats) {
     html = html.replace(/(CmxList\.init\(\{\s*\r?\n\s*items: productos,)/, `$1\n    intercalar: ${INTERCALAR},`);
     if (!/intercalar:\s*\d+/.test(html)) { console.error(cat, ': no pude poner `intercalar` en CmxList.init'); fallo = true; continue; }
   }
+
+  /* El código de referido, también como HTML estático (25-dic-2026): Temu verifica el sitio como
+     fuente de tráfico pidiendo una URL donde se vea el código, y la tarjeta lo pinta con JS. */
+  const nota = `<!-- temu-codigo:start (lo escribe scripts/sync-temu.mjs) -->\n<p class="cl-temu-nota">Algunos productos de esta lista son de Temu (enlace de afiliado). ¿Primera compra en la app de Temu? Usa el código <b>${TEMU_COD}</b> y obtén 30% de descuento; lo aplica Temu al pagar, así que los precios que ves aquí no lo incluyen.</p>\n<!-- temu-codigo:end -->\n`;
+  const reN = /<!-- temu-codigo:start[\s\S]*?<!-- temu-codigo:end -->\r?\n/;
+  if (reN.test(html)) html = html.replace(reN, nota);
+  else if (html.includes('<!-- cmx-related:start -->')) html = html.replace('<!-- cmx-related:start -->', nota + '<!-- cmx-related:start -->');
+  else { console.error(cat, ': no encontré dónde poner la nota del código'); fallo = true; continue; }
 
   const conDato = fichas.filter(f => Object.keys(f.especs || {}).length || f.capacidad || f.potencia).length;
   console.log(`${cfg.pagina}: ${fichas.length} productos de Temu (${conDato} con alguna característica del título), 1 de cada ${INTERCALAR + 1}`);
