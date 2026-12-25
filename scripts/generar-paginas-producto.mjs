@@ -169,6 +169,14 @@ const TARJETA = {
   freidoras:          ['capacidad', 'potencia'],
   cafeteras:          ['tipo', 'capacidad'],
 };
+/* La base guarda los gramos a veces como «450 g» y a veces como el número 450. La página enseña
+   siempre la unidad: «Contenido: 450» a secas no dice nada. */
+const EN_GRAMOS = new Set(['contenidoGramos', 'gramosPorPorcion', 'proteinaPorPorcion']);
+function conUnidad(k, v) {
+  const s = String(v);
+  return EN_GRAMOS.has(k) && /^\d+(\.\d+)?$/.test(s) ? s + ' g' : s;
+}
+
 function specsTarjeta(ficha, catKey) {
   if (!ficha) return [];
   const fuente = (ficha.especs && Object.keys(ficha.especs).length) ? ficha.especs : ficha;
@@ -181,7 +189,7 @@ function specsTarjeta(ficha, catKey) {
     if (Array.isArray(v)) { v = v.filter(Boolean).join(', '); if (!v) continue; }
     if (typeof v === 'boolean') v = v ? 'Sí' : 'No';
     if (typeof v === 'object') continue;
-    out.push([ETIQUETA[k] || humano(k), String(v)]);
+    out.push([ETIQUETA[k] || humano(k), conUnidad(k, v)]);
     if (out.length === 2) break;
   }
   return out;
@@ -442,7 +450,7 @@ function caracteristicas(ficha, catKey) {
     if (Array.isArray(v)) { v = v.filter(Boolean).join(', '); if (!v) continue; }
     if (typeof v === 'boolean') v = v ? 'Sí' : 'No';
     if (typeof v === 'object') continue;
-    out.push([ETIQUETA[k] || humano(k), String(v)]);
+    out.push([ETIQUETA[k] || humano(k), conUnidad(k, v)]);
     if (out.length >= 12) break;   // una tabla mas larga que esto ya no se lee
   }
   return out;
