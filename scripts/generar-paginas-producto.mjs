@@ -462,6 +462,12 @@ const MES3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oc
 const fechaLarga = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${+m[3]} de ${MES[+m[2] - 1]}` : ''; };
 const fechaCorta = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${+m[3]} ${MES3[+m[2] - 1]}` : ''; };
 
+/* Productos a los que se les corrigió el nombre después de publicar su página: conservan la
+ * dirección con la que ya están indexados. Sin esto la página vieja se borra y queda en 404. */
+const SLUG_FIJO = {
+  'proteina|164': 'birdman-birdman-creatina-monohidratada-proteina-performance-1-14kg-sab',
+};
+
 function slugificar(s) {
   return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70).replace(/-+$/g, '');
@@ -1208,7 +1214,7 @@ for (const s of LISTA) {
     const amz = amazonDe(ficha);
     if (amz && amz.malo) avisos.push(`${s.sec}: el enlace de Amazon de «${(ficha.nombre || id).slice(0, 44)}» ${amz.malo}; la página va sin el bloque de Amazon`);
     const nombre = nombreDe(it, ficha, s);
-    let slug = slugificar(nombre);
+    let slug = SLUG_FIJO[s.cat + '|' + id] || slugificar(nombre);
     if (!slug) slug = 'producto-' + id;
     /* Si DESPUES de nombrar la variante dos siguen llamandose igual, es que no
        tenemos con que distinguirlos: dos fichas del mismo producto. Entonces se
