@@ -1387,6 +1387,21 @@ function mlAfilPendientes(){
     return !(Object.prototype.hasOwnProperty.call(pend,'linkML')&&pend.linkML);
   });
 }
+/* El acceso vive tambien AQUI, en la misma barra donde se filtra, y no solo arriba entre los
+   cinco botones de la cabecera: filtrar por «necesita un link nuevo» y no encontrar como
+   copiarlos en bloque fue el reporte de Alan del 24-dic-2026. La fila de botones de arriba
+   queda fuera de la pantalla en cuanto bajas a mirar la tabla, asi que el camino corto tiene
+   que estar pegado a los chips. Solo sale cuando hay algo que copiar, y no mientras el panel
+   esta abierto (el panel ya es el sitio donde se copia). */
+function mlAfilBarraHTML(){
+  if(mlAfil)return '';
+  var conId=mlAfilPendientes().filter(function(p){return p.mlId}).length;
+  if(!conId)return '';
+  return '<div class="pbar"><span class="lb">Enlaces</span>'+
+    '<span class="sm"><b>'+fmt(conId)+'</b> de los que estás viendo no tienen enlace de Mercado Libre</span>'+
+    '<button class="btn pri sm" id="pMlBar" type="button" title="Copia sus URLs /p/MLM… para generar los enlaces de afiliado en bloque en el panel de Mercado Libre y pegar aqui el resultado">\ud83d\udd17 Copiar sus URLs para generar los enlaces</button>'+
+    '</div>';
+}
 function mlAfilBuscar(cat,id){
   var r=null;
   (D.productos||[]).forEach(function(p){ if(p.cat===cat&&String(p.id)===String(id))r=p });
@@ -1774,6 +1789,7 @@ function pDesgloseHTML(donde,cuantosFiltrados){
     }).join('')+
     (activos.length>1?'<button class="btn sm" id="pLimpia" type="button" title="Deja el estado, el motivo, el texto, la tienda y las bajadas sin filtro. La categoría se queda.">Quitar todos</button>':'')+
     '</div>'+
+    mlAfilBarraHTML()+
     pEditadosHTML();
 }
 /* La cola de ediciones del Gestor, con el mismo camino que la bandeja: copiar y pegar en un
@@ -3672,6 +3688,7 @@ function pFiltrar(v){
   pTope=200; pintarProductos();
 }
 el('pcount').addEventListener('click',function(e){
+  if(e.target.id==='pMlBar'){ mlAfil=true; pSel=null; BSEL=null; amzPanel=false; pintarProductos(); mlAfilPanel(); return }
   if(e.target.id==='amzGuardar'){ amzGuardarTodo(); return }
   if(e.target.id==='amzCerrar'){ amzPanel=false; amzBorr={}; amzQuita={}; pintarProductos(); return }
   var amod=e.target.closest('[data-amzmodo]');
