@@ -87,3 +87,5 @@
 }
 .compare-output{display:none}
 .compare-output.show{display:block}
+/* El + de las preguntas ya lo pone cmx-guia.css con ::after; el del HTML salía repetido */
+.cg .cg-faq summary>span{display:none}
