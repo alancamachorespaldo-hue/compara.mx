@@ -4813,7 +4813,18 @@ const productos = [
     linkML: null,
     linkAmz: null,
     img: "https://s04.honorfile.com/ap/mx/honor/pms/product/6973316855463/800_800_DD3243FC4780CB90F0AC284DEDC0CD60CFE3F22C61B3EDA6mp.png",
-    ofertas: [{"tienda":"honor","precio":19999,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=43152976811&a=3148038&m=50221","idExterno":"6973316855463","estado":"agotado","fecha":"2026-12-25","_fallos":10}]
+    ofertas: [
+      {
+        tienda: "honor",
+        precio: 19999,
+        precioAntes: null,
+        link: "https://www.awin1.com/pclick.php?p=43152976811&a=3148038&m=50221",
+        idExterno: "6973316855463",
+        estado: "agotado",
+        fecha: "2026-12-25",
+        _fallos: 10
+      }
+    ]
   },
   {
     id: "honor-6973316854343",
@@ -4987,7 +4998,18 @@ const productos = [
     linkML: null,
     linkAmz: null,
     img: "https://s04.honorfile.com/ap/mx/honor/pms/product/6936520810741/800_800_A9494BFE3AB10083CF61F4000402DB35E52E09B899EFA846mp.png",
-    ofertas: [{"tienda":"honor","precio":21999,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=43152976815&a=3148038&m=50221","idExterno":"6936520810741","estado":"agotado","fecha":"2026-12-25","_fallos":10}]
+    ofertas: [
+      {
+        tienda: "honor",
+        precio: 21999,
+        precioAntes: null,
+        link: "https://www.awin1.com/pclick.php?p=43152976815&a=3148038&m=50221",
+        idExterno: "6936520810741",
+        estado: "agotado",
+        fecha: "2026-12-25",
+        _fallos: 10
+      }
+    ]
   },
   {
     id: 190,
@@ -5064,7 +5086,7 @@ const productos = [
     nombre: "Laptop ASUS Vivobook 15 D1502NAQ AMD Ryzen 5 150 16GB DDR5 SSD 512GB Pantalla 15.6\" IPS FHD Windows 11 Teclado Español",
     marca: "Asus",
     color: null,
-    precio: 13999,
+    precio: 13499,
     precioML: 13999,
     vendidos: null,
     precioAmz: null,
@@ -5092,8 +5114,8 @@ const productos = [
     badges: null,
     linkML: "https://meli.la/17zJ2L2",
     linkAmz: null,
-    img: "https://http2.mlstatic.com/D_NQ_NP_716313-MLA117209809340_102026-F.jpg",
-  },
+    img: "https://http2.mlstatic.com/D_NQ_NP_716313-MLA117209809340_102026-F.jpg"
+  }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 
