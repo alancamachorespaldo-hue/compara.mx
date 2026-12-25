@@ -425,19 +425,14 @@ Un clic en cualquier parte de la tarjeta la elige (o la quita) para comparar, me
 ## Pendiente de configurar
 
 1. Simbye se descarga con `AWIN_FEED_API_KEY` (el mismo secret de HONOR): el script pide la lista de feeds de la cuenta (`ui.awin.com/productdata-darwin-download/publisher/3148038/<llave>/1/feedList`) y toma el de Simbye en formato **Google** (Enhanced), que es el que trae `product_detail`; el clásico no sirve. El enlace de Create-a-Feed salía con un fid con letra («F4390») que la propia descarga rechaza. `ESIM_SIMBYE_FEED_URL` queda como opción para fijar una URL.
-2. **Wanderly no tiene URL que pegar en `ESIM_WANDERLY_CATALOG_URL`, y es a propósito dejarlo
-   vacío** (revisado dentro de Awin el 24-dic-2026). Su `catalog.csv` —el de las columnas
-   `coverage`, `data_gb`, `validity_days`— no se publica en ninguna parte: llega a mano. Lo que
-   sí existe es su feed de Awin, **119536**, formato clásico, que trae `aw_deep_link` propio
-   (mejor que el enlace que armamos con `awinDeepLink()`) pero NO esas columnas: los datos del
-   plan van dentro de `specifications` (`SKU: AF_1_Daily | Country code: AF | Data type: Daily`)
-   y de una `description` generada, así que leerlo pide un adaptador propio. Y hoy no compensa
-   escribirlo: ese feed dice **Last Updated 18/11/2026 con 6,818 productos**, la misma fecha en
-   que lanzó el programa —o sea que el anunciante lo subió una vez y no lo ha vuelto a tocar—,
-   contra las 6,870 filas del archivo del 21-dic-2026 que ya está publicado. Cablearlo sería
-   cambiar datos buenos por datos más viejos. El paso que destraba esto no es de código: pedirle
-   a Wanderly (Andrew, andrew@getwanderly.com) que actualice su feed en Awin, o que dé una URL
-   de descarga del catalog.csv.
+2. **Wanderly: conectado el 25-dic-2026.** Publica su catálogo completo, sin clave ni registro, en
+   `https://getwanderly.com/api/catalog.csv` (está anunciado en su `/llms.txt` y su `/esim-api`,
+   que lo ofrece a sitios de comparación), con las mismas columnas del archivo que llegaba a mano.
+   Lo refrescan a diario y piden no bajarlo más de una vez por hora. Es la `urlPublica` del
+   adaptador en `importar-esim.mjs`; `ESIM_WANDERLY_CATALOG_URL` manda si existe. Sus enlaces
+   siguen sin ser de afiliado: el nuestro lo arma `awinDeepLink()`. Si la descarga falla o llega
+   a menos de la mitad, se conservan los planes anteriores. Su feed de Awin (**119536**) no se
+   usa: es del 18-nov-2026 y no trae esas columnas.
    **Al abrir Create-a-Feed, cuidado con la pantalla**: enseña en claro la llave de feeds de la
    cuenta (la misma del secret `AWIN_FEED_API_KEY`), así que esa captura no se comparte.
 3. EVASIM se baja igual que Simbye, con `AWIN_FEED_API_KEY`, pero eligiendo el feed por su

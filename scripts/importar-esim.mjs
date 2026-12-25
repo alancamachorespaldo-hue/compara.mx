@@ -163,11 +163,17 @@ async function leerFuente(valor, envUrl, nombre) {
   // Sin URL propia, el feed de Awin (solo Simbye: Wanderly es otro CSV) se busca con la llave de feeds de la cuenta (AWIN_FEED_API_KEY,
   // la misma de HONOR): así no hay un secret por tienda que mantener.
   if (!url && ADAPTADORES[nombre]?.feedAwin && process.env.AWIN_FEED_API_KEY) url = conColumnas(await urlFeedAwin(nombre), ADAPTADORES[nombre].columnas, nombre);
+  // Un catálogo público de la propia tienda (Wanderly) no necesita ni secret ni llave. No se baja si
+  // la corrida trae archivos a mano: ahí solo se importa lo que se le pasó. Piden no pedirlo más de
+  // una vez por hora.
+  const publica = !url && !Object.keys(ADAPTADORES).some((k) => args[k]) ? ADAPTADORES[nombre]?.urlPublica : null;
+  if (publica) url = publica;
   if (!url) return null;
-  const res = await fetch(url, { headers: { 'user-agent': 'comparalo-esim-import/1.0' } });
+  const origen = publica ? new URL(publica).host : envUrl;
+  const res = await fetch(url, { headers: { 'user-agent': 'comparalo-esim-import/1.0' }, signal: AbortSignal.timeout(120000) });
   // La URL de Awin lleva la API key: nunca se imprime, ni en el error.
-  if (!res.ok) throw new Error(`${nombre}: la descarga respondió ${res.status} (URL en ${envUrl}, no se imprime)`);
-  const r = decodificar(Buffer.from(await res.arrayBuffer()), `${nombre} (descargado de ${envUrl})`);
+  if (!res.ok) throw new Error(`${nombre}: la descarga respondió ${res.status} (URL en ${origen}, no se imprime)`);
+  const r = decodificar(Buffer.from(await res.arrayBuffer()), `${nombre} (descargado de ${origen})`);
   return { ...r, fechaArchivo: new Date().toISOString() };
 }
 const filas = (txt) => {
@@ -504,7 +510,7 @@ function normalizarSimlocal(r, ctx) {
 
 const ADAPTADORES = {
   simbye: { normalizar: normalizarSimbye, columnas: ['id', 'title', 'price', 'aw_deep_link', 'product_detail', 'link'], env: 'ESIM_SIMBYE_FEED_URL', feedAwin: true },
-  wanderly: { normalizar: normalizarWanderly, columnas: ['product_id', 'sku', 'name', 'coverage', 'data_gb', 'data_type', 'plan_kind', 'validity_days', 'price', 'currency', 'free', 'terms', 'buy_url'], env: 'ESIM_WANDERLY_CATALOG_URL' },
+  wanderly: { normalizar: normalizarWanderly, columnas: ['product_id', 'sku', 'name', 'coverage', 'data_gb', 'data_type', 'plan_kind', 'validity_days', 'price', 'currency', 'free', 'terms', 'buy_url'], env: 'ESIM_WANDERLY_CATALOG_URL', urlPublica: 'https://getwanderly.com/api/catalog.csv' },
   evasim: { normalizar: normalizarEvasim, columnas: ['aw_deep_link', 'product_name', 'search_price', 'currency', 'merchant_product_id', 'merchant_deep_link', 'last_updated'], env: 'ESIM_EVASIM_FEED_URL', feedAwin: true },
   simlocal: { normalizar: normalizarSimlocal, columnas: ['aw_deep_link', 'product_name', 'search_price', 'currency', 'merchant_product_id', 'description', 'custom_4', 'custom_5', 'custom_6', 'custom_7', 'custom_8'], env: 'ESIM_SIMLOCAL_FEED_URL', feedAwin: true },
 };
