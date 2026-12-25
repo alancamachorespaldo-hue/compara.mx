@@ -42,6 +42,7 @@ const GUIAS = [
   'guias/televisiones/smart-tv-menos-5000/index.html',
   'guias/televisiones/smart-tv-menos-3000/index.html',
   'guias/laptops/mejores-laptops-menos-10000/index.html',
+  'laptops/como-elegir-laptop/index.html',
 ];
 
 const APLICAR = process.argv.includes('--aplicar');

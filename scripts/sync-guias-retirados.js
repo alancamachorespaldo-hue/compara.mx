@@ -78,7 +78,7 @@ function conTienda(o, pausas) {
 
 let totalGuias = 0, totalMarcados = 0, totalDevueltos = 0, problemas = 0;
 
-for (const abs of guias(join(ROOT, 'guias')).concat(guias(join(ROOT, 'guias-compra')))) {
+for (const abs of guias(join(ROOT, 'guias')).concat(guias(join(ROOT, 'guias-compra')), guias(join(ROOT, 'laptops', 'como-elegir-laptop')))) {
   const file = relative(ROOT, abs).replace(/\\/g, '/');
   if (SOLO && !file.includes(SOLO)) continue;
   const html = readFileSync(abs, 'utf8');
