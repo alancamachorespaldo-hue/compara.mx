@@ -28,3 +28,22 @@ body.gc-page{margin:0;background:#fff}
 .gc-faq details p{padding:0 14px 12px;margin:0}
 .gc a:focus-visible,.gc summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 @media(max-width:760px){.gc-grid{grid-template-columns:1fr;gap:10px}.gc h1{font-size:25px}.gc h2{font-size:20px}}
+
+/* ── Todas las guías (/guias/): lista por tema, con foto chica para recorrerla rápido ── */
+.gc-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.gc-nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border:1px solid var(--bd);border-radius:999px;font-size:15px;font-weight:700;color:var(--tx);text-decoration:none;background:#fff}
+.gc-nav a:hover{border-color:var(--ac);color:var(--ac)}
+.gc-nav .gc-nav-amz{border-color:var(--amz);background:#fff8ec}
+.gc-sec{scroll-margin-top:86px}
+.gc-sec h2{margin-top:30px}
+.gc-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gc-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;min-height:88px;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--tx);background:#fff}
+.gc-row:hover{border-color:var(--ac)}
+.gc-row img{width:64px;height:64px;object-fit:contain;display:block}
+.gc-row h3{font-size:16.5px;line-height:1.3;font-weight:700;margin:0}
+.gc-row span span{display:block;font-size:14.5px;line-height:1.35;color:var(--tx2);margin-top:3px}
+.gc-mas{margin-top:10px}
+.gc-mas>summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--ac);border-radius:999px;color:var(--ac);font-size:15px;font-weight:700;cursor:pointer;list-style:none}
+.gc-mas>summary::-webkit-details-marker{display:none}
+.gc-mas[open]>summary{margin-bottom:10px}
+@media(max-width:760px){.gc-rows{grid-template-columns:1fr}.gc-nav{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 8px;scrollbar-width:none}.gc-nav::-webkit-scrollbar{display:none}}
