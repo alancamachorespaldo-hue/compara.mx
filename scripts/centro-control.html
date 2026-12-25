@@ -7568,6 +7568,8 @@ function anPrep(){
   (h.eventosTienda&&h.eventosTienda.amazon||[]).forEach(function(e){T[e]='amz'});
   /* HONOR (24-dic-2026); la lista por defecto cubre los analitica.json de antes */
   ((h.eventosTienda&&h.eventosTienda.honor)||['affiliate_click_honor']).forEach(function(e){T[e]='honor'});
+  /* Temu (25-dic-2026) */
+  ((h.eventosTienda&&h.eventosTienda.temu)||['affiliate_click_temu']).forEach(function(e){T[e]='temu'});
   /* los avisos de precio NO son clics a tienda: van a su propio contador, porque
      son la única conversión que ocurre dentro del sitio y se puede atribuir a una
      página. `alerta_alta` es el clic en «Avísame si baja»; `alerta_confirmada`, el
@@ -7666,7 +7668,7 @@ function anFiltra(rows,esEv,excepto,rango,filtros){
   }
   return out;
 }
-function anVacio(){return {sesiones:0,usuarios:0,vistas:0,inter:0,nuevos:0,clics:0,ml:0,amz:0,honor:0,altas:0,altasOk:0,pushOk:0,pushToque:0,esimBanner:0,eventos:0,evUsuarios:0}}
+function anVacio(){return {sesiones:0,usuarios:0,vistas:0,inter:0,nuevos:0,clics:0,ml:0,amz:0,honor:0,temu:0,altas:0,altasOk:0,pushOk:0,pushToque:0,esimBanner:0,eventos:0,evUsuarios:0}}
 function anSumaSes(o,r){o.sesiones+=r[7];o.usuarios+=r[8];o.vistas+=r[9];o.inter+=r[10];o.nuevos+=r[11]}
 function anSumaEv(o,r){o.eventos+=r[8];o.evUsuarios+=r[9];var t=AP.evT[r[6]];if(t){o.clics+=r[8];o[t]+=r[8]}var a=AP.evA[r[6]];if(a)o[a]+=r[8]}
 function anSuma(ses,ev){var o=anVacio();ses.forEach(function(r){anSumaSes(o,r)});ev.forEach(function(r){anSumaEv(o,r)});return o}
@@ -7827,7 +7829,7 @@ function anKpis(R){
     k('sesiones','Sesiones',anNum(a.sesiones),a.sesiones,b&&b.sesiones,origen)+
     k('vistas','Páginas vistas',anNum(a.vistas),a.vistas,b&&b.vistas,a.sesiones?(a.vistas/a.sesiones).toFixed(1)+' por sesión':'')+
     k('inter','Sesiones con interacción',inter==null?'—':Math.round(inter*100)+'%',inter,interB,'más de 10 s o 2 páginas')+
-    k('clics','Clics a tienda',anNum(a.clics),a.clics,b&&b.clics,'ML '+anNum(a.ml)+' · Amazon '+anNum(a.amz)+' · HONOR '+anNum(a.honor))+
+    k('clics','Clics a tienda',anNum(a.clics),a.clics,b&&b.clics,'ML '+anNum(a.ml)+' · Amazon '+anNum(a.amz)+' · HONOR '+anNum(a.honor)+' · Temu '+anNum(a.temu))+
     k('esimBanner','Banner eSIM (inicio)',anNum(a.esimBanner),a.esimBanner,b&&b.esimBanner,'clics que llevan a /esim/')+
     k('pushOk','Notificaciones aceptadas',anNum(a.pushOk),a.pushOk,b&&b.pushOk,'aceptaron y quedó registrado')+
     k('pushToque','Toques en notificaciones',anNum(a.pushToque),a.pushToque,b&&b.pushToque,'visitas que llegaron tocando una')+
@@ -8041,7 +8043,7 @@ function anMetaCalc(o){
   var t=anTotales(R,F);
   r.actual=t[o.metrica]||0; r.tipo=t.tipo; r.trans=anDiasEntre(P.desde,fin); r.cerrada=P.hasta<hoy;
   r.incompleta=P.desde<AP.desde;
-  var esEv=['clics','ml','amz','honor','eventos'].indexOf(o.metrica)>=0;
+  var esEv=['clics','ml','amz','honor','temu','eventos'].indexOf(o.metrica)>=0;
   /* día por día, escalado para que el acumulado cierre justo en la cifra del periodo */
   var dias={}; for(var f=P.desde;f<=fin;f=anMas(f,1))dias[f]=0;
   if(esEv)anFiltra(AP.ev,true,null,R,F).forEach(function(x){var q=anVacio();anSumaEv(q,x);dias[AP.d.fecha[x[0]]]+=q[o.metrica]||0});
@@ -8115,7 +8117,7 @@ function anMetaForm(){
   return '<div class="an-form">'+
     '<label class="f">Qué medir'+sel('met',
       '<optgroup label="Tráfico">'+op('usuarios','Usuarios',D.met)+op('nuevos','Usuarios nuevos',D.met)+op('sesiones','Sesiones',D.met)+op('vistas','Páginas vistas',D.met)+'</optgroup>'+
-      '<optgroup label="Enlaces de afiliado">'+op('clics','Clics en enlaces de afiliado (ML + Amazon + HONOR)',D.met)+op('ml','Clics a Mercado Libre',D.met)+op('amz','Clics a Amazon',D.met)+op('honor','Clics a HONOR',D.met)+'</optgroup>'+
+      '<optgroup label="Enlaces de afiliado">'+op('clics','Clics en enlaces de afiliado (ML + Amazon + HONOR + Temu)',D.met)+op('ml','Clics a Mercado Libre',D.met)+op('amz','Clics a Amazon',D.met)+op('honor','Clics a HONOR',D.met)+op('temu','Clics a Temu',D.met)+'</optgroup>'+
       '<optgroup label="Eventos">'+op('eventos','Un evento en particular…',D.met)+'</optgroup>')+'</label>'+
     (D.met==='eventos'?'<label class="f">Evento'+sel('ev',evs.map(function(e){return op(e,e,D.ev)}).join(''))+'</label>':'')+
     '<label class="f">Filtrar por'+sel('dim',op('','Todo el sitio (México)',D.dim)+(activos?op('_arriba','Los filtros de arriba',D.dim):'')+
@@ -8275,7 +8277,7 @@ function anPop(dim,ancla){
 var AR=null;          // recorridos preparados
 var AN_EV_NOM={alerta_alta:'Pidió un aviso de precio',alerta_confirmada:'Confirmó el aviso por correo',
   page_view:'Vio la página',session_start:'Empezó la visita',first_visit:'Primera vez en el sitio',
-  affiliate_click_ml:'Clic a Mercado Libre',click_ml:'Clic a Mercado Libre',affiliate_click_amazon:'Clic a Amazon',affiliate_click_amz:'Clic a Amazon',affiliate_click_honor:'Clic a HONOR',
+  affiliate_click_ml:'Clic a Mercado Libre',click_ml:'Clic a Mercado Libre',affiliate_click_amazon:'Clic a Amazon',affiliate_click_amz:'Clic a Amazon',affiliate_click_honor:'Clic a HONOR',affiliate_click_temu:'Clic a Temu',
   leads_form_submit:'Dejó sus datos',scroll:'Bajó la página',scroll_profundidad:'Bajó la página',
   select_product:'Eligió un producto',click_seleccionar_comparar:'Marcó para comparar',click_comparar_categoria:'Comparar desde la categoría',
   compare_start:'Abrió la comparativa',compare_2_products:'Comparó 2 productos',compare_3_products:'Comparó 3 productos',comparison_section_view:'Vio la comparativa',
@@ -8295,7 +8297,7 @@ function arPrep(){
   var r=AN&&AN.ga4&&AN.ga4.recorridos; if(!r||!r.filas||!r.filas.length)return null;
   var DEV={desktop:'Computadora',mobile:'Celular',tablet:'Tableta'};
   var T={}, et=(AN.ga4.hechos&&AN.ga4.hechos.eventosTienda)||{};
-  (et.ml||[]).forEach(function(e){T[e]='ml'}); (et.amazon||[]).forEach(function(e){T[e]='amz'}); (et.honor||['affiliate_click_honor']).forEach(function(e){T[e]='honor'});
+  (et.ml||[]).forEach(function(e){T[e]='ml'}); (et.amazon||[]).forEach(function(e){T[e]='amz'}); (et.honor||['affiliate_click_honor']).forEach(function(e){T[e]='honor'}); (et.temu||['affiliate_click_temu']).forEach(function(e){T[e]='temu'});
   var porFecha={};
   r.filas.forEach(function(x){(porFecha[x[0]]=porFecha[x[0]]||[]).push(x)});
   return {
@@ -8538,7 +8540,7 @@ function anEnlazaDash(v){
 function anAvisoLocal(){
   var x=AN.ga4&&AN.ga4.hechos&&AN.ga4.hechos.excluidoLocal, h='';
   if(x&&x.eventos){
-    var CL={affiliate_click_ml:1,click_ml:1,affiliate_click_amazon:1,affiliate_click_amz:1,affiliate_click_honor:1};
+    var CL={affiliate_click_ml:1,click_ml:1,affiliate_click_amazon:1,affiliate_click_amz:1,affiliate_click_honor:1,affiliate_click_temu:1};
     var pe=Object.keys(x.porEvento||{}).sort(function(a,b){return x.porEvento[b]-x.porEvento[a]});
     var clics=pe.filter(function(e){return CL[e]}).reduce(function(s,e){return s+x.porEvento[e]},0);
     var pf=Object.keys(x.porFecha||{}).sort(function(a,b){return x.porFecha[b]-x.porFecha[a]}).slice(0,6);

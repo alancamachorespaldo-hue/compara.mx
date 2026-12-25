@@ -108,6 +108,9 @@ const EV_AMZ = ['affiliate_click_amazon', 'affiliate_click_amz'];
    ni un clic a HONOR y «clics a tienda» los dejaba fuera. ESCALÓN: desde el 24-dic-2026
    «clics a tienda» = ML + Amazon + HONOR, así que si el KPI sube, descartar esto primero. */
 const EV_HONOR = ['affiliate_click_honor'];
+/* Temu, la tercera tienda (25-dic-2026). ESCALÓN: desde ese día «clics a tienda» suma también
+   Temu (bocinas, audífonos, smartwatches, freidoras y salas). */
+const EV_TEMU = ['affiliate_click_temu'];
 const EV_LEAD = ['leads_form_submit'];
 /* avisos de precio por correo: la única conversión que ocurre DENTRO del sitio, así
    que es la que se puede atribuir a una página. `alerta_alta` es el clic en «Avísame
@@ -123,7 +126,7 @@ const EV_ESIM_BANNER = ['click_banner_eSIM_inicio'];
    Y el aviso quedó guardado; `push_toque`, cuando llegan al sitio tocando una. */
 const EV_PUSH_OK = ['push_activado'];
 const EV_PUSH_TOQUE = ['push_toque'];
-const EV_CLAVE = [].concat(EV_ML, EV_AMZ, EV_HONOR, EV_LEAD, EV_ALTA, EV_ALTA_OK, EV_ESIM_BANNER, EV_PUSH_OK, EV_PUSH_TOQUE,
+const EV_CLAVE = [].concat(EV_ML, EV_AMZ, EV_HONOR, EV_TEMU, EV_LEAD, EV_ALTA, EV_ALTA_OK, EV_ESIM_BANNER, EV_PUSH_OK, EV_PUSH_TOQUE,
   ['click_ofertas_cta', 'filtro_bajada_precio', 'guide_open', 'compare_start',
    /* Compáralo eSIM (dic-2026): clic al proveedor de eSIM. NO se suma a «clics a tienda»
       (ML + Amazon) para no cambiar en silencio la definición de ese KPI; se reporta aparte. */
@@ -430,7 +433,7 @@ async function hechosGA4(tk, prop, hoy) {
       columnas: ['fecha', 'canal', 'fuente', 'entrada', 'ciudad', 'estado', 'evento', 'pagina', 'conteo', 'usuarios'],
       filas: filasEv
     },
-    eventosTienda: { ml: EV_ML, amazon: EV_AMZ, honor: EV_HONOR, leads: EV_LEAD, altas: EV_ALTA, altasOk: EV_ALTA_OK, esimBanner: EV_ESIM_BANNER, pushOk: EV_PUSH_OK, pushToque: EV_PUSH_TOQUE }
+    eventosTienda: { ml: EV_ML, amazon: EV_AMZ, honor: EV_HONOR, temu: EV_TEMU, leads: EV_LEAD, altas: EV_ALTA, altasOk: EV_ALTA_OK, esimBanner: EV_ESIM_BANNER, pushOk: EV_PUSH_OK, pushToque: EV_PUSH_TOQUE }
   };
 }
 
@@ -451,11 +454,11 @@ async function totalesGA4(tk, prop, desde, hasta) {
   const porEvento = {};
   evs.forEach((f) => { porEvento[f.dims[0]] = f.mets[0]; });
   const suma = (lista) => lista.reduce((a, n) => a + (porEvento[n] || 0), 0);
-  const clicsML = suma(EV_ML), clicsAmz = suma(EV_AMZ), clicsHonor = suma(EV_HONOR);
+  const clicsML = suma(EV_ML), clicsAmz = suma(EV_AMZ), clicsHonor = suma(EV_HONOR), clicsTemu = suma(EV_TEMU);
   return {
     desde, hasta,
     usuarios: m[0], sesiones: m[1], vistas: m[2], eventos: m[3],
-    clicsML, clicsAmz, clicsHonor, clicsTienda: clicsML + clicsAmz + clicsHonor,
+    clicsML, clicsAmz, clicsHonor, clicsTemu, clicsTienda: clicsML + clicsAmz + clicsHonor + clicsTemu,
     leads: suma(EV_LEAD),
     altas: suma(EV_ALTA), altasOk: suma(EV_ALTA_OK),
     porEvento
@@ -573,7 +576,7 @@ async function traerGA4(tk, hoy) {
     dateRanges: [{ startDate: vs.desde, endDate: vs.hasta }],
     dimensions: [{ name: 'date' }, { name: 'eventName' }],
     metrics: [{ name: 'eventCount' }],
-    dimensionFilter: { filter: { fieldName: 'eventName', inListFilter: { values: [].concat(EV_ML, EV_AMZ, EV_HONOR) } } },
+    dimensionFilter: { filter: { fieldName: 'eventName', inListFilter: { values: [].concat(EV_ML, EV_AMZ, EV_HONOR, EV_TEMU) } } },
     limit: 1000
   });
   const clicsDia = {};
@@ -760,6 +763,7 @@ if (salida.ga4 || salida.gsc) {
     clicsML: g ? g.actual.clicsML : null,
     clicsAmz: g ? g.actual.clicsAmz : null,
     clicsHonor: g ? g.actual.clicsHonor : null,
+    clicsTemu: g ? g.actual.clicsTemu : null,
     altas: g ? g.actual.altas : null,
     altasOk: g ? g.actual.altasOk : null,
     impresiones: s ? s.actual.impresiones : null,

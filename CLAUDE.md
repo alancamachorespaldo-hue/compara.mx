@@ -654,7 +654,7 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   eventos, consultas, y un bloque `semana` ya resumido que es el que usará el Planificador como KPI.
   **Search Console cierra con ~3 días de retraso**, así que sus periodos terminan en hoy-3: si no, el
   último tramo siempre se vería cayendo. Clics a tienda = `affiliate_click_ml` + `click_ml` +
-  `affiliate_click_amazon` + `affiliate_click_amz` **+ `affiliate_click_honor`** (HONOR entró el
+  `affiliate_click_amazon` + `affiliate_click_amz` **+ `affiliate_click_honor`** **+ `affiliate_click_temu`** (Temu entró el 25-dic-2026, mismo escalón; HONOR entró el
   24-dic-2026: su botón ya mandaba el evento desde dic-2026, pero aquí no se sumaba y el Centro no
   enseñaba ni un clic a HONOR; si el KPI sube ese día, es el escalón, no una mejora); es lo más cerca
   de una venta que vemos, porque la conversión ocurre ya dentro de la tienda. Va también por separado
