@@ -143,6 +143,18 @@ const CATS = {
       return { imagen: p.img, especs: e };
     },
   },
+  ollas: {
+    pagina: 'electrodomesticos/ollas/index.html',
+    ficha(p) {
+      const n = p.nombre, f = { img: p.img };
+      const l = /(\d+(?:[.,]\d+)?)\s?(?:l|litros)\b/i.exec(n); if (l) f.capacidadL = num(l[1]);
+      const w = [...n.matchAll(/(\d{3,4})\s?W\b/g)].map(m => +m[1]); if (w.length) f.potenciaW = Math.max(...w);
+      if (/program/i.test(n)) f.programable = true;
+      if (/t[aá]ctil|digital|pantalla/i.test(n)) f.displayDigital = true;
+      if (/mantenimiento al calor|mantener (?:el )?calor|mantener caliente/i.test(n)) f.mantenerCaliente = true;
+      return f;
+    },
+  },
   freidoras: {
     pagina: 'electrodomesticos/freidoras/index.html',
     ficha(p) {
