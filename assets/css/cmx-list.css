@@ -978,3 +978,25 @@ body.cmx-hm-open { overflow: hidden; }
   /* Con los filtros cerrados la lista ocupa todo el ancho: el texto se aparta del botón. */
   .cl-nofilters .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout :is(.cl-mainhd, .cmx-verif, .cl-v-nota) { margin-left: 288px; }
 }
+
+/* Ficha de guía de Amazon dentro del listado (cmx-list.js → GUIAS_AMZ) */
+.cl-guia { container: clcard / inline-size; display: flex; flex-direction: column; min-width: 0; background: #fff8ec; border: 2px solid #f4d9a4; border-radius: 16px;
+  padding: 10px 12px 12px; color: #11271f; text-decoration: none; }
+.cl-guia:hover { border-color: #ff9900; }
+.cl-guia:focus-visible { outline: 3px solid #006847; outline-offset: 2px; }
+.cl-guia-tag { align-self: flex-start; font-size: 12px; font-weight: 700; color: #7a4a00; }
+.cl-guia-img { display: flex; align-items: center; justify-content: center; flex: 1 1 150px; min-height: 150px; margin: 8px 0; background: #fff; border-radius: 12px; }
+.cl-guia-img img { max-width: 88%; max-height: 180px; object-fit: contain; }
+.cl-guia-t { font-size: 16px; line-height: 1.25; }
+.cl-guia-d { font-size: 14px; line-height: 1.4; margin: 5px 0 8px; color: #3d4b45; }
+.cl-guia-p { display: grid; gap: 4px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.3; font-weight: 600; }
+.cl-guia-p > span { padding-top: 4px; border-top: 1px solid #f4d9a4; }
+.cl-guia .cl-guia-b { margin-top: auto; min-height: 44px; gap: 6px; }
+.cl-guia .cl-guia-b .cl-amz-ic { display: block; height: 16px; margin-top: 3px; }
+@media (max-width: 600px) {
+  .cl-guia { padding: 8px; border-radius: 14px; }
+  .cl-guia-img { flex-basis: 120px; min-height: 120px; } .cl-guia-img img { max-height: 150px; }
+  .cl-guia-t { font-size: 14.5px; } .cl-guia-d { font-size: 13px; }
+  .cl-guia .cl-guia-b { font-size: 12.5px; gap: 4px; }
+  .cl-guia .cl-guia-b .cl-amz-ic { height: 14px; }
+}

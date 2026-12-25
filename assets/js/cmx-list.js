@@ -45,6 +45,20 @@
   };
   var ML_IC = '<img class="cl-ml-ic" src="/logomercado-ic.png" alt="">';
   var HONOR_IC = '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">';
+  /* GUÍAS DE AMAZON DENTRO DEL LISTADO (24-dic-2026). Una ficha por guía, entre los productos, que
+     lleva a la guía y no a Amazon: ahí están los botones de cada producto y su aviso. No es un
+     producto, así que no cuenta en «N modelos», no se compara y no lleva precio. Sale solo con la
+     lista completa: con un filtro puesto sería algo que la persona no pidió.
+     La clave es `cfg.section`. Guía nueva = una línea aquí; `check-site.js` no la valida, así que
+     la URL se prueba a mano. */
+  var GUIAS_AMZ = {
+    freidoras: [{ t: 'Freidoras Oster: cuál comprar', d: 'Tres tamaños y para quién es cada uno.', p: ['Digital de 7.5 L', 'Manual de 4 L', 'Flex de 11 L'], u: '/guias-compra/freidoras/oster-freidoras-vale-la-pena/', i: '/fotos/freidoras/oster-freidoras-vale-la-pena/oster-ckstaf401mdf.jpg' }],
+    celulares_android: [{ t: 'Samsung plegables: cuál comprar', d: 'Nuevos y reacondicionados.', p: ['Galaxy Z Flip8', 'Galaxy Z Fold8', 'Galaxy Z Fold8 Ultra'], u: '/guias/celulares/samsung-plegables/', i: '/fotos/celulares/samsung-plegables/flip6.jpg' }],
+    laptops: [
+      { t: 'MacBook reacondicionadas: cuál comprar', d: 'Qué revisar antes de pagar.', p: ['Air M2 de 13.6″', 'Air M2 de 15.3″', 'Pro M1 y Air M1'], u: '/guias/laptops/macbook-reacondicionadas/', i: 'https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111883_macbookair.png' },
+      { t: 'Lenovo LOQ para jugar: cuál comprar', d: 'Tarjeta gráfica y memoria.', p: ['RTX 4050', 'RTX 5050 con 16 GB', 'RTX 5050 con 32 GB'], u: '/guias/laptops/lenovo-loq-gaming-rtx-4050-vs-rtx-5050/', i: 'https://http2.mlstatic.com/D_NQ_NP_957076-MLA112808780173_062026-F.jpg' }],
+    tecnologia_smartwatches: [{ t: 'Relojes Xiaomi: cuál comprar', d: 'Comparados uno por uno.', p: ['Redmi Watch 6', 'Redmi Watch 6 Lite', 'Redmi Watch 5 Active'], u: '/guias-compra/smartwatches/mejores-smartwatches-xiaomi-en-mexico/', i: 'https://http2.mlstatic.com/D_NQ_NP_985987-MLA110566609097_042026-F.jpg' }]
+  };
   var AMZ_IC = '<img class="cl-amz-ic" src="/logoamazon.png" alt="Amazon" width="54" height="17">';
   var EMPTY_ART = '<svg width="180" height="120" viewBox="0 0 180 120" fill="none" aria-hidden="true"><ellipse cx="86" cy="62" rx="74" ry="46" fill="#EAF7EF"/><rect x="58" y="6" width="40" height="18" rx="5" fill="#00843D"/><rect x="58" y="94" width="40" height="20" rx="5" fill="#00843D"/><rect x="48" y="20" width="60" height="78" rx="14" fill="#fff" stroke="#111827" stroke-width="5"/><polyline points="68 60 76 68 90 52" stroke="#00843D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="122" cy="80" r="19" fill="#fff" stroke="#111827" stroke-width="6"/><line x1="136" y1="94" x2="152" y2="110" stroke="#111827" stroke-width="8" stroke-linecap="round"/><line x1="128" y1="14" x2="134" y2="26" stroke="#F6D94A" stroke-width="5" stroke-linecap="round"/><line x1="146" y1="18" x2="140" y2="30" stroke="#F6D94A" stroke-width="5" stroke-linecap="round"/></svg>';
 
@@ -606,6 +620,12 @@
       else if (st.sort === 'default') a.sort(function (x, y) { return (conHonor(y) ? 1 : 0) - (conHonor(x) ? 1 : 0); });
       return a;
     }
+    function guiaAmz(g) {
+      return '<a class="cl-guia" href="' + g.u + '" data-guia-amz="' + esc(g.t) + '"><span class="cl-guia-tag">Guía de compra</span>'
+        + '<span class="cl-guia-img"><img src="' + g.i + '" alt="" loading="lazy" referrerpolicy="no-referrer"></span>'
+        + '<b class="cl-guia-t">' + esc(g.t) + '</b><span class="cl-guia-d">' + esc(g.d) + '</span><span class="cl-guia-p">' + g.p.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</span>'
+        + '<span class="cl-amz cl-guia-b"><span>Opciones en</span>' + AMZ_IC + '<span aria-hidden="true">&#8594;</span></span></a>';
+    }
     function render() {
       var list = sorted(items.filter(pass)), chips = activeChips();
       var chipHtml = chips.map(function (c) { return '<button type="button" class="cl-chip" data-chip="' + esc(c.k) + '" aria-label="Quitar filtro ' + esc(c.label) + '">' + esc(c.label) + '</button>'; }).join('');
@@ -625,7 +645,11 @@
         return;
       }
       empty.hidden = true;
-      grid.innerHTML = list.slice(0, st.shown).map(card).join('');
+      var cards = list.slice(0, st.shown).map(card);
+      if (!chips.length && !st.favOnly && list.length > 4) (GUIAS_AMZ[cfg.section] || []).forEach(function (g, i) {
+        var en = 4 + i * 9; if (cards.length >= en) cards.splice(en, 0, guiaAmz(g)); // la 5ª ficha, y si hay otra, la 14ª
+      });
+      grid.innerHTML = cards.join('');
       more.hidden = list.length <= st.shown;
       if (!more.hidden) more.firstElementChild.textContent = 'Mostrar más (' + (list.length - st.shown) + ' restantes)';
       stick();
@@ -825,6 +849,7 @@
     }
     document.addEventListener('click', function (e) {
       var t = e.target, el;
+      if ((el = t.closest('[data-guia-amz]'))) { ga('click_guia_amazon', { page_section: cfg.section, guia: el.getAttribute('data-guia-amz') }); return; }
       if (t.closest('[data-cmp-guia]')) { ga('comparativa_volver_guia', { page_section: cfg.section }); return; }
       if ((el = t.closest('.cl-btn-ml[data-n]'))) { ga('affiliate_click_ml', { platform: 'mercado_libre', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
       if ((el = t.closest('.cl-btn-honor[data-n]'))) { ga('affiliate_click_honor', { platform: 'honor', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
