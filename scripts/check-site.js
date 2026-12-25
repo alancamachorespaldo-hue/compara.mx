@@ -263,6 +263,34 @@ if (existsSync(HIST_DIR)) {
   }
 }
 
+// ── El enlace que se ve es el que se revisa ─────────────────────────────────
+// La corrida de precios abre los enlaces de la BASE. Si la página enseña otro, nadie comprueba su
+// precio ni que siga abriendo el producto: el 25-dic-2026 había 19 creatinas con el precio de
+// octubre y once botones que abrían un paquete de proteína. Se arregla con
+// `sync-enlaces-ml.mjs --aplicar` y `sync-pausas.js`, o poniendo ese enlace en la base.
+{
+  const ADMIN = join(ROOT, 'scripts/merged-admin.json');
+  let db = null;
+  try { db = JSON.parse(readFileSync(ADMIN, 'utf8')); } catch { /* lo valida validar-datos.js */ }
+  if (db) {
+    for (const [clave, c] of entradas()) {
+      const abs = join(ROOT, c.file);
+      if (!existsSync(abs)) continue;
+      const lec = leerArray(abs, c.varName);
+      if (!lec.ok) continue; // un array ilegible ya lo dice el registro de categorías
+      const tag = readFileSync(abs, 'utf8').match(/id="pausas">([\s\S]*?)<\/script>/);
+      let pausas = {};
+      try { pausas = JSON.parse(tag[1]); } catch { /* sin bloque de pausas: ya lo dice el registro */ }
+      const enBase = new Set((db[c.datos] || []).map(p => p.linkML).filter(Boolean));
+      const items = c.tipo === 'familias' ? lec.datos.flatMap(f => f.variantes || []) : lec.datos;
+      for (const it of items) {
+        if (!it || !it.linkML || pausas[it.id]?.ml || enBase.has(it.linkML)) continue;
+        err(c.file, `${clave}/${it.id}: su enlace ${it.linkML} no está en la base, así que nadie revisa su precio — corre "node scripts/sync-enlaces-ml.mjs --aplicar" y "node scripts/sync-pausas.js"`);
+      }
+    }
+  }
+}
+
 // ── Registro de tiendas / arreglo de ofertas ────────────────────────────────
 // Red análoga a la de categorías, para el arreglo `ofertas` (HONOR y futuras marcas). Hoy no
 // hay ninguna oferta en la base, así que este bloque no dispara nada: es la red que atrapará,

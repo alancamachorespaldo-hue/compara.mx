@@ -542,6 +542,12 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   en su página en vez de fallar en silencio. Lo que inyecta: inyecta un `<script id="pausas">` y un bucle que, antes de
   render, oculta la plataforma pausada (pone su link y precio en null) y quita el producto si están pausadas
   ambas. El link no se borra, se reactiva poniendo la pausa en "Se muestra" en el artifact.
+- `sync-enlaces-ml.mjs [--aplicar]` — **el botón de la página abre el enlace de la base** (25-dic-2026).
+  `aplicar-productos.mjs` guardaba en la base el enlace nuevo pegado en el Centro y a la página solo le
+  llevaba el precio, así que el botón seguía abriendo el viejo sin que nadie lo revisara (la corrida de
+  precios solo abre los de la base). Corre antes de `sync-pausas.js` en los tres workflows de datos, y
+  `check-site.js` **falla** si una página enseña un enlace de ML que no está en su categoría de la base.
+  Un producto que en la base perdió el de ML y conserva el de Amazon pierde solo la tienda de ML.
 - `extraer-artifact.js <archivo.html>` — pasa los datos de un artifact guardado a `merged-admin.json`. Además detecta
   bajadas de precio de Amazon capturadas con una versión del artifact que no las registraba (compara contra la base
   actual y escribe `_precioAmzAntes`/`_precioAmzFecha`). La base de comparación es `merged-admin.json` tal como está:

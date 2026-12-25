@@ -102,6 +102,11 @@ jobs:
             echo "Sin categorías que completar."
           fi
 
+      # El botón de la página abre el enlace de la base. Va ANTES de sync-pausas.
+      - name: Poner en las páginas el enlace vigente de Mercado Libre
+        if: ${{ inputs.aplicar }}
+        run: node scripts/sync-enlaces-ml.mjs --aplicar
+
       - name: Aplicar pausas a las páginas
         if: ${{ inputs.aplicar }}
         run: node scripts/sync-pausas.js

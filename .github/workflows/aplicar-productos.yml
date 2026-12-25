@@ -76,6 +76,11 @@ jobs:
           FORZAR: ${{ inputs.forzar && '--forzar' || '' }}
         run: node scripts/aplicar-productos.mjs cambios.json $APLICAR $FORZAR
 
+      # El botón de la página abre el enlace de la base. Va ANTES de sync-pausas.
+      - name: Poner en las páginas el enlace vigente de Mercado Libre
+        if: ${{ inputs.aplicar }}
+        run: node scripts/sync-enlaces-ml.mjs --aplicar
+
       # Las pausas, lo inactivo y lo eliminado no los escribe aplicar-productos.mjs en el HTML:
       # los aplica esto, con el mismo criterio con el que la página decide qué enseñar. Y un
       # producto que recupera su enlace vuelve a la página por aquí.

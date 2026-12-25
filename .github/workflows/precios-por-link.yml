@@ -133,6 +133,10 @@ jobs:
       - name: Generar bajadas de precio por categoría (filtro "Bajó de precio")
         run: node scripts/generar-bajadas.js
 
+      # El botón de la página abre el enlace de la base. Va ANTES de sync-pausas.
+      - name: Poner en las páginas el enlace vigente de Mercado Libre
+        run: node scripts/sync-enlaces-ml.mjs --aplicar
+
       - name: Aplicar pausas a páginas HTML
         run: node scripts/sync-pausas.js
 

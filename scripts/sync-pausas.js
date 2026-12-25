@@ -67,7 +67,7 @@ const tieneHonor = p => Array.isArray(p.ofertas) && p.ofertas.some(o =>
 function ocultosDe(dato) {
   return (db[dato] || [])
     .filter(p => p.pausaML || p.pausaAmz || p._eliminado === true || p.activo === false ||
-                 p._publicar === false || (!p.linkML && !p.linkAmz && !tieneHonor(p)))
+                 p._publicar === false || !p.linkML)
     .map(p => {
       // Sin ninguna tienda en la base tampoco debe verse: el array del HTML puede seguir
       // llevando un link viejo (es lo que pasa con un link muerto retirado, que sale de la base
@@ -82,6 +82,10 @@ function ocultosDe(dato) {
         linkMuerto: p._linkMuerto || null,
         z: retirado ? { ml: 1, amz: 1 } : Object.assign(p.pausaML ? { ml: 1 } : {}, p.pausaAmz ? { amz: 1 } : {}),
         retirado,
+        // En la base ya no tiene enlace de ML pero sí el de Amazon u HONOR: no está retirado, así que
+        // hasta el 25-dic-2026 no se tocaba y la página seguía mostrando su enlace de ML muerto (una
+        // freidora y tres bocinas abrían un paquete de proteína).
+        sinML: !retirado && !p.linkML,
         nombre: p.nombre,
       };
     });
@@ -106,8 +110,9 @@ function emparejar(itemsHtml, pausados) {
     const id = String(it.id);
     const match = porId.get(id) || (it.linkML && porLink.get(it.linkML)) || (it.linkAmz && porLink.get(it.linkAmz));
     if (!match) continue;
-    data[id] = match.z;
     usados.add(match);
+    const z = match.sinML && it.linkML ? { ...match.z, ml: 1 } : match.z;
+    if (Object.keys(z).length) data[id] = z;
   }
   return { data, sinEncontrar: pausados.filter(p => !usados.has(p)) };
 }
@@ -213,11 +218,11 @@ for (const [file, grupo] of porArchivo) {
       }).length;
     }
     info.push({
-      clave, n: Object.keys(datosCat).length, pausados: pausados.length,
+      clave, n: Object.keys(datosCat).length, pausados: pausados.filter(p => !p.sinML || p.z.ml || p.z.amz).length,
       retirados: pausados.filter(p => p.retirado).length,
       // Un retirado que no está en la página es lo normal (nunca se publicó, o ya se borró del
       // HTML); solo se avisa de los PAUSADOS que no aparecen, que sí delatan ids descuadrados.
-      sinEncontrar: sinEncontrar.filter(p => !p.retirado),
+      sinEncontrar: sinEncontrar.filter(p => !p.retirado && !p.sinML),
     });
   }
 
