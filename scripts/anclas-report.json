@@ -1,15 +1,112 @@
 {
-  "fecha": "2026-12-24",
-  "generado": "2026-12-24T18:30:49.347Z",
+  "fecha": "2026-12-25",
+  "generado": "2026-12-25T16:11:57.021Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 1403,
-    "soltadas": 0,
+    "bajadasVigentes": 1429,
+    "soltadas": 8,
     "sinSerie": 0,
-    "pocosDatos": 302
+    "pocosDatos": 339
   },
-  "soltadas": []
+  "soltadas": [
+    {
+      "categoria": "lavadoras",
+      "id": 26,
+      "nombre": "Lavadora semi-automática Hisense hasta 20kg color blanco",
+      "mlId": "MLM18087403",
+      "anclaSoltada": 13999,
+      "precioHoy": 6419,
+      "mediana30": 6419,
+      "pctQueAnunciaba": 54,
+      "vecesSobreLaMediana": 2.18,
+      "dias": 30
+    },
+    {
+      "categoria": "tecnologia_smartwatches",
+      "id": "2",
+      "nombre": "VANIR Smartwatch GPS Integrado 5 Sistemas Satelitales Reloj Inteligente Deportivo Hombre Mujer Pantalla 1.46 Altimetro Barometro Brujula Linterna LED Llamadas Bluetooth SOS",
+      "mlId": "MLM80603347",
+      "anclaSoltada": 1494,
+      "precioHoy": 800,
+      "mediana30": 846,
+      "pctQueAnunciaba": 46,
+      "vecesSobreLaMediana": 1.77,
+      "dias": 30
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "id": 172,
+      "nombre": "Video Juego EA SPORTS Madden NFL 26 Serie XlS Xbox",
+      "mlId": "MLM53201317",
+      "anclaSoltada": 1125,
+      "precioHoy": 640,
+      "mediana30": 640,
+      "pctQueAnunciaba": 43,
+      "vecesSobreLaMediana": 1.76,
+      "dias": 11
+    },
+    {
+      "categoria": "bicisGravelRuta",
+      "id": "318",
+      "nombre": "Bicicleta Alubike De Ruta Revel Rodada 700 Color Silver Tamaño Del Cuadro 45",
+      "mlId": "MLM46057799",
+      "anclaSoltada": 24999,
+      "precioHoy": 14739,
+      "mediana30": 14739,
+      "pctQueAnunciaba": 41,
+      "vecesSobreLaMediana": 1.7,
+      "dias": 30
+    },
+    {
+      "categoria": "videojuegos_juegos",
+      "id": 167,
+      "nombre": "VideoJuego FC 25 Físico Xbox Series X & One EA Sports Standard",
+      "mlId": "MLM39477295",
+      "anclaSoltada": 1599,
+      "precioHoy": 979,
+      "mediana30": 979,
+      "pctQueAnunciaba": 39,
+      "vecesSobreLaMediana": 1.63,
+      "dias": 11
+    },
+    {
+      "categoria": "tecnologia_bocinas",
+      "id": "boc_mlm38462705",
+      "nombre": "Amazon Echo Spot Bocina Y Despertador Inteligente Negro B0bf",
+      "mlId": "MLM38462705",
+      "anclaSoltada": 2299,
+      "precioHoy": 1419,
+      "mediana30": 1333,
+      "pctQueAnunciaba": 38,
+      "vecesSobreLaMediana": 1.72,
+      "dias": 30
+    },
+    {
+      "categoria": "bicisGravelRuta",
+      "id": "311",
+      "nombre": "Bicicleta de Ruta Alubike Revel R700 para Gravel, Rodado 700",
+      "mlId": "MLM23988131",
+      "anclaSoltada": 24999,
+      "precioHoy": 15499,
+      "mediana30": 15499,
+      "pctQueAnunciaba": 38,
+      "vecesSobreLaMediana": 1.61,
+      "dias": 30
+    },
+    {
+      "categoria": "hogar_salas",
+      "id": "49",
+      "nombre": "Sofa Cama Plegable Para Tres Plazas Ilios Innova Forrado En Lino Color Beige",
+      "mlId": "MLM38018431",
+      "anclaSoltada": 7999,
+      "precioHoy": 4999,
+      "mediana30": 4999,
+      "pctQueAnunciaba": 38,
+      "vecesSobreLaMediana": 1.6,
+      "dias": 21
+    }
+  ]
 }

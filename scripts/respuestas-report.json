@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-24",
+  "fecha": "2026-12-25",
   "aplicado": true,
   "paginas": [
     {
@@ -31,23 +31,9 @@
       "faq": true
     },
     {
-      "archivo": "electrodomesticos/estufas/index.html",
-      "clave": "estufas",
-      "n": 39,
-      "conContraste": true,
-      "faq": true
-    },
-    {
       "archivo": "electrodomesticos/refrigeradores/index.html",
       "clave": "refrigeradores",
       "n": 152,
-      "conContraste": true,
-      "faq": true
-    },
-    {
-      "archivo": "electrodomesticos/lavadoras/index.html",
-      "clave": "lavadoras",
-      "n": 103,
       "conContraste": true,
       "faq": true
     },
@@ -66,17 +52,10 @@
       "faq": true
     },
     {
-      "archivo": "videojuegos/consolas/index.html",
-      "clave": "videojuegos_consolas",
-      "n": 54,
+      "archivo": "suplementos/complejo-b/index.html",
+      "clave": "complejo_b",
+      "n": 21,
       "conContraste": true,
-      "faq": true
-    },
-    {
-      "archivo": "videojuegos/controles/index.html",
-      "clave": "videojuegos_controles",
-      "n": 101,
-      "conContraste": false,
       "faq": true
     },
     {
@@ -87,39 +66,25 @@
       "faq": true
     },
     {
-      "archivo": "tecnologia/bocinas/index.html",
-      "clave": "tecnologia_bocinas",
-      "n": 68,
-      "conContraste": true,
-      "faq": true
-    },
-    {
       "archivo": "tecnologia/audifonos/index.html",
       "clave": "tecnologia_audifonos",
-      "n": 170,
-      "conContraste": true,
+      "n": 169,
+      "conContraste": false,
       "faq": true
     },
     {
       "archivo": "tecnologia/smartwatches/index.html",
       "clave": "tecnologia_smartwatches",
-      "n": 122,
+      "n": 121,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "tecnologia/tablets/index.html",
       "clave": "tecnologia_tablets",
-      "n": 40,
+      "n": 50,
       "conContraste": false,
       "faq": false
-    },
-    {
-      "archivo": "tecnologia/lentes-inteligentes/index.html",
-      "clave": "tecnologia_lentes",
-      "n": 36,
-      "conContraste": false,
-      "faq": true
     },
     {
       "archivo": "entretenimiento/streaming/index.html",
@@ -131,42 +96,63 @@
     {
       "archivo": "entretenimiento/televisiones/index.html",
       "clave": "televisiones",
-      "n": 212,
+      "n": 217,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "bicis/index.html",
       "clave": "bicis",
-      "n": 32,
+      "n": 31,
       "conContraste": false,
-      "faq": false
+      "faq": true
+    },
+    {
+      "archivo": "bicicletas/bici-electricas/index.html",
+      "clave": "bicis",
+      "n": 31,
+      "conContraste": false,
+      "faq": true
     },
     {
       "archivo": "bicis/index.html",
       "clave": "bicisMontana",
-      "n": 39,
+      "n": 42,
       "conContraste": false,
       "faq": true
     },
     {
       "archivo": "bicicletas/bici-montana/index.html",
       "clave": "bicisMontana",
-      "n": 39,
+      "n": 42,
       "conContraste": false,
       "faq": true
     },
     {
       "archivo": "bicis/index.html",
       "clave": "bicisGravelRuta",
-      "n": 20,
-      "conContraste": false,
+      "n": 12,
+      "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "bicicletas/bici-ruta/index.html",
+      "clave": "bicisGravelRuta",
+      "n": 12,
+      "conContraste": true,
       "faq": false
     },
     {
-      "archivo": "mascotas/perros/croquetas/index.html",
-      "clave": "mascotas_perros_croquetas",
-      "n": 418,
+      "archivo": "mascotas/perros/suplementos/index.html",
+      "clave": "mascotas_perros_suplementos",
+      "n": 115,
+      "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "mascotas/perros/transportadoras/index.html",
+      "clave": "mascotas_perros_transportadoras",
+      "n": 87,
       "conContraste": false,
       "faq": true
     },
@@ -185,9 +171,23 @@
       "faq": true
     },
     {
+      "archivo": "pokemon/tarjetas-tcg/index.html",
+      "clave": "pokemon_tarjetas",
+      "n": 24,
+      "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "pokemon/peluches/index.html",
+      "clave": "pokemon_peluches",
+      "n": 51,
+      "conContraste": false,
+      "faq": true
+    },
+    {
       "archivo": "hogar/salas/index.html",
       "clave": "hogar_salas",
-      "n": 334,
+      "n": 333,
       "conContraste": false,
       "faq": true
     },
@@ -220,16 +220,8 @@
       "motivo": "solo 0 producto(s) vendibles"
     },
     {
-      "clave": "bicisGravelDed",
-      "motivo": "solo 0 producto(s) vendibles"
-    },
-    {
       "clave": "bicisRutaDed",
       "motivo": "solo 0 producto(s) vendibles"
-    },
-    {
-      "clave": "pokemon_peluches",
-      "motivo": "solo 8 producto(s) vendibles"
     },
     {
       "clave": "pokemon_tazos",

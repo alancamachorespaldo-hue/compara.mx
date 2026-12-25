@@ -1,13 +1,19 @@
 {
-  "generado": "2026-12-24T18:31:03.973Z",
+  "generado": "2026-12-25T16:12:07.314Z",
   "aplicado": true,
-  "seguidos": 194,
-  "conBajada": 86,
+  "seguidos": 202,
+  "conBajada": 87,
   "envio": {
     "ok": true,
     "personas": 0,
     "mandados": 0,
-    "fallos": 0
+    "fallos": 0,
+    "push": {
+      "dispositivos": 0,
+      "mandados": 0,
+      "fallos": 0,
+      "retirados": 0
+    }
   },
   "personas": [
     {
@@ -38,27 +44,27 @@
       "origen": "tarjeta",
       "creado": "2026-12-21T20:59:13.085961+00:00",
       "confirmado": "2026-12-21T20:59:25.283+00:00",
-      "ultimoEnvio": null,
-      "envios": 0,
+      "ultimoEnvio": "2026-12-25T15:43:27.114+00:00",
+      "envios": 1,
       "productos": 2,
-      "notificados": 0,
-      "bajadaHoy": 0,
+      "notificados": 2,
+      "bajadaHoy": 2,
       "items": [
-        {
-          "cat": "tecnologia_tablets",
-          "id": "tablet-galaxy-tab-s10-fe-color-plata-5",
-          "nombre": "Tablet Galaxy Tab S10 Fe Color Plata 128gb 8gb 10.9 Samsung",
-          "url": "https://comparalo.mx/tecnologia/tablets/",
-          "precio": 8999,
-          "bajo": false
-        },
         {
           "cat": "tecnologia_tablets",
           "id": "tablet-sm-x520nzaamxo-galaxy-tab-s10-6",
           "nombre": "Tablet SM-X520NZAAMXO Galaxy Tab S10 FE Color Gris Samsung",
           "url": "https://comparalo.mx/tecnologia/tablets/",
           "precio": 9669,
-          "bajo": false
+          "bajo": true
+        },
+        {
+          "cat": "tecnologia_tablets",
+          "id": "tablet-galaxy-tab-s10-fe-color-plata-5",
+          "nombre": "Tablet Galaxy Tab S10 Fe Color Plata 128gb 8gb 10.9 Samsung",
+          "url": "https://comparalo.mx/tecnologia/tablets/",
+          "precio": 8999,
+          "bajo": true
         }
       ]
     },
@@ -114,9 +120,9 @@
       "confirmado": "2026-12-04T23:20:44.268+00:00",
       "ultimoEnvio": "2026-12-23T18:57:42.18+00:00",
       "envios": 9,
-      "productos": 181,
+      "productos": 184,
       "notificados": 54,
-      "bajadaHoy": 78,
+      "bajadaHoy": 75,
       "items": [
         {
           "cat": "microondas",
@@ -204,7 +210,7 @@
           "nombre": "Horno De Microondas GE Appliances Globales MGE07SEJ 20L 0.7 ft³ Acero Inoxidable Electrico De Mesa Estante Plato",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 1428,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "microondas",
@@ -292,7 +298,7 @@
           "nombre": "White-Westinghouse WWCMV0720WES 20L Silver",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 1603,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "microondas",
@@ -308,7 +314,7 @@
           "nombre": "Horno de Microondas Grill Whirlpool WM2811D Silver 1.1 ft3 30L Electrico De Mesa Estante Plato",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 3109,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "microondas",
@@ -428,7 +434,7 @@
           "nombre": "OBY Magnesio Complex 5 – Citrato, Gluconato, Bisglicinato, L-Treonato y Taurato – 60 Cápsulas",
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 198,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "suplementos_magnesio",
@@ -1236,7 +1242,7 @@
           "nombre": "Immunocal Proteína Immunocal Original MX en polvo Sin sabor x 12.9g de 30 un",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1959,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "proteina",
@@ -1565,6 +1571,30 @@
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 562,
           "bajo": true
+        },
+        {
+          "cat": "videojuegos_consolas",
+          "id": "CON-SWLTG-001",
+          "nombre": "Consola Nintendo Switch Lite 32GB Gris",
+          "url": "https://comparalo.mx/videojuegos/consolas/",
+          "precio": 4347,
+          "bajo": true
+        },
+        {
+          "cat": "videojuegos_consolas",
+          "id": "CON-XBSS512B-001",
+          "nombre": "Consola Xbox Series S 512GB Blanca",
+          "url": "https://comparalo.mx/videojuegos/consolas/",
+          "precio": 11249,
+          "bajo": true
+        },
+        {
+          "cat": "videojuegos_consolas",
+          "id": "CON-PS5B1-001",
+          "nombre": "Consola PlayStation 5 1TB + Astro Bot + Gran Turismo 7",
+          "url": "https://comparalo.mx/videojuegos/consolas/",
+          "precio": 15563,
+          "bajo": false
         }
       ]
     },
@@ -1576,9 +1606,9 @@
       "confirmado": "2026-12-04T05:30:51.017+00:00",
       "ultimoEnvio": "2026-12-23T18:57:43.984+00:00",
       "envios": 8,
-      "productos": 11,
+      "productos": 17,
       "notificados": 9,
-      "bajadaHoy": 8,
+      "bajadaHoy": 10,
       "items": [
         {
           "cat": "suplementos_magnesio",
@@ -1586,7 +1616,7 @@
           "nombre": "OBY Magnesio Complex 5 – Citrato, Gluconato, Bisglicinato, L-Treonato y Taurato – 60 Cápsulas",
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 198,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "microondas",
@@ -1642,7 +1672,7 @@
           "nombre": "Horno de Microondas Midea Gourmet 0.7 Pies Cúbicos (20L) Silver Mirror",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 1512,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "freidoras",
@@ -1666,6 +1696,54 @@
           "nombre": "Alimento Perro Diamond Naturals Skin & Coat 6.80KG",
           "url": "https://comparalo.mx/mascotas/perros/croquetas/",
           "precio": 1038,
+          "bajo": true
+        },
+        {
+          "cat": "videojuegos_consolas",
+          "id": "32",
+          "nombre": "Consola Nintendo Switch 1.1 de 32GB Mario Kart 8 Deluxe",
+          "url": "https://comparalo.mx/videojuegos/consolas/",
+          "precio": 7552,
+          "bajo": true
+        },
+        {
+          "cat": "tecnologia_tablets",
+          "id": "tablet-11-hd-pad6spro-rom-16gb-1024g-10",
+          "nombre": "Tablet 11'' Hd Pad6spro Rom 16gb+1024gb Wifi Android15",
+          "url": "https://comparalo.mx/tecnologia/tablets/",
+          "precio": 1977,
+          "bajo": true
+        },
+        {
+          "cat": "tecnologia_tablets",
+          "id": "4",
+          "nombre": "Tablet SM-X620NLBAMXO Galaxy Tab S10 FE+ 128Gb Azul Samsung 128 GB",
+          "url": "https://comparalo.mx/tecnologia/tablets/",
+          "precio": 14607,
+          "bajo": false
+        },
+        {
+          "cat": "entretenimiento_televisiones",
+          "id": "28",
+          "nombre": "Pantalla Smart TV TFL 50 Pulgadas Google Tv 4k Ultra Hd Qled Frameless Bluetooth Dolby Audio",
+          "url": "https://comparalo.mx/entretenimiento/televisiones/",
+          "precio": 4799,
+          "bajo": true
+        },
+        {
+          "cat": "entretenimiento_televisiones",
+          "id": "47",
+          "nombre": "Smart TV Cuory 50\" 4K UHD QLED Google TV Asistente Integrado",
+          "url": "https://comparalo.mx/entretenimiento/televisiones/",
+          "precio": 4899,
+          "bajo": false
+        },
+        {
+          "cat": "entretenimiento_televisiones",
+          "id": "199",
+          "nombre": "Pantalla Smart Tv 50 Pulgadas Weyon Android 4k Television",
+          "url": "https://comparalo.mx/entretenimiento/televisiones/",
+          "precio": 4655,
           "bajo": true
         }
       ]
@@ -1728,7 +1806,7 @@
     "activo": 6
   },
   "productos": {
-    "activo": 200,
+    "activo": 209,
     "baja": 1
   },
   "porCategoria": {
@@ -1736,22 +1814,26 @@
     "microondas": 43,
     "laptops": 2,
     "proteina": 84,
-    "entretenimiento_televisiones": 18,
+    "entretenimiento_televisiones": 21,
     "entretenimiento_streaming": 2,
     "freidoras": 4,
     "electrodomesticos_ollas": 2,
-    "tecnologia_tablets": 2,
-    "videojuegos_consolas": 1,
+    "videojuegos_consolas": 5,
     "mascotas_perros_suplementos": 1,
-    "mascotas_perros_croquetas": 1
+    "mascotas_perros_croquetas": 1,
+    "tecnologia_tablets": 4
   },
   "envios": {
-    "total": 33,
+    "total": 34,
     "conError": 0,
-    "ultimo": "2026-12-24T14:55:32.252359+00:00",
+    "ultimo": "2026-12-25T15:43:27.083689+00:00",
     "porTipo": {
-      "bajada": 25,
+      "bajada": 26,
       "confirmacion": 8
     }
+  },
+  "push": {
+    "dispositivos": 2,
+    "productos": 2
   }
 }
