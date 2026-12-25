@@ -99,6 +99,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pbar>.lb{flex:none;min-width:86px;font-size:10.5px;font-weight:700;letter-spacing:.05em;
   text-transform:uppercase;color:var(--faint)}
 .pbar .sep{color:var(--faint);font-size:11px}
+.pmas{position:relative}
+.pmas>summary{list-style:none;cursor:pointer}
+.pmas>summary::-webkit-details-marker{display:none}
+.pmas-m{position:absolute;right:0;top:calc(100% + 4px);z-index:30;width:300px;background:var(--card,#fff);
+  border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px}
+.pmas-m>a,.pmas-m>button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;
+  color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+.pmas-m>a:hover,.pmas-m>button:hover{background:var(--soft,rgba(0,0,0,.05))}
+.pmas-m b{display:block;font-size:13px}
+.pmas-m span{display:block;font-size:11.5px;color:var(--muted)}
+.pnut>summary{cursor:pointer;list-style:none}
+.pnut>summary::-webkit-details-marker{display:none}
 /* Un filtro puesto tiene que verse PUESTO (9-dic-2026, Alan): con «Pausado» elegido en el
    desplegable, la barra seguía igual que sin filtro y nada decía que la lista estaba recortada. */
 .inp.act{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac-soft)}
@@ -555,17 +567,22 @@ button.kpi.an-k[aria-pressed="true"]{border-color:var(--ac);box-shadow:inset 0 0
             <div>
               <div class="sech"><span class="note" id="pcount" style="flex:1 1 100%;order:2"></span>
                 <span class="row" style="margin-left:auto;gap:6px">
-                  <a class="btn sm" id="pPrecios" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/precios-por-link.yml" target="_blank" rel="noopener">Revisar precios por link ↗</a>
-                  <a class="btn sm" id="pRevisar" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/revisar-disponibilidad.yml" target="_blank" rel="noopener">Revisar todos los enlaces ↗</a>
-                  <a class="btn pri sm" id="pBuscarCat" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/descubrir-catalogo.yml" target="_blank" rel="noopener">🔎 Buscar catálogo en API de Mercado Libre ↗</a>
-                  <!-- UN solo «Copiar comando» (27-nov-2026, Alan). Eran tres seguidos y no se
-                       distinguía cuál copiaba qué; además el de la búsqueda llevaba
-                       `--categoria=proteina` escrito a mano, que desde que existe iPhone ya era
-                       el comando equivocado la mitad de las veces. Ahora copia el comando de lo
-                       que estás viendo y lo dice en su propio texto: `pintarCmdBarra()`. -->
+                  <!-- Barra ordenada (24-dic-2026, Alan: «muchos botones y muy pocos sirven»).
+                       Delante solo lo de todos los días: enlazar ML y enlazar Amazon. Lo que se usa
+                       de vez en cuando (abrir un workflow, copiar un comando) vive en «Más ▾».
+                       «Revisar todos los enlaces» se quitó: su workflow está DORMIDO (la API de
+                       precios da 403) y su trabajo lo hace a diario «Revisar precios por link».
+                       «Buscar catálogo» solo sale delante en la bandeja, que es donde sirve. -->
+                  <button class="btn pri sm" id="pMlBtn" type="button" title="Copia de 30 en 30 las URLs /p/MLM de los que no tienen enlace, para generarlos en bloque en el panel de afiliados de Mercado Libre y pegar aquí el resultado">🔗 Enlazar Mercado Libre</button>
                   <button class="btn sm" id="pAmzBtn" type="button" title="Buscar y pegar el enlace de Amazon de varios productos seguidos">🔗 Enlazar Amazon</button>
-                  <button class="btn sm" id="pMlBtn" type="button" title="Copia las URLs /p/MLM de los que no tienen enlace, para generarlos en bloque en el panel de afiliados de Mercado Libre y pegar aquí el resultado">🔗 Enlazar ML</button>
-                  <button class="btn sm copy" id="pCmd" type="button" data-copy="">Copiar comando</button>
+                  <a class="btn pri sm" id="pBuscarCat" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/descubrir-catalogo.yml" target="_blank" rel="noopener" hidden>🔎 Buscar catálogo nuevo ↗</a>
+                  <details class="pmas"><summary class="btn sm">Más ▾</summary>
+                    <div class="pmas-m">
+                      <a id="pPrecios" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/precios-por-link.yml" target="_blank" rel="noopener"><b>Revisar precios ahora ↗</b><span>Corre ya la revisión diaria de precios y enlaces (sola corre cada mañana)</span></a>
+                      <a id="pBuscarCat2" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/descubrir-catalogo.yml" target="_blank" rel="noopener"><b>Buscar catálogo nuevo ↗</b><span>Trae productos que aún no tenemos a la bandeja</span></a>
+                      <button class="copy" id="pCmd" type="button" data-copy=""><b>Copiar comando</b><span>Para correrlo en la terminal</span></button>
+                    </div>
+                  </details>
                 </span>
               </div>
               <div class="tbl-wrap tall">
@@ -801,6 +818,9 @@ function copiar(txt){
   toast('No se pudo copiar: selecciona el texto');
 }
 document.addEventListener('click',function(e){
+  document.querySelectorAll('details.pmas[open]').forEach(function(d){
+    if(!d.contains(e.target)||e.target.closest('.pmas-m'))d.removeAttribute('open');
+  });
   var b=e.target.closest('.copy');if(!b)return;
   var t=b.getAttribute('data-copy');
   if(b.id==='nc_copy')t=el('nc_text').value;
@@ -1117,15 +1137,16 @@ var ESTADO={ok:['ok','Sin problema'],'sin-id':['warn','Sin ID'],'pausado-ml':['w
    dormida —la API responde 403— y su capa de enlaces la hace ya a diario precios-por-link. */
 function pintarCmdBarra(){
   var b=el('pCmd'); if(!b)return;
+  if(el('pBuscarCat'))el('pBuscarCat').hidden=!modoBandeja();
   var cat=el('pcat').value;
   if(modoBandeja()){
     var cmd='node scripts/descubrir-catalogo.mjs '+(cat?'--categoria='+cat:'--todas')+' --fuente=ambas --aplicar';
-    b.textContent='Copiar comando de búsqueda';
+    b.innerHTML='<b>Copiar comando de búsqueda</b><span>Para correrlo en la terminal</span>';
     b.setAttribute('data-copy',cmd);
     b.title=cmd;
   }else{
     var pc='node scripts/precios-por-link.mjs '+(cat?'--categoria='+cat:'--todas')+' --aplicar\nnode scripts/sync-pausas.js';
-    b.textContent='Copiar comando de precios';
+    b.innerHTML='<b>Copiar comando de precios</b><span>Para correrlo en la terminal</span>';
     b.setAttribute('data-copy',pc);
     b.title=pc;
   }
@@ -1379,6 +1400,19 @@ function amzGuardarTodo(){
    el error que deja un producto apuntando a otro. Y el enlace lo vuelve a verificar
    `aplicar-productos.mjs` al aplicarlo. */
 var mlAfil=false, mlAfilLote=null, ML_AFIL_TOPE=30;
+/* «Los siguientes 30» no llegaban (24-dic-2026, Alan). La tanda eran siempre los 30 PRIMEROS sin
+   enlace, y un «no cumple con los requisitos» del generador no escribe nada, así que ese producto
+   seguía sin enlace y volvía a encabezar la tanda siguiente: con 16 no aptos de 30, la «nueva»
+   tanda traía los mismos 16 más 14, y a la tercera vuelta ya no había nada nuevo que copiar.
+   Ahora: un no apto se recuerda 14 días en este navegador y sale de la tanda (con botón para
+   volverlo a incluir), y «Saltar estos 30» deja pasar a la siguiente sin pegar nada. */
+var ML_AFIL_DIAS_NOAPTO=14, mlAfilSaltados={};
+function mlAfilNoAptos(){
+  var m=store('mlafil-noapto')||{}, lim=Date.now()-ML_AFIL_DIAS_NOAPTO*864e5, limpio={};
+  Object.keys(m).forEach(function(k){ if(m[k]>lim)limpio[k]=m[k] });
+  return limpio;
+}
+function mlAfilKey(p){ return p.cat+'|'+p.id }
 /** Lo pendiente: sin enlace de ML en la base y sin uno ya capturado en la cola. */
 function mlAfilPendientes(){
   return filtrados().filter(function(p){
@@ -1409,7 +1443,11 @@ function mlAfilBuscar(cat,id){
 }
 function mlAfilPanel(){
   var pend=mlAfilPendientes();
-  var conId=pend.filter(function(p){return p.mlId}), sinId=pend.length-conId.length;
+  var conIdTodos=pend.filter(function(p){return p.mlId}), sinId=pend.length-conIdTodos.length;
+  var noAp=mlAfilNoAptos();
+  var nNoAp=conIdTodos.filter(function(p){return noAp[mlAfilKey(p)]}).length;
+  var nSalt=conIdTodos.filter(function(p){return mlAfilSaltados[mlAfilKey(p)]}).length;
+  var conId=conIdTodos.filter(function(p){var k=mlAfilKey(p);return !noAp[k]&&!mlAfilSaltados[k]});
   var lote=conId.slice(0,ML_AFIL_TOPE);
   mlAfilLote=lote.map(function(p){return {cat:p.cat,id:String(p.id),mlId:p.mlId,nombre:p.nombre}});
   var urls=lote.map(function(p){return 'https://www.mercadolibre.com.mx/p/'+p.mlId}).join('\n');
@@ -1418,10 +1456,11 @@ function mlAfilPanel(){
       '<span class="note">'+lote.length+(falta?' de '+conId.length:'')+' sin enlace, con ID de catálogo</span></div>'+
     '<div class="bd stack">'+
     (lote.length?
-      '<div class="why"><b>Cómo funciona</b>Copia estas URLs <code>/p/MLM…</code>, pégalas de una en el generador de enlaces del panel de afiliados de Mercado Libre (acepta ~30) y pega aquí abajo <b>todo</b> lo que devuelva, en el mismo orden. Cada enlace baja a la cola de «Editado aquí»; cada «no cumple con los requisitos» no toca nada —ese producto no es apto hoy—.</div>'+
+      '<div class="why"><b>Cómo funciona</b>Copia estas URLs <code>/p/MLM…</code>, pégalas de una en el generador de enlaces del panel de afiliados de Mercado Libre (acepta ~30) y pega aquí abajo <u>todo</u> lo que devuelva, en el mismo orden. Cada enlace baja a la cola de «Editado aquí»; cada «no cumple con los requisitos» no toca nada —ese producto no es apto hoy—.</div>'+
       '<textarea id="mlafil_urls" rows="6" readonly spellcheck="false">'+esc(urls)+'</textarea>'+
       '<div class="row"><button class="btn pri" id="mlafil_copy" type="button">Copiar las '+lote.length+' URLs</button>'+
-        (falta?'<span class="sm">Van de '+ML_AFIL_TOPE+' en '+ML_AFIL_TOPE+': al guardar éstas aparecen las siguientes '+falta+'.</span>':'')+'</div>'+
+        (falta?'<button class="btn" id="mlafil_salta" type="button" title="Deja estos 30 para después y enseña los siguientes, sin guardar nada">Saltar estos '+lote.length+' →</button>'+
+               '<span class="sm">Después de éstos quedan <b>'+falta+'</b>. Al guardar aparece sola la siguiente tanda.</span>':'')+'</div>'+
       '<ul class="pre" style="margin:0;padding:10px 12px;max-height:190px;overflow:auto;white-space:normal;list-style:none">'+
         lote.map(function(p,i){return '<li><b>'+(i+1)+'</b> · <code>'+esc(p.mlId)+'</code> · '+esc(p.nombre)+' <i style="color:var(--faint);font-style:normal">('+esc(p.catTitulo||p.cat)+')</i></li>'}).join('')+
       '</ul>'+
@@ -1430,6 +1469,10 @@ function mlAfilPanel(){
         '<button class="btn" id="mlafil_no" type="button">Cerrar</button></div>'
       :'<div class="empty">Con estos filtros no queda ninguno sin enlace que tenga ID de catálogo. Filtra por «necesita un link nuevo» o por «sin ninguna tienda».</div>'+
        '<div class="row"><button class="btn" id="mlafil_no" type="button">Cerrar</button></div>')+
+    ((nNoAp||nSalt)?'<div class="row sm" style="gap:8px">'+
+      (nNoAp?'<span>'+nNoAp+' que el generador marcó «no cumple» se saltan '+ML_AFIL_DIAS_NOAPTO+' días.</span><button class="btn sm" id="mlafil_noap" type="button">Volver a incluirlos</button>':'')+
+      (nSalt?'<span>'+nSalt+' saltados en esta sesión.</span><button class="btn sm" id="mlafil_dessalta" type="button">Volver al principio</button>':'')+
+    '</div>':'')+
     (sinId?'<div class="why"><b>'+sinId+' sin ID de catálogo</b>No pueden ir al generador: sin <code>mlId</code> no hay ficha <code>/p/MLM…</code> que pegarle. Ésos se buscan a mano y se les pega el enlace en el Resumen de su ficha.</div>':'')+
     '</div>';
   verPanel('mlafil_urls');
@@ -1443,17 +1486,18 @@ function mlAfilAplicar(){
     toast('Pegaste '+crudo.length+', esperaba '+lote.length+' · copia TODO lo que devolvió el generador y vuelve a intentar');
     return;
   }
-  var con=0, noApto=0, faltan=0;
+  var con=0, noApto=0, faltan=0, noAp=mlAfilNoAptos();
   lote.forEach(function(x,i){
     var p=mlAfilBuscar(x.cat,x.id); if(!p){faltan++;return}
     var url=(crudo[i].match(/https?:\/\/\S+/)||[])[0];
     var esEnlace=url&&(/meli\.la\//i.test(url)||/\/social\//i.test(url));
     if(esEnlace){ if(ediGuardarCampo(p,'linkML',url.replace(/[),.;]+$/,'')))con++; }
-    else noApto++;
+    else { noApto++; noAp[mlAfilKey(p)]=Date.now(); }
   });
+  store('mlafil-noapto',noAp);
   pintarProductos();
   mlAfilPanel();
-  toast(con+' enlace'+(con===1?'':'s')+' en la cola · '+noApto+' no aptos'+(faltan?' · '+faltan+' ya no están en la base':'')+(con?' · ahora «Copiar para publicar»':''));
+  toast(con+' enlace'+(con===1?'':'s')+' en la cola · '+noApto+' no aptos (se saltan)'+(faltan?' · '+faltan+' ya no están en la base':'')+' · ya tienes la siguiente tanda');
 }
 
 /* ───────── Ciclo nutrimental de suplementos (14-dic-2026) ─────────
@@ -1651,7 +1695,11 @@ function nutImgsHTML(p){
 function nutBarra(cat){
   if(!nutEsCat(cat)){
     if(!cat&&D&&D.categorias&&D.categorias.some(function(c){return c.nutrimental}))
-      return nutAuditTabla()||'<div class="pbar"><span class="lb">Nutrimental</span><span class="sm">Elige arriba una categoría de suplementos para exportar sus imágenes o cargar la información nutrimental.</span></div>';
+      return (function(t){ if(!t)return '';
+        var tot=0,ver=0; ((D&&D.nutrimental)||[]).forEach(function(n){tot+=n.total||0;ver+=n.verificado||0});
+        /* Plegado (24-dic-2026): salía abierto en el Gestor aunque estuvieras enlazando laptops. */
+        return '<details class="pbar pnut" style="display:block"><summary><span class="lb" style="display:inline-block;min-width:86px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)">Nutrimental</span> <span class="sm">Suplementos: '+fmt(ver)+' de '+fmt(tot)+' etiquetas verificadas · ver detalle ▾</span></summary>'+t+'</details>';
+      })(nutAuditTabla())||'<div class="pbar"><span class="lb">Nutrimental</span><span class="sm">Elige arriba una categoría de suplementos para exportar sus imágenes o cargar la información nutrimental.</span></div>';
     return '';
   }
   var c=nutContar(cat), pend=nutCola(cat).length, guardados=Object.keys(NUT).filter(function(k){return NUT[k]&&NUT[k].cat===cat}).length;
@@ -1859,8 +1907,8 @@ function pEditadosHTML(){
   };
   return '<div class="pbar"><span class="lb">Editado aquí</span>'+
     '<span class="chip warn">'+fmt(n)+(n===1?' cambio sin aplicar':' cambios sin aplicar')+'</span>'+
-    '<button class="btn sm pri" id="pEdiCopia" type="button" title="Copia el JSON de lo marcado, listo para pegarlo en el workflow">Copiar para publicar ('+fmt(marc)+')</button>'+
-    '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/aplicar-productos.yml" target="_blank" rel="noopener">Publicar en GitHub ↗</a>'+
+    '<button class="btn sm pri" id="pEdiCopia" type="button" title="Paso 1: copia el JSON de lo marcado, listo para pegarlo en el workflow">1 · Copiar para publicar ('+fmt(marc)+')</button>'+
+    '<a class="btn sm" href="https://github.com/alancamachorespaldo-hue/compara.mx/actions/workflows/aplicar-productos.yml" target="_blank" rel="noopener" title="Paso 2: abre el workflow, pega lo copiado en «cambios», marca «aplicar» y córrelo">2 · Pegarlo en GitHub ↗</a>'+
     '<button class="btn sm" id="pEdiVer" type="button">'+(pEdiAbierto?'Ocultar la lista':'Ver y elegir ('+fmt(n)+') ▾')+'</button>'+
     (otras?'<span class="chip" title="Guardados en otras categorías. No van en «Copiar para publicar» mientras trabajes dentro de ésta.">'+fmt(otras)+' de otras categorías</span>'+
            '<button class="btn sm" id="pEdiCats" type="button">Verlas también</button>'
@@ -3481,7 +3529,7 @@ function pWebHTML(p){
     (p.cat&&D.categorias.filter(function(c){return c.clave===p.cat})[0]&&D.categorias.filter(function(c){return c.clave===p.cat})[0].url?
       '<a class="btn sm" href="https://comparalo.mx'+esc(D.categorias.filter(function(c){return c.clave===p.cat})[0].url)+'" target="_blank" rel="noopener">Ver la página ↗</a>':'')+
   '</div>'+
-  '<p class="sm" style="margin:0">Este corte es del '+fecha(D.generado)+'. La revisión de enlaces corre sola los domingos y la de catálogo a diario; para lanzarla ahora usa el botón <b>Revisar todos los enlaces</b> de arriba.</p>';
+  '<p class="sm" style="margin:0">Este corte es del '+fecha(D.generado)+'. La revisión de enlaces corre sola los domingos y la de catálogo a diario; la de precios y enlaces corre sola cada mañana; para lanzarla ahora está en <b>Más ▾ → Revisar precios ahora</b>.</p>';
 }
 function detalle(p){
   pSel=p; mlAfil=false;   // elegir una ficha cierra el panel de enlazado en bloque
@@ -3497,6 +3545,9 @@ el('pDetail').addEventListener('click',function(e){
     if(e.target.id==='mlafil_no'){ mlAfil=false; el('pDetail').innerHTML='<div class="bd"><div class="empty">Elige un producto de la lista.</div></div>'; return }
     if(e.target.id==='mlafil_copy'){ copiar(el('mlafil_urls').value); return }
     if(e.target.id==='mlafil_ok'){ mlAfilAplicar(); return }
+    if(e.target.id==='mlafil_salta'){ (mlAfilLote||[]).forEach(function(x){mlAfilSaltados[x.cat+'|'+x.id]=1}); mlAfilPanel(); return }
+    if(e.target.id==='mlafil_dessalta'){ mlAfilSaltados={}; mlAfilPanel(); return }
+    if(e.target.id==='mlafil_noap'){ store('mlafil-noapto',{}); mlAfilPanel(); return }
     return;
   }
   // ── bandeja: pestañas y acciones de una ficha nueva ──
