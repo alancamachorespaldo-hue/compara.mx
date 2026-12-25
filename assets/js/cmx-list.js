@@ -44,6 +44,7 @@
     tecnologia_audifonos: 'Encuentra tus audífonos ideales'
   };
   var ML_IC = '<img class="cl-ml-ic" src="/logomercado-ic.png" alt="">';
+  var TEMU_IC = '<img class="cl-temu-logo" src="/assets/img/tiendas/temu.png" alt="" width="25" height="22">';
   var HONOR_IC = '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">';
   /* GUÍAS DE AMAZON DENTRO DEL LISTADO (24-dic-2026). Una ficha por guía, entre los productos, que
      lleva a la guía y no a Amazon: ahí están los botones de cada producto y su aviso. No es un
@@ -81,6 +82,22 @@
       }
       return null;
     };
+    /* TEMU (piloto, 25-dic-2026). La misma idea que HONOR —una oferta en `ofertas[]`— pero con
+       una diferencia de fondo: lo de Temu casi nunca es EL MISMO producto que el de Mercado
+       Libre, así que llega como producto propio (solo Temu) y no como segunda caja de una
+       tarjeta de ML. Sin API: el precio es el de la última captura con la sesión del panel de
+       afiliado (`sync-temu.mjs`), y la caja dice de qué día es. */
+    var tvend = function (src) {
+      if (!src || !Array.isArray(src.ofertas)) return null;
+      for (var i = 0; i < src.ofertas.length; i++) {
+        var o = src.ofertas[i];
+        if (o && o.tienda === 'temu' && o.link && typeof o.precio === 'number' && !MALOS_OF[o.estado]) return o;
+      }
+      return null;
+    };
+    /* Solo-Temu: no tiene histórico ni bajadas que vigilar, así que su tarjeta no ofrece
+       «Avísame si baja» ni el histórico de 30 días (serían botones que no pueden cumplir). */
+    var soloTemu = function (p) { var l = cfg.link ? cfg.link(p) : null; return !!tvend(p) && !l && !hvend(p); };
     /* El precio para orden, filtros y rango. Toma el de ML (cfg.price); si no hay —una variante o
        un producto solo-HONOR—, cae al precio de la oferta de HONOR vendible. Sin `v` y con variantes,
        la más barata entre ellas. No usa V() a propósito: esto corre antes de definir V (rango, L57). */
@@ -91,6 +108,7 @@
       var best = null, list = cfg.variants ? cfg.variants.list(p) : [p];
       for (var i = 0; i < list.length; i++) { var oo = hvend(list[i]); if (oo && (best == null || oo.precio < best)) best = oo.precio; }
       if (best == null) { var op = hvend(p); if (op) best = op.precio; }
+      if (best == null) { var ot = tvend(p); if (ot) best = ot.precio; }
       return best == null ? n : best;
     };
     if (cfg.historico && window.cmxHist) window.cmxHist.init(cfg.historico);
@@ -364,16 +382,16 @@
       var bdg = cfg.badge ? cfg.badge(p) : null;
       var bdgHtml = bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : '';
       var extraHtml = cfg.extra ? (cfg.extra(p) || '') : '';
-      var chips = chipsDe(p, vv);
-      return '<article class="cl-card' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
+      var chips = chipsDe(p, vv), st1 = soloTemu(p);
+      return '<article class="cl-card' + (on ? ' is-sel' : '') + (st1 ? ' cl-card--temu' : '') + '" data-id="' + esc(p.id) + '">'
         + '<div class="cl-card-top"><button type="button" class="cl-cmp" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '"><i></i>' + (on ? 'Comparando' : 'Comparar') + '</button>'
-        + '<button type="button" class="cl-fav' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme por correo si baja de precio: ') + name + '">'
-        + svg(fav ? IC.check : IC.mail, 15, 2.4) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si baja') + '</span></button></div>'
+        + (st1 ? '' : '<button type="button" class="cl-fav' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme por correo si baja de precio: ') + name + '">'
+        + svg(fav ? IC.check : IC.mail, 15, 2.4) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si baja') + '</span></button>') + '</div>'
         + (d ? '<span class="cl-drop">&#8722;' + d.pct + '% · Bajó ' + money(d.ahorro).replace(' MXN', '') + '</span>' : '')
         + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
         + '<h3 class="cl-card-name">' + name + '</h3>' + bdgHtml + social(p) + chips
         + '<ul class="cl-specs">' + specs + '</ul>'
-        + stores(p, v, vv, d) + secLinks(p, vv) + extraHtml + '</article>';
+        + stores(p, v, vv, d) + (st1 ? '' : secLinks(p, vv)) + extraHtml + '</article>';
     }
     /* Las tiendas de la tarjeta. Con solo Mercado Libre, su caja va a todo lo ancho (como siempre).
        Cuando hay oferta de HONOR, las dos cajas van LADO A LADO en dos columnas. */
@@ -381,6 +399,8 @@
       var hb = honorBox(p, vv), ab = amzTira(p, vv);
       var mlLink = cfg.link ? cfg.link(p, vv) : '';
       var mlHas = !!(mlLink && mlLink !== 'null' && mlLink !== 'undefined');
+      var tb = !mlHas && !hb ? temuBox(p) : '';
+      if (tb) return '<div class="cl-stores cl-stores--solo">' + tb + '</div>' + ab; // producto solo-Temu
       if (!hb) return (mlHas ? mlBox(p, v, vv, d) : '') + ab;
       if (!mlHas) return '<div class="cl-stores cl-stores--solo">' + hb + '</div>' + ab; // producto solo-HONOR
       return '<div class="cl-stores">' + mlBox(p, v, vv, d) + hb + '</div>' + ab;
@@ -488,6 +508,24 @@
       return '<div class="cl-price cl-price--honor"><div class="cl-price-store">' + HONOR_IC + '</div>'
         + '<div class="cl-price-row"><strong>' + money(o.precio) + '</strong>' + antes + '</div>'
         + '<a class="cl-btn-honor" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '"><span>Ver en</span> ' + HONOR_IC + ' <span aria-hidden="true">&#8599;</span></a></div>';
+    }
+    /* Tercera tienda con precio: TEMU. Lleva la clase de HONOR para heredar la caja neutra (las
+       reglas de la caja amarilla de ML se aplican a `.cl-price:not(.cl-price--honor)`).
+       No pinta el precio tachado de Temu: es su «precio de mercado», no uno anterior medido. */
+    var MES_T = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    function temuBtn(p) {
+      var o = tvend(p); if (!o) return '';
+      return '<a class="cl-btn-temu" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '">' + TEMU_IC + '<span>Ver ' + money(o.precio).replace(' MXN', '') + ' en Temu</span> <span aria-hidden="true">&#8599;</span></a>';
+    }
+    function temuBox(p) {
+      var o = tvend(p); if (!o) return '';
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(o.fecha || ''));
+      /* Temu exige que la divulgación vaya pegada al enlace, no solo en el pie (Anexo B de su política). */
+      var cuando = (m ? 'Precio del ' + (+m[3]) + ' ' + MES_T[(+m[2]) - 1] + ' · ' : '') + 'Enlace de afiliado';
+      return '<div class="cl-price cl-price--honor cl-price--temu"><div class="cl-price-store">' + TEMU_IC + '<span class="cl-temu-ic">Temu</span></div>'
+        + '<div class="cl-price-row"><strong>' + money(o.precio) + '</strong></div>'
+        + (cuando ? '<p class="cl-temu-f">' + cuando + '</p>' : '')
+        + '<a class="cl-btn-temu" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '">' + TEMU_IC + '<span>Ver en Temu</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a></div>';
     }
     /* Enlace a la PAGINA de precio del producto (/precios/<sec>/<slug>/).
        El mapa id -> slug lo deja `generar-paginas-producto.mjs` en un blob,
@@ -619,6 +657,17 @@
       /* Con la tarjeta de veredicto el orden se llama «Buen precio primero» y manda el precio:
          ahí HONOR queda en el lugar que le toque (decisión de Alan, 24-dic-2026). */
       else if (st.sort === 'default') a.sort(function (x, y) { return (conHonor(y) ? 1 : 0) - (conHonor(x) ? 1 : 0); });
+      /* `cfg.intercalar: N` (piloto Temu, 25-dic-2026): en el orden por defecto, una ficha
+         solo-Temu cada N de las demás. Sin esto se irían todas al final, porque no traen las
+         características que puntúa `cfg.rank`. Ordenado por precio, manda la cifra. */
+      if (st.sort === 'default' && cfg.intercalar > 0) {
+        var tm = a.filter(soloTemu), resto = a.filter(function (x) { return !soloTemu(x); });
+        if (tm.length && resto.length) {
+          var out = [], n = cfg.intercalar;
+          resto.forEach(function (x, i) { out.push(x); if ((i + 1) % n === 0 && tm.length) out.push(tm.shift()); });
+          a = out.concat(tm);
+        }
+      }
       return a;
     }
     function guiaAmz(g) {
@@ -694,7 +743,11 @@
     function compare() {
       var ps = st.picked.map(function (id) { return byId[id]; }).filter(Boolean);
       if (ps.length < 2) return;
-      var rows = [{ id: 'precio', label: 'Precio en Mercado Libre', icon: 'tag', get: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? money(v) : null; }, score: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? -v : null; }, why: 'menor precio', pick: 'Buscas el precio más bajo' }].concat(cfg.compare.rows);
+      /* Con una ficha solo-Temu en la comparación, la fila de precio y los avisos dejan de decir
+         «Mercado Libre» a secas: cada precio dice de qué tienda es. */
+      var hayTemu = ps.some(soloTemu);
+      var tiendaDe = function (p) { return soloTemu(p) ? 'Temu' : 'Mercado Libre'; };
+      var rows = [{ id: 'precio', label: hayTemu ? 'Precio' : 'Precio en Mercado Libre', icon: 'tag', get: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? money(v) + (hayTemu ? ' en ' + tiendaDe(p) : '') : null; }, score: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? -v : null; }, why: 'menor precio', pick: 'Buscas el precio más bajo' }].concat(cfg.compare.rows);
       var wins = ps.map(function () { return []; });
       var body = rows.map(function (r) {
         var vals = ps.map(function (p) { return r.get(p, V(p)); }), sc = r.score ? ps.map(function (p) { return r.score(p, V(p)); }) : ps.map(function () { return null; });
@@ -702,14 +755,14 @@
         var known = sc.filter(function (x) { return x != null; }), best = null;
         if (known.length >= 2 && Math.max.apply(null, known) > Math.min.apply(null, known)) best = Math.max.apply(null, known);
         var cells = vals.map(function (v, i) {
-          if (v == null || v === '') return '<td class="cl-nd">Sin dato<small>Verifícalo en la publicación de Mercado Libre</small></td>';
+          if (v == null || v === '') return '<td class="cl-nd">Sin dato<small>Verifícalo en la publicación de ' + tiendaDe(ps[i]) + '</small></td>';
           var win = best != null && sc[i] === best;
           if (win) wins[i].push(r);
           return '<td>' + (win ? '<span class="cl-best">' + esc(v) + '</span>' : esc(v)) + '</td>';
         }).join('');
         return '<tr><td><span class="cl-row-lbl">' + svg(IC[r.icon] || IC.tag, 18) + esc(r.label) + '</span></td>' + cells + '</tr>';
       }).join('');
-      var head = ps.map(function (p) { return '<th><div class="cl-th"><img src="' + esc(cfg.img(p)) + '" alt="' + esc(cfg.name(p)) + '" referrerpolicy="no-referrer"><b>' + esc(full(p)) + '</b>' + buy(p, price(p, V(p)), V(p)) + '</div></th>'; }).join('');
+      var head = ps.map(function (p) { return '<th><div class="cl-th"><img src="' + esc(cfg.img(p)) + '" alt="' + esc(cfg.name(p)) + '" referrerpolicy="no-referrer"><b>' + esc(full(p)) + '</b>' + (soloTemu(p) ? temuBtn(p) : buy(p, price(p, V(p)), V(p))) + '</div></th>'; }).join('');
 
       // Veredicto: solo hay ganador si un producto gana en más criterios que los demás (y al menos en 2)
       /* Un criterio vale 1 punto, salvo que la categoría diga otra cosa con `vale` (número o función del producto) */
@@ -748,7 +801,7 @@
         + '<div class="cl-cmp-art">' + ps.map(function (p) { return '<img src="' + esc(cfg.img(p)) + '" alt="" referrerpolicy="no-referrer">'; }).join('<em>VS</em>') + '</div></div></div>'
         + '<div class="cl-cmp-body">'
         + '<div class="cl-panel"><h3>Resumen de la comparación</h3><div class="cl-note"><h4>' + logo + '¿Cuál conviene más?</h4>' + resumen + '</div>'
-        + ticks(['Comparamos ' + nRows + ' características', 'Precios de Mercado Libre México', 'Datos tomados de la ficha de cada producto', 'Conclusión basada solo en los datos disponibles']) + '</div>'
+        + ticks(['Comparamos ' + nRows + ' características', hayTemu ? 'Precios de Mercado Libre y de Temu (el de Temu, del día que se indica)' : 'Precios de Mercado Libre México', 'Datos tomados de la ficha de cada producto', 'Conclusión basada solo en los datos disponibles']) + '</div>'
         + '<div class="cl-cmp-mid"><div class="cl-table-wrap"><table class="cl-table"><thead><tr><th>Característica</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>'
         + '<div id="cl-cmp-hist"></div>'
         + '<p class="cl-cmp-foot">Los precios pueden cambiar; confirma el precio final y la disponibilidad en Mercado Libre. Donde dice «Sin dato», abre la publicación (botón «Ver en Mercado Libre») y revisa la ficha técnica y las preguntas de los compradores: ahí suele aparecer. Si compras desde estos enlaces podemos recibir una comisión, sin costo adicional para ti. La comisión no influye en el veredicto.</p></div>'
@@ -856,6 +909,7 @@
       if ((el = t.closest('[data-guia-amz]'))) { ga('click_guia_amazon', { page_section: cfg.section, guia: el.getAttribute('data-guia-amz') }); return; }
       if (t.closest('[data-cmp-guia]')) { ga('comparativa_volver_guia', { page_section: cfg.section }); return; }
       if ((el = t.closest('.cl-btn-ml[data-n]'))) { ga('affiliate_click_ml', { platform: 'mercado_libre', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
+      if ((el = t.closest('.cl-btn-temu[data-n]'))) { ga('affiliate_click_temu', { platform: 'temu', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
       if ((el = t.closest('.cl-btn-honor[data-n]'))) { ga('affiliate_click_honor', { platform: 'honor', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
       /* `affiliate_click_amazon` es uno de los cuatro eventos que `analitica.mjs` suma como
          «clics a tienda», así que este botón cuenta igual que el de ML. Va con `price: 0`

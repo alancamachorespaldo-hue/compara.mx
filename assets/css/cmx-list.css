@@ -1000,3 +1000,17 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-guia .cl-guia-b { font-size: 12.5px; gap: 4px; }
   .cl-guia .cl-guia-b .cl-amz-ic { height: 14px; }
 }
+
+/* ── Temu (piloto, 25-dic-2026): caja de tienda de un producto solo-Temu. Hereda la caja neutra
+   de HONOR (.cl-price--honor); aquí solo va la marca, la fecha del precio y el botón naranja. ── */
+/* Logo oficial de Temu, sin alterar (lo exige su política). En el botón naranja va sobre una
+   pastilla blanca para que el cuadro naranja del logo no se funda con el fondo del botón. */
+.cl-temu-logo { width: 25px; height: 22px; object-fit: contain; flex-shrink: 0; display: block; }
+.cl-price--temu .cl-price-store { display: flex; align-items: center; gap: 6px; }
+.cl-temu-ic { display: inline-block; font-weight: 800; font-size: 15px; letter-spacing: -.2px; color: #fb7701; line-height: 1; }
+.cl-temu-f { margin: 2px 0 6px; font-size: 11.5px; color: var(--cl-muted, #6b7280); }
+.cl-btn-temu { display: flex; align-items: center; justify-content: center; gap: 7px; height: 38px; border-radius: 999px; background: #fb7701; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; text-decoration: none; }
+.cl-btn-temu .cl-temu-logo { width: 26px; height: 24px; padding: 2px; background: #fff; border-radius: 7px; box-sizing: border-box; }
+.cl-btn-temu:hover { background: #e86b00; color: #fff; }
+.cl-th .cl-btn-temu { width: 100%; height: 34px; font-size: 12.5px; padding: 0 8px; }
+@media (max-width: 640px) { .cl-btn-temu { height: 36px; font-size: 13.5px; } .cl-btn-temu .cl-temu-logo { width: 23px; height: 21px; } }
