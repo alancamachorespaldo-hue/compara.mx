@@ -123,6 +123,16 @@ for (const abs of walk(ROOT)) {
   for (const m of html.matchAll(/[?&](?:amp;)?tag=([\w-]+)/g))
     if (!TAGS_OK.includes(m[1])) err(file, `tag de afiliado incorrecto: tag=${m[1]}`);
 
+  // Ningún enlace a una tienda sin afiliado (25-dic-2026, regla de Alan). Mercado Libre va siempre
+  // por meli.la o por nuestro perfil social; Amazon, siempre con el tag. Vale para los botones del
+  // HTML y para los enlaces de los arrays JS. Excepciones: el aviso de privacidad y el JSON-LD.
+  if (!/^(_interno|privacidad)\//.test(file.replace(/\\/g, '/'))) {
+    for (const m of html.replace(/<script[^>]*ld\+json[^>]*>[\s\S]*?<\/script>/gi, '').matchAll(/(?:href\s*=\s*|\b(?:link|linkML|linkAmz|url|href)["']?\s*:\s*)["'](https?:\/\/(?:[\w-]+\.)*(mercadoli[bv]re|amazon)\.com(?:\.\w+)?(?:[\/?#][^"']*)?)["']/gi)) {
+      const propio = m[2].toLowerCase() === 'amazon' ? /[?&](?:amp;)?tag=/.test(m[1]) : /\/social\/caal101482\?/.test(m[1]);
+      if (!propio) err(file, `enlace directo a la tienda, sin afiliado: ${m[1].slice(0, 90)}`);
+    }
+  }
+
   for (const m of html.matchAll(/href="([^"#?]+\.html)(?:[#?][^"]*)?"/g)) {
     const h = m[1];
     if (/^https?:\/\//.test(h) && !/comparalo\.mx/.test(h)) continue;
