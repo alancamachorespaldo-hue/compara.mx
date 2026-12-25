@@ -192,8 +192,14 @@ jobs:
       - name: Aplicar precios y pausas a subpáginas de suplementos
         run: node scripts/sync-suplementos-precios.js --aplicar
 
-      - name: Actualizar los precios escritos en las guías
+      - name: Actualizar los precios y enlaces escritos en las guías
         run: node scripts/sync-guias-precios.js --aplicar
+
+      # Las guías de diseño anterior no declaran sus productos en CMX_GUIA: cada botón y cada
+      # precio llevan escrito de qué producto son (data-cmx-prod / data-cmx-pl) y de ahí se
+      # ponen al día. Lo que ya no se vende deja de mandar a la tienda.
+      - name: Actualizar enlaces y precios de las guías de diseño anterior
+        run: node scripts/sync-guias-enlaces.mjs --aplicar
 
       # El minimo y el maximo de 30 dias que las guias de Reyes usan como argumento ("hoy esta
       # en su minimo" / "ha costado el doble este mes"). Van despues del historico, que es de

@@ -483,6 +483,21 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   revisarlo a mano (oct-2026 la BD tiene un Pixel 9a a $20,794 por un `mlId` mal asignado; el tope
   existe para que un dato así no acabe en una guía). Corre en `precios-por-link.yml`.
   Guías ya anotadas: `mejores-celulares-menos-5000`. Para sumar otra hay que anotarla primero.
+- **TODO CAMBIO DE PRECIO O DE ENLACE LLEGA TAMBIÉN A LAS GUÍAS (25-dic-2026, regla de Alan).**
+  Ese día quince guías llevaban enlaces muertos y precios de octubre: `sync-guias-precios.js` tenía
+  una lista de guías escrita a mano, frenaba los saltos de más del 25% aunque el precio ya viniera
+  confirmado del enlace, nunca cambiaba el enlace, y las guías de diseño viejo no las tocaba nadie.
+  Ahora `_guias.js` **descubre** las guías (no hay lista que mantener) y son tres scripts:
+  `sync-guias-retirados.js` y `sync-guias-precios.js` para las `cg` (precio, enlace y agotados), y
+  `sync-guias-enlaces.mjs` para lo escrito en el HTML, que se reconoce por **identidad** y no por enlace:
+  `<a data-cmx-prod="<cat>:<id>" href="https://meli.la/…">`, `<span data-cmx-pl="<cat>:<id>">$1,990</span>`
+  (con `data-cmx-inline` si va dentro de una frase), `{ cmx:'<cat>:<id>', … }` en un array JS y
+  `<p data-cmx-tramo="15000-20000" data-cmx-de="<cat>" data-cmx-lista="<id>=<nombre>|…">`. Lo que ya
+  no se vende lleva a la categoría («Ver otras opciones») y vuelve solo si el producto regresa. Las
+  cifras del JSON-LD siguen a las del texto. Corren en `precios-por-link.yml`, `publicar-nuevos.yml` y
+  `aplicar-productos.yml`, y **`check-site.js` falla** si una guía enseña un enlace que no es de un
+  producto en venta, un precio distinto al de la base o un botón sin `data-cmx-prod`. Al escribir una
+  guía: nada de «por $925 más» ni «hoy está en su mínimo»; esas frases caducan y ningún script las ve.
 - `sync-guias-retirados.js [--aplicar] [--guia=<trozo de la ruta>]` — **un producto que se muere no
   puede tumbar la corrida de precios**. Cuando `precios-por-link.mjs` borra un producto, este sale
   del array de su página; si alguna guía lo anunciaba, su ficha se queda apuntando a un `modeloBase`

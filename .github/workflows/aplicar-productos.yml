@@ -95,6 +95,15 @@ jobs:
         if: ${{ inputs.aplicar }}
         run: node scripts/sync-guias-retirados.js --aplicar
 
+      # Un enlace o un precio que cambia aquí tiene que cambiar también en las guías, no
+      # esperar a la siguiente corrida de precios.
+      - name: Llevar precios y enlaces a las guias
+        if: ${{ inputs.aplicar }}
+        run: |
+          node scripts/sync-guias-precios.js --aplicar
+          node scripts/sync-guias-enlaces.mjs --aplicar
+          node scripts/sync-guias-minimos.mjs --aplicar
+
       # El catalogo minimo que lee /avisos/ (nombre, foto, precio y enlace por
       # producto). Faltaba aqui: hasta el 23-dic-2026 solo corria en
       # precios-por-link.yml, asi que un producto recien publicado no tenia ficha

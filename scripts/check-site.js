@@ -7,6 +7,7 @@ import vm from 'vm';
 import { entradas, clavesDeDatos } from './categorias.js';
 import { leerArray } from './_html-precios.js';
 import { validarOferta, esEnlaceAwinDe } from './tiendas.js';
+import { guias as todasLasGuias, cargarBase, enVenta } from './_guias.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['node_modules', '_interno', 'scripts', '.git', '.github', '.claude', 'admin']);
@@ -328,6 +329,37 @@ for (const { file, html } of guias) {
   const falta = bases.filter((b) => !ids.has(b));
   if (falta.length)
     err(file, `modeloBase que no es un id de ${pagina}, así que el botón "Comparar" no abriría nada: ${falta.join(', ')}`);
+}
+
+// ── Ninguna guía manda a un enlace muerto ni enseña un precio viejo ──────────
+// El 25-dic-2026 quince guías llevaban enlaces retirados y precios de octubre: nadie las
+// actualizaba y nada avisaba. Un enlace de compra que se ve en una guía tiene que ser el de un
+// producto en venta HOY y decir de qué producto es, que es lo que permite seguirlo cuando cambia.
+// Se arregla con: sync-guias-retirados.js, sync-guias-precios.js y sync-guias-enlaces.mjs (--aplicar).
+{
+  const base = cargarBase();
+  const vivos = new Map();
+  for (const m of base.porCat.values()) for (const p of m.values()) if (enVenta(p)) vivos.set(p.linkML, p);
+  for (const g of todasLasGuias()) {
+    let html = readFileSync(g.abs, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    const file = g.rel;
+    if (g.cg) { // las fichas de CMX_GUIA: las retiradas no enseñan botón
+      const nom = (html.match(/familias: *([A-Za-z0-9_$]+)/) || [])[1];
+      const arr = nom ? leerArray(g.abs, nom) : null;
+      for (const f of arr && arr.ok ? arr.datos : []) for (const v of (f.variantes || []).slice(0, 1)) { // el motor solo enseña la primera
+        if (!v.linkML || !v.linkML.includes('meli.la')) continue;
+        const p = vivos.get(v.linkML);
+        if (!f.retirado && f.dbId == null) err(file, `la ficha ${f.modeloBase} no declara dbId: su precio y su enlace no se actualizarían nunca`);
+        else if (!f.retirado && !p) err(file, `la ficha ${f.modeloBase} lleva a ${v.linkML}, que no es el enlace de ningún producto en venta`);
+        else if (!f.retirado && Math.round(p.precioML) !== Math.round(v.precio)) err(file, `la ficha ${f.modeloBase} dice $${v.precio} y hoy cuesta $${p.precioML}`);
+      }
+      html = html.replace(/<script\b[\s\S]*?<\/script>/g, '');
+    }
+    const muertos = [...new Set(html.match(/https:\/\/meli\.la\/\w+/g) || [])].filter((l) => !vivos.has(l));
+    if (muertos.length) err(file, `enlaces que no son de ningún producto en venta: ${muertos.join(', ')}`);
+    const sinMarca = [...html.matchAll(/<a\b(?:[^>"]|"[^"]*")*href="https:\/\/meli\.la\/\w+"(?:[^>"]|"[^"]*")*>/g)].filter((m) => !m[0].includes('data-cmx-prod='));
+    if (sinMarca.length) err(file, `${sinMarca.length} botón(es) de compra sin data-cmx-prod="<categoria>:<id>": su enlace no se actualizaría nunca`);
+  }
 }
 
 // ── Compáralo eSIM (dic-2026) ────────────────────────────────────────────────
