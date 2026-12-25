@@ -43,6 +43,7 @@ const GUIAS = [
   'guias/televisiones/smart-tv-menos-3000/index.html',
   'guias/laptops/mejores-laptops-menos-10000/index.html',
   'suplementos/proteina/proteina-concentrada-vs-aislada-vs-vegana/index.html',
+  'suplementos/proteina/mejor-proteina-vegana/index.html',
   'laptops/como-elegir-laptop/index.html',
   'laptops/laptop-para-universidad/index.html',
   'laptops/laptop-gamer-menos-20000-pesos/index.html',

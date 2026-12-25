@@ -78,7 +78,7 @@ function conTienda(o, pausas) {
 
 let totalGuias = 0, totalMarcados = 0, totalDevueltos = 0, problemas = 0;
 
-for (const abs of guias(join(ROOT, 'guias')).concat(guias(join(ROOT, 'guias-compra')), guias(join(ROOT, 'suplementos', 'proteina', 'proteina-concentrada-vs-aislada-vs-vegana')), guias(join(ROOT, 'laptops', 'como-elegir-laptop')), guias(join(ROOT, 'laptops', 'laptop-para-universidad')), guias(join(ROOT, 'laptops', 'laptop-gamer-menos-20000-pesos')))) {
+for (const abs of guias(join(ROOT, 'guias')).concat(guias(join(ROOT, 'guias-compra')), guias(join(ROOT, 'suplementos', 'proteina', 'proteina-concentrada-vs-aislada-vs-vegana')), guias(join(ROOT, 'suplementos', 'proteina', 'mejor-proteina-vegana')), guias(join(ROOT, 'laptops', 'como-elegir-laptop')), guias(join(ROOT, 'laptops', 'laptop-para-universidad')), guias(join(ROOT, 'laptops', 'laptop-gamer-menos-20000-pesos')))) {
   const file = relative(ROOT, abs).replace(/\\/g, '/');
   if (SOLO && !file.includes(SOLO)) continue;
   const html = readFileSync(abs, 'utf8');
