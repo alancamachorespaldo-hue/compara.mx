@@ -53,7 +53,7 @@ como páginas ni enlazarlos.
 | Bicis eléctricas | `/bicicletas/bici-electricas/` | `ELECTRICAS` (espejo) |
 | Bicis de montaña | `/bicicletas/bici-montana/` | `MONTANA` (espejo) |
 | Bicis gravel y ruta | `/bicicletas/bici-ruta/` | `RUTA` (espejo) — **es la que enlaza el hub**; estuvo sin registrar hasta el 23-dic-2026 |
-| Bicis gravel (huérfana) | `/bicicletas/bici-gravel/` | `GRAVEL` (espejo) — en el sitemap pero **no la enlaza nadie**; pendiente de borrar o redirigir |
+| Bicis gravel | `/bicicletas/bici-gravel/` | — redirige a `/bicicletas/bici-ruta/` desde el 24-dic-2026. Ese día la portada `/bicis/` perdió su comparador antiguo: conserva los tres arrays (datos), pero ya no pinta productos |
 | Electrodomésticos | `/electrodomesticos/` | — (portada) |
 | Freidoras | `/electrodomesticos/freidoras/` | `productos` |
 | Microondas | `/electrodomesticos/microondas/` | `micros` |

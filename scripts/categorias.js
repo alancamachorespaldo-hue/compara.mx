@@ -1393,12 +1393,8 @@ export const CATEGORIAS = {
       firma: ['rodada', 'velocidades'],
     },
   },
-  bicisGravelDed: {
-    datos: 'bicisGravelRuta', titulo: 'Bicis gravel (página dedicada)', principal: false,
-    file: 'bicicletas/bici-gravel/index.html', varName: 'GRAVEL',
-  },
   /* 23-dic-2026: la página de gravel/ruta que ENLAZA el hub es /bicicletas/bici-ruta/, no
-     /bicicletas/bici-gravel/ (que no la enlaza nadie y solo tiene 8 fichas). Al no estar aquí,
+     /bicicletas/bici-gravel/ (que desde el 24-dic-2026 solo redirige aquí). Al no estar aquí,
      bici-ruta no recibía precios ni pausas: 17 de sus 27 tarjetas anunciaban un precio distinto
      al de la base (la 327 a $55,680 cuando cuesta $69,600) y pausar una bici en el Centro no la
      quitaba del sitio, porque la página ni siquiera tenía el bloque /*PAUSAS* /. */

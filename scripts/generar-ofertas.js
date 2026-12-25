@@ -57,7 +57,7 @@ const GRUPOS = [
 const URL_FIJA = {
   bicis: '/bicicletas/bici-electricas/',
   bicisMontana: '/bicicletas/bici-montana/',
-  bicisGravelRuta: '/bicicletas/bici-gravel/',
+  bicisGravelRuta: '/bicicletas/bici-ruta/',
 };
 
 /* ── Características ─────────────────────────────────────────────────────────
