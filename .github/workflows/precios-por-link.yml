@@ -17,9 +17,11 @@ name: Precios por enlace de afiliado
 # Entonces se vuelve a programar update-prices.yml y se quita el schedule de aquí.
 
 on:
-  schedule:
-    # Cada día a las 6:00 AM hora Ciudad de México (12:00 UTC), la hora que tenía el de precios.
-    - cron: '0 12 * * *'
+  # SIN HORARIO desde el 25-dic-2026, decision de Alan: GitHub entregaba los crons de este
+  # repo a cualquier hora (la de las 6:00 llegaba entre las 10:30 y las 14:50), asi que no
+  # habia rutina. La lanza el a mano, dos veces al dia, a la hora que elija: cada corrida
+  # completa arma una TANDA de redes (5 sueltas + 1 resumen de 5) y la segunda del dia
+  # rehace ese dia del historico (la ultima manda).
   workflow_dispatch:
     inputs:
       categoria:
@@ -244,8 +246,11 @@ jobs:
       # generar-centro.js, que es quien le ensena la cola al Centro. Lee el centro-datos.json
       # de la corrida anterior para el id de pagina y la foto: un producto dado de alta hoy
       # todavia no esta ahi y se queda para manana, que es preferible a enlazar a ciegas.
+      # Solo en las corridas completas: una corrida manual de una categoria gastaria una de
+      # las dos tandas del dia (la tanda se cuenta por corrida que arma, no por la hora).
       - name: Armar las publicaciones de las ofertas del dia
         continue-on-error: true
+        if: inputs.categoria == 'all'
         run: node scripts/generar-redes-ofertas.mjs --aplicar
 
       # Dibuja la tarjeta de cada oferta (plantilla + datos de la base) con el Chrome

@@ -363,8 +363,7 @@ export function tarjetaHTML(d) {
 
 /**
  * Dibuja el RESUMEN del día: las cinco que más bajaron, en una lista, con el pie
- * llevando a /ofertas/. Sale a otra hora que las individuales (19:00), así que que
- * se repita un producto no estorba: refuerza.
+ * llevando a /ofertas/. Cada tanda del día lleva el suyo, sin repetir a sus sueltas.
  * @param {object} d  items: [{nombre, precio, antes, pct, foto, categoria}], fecha
  */
 export function resumenHTML(d) {

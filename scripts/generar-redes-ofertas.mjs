@@ -2,12 +2,13 @@
 /**
  * generar-redes-ofertas.mjs — las publicaciones de las ofertas del día, solas.
  *
- *   node scripts/generar-redes-ofertas.mjs [--aplicar] [--tope=6] [--min-pct=5]
- *        [--dias-repetir=14] [--revisar]
+ *   node scripts/generar-redes-ofertas.mjs [--aplicar] [--tope-tanda=5] [--min-pct=5]
+ *        [--dias-repetir=14] [--gta-min-pct=15] [--revisar] [--hoy=AAAA-MM-DD]
  *
  * Corre dentro de `precios-por-link.yml`, después de `generar-bajadas.js`: toma lo que
- * BAJÓ HOY, se queda con las mayores rebajas (una por categoría, para que seis posts no
- * sean seis videojuegos) y escribe la publicación en `scripts/redes-cola.json`, de donde
+ * BAJÓ HOY y arma la TANDA de esa corrida —5 sueltas (una por categoría, sin videojuegos
+ * salvo GTA, laptops/celulares/iPhone/bicis primero) + 1 resumen con otros 5 por % de
+ * bajada—; dos corridas al día, dos tandas distintas. Escribe la publicación en `scripts/redes-cola.json`, de donde
  * la saca `redes-cola.yml` a lo largo del día.
  *
  * ── LA REGLA QUE DECIDIÓ ALAN (23-dic-2026) ────────────────────────────────────────────
@@ -51,7 +52,6 @@ const op = (n, d) => {
 };
 const APLICAR = args.includes('--aplicar');
 const REVISAR = args.includes('--revisar');
-const TOPE = op('tope', 6);
 const MIN_PCT = op('min-pct', 5);
 const DIAS_REPETIR = op('dias-repetir', 14);
 const DIAS_VIGENCIA = op('dias-vigencia', 3);   // una oferta sin imagen no espera más que esto
@@ -64,7 +64,8 @@ const COLA = path.join(RAIZ, 'scripts', 'redes-cola.json');
 const leer = (p, d = null) => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, p), 'utf8')); } catch { return d; } };
 /* el día en hora de México: Actions corre en UTC y a las 18:00 de México allá ya es mañana */
 const hoyMx = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-const HOY = hoyMx();
+/* --hoy=AAAA-MM-DD solo para probar contra un día pasado; en la corrida, el de México */
+const HOY = (args.find((x) => x.startsWith('--hoy=')) || '').slice(6) || hoyMx();
 const pesos = (n) => '$' + Number(n).toLocaleString('es-MX', { maximumFractionDigits: 0 });
 
 /* ── la cola ───────────────────────────────────────────────────────────────── */
@@ -151,21 +152,22 @@ function textos(o) {
   };
 }
 
-/* El RESUMEN del día: las cinco que más bajaron, en una sola publicación que manda
-   a /ofertas/. Sale a las 19:00, a otra hora que las individuales, así que que un
-   producto aparezca en las dos no estorba: refuerza. El enlace de ofertas va
-   PRIMERO —es el destino que queremos— y después el de cada producto. */
+/* El RESUMEN de cada tanda: cinco que bajaron mucho en %, en una sola publicación
+   que manda a /ofertas/, y que NO repite a los sueltos de su tanda. El enlace de
+   ofertas va PRIMERO —es el destino que queremos— y después el de cada producto. */
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
   'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const enLetra = (iso) => Number(iso.slice(8, 10)) + ' de ' + MESES[Number(iso.slice(5, 7)) - 1];
 
 function textosResumen(items, linkOfertas, bloque) {
+  /* Cada tanda trae SU resumen (5 por % de bajada, distintos de sus sueltos), así
+     que la de la tarde no es «del 6º al 10º»: es otra lista, la de la tarde. */
   const cab = bloque === 2
-    ? '📉 Y ' + items.length + ' más que bajaron hoy\n\nDel 6º al ' + (5 + items.length) +
-      'º puesto de las bajadas del ' + enLetra(HOY) + ':'
+    ? '📉 Lo que bajó esta tarde en comparalo.mx\n\nOtras ' + items.length +
+      ' bajadas grandes del ' + enLetra(HOY) + ':'
     : '📉 Lo que bajó hoy en comparalo.mx\n\nLas ' + items.length +
       ' bajadas más grandes del ' + enLetra(HOY) + ':';
-  const desde = bloque === 2 ? 6 : 1;
+  const desde = 1;
   const linea = (it, i) => (desde + i) + '. ' + it.nombre + '\n   ' + neg(pesos(it.precio)) +
     ' · antes ' + tachado(pesos(it.antes)) + ' · ' + neg(it.pct + '%') + ' menos';
   return {
@@ -274,149 +276,198 @@ for (const p of lista) {
   if (p.estado !== 'publicada' && p.estado !== 'cancelada' && p.estado !== 'error') enCola.add(p._prodClave);
 }
 
-const nuevas = [];
-const fuera = { sinProducto: 0, repetida: 0, yaEnCola: 0, categoriaRepetida: 0, sinEnlace: 0 };
-
-/* El tope y la regla de una por categoría son POR DÍA, no por corrida. Si no, una
-   segunda corrida del mismo día (un relanzamiento, una prueba) añadiría otras seis
-   y el día acabaría con doce posts y dos de streaming: pasó al armar el resumen el
-   23-dic-2026. Así que se cuenta lo que ya hay en la cola para HOY. */
-const cats = new Set();
-let yaHoy = 0;
-for (const p of lista) {
-  if (!p.auto || String(p.programada || '').slice(0, 10) !== HOY) continue;
-  if (p.estado === 'cancelada' || p.cat === 'resumen') continue;
-  cats.add(p.cat);
-  yaHoy++;
-}
-for (const c of cands) {
-  if (yaHoy + nuevas.length >= TOPE) break;
-  const clave = c.cat + '|' + c.id;
-  if (cats.has(c.cat)) { fuera.categoriaRepetida++; continue; }
-  if (recientes.has(clave)) { fuera.repetida++; continue; }
-  if (enCola.has(clave)) { fuera.yaEnCola++; continue; }
-  const p = porClave[clave];
-  if (!p || !p.visible) { fuera.sinProducto++; continue; }
-  const url = urlDe(c.cat);
-  if (!url) { fuera.sinEnlace++; continue; }
-
-  const link = SITIO + url + '?utm_source=facebook&utm_medium=social&utm_campaign=oferta-dia-' +
-    HOY.slice(0, 7) + (p.idPagina ? '#post=' + encodeURIComponent(p.idPagina) : '');
-  const nom = nombresDe(c.cat, tituloDe(c.cat));
-  const imgClave = c.cat + '-' + c.id;   // categoría e id: los ids se repiten entre categorías
-  const mia = suImagen(archivos, imgClave);
-  const plural = nom && nom[1];
-  const t = textos({
-    nombre: c.nombre, ahora: c.ahora, antes: c.antes, pct: c.pct, link, plural,
-    art: plural ? articuloPlural(c.cat, plural) : 'las',
-    cuantos: cuantosEn(c.cat),
-  });
-
-  /* Cada una lleva SU hora: de 9:00 en adelante, media hora entre una y otra. La
-     cadencia vivía en los crons (una pasada por post, `tope` de 1), y así no se
-     podía meter una publicación tuya a las 15:00 ni saber de antemano a qué hora
-     saldría cada oferta. Ahora la pasada corre cada media hora y publica lo que
-     ya le toca, que es lo que deja elegir la hora en el Centro. */
-  const min = 9 * 60 + 30 * (yaHoy + nuevas.length);
-  const hora = String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
-
-  nuevas.push({
-    id: 'of-' + HOY + '-' + c.cat + '-' + c.id,
-    hora,
-    estado: mia ? 'lista' : 'espera_imagen',
-    auto: true,
-    agregada: new Date().toISOString(),
-    redes: ['facebook', 'instagram'],
-    cat: c.cat,
-    programada: HOY,
-    texto: t.texto,
-    textoIg: t.textoIg,
-    link,
-    /* Sin imagen hasta que la dibuje `generar-redes-imagen.mjs` o la subas tú:
-       la foto de ML servía de respaldo y ya no, porque la tarjeta la lleva dentro. */
-    imagen: mia || null,
-    imagenPropia: !!mia,
-    _prodClave: clave,
-    _prodId: String(c.id),
-    _imgClave: imgClave,
-    _pct: c.pct,
-  });
-  cats.add(c.cat);
-}
-
-for (const n of nuevas) if (!lista.some((x) => x.id === n.id)) lista.push(n);
-
-/* ── los resúmenes del día ──────────────────────────────────────────────────
-   DOS publicaciones, sin el límite de una por categoría que llevan las
-   individuales: aquí lo que manda es la rebaja. La primera son las cinco más
-   grandes (19:00) y la segunda las cinco siguientes (20:00), que es lo que pidió
-   Alan para no dejar fuera medio día de ofertas. Se arman aunque alguno ya salga
-   suelto por la mañana: a otra hora, repetir refuerza. */
+/* ── LAS TANDAS DEL DÍA (25-dic-2026, decisión de Alan) ──────────────────────
+   La corrida de precios pasa DOS veces al día (mañana y tarde) y cada pasada
+   arma SU tanda: 5 publicaciones individuales + 1 resumen con otros 5 en una
+   sola imagen, los que más bajaron en PORCENTAJE. Diez productos por tanda y
+   ninguno repetido dentro del día: la tarde excluye lo que ya usó la mañana
+   (sueltos y resumen), así que salen productos distintos.
+   La tanda se cuenta por lo que ya hay en la cola, NO por la hora del reloj:
+   GitHub entrega los crons de este repo con horas de retraso (la de las 6:00
+   ha llegado a las 14:50), y decidir «mañana/tarde» por la hora haría que una
+   corrida retrasada se tomara por la otra. Primera corrida del día = tanda 1,
+   segunda = tanda 2, y una tercera (un relanzamiento, una prueba) no arma nada:
+   es la misma regla de «el tope es por día» que evitó los doce posts del
+   23-dic-2026. */
+const TANDAS = [
+  { n: 1, sufijo: '', etiqueta: 'mañana', desde: 9 * 60 },
+  { n: 2, sufijo: '-tarde', etiqueta: 'tarde', desde: 9 * 60 },
+];
+const TOPE_TANDA = op('tope-tanda', 5);
 const TOPE_RESUMEN = 5;
 
-/* Todos los candidatos que se pueden pintar, en orden de rebaja: de aquí salen los
-   dos bloques, el 1-5 y el 6-10. */
-const paraResumen = [];
-const puestos = new Set();
-for (const c of cands) {
-  if (paraResumen.length >= TOPE_RESUMEN * 2) break;
-  const clave = c.cat + '|' + c.id;
-  if (puestos.has(clave)) continue;
-  const p = porClave[clave];
-  if (!p || !p.visible || !p.imagen) continue;      // sin foto no hay fila que pintar
-  const url = urlDe(c.cat);
-  if (!url) continue;
-  puestos.add(clave);
-  paraResumen.push({
-    cat: c.cat, id: String(c.id), nombre: c.nombre, precio: c.ahora, antes: c.antes, pct: c.pct,
-    categoria: p.catTitulo || c.cat,
-    link: SITIO + url + '?utm_source=facebook&utm_medium=social&utm_campaign=resumen-dia-' +
-      HOY.slice(0, 7) + (p.idPagina ? '#post=' + encodeURIComponent(p.idPagina) : ''),
-  });
+/* VIDEOJUEGOS NO (25-dic-2026). Un FIFA 21 que baja de precio no le interesa a
+   nadie y gastaba un hueco de la tanda. El único juego que sí entra es GTA, que
+   está en plena tendencia, y solo con una bajada grande. Consolas y controles
+   no son «juegos» y siguen entrando como cualquier categoría. */
+const CAT_JUEGOS = 'videojuegos_juegos';
+const GTA_MIN_PCT = op('gta-min-pct', 15);
+const esGTA = (nombre) => /grand\s*theft\s*auto|\bgta\b/i.test(String(nombre || ''));
+const fueraPorJuego = (c) => c.cat === CAT_JUEGOS && !(esGTA(c.nombre) && c.pct >= GTA_MIN_PCT);
+
+/* Las categorías que van primero en las individuales: las que más mueve el sitio.
+   Primero se llenan los huecos con ellas (por % de bajada) y luego con el resto.
+   El resumen NO tiene preferencia: ahí manda el porcentaje, que es lo que dice. */
+const PREFERIDAS = new Set(['laptops', 'celulares_android', 'celulares_iphone',
+  'bicis', 'bicisMontana', 'bicisGravelRuta', 'bicisElectricasDed', 'bicisMontanaDed', 'bicisRutaDed']);
+
+const hm = (min) => String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+const ULTIMA = 21 * 60 + 30;   // la última pasada de redes-cola.yml
+/* La primera hora libre de la tanda: la suya, o la siguiente media hora si la
+   corrida llegó tarde (no tiene sentido programar a las 9:00 algo armado a las 14:50). */
+function arranque(desde) {
+  const ahora = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+  const [h, m] = ahora.split(':').map(Number);
+  const prox = Math.ceil((h * 60 + m + 1) / 30) * 30;
+  return Math.max(desde, prox);
 }
 
+const nuevas = [];
 const resumenes = [];
-for (const bloque of [1, 2]) {
-  const items = paraResumen.slice((bloque - 1) * TOPE_RESUMEN, bloque * TOPE_RESUMEN);
-  /* Con menos de tres no es un resumen, es una oferta suelta. El segundo bloque
-     simplemente no sale los días flojos, y está bien que no salga. */
-  if (items.length < 3) continue;
-  const id = 'of-' + HOY + '-resumen' + (bloque === 2 ? '2' : '');
-  if (lista.some((x) => x.id === id)) continue;
-  const linkOfertas = SITIO + '/ofertas/?utm_source=facebook&utm_medium=social&utm_campaign=resumen-dia-' + HOY.slice(0, 7);
-  const t = textosResumen(items, linkOfertas, bloque);
-  const imgClave = 'resumen' + (bloque === 2 ? '2' : '') + '-' + HOY;
-  const mia = suImagen(archivos, imgClave);
-  const pub = {
-    id,
-    estado: mia ? 'lista' : 'espera_imagen',
-    auto: true,
-    agregada: new Date().toISOString(),
-    redes: ['facebook', 'instagram'],
-    cat: 'resumen',
-    programada: HOY,
-    /* A las 19:00 y las 20:00, cuando ya pasaron las individuales de la mañana: es
-       «lo que bajó hoy», así que contarlo a las 9 sería contarlo a medias. */
-    hora: bloque === 2 ? '20:00' : '19:00',
-    titulo: (bloque === 2 ? 'Resumen del día · del 6 al ' + (5 + items.length) : 'Resumen del día · top ' + items.length),
-    texto: t.texto,
-    textoIg: t.textoIg,
-    link: linkOfertas,
-    imagen: mia || null,
-    imagenPropia: !!mia,
-    _imgClave: imgClave,
-    _items: items,
-    _resumenDesde: bloque === 2 ? 6 : 1,
-    _pct: items[0].pct,
-  };
-  lista.push(pub);
-  resumenes.push(pub);
+const fuera = { videojuego: 0, sinProducto: 0, repetida: 0, yaEnCola: 0, categoriaRepetida: 0, sinEnlace: 0 };
+
+/* lo que ya usó HOY otra tanda: sueltos y filas de resúmenes */
+const usadosHoy = new Set();
+const tandasHoy = new Set();
+let ultimaHoy = 0;   // minuto de la última publicación automática ya programada hoy
+for (const p of lista) {
+  if (!p.auto || String(p.programada || '').slice(0, 10) !== HOY) continue;
+  if (p.estado === 'cancelada') continue;
+  tandasHoy.add(p._tanda || 1);   // lo armado antes de las tandas cuenta como la 1
+  if (p._prodClave) usadosHoy.add(p._prodClave);
+  if (/^\d\d:\d\d$/.test(p.hora || '')) ultimaHoy = Math.max(ultimaHoy, Number(p.hora.slice(0, 2)) * 60 + Number(p.hora.slice(3)));
+  for (const it of p._items || []) usadosHoy.add(it.cat + '|' + it.id);
+}
+const tanda = TANDAS.find((t) => !tandasHoy.has(t.n));
+
+if (!tanda) {
+  console.log('Hoy ya se armaron las ' + TANDAS.length + ' tandas: esta corrida no agrega nada.');
+} else {
+  const juegosFuera = cands.filter(fueraPorJuego).length;
+  fuera.videojuego = juegosFuera;
+  const validos = cands.filter((c) => !fueraPorJuego(c) && !usadosHoy.has(c.cat + '|' + c.id));
+  const ordenIndiv = [...validos.filter((c) => PREFERIDAS.has(c.cat)), ...validos.filter((c) => !PREFERIDAS.has(c.cat))];
+  /* Alan lanza las corridas a mano y a la hora que quiere, así que la tanda de la
+     tarde no espera a una hora fija: arranca media hora después de lo último que
+     ya está programado hoy (para no encimarse con la mañana) o en la siguiente
+     media hora, lo que sea más tarde. La de la mañana no sale antes de las 9:00. */
+  let min = arranque(Math.max(tanda.desde, ultimaHoy ? ultimaHoy + 30 : 0));
+  const cats = new Set();
+  const usadosTanda = new Set();
+
+  for (const c of ordenIndiv) {
+    if (nuevas.length >= TOPE_TANDA) break;
+    const clave = c.cat + '|' + c.id;
+    if (cats.has(c.cat)) { fuera.categoriaRepetida++; continue; }
+    if (recientes.has(clave)) { fuera.repetida++; continue; }
+    if (enCola.has(clave)) { fuera.yaEnCola++; continue; }
+    const p = porClave[clave];
+    if (!p || !p.visible) { fuera.sinProducto++; continue; }
+    const url = urlDe(c.cat);
+    if (!url) { fuera.sinEnlace++; continue; }
+
+    const link = SITIO + url + '?utm_source=facebook&utm_medium=social&utm_campaign=oferta-dia-' +
+      HOY.slice(0, 7) + (p.idPagina ? '#post=' + encodeURIComponent(p.idPagina) : '');
+    const nom = nombresDe(c.cat, tituloDe(c.cat));
+    const imgClave = c.cat + '-' + c.id;   // categoría e id: los ids se repiten entre categorías
+    const mia = suImagen(archivos, imgClave);
+    const plural = nom && nom[1];
+    const t = textos({
+      nombre: c.nombre, ahora: c.ahora, antes: c.antes, pct: c.pct, link, plural,
+      art: plural ? articuloPlural(c.cat, plural) : 'las',
+      cuantos: cuantosEn(c.cat),
+    });
+    /* Cada una lleva SU hora, media hora entre una y otra; la pasada de
+       redes-cola.yml corre cada media hora y saca lo que ya le toca. */
+    const hora = hm(Math.min(min, ULTIMA));
+    min += 30;
+
+    nuevas.push({
+      id: 'of-' + HOY + '-' + c.cat + '-' + c.id,
+      hora,
+      estado: mia ? 'lista' : 'espera_imagen',
+      auto: true,
+      agregada: new Date().toISOString(),
+      redes: ['facebook', 'instagram'],
+      cat: c.cat,
+      programada: HOY,
+      texto: t.texto,
+      textoIg: t.textoIg,
+      link,
+      /* Sin imagen hasta que la dibuje `generar-redes-imagen.mjs` o la subas tú. */
+      imagen: mia || null,
+      imagenPropia: !!mia,
+      _prodClave: clave,
+      _prodId: String(c.id),
+      _imgClave: imgClave,
+      _pct: c.pct,
+      _tanda: tanda.n,
+    });
+    cats.add(c.cat);
+    usadosTanda.add(clave);
+  }
+
+  /* El resumen de la tanda: otros 5, los que más bajaron en %, sin repetir a los
+     sueltos de esta tanda ni nada de la otra. Sin límite de una por categoría:
+     aquí lo que manda es la rebaja. Sale media hora después del último suelto. */
+  const items = [];
+  for (const c of validos) {
+    if (items.length >= TOPE_RESUMEN) break;
+    const clave = c.cat + '|' + c.id;
+    if (usadosTanda.has(clave) || recientes.has(clave) || enCola.has(clave)) continue;
+    const p = porClave[clave];
+    if (!p || !p.visible || !p.imagen) continue;      // sin foto no hay fila que pintar
+    const url = urlDe(c.cat);
+    if (!url) continue;
+    usadosTanda.add(clave);
+    items.push({
+      cat: c.cat, id: String(c.id), nombre: c.nombre, precio: c.ahora, antes: c.antes, pct: c.pct,
+      categoria: p.catTitulo || c.cat,
+      link: SITIO + url + '?utm_source=facebook&utm_medium=social&utm_campaign=resumen-dia-' +
+        HOY.slice(0, 7) + (p.idPagina ? '#post=' + encodeURIComponent(p.idPagina) : ''),
+    });
+  }
+  const id = 'of-' + HOY + '-resumen' + tanda.sufijo;
+  /* Con menos de tres no es un resumen, es una oferta suelta: ese día no sale. */
+  if (items.length >= 3 && !lista.some((x) => x.id === id)) {
+    const linkOfertas = SITIO + '/ofertas/?utm_source=facebook&utm_medium=social&utm_campaign=resumen-dia-' + HOY.slice(0, 7);
+    const t = textosResumen(items, linkOfertas, tanda.n);
+    const imgClave = 'resumen' + tanda.sufijo + '-' + HOY;
+    const mia = suImagen(archivos, imgClave);
+    const pub = {
+      id,
+      estado: mia ? 'lista' : 'espera_imagen',
+      auto: true,
+      agregada: new Date().toISOString(),
+      redes: ['facebook', 'instagram'],
+      cat: 'resumen',
+      programada: HOY,
+      hora: hm(Math.min(min, ULTIMA)),
+      titulo: 'Resumen de la ' + tanda.etiqueta + ' · ' + items.length + ' que más bajaron',
+      texto: t.texto,
+      textoIg: t.textoIg,
+      link: linkOfertas,
+      imagen: mia || null,
+      imagenPropia: !!mia,
+      _imgClave: imgClave,
+      _items: items,
+      _resumenDesde: 1,
+      _pct: items[0].pct,
+      _tanda: tanda.n,
+    };
+    lista.push(pub);
+    resumenes.push(pub);
+  }
+  /* Si la tanda no encontró nada, no se marca: la siguiente corrida lo reintenta
+     como la misma tanda en vez de saltarla. */
+  for (const n of nuevas) if (!lista.some((x) => x.id === n.id)) lista.push(n);
 }
 
 guardarCola(envoltorio, lista);
 
 const conImagen = nuevas.filter((n) => n.imagenPropia).length;
-console.log('Ofertas de hoy (' + HOY + '): ' + cands.length + ' con bajada ≥ ' + MIN_PCT + '%');
+console.log('Ofertas de hoy (' + HOY + '): ' + cands.length + ' con bajada ≥ ' + MIN_PCT + '%' +
+  (tanda ? ' · tanda ' + tanda.n + ' (' + tanda.etiqueta + ')' : ''));
 console.log('Publicaciones armadas: ' + nuevas.length + ' · ' + conImagen + ' con imagen tuya (salen solas) · ' +
   (nuevas.length - conImagen) + ' esperando imagen');
 for (const n of nuevas) {

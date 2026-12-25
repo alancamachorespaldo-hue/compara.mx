@@ -86,7 +86,7 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   **Alta de un producto:** pegas categoría + ID de catálogo + tu enlace en el gestor (botón 🔗),
   guardas, y corres `especs-por-id.mjs` y `precios-por-link.mjs` de esa categoría. Entra apagado;
   publicarlo es decisión tuya. También se puede de una: `especs-por-id.mjs --nuevo=cat:MLM…:enlace --aplicar`.
-  **Mantenimiento:** `precios-por-link.mjs` por categoría o `--todas`, a diario en `precios-por-link.yml`.
+  **Mantenimiento:** `precios-por-link.mjs` por categoría o `--todas`, en `precios-por-link.yml`, que Alan lanza a mano dos veces al día (sin cron desde el 25-dic-2026).
 
   **Qué pasa con lo caído** (lo decide `precios-por-link.mjs`, no hay que acordarse de nada):
   · **Pausada en ML** → se pausa y empiezan **5 días de gracia** (`--dias-gracia`), con los días
@@ -1229,8 +1229,7 @@ tocan. Dos piezas:
 **LAS OFERTAS DEL DÍA SE PUBLICAN SOLAS, Y SUBIR LA IMAGEN ES EL VISTO BUENO (23-dic-2026,
 decisión de Alan).** Hasta aquí la regla era que nada salía sin que él lo dijera.
 `generar-redes-ofertas.mjs` es la excepción, con condición: corre en `precios-por-link.yml`
-después de `generar-bajadas.js`, toma lo que **bajó HOY** (una por categoría, para que seis
-posts no sean seis videojuegos), arma la publicación y la deja en `scripts/redes-cola.json`.
+después de `generar-bajadas.js`, toma lo que **bajó HOY**, arma la tanda de esa corrida (ver «Dos tandas al día») y la deja en `scripts/redes-cola.json`.
 **La imagen la dibuja la propia corrida** (ver el bloque siguiente), así que desde el
 23-dic-2026 salen solas sin que Alan toque nada; si él sube una suya con ese nombre,
 la suya manda. Piezas:
@@ -1275,25 +1274,29 @@ corrida de precios hasta las ~6:20. **Lo que el Centro NO puede hacer es mandarl
 solo**: su CSP no sale fuera y un token suyo sería un token regalado, así que el paso de pegar
 el JSON en el workflow se queda, como en la bandeja y en las ediciones.
 
-**DOS RESÚMENES AL DÍA: 19:00 Y 20:00 (23-dic-2026).** Además de las individuales de la mañana,
-la misma corrida arma UNA publicación con **las cinco que más bajaron**, sin el límite de una
-por categoría (aquí lo que manda es la rebaja), con su propia tarjeta de cinco filas
-(`resumenHTML`) y el pie llevando a `/ofertas/`. Sale a las 19:00 y no a las 9 porque es «lo
-que bajó hoy»: contarlo por la mañana sería contarlo a medias, y a otra hora que las
-individuales repetir un producto no estorba, refuerza. **Y una segunda a las 20:00 con las
-cinco siguientes** (del 6º al 10º), que es lo que pidió Alan para no dejar fuera medio día de
-ofertas: misma tarjeta, con el gancho «Y 5 más hoy» y la numeración empezando en 6. El segundo
-bloque no sale los días flojos y está bien que no salga: con menos de tres no es un resumen. El texto pone **primero el enlace de
-`/ofertas/`** y después el de cada producto (en Instagram, los cinco con su precio y «link en
-la bio», que ahí ningún enlace del pie hace clic). Piezas: el campo **`hora`** de la cola, que
-`toca()` compara con la hora de México —ninguna pasada lo toca antes—, y dos crons, a las
-**01:00 y 02:00 UTC** (19:00 y 20:00 CDMX del día anterior) con `tope=2`, para que una
-individual atascada no le quite el sitio. Con menos de tres productos no se arma: eso no es un resumen, es una oferta suelta.
-
-**EL TOPE Y LA REGLA DE UNA POR CATEGORÍA SON POR DÍA, NO POR CORRIDA.** Al armar el resumen,
-una segunda corrida del mismo día añadió otras seis publicaciones —doce en total y dos de
-streaming—, porque el contador vivía solo dentro de la corrida. Ahora se cuenta lo que ya hay
-en la cola para HOY antes de añadir nada.
+**DOS TANDAS AL DÍA, CADA UNA CON SU RESUMEN (25-dic-2026, decisión de Alan; sustituye a los
+resúmenes de las 19:00 y 20:00).** `precios-por-link.yml` **ya no tiene horario: Alan lo lanza
+a mano dos veces al día, a la hora que elija**, porque GitHub entregaba sus crons a cualquier
+hora y no había rutina. Cada corrida completa arma **su tanda**: **5 publicaciones sueltas**
+(una por categoría, media hora entre una y otra; la de la mañana no antes de las 9:00 y la de la
+tarde media hora después de lo último ya programado ese día, o desde la siguiente media hora si
+es más tarde) **+ 1 resumen** con **otros 5** en una sola
+imagen —los que más bajaron en PORCENTAJE, sin límite por categoría y **sin repetir a los
+sueltos de su tanda**—, media hora después del último suelto. Diez productos por tanda, y la
+tarde **excluye todo lo que ya usó la mañana** (sueltos y filas del resumen), así que son
+productos distintos. Reglas que no son capricho:
+· **La tanda se cuenta por la cola, no por el reloj**: la corrida se lanza a cualquier hora. Primera corrida
+  del día que arma = tanda 1 (`_tanda`), segunda = tanda 2, una tercera no agrega nada (el
+  tope es por DÍA: el 23-dic-2026 un relanzamiento dejó doce posts). Una tanda que no encontró
+  nada no se marca y la siguiente corrida la reintenta. Una corrida manual de UNA categoría no
+  arma tanda (el paso solo corre con `categoria: all`).
+· **Videojuegos no, salvo GTA.** `videojuegos_juegos` queda fuera de sueltas y resumen (un
+  FIFA 21 rebajado no le interesa a nadie); el único juego que entra es **GTA** con una bajada
+  de **15 % o más** (`--gta-min-pct`). Consolas y controles no son juegos y entran normal.
+· **Preferidas en las sueltas**: laptops, celulares Android, iPhone y bicis llenan primero los
+  huecos (por % de bajada); luego el resto. El resumen no tiene preferencia: manda el %.
+· Con menos de tres productos el resumen no sale. El texto pone **primero el enlace de
+  `/ofertas/`** y después el de cada producto (en Instagram, «link en la bio»).
 
 **NI FACEBOOK NI INSTAGRAM TIENEN NEGRITAS NI TACHADO (23-dic-2026).** No existe el formato
 en un post: lo único que funciona es escribir con otros CARACTERES Unicode —no son letras en
@@ -1414,7 +1417,8 @@ republicar.
 ## GitHub Actions
 
 - `precios-por-link.yml` ("Precios por enlace de afiliado") — **el workflow de precios mientras
-  la API esté cerrada**: diario 6:00 CDMX y manual con selector de categoría, de aplicar y de
+  la API esté cerrada**: **solo manual desde el 25-dic-2026** (Alan lo lanza dos veces al día;
+  ya no tiene cron) con selector de categoría, de aplicar y de
   tope de salto. Corre `precios-por-link.mjs --aplicar` y después el pipeline de siempre
   (`generar-admin.js`, histórico, `generar-catalog-mini.js`, descuentos, `generar-bajadas.js`,
   `sync-pausas.js`, `sync-hub-counts.js`, `sync-guias-precios.js`, `generar-ofertas.js`,
