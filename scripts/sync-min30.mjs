@@ -82,6 +82,13 @@ const soloMirar = process.argv.includes('--check') || process.argv.includes('--d
    últimos 30. Ver la cabecera: mezclar los días de la API con los del enlace
    fabrica rebajas que nunca ocurrieron. */
 const CANON = JSON.parse(fs.readFileSync(path.join(DIR, 'historico-precios.json'), 'utf8'));
+/** La última serie de la cadena: si el producto cambió de publicación (`clave#2`), el mínimo de la
+ *  publicación anterior no es de la que se enlaza hoy. */
+function serieVigente(clave) {
+  let s = CANON.series[clave];
+  for (let i = 2; CANON.series[clave + '#' + i]; i++) s = CANON.series[clave + '#' + i];
+  return s;
+}
 const VENTANA = (CANON.fechas || []).filter((f) => CANON.fuentes[f] === 'link').sort().slice(-30);
 if (!VENTANA.length) {
   console.log('No hay ni un día medido por enlace: no hay ventana comparable y no se escribe nada.');
@@ -237,8 +244,8 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     // El mínimo, de la ventana comparable del histórico canónico. La clave allí
     // es "<categoria>|<id de la base>", y el id de la página no siempre es el de
     // la base, así que se prueba con el de la página y, si no, con el publicado.
-    const m = minComparable(CANON.series[datos + '|' + p.id]) ||
-      (series[p.id] ? minComparable(CANON.series[datos + '|' + (series[p.id].dbId || p.id)]) : null);
+    const m = minComparable(serieVigente(datos + '|' + p.id)) ||
+      (series[p.id] ? minComparable(serieVigente(datos + '|' + (series[p.id].dbId || p.id))) : null);
     const vale = m && m.n >= MIN_REGISTROS;
     // El máximo y lo habitual solo viajan en las páginas con la tarjeta de veredicto
     // (`tarjeta: 'veredicto'` en su CmxList.init); en las demás el bloque no cambia.
