@@ -80,8 +80,14 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
   const pausas = pausasDe(html, file);
   for (const crudo of planos) {
     if (crudo.id == null) continue;
-    // Lo oculto se queda como estaba: aquí sirve a quien ya pidió aviso de ese producto.
-    const p = trasPausa(crudo, pausas[crudo.id]) || crudo;
+    // Lo oculto se queda (sirve a quien ya pidió aviso de ese producto), pero SIN enlace ni precio:
+    // el enlace ya no abre ese producto y el precio no es de hoy. `x` lo dice (25-dic-2026).
+    const visible = trasPausa(crudo, pausas[crudo.id]);
+    if (!visible) {
+      if (crudo.linkML) items[String(crudo.id)] = { n: String(crudo.nombre || ''), i: String(crudo.img || crudo.imagen || ''), p: null, l: '', x: 1 };
+      continue;
+    }
+    const p = visible;
     const honor = !p.linkML && ofertaHonor(p);
     const precio = precioVisible(p);
     // Sin enlace no hay nada que ofrecer: el producto está oculto de su propia página.

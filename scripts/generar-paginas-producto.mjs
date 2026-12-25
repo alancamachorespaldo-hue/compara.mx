@@ -1283,12 +1283,16 @@ for (const s of LISTA) {
   const usados = new Map();
   const aptos = [];
   const sinHistorial = [];   // las CONSERVADAS que hoy no llegan a página completa
+  const retirados = [];      // lo oculto de su listado: solo cuenta si ya tenía página
   for (const id of Object.keys(cat.items || {})) {
     total++;
     const it = cat.items[id];
     const hoy = Number(it.p);
     const slugC = CONSERVADAS[s.cat + '|' + id];
     const vivoC = slugC ? enlaceVigente(fichaDe(s.cat, id, it.l), it) : true;
+    /* LO QUE HOY NO SE VENDE (25-dic-2026): ni botón de compra ni opción en las páginas de los
+       demás. Si su página ya existía se conserva como la de una CONSERVADA; nunca se crea una. */
+    if (!slugC && it.x) { if (it.n) retirados.push({ id, it }); fue++; continue; }
     if (slugC && !vivoC && it.n) { sinHistorial.push({ id, it, slug: slugC, vivo: false }); fue++; continue; }
     if (!it.n || !it.l || !(hoy > 0)) { fue++; continue; }
     const dias = serieDiaria(serieDe(cat.hist, id));
@@ -1355,6 +1359,13 @@ for (const s of LISTA) {
       esc_++;
       if (!DRY) { mkdirSync(join(dir, p.slug), { recursive: true }); writeFileSync(destino, html); }
     }
+  }
+  // Al final, para que la dirección sea siempre del que sí se vende.
+  for (const { id, it } of retirados) {
+    const slug = SLUG_FIJO[s.cat + '|' + id] || slugificar(nombreDe(it, fichaDe(s.cat, id, it.l), s));
+    if (!slug || usados.has(slug) || !existsSync(join(dir, slug, 'index.html'))) continue;
+    usados.set(slug, id);
+    sinHistorial.push({ id, it, slug, vivo: false });
   }
   for (const c of sinHistorial) {
     const ficha = fichaDe(s.cat, c.id, c.it.l);

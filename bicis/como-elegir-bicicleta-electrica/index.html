@@ -737,9 +737,9 @@ document.querySelectorAll('.aside-prod-card[data-cid]').forEach(function(el){var
 }
 window.goCompare=function(){if(selIds.length<2)return;try{sessionStorage.setItem('bici_preselect',JSON.stringify(selIds));}catch(e){}if(window.gtag)gtag('event','click_comparar_bicis',{event_category:'aside_comp',event_label:selIds.join(',')});window.location.href='/bicis/';};
 var bicis=[
-{id:'bici-honeywhale-b20',n:'HONEYWHALE B20 plegable',p:6599,chip:'440W · 35km · IP54',ga:'honeywhale_b20',img:'https://http2.mlstatic.com/D_NQ_NP_2X_763620-MLA89353119440_082025-F.webp',url:'https://meli.la/13mxVr4'},
-{id:'bici-honeywhale-s6s',n:'HONEYWHALE S6-S plegable',p:7598,chip:'750W · 40km · bat. removible',ga:'honeywhale_s6s',img:'https://http2.mlstatic.com/D_NQ_NP_2X_837219-MLA99478539078_112025-F.webp',url:'https://meli.la/1bjtgkL'},
-{id:'bici-honeywhale-s6pro',n:'HONEYWHALE S6 PRO-S',p:8999,chip:'750W · 50km · 720Wh',ga:'honeywhale_s6pro',img:'https://http2.mlstatic.com/D_NQ_NP_2X_704357-MLA88049333470_072025-F.webp',url:'https://meli.la/1kjrpQP'}
+{cmx:'bicis:honeywhale-b20',id:'bici-honeywhale-b20',n:'HONEYWHALE B20 plegable',p:6297,chip:'440W · 35km · IP54',ga:'honeywhale_b20',img:'https://http2.mlstatic.com/D_NQ_NP_2X_763620-MLA89353119440_082025-F.webp',url:'https://meli.la/13mxVr4'},
+{cmx:'bicis:552',id:'bici-honeywhale-s6s',n:'HONEYWHALE S6-S plegable',p:7599,chip:'750W · 40km · bat. removible',ga:'honeywhale_s6s',img:'https://http2.mlstatic.com/D_NQ_NP_2X_837219-MLA99478539078_112025-F.webp',url:'https://meli.la/1bjtgkL'},
+{cmx:'bicis:honeywhale-s6-pro-s-v2',id:'bici-honeywhale-s6pro',n:'HONEYWHALE S6 PRO-S',p:8729,chip:'750W · 50km · 720Wh',ga:'honeywhale_s6pro',img:'https://http2.mlstatic.com/D_NQ_NP_2X_704357-MLA88049333470_072025-F.webp',url:'https://meli.la/2FHcEss'}
 ];
 window._mobBiciData=bicis;
 var list=document.getElementById('aside-bici-list');if(list)bicis.forEach(function(c){mkCard(c,list);});
