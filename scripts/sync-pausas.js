@@ -23,6 +23,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve } from 'path';
 import { planas, familias as familiasCats } from './categorias.js';
+import { locateArray } from './_html-precios.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const db = JSON.parse(readFileSync(resolve(ROOT, 'scripts/merged-admin.json'), 'utf8'));
@@ -43,15 +44,8 @@ const loopForCel = v => `\n/*PAUSAS*/try{var _PZ=JSON.parse(document.getElementB
 
 /** Texto del array JS `varName` dentro del HTML (con los corchetes). */
 function textoArray(html, varName) {
-  const m = html.match(new RegExp(String.raw`(?:const|var|let)\s+${varName}\s*=\s*\[`));
-  if (!m) return null;
-  const s = html.indexOf('[', m.index);
-  let d = 0;
-  for (let i = s; i < html.length; i++) {
-    if (html[i] === '[') d++;
-    else if (html[i] === ']' && --d === 0) return { texto: html.slice(s, i + 1), inicio: s, fin: i + 1 };
-  }
-  return null;
+  const l = locateArray(html, varName);
+  return l && { texto: html.slice(l.start, l.end), inicio: l.start, fin: l.end };
 }
 
 /**

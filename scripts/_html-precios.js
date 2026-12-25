@@ -14,17 +14,33 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 
+/**
+ * Si en `i` empieza una cadena o un comentario, devuelve la posición de su último carácter; si no,
+ * `i`. Los corchetes y llaves de un NOMBRE no son código: el 25-dic-2026 un peluche llamado
+ * «Cynthia ] Peluche Pokémon…» cortaba ahí la lectura del array, y la categoría entera (51
+ * productos) se quedaba fuera del buscador y de los avisos sin que nada fallara.
+ */
+function saltaTexto(s, i) {
+  const c = s[i];
+  if (c === '"' || c === "'" || c === '`') {
+    for (let j = i + 1; j < s.length; j++) {
+      if (s[j] === '\\') j++;
+      else if (s[j] === c) return j;
+    }
+    return s.length;
+  }
+  if (c === '/' && s[i + 1] === '/') { const f = s.indexOf('\n', i); return f < 0 ? s.length : f; }
+  if (c === '/' && s[i + 1] === '*') { const f = s.indexOf('*/', i + 2); return f < 0 ? s.length : f + 1; }
+  return i;
+}
+
 /** Delimita el array `varName` dentro del HTML. Devuelve {start,end} o null. */
 export function locateArray(html, varName) {
   const m = html.match(new RegExp(`(?:const|var|let)\\s+${varName}\\s*=\\s*\\[`, 'm'));
   if (!m) return null;
   const start = html.indexOf('[', m.index);
-  let depth = 0;
-  for (let i = start; i < html.length; i++) {
-    if (html[i] === '[') depth++;
-    else if (html[i] === ']' && --depth === 0) return { start, end: i + 1 };
-  }
-  return null;
+  const fin = cierreDe(html, start);
+  return fin < 0 ? null : { start, end: fin + 1 };
 }
 
 const BLOCK_ID_RX = /(?:^|[{,\s])["']?id["']?\s*:\s*["'`]?([^,"'`\s}]+)/;
@@ -35,6 +51,8 @@ export function topBlocks(text) {
   const blocks = [];
   let depth = 0, s = -1;
   for (let i = 0; i < text.length; i++) {
+    const f = saltaTexto(text, i);
+    if (f !== i) { i = f; continue; }
     if (text[i] === '{') { if (depth++ === 0) s = i; }
     else if (text[i] === '}' && --depth === 0) {
       const body = text.slice(s, i + 1);
@@ -175,9 +193,8 @@ function _leerValor(s, from) {
   let i = from;
   const c = s[i];
   if (c === '[' || c === '{') {
-    const open = c, close = c === '[' ? ']' : '}';
-    let d = 0;
-    for (; i < s.length; i++) { if (s[i] === open) d++; else if (s[i] === close && --d === 0) { i++; break; } }
+    const f = cierreDe(s, from);
+    i = f < 0 ? s.length : f + 1;
     return { raw: s.slice(from, i), end: i };
   }
   if (c === '"' || c === "'" || c === '`') {
@@ -623,6 +640,8 @@ function cierreDe(txt, i) {
   const abre = txt[i], cierra = abre === '[' ? ']' : '}';
   let d = 0;
   for (let j = i; j < txt.length; j++) {
+    const f = saltaTexto(txt, j);
+    if (f !== j) { j = f; continue; }
     if (txt[j] === abre) d++;
     else if (txt[j] === cierra && --d === 0) return j;
   }
