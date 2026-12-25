@@ -5134,6 +5134,27 @@ const productos = [
     if (/MediaTek|Kompanio|MTK/i.test(s)) return 'MediaTek';
     return null;
   };
+  /* Escalón de rendimiento del procesador (1 básico … 5 alto), solo para el veredicto de la comparativa.
+     Por modelo exacto y no por apellido: un Ryzen 5 7520U rinde menos que un Ryzen 5 5500U.
+     Lo que no está en la lista, o no se sabe con certeza, no se compara (null). */
+  var PROC = [
+    [1, /\bN(?:3350|4020|5095|100|150|200|250)\b|TNTEL 3350|6500Y|A4-9120C/i],
+    [2, /6200U|10110U|1035G1|10210U|1135G7|1165G7|7330U|7335U|7520U|Ryzen 5[ -]40\b/i],
+    [3, /5500U|1235U|1334U|1335U|1365U|\b120U|10750H|11400H/i],
+    [4, /5825U|7730U|6600H|7535HS|8645HS|7445HS?\b|Ryzen 5 220|\b210H|13420H|225H|135H|11800H|25[68]V|X1-26/i],
+    [5, /7435HS|Ryzen 7 (?:PRO )?(?:170|250|260)\b|AI 7 350|12650H|13620H|13650HX|13450HX|14450HX|13900H|9955HX|AI 9 465|Apple M5/i]
+  ];
+  var procNivel = function (p) {
+    var s = p.procesador || '', n = null;
+    if (/MediaTek|Android/i.test(s + ' ' + (p.os || ''))) return null;
+    PROC.forEach(function (r) { if (r[1].test(s)) n = r[0]; });
+    return n;
+  };
+  /* Tarjeta gráfica propia: 1 sí, 0 no. Si es gamer y su ficha no dice cuál trae, no se sabe (null). */
+  var grafica = function (p) {
+    if (p.gpuDedicada || /\b[RG]TX/i.test((p.gpu || '') + ' ' + p.nombre)) return 1;
+    return /gam(?:er|ing)|\bTUF|Legion|\bLOQ|Victus|Nitro|Alienware/i.test(p.nombre) ? null : 0;
+  };
   var usa = function (u) { return function (p) { return (p.uso || []).indexOf(u) >= 0; }; };
 
   /* "Recomendados": datos más completos primero. Las otras opciones del selector se resuelven aquí mismo
@@ -5198,14 +5219,14 @@ const productos = [
     ],
     compare: { rows: [
       { label: 'Calificación en Mercado Libre', icon: 'star', get: calif, score: function (p) { var r = num(p.resenasML); return r != null && r >= 30 ? num(p.estrellasML) : null; }, why: 'mejor calificación de los compradores', pick: 'Priorizas la mejor calificación de los compradores' },
-      { label: 'Procesador', icon: 'spark', get: function (p) { return p.procesador || null; } },
+      { label: 'Procesador', icon: 'spark', get: function (p) { return p.procesador || null; }, score: procNivel, vale: 2, why: 'procesador más potente', pick: 'Usas programas pesados o quieres que te dure más años' },
       { label: 'RAM', icon: 'cart', get: function (p) { var v = ram(p); return v != null ? v + ' GB' : null; }, score: ram, why: 'más memoria RAM', pick: 'Vas a trabajar con muchas pestañas o programas a la vez' },
       { label: 'Almacenamiento', icon: 'tag', get: almTxt, score: function (p) { var v = alm(p); return v != null ? Math.round(v / 64) * 64 : null; }, why: 'más almacenamiento', pick: 'Guardas muchos archivos, fotos o juegos' },
       { label: 'Pantalla', icon: 'screen', get: function (p) { var v = pant(p); return v != null ? v + '"' : null; } },
       { label: 'Resolución', icon: 'screen', get: function (p) { return p.resolucion || null; } },
-      { label: 'Gráficos', icon: 'spark', get: function (p) { return p.gpu ? p.gpu + (p.gpuDedicada ? ' (dedicada)' : '') : null; } },
+      { label: 'Gráficos', icon: 'spark', get: function (p) { return p.gpu ? p.gpu + (p.gpuDedicada ? ' (dedicada)' : '') : null; }, score: grafica, vale: 2, why: 'tarjeta gráfica propia', pick: 'Juegas, editas video o trabajas en 3D' },
       { label: 'Batería (según ficha)', icon: 'battery', get: function (p) { var v = bat(p); return v != null ? 'Hasta ' + v + ' h' : null; }, score: bat, why: 'mayor duración de batería declarada', pick: 'Necesitas trabajar lejos del enchufe' },
-      { label: 'Peso', icon: 'tag', get: function (p) { var v = peso(p); return v != null ? v + ' kg' : null; }, score: function (p) { var v = peso(p); return v != null ? -v : null; }, why: 'menor peso', pick: 'La llevarás contigo todos los días' },
+      { label: 'Peso', icon: 'tag', get: function (p) { var v = peso(p); return v != null ? v + ' kg' : null; }, score: function (p) { var v = peso(p); return v != null ? -v : null; }, why: 'menor peso', /* ligera pero con poca batería: no suma como ventaja para llevarla a diario */ vale: function (p) { var b = bat(p); return b != null && b < 5 ? 0 : 1; }, pick: function (p) { var b = bat(p); return b != null && b < 5 ? 'La quieres ligera y la usarás cerca de un enchufe' : 'La llevarás contigo todos los días'; } },
       { label: 'Pantalla táctil', icon: 'phone', get: function (p) { return p.touch ? 'Sí' : 'No'; } },
       { label: 'Sistema operativo', icon: 'tag', get: so }
     ] }

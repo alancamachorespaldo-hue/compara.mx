@@ -712,8 +712,11 @@
       var head = ps.map(function (p) { return '<th><div class="cl-th"><img src="' + esc(cfg.img(p)) + '" alt="' + esc(cfg.name(p)) + '" referrerpolicy="no-referrer"><b>' + esc(full(p)) + '</b>' + buy(p, price(p, V(p)), V(p)) + '</div></th>'; }).join('');
 
       // Veredicto: solo hay ganador si un producto gana en más criterios que los demás (y al menos en 2)
-      var counts = wins.map(function (w) { return w.length; }), top = Math.max.apply(null, counts);
+      /* Un criterio vale 1 punto, salvo que la categoría diga otra cosa con `vale` (número o función del producto) */
+      var counts = wins.map(function (w, i) { return w.reduce(function (t, r) { var v = typeof r.vale === 'function' ? r.vale(ps[i]) : r.vale; return t + (v == null ? 1 : v); }, 0); }), top = Math.max.apply(null, counts);
+      var pickDe = function (r, p) { return (typeof r.pick === 'function' ? r.pick(p) : r.pick) + '.'; };
       var leaders = counts.filter(function (c) { return c === top; }).length, W = top >= 2 && leaders === 1 ? counts.indexOf(top) : -1;
+      if (W >= 0 && wins[W].length < 2) W = -1;
       var list = function (w) { return w.map(function (r) { return r.why; }).join(', ').replace(/, ([^,]*)$/, ' y $1'); };
       var resumen = '', ticks = function (a) { return '<ul class="cl-ticks">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
       if (W >= 0) {
@@ -729,9 +732,9 @@
         : '<div class="cl-winner">Sin ganador en general<b>Depende de lo que priorices</b></div>';
       ps.forEach(function (p, i) {
         if (i === W || !wins[i].length) return;
-        veredicto += '<div class="cl-note"><h4>Elige el ' + esc(short(p)) + ' si:</h4>' + ticks(wins[i].map(function (r) { return r.pick + '.'; })) + '</div>';
+        veredicto += '<div class="cl-note"><h4>Elige el ' + esc(short(p)) + ' si:</h4>' + ticks(wins[i].map(function (r) { return pickDe(r, p); })) + '</div>';
       });
-      if (W >= 0) veredicto += '<div class="cl-note"><h4>Elige el ' + esc(short(ps[W])) + ' si:</h4>' + ticks(wins[W].map(function (r) { return r.pick + '.'; })) + '</div>';
+      if (W >= 0) veredicto += '<div class="cl-note"><h4>Elige el ' + esc(short(ps[W])) + ' si:</h4>' + ticks(wins[W].map(function (r) { return pickDe(r, ps[W]); })) + '</div>';
 
       var logo = '<img src="/logopng.png" alt="">';
       /* Si la comparativa se abrió desde una guía (cmx-guia.js deja 'cmx:volver'), se puede volver a ella o quedarse en la categoría */
