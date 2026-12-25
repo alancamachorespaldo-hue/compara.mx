@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-25T07:47:10.391Z",
+  "generado": "2026-12-25T19:23:18.525Z",
   "estado": "ok",
   "ga4": {
     "propiedad": "properties/550716422",
@@ -12,14 +12,15 @@
         "actual": {
           "desde": "2026-12-19",
           "hasta": "2026-12-25",
-          "usuarios": 186,
-          "sesiones": 233,
-          "vistas": 363,
-          "eventos": 1375,
-          "clicsML": 30,
+          "usuarios": 194,
+          "sesiones": 245,
+          "vistas": 379,
+          "eventos": 1435,
+          "clicsML": 32,
           "clicsAmz": 11,
           "clicsHonor": 0,
-          "clicsTienda": 41,
+          "clicsTemu": 0,
+          "clicsTienda": 43,
           "leads": 0,
           "altas": 2,
           "altasOk": 2
@@ -34,6 +35,7 @@
           "clicsML": 80,
           "clicsAmz": 0,
           "clicsHonor": 0,
+          "clicsTemu": 0,
           "clicsTienda": 80,
           "leads": 0,
           "altas": 0,
@@ -45,14 +47,15 @@
         "actual": {
           "desde": "2026-11-28",
           "hasta": "2026-12-25",
-          "usuarios": 1163,
-          "sesiones": 1364,
-          "vistas": 1998,
-          "eventos": 7340,
-          "clicsML": 226,
+          "usuarios": 1171,
+          "sesiones": 1376,
+          "vistas": 2014,
+          "eventos": 7400,
+          "clicsML": 228,
           "clicsAmz": 15,
           "clicsHonor": 0,
-          "clicsTienda": 241,
+          "clicsTemu": 0,
+          "clicsTienda": 243,
           "leads": 0,
           "altas": 4,
           "altasOk": 5
@@ -67,6 +70,7 @@
           "clicsML": 148,
           "clicsAmz": 27,
           "clicsHonor": 0,
+          "clicsTemu": 0,
           "clicsTienda": 175,
           "leads": 0,
           "altas": 0,
@@ -869,12 +873,21 @@
       },
       {
         "fecha": "2026-12-24",
-        "usuarios": 30,
-        "sesiones": 35,
-        "vistas": 72,
-        "nuevos": 24,
-        "conInteraccion": 27,
-        "clicsTienda": 3
+        "usuarios": 31,
+        "sesiones": 37,
+        "vistas": 73,
+        "nuevos": 25,
+        "conInteraccion": 29,
+        "clicsTienda": 4
+      },
+      {
+        "fecha": "2026-12-25",
+        "usuarios": 9,
+        "sesiones": 11,
+        "vistas": 15,
+        "nuevos": 7,
+        "conInteraccion": 9,
+        "clicsTienda": 1
       }
     ],
     "paginas": [
@@ -885,12 +898,12 @@
       },
       {
         "ruta": "/videojuegos/consolas/",
-        "vistas": 222,
+        "vistas": 225,
         "usuarios": 139
       },
       {
         "ruta": "/",
-        "vistas": 125,
+        "vistas": 126,
         "usuarios": 77
       },
       {
@@ -920,8 +933,8 @@
       },
       {
         "ruta": "/guias/celulares/celulares-5000-10000-mexico/",
-        "vistas": 52,
-        "usuarios": 45
+        "vistas": 53,
+        "usuarios": 46
       },
       {
         "ruta": "/celulares/iphone/",
@@ -930,8 +943,8 @@
       },
       {
         "ruta": "/guias/tecnologia/como-elegir-smartwatch/",
-        "vistas": 44,
-        "usuarios": 29
+        "vistas": 45,
+        "usuarios": 30
       },
       {
         "ruta": "/entretenimiento/streaming/",
@@ -940,7 +953,7 @@
       },
       {
         "ruta": "/videojuegos/",
-        "vistas": 40,
+        "vistas": 41,
         "usuarios": 29
       },
       {
@@ -950,18 +963,18 @@
       },
       {
         "ruta": "/guias/celulares/celulares-menos-3000-mexico/",
-        "vistas": 37,
-        "usuarios": 32
+        "vistas": 38,
+        "usuarios": 33
       },
       {
         "ruta": "/celulares/android/",
-        "vistas": 36,
-        "usuarios": 28
+        "vistas": 37,
+        "usuarios": 29
       },
       {
         "ruta": "/guias/celulares/precios-iphone-mexico/",
-        "vistas": 32,
-        "usuarios": 26
+        "vistas": 33,
+        "usuarios": 27
       },
       {
         "ruta": "/suplementos/omega3/",
@@ -1004,14 +1017,14 @@
         "usuarios": 16
       },
       {
-        "ruta": "/electrodomesticos/cafeteras/",
-        "vistas": 18,
-        "usuarios": 11
+        "ruta": "/videojuegos/controles/",
+        "vistas": 20,
+        "usuarios": 17
       },
       {
-        "ruta": "/videojuegos/controles/",
-        "vistas": 18,
-        "usuarios": 15
+        "ruta": "/electrodomesticos/cafeteras/",
+        "vistas": 19,
+        "usuarios": 11
       },
       {
         "ruta": "/guias/televisiones/smart-tv-menos-3000/",
@@ -1032,23 +1045,23 @@
     "fuentes": [
       {
         "fuente": "AI Assistant",
-        "sesiones": 828,
-        "usuarios": 790
+        "sesiones": 831,
+        "usuarios": 793
       },
       {
         "fuente": "Direct",
-        "sesiones": 467,
-        "usuarios": 329
+        "sesiones": 474,
+        "usuarios": 334
       },
       {
         "fuente": "Organic Search",
-        "sesiones": 43,
+        "sesiones": 45,
         "usuarios": 34
       },
       {
         "fuente": "Unassigned",
         "sesiones": 22,
-        "usuarios": 12
+        "usuarios": 13
       },
       {
         "fuente": "Organic Social",
@@ -1069,61 +1082,61 @@
     "eventos": [
       {
         "evento": "page_view",
-        "conteo": 1998,
+        "conteo": 2014,
         "previo": 1125,
         "clave": false
       },
       {
         "evento": "session_start",
-        "conteo": 1374,
+        "conteo": 1386,
         "previo": 912,
         "clave": false
       },
       {
         "evento": "first_visit",
-        "conteo": 1161,
+        "conteo": 1169,
         "previo": 855,
         "clave": false
       },
       {
         "evento": "user_engagement",
-        "conteo": 991,
+        "conteo": 998,
         "previo": 678,
         "clave": false
       },
       {
         "evento": "comparison_section_view",
-        "conteo": 227,
+        "conteo": 230,
         "previo": 79,
         "clave": false
       },
       {
         "evento": "affiliate_click_ml",
-        "conteo": 226,
+        "conteo": 228,
         "previo": 148,
         "clave": true
       },
       {
         "evento": "click",
-        "conteo": 196,
+        "conteo": 198,
         "previo": 112,
         "clave": false
       },
       {
         "evento": "form_start",
-        "conteo": 149,
+        "conteo": 151,
         "previo": 9,
         "clave": false
       },
       {
         "evento": "click_seleccionar_comparar",
-        "conteo": 144,
+        "conteo": 145,
         "previo": 45,
         "clave": false
       },
       {
         "evento": "buscar_listado",
-        "conteo": 140,
+        "conteo": 142,
         "previo": 1,
         "clave": false
       },
@@ -1189,13 +1202,13 @@
       },
       {
         "evento": "guide_product_click",
-        "conteo": 19,
+        "conteo": 20,
         "previo": 11,
         "clave": false
       },
       {
         "evento": "cta_click",
-        "conteo": 17,
+        "conteo": 19,
         "previo": 11,
         "clave": false
       },
@@ -1302,6 +1315,12 @@
         "clave": true
       },
       {
+        "evento": "guide_compare_open",
+        "conteo": 3,
+        "previo": 1,
+        "clave": false
+      },
+      {
         "evento": "guide_section_click",
         "conteo": 3,
         "previo": 0,
@@ -1332,12 +1351,6 @@
         "clave": true
       },
       {
-        "evento": "guide_compare_open",
-        "conteo": 2,
-        "previo": 1,
-        "clave": false
-      },
-      {
         "evento": "page_not_found",
         "conteo": 2,
         "previo": 0,
@@ -1348,6 +1361,12 @@
         "conteo": 1,
         "previo": 1,
         "clave": true
+      },
+      {
+        "evento": "afiliado_ml_producto",
+        "conteo": 1,
+        "previo": 0,
+        "clave": false
       },
       {
         "evento": "aviso_confirmado",
@@ -1612,7 +1631,8 @@
           "2026-11-08",
           "2026-11-18",
           "2026-11-20",
-          "2026-11-21"
+          "2026-11-21",
+          "2026-12-25"
         ],
         "canal": [
           "Direct",
@@ -1761,6 +1781,7 @@
           "/guias/laptops/macbook-reacondicionadas",
           "/buscar/lego-5002125-electro",
           "/mascotas/perros/ropa",
+          "/precios/android/motorola-edge-70-pro-512-gb-12-gb-ram",
           "/guias/laptops/macbook-neo-vs-air-m5",
           "/suplementos/vitamina-d",
           "/guias-amazon",
@@ -2226,7 +2247,8 @@
           "page_not_found",
           "redes_abrir_producto",
           "push_toque",
-          "push_activar"
+          "push_activar",
+          "afiliado_ml_producto"
         ],
         "pagina": [
           "/",
@@ -2381,7 +2403,8 @@
           "/precios/cafeteras/cafetera-industria-percoladora-45-tazas-hamilton-beach-40518/",
           "/buscar/lego-5002125-electro",
           "/mascotas/perros/ropa/",
-          "/precios/consolas/consola-xbox-series-s-512gb-blanca/"
+          "/precios/consolas/consola-xbox-series-s-512gb-blanca/",
+          "/precios/android/motorola-edge-70-pro-512-gb-12-gb-ram/"
         ]
       },
       "geo": [
@@ -7619,6 +7642,7 @@
           [22,0,0,103,39,1,0,1,1,2,1,0],
           [22,0,0,96,53,7,0,1,1,13,1,1],
           [22,0,0,92,0,0,1,1,1,1,1,1],
+          [22,0,0,20,27,16,1,1,1,1,1,1],
           [22,0,0,98,0,0,1,1,1,1,0,1],
           [22,0,0,99,113,20,1,1,1,1,1,1],
           [22,0,0,104,0,0,1,1,1,1,0,1],
@@ -7631,7 +7655,18 @@
           [22,2,4,11,11,10,1,1,1,1,1,1],
           [22,2,14,36,47,22,0,1,1,1,1,1],
           [22,6,25,0,53,7,1,1,1,4,1,0],
-          [22,6,13,0,66,24,1,1,0,1,0,0]
+          [22,6,13,0,66,24,1,1,1,1,0,0],
+          [89,1,1,56,34,10,1,1,1,2,1,1],
+          [89,1,1,22,53,7,1,1,1,1,0,1],
+          [89,1,1,78,0,0,1,1,1,1,1,1],
+          [89,0,0,23,36,18,0,1,0,1,0,0],
+          [89,0,0,98,0,0,1,1,1,2,1,1],
+          [89,0,0,105,0,0,1,1,1,1,1,1],
+          [89,0,0,1,13,6,0,1,1,1,1,0],
+          [89,0,0,35,27,16,1,1,1,1,1,1],
+          [89,0,0,35,145,5,1,1,1,1,1,1],
+          [89,2,4,0,13,6,0,1,1,3,1,0],
+          [89,2,4,1,13,6,0,1,1,1,1,0]
         ]
       },
       "eventos": {
@@ -8883,6 +8918,7 @@
           [22,0,0,96,53,7,4,19,2,1],
           [22,7,28,1,53,7,4,19,2,1],
           [22,6,25,0,53,7,4,0,2,1],
+          [89,0,0,1,13,6,11,19,2,1],
           [23,1,1,32,47,22,4,29,1,1],
           [23,1,1,7,47,22,4,41,1,1],
           [23,1,1,7,37,19,4,41,1,1],
@@ -14038,6 +14074,9 @@
           [22,0,0,103,39,1,4,0,1,1],
           [22,0,0,103,39,1,4,150,1,1],
           [22,0,0,92,0,0,4,85,1,1],
+          [22,0,0,20,27,16,3,36,1,1],
+          [22,0,0,20,27,16,1,36,1,1],
+          [22,0,0,20,27,16,4,36,1,1],
           [22,0,0,98,0,0,4,87,1,1],
           [22,0,0,99,113,20,15,145,1,1],
           [22,0,0,99,113,20,4,145,1,1],
@@ -14067,7 +14106,35 @@
           [22,6,25,0,53,7,4,62,1,1],
           [22,6,25,0,53,7,4,19,1,1],
           [22,6,25,0,53,7,81,19,1,1],
-          [22,6,13,0,66,24,4,0,1,0]
+          [22,6,13,0,66,24,4,0,1,1],
+          [89,1,1,56,34,10,44,63,1,1],
+          [89,1,1,56,34,10,4,18,1,1],
+          [89,1,1,56,34,10,4,63,1,1],
+          [89,1,1,22,53,7,4,53,1,1],
+          [89,1,1,78,0,0,15,4,1,1],
+          [89,1,1,78,0,0,4,4,1,1],
+          [89,0,0,23,36,18,4,65,1,0],
+          [89,0,0,98,0,0,15,87,1,1],
+          [89,0,0,98,0,0,44,87,1,1],
+          [89,0,0,98,0,0,32,87,1,1],
+          [89,0,0,98,0,0,49,87,1,1],
+          [89,0,0,98,0,0,4,87,1,1],
+          [89,0,0,98,0,0,4,45,1,1],
+          [89,0,0,105,0,0,3,153,1,1],
+          [89,0,0,105,0,0,82,153,1,1],
+          [89,0,0,105,0,0,1,153,1,1],
+          [89,0,0,105,0,0,4,153,1,1],
+          [89,0,0,1,13,6,15,19,1,1],
+          [89,0,0,1,13,6,25,19,1,1],
+          [89,0,0,1,13,6,4,19,1,1],
+          [89,0,0,35,27,16,4,13,1,1],
+          [89,0,0,35,145,5,22,13,1,1],
+          [89,0,0,35,145,5,4,13,1,1],
+          [89,2,4,0,13,6,25,0,1,1],
+          [89,2,4,0,13,6,4,0,1,1],
+          [89,2,4,0,13,6,4,62,1,1],
+          [89,2,4,0,13,6,4,19,1,1],
+          [89,2,4,1,13,6,4,19,1,1]
         ]
       },
       "eventosTienda": {
@@ -14081,6 +14148,9 @@
         ],
         "honor": [
           "affiliate_click_honor"
+        ],
+        "temu": [
+          "affiliate_click_temu"
         ],
         "leads": [
           "leads_form_submit"
@@ -14115,26 +14185,27 @@
           "id": "d7",
           "desde": "2026-12-19",
           "hasta": "2026-12-25",
-          "t": [186,179,233,164,363],
+          "t": [194,187,245,174,379],
           "d": {
             "canal": {
-              "AI Assistant": [97,97,100,75,132],
-              "Direct": [75,70,108,71,179],
-              "Organic Search": [9,9,15,14,26],
-              "Unassigned": [3,1,7,2,12],
+              "AI Assistant": [100,100,103,77,136],
+              "Direct": [80,75,115,77,187],
+              "Organic Search": [9,9,17,16,30],
+              "Unassigned": [4,1,7,2,12],
               "Organic Social": [2,2,2,1,4],
               "Mobile Push Notifications": [1,0,1,1,4],
               "Referral": [1,0,1,1,6]
             },
             "fuente": {
-              "chatgpt.com": [97,97,100,75,132],
-              "(direct)": [75,70,108,71,179],
-              "bing": [7,7,13,12,23],
+              "chatgpt.com": [100,100,103,77,136],
+              "(direct)": [80,75,115,77,187],
+              "bing": [7,7,15,14,27],
               "facebook": [2,2,2,1,4],
               "correo": [1,0,2,2,7],
               "duckduckgo": [1,1,1,1,1],
               "google": [1,1,1,1,2],
               "localhost:8765": [1,0,1,1,6],
+              "mobile": [1,0,1,0,1],
               "mobile_search": [1,0,3,0,3],
               "notificacion": [1,0,1,1,4],
               "perplexity": [1,1,1,0,1],
@@ -14143,24 +14214,23 @@
               "gemini.google.com": [0,0,0,0,0],
               "instagram": [0,0,0,0,0],
               "instagram.com": [0,0,0,0,0],
-              "mobile": [0,0,1,0,1],
               "mx.search.yahoo.com": [0,0,0,0,0],
               "openai": [0,0,0,0,0],
               "reddit": [0,0,0,0,0],
               "yahoo": [0,0,0,0,0]
             },
             "estado": {
-              "Ciudad de México": [37,33,46,30,71],
-              "Estado de México": [19,18,20,16,29],
-              "Jalisco": [17,16,17,16,22],
-              "Puebla": [14,12,22,14,37],
+              "Ciudad de México": [40,36,49,33,75],
+              "Estado de México": [21,20,22,18,31],
+              "Jalisco": [18,17,18,17,24],
+              "Puebla": [14,12,25,17,42],
               "Guanajuato": [12,10,16,11,25],
               "Nuevo León": [10,9,14,11,19],
-              "Sonora": [9,8,10,7,11],
+              "Chihuahua": [9,7,10,6,28],
+              "Sonora": [9,8,11,7,12],
               "Veracruz": [9,8,9,7,11],
-              "Chihuahua": [8,6,9,6,27],
               "Baja California": [7,7,8,5,14],
-              "Coahuila": [5,4,6,5,7],
+              "Coahuila": [6,5,7,6,8],
               "Michoacán": [5,5,6,4,10],
               "Querétaro": [5,5,6,5,12],
               "Hidalgo": [4,4,4,4,5],
@@ -14184,8 +14254,8 @@
               "Zacatecas": [0,0,0,0,0]
             },
             "dispositivo": {
-              "mobile": [145,141,164,110,239],
-              "desktop": [41,38,70,55,124],
+              "mobile": [153,149,172,117,249],
+              "desktop": [41,38,74,58,130],
               "smart tv": [0,0,0,0,0],
               "tablet": [0,0,0,0,0]
             }
@@ -14275,23 +14345,23 @@
           "id": "d28",
           "desde": "2026-11-28",
           "hasta": "2026-12-25",
-          "t": [1163,1161,1364,961,1998],
+          "t": [1171,1169,1376,971,2014],
           "d": {
             "canal": {
-              "AI Assistant": [790,795,828,589,1172],
-              "Direct": [329,325,467,315,705],
-              "Organic Search": [34,32,43,38,60],
-              "Unassigned": [12,4,22,16,39],
+              "AI Assistant": [793,798,831,591,1176],
+              "Direct": [334,330,474,321,713],
+              "Organic Search": [34,32,45,40,64],
+              "Unassigned": [13,4,22,16,39],
               "Organic Social": [6,5,6,3,12],
               "Mobile Push Notifications": [1,0,1,1,4],
               "Referral": [1,0,1,1,6]
             },
             "fuente": {
-              "chatgpt.com": [790,795,828,591,1172],
-              "(direct)": [329,325,467,315,705],
-              "bing": [28,27,36,31,46],
+              "chatgpt.com": [793,798,831,593,1176],
+              "(direct)": [334,330,474,321,713],
+              "bing": [28,27,38,33,50],
+              "mobile": [5,1,8,6,21],
               "google": [4,3,4,4,12],
-              "mobile": [4,1,8,6,21],
               "facebook": [3,3,3,1,5],
               "correo": [2,0,6,6,12],
               "perplexity": [2,2,2,1,2],
@@ -14310,21 +14380,21 @@
               "yahoo": [0,0,0,0,0]
             },
             "estado": {
-              "Ciudad de México": [149,138,180,130,281],
-              "Jalisco": [115,109,122,88,175],
-              "Estado de México": [104,100,110,86,145],
+              "Ciudad de México": [152,141,183,133,285],
+              "Jalisco": [116,110,123,89,177],
+              "Estado de México": [106,102,112,88,147],
               "Nuevo León": [81,79,108,86,162],
               "Veracruz": [65,62,72,58,96],
-              "Chihuahua": [59,51,70,50,120],
+              "Chihuahua": [60,52,71,50,121],
+              "Coahuila": [52,46,53,37,66],
               "Guanajuato": [52,48,60,44,80],
-              "Coahuila": [51,45,52,36,65],
               "Baja California": [50,47,53,31,70],
               "Morelos": [39,32,40,31,49],
               "Querétaro": [39,36,46,32,67],
               "Michoacán": [38,37,80,49,92],
-              "Sonora": [37,34,40,28,60],
+              "Sonora": [37,34,41,28,61],
               "Aguascalientes": [35,31,38,30,53],
-              "Puebla": [32,29,41,28,65],
+              "Puebla": [32,29,44,31,70],
               "Sinaloa": [31,30,33,25,41],
               "Quintana Roo": [29,29,33,19,49],
               "Yucatán": [28,26,35,22,46],
@@ -14344,8 +14414,8 @@
               "Colima": [5,5,5,4,5]
             },
             "dispositivo": {
-              "mobile": [931,933,1009,692,1396],
-              "desktop": [225,221,351,267,589],
+              "mobile": [939,941,1017,699,1406],
+              "desktop": [225,221,355,270,595],
               "tablet": [6,6,6,5,12],
               "smart tv": [1,1,1,1,1]
             }
@@ -14435,29 +14505,29 @@
           "id": "d90",
           "desde": "2026-09-27",
           "hasta": "2026-12-25",
-          "t": [2597,2597,2955,2447,4198],
+          "t": [2605,2605,2973,2457,4214],
           "d": {
             "canal": {
-              "AI Assistant": [1924,1936,2014,1712,2614],
-              "Direct": [567,560,761,601,1324],
-              "Organic Search": [63,60,82,75,119],
+              "AI Assistant": [1927,1939,2017,1714,2618],
+              "Direct": [572,565,768,607,1332],
+              "Organic Search": [63,60,84,77,123],
               "Organic Social": [35,33,42,32,75],
-              "Unassigned": [21,5,33,21,48],
+              "Unassigned": [22,5,33,21,48],
               "Referral": [4,3,4,4,10],
               "Mobile Push Notifications": [1,0,1,1,4],
               "Organic Shopping": [1,0,4,4,4]
             },
             "fuente": {
-              "chatgpt.com": [1923,1935,2013,1713,2614],
-              "(direct)": [567,560,761,601,1324],
-              "bing": [49,48,59,52,70],
+              "chatgpt.com": [1926,1938,2016,1715,2618],
+              "(direct)": [572,565,768,607,1332],
+              "bing": [49,48,61,54,74],
               "instagram": [14,14,18,12,29],
               "reddit": [9,8,11,11,23],
               "(not set)": [5,0,5,0,3],
               "facebook": [5,5,5,2,7],
               "google": [5,4,5,5,16],
+              "mobile": [5,1,9,7,22],
               "ig": [4,4,4,4,4],
-              "mobile": [4,1,9,7,22],
               "mx.search.yahoo.com": [4,4,5,5,4],
               "mobile_search": [3,0,5,2,6],
               "perplexity": [3,3,3,2,3],
@@ -14479,20 +14549,20 @@
               "c": [0,0,1,1,0]
             },
             "estado": {
-              "Ciudad de México": [346,328,447,387,808],
-              "Jalisco": [260,245,275,230,357],
-              "Estado de México": [232,227,246,214,329],
+              "Ciudad de México": [349,331,450,390,812],
+              "Jalisco": [261,246,276,231,359],
+              "Estado de México": [234,229,248,216,331],
               "Nuevo León": [176,169,208,179,264],
               "Veracruz": [136,131,146,130,179],
               "Guanajuato": [122,113,133,110,184],
+              "Chihuahua": [109,99,123,99,181],
               "Querétaro": [109,98,116,98,147],
-              "Chihuahua": [108,98,122,99,180],
+              "Coahuila": [94,83,98,80,115],
               "Michoacán": [94,92,138,107,163],
-              "Coahuila": [93,82,97,79,114],
               "Morelos": [92,81,96,82,132],
               "Baja California": [89,86,94,71,112],
-              "Puebla": [86,83,101,85,138],
-              "Sonora": [74,67,79,64,112],
+              "Puebla": [86,83,104,88,143],
+              "Sonora": [74,67,80,64,113],
               "Aguascalientes": [72,67,80,69,102],
               "Tabasco": [65,60,68,60,87],
               "Yucatán": [63,60,70,56,90],
@@ -14513,8 +14583,8 @@
               "Nayarit": [12,11,12,11,12]
             },
             "dispositivo": {
-              "mobile": [2112,2119,2240,1846,2955],
-              "desktop": [464,457,680,584,1213],
+              "mobile": [2120,2127,2248,1853,2965],
+              "desktop": [464,457,684,587,1219],
               "tablet": [21,20,22,21,29],
               "smart tv": [1,1,1,1,1]
             }
@@ -14524,26 +14594,27 @@
           "id": "s2026-12-21",
           "desde": "2026-12-21",
           "hasta": "2026-12-25",
-          "t": [138,135,173,122,269],
+          "t": [146,143,185,132,285],
           "d": {
             "canal": {
-              "AI Assistant": [72,73,74,59,99],
-              "Direct": [55,52,78,47,127],
-              "Organic Search": [8,8,14,13,25],
+              "AI Assistant": [75,76,77,61,103],
+              "Direct": [60,57,85,53,135],
+              "Organic Search": [8,8,16,15,29],
               "Organic Social": [2,2,2,1,4],
+              "Unassigned": [2,0,5,2,10],
               "Mobile Push Notifications": [1,0,1,1,4],
-              "Unassigned": [1,0,5,2,10],
               "Organic Shopping": [0,0,0,0,0],
               "Referral": [0,0,0,0,0]
             },
             "fuente": {
-              "chatgpt.com": [72,73,74,59,99],
-              "(direct)": [55,52,78,47,127],
-              "bing": [6,6,12,11,22],
+              "chatgpt.com": [75,76,77,61,103],
+              "(direct)": [60,57,85,53,135],
+              "bing": [6,6,14,13,26],
               "facebook": [2,2,2,1,4],
               "correo": [1,0,2,2,7],
               "duckduckgo": [1,1,1,1,1],
               "google": [1,1,1,1,2],
+              "mobile": [1,0,1,0,1],
               "notificacion": [1,0,1,1,4],
               "(not set)": [0,0,0,0,0],
               "app.awin.com": [0,0,0,0,0],
@@ -14557,7 +14628,6 @@
               "instagram.com": [0,0,0,0,0],
               "lm.facebook.com": [0,0,0,0,0],
               "localhost:8765": [0,0,0,0,0],
-              "mobile": [0,0,1,0,1],
               "mobile_search": [0,0,2,0,2],
               "mx.search.yahoo.com": [0,0,0,0,0],
               "openai": [0,0,0,0,0],
@@ -14568,21 +14638,21 @@
               "yahoo": [0,0,0,0,0]
             },
             "estado": {
-              "Ciudad de México": [29,27,35,24,53],
-              "Jalisco": [12,12,12,12,16],
-              "Estado de México": [12,13,13,10,16],
-              "Puebla": [11,9,19,12,32],
+              "Ciudad de México": [32,30,38,27,57],
+              "Estado de México": [14,15,15,12,18],
+              "Jalisco": [13,13,13,13,18],
+              "Puebla": [11,9,22,15,37],
               "Veracruz": [9,8,9,7,11],
-              "Chihuahua": [7,5,8,5,26],
+              "Chihuahua": [8,6,9,5,27],
               "Nuevo León": [7,7,10,9,14],
               "Guanajuato": [6,5,8,5,15],
-              "Sonora": [6,6,7,5,8],
+              "Sonora": [6,6,8,5,9],
               "Baja California": [4,4,4,2,7],
+              "Coahuila": [4,3,4,4,4],
               "Hidalgo": [4,4,4,4,5],
               "Michoacán": [4,4,5,3,7],
               "Querétaro": [4,4,5,4,6],
               "Sinaloa": [4,4,4,3,4],
-              "Coahuila": [3,2,3,3,3],
               "Tamaulipas": [3,3,6,3,11],
               "Aguascalientes": [2,1,2,2,4],
               "Chiapas": [2,2,3,2,3],
@@ -14602,8 +14672,8 @@
               "Zacatecas": [0,0,0,0,0]
             },
             "dispositivo": {
-              "mobile": [102,102,115,78,169],
-              "desktop": [36,33,59,45,100],
+              "mobile": [110,110,123,85,179],
+              "desktop": [36,33,63,48,106],
               "smart tv": [0,0,0,0,0],
               "tablet": [0,0,0,0,0]
             }
@@ -15543,26 +15613,26 @@
           "id": "m2026-12",
           "desde": "2026-12-01",
           "hasta": "2026-12-25",
-          "t": [1063,1059,1257,881,1828],
+          "t": [1071,1067,1269,891,1844],
           "d": {
             "canal": {
-              "AI Assistant": [706,709,743,527,1046],
-              "Direct": [314,310,449,301,670],
-              "Organic Search": [33,31,42,37,59],
-              "Unassigned": [10,4,19,14,31],
+              "AI Assistant": [709,712,746,529,1050],
+              "Direct": [319,315,456,307,678],
+              "Organic Search": [33,31,44,39,63],
+              "Unassigned": [11,4,19,14,31],
               "Organic Social": [6,5,6,3,12],
               "Mobile Push Notifications": [1,0,1,1,4],
               "Referral": [1,0,1,1,6],
               "Organic Shopping": [0,0,0,0,0]
             },
             "fuente": {
-              "chatgpt.com": [706,709,743,529,1046],
-              "(direct)": [314,310,449,301,670],
-              "bing": [27,26,35,30,45],
+              "chatgpt.com": [709,712,746,531,1050],
+              "(direct)": [319,315,456,307,678],
+              "bing": [27,26,37,32,49],
               "google": [4,3,4,4,12],
               "facebook": [3,3,3,1,5],
+              "mobile": [3,1,5,4,13],
               "correo": [2,0,6,6,12],
-              "mobile": [2,1,5,4,13],
               "perplexity": [2,2,2,1,2],
               "duckduckgo": [1,1,1,1,1],
               "instagram": [1,1,1,1,3],
@@ -15584,21 +15654,21 @@
               "yahoo": [0,0,0,0,0]
             },
             "estado": {
-              "Ciudad de México": [133,122,160,115,249],
-              "Jalisco": [104,97,110,78,156],
-              "Estado de México": [89,85,94,73,125],
+              "Ciudad de México": [136,125,163,118,253],
+              "Jalisco": [105,98,111,79,158],
+              "Estado de México": [91,87,96,75,127],
               "Nuevo León": [71,70,98,80,152],
               "Veracruz": [60,57,65,52,79],
-              "Chihuahua": [57,49,68,49,118],
+              "Chihuahua": [58,50,69,49,119],
               "Guanajuato": [50,47,58,42,78],
+              "Coahuila": [48,43,49,34,59],
               "Baja California": [47,44,50,30,67],
-              "Coahuila": [47,42,48,33,58],
               "Morelos": [38,31,39,30,47],
               "Michoacán": [36,35,78,48,90],
               "Querétaro": [34,33,41,28,62],
-              "Sonora": [34,31,37,25,51],
+              "Sonora": [34,31,38,25,52],
               "Aguascalientes": [32,28,35,29,50],
-              "Puebla": [30,27,39,27,63],
+              "Puebla": [30,27,42,30,68],
               "Sinaloa": [28,28,30,23,37],
               "Yucatán": [27,26,34,21,45],
               "Hidalgo": [26,26,27,19,34],
@@ -15618,8 +15688,8 @@
               "Tlaxcala": [5,5,5,4,6]
             },
             "dispositivo": {
-              "mobile": [840,840,915,623,1249],
-              "desktop": [218,214,340,258,568],
+              "mobile": [848,848,923,631,1259],
+              "desktop": [218,214,344,261,574],
               "tablet": [4,4,4,3,10],
               "smart tv": [1,1,1,1,1]
             }
@@ -15823,7 +15893,8 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-25"
       ],
       "dic": {
         "fuente": [
@@ -16168,7 +16239,8 @@
           "page_not_found",
           "redes_abrir_producto",
           "push_activar",
-          "push_toque"
+          "push_toque",
+          "afiliado_ml_producto"
         ],
         "pagina": [
           "/ofertas/",
@@ -16280,7 +16352,8 @@
           "/buscar/lego-5002125-electro",
           "/mascotas/perros/ropa/",
           "/precios/consolas/consola-xbox-series-s-512gb-blanca/",
-          "/guias/laptops/macbook-reacondicionadas/"
+          "/guias/laptops/macbook-reacondicionadas/",
+          "/precios/android/motorola-edge-70-pro-512-gb-12-gb-ram/"
         ]
       },
       "columnas": [
@@ -22439,7 +22512,60 @@
         [28,1313,0,78,7,0,28,39,1],
         [28,1313,0,78,7,0,0,39,1],
         [28,1313,0,78,7,0,2,39,1],
-        [28,1314,0,78,7,0,4,39,1]
+        [28,1314,0,78,7,0,4,39,1],
+        [28,1410,1,0,0,0,1,46,1],
+        [28,1410,1,0,0,0,0,46,1],
+        [28,1410,1,0,0,0,2,46,1],
+        [28,1412,1,0,0,0,3,46,1],
+        [28,1412,1,0,0,0,4,46,1],
+        [29,24,2,22,14,1,16,19,1],
+        [29,24,2,22,14,1,0,19,1],
+        [29,24,2,22,14,1,0,26,1],
+        [29,24,2,22,14,1,0,25,1],
+        [29,24,2,22,14,1,2,19,1],
+        [29,26,0,46,11,0,1,4,1],
+        [29,26,0,46,11,0,0,4,1],
+        [29,26,0,46,11,0,2,4,1],
+        [29,45,0,13,9,0,5,39,1],
+        [29,45,0,13,9,0,1,39,1],
+        [29,45,0,13,9,0,0,39,1],
+        [29,45,0,13,9,0,2,39,1],
+        [29,67,0,10,3,0,18,32,1],
+        [29,67,0,10,3,0,1,32,1],
+        [29,67,0,10,3,0,0,9,1],
+        [29,67,0,10,3,0,0,32,1],
+        [29,67,0,10,3,0,2,32,1],
+        [29,94,1,56,24,0,1,13,1],
+        [29,94,1,56,24,0,0,13,1],
+        [29,94,1,56,24,0,2,13,1],
+        [29,95,1,56,24,0,7,13,1],
+        [29,149,1,105,10,1,0,27,1],
+        [29,149,1,105,10,1,2,27,1],
+        [29,164,1,0,0,0,1,13,1],
+        [29,164,1,0,0,0,0,13,1],
+        [29,164,1,0,0,0,2,13,1],
+        [29,382,2,22,14,1,0,25,1],
+        [29,382,2,22,14,1,2,25,1],
+        [29,539,1,13,9,0,5,99,1],
+        [29,539,1,13,9,0,1,99,1],
+        [29,539,1,13,9,0,0,99,1],
+        [29,539,1,13,9,0,2,99,1],
+        [29,540,1,13,9,0,18,99,1],
+        [29,540,1,13,9,0,21,99,1],
+        [29,540,1,13,9,0,6,99,1],
+        [29,540,1,13,9,0,0,35,1],
+        [29,550,1,22,14,1,26,25,1],
+        [29,550,1,22,14,1,5,25,1],
+        [29,550,1,22,14,1,16,25,1],
+        [29,550,1,22,14,1,0,25,1],
+        [29,550,1,22,14,1,2,25,1],
+        [29,551,1,22,14,1,26,25,1],
+        [29,565,1,13,9,0,3,110,1],
+        [29,565,1,13,9,0,57,110,1],
+        [29,565,1,13,9,0,4,110,1],
+        [29,565,1,13,9,0,1,110,1],
+        [29,565,1,13,9,0,0,110,1],
+        [29,565,1,13,9,0,2,110,1]
       ],
       "corteMin": 30,
       "marcaInicio": [
@@ -23496,13 +23622,14 @@
   "semana": {
     "desde": "2026-12-19",
     "hasta": "2026-12-25",
-    "usuarios": 186,
-    "sesiones": 233,
-    "vistas": 363,
-    "clicsTienda": 41,
-    "clicsML": 30,
+    "usuarios": 194,
+    "sesiones": 245,
+    "vistas": 379,
+    "clicsTienda": 43,
+    "clicsML": 32,
     "clicsAmz": 11,
     "clicsHonor": 0,
+    "clicsTemu": 0,
     "altas": 2,
     "altasOk": 2,
     "impresiones": 217,
@@ -23510,8 +23637,8 @@
     "ctr": 0.004608294930875576,
     "posicion": 47.68202764976959,
     "cambio": {
-      "usuarios": -0.48044692737430167,
-      "clicsTienda": -0.4875,
+      "usuarios": -0.4581005586592179,
+      "clicsTienda": -0.4625,
       "altas": null,
       "altasOk": null,
       "impresiones": 0.15425531914893617,
