@@ -346,6 +346,13 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
   .cmx-hd2 .cmx-hd-logo img { width: 36px; height: 36px; }
   .cmx-hd2 .cmx-hd-logo span { font-size: 24px; letter-spacing: -1.1px; }
 }
+/* Celulares angostos (320-374 px): a 24 px el logo y tres botones no caben y cortaban el menú. */
+@media (max-width: 374px) {
+  .cmx-hd2 .cmx-hd-in { padding: 0 10px; gap: 4px; }
+  .cmx-hd2 .cmx-hd-logo img { width: 30px; height: 30px; margin: 0 -3px 0 -4px; }
+  .cmx-hd2 .cmx-hd-logo span { font-size: 20px; letter-spacing: -.9px; }
+  .cmx-hd2 .cmx-hd-searchbtn, .cmx-hd2-burger { width: 40px; height: 44px; }
+}
 
 /* ── Pie del rediseño (.cmx-ft2) ──
    Lo llevan solo las páginas listadas en FOOTER_V2 de scripts/sync-site.js. */
