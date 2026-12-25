@@ -1,0 +1,30 @@
+/* Portada de guías de Amazon (/guias-compra/) y sus secciones. Las guías en sí usan cmx-guia.css. */
+.gc{--ac:#006847;--amz:#f90;--tx:#0F172A;--tx2:#334155;--bd:#e2e8f0;max-width:1080px;margin:0 auto;padding:20px 16px 48px;color:var(--tx);font-family:'Asap',system-ui,sans-serif}
+body.gc-page{margin:0;background:#fff}
+.gc *{box-sizing:border-box}
+.gc h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 8px}
+.gc h2{font-size:22px;line-height:1.2;letter-spacing:-.01em;font-weight:800;margin:36px 0 12px}
+.gc p,.gc li{font-size:16px;line-height:1.5;color:var(--tx2)}
+.gc p{margin:0 0 10px;max-width:68ch}
+.gc-afi{font-size:13.5px!important;line-height:1.45!important;border-left:3px solid var(--amz);padding-left:10px;color:#5b4413!important}
+.gc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.gc-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--bd);border-radius:14px;padding:14px;text-decoration:none;color:var(--tx);background:#fff}
+.gc-card:hover{border-color:var(--ac)}
+.gc-card img{width:104px;height:112px;object-fit:contain;display:block}
+.gc-card h2,.gc-card h3{font-size:18px;line-height:1.25;margin:3px 0 5px;font-weight:800;letter-spacing:0}
+.gc-k{display:block;font-size:14px;font-weight:700;color:var(--ac)}
+.gc-d{display:block;font-size:15px;line-height:1.4;color:var(--tx2)}
+.gc-go{display:block;margin-top:8px;font-size:15px;font-weight:700;color:var(--ac)}
+.gc-list{margin:0;padding-left:20px;max-width:72ch}
+.gc-list li{margin-bottom:8px}
+.gc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gc-chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--ac);border-radius:999px;font-size:15px;font-weight:700;color:var(--ac);text-decoration:none;background:#fff}
+.gc-chips a:hover{background:#e8f5f0}
+.gc-faq details{border:1px solid var(--bd);border-radius:10px;margin-bottom:8px;max-width:760px}
+.gc-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:13px 14px;font-size:16px;font-weight:700}
+.gc-faq summary::-webkit-details-marker{display:none}
+.gc-faq summary::after{content:"+";color:var(--ac)}
+.gc-faq details[open] summary::after{content:"–"}
+.gc-faq details p{padding:0 14px 12px;margin:0}
+.gc a:focus-visible,.gc summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(max-width:760px){.gc-grid{grid-template-columns:1fr;gap:10px}.gc h1{font-size:25px}.gc h2{font-size:20px}}
