@@ -40,7 +40,7 @@ const MARCAS = [[/zealot/i, 'ZEALOT'], [/xiaomi/i, 'Xiaomi'], [/link\s?bits/i, '
   [/kbroad/i, 'KBroad'], [/newrixing/i, 'Newrixing'], [/aek-?cyber/i, 'AEK-CYBER'], [/philips/i, 'Philips'],
   [/\bacer\b/i, 'Acer'], [/\bwosd\b/i, 'WOSD'], [/senyang/i, 'Senyang'], [/moreka/i, 'MOREKA'],
   [/realme/i, 'Realme'], [/\bhonor\b/i, 'HONOR'], [/coanr/i, 'COANR'], [/coiusor/i, 'COIUSOR'], [/\berun\b/i, 'ERUN'],
-  [/jinmiyun/i, 'Jinmiyun'], [/gamesir/i, 'GameSir'], [/easysmx/i, 'EasySMX'], [/flydigi/i, 'Flydigi']];
+  [/jinmiyun/i, 'Jinmiyun'], [/gamesir/i, 'GameSir'], [/easysmx/i, 'EasySMX'], [/flydigi/i, 'Flydigi'], [/koipsse/i, 'Koipsse'], [/\bpeje\b/i, 'PEJE']];
 const marcaDe = n => (MARCAS.find(([re]) => re.test(n)) || [, null])[1];
 const num = s => parseFloat(String(s).replace(',', '.'));
 /* La foto que da el panel puede ser un PNG de 4167 px (varios MB): se le pide al propio CDN
@@ -153,6 +153,18 @@ const CATS = {
       if (/t[aá]ctil|digital|pantalla/i.test(n)) f.displayDigital = true;
       if (/mantenimiento al calor|mantener (?:el )?calor|mantener caliente/i.test(n)) f.mantenerCaliente = true;
       return f;
+    },
+  },
+  tecnologia_lentes: {
+    pagina: 'tecnologia/lentes-inteligentes/index.html',
+    ficha(p) {
+      const n = p.nombre, e = {};
+      /* «800W» es como Temu traduce 800万 (8 millones de píxeles): es una cámara de 8 MP. */
+      const mp = /(\d+)\s?(?:MP|megap[ií]xeles)\b/i.exec(n) || (/\b800\s?W\b/.test(n) ? [0, '8'] : null);
+      if (mp) e.camara = mp[1] + ' MP';
+      if (/fotocrom|cambian de color/i.test(n)) e.micas = 'Transitions (fotocromáticas)';
+      else if (/luz azul/i.test(n)) e.micas = 'Filtro de luz azul';
+      return { imagen: p.img, especs: e };
     },
   },
   videojuegos_controles: {
