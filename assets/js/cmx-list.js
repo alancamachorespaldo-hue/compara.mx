@@ -96,8 +96,9 @@
       }
       return null;
     };
-    /* Solo-Temu: no tiene histórico ni bajadas que vigilar, así que su tarjeta no ofrece
-       «Avísame si baja» ni el histórico de 30 días (serían botones que no pueden cumplir). */
+    /* Solo-Temu: su tarjeta no ofrece «Avísame si baja» (la política de Temu prohíbe su marca en
+       correos). El histórico de 30 días SÍ, desde el 26-dic-2026: lo registra precios-temu.mjs
+       con la lectura diaria del panel y viaja en el mismo archivo con `tienda:'temu'`. */
     var soloTemu = function (p) { var l = cfg.link ? cfg.link(p) : null; return !!tvend(p) && !l && !hvend(p); };
     /* El precio para orden, filtros y rango. Toma el de ML (cfg.price); si no hay —una variante o
        un producto solo-HONOR—, cae al precio de la oferta de HONOR vendible. Sin `v` y con variantes,
@@ -392,7 +393,7 @@
         + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
         + '<h3 class="cl-card-name">' + name + '</h3>' + bdgHtml + social(p) + chips
         + '<ul class="cl-specs">' + specs + '</ul>'
-        + stores(p, v, vv, d) + (st1 ? '' : secLinks(p, vv)) + extraHtml + '</article>';
+        + stores(p, v, vv, d) + (st1 ? temuSec(p, vv) : secLinks(p, vv)) + extraHtml + '</article>';
     }
     /* Las tiendas de la tarjeta. Con solo Mercado Libre, su caja va a todo lo ancho (como siempre).
        Cuando hay oferta de HONOR, las dos cajas van LADO A LADO en dos columnas. */
@@ -577,6 +578,7 @@
       if (!h && !g) return '';
       return '<div class="cl-sec">' + h + g + '</div>';
     }
+    function temuSec(p, vv) { var h = histBtn(p, vv); return h ? '<div class="cl-sec">' + h + '</div>' : ''; }
     function histBtn(p, vv) {
       if (!cfg.historico || !window.cmxHist) return '';
       var hid = cfg.histId ? cfg.histId(p, vv) : p.id;
@@ -596,7 +598,7 @@
            esta página escribe los guardados, que no siempre es la del histórico
            (ahí el id puede ser el de una variante). */
         favKey: cfg.favKey || cfg.section, favId: p ? idPrecio(p, vv) : pid,
-        link: p ? cfg.link(p, vv) : '', nombreFull: p ? full(p) : '',
+        link: p ? (cfg.link(p, vv) || (tvend(p) || {}).link || '') : '', nombreFull: p ? full(p) : '',
       });
     }
     /* UN SOLO BOTÓN PROTAGONISTA (22-dic-2026). Los clics a tienda por página vista
@@ -825,7 +827,7 @@
           var vv = V(p);
           return {
             id: cfg.histId ? cfg.histId(p, vv) : p.id, nombre: short(p),
-            link: cfg.link(p, vv), nombreFull: full(p), precio: price(p, vv),
+            link: cfg.link(p, vv) || (tvend(p) || {}).link || '', nombreFull: full(p), precio: price(p, vv),
           };
         });
         window.cmxHist.cargar().then(function () {

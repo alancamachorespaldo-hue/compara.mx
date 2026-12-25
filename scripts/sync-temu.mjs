@@ -230,7 +230,9 @@ for (const cat of cats) {
   const cfg = CATS[cat];
   const cap = JSON.parse(fs.readFileSync(path.join(RAIZ, `scripts/temu/${cat}.json`), 'utf8'));
   const fecha = cap.capturado.slice(0, 10);
-  const prods = cap.productos.filter(p => p.linkTemu && /^https:\/\/temu\.to\/k\//.test(p.linkTemu) && typeof p.precio === 'number' && p.precio > 0);
+  /* `retirado` lo pone precios-temu.mjs cuando Temu deja de reconocer el producto en dos
+     revisiones seguidas: la tarjeta sale de la página y vuelve sola si el producto regresa. */
+  const prods = cap.productos.filter(p => !p.retirado && p.linkTemu && /^https:\/\/temu\.to\/k\//.test(p.linkTemu) && typeof p.precio === 'number' && p.precio > 0);
 
   const fichas = prods.map(p => {
     const q = Object.assign({}, p, { img: imgChica(p.img) });
@@ -241,7 +243,7 @@ for (const cat of cats) {
       linkML: null, precioML: null, linkAmz: null, precioAmz: null,
     }, cfg.ficha(q), {
       estrellas: p.calificacion, resenas: p.resenas, vendidos: p.ventas,
-      ofertas: [{ tienda: 'temu', goodsId: p.goodsId, link: p.linkTemu, precio: p.precio, fecha }],
+      ofertas: [{ tienda: 'temu', goodsId: p.goodsId, link: p.linkTemu, precio: p.precio, fecha: p.fecha || fecha }],
     });
     /* Lo LEÍDO de las fotos de la galería (medidas, ficha técnica) viene en `p.especs` de la
        captura y manda sobre lo deducido del título: es el dato que el vendedor publica con su

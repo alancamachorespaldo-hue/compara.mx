@@ -120,6 +120,30 @@ function alias(cat, lista, productos) {
   }
 }
 
+/* TEMU (26-dic-2026). Su histórico lo escribe precios-temu.mjs en scripts/temu/historico.json
+   (mismo formato que el de ML) a partir de la lectura diaria del panel de afiliado. Se publica
+   en el mismo archivo de la categoría con `tienda:'temu'`, para que cmx-historico.js ponga el
+   botón y el texto de Temu. Lo retirado no se publica. */
+const TEMU_H = resolve(ROOT, 'scripts/temu/historico.json');
+const temuH = existsSync(TEMU_H) ? JSON.parse(readFileSync(TEMU_H, 'utf8')) : null;
+function temu(cat, productos) {
+  if (!temuH) return;
+  const capF = resolve(ROOT, `scripts/temu/${cat}.json`);
+  if (!existsSync(capF)) return;
+  const cap = JSON.parse(readFileSync(capF, 'utf8'));
+  for (const p of cap.productos || []) {
+    if (p.retirado) continue;
+    const id = 'temu-' + p.goodsId, s = temuH.series[cat + '|' + id];
+    if (!s) continue;
+    const r = resumen(s);
+    if (!r.n) continue;
+    r.nombre = p.nombre; r.tienda = 'temu';
+    productos[id] = r;
+    totalProd++;
+    if (r.estado === 'completo' || r.estado === 'parcial') conGrafica++;
+  }
+}
+
 mkdirSync(DIR, { recursive: true });
 const escritos = new Set();
 let totalProd = 0, conGrafica = 0, conAtipicos = 0;
@@ -147,6 +171,7 @@ for (const [cat, lista] of Object.entries(admin)) {
   // misma regla con la que sync-pausas.js empareja: si el enlace no empata, no hay alias y la
   // ficha dice "sin datos" — nunca se ensena la serie de otro producto.
   alias(cat, lista, productos);
+  temu(cat, productos);
 
   if (!Object.keys(productos).length) continue;
   const file = `${cat}.json`;
@@ -160,7 +185,9 @@ for (const [cat, lista] of Object.entries(admin)) {
 // Categorías que ya no existen: se borra su archivo para que el sitio no sirva datos viejos.
 if (existsSync(DIR)) {
   for (const f of readdirSync(DIR)) {
-    if (f.endsWith('.json') && !escritos.has(f)) { unlinkSync(resolve(DIR, f)); console.log(`  🗑 ${f} (categoría sin datos)`); }
+    // ofertas.json no es de una categoría: lo escribe generar-ofertas.js (en el workflow corre
+    // después y lo rehace, pero corrido a mano esto lo borraba).
+    if (f.endsWith('.json') && !escritos.has(f) && f !== 'ofertas.json') { unlinkSync(resolve(DIR, f)); console.log(`  🗑 ${f} (categoría sin datos)`); }
   }
 }
 

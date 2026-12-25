@@ -60,6 +60,18 @@
       + ML_IC + '<span>Ver en Mercado Libre</span> <span aria-hidden="true">&#8599;</span></a>';
   }
 
+  /* TEMU (26-dic-2026): su histórico viene en el mismo archivo con `tienda:'temu'`. El botón
+     lleva la clase de la tarjeta (`cl-btn-temu` + data-n/data-v) para que el delegado de
+     cmx-list.js mande `affiliate_click_temu`. */
+  var TEMU_IC = '<img class="cl-temu-logo" src="/assets/img/tiendas/temu.png" alt="">';
+  function botonTienda(d, link, nombre, precio, origen) {
+    if (!(d && d.tienda === 'temu')) return botonML(link, nombre, precio, origen);
+    if (!link) return '';
+    return '<a class="cl-btn-temu cl-h-btn-temu" href="' + esc(link) + '" target="_blank" rel="sponsored nofollow noopener"'
+      + ' data-n="' + esc(nombre || '') + '" data-v="' + (Number(precio) || 0) + '" data-origen="' + esc(origen || '') + '">'
+      + TEMU_IC + '<span>Ver en Temu</span> <span aria-hidden="true">&#8599;</span></a>';
+  }
+
   var CATS = [], datos = null, pendiente = null, porCat = {};
 
   /**
@@ -258,6 +270,12 @@
   }
 
   function pieDatos(d) {
+    if (d.tienda === 'temu') {
+      return '<p class="cl-h-fuente">' + svgIc(IC_INFO, 14, 1.8)
+        + '<span>Última actualización: ' + esc(fecha(d.actualFecha, 'completa'))
+        + '. Precio de Temu registrado por comparalo.mx desde el ' + esc(fecha(d.desde, 'larga'))
+        + ' (' + d.n + (d.n === 1 ? ' registro' : ' registros') + '), leído una vez al día de nuestro panel de afiliado. No incluye cupones ni el descuento de primera compra.</span></p>';
+    }
     return '<p class="cl-h-fuente">' + svgIc(IC_INFO, 14, 1.8)
       + '<span>Última actualización: ' + esc(fecha(d.actualFecha, 'completa'))
       + '. Datos de la publicación en Mercado Libre registrados por comparalo.mx desde el ' + esc(fecha(d.desde, 'larga'))
@@ -330,8 +348,9 @@
       var x = modal.querySelector('.cl-hm-x'); if (x) x.focus();
       /* "Avísame si baja": lo pinta /assets/js/cmx-alertas.js. Aquí solo se
          avisa, para que el histórico siga funcionando aunque ese script no
-         esté cargado en la página. */
-      window.dispatchEvent(new CustomEvent('cmx:hist-open', {
+         esté cargado en la página. Un producto de Temu NO lo lleva: la política de Temu
+         prohíbe su marca en correos, y un aviso de precio es justo eso. */
+      if (!(d && d.tienda === 'temu') && !/^temu-/.test(String(id))) window.dispatchEvent(new CustomEvent('cmx:hist-open', {
         detail: { id: id, ctx: ctx, box: modal.querySelector('.cl-hm-box') },
       }));
       ga(hay ? 'historico_abrir' : 'historico_sin_datos', {
@@ -357,7 +376,7 @@
       // quede a la vista sin empujar la gráfica hacia abajo.
       + '<div class="cl-hm-buy">'
       + '<div class="cl-hm-now"><span>Precio actual</span><b>' + mxn(precio) + '</b></div>'
-      + botonML(ctx.link, ctx.nombreFull || ctx.nombre, precio, 'historico_modal')
+      + botonTienda(d, ctx.link, ctx.nombreFull || ctx.nombre, precio, 'historico_modal')
       + '</div>'
       + '<dl class="cl-hm-stats">'
       + '<div><dt>Mínimo (30 días)</dt><dd>' + mxn(d.min) + ' <span>' + esc(fecha(d.minFecha, 'larga')) + '</span></dd></div>'
@@ -428,7 +447,7 @@
       var nom = '<h4>' + esc(x.it.nombre || '') + '</h4>';
       if (!graficable(x.d)) {
         return '<div class="cl-hc-col">' + nom + sinDatos(x.d)
-          + botonML(x.it.link, x.it.nombreFull || x.it.nombre, x.it.precio, 'historico_comparativa') + '</div>';
+          + botonTienda(x.d, x.it.link, x.it.nombreFull || x.it.nombre, x.it.precio, 'historico_comparativa') + '</div>';
       }
       var d = x.d;
       return '<div class="cl-hc-col">' + nom
@@ -439,7 +458,7 @@
         + '<div><dt>Máximo</dt><dd>' + money(d.max) + '</dd></div>'
         + '<div><dt>Variación</dt><dd>' + variacion(d) + '</dd></div>'
         + '</dl>'
-        + botonML(x.it.link, x.it.nombreFull || x.it.nombre, typeof x.it.precio === 'number' ? x.it.precio : d.actual, 'historico_comparativa')
+        + botonTienda(d, x.it.link, x.it.nombreFull || x.it.nombre, typeof x.it.precio === 'number' ? x.it.precio : d.actual, 'historico_comparativa')
         + '</div>';
     }).join('');
 
