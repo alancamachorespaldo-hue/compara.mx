@@ -40,7 +40,7 @@ const MARCAS = [[/zealot/i, 'ZEALOT'], [/xiaomi/i, 'Xiaomi'], [/link\s?bits/i, '
   [/kbroad/i, 'KBroad'], [/newrixing/i, 'Newrixing'], [/aek-?cyber/i, 'AEK-CYBER'], [/philips/i, 'Philips'],
   [/\bacer\b/i, 'Acer'], [/\bwosd\b/i, 'WOSD'], [/senyang/i, 'Senyang'], [/moreka/i, 'MOREKA'],
   [/realme/i, 'Realme'], [/\bhonor\b/i, 'HONOR'], [/coanr/i, 'COANR'], [/coiusor/i, 'COIUSOR'], [/\berun\b/i, 'ERUN'],
-  [/jinmiyun/i, 'Jinmiyun'], [/gamesir/i, 'GameSir'], [/easysmx/i, 'EasySMX'], [/flydigi/i, 'Flydigi'], [/koipsse/i, 'Koipsse'], [/\bpeje\b/i, 'PEJE']];
+  [/jinmiyun/i, 'Jinmiyun'], [/gamesir/i, 'GameSir'], [/easysmx/i, 'EasySMX'], [/flydigi/i, 'Flydigi'], [/koipsse/i, 'Koipsse'], [/\bpeje\b/i, 'PEJE'], [/sangkee/i, 'SANGKEE'], [/wancle/i, 'Wancle'], [/cliton/i, 'Cliton'], [/nexbor/i, 'NEXBOR'], [/uutvmp/i, 'UUTVMP']];
 const marcaDe = n => (MARCAS.find(([re]) => re.test(n)) || [, null])[1];
 const num = s => parseFloat(String(s).replace(',', '.'));
 /* La foto que da el panel puede ser un PNG de 4167 px (varios MB): se le pide al propio CDN
@@ -155,6 +155,23 @@ const CATS = {
       return f;
     },
   },
+  cafeteras: {
+    pagina: 'electrodomesticos/cafeteras/index.html',
+    filtro: true,
+    ficha(p) {
+      /* El tipo (Espresso, Goteo, Cápsulas, Molinillo) lo pone la captura: es el vocabulario
+         cerrado del filtro y el título de Temu no lo dice con esas palabras. */
+      const n = p.nombre, e = {};
+      const l = /(\d+(?:[.,]\d+)?)\s?(?:l|lts?|litros)\b/i.exec(n), ml = /(\d{3,4})\s?ml\b/i.exec(n);
+      if (l) e.capacidad = num(l[1]) + ' L'; else if (ml) e.capacidad = ml[1] + ' mL';
+      const w = /(\d{3,4})\s?W\b/.exec(n); if (w) e.potencia = w[1] + ' W';
+      const b = /(\d{1,2})\s?bar\b/i.exec(n); if (b) e.presion = b[1] + ' bar';
+      const t = /(\d{1,2})\s?tazas\b/i.exec(n); if (t) e.tazas = t[1];
+      if (/espumador|vaporizador/i.test(n)) e.vaporizador = 'Sí';
+      if (/con molinillo/i.test(n)) e.molinillo = 'Sí';
+      return { imagen: p.img, especs: e };
+    },
+  },
   tecnologia_lentes: {
     pagina: 'tecnologia/lentes-inteligentes/index.html',
     ficha(p) {
@@ -234,8 +251,8 @@ for (const cat of cats) {
   });
 
   const bloque = `/*TEMU:start (lo escribe scripts/sync-temu.mjs desde scripts/temu/${cat}.json; no editar a mano)*/\n`
-    + 'productos.push(\n' + fichas.map(f => '  ' + JSON.stringify(f)).join(',\n') + '\n);\n/*TEMU:end*/\n';
-  try { new Function('productos', bloque); } catch (e) { console.error(cat, 'el bloque generado no es JS válido:', e.message); fallo = true; continue; }
+    + `${cfg.arreglo || 'productos'}.push(\n` + fichas.map(f => '  ' + JSON.stringify(f)).join(',\n') + '\n);\n/*TEMU:end*/\n';
+  try { new Function(cfg.arreglo || 'productos', bloque); } catch (e) { console.error(cat, 'el bloque generado no es JS válido:', e.message); fallo = true; continue; }
 
   const file = path.join(RAIZ, cfg.pagina);
   let html = fs.readFileSync(file, 'utf8');
@@ -251,8 +268,16 @@ for (const cat of cats) {
     html = html.slice(0, i) + bloque + html.slice(i);
   }
   if (!/intercalar:\s*\d+/.test(html)) {
-    html = html.replace(/(CmxList\.init\(\{\s*\r?\n\s*items: productos,)/, `$1\n    intercalar: ${INTERCALAR},`);
+    html = html.replace(/(CmxList\.init\(\{\s*\r?\n\s*items: \w+,)/, `$1\n    intercalar: ${INTERCALAR},`);
     if (!/intercalar:\s*\d+/.test(html)) { console.error(cat, ': no pude poner `intercalar` en CmxList.init'); fallo = true; continue; }
+  }
+
+  /* Páginas que filtran su listado a «tiene enlace de ML o de HONOR» (cafeteras): sin esto las
+     tarjetas de Temu se escribían en el array y la página las tiraba antes de pintarlas. */
+  if (cfg.filtro && !html.includes('/*temu-items*/')) {
+    const antes = html;
+    html = html.replace(/(var items = \w+\.filter\(function \(p\) \{ return !!p\.linkML \|\|)/, "$1 /*temu-items*/(p.ofertas && p.ofertas.some(function (o) { return o && o.tienda === 'temu' && o.link && typeof o.precio === 'number'; })) ||");
+    if (html === antes) { console.error(cat, ': no encontré el filtro de items para dejar pasar a Temu'); fallo = true; continue; }
   }
 
   /* El código de referido, también como HTML estático (25-dic-2026): Temu verifica el sitio como
