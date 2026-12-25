@@ -225,9 +225,11 @@ function jsonLd({ lang, url, name, desc, bcItems, faq, cc }) {
   ];
   if (faq?.length) g.push({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   if (cc) {
-    // Solo lo visible: nombre del plan tal como lo da el proveedor, precio y moneda. Sin disponibilidad.
+    // Solo lo visible: nombre del plan tal como lo da el proveedor, precio y moneda.
+    // availability = OnlineOnly (Google la pide desde dic-2026): dice el CANAL, que una eSIM solo se vende en
+    // línea, y no afirma existencias en tiempo real, que el feed no confirma. Nunca InStock.
     const top = (porPais[cc] || []).filter((p) => p.seg === 'total').sort((a, b) => a.precio - b.precio).slice(0, 10);
-    if (top.length) g.push({ '@type': 'ItemList', name, numberOfItems: top.length, itemListElement: top.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: p.n, brand: { '@type': 'Brand', name: tiendasPub[p.t]?.nombre || p.t }, offers: { '@type': 'Offer', price: String(p.precio), priceCurrency: p.mon, seller: { '@type': 'Organization', name: tiendasPub[p.t]?.nombre || p.t } } } })) });
+    if (top.length) g.push({ '@type': 'ItemList', name, numberOfItems: top.length, itemListElement: top.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: p.n, brand: { '@type': 'Brand', name: tiendasPub[p.t]?.nombre || p.t }, offers: { '@type': 'Offer', price: String(p.precio), priceCurrency: p.mon, availability: 'https://schema.org/OnlineOnly', seller: { '@type': 'Organization', name: tiendasPub[p.t]?.nombre || p.t } } } })) });
   }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }, null, 1);
 }
