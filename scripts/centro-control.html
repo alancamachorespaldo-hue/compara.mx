@@ -1192,7 +1192,10 @@ function pintarProductos(){
       (p.mlId?' · '+esc(p.mlId):' · <b>sin ID</b>')+'</span></span></div></td>'+
       '<td class="sm">'+esc(p.catTitulo)+'</td>'+
       '<td class="num">'+money(p.precioML)+'</td><td class="num">'+money(p.precioAmz)+'</td>'+
-      '<td>'+chipWeb(p)+(p.bajada?' <span class="chip ok">↓</span>':'')+'</td>'+
+      '<td>'+chipWeb(p)+(p.bajada?' <span class="chip ok" title="Bajó de precio">↓</span>':'')+
+        /* Un enlace pegado y todavía sin aplicar no se ve en la base, así que la fila seguía
+           diciendo «necesita un link nuevo» sin más (24-dic-2026, Alan: «hay 7 y solo me copia 3»). */
+        (!p.linkML&&mlAfilEnCola(p)?'<div class="sm" style="margin-top:3px;color:var(--ok)" title="Ya le pegaste su enlace. Llega al sitio con «1 · Copiar para publicar» y «2 · Pegarlo en GitHub».">✓ enlace pegado · falta publicar</div>':'')+'</td>'+
       (nutCol?'<td>'+nutCelda(p)+'</td>':'')+'</tr>';
   }).join(''):'<tr><td colspan="'+(nutCol?6:5)+'"><div class="empty">Nada coincide con esos filtros.</div></td></tr>';
   el('pMore').hidden=lista.length<=pTope;
@@ -1413,13 +1416,14 @@ function mlAfilNoAptos(){
   return limpio;
 }
 function mlAfilKey(p){ return p.cat+'|'+p.id }
+/** ¿Ya tiene un enlace pegado en la cola de «Editado aquí»? */
+function mlAfilEnCola(p){
+  var pend=ediDe(p)||{};
+  return !!(Object.prototype.hasOwnProperty.call(pend,'linkML')&&pend.linkML);
+}
 /** Lo pendiente: sin enlace de ML en la base y sin uno ya capturado en la cola. */
 function mlAfilPendientes(){
-  return filtrados().filter(function(p){
-    if(p.linkML)return false;
-    var pend=ediDe(p)||{};
-    return !(Object.prototype.hasOwnProperty.call(pend,'linkML')&&pend.linkML);
-  });
+  return filtrados().filter(function(p){ return !p.linkML&&!mlAfilEnCola(p) });
 }
 /* El acceso vive tambien AQUI, en la misma barra donde se filtra, y no solo arriba entre los
    cinco botones de la cabecera: filtrar por «necesita un link nuevo» y no encontrar como
@@ -1452,9 +1456,21 @@ function mlAfilPanel(){
   mlAfilLote=lote.map(function(p){return {cat:p.cat,id:String(p.id),mlId:p.mlId,nombre:p.nombre}});
   var urls=lote.map(function(p){return 'https://www.mercadolibre.com.mx/p/'+p.mlId}).join('\n');
   var falta=conId.length-lote.length;
+  /* EL DESGLOSE, DICHO (24-dic-2026, Alan: «dice 7 y solo me copia 3»). Los otros cuatro ya
+     tenían su enlace pegado en «Editado aquí»: no se piden otra vez, pero callarlo hacía que el
+     panel pareciera roto. Ahora la cuenta suma y cada parte dice dónde está. */
+  var enCola=filtrados().filter(function(p){return !p.linkML&&mlAfilEnCola(p)}).length;
+  var totalSin=pend.length+enCola;
+  var partes=['<b>'+lote.length+'</b> en esta tanda'];
+  if(falta)partes.push('<b>'+falta+'</b> en las tandas siguientes');
+  if(enCola)partes.push('<b>'+enCola+'</b> ya con enlace pegado, esperando «1 · Copiar para publicar»');
+  if(nNoAp)partes.push('<b>'+nNoAp+'</b> «no cumple», saltados');
+  if(nSalt)partes.push('<b>'+nSalt+'</b> saltados ahora');
+  if(sinId)partes.push('<b>'+sinId+'</b> sin ID de catálogo');
   el('pDetail').innerHTML='<div class="hd"><h3>Enlazar afiliados de Mercado Libre</h3>'+
-      '<span class="note">'+lote.length+(falta?' de '+conId.length:'')+' sin enlace, con ID de catálogo</span></div>'+
+      '<span class="note">'+lote.length+' en esta tanda</span></div>'+
     '<div class="bd stack">'+
+    '<div class="sm" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px">De los <b>'+totalSin+'</b> sin enlace que estás viendo: '+partes.join(' · ')+'.</div>'+
     (lote.length?
       '<div class="why"><b>Cómo funciona</b>Copia estas URLs <code>/p/MLM…</code>, pégalas de una en el generador de enlaces del panel de afiliados de Mercado Libre (acepta ~30) y pega aquí abajo <u>todo</u> lo que devuelva, en el mismo orden. Cada enlace baja a la cola de «Editado aquí»; cada «no cumple con los requisitos» no toca nada —ese producto no es apto hoy—.</div>'+
       '<textarea id="mlafil_urls" rows="6" readonly spellcheck="false">'+esc(urls)+'</textarea>'+
