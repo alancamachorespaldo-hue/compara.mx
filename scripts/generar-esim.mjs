@@ -229,7 +229,19 @@ function jsonLd({ lang, url, name, desc, bcItems, faq, cc }) {
     // availability = OnlineOnly (Google la pide desde dic-2026): dice el CANAL, que una eSIM solo se vende en
     // línea, y no afirma existencias en tiempo real, que el feed no confirma. Nunca InStock.
     const top = (porPais[cc] || []).filter((p) => p.seg === 'total').sort((a, b) => a.precio - b.precio).slice(0, 10);
-    if (top.length) g.push({ '@type': 'ItemList', name, numberOfItems: top.length, itemListElement: top.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: p.n, brand: { '@type': 'Brand', name: tiendasPub[p.t]?.nombre || p.t }, offers: { '@type': 'Offer', price: String(p.precio), priceCurrency: p.mon, availability: 'https://schema.org/OnlineOnly', seller: { '@type': 'Organization', name: tiendasPub[p.t]?.nombre || p.t } } } })) });
+    // image: la bandera del destino, la misma que pinta la tarjeta (Google la exige en Fichas de comerciantes).
+    // description: solo datos del feed que la tarjeta ya enseña (GB y días). Sin envío ni devoluciones:
+    // eso es política de cada proveedor y no la sabemos, así que no se escribe.
+    const ext = imgs.hayBandera[cc];
+    const image = ext ? `${BASE}${imgs.banderas}${cc.toLowerCase()}.${ext}` : undefined;
+    const descDe = (p) => {
+      if (p.gb == null || p.dias == null) return undefined;
+      const gb = p.gb.toLocaleString(HTML_LANG[lang]);
+      return lang === 'en' ? `eSIM with ${gb} GB of data for ${p.dias} day${p.dias === 1 ? '' : 's'}.`
+        : lang === 'de' ? `eSIM mit ${gb} GB Daten für ${p.dias} Tag${p.dias === 1 ? '' : 'e'}.`
+        : `eSIM con ${gb} GB de datos por ${p.dias} día${p.dias === 1 ? '' : 's'}.`;
+    };
+    if (top.length) g.push({ '@type': 'ItemList', name, numberOfItems: top.length, itemListElement: top.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: p.n, image, description: descDe(p), brand: { '@type': 'Brand', name: tiendasPub[p.t]?.nombre || p.t }, offers: { '@type': 'Offer', price: String(p.precio), priceCurrency: p.mon, availability: 'https://schema.org/OnlineOnly', seller: { '@type': 'Organization', name: tiendasPub[p.t]?.nombre || p.t } } } })) });
   }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }, null, 1);
 }
