@@ -681,7 +681,11 @@
          que bajar hasta encontrarla. Solo toca el orden POR DEFECTO: si la persona ordena por
          precio manda su orden, que ahí lo que importa es la cifra y no la tienda. `sort` es
          estable, así que dentro del grupo se conserva el orden que acaba de fijar `cfg.rank`. */
-      if (st.sort === 'default' && cfg.tarjeta === 'veredicto') a.sort(function (x, y) { return escalon(x) - escalon(y); });
+      /* `cfg.alFinal(p)`: lo que no es el producto que se vino a buscar (los accesorios entre los
+         controles) va después de todo lo demás en el orden por defecto. */
+      if (st.sort === 'default' && cfg.tarjeta === 'veredicto') a.sort(function (x, y) {
+        return (cfg.alFinal ? (cfg.alFinal(x) ? 1 : 0) - (cfg.alFinal(y) ? 1 : 0) : 0) || escalon(x) - escalon(y);
+      });
       /* Con la tarjeta de veredicto el orden se llama «Buen precio primero» y manda el precio:
          ahí HONOR queda en el lugar que le toque (decisión de Alan, 24-dic-2026). */
       else if (st.sort === 'default') a.sort(function (x, y) { return (conHonor(y) ? 1 : 0) - (conHonor(x) ? 1 : 0); });
