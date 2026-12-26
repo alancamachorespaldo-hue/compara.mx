@@ -39,6 +39,7 @@ const PAGINAS = {
   vitamina_d: ['suplementos/vitamina-d/index.html', 'PRODUCTOS'],
   videojuegos_consolas: ['videojuegos/consolas/index.html', 'productos'],
   videojuegos_controles: ['videojuegos/controles/index.html', 'productos'],
+  videojuegos_teclados_mouse: ['videojuegos/teclados-mouse/index.html', 'productos'],
   videojuegos_juegos: ['videojuegos/juegos/index.html', 'productos'],
   tecnologia_bocinas: ['tecnologia/bocinas/index.html', 'productos'],
   tecnologia_audifonos: ['tecnologia/audifonos/index.html', 'productos'],

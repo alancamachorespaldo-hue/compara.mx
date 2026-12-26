@@ -40,7 +40,9 @@ const MARCAS = [[/zealot/i, 'ZEALOT'], [/xiaomi/i, 'Xiaomi'], [/link\s?bits/i, '
   [/kbroad/i, 'KBroad'], [/newrixing/i, 'Newrixing'], [/aek-?cyber/i, 'AEK-CYBER'], [/philips/i, 'Philips'],
   [/\bacer\b/i, 'Acer'], [/\bwosd\b/i, 'WOSD'], [/senyang/i, 'Senyang'], [/moreka/i, 'MOREKA'],
   [/realme/i, 'Realme'], [/\bhonor\b/i, 'HONOR'], [/coanr/i, 'COANR'], [/coiusor/i, 'COIUSOR'], [/\berun\b/i, 'ERUN'],
-  [/jinmiyun/i, 'Jinmiyun'], [/gamesir/i, 'GameSir'], [/easysmx/i, 'EasySMX'], [/flydigi/i, 'Flydigi'], [/koipsse/i, 'Koipsse'], [/\bpeje\b/i, 'PEJE'], [/sangkee/i, 'SANGKEE'], [/wancle/i, 'Wancle'], [/cliton/i, 'Cliton'], [/nexbor/i, 'NEXBOR'], [/uutvmp/i, 'UUTVMP']];
+  [/jinmiyun/i, 'Jinmiyun'], [/gamesir/i, 'GameSir'], [/easysmx/i, 'EasySMX'], [/flydigi/i, 'Flydigi'], [/koipsse/i, 'Koipsse'], [/\bpeje\b/i, 'PEJE'], [/sangkee/i, 'SANGKEE'], [/wancle/i, 'Wancle'], [/cliton/i, 'Cliton'], [/nexbor/i, 'NEXBOR'], [/uutvmp/i, 'UUTVMP'],
+  [/razer/i, 'Razer'], [/logitech/i, 'Logitech'], [/\baula\b/i, 'AULA'], [/ajazz/i, 'AJAZZ'], [/attack sha(rk|hrk)/i, 'ATTACK SHARK'],
+  [/\batk\b/i, 'ATK'], [/inphic/i, 'INPHIC'], [/onikuma/i, 'ONIKUMA'], [/gotbat/i, 'GOTBAT'], [/\bhp\b/i, 'HP']];
 const marcaDe = n => (MARCAS.find(([re]) => re.test(n)) || [, null])[1];
 const num = s => parseFloat(String(s).replace(',', '.'));
 /* La foto que da el panel puede ser un PNG de 4167 px (varios MB): se le pide al propio CDN
@@ -204,6 +206,45 @@ const CATS = {
       else if (/con cable|cableado/i.test(n)) e.inalambrico = 'No';
       if (/vibraci/i.test(n)) e.vibracion = 'Sí';
       if (/giroscopio/i.test(n)) e.sensorMovimiento = 'Sí';
+      return { imagen: p.img, especs: e };
+    },
+  },
+  /* Teclados y mouse gamer (26-dic-2026): una página con filtro de tipo. Del título solo se lee
+     lo que dice con número o palabra clara; el tamaño se deduce del porcentaje o del número de
+     teclas, que es lo que DEFINE cada formato (61 teclas = 60%, 87 = TKL), y el teclado
+     numérico solo de ese formato. */
+  videojuegos_teclados_mouse: {
+    pagina: 'videojuegos/teclados-mouse/index.html',
+    ficha(p) {
+      const n = p.nombre, e = {};
+      const k = /teclado|keyboard/i.test(n), m = /mouse|rat[oó]n/i.test(n);
+      e.tipo = k && m ? 'Kit teclado y mouse' : k ? 'Teclado' : 'Mouse';
+      if (/con cable|cablead|alámbrico/i.test(n) && !/inal[aá]mbric|sin varillas|2[.,]4\s?g/i.test(n)) e.inalambrico = 'No';
+      else if (/inal[aá]mbric|sin varillas|2[.,]4\s?g|bluetooth|\bbt\s?\d|tri-?modo|tri-?mode|tres modos/i.test(n)) e.inalambrico = 'Sí';
+      if (/bluetooth|\bbt\s?\d/i.test(n)) e.bluetooth = 'Sí';
+      if (/anti-?ghost/i.test(n)) e.antiGhost = 'Sí';
+      const cols = [['negro', 'Negro'], ['blanco', 'Blanco'], ['rosa', 'Rosa'], ['gris', 'Gris'], ['azul marino', 'Azul marino']].filter(([w]) => new RegExp('\\b' + w + '\\b', 'i').test(n)).map(c => c[1]);
+      if (cols.length && !/led azul/i.test(n)) e.color = cols.join(' y ');
+      if (e.tipo !== 'Mouse') {
+        if (/rgb|retroilumin|luminoso|\bled\b|iluminaci/i.test(n)) { e.retroiluminacion = 'Sí'; if (/rgb|arco[ií]ris|colores/i.test(n)) e.colorRetro = 'RGB'; }
+        const pc = /(\d{2,3})\s?(?:%|por ciento)/i.exec(n), te = /(\d{2,3})\s?teclas/i.exec(n);
+        const T = { 40: '40%', 60: '60%', 65: '65%', 75: '75%', 96: '96%', 100: 'Completo' };
+        const PT = { 61: '60%', 68: '65%', 84: '75%', 87: 'TKL', 98: '96%', 99: '96%', 104: 'Completo', 108: 'Completo' };
+        if (pc && T[pc[1]]) e.tamano = T[pc[1]];
+        else if (/tama[nñ]o completo/i.test(n)) e.tamano = 'Completo';
+        else if (te && PT[te[1]]) e.tamano = PT[te[1]];
+        if (e.tamano) e.padNumerico = e.tamano === 'Completo' || e.tamano === '96%' ? 'Sí' : 'No';
+        if (/teclado num[eé]rico/i.test(n)) e.padNumerico = 'Sí';
+      }
+      if (e.tipo === 'Mouse') {
+        const d = /(\d+(?:[.,]\d+)?)\s?(k)?\s?dpi/i.exec(n);
+        if (d) { const v = Math.round(num(d[1]) * (d[2] ? 1000 : 1)); if (v >= 400 && v <= 50000) e.dpi = v; }
+        const b = /(\d{1,2})\s?botones/i.exec(n); if (b) e.botones = +b[1];
+        const g = /(\d{2,3})\s?g\b(?!\s*acelera)/i.exec(n); if (g && +g[1] >= 20) e.peso = +g[1];
+        if (/[oó]ptic/i.test(n)) e.sensor = 'Óptico'; else if (/l[aá]ser/i.test(n)) e.sensor = 'Láser';
+        if (/ambidiestr/i.test(n)) e.mano = 'Ambidiestro'; else if (/diestros?\b/i.test(n)) e.mano = 'Diestro';
+        if (/rgb|\bled\b|iluminaci|chroma/i.test(n)) e.luces = 'Sí';
+      }
       return { imagen: p.img, especs: e };
     },
   },
