@@ -67,6 +67,7 @@ import { fileURLToPath } from 'url';
 import { CATEGORIAS } from './categorias.js';
 import { leerArray } from './_html-precios.js';
 import { nombresDe } from './_nombres.js';
+import { esAccesorio } from './_accesorios.js';
 import { articuloPlural } from './_articulos.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -260,7 +261,7 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     // El máximo y lo habitual solo viajan en las páginas con la tarjeta de veredicto
     // (`tarjeta: 'veredicto'` en su CmxList.init); en las demás el bloque no cambia.
     if (vale) blob[p.id] = conVeredicto ? [m.min, m.fecha, m.n, m.max, m.habitual] : [m.min, m.fecha, m.n];
-    if (typeof hoy === 'number' && hoy > 0 && !pausado(p)) {
+    if (typeof hoy === 'number' && hoy > 0 && !pausado(p) && !esAccesorio(datos, p.nombre)) {
       filas.push({
         nombre: Array.isArray(p.variantes) || p.nombre?.length > 95 ? corta(p.nombre) : p.nombre || p.name || p.modelo || String(p.id),
         hoy,

@@ -32,6 +32,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { entradas, paginasDe } from './categorias.js';
 import { nombresDe } from './_nombres.js';
+import { esAccesorio } from './_accesorios.js';
 import { articuloSingular, articuloPlural, soloPlural } from './_articulos.js';
 import { ponerFaqLd } from './_faq-ld.js';
 
@@ -72,7 +73,7 @@ const CLAVE = {
   videojuegos_consolas:    { spec: 'almacenamiento', nombre: 'el almacenamiento', unidad: ' GB', rango: [8, 4096] },
   videojuegos_controles:   { spec: 'inalambrico', nombre: 'la conexión inalámbrica', bool: 'la tiene' },
   videojuegos_juegos:      { spec: 'plataforma', nombre: 'la consola' },
-  tecnologia_bocinas:      { spec: 'potencia', nombre: 'la potencia', unidad: ' W', rango: [1, 1000] },
+  // bocinas sin característica: la potencia del mismo Echo Dot viene con 15, 20 o 3 W según la ficha
   tecnologia_audifonos:    { spec: 'cancelacionRuido', nombre: 'la cancelación de ruido', bool: 'la trae' },
   tecnologia_smartwatches: { spec: 'gps', nombre: 'el GPS', bool: 'lo trae' },
   streaming:               { spec: 'resolucion', nombre: 'la resolución' },
@@ -214,7 +215,7 @@ const res = { fecha: new Date().toISOString().slice(0, 10), aplicado: APLICAR, p
 
 for (const [clave, cfg] of entradas()) {
   if (SOLO.length && !SOLO.includes(clave)) continue;
-  const lista = (BASE[clave] || []).filter(vendible);
+  const lista = (BASE[clave] || []).filter(vendible).filter((p) => !esAccesorio(clave, p.nombre));
   if (lista.length < MIN) { res.sin.push({ clave, motivo: `solo ${lista.length} producto(s) vendibles` }); continue; }
 
   const precios = lista.map(p => p.precioML).sort((a, b) => a - b);
