@@ -149,16 +149,61 @@
       .catch(function () {});
   }
 
+  /* Las páginas donde la notificación está activa declaran el manifest (sin él, el iPhone no
+     puede agregar el sitio a la pantalla de inicio). Es la única marca: guías y ofertas no la llevan. */
+  function pushAqui() { return !!PUSH_KEY && !!document.querySelector('link[rel="manifest"]'); }
+  function iosSinInicio() { return !!PUSH_KEY && esIOS && !pushPuede() && !navigator.standalone; }
+
+  /* Pone la opción de notificación arriba del correo, dentro de un formulario ya armado.
+     Una sola pieza para la ventana de la tarjeta, la del histórico y la página de cada producto. */
+  function pintaPush(box, productos, origen, listo) {
+    if (pushPuede()) {
+      var caja = document.createElement('div');
+      caja.className = 'cmx-al-push';
+      caja.innerHTML = '<button type="button" class="cmx-al-pb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>'
+        + '<span><b>' + (esMovil ? 'Notificarme en este celular' : 'Notificarme en esta computadora') + '</b><small>Sin dejar tu correo</small></span></button>'
+        + '<p class="cmx-al-msg" role="status" aria-live="polite" hidden></p><p class="cmx-al-o"><span>o por correo</span></p>';
+      box.querySelector('.cmx-al-tx').insertAdjacentElement('afterend', caja);
+      caja.querySelector('.cmx-al-pb').addEventListener('click', function () {
+        var bt = this, av = caja.querySelector('.cmx-al-msg');
+        bt.disabled = true;
+        pushAlta(productos(), origen).then(function (r) {
+          if (r && r.ok) { listo(r); aviso('Listo: te llega una notificación si baja de precio.'); return; }
+          bt.disabled = Notification.permission === 'denied';
+          var fo = box.querySelector('form'); if (fo) fo.hidden = false;
+          av.hidden = false; av.className = 'cmx-al-msg is-mal'; av.textContent = errorDe(r);
+        });
+      });
+      /* En la ventana del histórico el correo se abre con un toque: los dos a la vez empujaban
+         la gráfica, que es a lo que se vino. */
+      if (box.classList.contains('cmx-al--mini')) {
+        var o = caja.querySelector('.cmx-al-o'), f = box.querySelector('form');
+        o.innerHTML = '<button type="button" class="cmx-al-oc" aria-expanded="false">Prefiero un correo</button>';
+        f.hidden = true;
+        o.firstChild.addEventListener('click', function () {
+          f.hidden = !f.hidden; this.setAttribute('aria-expanded', String(!f.hidden));
+          if (!f.hidden) f.querySelector('.cmx-al-in').focus();
+        });
+      }
+    } else if (iosSinInicio()) {
+      var d = document.createElement('details');
+      d.className = 'cmx-al-ios';
+      d.innerHTML = '<summary>¿Prefieres una notificación en tu iPhone?</summary><ol><li>Toca <b>Compartir</b> en Safari.</li><li>Elige <b>Agregar a pantalla de inicio</b>.</li><li>Abre comparalo.mx desde ese icono y toca «Avísame si baja».</li></ol>';
+      box.appendChild(d);
+    }
+  }
+
   /* ── Formulario (se usa en los dos sitios) ───────────────────────────── */
   function formulario(o) {
-    // o: { titulo, texto, cta, origen, productos(), compacto }
+    // o: { titulo, texto, cta, origen, productos(), compacto, push, textoPush, pushListo() }
+    var conPush = !!o.push && pushAqui() && pushPuede();
     var box = document.createElement('div');
     box.className = 'cmx-al' + (o.compacto ? ' cmx-al--mini' : '');
     box.innerHTML =
       '<div class="cmx-al-hd"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
       + '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>'
       + '<b>' + esc(o.titulo) + '</b></div>'
-      + '<p class="cmx-al-tx">' + esc(o.texto) + '</p>'
+      + '<p class="cmx-al-tx">' + esc(conPush && o.textoPush || o.texto) + '</p>'
       + '<form class="cmx-al-form" novalidate>'
       + '<label class="cmx-al-lb" for="' + o.id + '">Tu correo</label>'
       + '<div class="cmx-al-row">'
@@ -205,10 +250,12 @@
           diga('Te mandamos un correo a ' + email + '. DALE CLIC AL BOTÓN PARA CONFIRMAR: hasta que lo hagas no te llega ningún aviso. Si no lo ves en unos minutos, míralo en spam o en promociones, y si estaba ahí márcalo como «no es spam» para que te lleguen los avisos de precio.', 'ok');
         }
         form.querySelector('.cmx-al-row').hidden = true;
+        var pu = box.querySelector('.cmx-al-push'); if (pu) pu.hidden = true;
         if (o.hecho) o.hecho(r, productos);
       });
     });
 
+    if (o.push && pushAqui()) pintaPush(box, o.productos, o.origen, o.pushListo);
     return box;
   }
 
@@ -271,27 +318,37 @@
     var id = String(ctx.favId != null ? ctx.favId : (d.id != null ? d.id : ''));
     if (!cat || !id) return;
 
-    if (yaPedido(cat, id)) {
+    // Justo debajo del botón de compra: al final de la columna quedaba fuera de la vista.
+    var compra = lado.querySelector('.cl-hm-buy');
+    var pon = function (el) { if (compra) compra.insertAdjacentElement('afterend', el); else lado.appendChild(el); };
+    var dila = function () {
       var ya = document.createElement('p');
       ya.className = 'cmx-al-ya';
-      ya.textContent = 'Ya te avisamos si este producto baja de precio.';
-      lado.appendChild(ya);
-      return;
-    }
+      ya.textContent = mem().push && mem().push[cat + ':' + id] ? 'Te llega una notificación a este dispositivo si baja de precio.' : 'Ya te avisamos si este producto baja de precio.';
+      return ya;
+    };
+    // El listado enciende el botón de su tarjeta: el aviso es el mismo, se pida donde se pida.
+    var avisaLista = function () { window.dispatchEvent(new CustomEvent('cmx:aviso-pedido', { detail: { id: id, pid: ctx.favPid } })); };
+    if (yaPedido(cat, id)) { pon(dila()); return; }
 
     var producto = [{
       categoria: cat, id: id, nombre: ctx.nombreFull || ctx.nombre || '',
       url: location.pathname, precio: typeof ctx.precio === 'number' ? ctx.precio : null,
     }];
-    lado.appendChild(formulario({
+    var caja2 = formulario({
       id: 'cmx-al-h',
       titulo: 'Avísame si baja',
       texto: 'Te mandamos un correo cuando este producto baje de precio, con su gráfica de 30 días. Nada más.',
       cta: 'Avísame',
       origen: 'historico',
       compacto: true,
+      push: true,
+      textoPush: 'Elige cómo quieres enterarte el día que baje de precio.',
+      pushListo: function () { caja2.parentNode.replaceChild(dila(), caja2); avisaLista(); },
+      hecho: avisaLista,
       productos: function () { return producto; },
-    }));
+    });
+    pon(caja2);
     ga('alerta_ver', { origen: 'historico', page_section: cat });
   }
 
@@ -316,7 +373,6 @@
      la sesión —y de las visitas siguientes— es un clic y ya. */
   function ventana(producto, origen, op) {
     var conPush = !!(op && op.push) && pushPuede();
-    var pasosIOS = !!(op && op.push) && !!PUSH_KEY && esIOS && !conPush && !navigator.standalone;
     return new Promise(function (resolve) {
       var listo = false;
       var bd = document.createElement('div');
@@ -351,28 +407,7 @@
         },
       }));
 
-      if (conPush) {
-        var caja = document.createElement('div');
-        caja.className = 'cmx-al-push';
-        caja.innerHTML = '<button type="button" class="cmx-al-pb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>'
-          + '<span><b>' + (esMovil ? 'Notificarme en este celular' : 'Notificarme en esta computadora') + '</b><small>Sin dejar tu correo</small></span></button>'
-          + '<p class="cmx-al-msg" role="status" aria-live="polite" hidden></p><p class="cmx-al-o"><span>o por correo</span></p>';
-        win.querySelector('.cmx-al-tx').insertAdjacentElement('afterend', caja);
-        caja.querySelector('.cmx-al-pb').addEventListener('click', function () {
-          var bt = this, av = caja.querySelector('.cmx-al-msg');
-          bt.disabled = true;
-          pushAlta([producto], origen).then(function (r) {
-            if (r && r.ok) { listo = true; cierra(); aviso('Listo: te llega una notificación si baja de precio.'); return; }
-            bt.disabled = Notification.permission === 'denied';
-            av.hidden = false; av.className = 'cmx-al-msg is-mal'; av.textContent = errorDe(r);
-          });
-        });
-      } else if (pasosIOS) {
-        var d = document.createElement('details');
-        d.className = 'cmx-al-ios';
-        d.innerHTML = '<summary>¿Prefieres una notificación en tu iPhone?</summary><ol><li>Toca <b>Compartir</b> en Safari.</li><li>Elige <b>Agregar a pantalla de inicio</b>.</li><li>Abre comparalo.mx desde ese icono y toca «Avísame si baja».</li></ol>';
-        win.appendChild(d);
-      }
+      if (op && op.push) pintaPush(win, function () { return [producto]; }, origen, function () { listo = true; cierra(); });
 
       bd.addEventListener('click', function (e) { if (e.target === bd) cierra(); });
       bd.querySelector('.cmx-al-x').addEventListener('click', cierra);

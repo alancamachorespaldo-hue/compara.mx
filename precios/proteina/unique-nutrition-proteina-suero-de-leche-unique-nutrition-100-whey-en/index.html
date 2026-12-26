@@ -20,6 +20,7 @@
 <meta name="twitter:description" content="Precio de hoy de Unique Nutrition Proteína Suero de leche Unique: $827. En 29 días su mínimo fue $688 y su máximo $827. Te avisamos por correo si baja.">
 <meta name="twitter:image" content="https://http2.mlstatic.com/D_NQ_NP_883254-MLA112761696983_062026-F.jpg">
 <link rel="icon" type="image/png" href="/logopng.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <!-- PRECONNECT A LOS TRES ORIGENES QUE ESTA PAGINA ABRE SI O SI. El de
      mlstatic es el que importa: de ahi sale la foto del producto, que es el
      LCP de esta pagina, y sin esto el navegador no empieza el DNS/TLS hasta
@@ -44,7 +45,7 @@
      no lo tiene no se come un hueco en blanco esperando algo que no va a
      llegar. En el <head> y antes del primer pintado, o el hueco aparece tarde
      y el salto vuelve por otra puerta. -->
-<script>document.documentElement.className+=' cmx-js'</script>
+<script>document.documentElement.className+=' cmx-js'+('PushManager' in window&&window.Notification&&Notification.permission!=='denied'?' cmx-push':'')</script>
 </head>
 <body class="pp" data-pp-cat="proteina" data-pp-id="170">
 

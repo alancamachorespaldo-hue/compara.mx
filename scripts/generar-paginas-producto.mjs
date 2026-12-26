@@ -1095,6 +1095,7 @@ function pagina(p, s, r, dias, hoy, vecinos) {
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(img)}">
 <link rel="icon" type="image/png" href="/logopng.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <!-- PRECONNECT A LOS TRES ORIGENES QUE ESTA PAGINA ABRE SI O SI. El de
      mlstatic es el que importa: de ahi sale la foto del producto, que es el
      LCP de esta pagina, y sin esto el navegador no empieza el DNS/TLS hasta
@@ -1119,7 +1120,7 @@ ${JSON.stringify(ld)}
      no lo tiene no se come un hueco en blanco esperando algo que no va a
      llegar. En el <head> y antes del primer pintado, o el hueco aparece tarde
      y el salto vuelve por otra puerta. -->
-<script>document.documentElement.className+=' cmx-js'</script>
+<script>document.documentElement.className+=' cmx-js'+('PushManager' in window&&window.Notification&&Notification.permission!=='denied'?' cmx-push':'')</script>
 </head>
 <body class="pp" data-pp-cat="${esc(p.favKey)}" data-pp-id="${esc(p.id)}">
 

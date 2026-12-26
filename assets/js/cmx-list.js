@@ -617,7 +617,7 @@
         /* Para las alertas por correo: la MISMA pareja (categoría, id) con la que
            esta página escribe los guardados, que no siempre es la del histórico
            (ahí el id puede ser el de una variante). */
-        favKey: cfg.favKey || cfg.section, favId: p ? idPrecio(p, vv) : pid,
+        favKey: cfg.favKey || cfg.section, favId: p ? idPrecio(p, vv) : pid, favPid: pid,
         link: p ? (cfg.link(p, vv) || (tvend(p) || {}).link || '') : '', nombreFull: p ? full(p) : '',
       });
     }
@@ -654,6 +654,15 @@
       try { localStorage.setItem(k, JSON.stringify(m)); } catch (e) {}
       return val;
     }
+
+    /* Un aviso pedido desde la ventana del histórico enciende también su tarjeta. */
+    window.addEventListener('cmx:aviso-pedido', function (e) {
+      var d = e.detail || {}, pid = String(d.pid || '');
+      if (!byId[pid] || favs.has(pid)) return;
+      favs.add(pid); if (d.id !== pid) avisoVar(pid, d.id);
+      try { localStorage.setItem(favKey, JSON.stringify(Array.from(favs))); } catch (err) {}
+      syncMeta(); render();
+    });
 
     /* ── Listado ── */
     /* BUEN PRECIO PRIMERO (decisión de Alan, dic-2026), en las páginas con tarjeta de veredicto.

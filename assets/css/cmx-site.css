@@ -576,6 +576,13 @@ li.cmx-verif::before { content: none; }
 .cmx-al-o { display: flex; align-items: center; gap: 10px; margin: 14px 0 10px; font-size: 12.5px; color: var(--tx3, #64748B); }
 .cmx-al-o::before, .cmx-al-o::after { content: ''; flex: 1; height: 1px; background: #E2E8E4; }
 .cmx-al-push ~ .cmx-al-form .cmx-al-go { background: #fff; color: var(--ac, #006847); box-shadow: inset 0 0 0 1.5px var(--ac, #006847); }
+/* En la ventana del histórico el hueco es angosto: el botón va más bajo y el texto más chico. */
+.cmx-al--mini .cmx-al-pb { min-height: 50px; padding: 8px 12px; gap: 10px; }
+.cmx-al--mini .cmx-al-pb b { font-size: 14px; }
+.cmx-al--mini .cmx-al-pb small { font-size: 12px; }
+.cmx-al--mini .cmx-al-o { margin: 4px 0 0; justify-content: center; }
+.cmx-al--mini .cmx-al-o::before, .cmx-al--mini .cmx-al-o::after { content: none; }
+.cmx-al-oc { min-height: 36px; padding: 0 10px; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--ac, #006847); text-decoration: underline; cursor: pointer; }
 .cmx-al-ios { margin-top: 12px; padding-top: 10px; border-top: 1px solid #E2E8E4; font-size: 13.5px; line-height: 1.55; }
 .cmx-al-ios summary { cursor: pointer; font-weight: 700; color: var(--ac, #006847); min-height: 32px; }
 .cmx-al-ios ol { margin: 4px 0 0; padding-left: 20px; }

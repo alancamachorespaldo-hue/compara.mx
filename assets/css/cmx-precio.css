@@ -117,6 +117,9 @@
 .pp-alerta { margin: 20px 0 26px; }
 .cmx-js .pp-alerta { min-height: 180px; }
 @media (max-width: 560px) { .cmx-js .pp-alerta { min-height: 218px; } }
+/* Con la opción de notificación (`.cmx-push`, la pone el mismo script del <head>): medidos 249 y 305. */
+.cmx-push .pp-alerta { min-height: 249px; }
+@media (max-width: 560px) { .cmx-push .pp-alerta { min-height: 305px; } }
 .pp-alerta .cmx-al { margin: 0; }
 /* El campo y el botón en la MISMA fila también en móvil (el modo compacto de
    cmx-alertas los apila, que aquí sube el alto en vez de bajarlo) y el texto

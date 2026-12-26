@@ -73,7 +73,13 @@
            y con el texto largo empujaba el precio fuera de la primera
            pantalla, que es lo único que la persona vino a ver. */
         texto: 'Te escribimos solo cuando baje, nunca a diario.',
+        textoPush: 'Elige cómo quieres enterarte. Solo cuando baje, nunca a diario.',
         cta: 'Avísame',
+        push: true,
+        pushListo: function () {
+          ga('avisame_si_baja', { page_section: 'pagina_producto', product_name: datos().nombre });
+          pintaYaPedido();
+        },
         origen: 'pagina_producto',
         productos: function () { return [datos()]; },
         hecho: function () {

@@ -20,6 +20,7 @@
 <meta name="twitter:description" content="Precio de hoy de HP OmniBook 17 Core Ultra 7-258V 32GB 1TB Touch FHD: $26,745. En 29 días su mínimo fue $24,658 y su máximo $26,825.">
 <meta name="twitter:image" content="https://http2.mlstatic.com/D_NQ_NP_2X_724100-MLA114604624319_072026-F.webp">
 <link rel="icon" type="image/png" href="/logopng.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <!-- PRECONNECT A LOS TRES ORIGENES QUE ESTA PAGINA ABRE SI O SI. El de
      mlstatic es el que importa: de ahi sale la foto del producto, que es el
      LCP de esta pagina, y sin esto el navegador no empieza el DNS/TLS hasta
@@ -44,7 +45,7 @@
      no lo tiene no se come un hueco en blanco esperando algo que no va a
      llegar. En el <head> y antes del primer pintado, o el hueco aparece tarde
      y el salto vuelve por otra puerta. -->
-<script>document.documentElement.className+=' cmx-js'</script>
+<script>document.documentElement.className+=' cmx-js'+('PushManager' in window&&window.Notification&&Notification.permission!=='denied'?' cmx-push':'')</script>
 </head>
 <body class="pp" data-pp-cat="laptops" data-pp-id="53">
 

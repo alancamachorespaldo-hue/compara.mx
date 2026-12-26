@@ -632,7 +632,7 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   —un 1 TB leído como 1 GB, dato de la base pendiente de arreglar—. Vale para las 24 categorías
   con `cmx-list`.
 - **LAS DE HONOR VAN PRIMERO EN EL LISTADO (22-dic-2026, decisión de Alan).** Salvo en las páginas
-  con `tarjeta: 'veredicto'` (Consolas, Celulares Android, iPhone, Tablets, Laptops, Televisiones, Streaming, Lentes inteligentes, Freidoras, Controles, Cafeteras, Juegos, Audífonos, Smartwatches, Bocinas, Refrigeradores, Lavadoras, Ollas, suplementos y bicis): ahí el orden es «Buen precio primero» y
+  con `tarjeta: 'veredicto'` (Consolas, Celulares Android, iPhone, Tablets, Laptops, Televisiones, Streaming, Lentes inteligentes, Freidoras, Controles, Cafeteras, Juegos, Audífonos, Smartwatches, Bocinas, Refrigeradores, Lavadoras, Ollas, Salas, suplementos y bicis): ahí el orden es «Buen precio primero» y
   manda el precio (24-dic-2026). HONOR es la segunda
   tienda del sitio y sus fichas quedaban repartidas por el listado según lo completas que
   estuvieran, así que quien venía buscando una HONOR tenía que bajar a encontrarla. `sorted()` de
@@ -1682,6 +1682,10 @@ librerías), `supabase/alertas-push.sql` (3 tablas), `/sw.js`, `/manifest.webman
   suscripciones dejan de servir y hay que cambiar `PUSH_KEY`.
 - **Se ofrece donde la página declara `tarjeta: 'veredicto'`** (hoy Consolas), que además enlaza el
   manifest. Al pasar otra categoría a esa tarjeta entra sola; falta solo la línea del manifest.
+- **Tres sitios, una sola pieza (`pintaPush`)**: la ventana de la tarjeta, la del histórico (debajo del
+  botón de compra, con el correo plegado) y la página de precio de cada producto. En los dos últimos sale
+  si la página enlaza el manifest, que es la marca de «activado»; guías y `/ofertas/` no lo llevan. Un
+  aviso pedido en el histórico enciende su tarjeta (`cmx:aviso-pedido`).
 - **`/sw.js` no guarda nada en caché ni intercepta peticiones**: enseñaría precios viejos.
 - **En iPhone solo funciona desde la pantalla de inicio** (lo impone Apple). En Safari se ofrece el
   correo y los tres pasos para agregarla.
@@ -1702,7 +1706,7 @@ no casaba con ninguna bajada y ese aviso no salía nunca. `idPrecio()` de `cmx-l
 (con `cfg.histId`) y `cmx-aviso-var:<favKey>` recuerda cuál se pidió, para poder quitarlo. Los pedidos
 antes, y los de las guías, se resuelven con `modelos` de `assets/data/avisos/<favKey>.json`.
 
-**Tarjeta «veredicto» y `<main class="cl cl--v">`** (Consolas, Celulares Android, iPhone, Tablets, Laptops, Televisiones, Streaming, Lentes inteligentes, Freidoras, Controles, Cafeteras, Juegos, Audífonos, Smartwatches, Bocinas, Refrigeradores, Lavadoras, Ollas, los cinco listados de suplementos y las bicis eléctricas, de montaña y de ruta, para copiar a las demás): en escritorio
+**Tarjeta «veredicto» y `<main class="cl cl--v">`** (Consolas, Celulares Android, iPhone, Tablets, Laptops, Televisiones, Streaming, Lentes inteligentes, Freidoras, Controles, Cafeteras, Juegos, Audífonos, Smartwatches, Bocinas, Refrigeradores, Lavadoras, Ollas, Salas, los cinco listados de suplementos y las bicis eléctricas, de montaña y de ruta, para copiar a las demás): en escritorio
 de 1200 px o más, el contador y las notas suben al hueco junto a «Filtros» y las tarjetas empiezan
 debajo de la barra. Con chips de filtro puestos, el texto vuelve a su renglón.
 
