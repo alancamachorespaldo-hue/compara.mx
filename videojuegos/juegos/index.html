@@ -396,7 +396,8 @@ const productos = [
       "formato": "Físico",
       "anio": "2025",
       "genero": "Acción-Aventura",
-      "multijugador": "No"
+      "multijugador": "No",
+      "desarrollador": "Nintendo"
     },
     linkAmz: null,
     precioAmz: null,
@@ -1049,7 +1050,8 @@ const productos = [
       "formato": "Físico",
       "anio": "2025",
       "genero": "Carreras",
-      "multijugador": "No"
+      "multijugador": "No",
+      "desarrollador": "Outright Games"
     },
     linkAmz: null,
     precioAmz: null,
@@ -1523,7 +1525,8 @@ const productos = [
       "formato": "Físico",
       "desarrollador": "Rockstar Games",
       "anio": "2026",
-      "genero": "Acción"
+      "genero": "Acción",
+      "multijugador": "No"
     },
     linkAmz: null,
     precioAmz: null,
@@ -1562,7 +1565,8 @@ const productos = [
       "formato": "Físico",
       "desarrollador": "Rockstar Games",
       "anio": "2026",
-      "genero": "Acción"
+      "genero": "Acción",
+      "multijugador": "No"
     },
     linkAmz: null,
     precioAmz: null,
@@ -4286,6 +4290,47 @@ const productos = [
     linkAmz: null,
     precioAmz: null,
     precio: 899,
+  },
+  {
+    id: 196,
+    mlId: null,
+    nombre: "Ps4 - Troll - Juego Fisico - Original -",
+    marca: null,
+    img: "https://http2.mlstatic.com/D_NQ_NP_932398-MLA100045836513_122025-F.jpg",
+    linkML: "https://meli.la/1ug8uAE",
+    precioML: 379,
+    vendidos: null,
+    estrellas: null,
+    especs: {
+      "formato": "Físico",
+      "genero": "Acción, Aventura",
+      "desarrollador": "Maximum games",
+      "anio": "2017",
+      "multijugador": "No",
+      "plataforma": "Sony"
+    },
+    linkAmz: null,
+    precioAmz: null,
+    precio: 379,
+  },
+  {
+    id: 197,
+    mlId: null,
+    nombre: "Protector Juegos Retro Caja Acrílica Mario Kart",
+    marca: "Retro",
+    img: "https://http2.mlstatic.com/D_NQ_NP_646122-MLA106388211654_022026-F.jpg",
+    linkML: "https://meli.la/2MgJndc",
+    precioML: 209,
+    vendidos: null,
+    estrellas: null,
+    especs: {
+      "formato": "Físico",
+      "genero": "Aventura",
+      "plataforma": "Nintendo 64"
+    },
+    linkAmz: null,
+    precioAmz: null,
+    precio: 209,
   },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
