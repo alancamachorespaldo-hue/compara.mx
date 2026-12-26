@@ -623,7 +623,7 @@ footer strong{color:var(--tx2)}
 
     <!-- Optimum Nutrition 600g (Amazon) -->
     <div class="pcard">
-      <div class="pcard-img"><img src="https://m.media-amazon.com/images/I/71IBf0W5hsL._AC_SX679_.jpg" alt="Optimum Nutrition Creatina 600g Amazon" loading="lazy" onerror="this.style.opacity='.15'"></div>
+      <div class="pcard-img" aria-hidden="true" style="font-size:56px">💪</div>
       <div class="pcard-body">
         <div class="pcard-badges"><span class="badge b-amz">AMZ</span><span class="badge b-val">Marca #1 mundial</span></div>
         <div class="pcard-nombre">Optimum Nutrition Creatina en Polvo Sin Sabor 600g · 120 porciones</div>
@@ -951,10 +951,10 @@ window.location.href='/suplementos/creatina/';
 
 /* --- Creatinas relacionadas con esta guía (monohidratadas puras) --- */
 var creLeft=[
-{id:2,n:'Creatina Monohidratada Micronizada en Polvo 450 g',p:298,chip:'Micronizada · 450 g · 100% pura',img:'https://http2.mlstatic.com/D_NQ_NP_2X_674486-MLA99371896502_112025-F.webp'},
-{id:13,n:'Oby Vitaminas Creatina Monohidratada Micronizada 500 g',p:279,chip:'Micronizada · 500 g · 100% pura',img:'https://http2.mlstatic.com/D_NQ_NP_2X_784074-MLA105110572804_012026-F.webp'},
-{id:35,n:'Bulk Power Creatina Monohidratada Micronizada 500 g',p:207.72,chip:'Micronizada · 500 g · Mejor costo',img:'https://http2.mlstatic.com/D_NQ_NP_2X_667868-MLA115309859643_072026-F.webp'},
-{id:50,n:'Optimum Nutrition Creatina en Polvo Sin Sabor 300 g',p:323.1,chip:'Micronizada · 300 g · Marca reconocida',img:'https://m.media-amazon.com/images/I/61JcLq9daNL._AC_SX679_.jpg'}
+{cmx:'creatina:2',id:2,n:'Creatina Monohidratada Micronizada en Polvo 450 g',p:298,chip:'Micronizada · 450 g · 100% pura',img:'https://http2.mlstatic.com/D_NQ_NP_2X_674486-MLA99371896502_112025-F.webp'},
+{cmx:'creatina:13',id:13,n:'Oby Vitaminas Creatina Monohidratada Micronizada 500 g',p:298,chip:'Micronizada · 500 g · 100% pura',img:'https://http2.mlstatic.com/D_NQ_NP_2X_784074-MLA105110572804_012026-F.webp'},
+{cmx:'creatina:35',id:35,n:'Bulk Power Creatina Monohidratada Micronizada 500 g',p:194,chip:'Micronizada · 500 g · Mejor costo',img:'https://http2.mlstatic.com/D_NQ_NP_2X_667868-MLA115309859643_072026-F.webp'},
+{cmx:'creatina:85',id:85,n:'Suplemento alimenticio de creatina en polvo Optimum Nutrition, 300 g',p:443,chip:'Micronizada · 300 g · Marca reconocida',img:'https://http2.mlstatic.com/D_NQ_NP_972678-MLA98071856096_112025-F.jpg'}
 ];
 var leftList=document.getElementById('aside-left-list');
 if(leftList)creLeft.forEach(function(c){mkCardLeft(c,leftList);});

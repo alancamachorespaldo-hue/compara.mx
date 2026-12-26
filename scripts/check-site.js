@@ -144,6 +144,13 @@ for (const abs of walk(ROOT)) {
       if (/^(?:\s|<[^>]*>)*~?\$\d/.test(m[1]) && !/meli\.la|Mercado Libre|\(ML\)/.test(m[1])) err(file, `precio junto a un botón que solo va a Amazon: ${m[1].replace(/<[^>]*>/g, '').trim().slice(0, 40)}`);
   }
 
+  // Ninguna foto servida desde Amazon en guías y artículos (26-dic-2026): su programa no deja usarlas
+  // fuera de su API. Va la de Mercado Libre del mismo producto. Los listados no se miran aquí: su
+  // foto sale de la base y un producto oculto puede conservar la vieja sin que nadie la vea.
+  if (/^(guias|guias-compra|bicis\/[^/]+|suplementos\/([^/]+\/)?[^/]+-[^/]+)\/.*index\.html$/.test(file.replace(/\\/g, '/')))
+    for (const m of html.matchAll(/https?:\/\/[\w.-]*(?:media-amazon|ssl-images-amazon)\.com\/[^"'\s)]+/g))
+      err(file, `foto de Amazon: ${m[0].slice(0, 80)}`);
+
   for (const m of html.matchAll(/href="([^"#?]+\.html)(?:[#?][^"]*)?"/g)) {
     const h = m[1];
     if (/^https?:\/\//.test(h) && !/comparalo\.mx/.test(h)) continue;
