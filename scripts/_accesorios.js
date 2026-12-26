@@ -5,6 +5,7 @@
  */
 const ACCESORIO = {
   tecnologia_bocinas: /^(?:pared|de mesa|soporte)\b/i,
+  refrigeradores: /^bomba\b/i,
   videojuegos_juegos: /amiibo|protector/i,
 };
 export const esAccesorio = (clave, nombre) => !!(ACCESORIO[clave] && ACCESORIO[clave].test(nombre || ''));
