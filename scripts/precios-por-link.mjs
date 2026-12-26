@@ -75,6 +75,9 @@ const APLICAR = process.argv.includes('--aplicar');
 const FORZAR = process.argv.includes('--forzar');
 const TODAS = process.argv.includes('--todas');
 const CATS_ARG = (arg('categoria', '') || '').split(',').filter(Boolean);
+// --solo=categoria:id,… revisa nada más esos productos (el resto del reporte se queda como estaba).
+const SOLO_ARG = process.argv.find(a => a.startsWith('--solo='))?.slice(7);
+const SOLO = SOLO_ARG ? new Set(SOLO_ARG.split(',').map(x => x.trim()).filter(Boolean)) : null;
 const CONCURRENCIA = Math.max(1, Math.min(8, Number(arg('concurrencia', 4))));
 const MAX_SALTO = Math.max(1, Number(arg('max-salto', 25))) / 100;
 const UMBRAL = Number(arg('umbral', 2));
@@ -103,6 +106,15 @@ const PARECIDO_MIN = 20;
  * un nombre mal escrito, es otro producto.
  */
 const PARECIDO_DEFECTO = 60;
+/**
+ * LA TARJETA POR DEFECTO PUEDE NO TRAER CATÁLOGO (26-dic-2026). Ese día era una publicación suelta
+ * («Birdman Proteína Falcon 1.9kg + Creatina…»), con mlId en null, así que contar catálogos
+ * repetidos no la veía: 65 productos muertos se quedaron a la venta como «salto» y cinco acabaron
+ * anunciando el precio de la proteína. Sin catálogo se reconoce por el TÍTULO: el mismo en al menos
+ * DEFECTO_MIN productos que no se le parecen en nada. El producto que de verdad es ese (aquí,
+ * proteina/370) se salva porque su nombre sí se parece.
+ */
+const DEFECTO_MIN = 3;
 
 // Estados de caída, los de aquí y los que pudo dejar revisar-disponibilidad.js: la racha de
 // _dispFallos es la misma cola, venga de la capa de catálogo o de esta.
@@ -259,6 +271,7 @@ async function main() {
     for (const p of (db[cat] ?? [])) {
       if (p.activo === false || p._eliminado === true || !publicado(p)) continue;
       if (!p.linkML) { sinLink++; continue; }
+      if (SOLO && !SOLO.has(cat + ':' + p.id)) continue;
       tareas.push({ cat, p });
     }
   }
@@ -297,10 +310,24 @@ async function main() {
   })();
   for (const m of previoDefecto) cuenta[m] = Math.max(cuenta[m] || 0, 2);
 
+  // Lo mismo por título, para la tarjeta que no trae catálogo (ver DEFECTO_MIN).
+  const previoTitulos = (() => {
+    try { return JSON.parse(readFileSync(REPORT_PATH, 'utf8')).tarjetaDefectoTitulos ?? []; } catch { return []; }
+  })();
+  const claveTitulo = r => (r && r.ok && !r.mlId && r.titulo ? palabras(r.titulo).join(' ') : null);
+  const similitud = (p, r) => Math.round(100 * parecido((p.marca || '') + ' ' + p.nombre, r.titulo));
+  const ajenosPorTitulo = {};
+  tareas.forEach((x, i) => {
+    const k = claveTitulo(brutos[i]);
+    if (k && similitud(x.p, brutos[i]) < PARECIDO_MIN) ajenosPorTitulo[k] = (ajenosPorTitulo[k] || 0) + 1;
+  });
+  const titulosDefecto = new Set([...previoTitulos,
+    ...Object.keys(ajenosPorTitulo).filter(k => ajenosPorTitulo[k] >= DEFECTO_MIN)]);
+
   // 3. Clasificar (sin tocar nada todavía: primero hay que ver los totales, que es lo que mira el freno)
   const clasificar = (t, r) => {
     const p = t.p;
-    const sim = Math.round(100 * parecido((p.marca || '') + ' ' + p.nombre, r.titulo));
+    const sim = similitud(p, r);
     const base = typeof p.precioML === 'number' && p.precioML > 0 ? p.precioML : null;
 
     const fila = {
@@ -344,6 +371,12 @@ async function main() {
       fila.estado = 'tarjeta_defecto';
       fila.detalle = 'el producto ya no existe: el enlace acaba en las búsquedas recientes de la cuenta'
         + (ajena ? ' (abre ' + r.mlId + ', no ' + p.mlId + ')' : '');
+      return fila;
+    }
+    if (titulosDefecto.has(claveTitulo(r)) && sim < PARECIDO_DEFECTO) {
+      fila.estado = 'tarjeta_defecto';
+      fila.detalle = 'el producto ya no existe: el enlace acaba en las búsquedas recientes de la cuenta'
+        + ' (abre «' + String(r.titulo).slice(0, 50) + '»)';
       return fila;
     }
     if (r.mlId && p.mlId && r.mlId !== p.mlId && sim < PARECIDO_MIN) {
@@ -690,9 +723,9 @@ async function main() {
   // 7. Reporte — ACUMULA: revisar una categoría suelta no borra lo que se sabe de las demás.
   let previo = null;
   try { previo = JSON.parse(readFileSync(REPORT_PATH, 'utf8')); } catch { /* no había */ }
-  const deOtras = (previo?.productos ?? []).filter(p => !claves.includes(p.categoria));
+  const deOtras = (previo?.productos ?? []).filter(p => SOLO ? !SOLO.has(p.categoria + ':' + p.id) : !claves.includes(p.categoria));
   const revisadas = { ...(previo?.revisadas ?? {}) };
-  for (const cat of claves) revisadas[cat] = HOY;
+  if (!SOLO) for (const cat of claves) revisadas[cat] = HOY;
   const porCategoria = {};
   for (const f of filas) {
     const c = (porCategoria[f.categoria] ??= { total: 0, ok: 0, sin_cambio: 0, pausada: 0, tarjeta_defecto: 0, link_roto: 0, link_otro: 0, salto: 0, sin_precio: 0, error: 0 });
@@ -708,6 +741,7 @@ async function main() {
       ...previoDefecto,
       ...filas.filter(f => f.estado === 'tarjeta_defecto' && f.mlIdEnLink).map(f => f.mlIdEnLink),
     ])],
+    tarjetaDefectoTitulos: [...titulosDefecto],
     api: { ...api, mensaje: api.viva ? 'la API volvió, se puede retomar ml-update.js' : 'la API sigue cerrada' },
     diasGracia: DIAS_GRACIA,
     // La cola que hay que seguir mirando: pausadas con los días que les quedan antes de borrarse.
@@ -720,8 +754,11 @@ async function main() {
       categoria: f.categoria, titulo: f.titulo, id: f.id, nombre: f.nombre,
       estado: f.estado, detalle: f.detalle, accion: f.accion,
     })),
-    totales, porCategoria: { ...(previo?.porCategoria ?? {}), ...porCategoria },
+    totales, porCategoria: { ...(previo?.porCategoria ?? {}), ...(SOLO ? {} : porCategoria) },
     productos: [...filas.map(f => ({ ...f, fecha: HOY })), ...deOtras],
+    // Una revisión suelta no es "la última corrida": el resumen que enseña el Centro se conserva.
+    ...(SOLO && previo ? Object.fromEntries(['fecha', 'generado', 'aplicado', 'escribio', 'frenado', 'categorias', 'totales', 'enGracia', 'borrados']
+      .filter(k => k in previo).map(k => [k, previo[k]])) : {}),
   }, null, 2), 'utf8');
 
   // 8. Informe en pantalla

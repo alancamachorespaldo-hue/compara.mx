@@ -105,6 +105,11 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   la tarjeta por defecto era `MLM29490409`, una proteína Isolate (de cuando se armó el alta de
   `/suplementos/proteina/`), no las gafas. Por eso `precios-por-link.mjs` la detecta por repetición
   y la recuerda en `tarjetaDefecto` en vez de llevar el ID escrito: no hay un ID fijo que buscar.
+  **Y puede venir SIN catálogo** (26-dic-2026): ese día era una publicación suelta, la proteína
+  «Birdman Falcon 1.9kg + Creatina», con `mlId` en null, así que 65 productos muertos pasaron por
+  `salto` y cinco anunciaron el precio de la proteína. Ahora también se reconoce por TÍTULO: el
+  mismo en 3 o más productos que no se le parecen (`DEFECTO_MIN`, recordado en
+  `tarjetaDefectoTitulos`). `--solo=categoria:id,…` revisa nada más esos productos.
   Hasta el 25-nov-2026 esto se trataba como `link_roto` —se retiraba el enlace y el producto se
   quedaba esperando uno que nunca iba a llegar—; ese día Alan lo aclaró, se borraron a mano los 8
   celulares que seguían en esa cola y la corrida pasó a borrarlos sola.
