@@ -561,11 +561,18 @@ export function agregarProductos(abs, varName, tipo, productos, opts = {}) {
   try { actuales = new Function('return ' + arrayText)(); } catch (e) {
     return { ok: false, motivo: `el array de la página no se pudo leer (${e.message})`, ...vacio };
   }
-  if (!Array.isArray(actuales) || !actuales.length) {
+  if (!Array.isArray(actuales)) {
+    return { ok: false, motivo: 'el array de la página no es una lista', ...vacio };
+  }
+  /* Página sin ningún producto de ML todavía (teclados y mouse arrancó solo con Temu, 26-dic-2026):
+     no hay de quién copiar el esquema, así que se usa la tarjeta plana estándar, la misma que
+     llevan controles, consolas o freidoras. Solo si el llamador la pide (`opts.esquemaVacio`):
+     una página que perdió sus productos por error no debe recibir un esquema inventado. */
+  if (!actuales.length && !opts.esquemaVacio) {
     return { ok: false, motivo: 'la página no tiene ningún producto del que copiar el esquema', ...vacio };
   }
 
-  const esquema = Object.keys(actuales[0]);
+  const esquema = actuales.length ? Object.keys(actuales[0]) : [...opts.esquemaVacio];
   /* Claves a FORZAR aunque el primer producto de la página no las tenga. Hace falta para la clave
      `ofertas` de una ficha solo-HONOR (una tienda que no es ML): la tarjeta de cmx-list pinta la caja
      de HONOR leyendo `ofertas`, pero el esquema se copia del primer producto —que no la tiene— así que
