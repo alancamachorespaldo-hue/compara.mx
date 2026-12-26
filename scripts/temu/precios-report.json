@@ -1,64 +1,36 @@
 {
- "fecha": "2026-12-25",
- "generado": "2026-12-25T19:48:56.824Z",
+ "fecha": "2026-12-26",
+ "generado": "2026-12-26T17:19:43.017Z",
  "tope": 0.5,
  "categorias": {
   "cafeteras": {
-   "cambios": [],
-   "saltos": [],
-   "fallos": [],
-   "retirados": [],
-   "vuelven": [],
-   "sinLectura": 0,
-   "igual": 16
-  },
-  "freidoras": {
-   "cambios": [],
-   "saltos": [],
-   "fallos": [],
-   "retirados": [],
-   "vuelven": [],
-   "sinLectura": 0,
-   "igual": 9
-  },
-  "hogar_salas": {
-   "cambios": [],
-   "saltos": [],
-   "fallos": [],
-   "retirados": [],
-   "vuelven": [],
-   "sinLectura": 0,
-   "igual": 8
-  },
-  "mascotas_perros_juguetes": {
-   "cambios": [],
-   "saltos": [],
-   "fallos": [],
-   "retirados": [],
-   "vuelven": [],
-   "sinLectura": 0,
-   "igual": 19
-  },
-  "mascotas_perros_ropa": {
-   "cambios": [],
-   "saltos": [],
-   "fallos": [],
-   "retirados": [],
-   "vuelven": [],
-   "sinLectura": 0,
-   "igual": 15
-  },
-  "mascotas_perros_transportadoras": {
-   "cambios": [],
-   "saltos": [],
-   "fallos": [],
-   "retirados": [],
-   "vuelven": [],
-   "sinLectura": 0,
-   "igual": 20
-  },
-  "ollas": {
-   "cambios": [],
+   "cambios": [
+    {
+     "goodsId": "601099659129094",
+     "antes": 238.33,
+     "ahora": 252.45
+    },
+    {
+     "goodsId": "601105000522885",
+     "antes": 493.87,
+     "ahora": 509.98
+    },
+    {
+     "goodsId": "604701026288345",
+     "antes": 517.61,
+     "ahora": 517.55
+    },
+    {
+     "goodsId": "601099692563782",
+     "antes": 509.74,
+     "ahora": 507.77
+    },
+    {
+     "goodsId": "601101785000416",
+     "antes": 774.78,
+     "ahora": 763.71
+    }
+   ],
    "saltos": [],
    "fallos": [],
    "retirados": [],
@@ -66,12 +38,37 @@
    "sinLectura": 0,
    "igual": 11
   },
-  "tecnologia_audifonos": {
+  "freidoras": {
    "cambios": [
     {
-     "goodsId": "605131865223886",
-     "antes": 61.58,
-     "ahora": 82.69
+     "goodsId": "601099529488255",
+     "antes": 755.01,
+     "ahora": 1088.01
+    },
+    {
+     "goodsId": "601099575054522",
+     "antes": 1819.55,
+     "ahora": 1442.89
+    },
+    {
+     "goodsId": "601099875378761",
+     "antes": 1525.18,
+     "ahora": 1525.5
+    },
+    {
+     "goodsId": "601099602292956",
+     "antes": 1116.68,
+     "ahora": 1109.73
+    },
+    {
+     "goodsId": "607995954052104",
+     "antes": 606.2,
+     "ahora": 625.92
+    },
+    {
+     "goodsId": "601100669583309",
+     "antes": 901,
+     "ahora": 880.72
     }
    ],
    "saltos": [],
@@ -79,24 +76,359 @@
    "retirados": [],
    "vuelven": [],
    "sinLectura": 0,
-   "igual": 23
+   "igual": 3
+  },
+  "hogar_salas": {
+   "cambios": [
+    {
+     "goodsId": "601104685034040",
+     "antes": 5146.55,
+     "ahora": 6096.82
+    },
+    {
+     "goodsId": "601104713605594",
+     "antes": 4583.6,
+     "ahora": 4531.33
+    }
+   ],
+   "saltos": [],
+   "fallos": [],
+   "retirados": [],
+   "vuelven": [],
+   "sinLectura": 0,
+   "igual": 6
+  },
+  "mascotas_perros_juguetes": {
+   "cambios": [
+    {
+     "goodsId": "605673584712687",
+     "antes": 160.35,
+     "ahora": 156.08
+    },
+    {
+     "goodsId": "601104191946491",
+     "antes": 178.55,
+     "ahora": 148.03
+    },
+    {
+     "goodsId": "606156986661123",
+     "antes": 82.17,
+     "ahora": 65.41
+    },
+    {
+     "goodsId": "601105512270589",
+     "antes": 205.86,
+     "ahora": 205.74
+    }
+   ],
+   "saltos": [],
+   "fallos": [],
+   "retirados": [],
+   "vuelven": [],
+   "sinLectura": 0,
+   "igual": 15
+  },
+  "mascotas_perros_ropa": {
+   "cambios": [
+    {
+     "goodsId": "601099514700807",
+     "antes": 222.66,
+     "ahora": 127.21
+    },
+    {
+     "goodsId": "601099677542960",
+     "antes": 77.99,
+     "ahora": 96.77
+    },
+    {
+     "goodsId": "606836715583493",
+     "antes": 122.98,
+     "ahora": 122.97
+    }
+   ],
+   "saltos": [],
+   "fallos": [],
+   "retirados": [],
+   "vuelven": [],
+   "sinLectura": 0,
+   "igual": 12
+  },
+  "mascotas_perros_transportadoras": {
+   "cambios": [
+    {
+     "goodsId": "601099528853115",
+     "antes": 454.82,
+     "ahora": 430.02
+    },
+    {
+     "goodsId": "601105480555010",
+     "antes": 1382.34,
+     "ahora": 1382.72
+    },
+    {
+     "goodsId": "601100472691428",
+     "antes": 433.2,
+     "ahora": 430.64
+    },
+    {
+     "goodsId": "601099559599141",
+     "antes": 322.81,
+     "ahora": 340.81
+    },
+    {
+     "goodsId": "606129287483155",
+     "antes": 121.3,
+     "ahora": 181.83
+    },
+    {
+     "goodsId": "601101638132753",
+     "antes": 381.35,
+     "ahora": 382.23
+    },
+    {
+     "goodsId": "601099580694337",
+     "antes": 569.04,
+     "ahora": 562.41
+    },
+    {
+     "goodsId": "601102086438805",
+     "antes": 651.82,
+     "ahora": 644.46
+    },
+    {
+     "goodsId": "606781954726816",
+     "antes": 99.1,
+     "ahora": 103.41
+    }
+   ],
+   "saltos": [],
+   "fallos": [],
+   "retirados": [],
+   "vuelven": [],
+   "sinLectura": 0,
+   "igual": 11
+  },
+  "ollas": {
+   "cambios": [
+    {
+     "goodsId": "605926551571036",
+     "antes": 690.54,
+     "ahora": 688.97
+    },
+    {
+     "goodsId": "606111570699612",
+     "antes": 391.42,
+     "ahora": 387.43
+    },
+    {
+     "goodsId": "606018759140833",
+     "antes": 525.15,
+     "ahora": 525.25
+    },
+    {
+     "goodsId": "606499644515769",
+     "antes": 646.1,
+     "ahora": 632.93
+    },
+    {
+     "goodsId": "607966157708498",
+     "antes": 850.69,
+     "ahora": 848.62
+    },
+    {
+     "goodsId": "606051625740176",
+     "antes": 608.11,
+     "ahora": 586.11
+    },
+    {
+     "goodsId": "601102697551931",
+     "antes": 328.62,
+     "ahora": 354.16
+    }
+   ],
+   "saltos": [],
+   "fallos": [],
+   "retirados": [],
+   "vuelven": [],
+   "sinLectura": 0,
+   "igual": 4
+  },
+  "tecnologia_audifonos": {
+   "cambios": [
+    {
+     "goodsId": "601099581924745",
+     "antes": 112.09,
+     "ahora": 109.1
+    },
+    {
+     "goodsId": "601099558548820",
+     "antes": 72.73,
+     "ahora": 76.86
+    },
+    {
+     "goodsId": "601099555409505",
+     "antes": 103.25,
+     "ahora": 100.47
+    },
+    {
+     "goodsId": "601099594135798",
+     "antes": 182.09,
+     "ahora": 171.17
+    },
+    {
+     "goodsId": "601100120816126",
+     "antes": 85.09,
+     "ahora": 86.78
+    },
+    {
+     "goodsId": "604736677849648",
+     "antes": 38.32,
+     "ahora": 38.31
+    },
+    {
+     "goodsId": "607993605285783",
+     "antes": 82.38,
+     "ahora": 88.19
+    },
+    {
+     "goodsId": "608113864355784",
+     "antes": 86.29,
+     "ahora": 82.38
+    },
+    {
+     "goodsId": "605136160193145",
+     "antes": 56.41,
+     "ahora": 60.01
+    },
+    {
+     "goodsId": "605645013128815",
+     "antes": 91,
+     "ahora": 88.46
+    },
+    {
+     "goodsId": "604583719972405",
+     "antes": 104.42,
+     "ahora": 98.62
+    },
+    {
+     "goodsId": "605037107462262",
+     "antes": 67.07,
+     "ahora": 67.06
+    },
+    {
+     "goodsId": "606823394427093",
+     "antes": 99.22,
+     "ahora": 100.1
+    },
+    {
+     "goodsId": "607007037848542",
+     "antes": 139,
+     "ahora": 145.8
+    },
+    {
+     "goodsId": "608665767618536",
+     "antes": 67.8,
+     "ahora": 66.64
+    }
+   ],
+   "saltos": [],
+   "fallos": [],
+   "retirados": [],
+   "vuelven": [],
+   "sinLectura": 0,
+   "igual": 9
   },
   "tecnologia_bocinas": {
    "cambios": [
     {
+     "goodsId": "602296868013981",
+     "antes": 69.43,
+     "ahora": 69.98
+    },
+    {
      "goodsId": "601099542896453",
-     "antes": 66.25,
-     "ahora": 66.14
+     "antes": 66.14,
+     "ahora": 66.27
+    },
+    {
+     "goodsId": "605063145724227",
+     "antes": 106.35,
+     "ahora": 118.12
+    },
+    {
+     "goodsId": "607782816328239",
+     "antes": 100.21,
+     "ahora": 105.73
+    },
+    {
+     "goodsId": "604800565508629",
+     "antes": 336.84,
+     "ahora": 343.07
     },
     {
      "goodsId": "605746834077695",
-     "antes": 363.17,
-     "ahora": 257.86
+     "antes": 257.86,
+     "ahora": 363.17
+    },
+    {
+     "goodsId": "604806789859087",
+     "antes": 65.1,
+     "ahora": 64.52
+    },
+    {
+     "goodsId": "604605731703611",
+     "antes": 158.71,
+     "ahora": 159.31
+    },
+    {
+     "goodsId": "605359448119721",
+     "antes": 42.69,
+     "ahora": 37.45
+    },
+    {
+     "goodsId": "606159217993557",
+     "antes": 301.36,
+     "ahora": 300.49
+    },
+    {
+     "goodsId": "604863429722645",
+     "antes": 68.17,
+     "ahora": 68.15
+    },
+    {
+     "goodsId": "604893494541021",
+     "antes": 228.38,
+     "ahora": 227.48
+    },
+    {
+     "goodsId": "604409723511544",
+     "antes": 79.04,
+     "ahora": 88.64
+    },
+    {
+     "goodsId": "604403331375487",
+     "antes": 167.15,
+     "ahora": 160.14
+    },
+    {
+     "goodsId": "607775300094213",
+     "antes": 63.08,
+     "ahora": 61.92
+    },
+    {
+     "goodsId": "608398607281153",
+     "antes": 169.93,
+     "ahora": 165.29
     },
     {
      "goodsId": "601102910704229",
-     "antes": 315.2,
-     "ahora": 324.95
+     "antes": 324.95,
+     "ahora": 315.2
+    },
+    {
+     "goodsId": "608059707509756",
+     "antes": 250.31,
+     "ahora": 250.3
     }
    ],
    "saltos": [],
@@ -104,38 +436,186 @@
    "retirados": [],
    "vuelven": [],
    "sinLectura": 0,
-   "igual": 21
+   "igual": 6
   },
   "tecnologia_lentes": {
-   "cambios": [],
+   "cambios": [
+    {
+     "goodsId": "606274108364386",
+     "antes": 845.83,
+     "ahora": 735.08
+    },
+    {
+     "goodsId": "601104266631029",
+     "antes": 889.59,
+     "ahora": 857.75
+    },
+    {
+     "goodsId": "601104627062485",
+     "antes": 376.58,
+     "ahora": 374.55
+    },
+    {
+     "goodsId": "606055383845179",
+     "antes": 940.95,
+     "ahora": 932.38
+    },
+    {
+     "goodsId": "601105372997662",
+     "antes": 393.72,
+     "ahora": 313.67
+    },
+    {
+     "goodsId": "601103705325986",
+     "antes": 289.92,
+     "ahora": 300.65
+    },
+    {
+     "goodsId": "601105776166852",
+     "antes": 250.39,
+     "ahora": 233.1
+    },
+    {
+     "goodsId": "606811348392152",
+     "antes": 628.72,
+     "ahora": 625.53
+    },
+    {
+     "goodsId": "606799000390037",
+     "antes": 231.26,
+     "ahora": 229.23
+    },
+    {
+     "goodsId": "606271004626143",
+     "antes": 645.89,
+     "ahora": 651.17
+    }
+   ],
    "saltos": [],
    "fallos": [],
    "retirados": [],
    "vuelven": [],
    "sinLectura": 0,
-   "igual": 19
+   "igual": 9
   },
   "tecnologia_smartwatches": {
-   "cambios": [],
+   "cambios": [
+    {
+     "goodsId": "601099533488842",
+     "antes": 858.94,
+     "ahora": 856.05
+    },
+    {
+     "goodsId": "605718765791134",
+     "antes": 811.7,
+     "ahora": 798.69
+    },
+    {
+     "goodsId": "606377103732200",
+     "antes": 256.67,
+     "ahora": 256.05
+    },
+    {
+     "goodsId": "605921300333018",
+     "antes": 370.8,
+     "ahora": 368.16
+    },
+    {
+     "goodsId": "605645482853968",
+     "antes": 849.31,
+     "ahora": 872.05
+    },
+    {
+     "goodsId": "607296746805888",
+     "antes": 440.77,
+     "ahora": 531.04
+    },
+    {
+     "goodsId": "605967555119290",
+     "antes": 349.64,
+     "ahora": 351.47
+    },
+    {
+     "goodsId": "605949486048162",
+     "antes": 291.32,
+     "ahora": 288.61
+    },
+    {
+     "goodsId": "605836223044637",
+     "antes": 414.84,
+     "ahora": 353.23
+    }
+   ],
    "saltos": [],
    "fallos": [],
    "retirados": [],
    "vuelven": [],
    "sinLectura": 0,
-   "igual": 22
+   "igual": 13
   },
   "videojuegos_controles": {
-   "cambios": [],
+   "cambios": [
+    {
+     "goodsId": "601099552884747",
+     "antes": 716.38,
+     "ahora": 717.4
+    },
+    {
+     "goodsId": "601099746446198",
+     "antes": 822.87,
+     "ahora": 813.55
+    },
+    {
+     "goodsId": "601100113326797",
+     "antes": 399.8,
+     "ahora": 400.69
+    },
+    {
+     "goodsId": "601100877604003",
+     "antes": 502.58,
+     "ahora": 489.04
+    },
+    {
+     "goodsId": "605798222675279",
+     "antes": 659.07,
+     "ahora": 520.67
+    },
+    {
+     "goodsId": "601102496000028",
+     "antes": 1268.55,
+     "ahora": 1392.49
+    },
+    {
+     "goodsId": "607343119009157",
+     "antes": 548.92,
+     "ahora": 539.6
+    },
+    {
+     "goodsId": "607299699608867",
+     "antes": 1414.67,
+     "ahora": 1487.22
+    },
+    {
+     "goodsId": "606874967620188",
+     "antes": 459.85,
+     "ahora": 461.94
+    },
+    {
+     "goodsId": "606877517758823",
+     "antes": 1333.85,
+     "ahora": 1515.66
+    }
+   ],
    "saltos": [],
    "fallos": [],
    "retirados": [],
    "vuelven": [],
    "sinLectura": 0,
-   "igual": 24
+   "igual": 14
   }
  },
  "totales": {
-  "igual": 207,
-  "cambio": 4
+  "igual": 113,
+  "cambio": 98
  }
 }
