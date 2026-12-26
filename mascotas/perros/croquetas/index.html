@@ -5436,6 +5436,30 @@ const productos = [
     imagen: "https://http2.mlstatic.com/D_NQ_NP_885648-MLA120249412965_102026-F.jpg",
     especs: { marca: "Perfect Sense", peso: 15, etapa: "Senior", raza: "Grande", sabor: "Pollo", proteinaPct: 28, saludOral: "Sí" },
   },
+  {
+    id: 433,
+    nombre: "Croquetas para perro Adulto Granchunk 18 kg Todas Las Razas",
+    marca: "Gran Chunk",
+    mlId: null,
+    linkML: "https://meli.la/2fWfxTc",
+    precioML: 602,
+    vendidos: 1000,
+    estrellas: 4.8,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_744704-MLA124055781029_122026-F.jpg",
+    especs: { marca: "Gran Chunk", peso: 18, etapa: "Adulto", raza: "Todos los tamaños", proteinaPct: 16 },
+  },
+  {
+    id: 434,
+    nombre: "Dog Dojo Croquetas Premium Adulto Todas Las Razas",
+    marca: "Dog dojo",
+    mlId: null,
+    linkML: "https://meli.la/1BrizHh",
+    precioML: 565,
+    vendidos: 500,
+    estrellas: 4.7,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_953770-MLA99899800571_112025-F.jpg",
+    especs: { marca: "Dog dojo", peso: 10, etapa: "Adulto", raza: "Mediana/Grande", proteinaPct: 33, saludOral: "No" },
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 
