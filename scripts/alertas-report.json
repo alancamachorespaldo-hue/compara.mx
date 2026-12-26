@@ -1,12 +1,12 @@
 {
-  "generado": "2026-12-25T16:12:07.314Z",
+  "generado": "2026-12-26T02:15:46.064Z",
   "aplicado": true,
-  "seguidos": 202,
-  "conBajada": 87,
+  "seguidos": 203,
+  "conBajada": 85,
   "envio": {
     "ok": true,
-    "personas": 0,
-    "mandados": 0,
+    "personas": 2,
+    "mandados": 2,
     "fallos": 0,
     "push": {
       "dispositivos": 0,
@@ -118,11 +118,11 @@
       "origen": "tarjeta",
       "creado": "2026-12-04T23:20:22.145243+00:00",
       "confirmado": "2026-12-04T23:20:44.268+00:00",
-      "ultimoEnvio": "2026-12-23T18:57:42.18+00:00",
-      "envios": 9,
+      "ultimoEnvio": "2026-12-26T02:15:41.562+00:00",
+      "envios": 10,
       "productos": 184,
-      "notificados": 54,
-      "bajadaHoy": 75,
+      "notificados": 62,
+      "bajadaHoy": 72,
       "items": [
         {
           "cat": "microondas",
@@ -334,14 +334,6 @@
         },
         {
           "cat": "microondas",
-          "id": "47",
-          "nombre": "Horno de microondas Mirage Mwd020e Color Plata 0.7 Ft3 Espejo",
-          "url": "https://comparalo.mx/electrodomesticos/microondas/",
-          "precio": 1370,
-          "bajo": true
-        },
-        {
-          "cat": "microondas",
           "id": "34",
           "nombre": "Microondas Shtark Sht25l 25l 900w Plateado Espejo",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
@@ -362,7 +354,7 @@
           "nombre": "Horno De Microondas 1.5ft Silver Espejo Mabe Hmm15xpo",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 3370,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "microondas",
@@ -370,6 +362,14 @@
           "nombre": "Horno De Microondas Midea 0.7 Pies Cúbicos 20l Negro Espejo",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 1609,
+          "bajo": true
+        },
+        {
+          "cat": "microondas",
+          "id": "47",
+          "nombre": "Horno de microondas Mirage Mwd020e Color Plata 0.7 Ft3 Espejo",
+          "url": "https://comparalo.mx/electrodomesticos/microondas/",
+          "precio": 1370,
           "bajo": true
         },
         {
@@ -546,7 +546,7 @@
           "nombre": "Magnesio Complex 5: Citrato, Glicinato, Treonato, Taurato, Gluconato, Vitamina C y D3 Complejo Magnesium Oby 180 cápsulas",
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 348,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "suplementos_magnesio",
@@ -718,14 +718,6 @@
         },
         {
           "cat": "proteina",
-          "id": "121",
-          "nombre": "Holix Lab Isolean Whey Hidrolizada Chocobrownie 2 kg",
-          "url": "https://comparalo.mx/suplementos/proteina/",
-          "precio": 1023,
-          "bajo": true
-        },
-        {
-          "cat": "proteina",
           "id": "122",
           "nombre": "Hanuman 100% Whey Protein Isolated Chocolate 1 kg",
           "url": "https://comparalo.mx/suplementos/proteina/",
@@ -829,6 +821,14 @@
           "bajo": true
         },
         {
+          "cat": "proteina",
+          "id": "121",
+          "nombre": "Holix Lab Isolean Whey Hidrolizada Chocobrownie 2 kg",
+          "url": "https://comparalo.mx/suplementos/proteina/",
+          "precio": 1023,
+          "bajo": true
+        },
+        {
           "cat": "suplementos_magnesio",
           "id": "113",
           "nombre": "Bisglicinato Magnesio Liposomal 450ml Liquido Mary Ruths",
@@ -858,15 +858,7 @@
           "nombre": "Mutant Whey",
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 1057,
-          "bajo": true
-        },
-        {
-          "cat": "proteina",
-          "id": "15",
-          "nombre": "Birdman Fitmingo",
-          "url": "https://comparalo.mx/suplementos/proteina/",
-          "precio": 951,
-          "bajo": true
+          "bajo": false
         },
         {
           "cat": "proteina",
@@ -886,14 +878,6 @@
         },
         {
           "cat": "proteina",
-          "id": "22",
-          "nombre": "KING PROTEIN Aislada de Suero",
-          "url": "https://comparalo.mx/suplementos/proteina/",
-          "precio": 1200,
-          "bajo": true
-        },
-        {
-          "cat": "proteina",
           "id": "102",
           "nombre": "Proteína HABITS Cacao 488 g",
           "url": "https://comparalo.mx/suplementos/proteina/",
@@ -907,14 +891,6 @@
           "url": "https://comparalo.mx/suplementos/proteina/",
           "precio": 836,
           "bajo": false
-        },
-        {
-          "cat": "proteina",
-          "id": "111",
-          "nombre": "Birdman Falcon Performance Proteína Vegana Choco Bronze 1.9 kg",
-          "url": "https://comparalo.mx/suplementos/proteina/",
-          "precio": 1429,
-          "bajo": true
         },
         {
           "cat": "proteina",
@@ -1122,6 +1098,30 @@
           "nombre": "Cloruro Magnesio Mas Zinc 100 Tabletas Vidanat Sabor Sin sabor",
           "url": "https://comparalo.mx/suplementos/magnesio/",
           "precio": 164,
+          "bajo": true
+        },
+        {
+          "cat": "proteina",
+          "id": "22",
+          "nombre": "KING PROTEIN Aislada de Suero",
+          "url": "https://comparalo.mx/suplementos/proteina/",
+          "precio": 1200,
+          "bajo": true
+        },
+        {
+          "cat": "proteina",
+          "id": "15",
+          "nombre": "Birdman Fitmingo",
+          "url": "https://comparalo.mx/suplementos/proteina/",
+          "precio": 951,
+          "bajo": true
+        },
+        {
+          "cat": "proteina",
+          "id": "111",
+          "nombre": "Birdman Falcon Performance Proteína Vegana Choco Bronze 1.9 kg",
+          "url": "https://comparalo.mx/suplementos/proteina/",
+          "precio": 1429,
           "bajo": true
         },
         {
@@ -1365,14 +1365,6 @@
           "bajo": false
         },
         {
-          "cat": "proteina",
-          "id": "211",
-          "nombre": "Diamondtech Proteína Isolate Pro Whey 3lbs Sabor Chocolate",
-          "url": "https://comparalo.mx/suplementos/proteina/",
-          "precio": 1125,
-          "bajo": true
-        },
-        {
           "cat": "entretenimiento_televisiones",
           "id": "2",
           "nombre": "Pantalla Smart Tv Aiwa Roku 50 Pulgadas Qled 4k Ultra Hd",
@@ -1454,14 +1446,6 @@
         },
         {
           "cat": "entretenimiento_televisiones",
-          "id": "49",
-          "nombre": "Tcl 55q5k Smart Google Tv 55in Procesador Aipq 4k Uhd Hdr",
-          "url": "https://comparalo.mx/entretenimiento/televisiones/",
-          "precio": 8029,
-          "bajo": true
-        },
-        {
-          "cat": "entretenimiento_televisiones",
           "id": "84",
           "nombre": "Pantalla Smart Tv HD 50 Pulgadas 4k Extra Slim Sin Marco QLED WI-FI Bluetooh UHD Adir 17302 Color Negro",
           "url": "https://comparalo.mx/entretenimiento/televisiones/",
@@ -1510,10 +1494,26 @@
         },
         {
           "cat": "entretenimiento_televisiones",
+          "id": "49",
+          "nombre": "Tcl 55q5k Smart Google Tv 55in Procesador Aipq 4k Uhd Hdr",
+          "url": "https://comparalo.mx/entretenimiento/televisiones/",
+          "precio": 8029,
+          "bajo": true
+        },
+        {
+          "cat": "entretenimiento_televisiones",
           "id": "42",
           "nombre": "Samsung Pantalla 55\" Crystal UHD U8200HF 4K Vision AI Smart TV (2026)",
           "url": "https://comparalo.mx/entretenimiento/televisiones/",
           "precio": 7459,
+          "bajo": true
+        },
+        {
+          "cat": "proteina",
+          "id": "211",
+          "nombre": "Diamondtech Proteína Isolate Pro Whey 3lbs Sabor Chocolate",
+          "url": "https://comparalo.mx/suplementos/proteina/",
+          "precio": 1125,
           "bajo": true
         },
         {
@@ -1582,19 +1582,19 @@
         },
         {
           "cat": "videojuegos_consolas",
-          "id": "CON-XBSS512B-001",
-          "nombre": "Consola Xbox Series S 512GB Blanca",
-          "url": "https://comparalo.mx/videojuegos/consolas/",
-          "precio": 11249,
-          "bajo": true
-        },
-        {
-          "cat": "videojuegos_consolas",
           "id": "CON-PS5B1-001",
           "nombre": "Consola PlayStation 5 1TB + Astro Bot + Gran Turismo 7",
           "url": "https://comparalo.mx/videojuegos/consolas/",
           "precio": 15563,
           "bajo": false
+        },
+        {
+          "cat": "videojuegos_consolas",
+          "id": "CON-XBSS512B-001",
+          "nombre": "Consola Xbox Series S 512GB Blanca",
+          "url": "https://comparalo.mx/videojuegos/consolas/",
+          "precio": 11249,
+          "bajo": true
         }
       ]
     },
@@ -1604,11 +1604,11 @@
       "origen": "tarjeta",
       "creado": "2026-12-04T05:30:12.18136+00:00",
       "confirmado": "2026-12-04T05:30:51.017+00:00",
-      "ultimoEnvio": "2026-12-23T18:57:43.984+00:00",
-      "envios": 8,
+      "ultimoEnvio": "2026-12-26T02:15:43.65+00:00",
+      "envios": 9,
       "productos": 17,
-      "notificados": 9,
-      "bajadaHoy": 10,
+      "notificados": 15,
+      "bajadaHoy": 11,
       "items": [
         {
           "cat": "suplementos_magnesio",
@@ -1651,11 +1651,11 @@
           "bajo": true
         },
         {
-          "cat": "freidoras",
-          "id": "9",
-          "nombre": "Welikera Freidora de Aire 7.5L Ventana 8 Funciones",
-          "url": "https://comparalo.mx/electrodomesticos/freidoras/",
-          "precio": 907,
+          "cat": "mascotas_perros_suplementos",
+          "id": "42",
+          "nombre": "Virbac Megaderm Ácidos Grasos Suplemento Líquido Para Perros 28 Sobres",
+          "url": "https://comparalo.mx/mascotas/perros/suplementos/",
+          "precio": 442,
           "bajo": true
         },
         {
@@ -1672,7 +1672,7 @@
           "nombre": "Horno de Microondas Midea Gourmet 0.7 Pies Cúbicos (20L) Silver Mirror",
           "url": "https://comparalo.mx/electrodomesticos/microondas/",
           "precio": 1512,
-          "bajo": false
+          "bajo": true
         },
         {
           "cat": "freidoras",
@@ -1680,38 +1680,6 @@
           "nombre": "Freidora de Aire Lagom MD339D-PRO Digital de 8 L, Negra",
           "url": "https://comparalo.mx/electrodomesticos/freidoras/",
           "precio": 809,
-          "bajo": true
-        },
-        {
-          "cat": "mascotas_perros_suplementos",
-          "id": "42",
-          "nombre": "Virbac Megaderm Ácidos Grasos Suplemento Líquido Para Perros 28 Sobres",
-          "url": "https://comparalo.mx/mascotas/perros/suplementos/",
-          "precio": 442,
-          "bajo": true
-        },
-        {
-          "cat": "mascotas_perros_croquetas",
-          "id": "48",
-          "nombre": "Alimento Perro Diamond Naturals Skin & Coat 6.80KG",
-          "url": "https://comparalo.mx/mascotas/perros/croquetas/",
-          "precio": 1038,
-          "bajo": true
-        },
-        {
-          "cat": "videojuegos_consolas",
-          "id": "32",
-          "nombre": "Consola Nintendo Switch 1.1 de 32GB Mario Kart 8 Deluxe",
-          "url": "https://comparalo.mx/videojuegos/consolas/",
-          "precio": 7552,
-          "bajo": true
-        },
-        {
-          "cat": "tecnologia_tablets",
-          "id": "tablet-11-hd-pad6spro-rom-16gb-1024g-10",
-          "nombre": "Tablet 11'' Hd Pad6spro Rom 16gb+1024gb Wifi Android15",
-          "url": "https://comparalo.mx/tecnologia/tablets/",
-          "precio": 1977,
           "bajo": true
         },
         {
@@ -1724,14 +1692,6 @@
         },
         {
           "cat": "entretenimiento_televisiones",
-          "id": "28",
-          "nombre": "Pantalla Smart TV TFL 50 Pulgadas Google Tv 4k Ultra Hd Qled Frameless Bluetooth Dolby Audio",
-          "url": "https://comparalo.mx/entretenimiento/televisiones/",
-          "precio": 4799,
-          "bajo": true
-        },
-        {
-          "cat": "entretenimiento_televisiones",
           "id": "47",
           "nombre": "Smart TV Cuory 50\" 4K UHD QLED Google TV Asistente Integrado",
           "url": "https://comparalo.mx/entretenimiento/televisiones/",
@@ -1740,10 +1700,50 @@
         },
         {
           "cat": "entretenimiento_televisiones",
+          "id": "28",
+          "nombre": "Pantalla Smart TV TFL 50 Pulgadas Google Tv 4k Ultra Hd Qled Frameless Bluetooth Dolby Audio",
+          "url": "https://comparalo.mx/entretenimiento/televisiones/",
+          "precio": 4799,
+          "bajo": true
+        },
+        {
+          "cat": "entretenimiento_televisiones",
           "id": "199",
           "nombre": "Pantalla Smart Tv 50 Pulgadas Weyon Android 4k Television",
           "url": "https://comparalo.mx/entretenimiento/televisiones/",
           "precio": 4655,
+          "bajo": true
+        },
+        {
+          "cat": "videojuegos_consolas",
+          "id": "32",
+          "nombre": "Consola Nintendo Switch 1.1 de 32GB Mario Kart 8 Deluxe",
+          "url": "https://comparalo.mx/videojuegos/consolas/",
+          "precio": 7552,
+          "bajo": true
+        },
+        {
+          "cat": "freidoras",
+          "id": "9",
+          "nombre": "Welikera Freidora de Aire 7.5L Ventana 8 Funciones",
+          "url": "https://comparalo.mx/electrodomesticos/freidoras/",
+          "precio": 907,
+          "bajo": true
+        },
+        {
+          "cat": "tecnologia_tablets",
+          "id": "tablet-11-hd-pad6spro-rom-16gb-1024g-10",
+          "nombre": "Tablet 11'' Hd Pad6spro Rom 16gb+1024gb Wifi Android15",
+          "url": "https://comparalo.mx/tecnologia/tablets/",
+          "precio": 1977,
+          "bajo": true
+        },
+        {
+          "cat": "mascotas_perros_croquetas",
+          "id": "48",
+          "nombre": "Alimento Perro Diamond Naturals Skin & Coat 6.80KG",
+          "url": "https://comparalo.mx/mascotas/perros/croquetas/",
+          "precio": 1038,
           "bajo": true
         }
       ]
@@ -1818,22 +1818,22 @@
     "entretenimiento_streaming": 2,
     "freidoras": 4,
     "electrodomesticos_ollas": 2,
-    "videojuegos_consolas": 5,
     "mascotas_perros_suplementos": 1,
-    "mascotas_perros_croquetas": 1,
-    "tecnologia_tablets": 4
+    "videojuegos_consolas": 5,
+    "tecnologia_tablets": 4,
+    "mascotas_perros_croquetas": 1
   },
   "envios": {
-    "total": 34,
+    "total": 36,
     "conError": 0,
-    "ultimo": "2026-12-25T15:43:27.083689+00:00",
+    "ultimo": "2026-12-26T02:15:43.601342+00:00",
     "porTipo": {
-      "bajada": 26,
+      "bajada": 28,
       "confirmacion": 8
     }
   },
   "push": {
-    "dispositivos": 2,
-    "productos": 2
+    "dispositivos": 3,
+    "productos": 3
   }
 }

@@ -1,17 +1,209 @@
 {
-  "fecha": "2026-12-25",
+  "fecha": "2026-12-26",
   "desde": "2026-11-25",
-  "hasta": "2026-12-25",
-  "dias": 28,
+  "hasta": "2026-12-26",
+  "dias": 29,
   "aplicado": true,
   "paginas": [
     {
+      "archivo": "laptops/index.html",
+      "clave": "laptops",
+      "seguidos": 120,
+      "conDatos": 117,
+      "bajaron": 43,
+      "faq": true
+    },
+    {
+      "archivo": "electrodomesticos/freidoras/index.html",
+      "clave": "freidoras",
+      "seguidos": 70,
+      "conDatos": 61,
+      "bajaron": 29,
+      "faq": true
+    },
+    {
+      "archivo": "electrodomesticos/microondas/index.html",
+      "clave": "microondas",
+      "seguidos": 140,
+      "conDatos": 137,
+      "bajaron": 45,
+      "faq": true
+    },
+    {
+      "archivo": "electrodomesticos/cafeteras/index.html",
+      "clave": "cafeteras",
+      "seguidos": 158,
+      "conDatos": 149,
+      "bajaron": 53,
+      "faq": true
+    },
+    {
+      "archivo": "electrodomesticos/estufas/index.html",
+      "clave": "estufas",
+      "seguidos": 39,
+      "conDatos": 39,
+      "bajaron": 13,
+      "faq": true
+    },
+    {
+      "archivo": "electrodomesticos/refrigeradores/index.html",
+      "clave": "refrigeradores",
+      "seguidos": 156,
+      "conDatos": 139,
+      "bajaron": 28,
+      "faq": true
+    },
+    {
+      "archivo": "electrodomesticos/lavadoras/index.html",
+      "clave": "lavadoras",
+      "seguidos": 107,
+      "conDatos": 101,
+      "bajaron": 32,
+      "faq": true
+    },
+    {
+      "archivo": "electrodomesticos/ollas/index.html",
+      "clave": "ollas",
+      "seguidos": 97,
+      "conDatos": 89,
+      "bajaron": 34,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/proteina/index.html",
+      "clave": "proteina",
+      "seguidos": 230,
+      "conDatos": 151,
+      "bajaron": 28,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/omega3/index.html",
+      "clave": "omega3",
+      "seguidos": 50,
+      "conDatos": 42,
+      "bajaron": 8,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/magnesio/index.html",
+      "clave": "magnesio",
+      "seguidos": 36,
+      "conDatos": 36,
+      "bajaron": 12,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/creatina/index.html",
+      "clave": "creatina",
+      "seguidos": 81,
+      "conDatos": 30,
+      "bajaron": 11,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/complejo-b/index.html",
+      "clave": "complejo_b",
+      "seguidos": 22,
+      "conDatos": 22,
+      "bajaron": 6,
+      "faq": true
+    },
+    {
+      "archivo": "videojuegos/consolas/index.html",
+      "clave": "videojuegos_consolas",
+      "seguidos": 56,
+      "conDatos": 52,
+      "bajaron": 34,
+      "faq": true
+    },
+    {
+      "archivo": "videojuegos/controles/index.html",
+      "clave": "videojuegos_controles",
+      "seguidos": 104,
+      "conDatos": 96,
+      "bajaron": 38,
+      "faq": true
+    },
+    {
+      "archivo": "videojuegos/juegos/index.html",
+      "clave": "videojuegos_juegos",
+      "seguidos": 215,
+      "conDatos": 196,
+      "bajaron": 90,
+      "faq": true
+    },
+    {
+      "archivo": "tecnologia/bocinas/index.html",
+      "clave": "tecnologia_bocinas",
+      "seguidos": 70,
+      "conDatos": 62,
+      "bajaron": 30,
+      "faq": true
+    },
+    {
+      "archivo": "tecnologia/audifonos/index.html",
+      "clave": "tecnologia_audifonos",
+      "seguidos": 169,
+      "conDatos": 155,
+      "bajaron": 45,
+      "faq": true
+    },
+    {
+      "archivo": "tecnologia/smartwatches/index.html",
+      "clave": "tecnologia_smartwatches",
+      "seguidos": 125,
+      "conDatos": 120,
+      "bajaron": 45,
+      "faq": true
+    },
+    {
+      "archivo": "tecnologia/tablets/index.html",
+      "clave": "tecnologia_tablets",
+      "seguidos": 49,
+      "conDatos": 20,
+      "bajaron": 8,
+      "faq": false
+    },
+    {
+      "archivo": "tecnologia/lentes-inteligentes/index.html",
+      "clave": "tecnologia_lentes",
+      "seguidos": 37,
+      "conDatos": 34,
+      "bajaron": 17,
+      "faq": true
+    },
+    {
+      "archivo": "entretenimiento/streaming/index.html",
+      "clave": "streaming",
+      "seguidos": 41,
+      "conDatos": 33,
+      "bajaron": 22,
+      "faq": true
+    },
+    {
+      "archivo": "entretenimiento/televisiones/index.html",
+      "clave": "televisiones",
+      "seguidos": 224,
+      "conDatos": 201,
+      "bajaron": 79,
+      "faq": true
+    },
+    {
       "archivo": "bicis/index.html",
       "clave": "bicis",
-      "seguidos": 34,
-      "conDatos": 29,
-      "bajaron": 7,
-      "faq": false
+      "seguidos": 33,
+      "conDatos": 28,
+      "bajaron": 6,
+      "faq": true
+    },
+    {
+      "archivo": "bicicletas/bici-electricas/index.html",
+      "clave": "bicis",
+      "seguidos": 33,
+      "conDatos": 28,
+      "bajaron": 6,
+      "faq": true
     },
     {
       "archivo": "bicis/index.html",
@@ -19,7 +211,15 @@
       "seguidos": 44,
       "conDatos": 39,
       "bajaron": 18,
-      "faq": false
+      "faq": true
+    },
+    {
+      "archivo": "bicicletas/bici-montana/index.html",
+      "clave": "bicisMontana",
+      "seguidos": 44,
+      "conDatos": 39,
+      "bajaron": 18,
+      "faq": true
     },
     {
       "archivo": "bicis/index.html",
@@ -27,14 +227,38 @@
       "seguidos": 12,
       "conDatos": 12,
       "bajaron": 6,
+      "faq": true
+    },
+    {
+      "archivo": "bicicletas/bici-ruta/index.html",
+      "clave": "bicisGravelRuta",
+      "seguidos": 12,
+      "conDatos": 12,
+      "bajaron": 6,
       "faq": false
+    },
+    {
+      "archivo": "hogar/salas/index.html",
+      "clave": "hogar_salas",
+      "seguidos": 335,
+      "conDatos": 54,
+      "bajaron": 20,
+      "faq": true
     },
     {
       "archivo": "celulares/android/index.html",
       "clave": "celulares_android",
       "seguidos": 168,
       "conDatos": 122,
-      "bajaron": 43,
+      "bajaron": 39,
+      "faq": true
+    },
+    {
+      "archivo": "celulares/iphone/index.html",
+      "clave": "celulares_iphone",
+      "seguidos": 16,
+      "conDatos": 12,
+      "bajaron": 5,
       "faq": true
     }
   ],

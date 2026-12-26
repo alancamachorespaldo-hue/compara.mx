@@ -1,15 +1,64 @@
 {
-  "fecha": "2026-12-25",
-  "generado": "2026-12-25T21:51:05.743Z",
+  "fecha": "2026-12-26",
+  "generado": "2026-12-26T02:15:26.643Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 1403,
-    "soltadas": 0,
+    "bajadasVigentes": 1402,
+    "soltadas": 4,
     "sinSerie": 0,
-    "pocosDatos": 338
+    "pocosDatos": 254
   },
-  "soltadas": []
+  "soltadas": [
+    {
+      "categoria": "videojuegos_controles",
+      "id": 3,
+      "nombre": "Control joystick inalámbrico Sony PlayStation DualSense PS5 nova pink",
+      "mlId": "MLM18913289",
+      "anclaSoltada": 2899,
+      "precioHoy": 1598,
+      "mediana30": 1599,
+      "pctQueAnunciaba": 45,
+      "vecesSobreLaMediana": 1.81,
+      "dias": 21
+    },
+    {
+      "categoria": "microondas",
+      "id": 122,
+      "nombre": "Horno Microondas Midea 1.4 P3 40l TASTEXPRESS Negro",
+      "mlId": "MLM46055478",
+      "anclaSoltada": 4221,
+      "precioHoy": 2579,
+      "mediana30": 2579,
+      "pctQueAnunciaba": 39,
+      "vecesSobreLaMediana": 1.64,
+      "dias": 10
+    },
+    {
+      "categoria": "hogar_salas",
+      "id": 66,
+      "nombre": "Sofa Cama Plegable Ilios Innova SC1067 Color Gris",
+      "mlId": "MLM38001661",
+      "anclaSoltada": 7999,
+      "precioHoy": 4999,
+      "mediana30": 4999,
+      "pctQueAnunciaba": 38,
+      "vecesSobreLaMediana": 1.6,
+      "dias": 21
+    },
+    {
+      "categoria": "celulares_android",
+      "id": "android-xiaomi-redmi-note-14-pro-plus-5g-256gb-8gb",
+      "nombre": "Xiaomi Redmi Note 14 Pro Plus 5G 256GB/8GB RAM",
+      "mlId": "MLM45744358",
+      "anclaSoltada": 10085,
+      "precioHoy": 6699,
+      "mediana30": 6699,
+      "pctQueAnunciaba": 34,
+      "vecesSobreLaMediana": 1.51,
+      "dias": 30
+    }
+  ]
 }
