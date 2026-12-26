@@ -148,7 +148,14 @@ mkdirSync(DIR, { recursive: true });
 const escritos = new Set();
 let totalProd = 0, conGrafica = 0, conAtipicos = 0;
 
-for (const [cat, lista] of Object.entries(admin)) {
+/* Una categoría que arranca SOLO con Temu (teclados y mouse, 26-dic-2026) no tiene todavía
+   productos de ML en la base, así que recorrer solo `admin` la dejaba sin archivo de histórico y
+   su ventana nunca enseñaba la gráfica de Temu. Se suma con lista vacía de ML. */
+const catsTemu = temuH ? Object.keys(temuH.series || {}).map(k => k.split('|')[0]) : [];
+const porCategoria = { ...admin };
+for (const c of catsTemu) if (!(c in porCategoria)) porCategoria[c] = [];
+
+for (const [cat, lista] of Object.entries(porCategoria)) {
   if (!Array.isArray(lista)) continue;
   const productos = {};
   for (const p of lista) {
