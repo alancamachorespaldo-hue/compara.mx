@@ -693,7 +693,8 @@
          solo-Temu cada N de las demás. Sin esto se irían todas al final, porque no traen las
          características que puntúa `cfg.rank`. Ordenado por precio, manda la cifra. */
       if (st.sort === 'default' && cfg.intercalar > 0) {
-        var tm = a.filter(soloTemu), resto = a.filter(function (x) { return !soloTemu(x); });
+        var sube = function (x) { return soloTemu(x) && !(cfg.alFinal && cfg.alFinal(x)); };
+        var tm = a.filter(sube), resto = a.filter(function (x) { return !sube(x); });
         if (tm.length && resto.length) {
           var out = [], n = cfg.intercalar;
           resto.forEach(function (x, i) { out.push(x); if ((i + 1) % n === 0 && tm.length) out.push(tm.shift()); });
