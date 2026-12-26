@@ -81,7 +81,7 @@ const CLAVE = {
   bicis:                   { spec: 'motor', nombre: 'la potencia del motor', unidad: ' W', rango: [100, 3000] },
   bicisMontana:            { spec: 'velocidades', nombre: 'el número de velocidades', unidad: [' velocidad', ' velocidades'], rango: [1, 36] },
   bicisGravelRuta:         { spec: 'velocidades', nombre: 'el número de velocidades', unidad: [' velocidad', ' velocidades'], rango: [1, 36] },
-  hogar_salas:             { spec: 'cuerpos', nombre: 'el número de plazas', unidad: [' plaza', ' plazas'], rango: [1, 12] },
+  // salas sin característica: «cuerpos» son lugares en unas fichas y piezas en otras
   celulares_android:       { spec: 'almacenamiento', nombre: 'el almacenamiento', unidad: ' GB', rango: [16, 2048] },
   celulares_iphone:        { spec: 'almacenamiento', nombre: 'el almacenamiento', unidad: ' GB', rango: [32, 2048] },
 };
