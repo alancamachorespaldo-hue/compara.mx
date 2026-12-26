@@ -373,9 +373,28 @@
         + (cfg.extra ? (cfg.extra(p) || '') : '')
         + '</article>';
     }
+    /* Producto solo de Temu con la misma forma que los demás. Sin veredicto (su precio se lee a
+       mano y no siempre a diario) y sin «Avísame si baja» (su política prohíbe la marca en correos). */
+    function cardTemu(p, on) {
+      var o = tvend(p), name = esc(cfg.name(p)), h = histBtn(p);
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(o.fecha || ''));
+      var res = (cfg.resumen ? cfg.resumen(p) : []).filter(Boolean).map(esc).join(' · ');
+      return '<article class="cl-card cl-card--v cl-card--temu' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
+        + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
+        + '<h3 class="cl-card-name">' + name + '</h3>' + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(p)
+        + '<div class="cl-v-box"><p class="cl-v-precio">' + money(o.precio).replace(' MXN', '') + '</p>'
+        + '<p class="cl-v-ver is-temu"><b>En Temu</b><span>' + (m ? 'Precio del ' + (+m[3]) + ' ' + MES_T[(+m[2]) - 1] + ' · ' : '') + 'Enlace de afiliado</span></p>'
+        + '<a class="cl-btn-temu" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '">' + TEMU_IC + '<span>Ver en Temu</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>'
+        + '<p class="cl-temu-cod">¿Primera compra en la app? Código <b>' + TEMU_COD + '</b>: 30% de descuento '
+        + '<button type="button" class="cl-temu-copy" data-cod="' + TEMU_COD + '">Copiar</button></p></div>'
+        + (h ? h.replace('cl-hist-b', 'cl-v-hist').replace(/>[\s\S]*<\/button>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</button>') : '')
+        + '<div class="cl-v-acc cl-v-acc--uno"><button type="button" class="cl-v-b' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '">' + svg(on ? IC.check : IC.sliders, 17, 2.2) + '<span>' + (on ? 'Elegido' : 'Comparar') + '</span></button></div>'
+        + (cfg.extra ? (cfg.extra(p) || '') : '') + '</article>';
+    }
     function card(p) {
       var on = st.picked.indexOf(String(p.id)) >= 0, fav = favs.has(String(p.id)), vv = V(p), d = vv !== undefined ? dropOf(p, vv) : getDrop(p), v = price(p, vv);
       if (cfg.tarjeta === 'veredicto' && (cfg.link(p, vv) || honorOf(p, vv))) return cardVeredicto(p, on, fav, vv, v);
+      if (cfg.tarjeta === 'veredicto' && soloTemu(p)) return cardTemu(p, on);
       var specs = specsDe(p, vv);
       if (!specs) specs = '<li class="is-none">Especificaciones no disponibles</li>';
       var name = esc(cfg.name(p));

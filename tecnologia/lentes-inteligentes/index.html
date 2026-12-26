@@ -107,6 +107,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TKZ4ER13X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9TKZ4ER13X');</script>
 <script src="/assets/js/analytics.js" defer></script>
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
 <link rel="stylesheet" href="/assets/css/cmx-list.css">
 <link rel="stylesheet" href="/assets/css/cmx-hub.css">
@@ -149,7 +150,7 @@
 <div class="cmx-bc"><ol aria-label="Ruta de navegación"><li><a href="/">Inicio</a></li><li><a href="/tecnologia/">Tecnología</a></li><li aria-current="page">Lentes inteligentes</li></ol></div>
 <!-- cmx-bc:end -->
 
-<main class="cl">
+<main class="cl cl--v">
 <section class="cl-hero" aria-labelledby="cl-h1">
   <div class="cl-hero-in">
     <div class="cl-hero-tx">
@@ -188,7 +189,7 @@
     <div class="cl-chips" id="cl-chips" aria-live="polite"></div>
     <label class="cl-sort">Ordenar<span class="cl-sr"> resultados</span>:
         <select id="cl-sort">
-          <option value="default">Recomendados</option>
+          <option value="default">Buen precio primero</option>
           <option value="precio-asc">Precio más bajo</option>
           <option value="precio-desc">Precio más alto</option>
         </select>
@@ -208,6 +209,7 @@
     <!-- cmx-verif:start (lo escribe scripts/sync-verificado.mjs; no editar a mano) -->
     <p class="cmx-verif">Precios de Mercado Libre verificados el <time datetime="2026-12-26">26 de diciembre de 2026</time></p>
     <!-- cmx-verif:end -->
+    <p class="cl-v-nota">«Buen precio»: al menos 3 % menos de lo habitual. Mensualidades, envío y devolución se confirman en la tienda.</p>
     <div class="cl-grid" id="cl-grid" data-ga-section="comparison"></div>
     <div class="cl-empty" id="cl-empty" hidden></div>
     <div class="cl-more" id="cl-more" hidden><button type="button" id="cl-more-btn">Mostrar más</button></div>
@@ -229,11 +231,11 @@
         <tr><th scope="row"><a href="https://meli.la/2eWp6Jg" target="_blank" rel="sponsored nofollow noopener">Lentes Inteligentes Loho Tech Bluetooth con Audífonos y Micrófono Manos Libres</a></th><td>$120</td><td><b>$110</b> <span class="cl-t30-d">el 2 de diciembre</span></td></tr>
         <tr><th scope="row"><a href="https://meli.la/119mDe4" target="_blank" rel="sponsored nofollow noopener">Lentes Inteligentes Gafas Smartglasses Audífonos Blackview D1 Bluetooth con…</a></th><td>$200</td><td><b>$193</b> <span class="cl-t30-d">el 10 de diciembre</span></td></tr>
         <tr><th scope="row"><a href="https://meli.la/1bECmqL" target="_blank" rel="sponsored nofollow noopener">Lentes Inteligentes Gafas Smartglasses Audífonos Blackview D1 Bluetooth con…</a></th><td>$220</td><td><b>$220</b> <span class="cl-t30-d">el 24 de diciembre</span></td></tr>
-        <tr><th scope="row"><a href="https://meli.la/1sUsv9x" target="_blank" rel="sponsored nofollow noopener">6pcs Bloqueador Luz Led Para Gafas Inteligentes Ray-ban Meta</a></th><td>$283</td><td><b>$265</b> <span class="cl-t30-d">el 16 de diciembre</span></td></tr>
         <tr><th scope="row"><a href="https://meli.la/1CJ7fd8" target="_blank" rel="sponsored nofollow noopener">Gafas Inteligentes Concar con Cámara 1080p y Bluetooth para Llamadas, en Blanco y Rosa</a></th><td>$369</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
         <tr><th scope="row"><a href="https://meli.la/13QiSJN" target="_blank" rel="sponsored nofollow noopener">Lentes Inteligentes Qiqi V6 MAX con Protección UV y Bluetooth</a></th><td>$380</td><td><b>$380</b> <span class="cl-t30-d">el 26 de diciembre</span></td></tr>
         <tr><th scope="row"><a href="https://meli.la/1qWNj7K" target="_blank" rel="sponsored nofollow noopener">VANIR Lentes Inteligentes Fotocromáticos, Gafas Inteligentes con IA…</a></th><td>$497</td><td><b>$497</b> <span class="cl-t30-d">el 9 de diciembre</span></td></tr>
         <tr><th scope="row"><a href="https://meli.la/19M98Ns" target="_blank" rel="sponsored nofollow noopener">Gafas Inteligentes VANGROUP V01 con Cámara HD y Traducción, Para Android y iOS</a></th><td>$615</td><td><b>$490</b> <span class="cl-t30-d">el 8 de diciembre</span></td></tr>
+        <tr><th scope="row"><a href="https://meli.la/2iyAMmj" target="_blank" rel="sponsored nofollow noopener">BUEPREC Gafas Con Cámara 8 Mp Gafas Inteligentes Con Ia Y Traducción Negro Multifuncionales</a></th><td>$690</td><td><b>$487</b> <span class="cl-t30-d">el 13 de diciembre</span></td></tr>
         </tbody>
       </table>
     </section>
@@ -354,8 +356,8 @@
 
 <script src="/assets/js/cmx-historico.js"></script>
 <script src="/assets/js/cmx-list.js"></script>
-<script type="application/json" id="pausas">{"24":{"ml":1,"amz":1},"29":{"ml":1,"amz":1},"31":{"ml":1,"amz":1}}</script>
-<script type="application/json" id="cl-min30" data-dias="29" data-desde="2026-11-25">{"7":[11518,"2026-11-25",29],"10":[9145,"2026-12-14",29],"11":[7463,"2026-12-24",29],"13":[10148,"2026-12-08",29],"15":[6638,"2026-12-16",29],"16":[13138,"2026-11-25",29],"19":[13138,"2026-11-25",29],"20":[13138,"2026-11-25",29],"24":[1670,"2026-12-10",29],"25":[14848,"2026-11-25",29],"26":[1356,"2026-11-25",29],"27":[10623,"2026-11-25",29],"30":[9438,"2026-11-25",29],"33":[6999,"2026-12-26",22],"36":[5863,"2026-12-10",22],"37":[6799,"2026-12-10",22],"40":[120,"2026-12-02",22],"41":[113,"2026-12-21",22],"45":[193,"2026-12-10",22],"46":[220,"2026-12-24",22],"47":[110,"2026-12-02",22],"48":[860,"2026-12-02",22],"49":[265,"2026-12-16",22],"50":[497,"2026-12-09",22],"51":[2122,"2026-12-02",22],"54":[1283,"2026-12-02",22],"55":[490,"2026-12-08",22],"56":[1000,"2026-12-02",22],"57":[380,"2026-12-26",22],"58":[981,"2026-12-03",22],"59":[1046,"2026-12-02",22],"60":[8300,"2026-12-16",22],"61":[487,"2026-12-13",12],"62":[604,"2026-12-25",12],"64":[11199,"2026-12-13",12]}</script>
+<script type="application/json" id="pausas">{"24":{"ml":1,"amz":1},"29":{"ml":1,"amz":1},"31":{"ml":1,"amz":1},"49":{"ml":1,"amz":1}}</script>
+<script type="application/json" id="cl-min30" data-dias="29" data-desde="2026-11-25">{"7":[11518,"2026-11-25",29,11518,11518],"10":[9145,"2026-12-14",29,13333,9957],"11":[7463,"2026-12-24",29,11310,8110],"13":[10148,"2026-12-08",29,10438,10148],"15":[6638,"2026-12-16",29,7219,7219],"16":[13138,"2026-11-25",29,14448,13138],"19":[13138,"2026-11-25",29,13138,13138],"20":[13138,"2026-11-25",29,13138,13138],"24":[1670,"2026-12-10",29,1869,1789],"25":[14848,"2026-11-25",29,14848,14848],"26":[1356,"2026-11-25",29,1587,1587],"27":[10623,"2026-11-25",29,10623,10623],"30":[9438,"2026-11-25",29,10677,10523],"33":[6999,"2026-12-26",22,7999,7999],"36":[5863,"2026-12-10",22,6899,5863],"37":[6799,"2026-12-10",22,7999,6818],"40":[120,"2026-12-02",22,120,120],"41":[113,"2026-12-21",22,174,174],"45":[193,"2026-12-10",22,325,197],"46":[220,"2026-12-24",22,364,294],"47":[110,"2026-12-02",22,120,110],"48":[860,"2026-12-02",22,900,860],"49":[265,"2026-12-16",22,301,286],"50":[497,"2026-12-09",22,691,497],"51":[2122,"2026-12-02",22,3000,2150],"54":[1283,"2026-12-02",22,2016,1999],"55":[490,"2026-12-08",22,1338,615],"56":[1000,"2026-12-02",22,1000,1000],"57":[380,"2026-12-26",22,702,695],"58":[981,"2026-12-03",22,1008,1000],"59":[1046,"2026-12-02",22,1098,1046],"60":[8300,"2026-12-16",22,9200,9200],"61":[487,"2026-12-13",12,691,690],"62":[604,"2026-12-25",12,899,769],"64":[11199,"2026-12-13",12,13999,11199]}</script>
 <script>
 /* ── Datos de productos ───────────────────────────────────────────
    Alta por ID de catálogo + enlace de afiliado (nov-2026).
@@ -959,7 +961,9 @@ productos.push(
 (function () {
   var e = function (p) { return p.especs || {}; };
   var dato = function (k) { return function (p) { return e(p)[k] || null; }; };
-  var mp = function (p) { var m = /^(\d+)/.exec(e(p).camara || ''); return m ? parseInt(m[1], 10) : null; };
+  /* Casi ninguna ficha trae la cámara como dato, pero muchos anuncios la escriben en el nombre. */
+  var camara = function (p) { var m = /(\d+)\s?(?:mp\b|megap)/i.exec(p.nombre || ''); return e(p).camara || (m ? m[1] + ' MP' : null); };
+  var mp = function (p) { var m = /^(\d+)/.exec(camara(p) || ''); return m ? parseInt(m[1], 10) : null; };
   var gen = function (p) { var m = /(\d)/.exec(e(p).generacion || ''); return m ? parseInt(m[1], 10) : null; };
 
   CmxList.init({
@@ -969,6 +973,8 @@ productos.push(
     historico: 'tecnologia_lentes',
     favKey: 'tecnologia_lentes',
     title: 'Lentes inteligentes',
+    tarjeta: 'veredicto',
+    resumen: function (p) { var x = e(p), c = camara(p); return [x.familia, x.generacion, c && 'Cámara ' + c, x.compatibilidad, x.micas && 'Micas ' + x.micas.toLowerCase()].filter(Boolean).slice(0, 3); },
     noun: { one: 'modelo', many: 'lentes inteligentes', all: 'Ver todos los lentes inteligentes' },
     name: function (p) { return p.nombre; },
     img: function (p) { return p.imagen || ''; },
@@ -979,7 +985,7 @@ productos.push(
     specs: [
       { label: 'Modelo', icon: 'tag', get: dato('familia') },
       { label: 'Generación', icon: 'spark', get: dato('generacion') },
-      { label: 'Cámara', icon: 'screen', get: dato('camara') },
+      { label: 'Cámara', icon: 'screen', get: camara },
       { label: 'Compatibilidad', icon: 'phone', get: dato('compatibilidad') },
       { label: 'Micas', icon: 'gps', get: dato('micas') }
     ],
@@ -992,7 +998,7 @@ productos.push(
     compare: { rows: [
       { label: 'Modelo', icon: 'tag', get: dato('familia') },
       { label: 'Generación', icon: 'spark', get: dato('generacion'), score: gen, why: 'ser la generación más reciente', pick: 'Quieres la versión más nueva del armazón' },
-      { label: 'Cámara', icon: 'screen', get: dato('camara'), score: mp, why: 'la cámara de más megapixeles', pick: 'Vas a grabar y tomar fotos con ellos' },
+      { label: 'Cámara', icon: 'screen', get: camara, score: mp, why: 'la cámara de más megapixeles', pick: 'Vas a grabar y tomar fotos con ellos' },
       { label: 'Compatibilidad', icon: 'phone', get: dato('compatibilidad') },
       { label: 'Micas', icon: 'gps', get: dato('micas') },
       { label: 'Armazón', icon: 'tag', get: dato('forma') }

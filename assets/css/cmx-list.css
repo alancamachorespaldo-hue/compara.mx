@@ -1013,6 +1013,12 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-btn-temu { display: flex; align-items: center; justify-content: center; gap: 7px; height: 38px; border-radius: 999px; background: #fb7701; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; text-decoration: none; }
 .cl-btn-temu .cl-temu-logo { width: 26px; height: 24px; padding: 2px; background: #fff; border-radius: 7px; box-sizing: border-box; }
 .cl-btn-temu:hover { background: #e86b00; color: #fff; }
+.cl-v-ver.is-temu { background: #FFF3E8; color: #8A4300; }
+.cl-card--v .cl-btn-temu { height: 46px; margin-top: 10px; }
+.cl-card--v .cl-btn-temu::after { content: ''; position: absolute; inset: 0; }
+.cl-card--v .cl-temu-copy { position: relative; z-index: 1; min-height: 28px; }
+.cl-v-acc--uno { grid-template-columns: 1fr; }
+.cl-v-acc--uno .cl-v-b { flex-direction: row; gap: 6px; min-height: 44px; }
 .cl-th .cl-btn-temu { width: 100%; height: 34px; font-size: 12.5px; padding: 0 8px; }
 @media (max-width: 640px) { .cl-btn-temu { height: 36px; font-size: 13.5px; } .cl-btn-temu .cl-temu-logo { width: 23px; height: 21px; } }
 /* Código de referido de Temu bajo su botón (25-dic-2026) */
