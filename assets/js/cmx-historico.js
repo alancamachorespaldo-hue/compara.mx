@@ -10,8 +10,8 @@
  *  - no se inventa ni se interpola nada: los días sin registro se dibujan punteados;
  *  - con menos de 7 registros NO hay gráfica, solo el aviso de desde cuándo registramos;
  *  - la variación solo se publica con 14 registros o más (la trae el JSON o no viene);
- *  - el precio es el de catálogo de Mercado Libre (la oferta más barata con envío FULL),
- *    no el de un vendedor en particular, y así se dice en el pie.
+ *  - el precio es el de la PUBLICACIÓN que abre nuestro enlace (desde el 25-nov-2026),
+ *    no la oferta más barata del catálogo, y así se dice en el pie.
  *
  * El JSON se baja UNA sola vez y solo cuando alguien abre el primer histórico de la página.
  */
@@ -255,12 +255,14 @@
     if (d.estado === 'parcial') out += '<p class="cl-h-nota">Histórico en construcción: llevamos ' + d.n + ' de ' + d.dias + ' días.</p>';
     if (d.var === undefined) out += '<p class="cl-h-nota">No publicamos la variación del periodo con menos de 14 registros.</p>';
     if (d.huecos && d.huecos.length) {
-      out += '<p class="cl-h-nota">' + d.huecos.length + (d.huecos.length === 1 ? ' día sin registro' : ' días sin registro')
-        + ' (línea punteada): ese día el producto no tenía precio disponible.</p>';
+      // Los días anteriores al primer registro no son huecos: todavía no lo seguíamos.
+      var ini = d.p && d.p.length ? d.p[0][0] : 0, h = d.huecos.filter(function (i) { return i > ini; }).length;
+      if (h) out += '<p class="cl-h-nota">' + h + (h === 1 ? ' día sin registro' : ' días sin registro')
+        + ' (línea punteada): el producto estaba pausado o sin existencias, o no pudimos leer su precio.</p>';
     }
     if (d.atipicos && d.atipicos.length) {
       out += '<p class="cl-h-nota">Hay un cambio de precio inusual el ' + esc(fecha(fechas[d.atipicos[0]], 'larga'))
-        + '. Suele significar que cambió la oferta de referencia del catálogo, no que el vendedor subiera o bajara tanto.</p>';
+        + '. Puede ser una promoción de un día o un cambio en la publicación: revisa el precio final en la tienda.</p>';
     }
     if (typeof precioTarjeta === 'number' && Math.abs(precioTarjeta - d.actual) > Math.max(1, d.actual * 0.005)) {
       out += '<p class="cl-h-nota">El precio de la ficha (' + mxn(precioTarjeta) + ') no coincide con el último que registramos ('
@@ -279,7 +281,7 @@
     return '<p class="cl-h-fuente">' + svgIc(IC_INFO, 14, 1.8)
       + '<span>Última actualización: ' + esc(fecha(d.actualFecha, 'completa'))
       + '. Datos de la publicación en Mercado Libre registrados por comparalo.mx desde el ' + esc(fecha(d.desde, 'larga'))
-      + ' (' + d.n + (d.n === 1 ? ' registro' : ' registros') + '). Es el precio de catálogo (la oferta más barata con envío FULL), no el de un vendedor en particular.</span></p>';
+      + ' (' + d.n + (d.n === 1 ? ' registro' : ' registros') + '). Es el precio de la misma publicación que abre el botón; otro vendedor puede tener uno distinto.</span></p>';
   }
 
   /** Registro de precios: los cambios del periodo, del más reciente al más antiguo. */
@@ -482,7 +484,7 @@
       + (obs ? '<p class="cl-hc-obs">' + obs + '</p>' : '')
       + '<p class="cl-h-fuente">' + svgIc(IC_INFO, 14, 1.8) + '<span>Todas las gráficas usan el mismo periodo y la misma escala. '
       + 'Última actualización: ' + esc(fecha(ultima, 'completa'))
-      + '. Precios de catálogo de Mercado Libre registrados por comparalo.mx; no se rellenan los días sin registro.</span></p></section>';
+      + '. Precios de las publicaciones de Mercado Libre que abren nuestros botones, registrados por comparalo.mx; no se rellenan los días sin registro.</span></p></section>';
   }
 
   window.cmxHist = {

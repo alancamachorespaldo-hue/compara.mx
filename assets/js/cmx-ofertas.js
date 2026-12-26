@@ -263,7 +263,7 @@
       + '</div></div></div>'
       + '<div class="cl-cmp-body">'
       + '<div class="cl-panel"><h3>Resumen de la comparación</h3><div class="cl-note"><h4>' + logo + '¿Qué dicen los datos?</h4>' + obs + '</div>'
-      + ticks(['Comparamos ' + nRows + ' datos de cada producto', 'Precios de catálogo de Mercado Libre México',
+      + ticks(['Comparamos ' + nRows + ' datos de cada producto', 'Precios de Mercado Libre México',
         'Bajadas medidas contra los últimos 30 días', 'Las características salen de la ficha de cada producto']) + '</div>'
       + '<div class="cl-cmp-mid"><div class="cl-table-wrap"><table class="cl-table"><thead><tr><th>Dato</th>' + head + '</tr></thead><tbody>'
       + body + '</tbody></table></div><div id="of-cmp-hist"></div>'
