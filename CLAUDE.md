@@ -145,6 +145,18 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   caer ahí es `tarjeta_defecto` y el producto se **borra** (no se le retira el enlace).
   Reporte: `precios-link-report.json` (acumulativo por categoría, con la cola de gracia).
   Después de `--aplicar`: `sync-pausas.js`.
+- `revivir-enlaces.mjs [--categoria=a,b] [--aplicar] [--max-salto=25]` — **un enlace retirado se
+  vuelve a probar en cada corrida** (26-dic-2026). `precios-por-link.mjs` solo abre lo que tiene
+  `linkML`, así que lo retirado (`_linkMuerto`) no lo miraba nadie y un producto que recuperaba su
+  stock se quedaba oculto para siempre: ese día volvieron 12 de 158, varios retirados dos días antes.
+  Corre en `precios-por-link.yml` justo después de los precios (~35 s) y devuelve el producto SOLO si
+  el enlace abre su mismo `mlId`, con precio, sin pausa, con nombre parecido (60%) y un precio a no
+  más del 25% del último. Lo que abre el suyo pero falla en algo va a `decidir` de
+  `enlaces-revividos-report.json` y a la tabla «Para que decidas» del resumen de la corrida; para
+  publicarlo de todos modos, `aplicar-productos.mjs … --forzar`. Nunca vuelve lo eliminado, lo
+  inactivo ni lo pausado a mano. Escribe con `aplicar-productos.mjs --automatico`, que marca
+  `_revivido` en vez de `_editadoCentro`. **Antes de pedirle a Alan un enlace nuevo, correr esto**: el
+  generador de afiliados devuelve casi siempre el mismo `meli.la`.
 - `especs-por-id.mjs [--todas|--categoria=a,b] [--aplicar] [--forzar-imagen]`,
   `[--id=MLM…]`, `[--nuevo=categoria:MLM…:enlace]` — características, imagen y nombre desde
   `/products/{id}`. **No pisa nada puesto a mano**: una característica con valor se respeta y la

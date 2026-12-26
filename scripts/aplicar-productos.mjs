@@ -47,6 +47,8 @@ const ROOT = resolve(import.meta.dirname, '..');
 const RUTA = resolve(ROOT, 'scripts/merged-admin.json');
 const APLICAR = process.argv.includes('--aplicar');
 const FORZAR = process.argv.includes('--forzar');
+// Lo llama revivir-enlaces.mjs: el cambio no lo hizo una persona, así que no se marca como del Centro.
+const AUTOMATICO = process.argv.includes('--automatico');
 const MAX_SALTO = 25;
 const TAG_AMZ = 'guiasdecomp01-20';
 const HOY = new Date().toISOString().slice(0, 10);
@@ -198,6 +200,7 @@ for (const entrada of lista) {
       if (campo === 'linkML' && despues) {
         // Pegar un enlace nuevo revive un producto que se había quedado sin tienda.
         delete p._linkMuerto; delete p._linkMuertoFecha; delete p._linkMuertoMotivo; delete p._necesitaLink;
+        if (p._dispEstado === 'sin_link') delete p._dispEstado;
       }
     }
     cambios.push(`${ETIQUETA[campo]}: ${CAMPOS[campo] === 'precio' ? money(antes) + ' → ' + money(despues)
@@ -208,7 +211,7 @@ for (const entrada of lista) {
   }
 
   if (!cambios.length) continue;
-  if (APLICAR) { p._editadoCentro = HOY; p._updatedAt = new Date().toISOString(); }
+  if (APLICAR) { p[AUTOMATICO ? '_revivido' : '_editadoCentro'] = HOY; p._updatedAt = new Date().toISOString(); }
   if (tocaPagina && p.precioML > 0 && p.linkML) {
     (preciosPorCat[cat] ??= []).push({ id: p.id, linkML: p.linkML, precio: p.precioML });
   }

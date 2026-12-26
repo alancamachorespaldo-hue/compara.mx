@@ -78,6 +78,19 @@ jobs:
           if [ "$CATEGORIA" = "all" ]; then AMBITO="--todas"; else AMBITO="--categoria=$CATEGORIA"; fi
           node scripts/precios-por-link.mjs $AMBITO --max-salto="$MAX_SALTO" $APLICAR
 
+      # Lo que se quedó sin enlace no lo mira el paso de arriba, así que un producto que se vuelve a
+      # vender seguía oculto para siempre. Este reabre los enlaces retirados y devuelve solo lo que
+      # abre su publicación, con el mismo nombre y un precio parecido; lo dudoso sale en el resumen.
+      # Va ANTES de marcar-publicados y del histórico, para que el producto entre a los dos.
+      - name: Devolver los productos cuyo enlace volvió a funcionar
+        continue-on-error: true
+        env:
+          CATEGORIA: ${{ inputs.categoria || 'all' }}
+          APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
+        run: |
+          if [ "$CATEGORIA" = "all" ]; then AMBITO=""; else AMBITO="--categoria=$CATEGORIA"; fi
+          node scripts/revivir-enlaces.mjs $AMBITO $APLICAR
+
       # Segunda tienda: HONOR. La MISMA corrida revisa los enlaces de HONOR (aw_deep_link), lee de
       # honor.com el precio y la disponibilidad por SKU y marca lo agotado. Es secundario: si HONOR
       # cambia su página o no hay ninguna oferta, no debe tumbar la corrida de precios de ML.
@@ -315,6 +328,16 @@ jobs:
             if (r.api && r.api.viva) l.push('> ✅ **La API de Mercado Libre volvió a responder 200.** Se puede retomar ml-update.js y volver a programar update-prices.yml.', '');
             else l.push('> La API de Mercado Libre sigue cerrada (/products/{id}/items → ' + ((r.api && r.api.status) || 'sin respuesta') + ').', '');
             if (t.salto) l.push('Los ' + t.salto + ' que se pasaron del tope están en el reporte y en el Centro de Control, para revisarlos a mano.');
+            try {
+              const v = JSON.parse(fs.readFileSync('./scripts/enlaces-revividos-report.json', 'utf8'));
+              if (v.generado.slice(0, 10) === new Date().toISOString().slice(0, 10)) {
+                const pesos = n => n == null ? 's/p' : Number(n).toLocaleString('es-MX') + ' pesos';
+                const limpio = s => String(s || '').replace(/[|<>\r\n]/g, ' ').slice(0, 70);
+                l.push('', '## Enlaces retirados que se volvieron a abrir', '', 'Revisados: ' + v.totales.revisados + ' · **Volvieron: ' + v.totales.revividos + '** · Para decidir: ' + v.totales.decidir, '');
+                if (v.revividos.length) { l.push('| Volvió | Precio |', '|---|---|'); v.revividos.forEach(x => l.push('| ' + limpio(x.nombre) + ' | ' + pesos(x.precioHoy) + ' |')); l.push(''); }
+                if (v.decidir.length) { l.push('| Para que decidas | Antes | Hoy | Por qué | ID |', '|---|---|---|---|---|'); v.decidir.forEach(x => l.push('| ' + limpio(x.nombre) + ' | ' + pesos(x.precioAntes) + ' | ' + pesos(x.precioHoy) + ' | ' + limpio(x.motivo) + ' | ' + x.mlId + ' |')); }
+              }
+            } catch (e) { l.push('', 'No se pudo leer el reporte de enlaces revividos: ' + e.message); }
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, l.join('\n') + '\n');
           "
 
@@ -340,6 +363,7 @@ jobs:
           # Sigue sin ser `-A`: son tres rutas concretas con dueño conocido, no el árbol entero.
           git add precios assets/data/precios assets/data/avisos assets/data/buscador.json 2>/dev/null || true
           git add scripts/alertas-report.json 2>/dev/null || true
+          git add scripts/enlaces-revividos-report.json 2>/dev/null || true
           # las tarjetas que acaba de dibujar la corrida (archivos nuevos: `git add -u` no los ve)
           git add assets/img/redes/auto 2>/dev/null || true
           if git diff --staged --quiet; then

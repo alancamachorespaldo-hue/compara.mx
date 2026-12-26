@@ -125,7 +125,7 @@ const CAIDO = new Set(['pausada', 'pausado', 'link_roto', 'link_otro', 'no_exist
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const fmt = n => (n == null ? '—' : '$' + Number(n).toLocaleString('es-MX'));
 
-async function pool(items, n, fn) {
+export async function pool(items, n, fn) {
   const out = new Array(items.length);
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => {
@@ -140,7 +140,7 @@ const esErrorNuestro = motivo => /^red:/.test(motivo || '') || /^http (429|5\d\d
 const sinTarjeta = motivo => /polycards|tarjeta destacada ilegible|tarjeta sin ids/.test(motivo || '');
 
 /** Abre el enlace, con dos reintentos cuando el fallo es de red o un 5xx. */
-async function abrir(url) {
+export async function abrir(url) {
   let r = null;
   for (let i = 0; i < 3; i++) {
     r = await resolverAfiliado(url).catch(e => ({ ok: false, motivo: 'red: ' + e.message }));
@@ -154,7 +154,7 @@ async function abrir(url) {
 const VACIAS = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'con', 'para', 'en', 'y', 'a', 'por', 'sin', 'color', 'sabor', 'the', 'and', 'with', 'for']);
 const palabras = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[^a-z0-9]+/g, ' ').split(' ').filter(t => t.length > 1 && !VACIAS.has(t));
-function parecido(a, b) {
+export function parecido(a, b) {
   const A = new Set(palabras(a)), B = new Set(palabras(b));
   if (!A.size || !B.size) return 0;
   let i = 0;
