@@ -82,6 +82,14 @@ const soloMirar = process.argv.includes('--check') || process.argv.includes('--d
    últimos 30. Ver la cabecera: mezclar los días de la API con los del enlace
    fabrica rebajas que nunca ocurrieron. */
 const CANON = JSON.parse(fs.readFileSync(path.join(DIR, 'historico-precios.json'), 'utf8'));
+/** Id de la base por enlace: el de la página no siempre es el mismo (en streaming la base usa
+ *  «streaming-6» y la página «6», y sus tarjetas salían todas sin veredicto; 26-dic-2026). */
+const BASE = JSON.parse(fs.readFileSync(path.join(DIR, 'merged-admin.json'), 'utf8'));
+function idsPorEnlace(cat) {
+  const m = new Map();
+  for (const p of Object.values(BASE[cat] || {})) if (p && p.linkML && !m.has(p.linkML)) m.set(p.linkML, p.id);
+  return m;
+}
 /** La última serie de la cadena: si el producto cambió de publicación (`clave#2`), el mínimo de la
  *  publicación anterior no es de la que se enlaza hoy. */
 function serieVigente(clave) {
@@ -224,6 +232,7 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
   try { pausas = JSON.parse((/id="pausas">([\s\S]*?)<\/script>/.exec(html) || [])[1] || '{}'); }
   catch { saltadas.push(`${clave} (bloque de pausas ilegible)`); continue; }
   const pausado = (p) => !!(pausas[p.id] && pausas[p.id].ml);
+  const porEnlace = idsPorEnlace(datos);
   const blob = {};
   const filas = [];
   /* En las páginas de familias lo que tiene precio e historial es cada variante. Solo entran las que
@@ -245,7 +254,8 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     // es "<categoria>|<id de la base>", y el id de la página no siempre es el de
     // la base, así que se prueba con el de la página y, si no, con el publicado.
     const m = minComparable(serieVigente(datos + '|' + p.id)) ||
-      (series[p.id] ? minComparable(serieVigente(datos + '|' + (series[p.id].dbId || p.id))) : null);
+      (series[p.id] ? minComparable(serieVigente(datos + '|' + (series[p.id].dbId || p.id))) : null) ||
+      (porEnlace.has(p.linkML) ? minComparable(serieVigente(datos + '|' + porEnlace.get(p.linkML))) : null);
     const vale = m && m.n >= MIN_REGISTROS;
     // El máximo y lo habitual solo viajan en las páginas con la tarjeta de veredicto
     // (`tarjeta: 'veredicto'` en su CmxList.init); en las demás el bloque no cambia.

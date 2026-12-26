@@ -975,6 +975,7 @@ body.cmx-hm-open { overflow: hidden; }
   .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout .cl-grid { margin-top: 18px; }
   .cl--v .cl-sort select { max-width: 172px; text-overflow: ellipsis; } /* una opción larga no empuja el texto de al lado */
   .cl--v .cl-v-nota { font-size: 12.5px; }
+  .cl--v .cl-sticky:not(:has(.cl-chip)) .cl-open { max-width: 268px; } /* un nombre de categoría largo tapaba el contador */
   /* Con los filtros cerrados la lista ocupa todo el ancho: el texto se aparta del botón. */
   .cl-nofilters .cl--v .cl-sticky:not(:has(.cl-chip)) ~ .cl-layout :is(.cl-mainhd, .cmx-verif, .cl-v-nota) { margin-left: 288px; }
 }
