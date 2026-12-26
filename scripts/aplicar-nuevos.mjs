@@ -45,6 +45,8 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve } from 'path';
 import { entradas } from './categorias.js';
+/* La tarjeta plana estándar, para la PRIMERA alta de ML en una página que solo tenía Temu. */
+const ESQUEMA_PLANO = ['id', 'nombre', 'marca', 'linkML', 'linkAmz', 'precioML', 'precioAmz', 'imagen', 'especs'];
 import { agregarProductos, agregarVariantes, agregarFamilias, leerArray } from './_html-precios.js';
 import { resolverFamilia, altaVariante, altaVarianteAndroid, crearFamiliaAndroid, identidadFamiliaAndroid, altaFamiliaProducto } from './_familias-alta.js';
 import { resolverAfiliado } from './resolver-afiliado.js';
@@ -602,7 +604,7 @@ const guardarBandeja = () => {
 if (paraPagina.length) {
   const res = ES_FAMILIAS
     ? agregarVariantes(PAGINA, cat.varName, paraPagina, opcionesVar)
-    : agregarProductos(PAGINA, cat.varName, cat.tipo ?? 'plano', paraPagina);
+    : agregarProductos(PAGINA, cat.varName, cat.tipo ?? 'plano', paraPagina, { esquemaVacio: ESQUEMA_PLANO });
   if (!res.ok) {
     console.error(`\n⛔ la página NO se tocó: ${res.motivo}`);
     console.error('   Tampoco se escribe la base, para que no queden desparejas.');

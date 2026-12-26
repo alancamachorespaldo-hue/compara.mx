@@ -95,6 +95,11 @@ const TOPE_TENDENCIAS = Number(arg('tendencias') ?? 25);
 const CONC = Number(arg('concurrencia') ?? 4);
 const TERMINOS_ARG = (arg('terminos') ?? '').split('|').map(s => s.trim()).filter(Boolean);
 const FUENTE = arg('fuente') ?? 'ambas';   // ranking | busqueda | ambas
+/* --ids=MLM…,MLM… (26-dic-2026): IDs de catálogo que Alan ya tiene (con su enlace) y que la
+   búsqueda no trajo. Se piden uno por uno a /products/{id} y pasan por el MISMO camino que los
+   demás —filtro de dominio y clase, duplicados contra la base, ficha—, así que un ID de otra
+   categoría o ya publicado se descarta igual. Con --ids no se busca ni se mira el ranking. */
+const IDS_ARG = (arg('ids') ?? '').split(/[,\s]+/).map(s => s.trim().toUpperCase()).filter(x => /^MLM\d+$/.test(x));
 const CATS_ARG = (arg('categoria') ?? '').split(',').map(s => s.trim()).filter(Boolean);
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -455,14 +460,23 @@ async function terminosTendencia(cfg, aMano) {
 async function descubrir(cat, base, bandejaPrevia) {
   const cfg = cat.descubrir;
   const aMano = TERMINOS_ARG.length ? TERMINOS_ARG : cfg.terminos;
-  const deTendencia = TERMINOS_ARG.length ? [] : await terminosTendencia(cfg, aMano);
+  const deTendencia = TERMINOS_ARG.length || IDS_ARG.length ? [] : await terminosTendencia(cfg, aMano);
   const terminos = [...aMano, ...deTendencia];
   const crudos = new Map();
   const porTermino = [];
 
+  // ── fuente 0: IDs dados a mano (--ids) ──
+  if (IDS_ARG.length) {
+    const fichas = await pool(IDS_ARG, CONC, async id => (await api(`/products/${id}`)).data ?? null);
+    fichas.forEach((d, i) => {
+      if (!d) { ERRORES.push({ id: IDS_ARG[i], status: 'sin ficha' }); return; }
+      crudos.set(d.id, { ...d, _termino: 'ID dado a mano', _fuente: 'ids', _pos: i });
+    });
+  }
+
   // ── fuente 1: el ranking de más vendidos (los que SÍ se venden) ──
   const rankings = [];
-  if (FUENTE !== 'busqueda') {
+  if (FUENTE !== 'busqueda' && !IDS_ARG.length) {
     for (const catML of cfg.categoriasML ?? []) {
       const r = await api(`/highlights/MLM/category/${catML}`);
       if (!r.ok) { ERRORES.push({ ranking: catML, status: r.status }); continue; }
@@ -478,7 +492,7 @@ async function descubrir(cat, base, bandejaPrevia) {
   }
 
   // ── fuente 2: la búsqueda por términos (mucho más, pero sin saber si se venden) ──
-  if (FUENTE !== 'ranking') for (const q of terminos) {
+  if (FUENTE !== 'ranking' && !IDS_ARG.length) for (const q of terminos) {
     let n = 0, err = null;
     for (let p = 0; p < PAGINAS; p++) {
       const off = p * 100;
