@@ -76,5 +76,5 @@ export function preciosLd(html, cambios) {
   const mapa = new Map();
   for (const [viejo, nuevo] of cambios) mapa.set(viejo, mapa.has(viejo) && mapa.get(viejo) !== nuevo ? null : nuevo);
   return html.replace(/(<script[^>]*application\/ld\+json[^>]*>)([\s\S]*?)(<\/script>)/g, (_, a, ld, z) =>
-    a + ld.replace(/\$\d{1,3}(?:,\d{3})+(?![\d,])/g, v => mapa.get(v) || v) + z);
+    a + ld.replace(/\$\d{1,3}(?:,\d{3})+(?!\d|,\d)/g, v => mapa.get(v) || v) + z);
 }

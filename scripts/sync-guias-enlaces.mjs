@@ -11,6 +11,8 @@
  *   { cmx:'<categoria>:<id>', …, p:1990, url:'https://meli.la/…' }  ficha de un array JS
  *   <p data-cmx-tramo="15000-20000" data-cmx-de="<categoria>" data-cmx-lista="<id>=<nombre>|…">
  *                                                       qué productos caen hoy en ese tramo
+ *   <span data-cmx-porcion="<categoria>:<id>=72|…">$5</span>        precio entre porciones; con
+ *                                                       varios productos, el rango («$5–$9»)
  *
  * y la base (`merged-admin.json`) manda:
  *   · en venta  → el enlace y el precio de hoy, los mismos que enseña su categoría;
@@ -98,6 +100,12 @@ for (const g of guias()) {
     const hay = lista.split('|').map(x => x.split('=')).map(([id, nombre]) => ({ nombre, p: base.porCat.get(cat)?.get(id) }))
       .filter(x => enVenta(x.p) && x.p.precioML > +min && x.p.precioML <= +max).sort((a, b) => a.p.precioML - b.p.precioML);
     return abre + (hay.length ? hay.map(x => x.nombre + ' (' + fmt(x.p.precioML) + ')').join(', ') + '.' : 'Hoy ninguno de los de la tabla cae en este tramo.') + '</p>';
+  });
+  // 5. costo por porción: sale del mismo precio de hoy, así nunca contradice a la cifra de al lado
+  s = s.replace(/(<span data-cmx-porcion="([^"]+)">)[^<]*/g, (_, abre, lista) => {
+    const v = lista.split('|').map(x => x.split('=')).map(([clave, por]) => ({ p: deClave(base, clave).p, por: +por }))
+      .filter(x => enVenta(x.p) && x.por > 0).map(x => Math.round(x.p.precioML / x.por)).sort((a, b) => a - b);
+    return abre + (!v.length ? '—' : v[0] === v.at(-1) ? fmt(v[0]) : fmt(v[0]) + '–' + fmt(v.at(-1)));
   });
   s = preciosLd(s, ld);
   if (s === html) continue;

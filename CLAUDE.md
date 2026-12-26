@@ -509,7 +509,8 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   `sync-guias-enlaces.mjs` para lo escrito en el HTML, que se reconoce por **identidad** y no por enlace:
   `<a data-cmx-prod="<cat>:<id>" href="https://meli.la/…">`, `<span data-cmx-pl="<cat>:<id>">$1,990</span>`
   (con `data-cmx-inline` si va dentro de una frase), `{ cmx:'<cat>:<id>', … }` en un array JS y
-  `<p data-cmx-tramo="15000-20000" data-cmx-de="<cat>" data-cmx-lista="<id>=<nombre>|…">`. Lo que ya
+  `<p data-cmx-tramo="15000-20000" data-cmx-de="<cat>" data-cmx-lista="<id>=<nombre>|…">`, y el costo por porción con
+  `<span data-cmx-porcion="<cat>:<id>=72|…">$5</span>` (varios productos = rango). Lo que ya
   no se vende lleva a la categoría («Ver otras opciones») y vuelve solo si el producto regresa. Las
   cifras del JSON-LD siguen a las del texto. Corren en `precios-por-link.yml`, `publicar-nuevos.yml` y
   `aplicar-productos.yml`, y **`check-site.js` falla** si una guía enseña un enlace que no es de un
