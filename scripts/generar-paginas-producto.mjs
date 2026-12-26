@@ -496,6 +496,7 @@ const SLUG_FIJO = {
 /* Páginas de un producto que resultó ser OTRO que ya tenemos (la misma publicación dada de alta dos
  * veces). En vez de borrarse y dar 404, la dirección vieja lleva a la del producto que se queda. */
 const REDIRIGIDAS = {
+  consolas: { 'consola-nintendo-switch-super-mario-bros-wonder-suscripcion-nso': 'consola-nintendo-switch-super-mario-bros-wonder-3m-nso' },
   android: {
     'samsung-nano-sim-256-gb-12-gb-ram': 'samsung-galaxy-s25-ultra-256-gb-12-gb-ram',
     // El que se queda (128 GB) no tiene página de historial: con «/» lleva a esa dirección tal cual.
