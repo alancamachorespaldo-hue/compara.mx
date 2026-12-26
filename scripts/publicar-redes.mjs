@@ -73,6 +73,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { preciosViejos } from './_redes-precio.js';
 import { fileURLToPath } from 'node:url';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -424,6 +425,7 @@ const horaMx = () => new Intl.DateTimeFormat('es-MX', { timeZone: 'America/Mexic
 
 /* Con --cola solo salen las que ya tocan. Sin fecha = sale ya (el Centro
    siempre pone una, pero una ficha escrita a mano puede no traerla). */
+const atrasada = (p) => !!p.programada && String(p.programada).slice(0, 10) < HOY;
 function toca(p) {
   if (!COLA) return true;
   if (p.estado === 'publicada' || p.estado === 'error' || p.estado === 'cancelada') return false;
@@ -436,12 +438,18 @@ function toca(p) {
   /* La hora a la que sale: la pone el Centro (la que eligió Alan) o la corrida de
      ofertas (por tandas: 5 sueltas cada media hora + su resumen). Una pasada corre
      cada media hora y solo saca lo que ya le toca; sin `hora`, la primera de su
-     día. Se mide en hora de México, como el día, porque el runner va en UTC. */
-  if (p.hora && horaMx() < String(p.hora)) return false;
+     día. Se mide en hora de México, como el día, porque el runner va en UTC.
+     La hora es la de SU día: lo que se quedó atrasado ya no la espera otra vez
+     (26-dic-2026: cuatro ofertas de las 21:00 de ayer iban a esperar a las 21:00 de hoy). */
+  if (p.hora && !atrasada(p) && horaMx() < String(p.hora)) return false;
   return true;
 }
 
+/* Lo de hoy va primero y lo atrasado llena el hueco que quede del tope: así un atraso
+   se pone al día sin quitarle su hora a lo de hoy. (`sort` es estable.) */
 const pendientes = lista.filter(toca);
+if (COLA) pendientes.sort((a, b) => atrasada(a) - atrasada(b));
+const BASE = COLA ? JSON.parse(fs.readFileSync(path.join(DIR, 'merged-admin.json'), 'utf8')) : {};
 const rep = {
   generado: new Date().toISOString(),
   aplicado: APLICAR,
@@ -486,7 +494,23 @@ for (const p of pendientes) {
     continue;
   }
 
-  const { redes, malos } = validar(p);
+  const { redes: pedidas, malos } = validar(p);
+  /* Si una red ya salió y la otra falló, se reintenta SOLO la que falta. El 25-dic-2026
+     Instagram rechazó un reel y al reintentar salió otra vez también en Facebook. */
+  const yaSalio = (r) => COLA && !!(p.resultado && p.resultado[r]);
+  const redes = pedidas.filter((r) => !yaSalio(r));
+  if (pedidas.length && !redes.length) {
+    if ((p.redes || []).every(yaSalio)) {
+      if (APLICAR) { p.estado = 'publicada'; p.publicadaEn = p.publicadaEn || new Date().toISOString(); guardarCola(envoltorio, lista); }
+    }
+    console.log('  · ' + etq + ': ya había salido en ' + pedidas.join(' y ') + ', no se repite');
+    continue;
+  }
+  /* Último candado del precio: la oferta no sale con una cifra que ya no es la de hoy.
+     Quien la rehace o la cancela es `generar-redes-ofertas.mjs --revisar`, un paso antes. */
+  if (COLA) for (const v of preciosViejos(p, BASE)) {
+    malos.push('dice $' + v.dice + ' y hoy ' + (v.hoy == null ? 'ya no está a la venta' : 'cuesta $' + v.hoy) + ' (' + v.cat + ' ' + v.id + ')');
+  }
   /* Una imagen nuestra que todavía no se ha subido al sitio da 404 y la publicación
      se cae a mitad de camino, cuando Facebook quizá ya salió. Se comprueba antes, y
      solo la nuestra: las de Mercado Libre no son cosa nuestra y un fallo de red de
@@ -542,7 +566,9 @@ for (const p of pendientes) {
     if (todas) completas++;
     if (COLA) {
       p.resultado = Object.assign({}, p.resultado, hechas);
-      if (todas) { p.estado = 'publicada'; p.publicadaEn = new Date().toISOString(); delete p.ultimoError; }
+      /* con --red puede haber salido una sola: publicada es cuando están TODAS las suyas */
+      if (todas && !(p.redes || []).every(yaSalio)) { delete p.ultimoError; }
+      else if (todas) { p.estado = 'publicada'; p.publicadaEn = new Date().toISOString(); delete p.ultimoError; }
       else {
         p.intentos = (p.intentos || 0) + 1;
         p.ultimoError = (rep.fallidas.filter((f) => f.id === p.id).pop() || {}).motivo || 'error';

@@ -42,6 +42,7 @@ import { fileURLToPath } from 'node:url';
 import { CATEGORIAS } from './categorias.js';
 import { nombresDe } from './_nombres.js';
 import { articuloPlural } from './_articulos.js';
+import { preciosViejos } from './_redes-precio.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..');
@@ -236,6 +237,60 @@ if (REVISAR) {
     cambiadas.push(p.id);
   }
 
+  /* ¿Sigue siendo cierto lo que dicen? Una que se atrasó puede llevar el precio de ayer
+     en el texto y en la imagen. Si el producto sigue rebajado se rehace con la cifra de
+     hoy; si no, se cancela. La imagen nueva lleva OTRO nombre a propósito: con el mismo,
+     Meta podría bajarse la vieja, que sigue en el sitio hasta que se publique esta. */
+  const base = leer('scripts/merged-admin.json', {});
+  const rehechas = [], sinOferta = [];
+  const cancelar = (p, motivo) => { p.estado = 'cancelada'; p.ultimoError = motivo; sinOferta.push(p.id + ' (' + motivo + ')'); };
+  const bajadaDe = (cat, id, hoy) => ((bajadas.categorias || {})[cat] || []).find((b) => String(b.id) === String(id) &&
+    b.plataforma === 'ml' && b.pct >= MIN_PCT && Math.round(b.ahora) === Math.round(hoy));
+  const redibujar = (p, clave) => {
+    p._imgClave = clave; p.imagen = null; p.imagenAuto = false; p.estado = 'espera_imagen';
+    delete p.ultimoError; rehechas.push(p.id);
+  };
+  for (const p of lista) {
+    if (!p.auto || (p.estado !== 'lista' && p.estado !== 'espera_imagen')) continue;
+    const dia = String(p.programada || '').slice(0, 10);
+    const resumen = Array.isArray(p._items) && p._items.length > 0;
+    if (dia && dia < vence) { cancelar(p, 'se atrasó más de ' + DIAS_VIGENCIA + ' días'); continue; }
+    /* el resumen dice «lo que bajó hoy»: al día siguiente ya no es verdad */
+    if (resumen && dia && dia < HOY) { cancelar(p, 'era el resumen de otro día'); continue; }
+    const viejos = preciosViejos(p, base);
+    if (!viejos.length) continue;
+    /* ya salió en una red: el texto no se cambia a la mitad, y la otra ya no sale */
+    if (p.resultado && Object.keys(p.resultado).length) { cancelar(p, 'salió solo en ' + Object.keys(p.resultado).join(' y ') + ' y luego cambió el precio'); continue; }
+    if (p.imagenPropia) { cancelar(p, 'cambió el precio y la imagen es tuya'); continue; }
+    if (resumen) {
+      const items = [];
+      for (const it of p._items) {
+        const v = viejos.find((x) => x.cat === it.cat && String(x.id) === String(it.id));
+        if (!v) { items.push(it); continue; }
+        const b = v.hoy != null && bajadaDe(it.cat, it.id, v.hoy);
+        if (b) items.push({ ...it, precio: b.ahora, antes: b.antes, pct: b.pct });
+      }
+      if (items.length < 3) { cancelar(p, 'quedaron menos de tres ofertas vigentes'); continue; }
+      items.sort((a, b) => b.pct - a.pct);
+      p._items = items; p._pct = items[0].pct;
+      p.titulo = String(p.titulo || '').replace(/· \d+ que/, '· ' + items.length + ' que');
+      Object.assign(p, textosResumen(items, p.link, p._tanda));
+      redibujar(p, 'resumen-' + dia + '-t' + (p._tanda || 1) + '-' + items.reduce((s, i) => s + Math.round(i.precio), 0));
+      continue;
+    }
+    const hoy = viejos[0].hoy;
+    const b = hoy != null && bajadaDe(p.cat, p._prodId, hoy);
+    if (!b) { cancelar(p, hoy == null ? 'el producto ya no está a la venta' : 'cambió a ' + pesos(hoy) + ' y ya no está rebajado'); continue; }
+    const nom = nombresDe(p.cat, tituloDe(p.cat));
+    const plural = nom && nom[1];
+    Object.assign(p, textos({
+      nombre: b.nombre, ahora: b.ahora, antes: b.antes, pct: b.pct, link: p.link, plural,
+      art: plural ? articuloPlural(p.cat, plural) : 'las', cuantos: cuantosEn(p.cat),
+    }));
+    p._pct = b.pct; p._precio = b.ahora;
+    redibujar(p, p.cat + '-' + p._prodId + '-p' + Math.round(b.ahora));
+  }
+
   const esperando = lista.filter((p) => p.estado === 'espera_imagen');
   const listas = [];
   for (const p of esperando) {
@@ -249,6 +304,8 @@ if (REVISAR) {
     (listas.length ? ' (' + listas.join(', ') + ')' : '') +
     (caducadas.length ? ' · caducadas: ' + caducadas.length : '') +
     (cambiadas.length ? ' · cambian a tu imagen: ' + cambiadas.length : ''));
+  if (rehechas.length) console.log('Con precio nuevo, se vuelven a dibujar: ' + rehechas.join(', '));
+  if (sinOferta.length) console.log('Canceladas: ' + sinOferta.join(', '));
   if (!APLICAR) console.log('Nada se escribió: esto fue una revisión. Agrega --aplicar.');
   process.exit(0);
 }
@@ -401,6 +458,7 @@ if (!tanda) {
       _prodId: String(c.id),
       _imgClave: imgClave,
       _pct: c.pct,
+      _precio: c.ahora,
       _tanda: tanda.n,
     });
     cats.add(c.cat);

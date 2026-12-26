@@ -1269,6 +1269,17 @@ tocan. Dos piezas:
   (`content_publishing_limit`), no se supone. Lo que falla se reintenta al día siguiente hasta
   3 veces y luego pasa a `error`.
 
+**LO ATRASADO, LO REPETIDO Y EL PRECIO VIEJO (26-dic-2026).** El reel de eSIM salió 3 veces en
+Facebook y 2 en Instagram, y cuatro ofertas de la noche se quedaron sin salir. Cuatro reglas:
+· **La hora es la de SU día**: lo atrasado sale en la siguiente pasada, después de lo de hoy.
+· **El precio se comprueba antes de publicar** (`_redes-precio.js`): `--revisar` rehace texto e
+  imagen con la cifra de hoy (con OTRO nombre de archivo, `…-p3189.jpg`, para que Meta no baje la
+  vieja) o cancela la oferta; el resumen de otro día se cancela, y lo de más de 3 días también.
+· **Si falla una red se reintenta solo esa** (`resultado` dice en cuáles ya salió).
+· **La marca de «publicada» no se pierde**: `redes-cola.yml` baja `ref: main` (en espera del
+  candado, el commit del disparo ya es viejo) y guarda con `redes-cola-fusionar.mjs`, sin rebase.
+  No volver a poner ahí un `git rebase` que aborte: perder la marca es publicar dos veces.
+
 **LAS OFERTAS DEL DÍA SE PUBLICAN SOLAS, Y SUBIR LA IMAGEN ES EL VISTO BUENO (23-dic-2026,
 decisión de Alan).** Hasta aquí la regla era que nada salía sin que él lo dijera.
 `generar-redes-ofertas.mjs` es la excepción, con condición: corre en `precios-por-link.yml`

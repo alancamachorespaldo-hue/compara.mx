@@ -70,7 +70,12 @@ jobs:
   publicar:
     runs-on: ubuntu-latest
     steps:
+      # La rama al día, no el commit de cuando se pidió: esta corrida puede esperar 15
+      # minutos a que acabe la de precios, y con la copia de entonces publicaría sobre
+      # una cola vieja (así se repitió el reel de eSIM el 25-dic-2026).
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -144,18 +149,40 @@ jobs:
       - name: Commitear la cola y el reporte
         if: always()
         run: |
-          if git diff --quiet -- scripts/redes-cola.json scripts/redes-report.json scripts/centro-datos.json; then
+          if git diff --quiet -- scripts/redes-cola.json scripts/redes-report.json; then
             echo "Sin cambios"
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add scripts/redes-cola.json scripts/redes-report.json scripts/centro-datos.json
-          git add assets/img/redes/auto 2>/dev/null || true
-          git commit -m "chore(redes): cola publicada $(date -u +%Y-%m-%d)"
-          git fetch origin main
-          git rebase origin/main || { git rebase --abort; exit 1; }
-          git push origin HEAD:main
+          # Sin rebase: si alguien guardó mientras se publicaba, se parte de SU versión y
+          # se le pone encima solo lo que cambió esta pasada. Perder la marca de
+          # «publicada» es publicar dos veces, así que se insiste hasta que entre.
+          T=$(mktemp -d)
+          git show HEAD:scripts/redes-cola.json > "$T/antes.json"
+          cp scripts/redes-cola.json "$T/despues.json"
+          cp scripts/redes-report.json "$T/reporte.json" 2>/dev/null || true
+          mkdir -p "$T/auto"
+          git ls-files -z --others --modified --exclude-standard -- assets/img/redes/auto | xargs -0 -r -I{} cp {} "$T/auto/"
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main
+            git checkout -q -f --detach origin/main
+            node scripts/redes-cola-fusionar.mjs "$T/antes.json" "$T/despues.json"
+            cp "$T/reporte.json" scripts/redes-report.json 2>/dev/null || true
+            mkdir -p assets/img/redes/auto
+            cp "$T"/auto/* assets/img/redes/auto/ 2>/dev/null || true
+            # el Centro es solo un resumen: si fallara, la marca se guarda igual
+            node scripts/generar-centro.js > /dev/null || git checkout -q -- scripts/centro-datos.json
+            git add scripts/redes-cola.json scripts/redes-report.json scripts/centro-datos.json
+            git add assets/img/redes/auto
+            git diff --cached --quiet && { echo "Ya estaba todo guardado"; exit 0; }
+            git commit -q -m "chore(redes): cola publicada $(date -u +%Y-%m-%d)"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Alguien guardó al mismo tiempo; intento $i"
+            sleep $((i * 3))
+          done
+          echo "::error::Lo publicado NO quedó marcado en la cola: puede repetirse. Revisa el resumen."
+          exit 1
 
       # El paso de publicar lleva continue-on-error para que la cola se commitee
       # igual; aquí se recupera el rojo si Meta rechazó algo.
