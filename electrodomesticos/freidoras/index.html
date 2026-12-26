@@ -659,7 +659,7 @@ const productos = [
     marca: "Ninja",
     modelo: "FN101GY",
     tipo: "freidora-aire",
-    precio: 3555,
+    precio: 3661,
     capacidad: 3.8,
     tempMax: 232,
     potencia: 1500,
@@ -2612,7 +2612,12 @@ const productos = [
     panel: "perillas",
     ventana: false,
     antiadherente: null,
-    funciones: ["freir", "asar", "recalentar", "deshidratar"],
+    funciones: [
+      "freir",
+      "asar",
+      "recalentar",
+      "deshidratar"
+    ],
     programas: null,
     estrellas: 4.9,
     resenas: null,
@@ -2622,7 +2627,7 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_881556-MLA101662183723_122025-F.jpg",
     videoResena: null,
     precioML: 2450,
-    vendidos: 1000,
+    vendidos: 1000
   },
   {
     id: "ml_MLM75225121",
@@ -2649,7 +2654,7 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_707303-MLA114660130373_072026-F.jpg",
     videoResena: null,
     precioML: 5047,
-    vendidos: 500,
+    vendidos: 500
   },
   {
     id: "ml_MLM53338064",
@@ -2666,7 +2671,12 @@ const productos = [
     panel: "tactil",
     ventana: true,
     antiadherente: false,
-    funciones: ["asar", "deshidratar", "hornear", "tostar"],
+    funciones: [
+      "asar",
+      "deshidratar",
+      "hornear",
+      "tostar"
+    ],
     programas: null,
     estrellas: 4.9,
     resenas: null,
@@ -2676,7 +2686,7 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_781021-MLA99987107883_112025-F.jpg",
     videoResena: null,
     precioML: 3899,
-    vendidos: 100,
+    vendidos: 100
   },
   {
     id: "ml_MLM65478432",
@@ -2693,7 +2703,13 @@ const productos = [
     panel: "tactil",
     ventana: true,
     antiadherente: true,
-    funciones: ["asar", "deshidratar", "freir", "recalentar", "tostar"],
+    funciones: [
+      "asar",
+      "deshidratar",
+      "freir",
+      "recalentar",
+      "tostar"
+    ],
     programas: null,
     estrellas: 4.4,
     resenas: null,
@@ -2703,8 +2719,8 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_954800-MLA113029402709_062026-F.jpg",
     videoResena: null,
     precioML: 1585,
-    vendidos: 100,
-  },
+    vendidos: 100
+  }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 
