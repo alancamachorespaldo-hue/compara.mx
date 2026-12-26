@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * precios-honor.mjs — precio y disponibilidad de las ofertas de HONOR, el gemelo de
- * precios-por-link.mjs para la segunda tienda. Corre en el MISMO paso del workflow de precios,
- * justo después, para que una sola corrida mantenga las dos tiendas.
+ * precios-por-link.mjs para la segunda tienda. Desde el 26-dic-2026 corre en su propio workflow,
+ * precios-honor.yml, una vez al día (antes iba como paso de precios-por-link.yml).
  *
  * QUÉ HACE: por cada producto con una oferta de HONOR en `ofertas[]` (con enlace), abre el
  * `aw_deep_link` con resolverHonor() —que lee el JSON-LD de honor.com por SKU— y:
@@ -26,10 +26,11 @@
  * SKU, así que el resultado es idéntico. Si un EAN no tiene ficha en la bandeja, se usa el enlace
  * de Awin como antes; `--via-awin` fuerza el comportamiento viejo para todas.
  *
- * REPORTE: scripts/precios-honor-report.json (se publica con el commit de la corrida) con
+ * REPORTE: scripts/precios-honor-report.json (local, está en .gitignore) con
  * `resumen` (revisadas, bajaron, subieron, igual, agotadas, reactivadas, salto, error, sin SKU) y
  * `descuentos`: lo que bajó lo bastante para valer una publicación (ver ES_DESCUENTO). Después
- * resumen-precios-tiendas.mjs lo junta con el de Temu en scripts/reportes/precios-tiendas.json.
+ * resumen-precios-tiendas.mjs copia resumen y descuentos, con los de Temu, a
+ * scripts/reportes/precios-tiendas.json, que es el que sí se sube.
  *
  * Uso:
  *   node scripts/precios-honor.mjs            # simulacro

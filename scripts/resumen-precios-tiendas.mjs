@@ -13,8 +13,8 @@
      }
 
    Lee los reportes que dejan las corridas:
-   · HONOR: scripts/precios-honor-report.json (precios-honor.mjs, workflow «Precios de HONOR» y
-     el paso de HONOR de «Precios por enlace de afiliado»).
+   · HONOR: scripts/precios-honor-report.json (precios-honor.mjs, workflow «Precios de HONOR»).
+     Ese reporte no se sube (.gitignore); lo que se conserva de cada corrida queda aquí.
    · Temu:  scripts/temu/precios-report.json (precios-temu.mjs, que corre a mano con la skill
      comparalo-precios-temu, porque el panel de Temu no deja leerse desde GitHub).
 

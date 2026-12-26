@@ -91,24 +91,11 @@ jobs:
           if [ "$CATEGORIA" = "all" ]; then AMBITO=""; else AMBITO="--categoria=$CATEGORIA"; fi
           node scripts/revivir-enlaces.mjs $AMBITO $APLICAR
 
-      # Segunda tienda: HONOR. La MISMA corrida revisa los enlaces de HONOR (aw_deep_link), lee de
-      # honor.com el precio y la disponibilidad por SKU y marca lo agotado. Es secundario: si HONOR
-      # cambia su página o no hay ninguna oferta, no debe tumbar la corrida de precios de ML.
-      - name: Precio y disponibilidad de las ofertas de HONOR
-        continue-on-error: true
-        env:
-          CATEGORIA: ${{ inputs.categoria || 'all' }}
-          APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
-          MAX_SALTO: ${{ inputs.max_salto || '25' }}
-        run: |
-          if [ "$CATEGORIA" = "all" ]; then AMBITO=""; else AMBITO="--categoria=$CATEGORIA"; fi
-          node scripts/precios-honor.mjs $AMBITO --max-salto="$MAX_SALTO" $APLICAR
-
-      # Suma la lectura de HONOR al resumen del día (scripts/reportes/precios-tiendas.json), el
-      # mismo que alimentan el workflow «Precios de HONOR» y la corrida de Temu.
-      - name: Sumar HONOR al resumen de precios de tiendas
-        continue-on-error: true
-        run: node scripts/resumen-precios-tiendas.mjs --md
+      # HONOR ya no se lee aquí (26-dic-2026): tiene su propio workflow, «Precios de HONOR»
+      # (precios-honor.yml), una vez al día. Antes lo leían las dos y, con esta lanzada a mano dos
+      # veces al día, HONOR se leía hasta tres veces; además un agotado (que se confirma en dos
+      # lecturas) quedaba confirmado el mismo día. Lo que esta corrida hace después (pausas,
+      # descuentos, /ofertas/) toma de la base la última lectura de HONOR.
 
       - name: Anotar qué productos están publicados en cada página
         run: node scripts/marcar-publicados.js
@@ -382,7 +369,6 @@ jobs:
           git add precios assets/data/precios assets/data/avisos assets/data/buscador.json 2>/dev/null || true
           git add scripts/alertas-report.json 2>/dev/null || true
           git add scripts/enlaces-revividos-report.json 2>/dev/null || true
-          git add scripts/precios-honor-report.json scripts/reportes/precios-tiendas.json 2>/dev/null || true
           # las tarjetas que acaba de dibujar la corrida (archivos nuevos: `git add -u` no los ve)
           git add assets/img/redes/auto 2>/dev/null || true
           if git diff --staged --quiet; then

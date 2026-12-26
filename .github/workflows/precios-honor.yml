@@ -1,9 +1,9 @@
 name: Precios de HONOR
 
-# Precio y disponibilidad de las ofertas de HONOR una vez al día, aparte de la corrida grande de
-# precios (precios-por-link.yml), que desde el 25-dic-2026 se lanza a mano. Esa corrida SIGUE
-# revisando HONOR en su paso propio; esta asegura que HONOR se lea aunque ese día no se lance la
-# grande. Una al día y no más (decisión de Alan, 26-dic-2026): son pocos productos (~40 fichas de
+# Precio y disponibilidad de las ofertas de HONOR, una vez al día. Es la ÚNICA lectura de HONOR:
+# hasta el 26-dic-2026 iba como paso de la corrida grande de precios (precios-por-link.yml), que
+# desde el 25-dic se lanza a mano dos veces al día; ese paso se quitó para no leerla dos veces.
+# Una al día y no más (decisión de Alan, 26-dic-2026): son pocos productos (~40 fichas de
 # honor.com, sin credenciales) y sus precios se mueven rara vez.
 #
 # Qué hace:
@@ -103,9 +103,11 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # -u y no -A: solo lo ya versionado que tocó esta corrida, más los dos reportes por nombre.
+          # -u y no -A: solo lo ya versionado que tocó esta corrida, más el resumen por nombre.
+          # precios-honor-report.json NO se sube (está en .gitignore): lo que importa de él
+          # —resumen y descuentos— ya quedó en precios-tiendas.json.
           git add -u
-          git add scripts/precios-honor-report.json scripts/reportes/precios-tiendas.json 2>/dev/null || true
+          git add scripts/reportes/precios-tiendas.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios."
             exit 0

@@ -134,17 +134,18 @@ node scripts/cruzar-honor.mjs [--dry-run]
   (OutOfStock → la tarjeta la esconde como una pausa), con los candados por tienda: tope de salto 25%,
   `agotado` confirmado en DOS corridas (`_fallos`/`umbral`), freno si casi ninguna lectura sale bien, y
   un error de red nunca toca nada. Escribe base + página (`anotarOfertas`) y `precios-honor-report.json`.
-  Corre en `precios-por-link.yml` justo después del paso de ML (`continue-on-error`: es secundario).
+  Corría en `precios-por-link.yml` justo después del paso de ML; desde el 26-dic-2026, en `precios-honor.yml` (ver 7b).
 - **Fase 7b (26-dic-2026): HONOR una vez al día y un resumen por tienda.** `precios-honor.mjs`
   ya no abre el `aw_deep_link`: lee la ficha de honor.com del SKU (`fichaUrl` de `bandeja-honor.json`,
   por EAN), porque abrir el enlace de Awin desde un robot cuenta como un clic de afiliado que nadie hizo
   (`--via-awin` vuelve a lo de antes; sin ficha en la bandeja, cae solo a Awin). El reporte trae
-  `resumen` (bajaron, subieron, igual, agotadas…) y `descuentos` (−8 % o −1,000 pesos), y ahora se
-  publica. Workflow propio `precios-honor.yml` (9:17 de Juárez, más a mano), con
-  grupo de concurrencia propio: espera a que termine cualquier otra corrida y el commit hace rebase.
+  `resumen` (bajaron, subieron, igual, agotadas…) y `descuentos` (−8 % o −1,000 pesos); sigue en
+  `.gitignore`. Workflow propio `precios-honor.yml` (9:17 de Juárez, más a mano) y es la ÚNICA lectura
+  de HONOR: el paso de HONOR de `precios-por-link.yml` se quitó para no leerla dos veces. Grupo de
+  concurrencia propio: espera a que termine cualquier otra corrida y el commit hace rebase.
   `resumen-precios-tiendas.mjs` junta HONOR y Temu en `scripts/reportes/precios-tiendas.json` (totales
-  del día por tienda, descuentos del día y las corridas de los últimos 14 días); lo llaman los dos
-  workflows y `precios-temu.mjs`. Temu sigue a mano (skill `comparalo-precios-temu`): su panel firma cada
+  del día por tienda, descuentos del día y las corridas de los últimos 14 días); lo llaman
+  `precios-honor.yml` y `precios-temu.mjs`. Temu sigue a mano (skill `comparalo-precios-temu`): su panel firma cada
   petición con un token antibots y no se deja leer desde GitHub.
 - **Siguientes:**
   1. Alta de variantes de HONOR en celulares/tablets (familias) para las fichas `nuevo`.
