@@ -43,7 +43,7 @@ const ICONOS = {
   laptops: '💻', freidoras: '🍟', microondas: '📡', cafeteras: '☕', estufas: '🔥',
   refrigeradores: '🧊', lavadoras: '🧺', ollas: '🍲',
   proteina: '💪', omega3: '🐟', magnesio: '🌙', creatina: '⚡', complejo_b: '🧬', vitamina_d: '☀️',
-  videojuegos_consolas: '🕹️', videojuegos_controles: '🎮', videojuegos_juegos: '👾',
+  videojuegos_consolas: '🕹️', videojuegos_controles: '🎮', videojuegos_teclados_mouse: '⌨️', videojuegos_juegos: '👾',
   tecnologia_bocinas: '🔊', tecnologia_audifonos: '🎧', tecnologia_smartwatches: '⌚',
   tecnologia_tablets: '📱', tecnologia_lentes: '🕶️',
   streaming: '📺', televisiones: '📺',

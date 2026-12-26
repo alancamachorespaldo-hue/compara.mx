@@ -843,6 +843,47 @@ export const CATEGORIAS = {
       firma: ['dispositivosCompatibles'],
     },
   },
+  /* Teclados y mouse gamer (26-dic-2026): UNA página con filtro de tipo (decisión de Alan), así
+     que tres dominios de ML caben aquí y cada tarjeta enseña solo las características de su tipo.
+     Medido ese día: 747 catálogos activos entre los tres dominios; MLM418451 (Teclados Físicos)
+     y MLM1714 (Mouse) son las categorías cuyo ranking responde. Los mousepads tienen dominio
+     propio (MLM-MOUSE_PADS) y quedan fuera por el filtro de dominio. */
+  videojuegos_teclados_mouse: {
+    titulo: 'Teclados y mouse gamer', file: 'videojuegos/teclados-mouse/index.html', varName: 'productos',
+    descubrir: {
+      terminos: [
+        'teclado gamer mecanico', 'teclado gamer inalambrico', 'teclado mecanico 60', 'teclado mecanico 75',
+        'mouse gamer', 'mouse gamer inalambrico', 'mouse logitech g', 'mouse razer',
+        'kit teclado y mouse gamer', 'teclado redragon', 'teclado aula', 'mouse attack shark',
+      ],
+      categoriasML: ['MLM418451', 'MLM1714'],
+      dominios: ['MLM-PC_KEYBOARDS', 'MLM-COMPUTER_MICE', 'MLM-KEYBOARD_AND_MOUSE_KITS'],
+      /* Las claves de teclado y de mouse no se pisan entre sí (salvo color, conexión e
+         inalámbrico, que significan lo mismo en los dos), así que un solo mapa sirve para los
+         tres dominios: cada ficha se queda con las que su tipo trae. */
+      mapa: {
+        KEYBOARD_COLOR: 'color', COLOR: 'color',
+        IS_WIRELESS: 'inalambrico', WITH_BLUETOOTH: 'bluetooth', CONNECTIVITY: 'conectividad',
+        WITH_RETROILLUMINATION: 'retroiluminacion', BACKLIGHTING_COLOR: 'colorRetro',
+        KEYBOARD_SIZE: 'tamano', WITH_NUMERIC_PAD: 'padNumerico',
+        LANGUAGE: 'idioma', WITH_ANTI_GHOST_KEYS: 'antiGhost',
+        SENSOR_RESOLUTION: 'dpi', SENSOR_TYPE: 'sensor', BUTTONS_NUMBER: 'botones',
+        HAND_ORIENTATION: 'mano', WEIGHT: 'peso', WITH_LIGHTS: 'luces',
+      },
+      tipos: {
+        inalambrico: 'texto', bluetooth: 'texto', retroiluminacion: 'texto', padNumerico: 'texto',
+        antiGhost: 'texto', luces: 'texto', dpi: 'numero', botones: 'numero', peso: 'gramos',
+      },
+      /* `tamano` es filtro de la página: lo que ML llame de otra forma se queda vacío. */
+      valores: {
+        tamano: { 'full size': 'Completo', 'tamano completo': 'Completo', '100%': 'Completo', '96%': '96%',
+          'tkl': 'TKL', '80%': 'TKL', '75%': '75%', '65%': '65%', '60%': '60%', '40%': '40%' },
+      },
+      rangos: { dpi: [400, 50000], botones: [2, 30], peso: [20, 2000] },
+      obligatorias: [],
+      recomendadas: ['inalambrico', 'retroiluminacion', 'tamano', 'dpi', 'botones', 'peso'],
+    },
+  },
   videojuegos_juegos: {
     titulo: 'Juegos', file: 'videojuegos/juegos/index.html', varName: 'productos',
     descuentos: 'videojuegos/juegos/descuentos.json',

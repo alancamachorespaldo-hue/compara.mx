@@ -24,6 +24,7 @@ export const NOMBRES = {
   vitamina_d: ['vitamina D', 'vitaminas D'],
   videojuegos_consolas: ['consola', 'consolas'],
   videojuegos_controles: ['control', 'controles'],
+  videojuegos_teclados_mouse: ['teclado o mouse', 'teclados y mouse'],
   videojuegos_juegos: ['videojuego', 'videojuegos'],
   tecnologia_bocinas: ['bocina', 'bocinas'],
   tecnologia_audifonos: ['audífono', 'audífonos'],
