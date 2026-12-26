@@ -2472,7 +2472,7 @@ function cardHTML(p) {
           ${btnML}
         </div>
         <div class="dual-col">
-          <div class="dual-price">$${(p.precioAmz||p.precio).toLocaleString('es-MX')}</div>
+          <div class="dual-price">Ver precio</div>
           ${btnAmz}
         </div>
       </div>` : `
@@ -2638,7 +2638,7 @@ function abrirComparacion() {
               <a class="btn-buy btn-ml" href="${p.linkML}" target="_blank" rel="sponsored nofollow noopener" style="justify-content:center" onclick="event.stopPropagation();if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':this.dataset.gaLabel||'','value':parseFloat(this.dataset.gaVal)||0,'page_section':location.pathname.replace(/^\\//g,'').replace(/\\/(?:index\\.html)?$/g,'').replace(/\\//g,'_')||'home','item_position':${prods.indexOf(p)+1},'comparison':true});}" data-ga-label="${p.nombre||''}" data-ga-val="${p.precio||0}"><img class="btn-logo" src="/logomercado.png" alt="" onerror="this.outerHTML='ML'"> Ir a ML</a>
             </div>
             <div style="display:flex;flex-direction:column;gap:4px;align-items:center">
-              <span style="font-size:.75rem;font-weight:700;color:var(--t)">$${(p.precioAmz||p.precio).toLocaleString('es-MX')}</span>
+              <span style="font-size:.75rem;font-weight:700;color:var(--t)">Ver precio</span>
               <a class="btn-buy btn-amz" href="${p.linkAmz}" target="_blank" rel="sponsored nofollow noopener" style="justify-content:center" onclick="event.stopPropagation();if(typeof gtag==='function'){gtag('event','affiliate_click_amazon',{'event_category':'afiliado','event_label':this.dataset.gaLabel||'','value':parseFloat(this.dataset.gaVal)||0,'page_section':location.pathname.replace(/^\\//g,'').replace(/\\/(?:index\\.html)?$/g,'').replace(/\\//g,'_')||'home','item_position':${prods.indexOf(p)+1},'comparison':true});}" data-ga-label="${p.nombre||''}" data-ga-val="${p.precio||0}"><img class="btn-logo" src="/logoamazon.png" alt="" onerror="this.outerHTML='AMZ'"> Ir a Amazon</a>
             </div>
           </div>

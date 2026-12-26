@@ -133,6 +133,17 @@ for (const abs of walk(ROOT)) {
     }
   }
 
+  // Ningún precio de Amazon escrito a mano (25-dic-2026): su programa solo deja mostrar los que da
+  // su propia API. Se mira lo visible: una cifra rotulada AMZ/Amazon y una tarjeta con cifra cuyo
+  // único botón es el de Amazon. En su lugar va «Consulta el precio en Amazon».
+  if (!/^(_interno|admin)\//.test(file.replace(/\\/g, '/'))) {
+    const visible = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+    for (const m of visible.matchAll(/\$\d[\d,.]*(?:\s|<[^>]*>|MXN|\()*(?:AMZ\b|en Amazon\b)/g))
+      err(file, `precio de Amazon escrito a mano: ${m[0].replace(/<[^>]*>/g, '').slice(0, 60)}`);
+    for (const m of visible.matchAll(/class="(?:card-price|prod-precio|pcard-precio|aside-prod-price)"[^>]*>((?:(?!class="(?:card-price|prod-precio|pcard-precio|aside-prod-price)"|<h[1-6]\b)[\s\S]){0,1500}?)href="https:\/\/www\.amazon\./g))
+      if (/^(?:\s|<[^>]*>)*~?\$\d/.test(m[1]) && !/meli\.la|Mercado Libre|\(ML\)/.test(m[1])) err(file, `precio junto a un botón que solo va a Amazon: ${m[1].replace(/<[^>]*>/g, '').trim().slice(0, 40)}`);
+  }
+
   for (const m of html.matchAll(/href="([^"#?]+\.html)(?:[#?][^"]*)?"/g)) {
     const h = m[1];
     if (/^https?:\/\//.test(h) && !/comparalo\.mx/.test(h)) continue;
