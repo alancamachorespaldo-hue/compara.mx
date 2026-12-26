@@ -89,14 +89,14 @@
   /* El botón dice lo que hace, y lo dice en los dos estados. El HTML estático
      lo escribe siempre apagado, porque lo guardado vive en este dispositivo. */
   var ICO = {
-    mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
     check: '<polyline points="4 12.5 9.5 18 20 6"/>',
   };
   function pintaFav(b, on) {
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.classList.toggle('is-on', !!on);
-    b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-      + (on ? ICO.check : ICO.mail) + '</svg><span>' + (on ? 'Te avisamos' : 'Avísame si baja') + '</span>';
+    b.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + (on ? ICO.check : ICO.bell) + '</svg><span>' + (on ? 'Te avisamos' : 'Avísame si&nbsp;baja') + '</span>';
   }
 
   /* ── Selección (siempre dentro de una sola categoría) ── */
@@ -137,7 +137,9 @@
       var b = art.querySelector('[data-pick]');
       if (b) {
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.innerHTML = '<i></i>' + (on ? 'Comparando' : 'Comparar');
+        b.classList.toggle('is-on', on);
+        var sp = b.querySelector('span');
+        if (sp) sp.textContent = on ? 'Elegido' : 'Comparar';
       }
     });
     [].forEach.call(document.querySelectorAll('[data-cmp]'), function (b) {
@@ -274,7 +276,7 @@
         'Abre el histórico de 30 días y mira si el precio de hoy está cerca del mínimo.',
         'Revisa en la tabla las características que de verdad te importan.',
         'Confirma el precio final y el envío en la publicación de Mercado Libre.'])
-      + '</div><a class="of-cmp-cat" href="' + esc(c.u) + '">Ver todos los ' + esc(c.muchos) + ' ' + svg(IC.arrow, 16, 2.6) + '</a></div>'
+      + '</div><a class="of-cmp-cat" href="' + esc(c.u) + '">Ver ' + esc(c.art || 'todos los') + ' ' + esc(c.muchos) + ' ' + svg(IC.arrow, 16, 2.6) + '</a></div>'
       + '</div>';
 
     var view = $('cl-cmp-view');
@@ -337,6 +339,8 @@
       return;
     }
     if ((el = t.closest('[data-hist]'))) { abrirHist(el); return; }
+    if ((el = t.closest('[data-pick]'))) { var ar = el.closest('.cl-card'); pick(ar.getAttribute('data-cat'), ar.getAttribute('data-id')); return; }
+    if ((el = t.closest('[data-vermas]'))) { el.parentNode.classList.add('is-todo'); ga('ofertas_ver_mas', { page_section: 'ofertas' }); return; }
     if ((el = t.closest('[data-unpick]'))) { pick(sel.cat, el.getAttribute('data-unpick')); return; }
     if ((el = t.closest('[data-cmp]'))) { comparar(); return; }
     if (t.closest('[data-cmp-close]')) { cerrarCmp(); return; }
@@ -366,11 +370,20 @@
       });
       return;
     }
-    if ((el = t.closest('[data-ix]'))) { ga('ofertas_indice', { categoria: el.getAttribute('data-ix').replace(/^of-/, '') }); return; }
-    if ((el = t.closest('.cl-card[data-cat]')) && !t.closest('a') && !t.closest('.of-sec-min') && !t.closest('.of-sec-top')) {
-      pick(el.getAttribute('data-cat'), el.getAttribute('data-id'));
-    }
+    if ((el = t.closest('[data-vertodo]'))) { abrirTodo(); ga('ofertas_ver_mas', { page_section: 'ofertas', origen: 'categorias' }); return; }
+    if ((el = t.closest('[data-ix]'))) {
+      /* en celular las últimas filas están cerradas: se abren antes de saltar a una */
+      var dest = $(el.getAttribute('data-ix'));
+      if (dest && dest.classList.contains('of-tarde')) abrirTodo();
+      ga('ofertas_indice', { categoria: el.getAttribute('data-ix').replace(/^of-/, '') }); return; }
   });
+
+  function abrirTodo() { var m = document.querySelector('.of-main'); if (m) m.classList.add('is-todo'); flechas(); }
+  /* quien llega con #of-<categoría> cerrada también tiene que verla */
+  try {
+    var hd = location.hash.length > 1 && $(location.hash.slice(1));
+    if (hd && hd.classList.contains('of-tarde')) { abrirTodo(); hd.scrollIntoView(); }
+  } catch (e) {}
 
   /* El módulo de avisos se carga aparte y en un celular lento puede llegar después del
      primer toque: se le espera (10 s) en vez de encender un «Te avisamos» sin aviso. */
@@ -407,7 +420,11 @@
       var io = new IntersectionObserver(function (ents) {
         ents.forEach(function (en) {
           var a = links[en.target.id];
-          if (a) a.classList.toggle('is-on', en.isIntersecting);
+          if (!a) return;
+          a.classList.toggle('is-on', en.isIntersecting);
+          /* en celular el índice es una tira: que se vea en qué categoría vas */
+          var tira = a.closest('.of-ix-in');
+          if (en.isIntersecting && tira && tira.scrollWidth > tira.clientWidth) tira.scrollLeft += a.getBoundingClientRect().left - 14;
         });
       }, { rootMargin: '-96px 0px -70% 0px' });
       secs.forEach(function (s) { io.observe(s); });

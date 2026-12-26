@@ -61,7 +61,7 @@
 .of-sec-link:hover { background: var(--cl-green-soft); color: var(--cl-green); }
 
 .of-row-wrap { position: relative; }
-.of-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 18px 10px;
+.of-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 18px; padding: 4px 18px 10px;
   scrollbar-width: thin; }
 .of-row > .cl-card { flex: 0 0 254px; scroll-snap-align: start; }
 .of-row::-webkit-scrollbar { height: 8px; }
@@ -154,22 +154,48 @@
   .of-upd { font-size: 12.5px; }
 }
 
-/* Sección "En su precio más bajo registrado" */
-.of-sec-min .of-sec-hd h2 em { background: var(--ac, #006847); color: #fff; }
-.of-minbadge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800;
-  letter-spacing: .2px; text-transform: uppercase; color: var(--ac, #006847); background: #e8f3ee;
-  border: 1px solid #bfe0d0; border-radius: 999px; padding: 3px 9px; }
-.of-minbadge svg { width: 13px; height: 13px; }
+/* ── Tarjeta «veredicto» y secciones de arriba (26-dic-2026) ── */
+.ofertas-page .cl-card--v .cl-drop { top: 10px; z-index: 1; }
+.ofertas-page .cl-v-precio s { white-space: nowrap; }
+/* se encimaba con «Inicio › Ofertas» y la fecha ya va abajo */
+.of-kicker { display: none; }
+@media (min-width: 761px) { .of-hero .cl-hero-in { padding-top: 46px; } }
+.of-uno { grid-template-columns: 1fr; }
+.of-uno .cl-v-b { flex-direction: row; gap: 6px; min-height: 44px; }
+.of-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; padding: 4px 18px 6px; }
+.of-vermas, .of-sm { display: none; }
 
-/* Sección "Los mayores descuentos de hoy" */
-.of-sec-top .of-sec-hd h2 em { background: #b42318; color: #fff; }
-.of-topbadge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800;
-  letter-spacing: .2px; text-transform: uppercase; color: #b42318; background: #fde9e7;
-  border: 1px solid #f5bdb6; border-radius: 999px; padding: 3px 9px; }
-.of-topbadge svg { width: 13px; height: 13px; }
-
-/* Tarjetas (mínimos y mayores descuentos) aún sin serie graficable */
-.of-hist-none { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 9px 12px;
-  font-size: 12.5px; line-height: 1.3; color: #667085; background: #f6f7f9;
-  border: 1px solid #eceef1; border-radius: 10px; }
-.of-hist-none svg { flex: none; width: 14px; height: 14px; opacity: .7; }
+@media (max-width: 760px) {
+  .of-sum span:nth-child(n+3) { display: none; }
+  .of-hero .cl-hero-in { padding: 34px 16px 16px; }
+  .of-hero .cl-hero-lead { margin: 6px 0 8px; }
+  .of-sum { margin: 0 0 6px; }
+  .of-sum span { flex: 0 1 auto; padding: 4px 10px; }
+  .of-layout { padding: 0 12px 10px; gap: 12px; }
+  .of-main { gap: 14px; }
+  .of-ix { top: var(--cl-hd); margin: 0 -12px; }
+  .of-sec { scroll-margin-top: calc(var(--cl-hd) + 66px); }
+  .of-sec-hd { padding: 0 12px 8px; gap: 8px; }
+  .of-sec-top, .of-sec-min { border: 0; background: none; box-shadow: none; }
+  .of-sec-top .of-sec-hd, .of-sec-min .of-sec-hd { padding: 0 2px 8px; }
+  .of-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; }
+  .of-row { padding: 4px 12px 8px; gap: 10px; scroll-padding-inline: 12px; }
+  .of-sec-min .of-row { padding: 4px 2px 8px; }
+  .of-row > .cl-card { flex: 0 0 172px; max-width: none; }
+  .of-more-card { flex: 0 0 150px; }
+  /* «Elige de 2 a 3»: el botón de comparar ya sale abajo en cuanto eliges uno */
+  .of-sec-foot { display: none; }
+  .of-sec-hd { flex-wrap: nowrap; align-items: center; }
+  .of-sec-hd h2 { margin: 0; }
+  .of-sec-link { padding: 0; border: 0; min-height: 44px; white-space: nowrap; }
+  .of-sec-link:hover { background: none; }
+  .of-lg { display: none; }
+  .of-sm { display: inline; }
+  .of-sec:not(.of-sec-top):not(.of-sec-min) .of-sec-lead { display: none; }
+  @media (scripting: enabled) {
+    .of-sec-top:not(.is-todo) .of-grid > :nth-child(n+7) { display: none; }
+    .of-main:not(.is-todo) .of-tarde { display: none; }
+    .of-main:not(.is-todo) > .of-vermas, .of-sec-top:not(.is-todo) .of-vermas { display: block; width: 100%; min-height: 48px; margin-top: 10px; border: 2px solid var(--cl-green-action);
+      border-radius: 14px; background: #fff; color: var(--cl-green-action); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  }
+}

@@ -11,7 +11,7 @@
  */
 
 const ARTICULO = {
-  laptops: 'las', microondas: 'los', omega3: 'los', televisiones: 'las',
+  laptops: 'las', tecnologia_tablets: 'las', microondas: 'los', omega3: 'los', televisiones: 'las',
   // «bicis» no termina en -as y la regla las daría por masculinas.
   bicis: 'las', bicisMontana: 'las', bicisGravelRuta: 'las',
   // Las claves «…Ded» son la MISMA categoría con otra página; sin ellas aquí,

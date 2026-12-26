@@ -604,6 +604,8 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   página baja un archivo y no los 24. Los productos con salto atípico en la serie se publican pero
   van al final de su fila: ese salto casi siempre es un cambio de la oferta de referencia del
   catálogo, no una rebaja. Tope de 8 tarjetas por categoría (`TOPE`); el resto se ve en la categoría.
+  Desde el 26-dic-2026 usa la tarjeta «veredicto» y las dos secciones de arriba llevan **una oferta por
+  categoría** y ningún videojuego salvo GTA (`variadas()`); en celular se abren 8 filas (`ABIERTAS`) y el resto con un botón.
   Corre en `precios-por-link.yml`. Los grupos del índice viven en el
   propio script: una categoría nueva de `categorias.js` entra sola en "Más categorías".
 - **UNA OPCIÓN QUE NO VENDEMOS NO SE ANUNCIA (22-dic-2026).** Las tablets enseñaban al pie de la

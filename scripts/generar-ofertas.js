@@ -29,6 +29,7 @@ import { fileURLToPath } from 'url';
 import { mejorBajada, publicado, vendible, DIAS_OFERTA_ML } from './_ofertas.js';
 import { clavesDeDatos, principalDe, paginasDe, tituloDe } from './categorias.js';
 import { nombresDe } from './_nombres.js';
+import { articuloPlural } from './_articulos.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DRY = process.argv.includes('--dry-run');
@@ -40,15 +41,18 @@ const TOPE = 8;
 
 /* ── Grupos del índice ────────────────────────────────────────────────────────
    Solo presentación: una categoría registrada en scripts/categorias.js que no esté aquí
-   entra sola al grupo "Más categorías" con la URL de su página. Nada se queda fuera. */
+   entra sola al grupo "Más categorías" con la URL de su página. Nada se queda fuera.
+   El orden es el de las visitas (dic-2026), porque en celular solo se abren las primeras
+   ABIERTAS filas. `fijo`: respeta el orden escrito en vez de poner primero la que tenga más. */
+const ABIERTAS = 8;
 const GRUPOS = [
   { id: 'celulares', titulo: 'Celulares', icono: '📱', cats: ['celulares_android', 'celulares_iphone'] },
   { id: 'computo', titulo: 'Cómputo', icono: '💻', cats: ['laptops'] },
+  { id: 'videojuegos', titulo: 'Videojuegos', icono: '🎮', fijo: true, cats: ['videojuegos_consolas', 'videojuegos_controles', 'videojuegos_teclados_mouse', 'videojuegos_juegos'] },
+  { id: 'suplementos', titulo: 'Suplementos', icono: '💪', cats: ['proteina', 'creatina', 'omega3', 'magnesio', 'complejo_b', 'vitamina_d'] },
+  { id: 'bicis', titulo: 'Bicicletas', icono: '🚲', cats: ['bicis', 'bicisMontana', 'bicisGravelRuta'] },
   { id: 'electro', titulo: 'Electrodomésticos', icono: '🏠', cats: ['freidoras', 'microondas', 'cafeteras', 'refrigeradores', 'lavadoras', 'ollas'] },
   { id: 'tecnologia', titulo: 'Tecnología', icono: '⌚', cats: ['tecnologia_smartwatches', 'tecnologia_audifonos', 'tecnologia_bocinas', 'streaming'] },
-  { id: 'suplementos', titulo: 'Suplementos', icono: '💪', cats: ['proteina', 'creatina', 'omega3', 'magnesio', 'complejo_b', 'vitamina_d'] },
-  { id: 'videojuegos', titulo: 'Videojuegos', icono: '🎮', cats: ['videojuegos_consolas', 'videojuegos_controles', 'videojuegos_teclados_mouse', 'videojuegos_juegos'] },
-  { id: 'bicis', titulo: 'Bicicletas', icono: '🚲', cats: ['bicis', 'bicisMontana', 'bicisGravelRuta'] },
   { id: 'hogar', titulo: 'Hogar', icono: '🛋️', cats: ['hogar_salas'] },
   { id: 'otras', titulo: 'Más categorías', icono: '🏷️', cats: [] },
 ];
@@ -135,6 +139,8 @@ function sprite() {
 const IC = {
   chart: '<line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="12" width="3.5" height="7"/><rect x="10.2" y="7" width="3.5" height="12"/><rect x="15.4" y="14" width="3.5" height="5"/>',
   arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/>',
+  cmp: '<line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/><circle cx="8" cy="7" r="2.6" fill="currentColor"/><circle cx="16" cy="12" r="2.6" fill="currentColor"/><circle cx="10" cy="17" r="2.6" fill="currentColor"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
   mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
   check: '<polyline points="4 12.5 9.5 18 20 6"/>',
@@ -173,7 +179,7 @@ const SERIES = (() => {
 })();
 const MIN_DIAS = 14;      // registro mínimo para hablar de "mínimo histórico"
 const MIN_RANGO_PCT = 5;  // el máximo tiene que estar al menos esto por encima del mínimo
-const TOPE_MIN = 24;      // tarjetas en la sección de mínimos
+const TOPE_MIN = 12;      // tarjetas en la sección de mínimos
 
 /** {min, max, desde} de toda la serie registrada de un producto, o null si no es usable. */
 function rangoHist(cat, id) {
@@ -249,14 +255,14 @@ function recolectar() {
       ? Object.keys(porCat).filter((c) => !usadas.has(c))
       : g.cats.filter((c) => porCat[c]));
     cats.forEach((c) => usadas.add(c));
-    const secciones = cats.map((c) => porCat[c]).sort((a, b) => b.total - a.total);
+    const secciones = cats.map((c) => porCat[c]).sort((a, b) => (g.fijo ? 0 : b.total - a.total));
     if (secciones.length) grupos.push({ ...g, secciones });
   }
   return grupos;
 }
 
 /** Productos que HOY están en (o por debajo de) el precio más bajo que les hemos registrado. */
-function recolectarMinimos() {
+function recolectarMinimos(fuera) {
   const items = [];
   for (const cat of clavesDeDatos()) {
     const lista = merged[cat];
@@ -283,108 +289,99 @@ function recolectarMinimos() {
     }
   }
   items.sort((a, b) => b.pct - a.pct || b.ahorro - a.ahorro);
-  return items.slice(0, TOPE_MIN);
+  return variadas(items, TOPE_MIN, fuera);
 }
 
 /* ── HTML ────────────────────────────────────────────────────────────────────── */
-function tarjeta(sec, o) {
-  const name = esc(o.nombre);
-  const specs = o.especs.length
-    ? o.especs.map(([l, v]) => `<li>${ic(IC[ICONOS[l]] ? ICONOS[l] : 'tag', 15)}<span><b>${esc(l)}:</b> ${esc(v)}</span></li>`).join('')
-    : '<li class="is-none">Especificaciones no disponibles</li>';
-  const nota = o.origen === 'racha'
-    ? `Bajó${o.fecha ? ' el ' + esc(fechaLarga(o.fecha)) : ''} desde ${esc(money(o.antes))}`
-    : `Debajo de su máximo de 30 días (${esc(money(o.antes))})`;
-  const minimo = o.hist ? `<span class="of-min">Mínimo 30 días: <b>${esc(money(o.hist.min))}</b></span>` : '';
-  const histBtn = o.hist
-    ? `<button type="button" class="cl-hist-b" data-hist="${esc(sec.cat + ':' + o.id)}">${ic('chart', 16)}<span class="lg">Histórico de precio · 30 días</span><span class="sm">Histórico · 30 días</span>${ic('arrow', 15)}</button>`
-    : '';
-  return `<article class="cl-card" data-id="${esc(o.id)}" data-cat="${esc(sec.cat)}">`
-    + `<div class="cl-card-top"><button type="button" class="cl-cmp" data-pick aria-pressed="false" aria-label="Comparar: ${name}"><i></i>Comparar</button>`
-    + `<button type="button" class="cl-fav" data-fav aria-pressed="false" aria-label="Avisarme por correo si baja de precio: ${name}">${ic('mail', 15)}<span>Avísame si baja</span></button></div>`
-    + `<span class="cl-drop">&#8722;${o.pct}% · Bajó ${esc(money(o.ahorro))}</span>`
-    + `<div class="cl-card-img"><img src="${esc(o.imagen)}" alt="${name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`
-    + `<h3 class="cl-card-name">${name}</h3>`
-    + `<ul class="cl-specs">${specs}</ul>`
-    + `<div class="cl-price"><div class="cl-price-store"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span>Mercado<br>Libre</span></div>`
-    + `<div class="cl-price-row"><strong>${esc(money(o.precio))} MXN</strong><s>${esc(money(o.antes))} MXN</s></div>`
-    + `<p class="of-note">${nota}</p>${minimo}`
-    + `<a class="cl-btn-ml" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener" data-n="${name}" data-v="${o.precio}"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver ${esc(money(o.precio))} en Mercado Libre</span><span class="sm">Ver ${esc(money(o.precio))} en ML</span> <span aria-hidden="true">&#8599;</span></a></div>`
-    + `${histBtn ? `<div class="cl-sec">${histBtn}</div>` : ''}</article>`;
+/** Tres datos cortos del producto para el renglón gris. «Sí/No» sueltos no dicen nada. */
+function resumenDe(o) {
+  const v = o.especs.filter(([l, x]) => x.length <= 24 && !/^(s[ií]|no|[\d.,]+)$/i.test(x) && !/^(año|marca|línea|modelo)$/i.test(l)).map(([, x]) => x);
+  return [...new Set(v)].slice(0, 3).join(' · ');
 }
 
-function seccion(sec) {
+/* La tarjeta «veredicto» de los listados (26-dic-2026): foto, precio, por qué conviene, un
+   botón. Antes esta página llevaba la tarjeta vieja y en celular el histórico quedaba en un
+   ícono sin letras. `cfg`: {b, s} del recuadro verde y `comparar` (solo en las filas por
+   categoría: comparar exige que los productos sean del mismo tipo). */
+function tarjeta(cat, o, cfg) {
+  const name = esc(o.nombre), res = resumenDe(o), h = o.hist;
+  const pos = h && h.max > h.min ? Math.max(0, Math.min(100, Math.round(((o.precio - h.min) / (h.max - h.min)) * 100))) : null;
+  return `<article class="cl-card cl-card--v" data-id="${esc(o.id)}" data-cat="${esc(cat)}">`
+    + `<span class="cl-drop">&#8722;${o.pct}%</span>`
+    + `<div class="cl-card-img"><img src="${esc(o.imagen)}" alt="${name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`
+    + `<h3 class="cl-card-name">${name}</h3>`
+    + (res ? `<p class="cl-v-res">${esc(res)}</p>` : '')
+    + `<div class="cl-v-box"><p class="cl-v-precio">${esc(money(o.precio))} <s>${esc(money(o.antes))}</s></p>`
+    + `<p class="cl-v-ver is-bien"><b>${esc(cfg.b)}</b><span>${esc(cfg.s)}</span></p>`
+    + (pos == null ? '' : `<div class="cl-v-rango" role="img" aria-label="En 30 días costó entre ${esc(money(h.min))} y ${esc(money(h.max))}"><i class="is-bien" style="left:${pos}%"></i></div>`
+      + `<p class="cl-v-ext" aria-hidden="true"><span>Mín. ${esc(money(h.min))}</span><span>Máx. ${esc(money(h.max))}</span></p>`)
+    + `<a class="cl-btn-ml" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener" data-n="${name}" data-v="${o.precio}"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span>Ver en Mercado Libre</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a></div>`
+    + (h ? `<button type="button" class="cl-v-hist" data-hist="${esc(cat + ':' + o.id)}"><span>Historial de precios</span>${ic('arrow', 14)}</button>` : '')
+    + `<div class="cl-v-acc${cfg.comparar ? '' : ' of-uno'}">`
+    + (cfg.comparar ? `<button type="button" class="cl-v-b" data-pick aria-pressed="false" aria-label="Comparar: ${name}">${ic('cmp', 17)}<span>Comparar</span></button>` : '')
+    + `<button type="button" class="cl-v-b" data-fav aria-pressed="false" aria-label="Avisarme si baja de precio: ${name}">${ic('bell', 17)}<span>Avísame si&nbsp;baja</span></button></div></article>`;
+}
+
+const menos = (o) => money(o.ahorro) + ' menos que antes';
+const tarjetaCat = (sec, o) => tarjeta(sec.cat, o, {
+  comparar: true, b: o.hist && o.precio <= o.hist.min ? 'En su mínimo' : 'Bajó de precio', s: menos(o),
+});
+
+/** «todas las» laptops, «todos los» iPhone. */
+const tod = (sec) => (articuloPlural(sec.cat, sec.muchos) === 'las' ? 'todas las' : 'todos los');
+function seccion(sec, i) {
   const n = sec.total;
   const mostrados = sec.items.slice(0, TOPE);
   const pctMaxSec = Math.max(...sec.items.map((o) => o.pct));
   const ahorroMax = Math.max(...sec.items.map((o) => o.ahorro));
-  const lead = `${n === 1 ? 'Hay 1' : 'Hay ' + n} ${n === 1 ? sec.uno : sec.muchos} con bajada de precio en los últimos 30 días`
-    + `: la mayor es de ${pctMaxSec} % y el mayor ahorro, ${money(ahorroMax)}.`;
+  const lead = `Hasta ${pctMaxSec} % menos; el mayor ahorro es de ${money(ahorroMax)}.`;
   const resto = n > mostrados.length
     ? `<a class="of-all" href="${esc(sec.url)}#bajadas">Ver ${n - mostrados.length} más en ${esc(sec.titulo)} ${svg(IC.arrow, 15, 2.6)}</a>`
     : '';
-  return `<section class="of-sec" id="of-${esc(sec.cat)}" data-cat="${esc(sec.cat)}" aria-labelledby="of-h-${esc(sec.cat)}">`
+  return `<section class="of-sec${i >= ABIERTAS ? ' of-tarde' : ''}" id="of-${esc(sec.cat)}" data-cat="${esc(sec.cat)}" aria-labelledby="of-h-${esc(sec.cat)}">`
     + `<header class="of-sec-hd"><div><h2 id="of-h-${esc(sec.cat)}">${esc(sec.titulo)} <em>${n} ${n === 1 ? 'oferta' : 'ofertas'}</em></h2>`
     + `<p class="of-sec-lead">${esc(lead)}</p></div>`
-    + `<a class="of-sec-link" href="${esc(sec.url)}">Ver todos los ${esc(sec.muchos)} ${svg(IC.arrow, 15, 2.6)}</a></header>`
+    + `<a class="of-sec-link" href="${esc(sec.url)}"><span class="of-lg">Ver ${tod(sec)} ${esc(sec.muchos)}</span><span class="of-sm">Ver ${tod(sec).split(' ')[0]}</span> ${svg(IC.arrow, 15, 2.6)}</a></header>`
     + `<div class="of-row-wrap"><button type="button" class="of-nav of-prev" data-nav="-1" aria-label="Ver ofertas anteriores de ${esc(sec.titulo)}">‹</button>`
-    + `<div class="of-row" role="list">${mostrados.map((o) => tarjeta(sec, o)).join('')}${resto ? `<div class="of-more-card" role="listitem">${resto}</div>` : ''}</div>`
+    + `<div class="of-row" role="list">${mostrados.map((o) => tarjetaCat(sec, o)).join('')}${resto ? `<div class="of-more-card" role="listitem">${resto}</div>` : ''}</div>`
     + `<button type="button" class="of-nav of-next" data-nav="1" aria-label="Ver más ofertas de ${esc(sec.titulo)}">›</button></div>`
-    + `<div class="of-sec-foot"><p class="of-pick">Elige de 2 a 3 ${esc(sec.muchos)} de esta fila para compararlos entre sí.</p>`
+    + `<div class="of-sec-foot"><p class="of-pick">Elige de 2 a 3 ${esc(sec.muchos)} de esta fila para ${articuloPlural(sec.cat, sec.muchos) === 'las' ? 'compararlas' : 'compararlos'} entre sí.</p>`
     + `<button type="button" class="of-cmp-btn" data-cmp="${esc(sec.cat)}" disabled>Comparar ${esc(sec.muchos)} elegidos ${svg(IC.arrow, 16, 2.6)}</button></div>`
     + `</section>`;
 }
 
-/* ── Tarjeta sin comparador (la usan mínimos y mayores descuentos): hereda histórico
-   y favoritos por delegación en cmx-ofertas.js; el pick de comparar se omite porque
-   el clic de tarjeta ignora .of-sec-min y .of-sec-top. `cfg` pone badge, drop y nota. */
-function tarjetaSuelta(o, cfg) {
-  const name = esc(o.nombre);
-  const specs = o.especs.length
-    ? o.especs.map(([l, v]) => `<li>${ic(IC[ICONOS[l]] ? ICONOS[l] : 'tag', 15)}<span><b>${esc(l)}:</b> ${esc(v)}</span></li>`).join('')
-    : '<li class="is-none">Especificaciones no disponibles</li>';
-  const histBtn = o.hist
-    ? `<button type="button" class="cl-hist-b" data-hist="${esc(o.cat + ':' + o.id)}">${ic('chart', 16)}<span class="lg">Histórico de precio · 30 días</span><span class="sm">Histórico · 30 días</span>${ic('arrow', 15)}</button>`
-    : `<p class="of-hist-none">${ic('chart', 14)} Lo seguimos desde hace pocos días: aún no hay gráfica</p>`;
-  return `<article class="cl-card" data-id="${esc(o.id)}" data-cat="${esc(o.cat)}">`
-    + `<div class="cl-card-top">${cfg.badge}`
-    + `<button type="button" class="cl-fav" data-fav aria-pressed="false" aria-label="Avisarme por correo si baja de precio: ${name}">${ic('mail', 15)}<span>Avísame si baja</span></button></div>`
-    + `<span class="cl-drop">${cfg.drop}</span>`
-    + `<div class="cl-card-img"><img src="${esc(o.imagen)}" alt="${name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`
-    + `<h3 class="cl-card-name">${name}</h3>`
-    + `<ul class="cl-specs">${specs}</ul>`
-    + `<div class="cl-price"><div class="cl-price-store"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span>Mercado<br>Libre</span></div>`
-    + `<div class="cl-price-row"><strong>${esc(money(o.precio))} MXN</strong><s>${esc(money(o.antes))} MXN</s></div>`
-    + `<p class="of-note">${cfg.nota}</p>`
-    + `<a class="cl-btn-ml" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener" data-n="${name}" data-v="${o.precio}"><img class="cl-ml-ic" src="/logomercado-ic.png" alt=""><span class="lg">Ver ${esc(money(o.precio))} en Mercado Libre</span><span class="sm">Ver ${esc(money(o.precio))} en ML</span> <span aria-hidden="true">&#8599;</span></a></div>`
-    + `${histBtn ? `<div class="cl-sec">${histBtn}</div>` : ''}</article>`;
-}
+const tarjetaMin = (o) => tarjeta(o.cat, o, {
+  b: 'Su precio más bajo', s: o.desde ? 'Desde el ' + fechaLarga(o.desde) : menos(o),
+});
+const tarjetaTop = (o) => tarjeta(o.cat, o, {
+  b: o.hist && o.precio <= o.hist.min ? 'En su mínimo' : 'Bajó de precio', s: menos(o),
+});
 
-function tarjetaMin(o) {
-  const desde = o.desde ? ` desde el ${esc(fechaLarga(o.desde))}` : '';
-  return tarjetaSuelta(o, {
-    badge: `<span class="of-minbadge">${ic('chart', 14)} En su mínimo</span>`,
-    drop: `&#8722;${o.pct}% vs. su máximo`,
-    nota: `Su precio más bajo registrado${desde}`,
-  });
-}
-
-function tarjetaTop(o) {
-  return tarjetaSuelta(o, {
-    badge: `<span class="of-topbadge">${ic('tag', 14)} Mayor descuento</span>`,
-    drop: `&#8722;${o.pct}% · Bajó ${esc(money(o.ahorro))}`,
-    nota: `Antes ${esc(money(o.antes))}${o.catTitulo ? ' · ' + esc(o.catTitulo) : ''}`,
-  });
+/* Las dos secciones de arriba mezclan categorías, y ordenadas solo por porcentaje las copaban
+   los videojuegos viejos: el 26-dic-2026 lo primero de la página más visitada era un FIFA 21.
+   Una por categoría, y de juegos solo GTA con 15 % o más (la regla de las redes). Los
+   demás juegos siguen en su fila. Van primero las que tienen gráfica de 30 días: es la rebaja
+   que la persona puede comprobar. `fuera` evita que la segunda sección repita la primera. */
+const MAX_POR_CAT = 1;
+const esGTA = (n) => /grand\s*theft\s*auto|\bgta\b/i.test(String(n || ''));
+function variadas(items, tope, fuera = new Set()) {
+  const n = {}, out = [];
+  for (const o of [...items.filter((x) => x.hist), ...items.filter((x) => !x.hist)]) {
+    if (out.length >= tope) break;
+    if (o.cat === 'videojuegos_juegos' && !(esGTA(o.nombre) && o.pct >= 15)) continue;
+    if ((n[o.cat] || 0) >= MAX_POR_CAT || fuera.has(o.cat + ':' + o.id)) continue;
+    n[o.cat] = (n[o.cat] || 0) + 1;
+    out.push(o);
+  }
+  return out.sort((a, b) => b.pct - a.pct || b.ahorro - a.ahorro);
 }
 
 function seccionMinimos(items) {
   if (!items.length) return '';
   const n = items.length;
-  const pctMax = Math.max(...items.map((o) => o.pct));
-  const lead = `${n === 1 ? 'Hay 1 producto' : 'Hay ' + n + ' productos'} hoy en el precio más bajo que les hemos registrado en Mercado Libre desde que empezamos a seguirlos`
-    + `: el mayor está ${pctMax} % debajo de su precio más alto. El "antes" es ese máximo, no una promoción que nos manden.`;
+  const lead = 'Hoy cuestan lo mínimo que les hemos registrado desde que los seguimos.';
   return `<section class="of-sec of-sec-min" id="of-minimos" aria-labelledby="of-h-minimos">`
-    + `<header class="of-sec-hd"><div><h2 id="of-h-minimos">En su precio más bajo registrado <em>${n} ${n === 1 ? 'producto' : 'productos'}</em></h2>`
+    + `<header class="of-sec-hd"><div><h2 id="of-h-minimos">En su precio más bajo registrado</h2>`
     + `<p class="of-sec-lead">${esc(lead)}</p></div></header>`
     + `<div class="of-row-wrap"><button type="button" class="of-nav of-prev" data-nav="-1" aria-label="Ver mínimos anteriores">‹</button>`
     + `<div class="of-row" role="list">${items.map(tarjetaMin).join('')}</div>`
@@ -393,7 +390,7 @@ function seccionMinimos(items) {
 }
 
 /** Las bajadas más grandes de TODO el sitio, de cualquier categoría. */
-const TOPE_TOP = 16;
+const TOPE_TOP = 12;
 function recolectarTop(grupos) {
   const items = [];
   for (const g of grupos) for (const s of g.secciones) {
@@ -404,21 +401,18 @@ function recolectarTop(grupos) {
     }
   }
   items.sort((a, b) => b.pct - a.pct || b.ahorro - a.ahorro);
-  return items.slice(0, TOPE_TOP);
+  return variadas(items, TOPE_TOP);
 }
 
 function seccionTop(items) {
   if (!items.length) return '';
   const n = items.length;
-  const pctMax = Math.max(...items.map((o) => o.pct));
-  const lead = `Las ${n === 1 ? 'bajada' : n + ' bajadas'} de precio más ${n === 1 ? 'grande' : 'grandes'} de todo el sitio ahora mismo, de cualquier categoría`
-    + `: la mayor es de ${pctMax} %. El "antes" es el precio más alto de la racha reciente, no una promoción que nos manden; los revisamos a diario.`;
+  const lead = 'Las bajadas más grandes del sitio, una por categoría.';
   return `<section class="of-sec of-sec-top" id="of-top" aria-labelledby="of-h-top">`
-    + `<header class="of-sec-hd"><div><h2 id="of-h-top">Los mayores descuentos de hoy <em>${n} ${n === 1 ? 'oferta' : 'ofertas'}</em></h2>`
+    + `<header class="of-sec-hd"><div><h2 id="of-h-top">Los mayores descuentos de hoy</h2>`
     + `<p class="of-sec-lead">${esc(lead)}</p></div></header>`
-    + `<div class="of-row-wrap"><button type="button" class="of-nav of-prev" data-nav="-1" aria-label="Ver descuentos anteriores">‹</button>`
-    + `<div class="of-row" role="list">${items.map(tarjetaTop).join('')}</div>`
-    + `<button type="button" class="of-nav of-next" data-nav="1" aria-label="Ver más descuentos">›</button></div>`
+    + `<div class="of-grid">${items.map(tarjetaTop).join('')}</div>`
+    + (n > 6 ? `<button type="button" class="of-vermas" data-vermas>Ver ${n - 6} más</button>` : '')
     + `</section>`;
 }
 
@@ -457,8 +451,8 @@ function historicoOfertas(grupos, minimos, top) {
 
 /* ── Salida ──────────────────────────────────────────────────────────────────── */
 const grupos = recolectar();
-const minimos = recolectarMinimos();
 const top = recolectarTop(grupos);
+const minimos = recolectarMinimos(new Set(top.map((o) => o.cat + ':' + o.id)));
 const secciones = grupos.flatMap((g) => g.secciones);
 const totalProd = secciones.reduce((n, s) => n + s.total, 0);
 const totalEnPagina = secciones.reduce((n, s) => n + Math.min(s.total, TOPE), 0);
@@ -469,7 +463,7 @@ const hoy = new Date().toISOString().slice(0, 10);
 const hist = historicoOfertas(grupos, minimos, top);
 
 const resumen = `<p class="of-sum">`
-  + `<span><b>${totalProd}</b> productos bajaron de precio</span>`
+  + `<span><b>${totalProd.toLocaleString('es-MX')}</b> productos bajaron de precio</span>`
   + `<span><b>${secciones.length}</b> categorías con ofertas</span>`
   + `<span>Hasta <b>&#8722;${pctMax} %</b> de bajada</span>`
   + `<span>Mayor ahorro: <b>${money(ahorroMax)}</b></span>`
@@ -482,7 +476,7 @@ const resumen = `<p class="of-sum">`
 const datos = '<script type="application/json" id="of-data">' + JSON.stringify({
   generadoEn: new Date().toISOString(), ventana: DIAS_OFERTA_ML, tope: TOPE,
   categorias: secciones.map((s) => ({
-    c: s.cat, t: s.titulo, u: s.url, n: s.total, uno: s.uno, muchos: s.muchos,
+    c: s.cat, t: s.titulo, u: s.url, art: tod(s), n: s.total, uno: s.uno, muchos: s.muchos,
     items: s.items.slice(0, TOPE).map((o) => ({
       i: o.id, n: o.nombre, b: o.marca, g: o.imagen, l: o.link, p: o.precio, a: o.antes,
       d: o.pct, s: o.ahorro, f: o.fecha, o: o.origen,
@@ -496,7 +490,8 @@ const pagina = join(ROOT, 'ofertas/index.html');
 let html = readFileSync(pagina, 'utf8');
 html = bloque(html, 'resumen', resumen);
 html = bloque(html, 'indice', indice(grupos));
-html = bloque(html, 'secciones', sprite() + '\n' + secciones.map(seccion).join('\n'));
+html = bloque(html, 'secciones', sprite() + '\n' + secciones.map(seccion).join('\n')
+  + (secciones.length > ABIERTAS ? `\n<button type="button" class="of-vermas" data-vertodo>Ver ofertas de ${secciones.length - ABIERTAS} categorías más</button>` : ''));
 html = bloque(html, 'top', seccionTop(top));
 html = bloque(html, 'minimos', seccionMinimos(minimos));
 html = bloque(html, 'datos', datos);
