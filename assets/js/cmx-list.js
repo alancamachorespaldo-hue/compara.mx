@@ -344,14 +344,15 @@
       return chips;
     }
     function cardVeredicto(p, on, fav, vv, v) {
-      var ml = cfg.link(p, vv), ho = honorOf(p, vv), solo = !ml && ho;
-      var name = esc(cfg.name(p)), r = solo ? null : veredicto(p, v, vv), pp = ppagBtn(p, vv), c = function (n) { return money(n).replace(' MXN', ''); };
+      var ml = cfg.link(p, vv), ho = honorOf(p, vv), solo = !ml && ho,
+        soloAmz = !ml && !ho;   // solo en Amazon: sin precio (no se puede escribir) ni aviso de bajada
+      var name = esc(cfg.name(p)), r = solo || soloAmz ? null : veredicto(p, v, vv), pp = ppagBtn(p, vv), c = function (n) { return money(n).replace(' MXN', ''); };
       var res = (cfg.resumen ? cfg.resumen(p, vv) : []).filter(Boolean).map(esc).join(' · ');
       /* Sin veredicto (menos de 7 días de precios, o se vende solo en HONOR) quedaba un hueco en su
          lugar: ahí van las características, que sustituyen al renglón de resumen. */
       var sp = r ? '' : specsDe(p, vv);
       if (sp) res = '';
-      var junta = !r && !solo && (sp.match(/<li>/g) || []).length < 4;
+      var junta = !r && !solo && !soloAmz && (sp.match(/<li>/g) || []).length < 4;
       var hist = pp ? pp.replace('cl-ppag-b', 'cl-v-hist').replace(/>[\s\S]*<\/a>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</a>')
         : histBtn(p, vv).replace('cl-hist-b', 'cl-v-hist').replace(/>[\s\S]*<\/button>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</button>');
       var bdg = cfg.badge ? cfg.badge(p) : null;   // etiqueta nutrimental (suplementos)
@@ -360,7 +361,7 @@
         + '<h3 class="cl-card-name">' + name + '</h3>'
         + (bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : '')
         + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(vmap && vv ? vv : p) + chipsDe(p, vv) + (sp ? '<ul class="cl-specs cl-v-specs">' + sp + '</ul>' : '')
-        + '<div class="cl-v-box"><p class="cl-v-precio">' + (solo ? c(ho.precio) + (ho.precioAntes > ho.precio ? ' <s>' + c(ho.precioAntes) + '</s>' : '') : typeof v === 'number' ? c(v) : 'Consulta el precio') + '</p>'
+        + '<div class="cl-v-box"><p class="cl-v-precio">' + (solo ? c(ho.precio) + (ho.precioAntes > ho.precio ? ' <s>' + c(ho.precioAntes) + '</s>' : '') : soloAmz ? 'Precio en Amazon' : typeof v === 'number' ? c(v) : 'Consulta el precio') + '</p>'
         + (r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>'
           + (r.pos == null ? '' : '<div class="cl-v-rango" role="img" aria-label="Entre un mínimo de ' + c(r.min) + ' y un máximo de ' + c(r.max) + ' desde el ' + dia(MIN30_DESDE) + '"><i class="is-' + r.k + '" style="left:' + r.pos + '%"></i></div>'
           + '<p class="cl-v-ext" aria-hidden="true"><span>Mín. ' + c(r.min) + '</span><span>Máx. ' + c(r.max) + '</span></p>')
@@ -368,8 +369,8 @@
         + (ml ? '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' : '') + '</div>'
         + (ho ? '<a class="cl-btn-honor cl-v-honor" href="' + esc(ho.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (ho.precio || 0) + '"><b>' + (solo ? 'Ver en' : c(ho.precio) + ' en') + '</b>' + HONOR_IC + '<span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' : '')
         + amzTira(p, vv) + hist
-        + '<div class="cl-v-acc"><button type="button" class="cl-v-b' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '">' + svg(on ? IC.check : IC.sliders, 17, 2.2) + '<span>' + (on ? 'Elegido' : 'Comparar') + '</span></button>'
-        + '<button type="button" class="cl-v-b' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme si baja de precio: ') + name + '">' + svg(fav ? IC.check : IC.bell, 17, 2.2) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si&nbsp;baja') + '</span></button></div>'
+        + '<div class="cl-v-acc' + (soloAmz ? ' cl-v-acc--uno' : '') + '"><button type="button" class="cl-v-b' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '">' + svg(on ? IC.check : IC.sliders, 17, 2.2) + '<span>' + (on ? 'Elegido' : 'Comparar') + '</span></button>'
+        + (soloAmz ? '</div>' : '<button type="button" class="cl-v-b' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme si baja de precio: ') + name + '">' + svg(fav ? IC.check : IC.bell, 17, 2.2) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si&nbsp;baja') + '</span></button></div>')
         + (cfg.extra ? (cfg.extra(p) || '') : '')
         + '</article>';
     }
@@ -393,7 +394,7 @@
     }
     function card(p) {
       var on = st.picked.indexOf(String(p.id)) >= 0, fav = favs.has(String(p.id)), vv = V(p), d = vv !== undefined ? dropOf(p, vv) : getDrop(p), v = price(p, vv);
-      if (cfg.tarjeta === 'veredicto' && (cfg.link(p, vv) || honorOf(p, vv))) return cardVeredicto(p, on, fav, vv, v);
+      if (cfg.tarjeta === 'veredicto' && (cfg.link(p, vv) || honorOf(p, vv) || (!soloTemu(p) && amzTira(p, vv)))) return cardVeredicto(p, on, fav, vv, v);
       if (cfg.tarjeta === 'veredicto' && soloTemu(p)) return cardTemu(p, on);
       var specs = specsDe(p, vv);
       if (!specs) specs = '<li class="is-none">Especificaciones no disponibles</li>';
