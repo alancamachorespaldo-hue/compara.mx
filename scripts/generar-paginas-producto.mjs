@@ -477,11 +477,30 @@ const SLUG_FIJO = {
   'laptops|14': 'apple-macbook-air-13-m5-16gb-512gb-azul-cielo',
   'laptops|22': 'apple-macbook-air-13-m5-16gb-512gb-blanco-estelar',
   'laptops|30': 'acer-nitro-v-16s-ryzen-7-260-32gb-1tb-rtx-5060-gaming',
+  'laptops|69': 'lenovo-ideapad-slim-3-ryzen-5-7520u-8gb-256gb-azul',
+  'videojuegos_consolas|4': 'asus-ally-rog-ally-xbox-rc73ya-xb-ally-z2a-16-16-gb-blanco',
+  // 26-dic-2026: su enlace abría otra capacidad u otro modelo; cambió el nombre, no la dirección.
+  'celulares_android|android-honor-600-5g-256gb-8gb': 'honor-600-5g-256-gb-8-gb-ram',
+  'celulares_android|android-doogee-b10-pro-256gb-64gb': 'doogee-b10-pro-256-gb-64-gb-ram',
+  'celulares_android|android-huawei-nova-512gb-12gb': 'huawei-nova-512-gb-12-gb-ram',
+  'celulares_android|android-motorola-signature-1024gb-16gb': 'motorola-edge-60-signature-1024-gb-16-gb-ram',
+  'celulares_android|android-nubia-z70-ultra-256gb-12gb': 'nubia-z70-ultra-256-gb-12-gb-ram',
+  'celulares_android|android-realme-edicion-harry-potter-256gb-12gb': 'realme-edicion-harry-potter-256-gb-12-gb-ram',
+  'celulares_android|android-vivo-x300-512gb-16gb': 'vivo-x300-512-gb-16-gb-ram',
+  'celulares_android|android-xiaomi-17t-512gb-12gb': 'xiaomi-17t-512-gb-12-gb-ram',
+  'celulares_android|android-xiaomi-17t-pro-256gb-12gb': 'xiaomi-17t-pro-256-gb-12-gb-ram',
+  'celulares_android|android-xiaomi-redmi-note-15-pro-256gb-8gb-2': 'xiaomi-redmi-note-15-pro-256-gb-8-gb-ram',
+  'celulares_android|android-samsung-sm-f966blgmltm-512gb-12gb': 'samsung-sm-f966blgmltm-512-gb-12-gb-ram',
 };
 
 /* Páginas de un producto que resultó ser OTRO que ya tenemos (la misma publicación dada de alta dos
  * veces). En vez de borrarse y dar 404, la dirección vieja lleva a la del producto que se queda. */
 const REDIRIGIDAS = {
+  android: {
+    'samsung-nano-sim-256-gb-12-gb-ram': 'samsung-galaxy-s25-ultra-256-gb-12-gb-ram',
+    // El que se queda (128 GB) no tiene página de historial: con «/» lleva a esa dirección tal cual.
+    'google-pixel-10-256-gb-12-gb-ram': '/celulares/android/',
+  },
   laptops: { 'apple-macbook-air-15-m5-16gb-512gb-azul-cielo': 'apple-macbook-air-13-m5-16gb-512gb-azul-cielo' },
 };
 const htmlRedireccion = (url) => `<!DOCTYPE html>
@@ -1443,10 +1462,10 @@ for (const s of LISTA) {
   }
 
   for (const [viejo, nuevo] of Object.entries(REDIRIGIDAS[s.sec] || {})) {
-    if (!vistos.has(nuevo) || vistos.has(viejo)) continue;   // sin destino no se redirige a un 404
+    if ((!nuevo.startsWith('/') && !vistos.has(nuevo)) || vistos.has(viejo)) continue;   // sin destino no se redirige a un 404
     vistos.add(viejo);
     const destino = join(dir, viejo, 'index.html');
-    const html = htmlRedireccion(`${BASE}/precios/${s.sec}/${nuevo}/`);
+    const html = htmlRedireccion(nuevo.startsWith('/') ? BASE + nuevo : `${BASE}/precios/${s.sec}/${nuevo}/`);
     if (!DRY && (!existsSync(destino) || readFileSync(destino, 'utf8').replace(/\r\n/g, '\n') !== html)) {
       mkdirSync(join(dir, viejo), { recursive: true }); writeFileSync(destino, html);
     }
