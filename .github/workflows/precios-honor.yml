@@ -1,0 +1,126 @@
+name: Precios de HONOR
+
+# Precio y disponibilidad de las ofertas de HONOR una vez al día, aparte de la corrida grande de
+# precios (precios-por-link.yml), que desde el 25-dic-2026 se lanza a mano. Esa corrida SIGUE
+# revisando HONOR en su paso propio; esta asegura que HONOR se lea aunque ese día no se lance la
+# grande. Una al día y no más (decisión de Alan, 26-dic-2026): son pocos productos (~40 fichas de
+# honor.com, sin credenciales) y sus precios se mueven rara vez.
+#
+# Qué hace:
+#   1. precios-honor.mjs --aplicar: lee la ficha de honor.com de cada SKU (JSON-LD), escribe precio
+#      y estado en la base y en la tarjeta de la página. Mismos candados de siempre: tope de salto,
+#      agotado confirmado en dos lecturas, freno si casi nada sale bien, error de red no toca nada.
+#   2. resumen-precios-tiendas.mjs: suma la corrida a scripts/reportes/precios-tiendas.json
+#      (cuántas se revisaron, bajaron, subieron, quedaron igual, agotadas, y los descuentos que
+#      valen una publicación), junto con la de Temu.
+#   3. sync-pausas + contadores + validaciones, y commit.
+# Lo que NO hace (lo hace la corrida grande): histórico, descuentos del día, /ofertas/, redes.
+#
+# Horario: 9:17 de Ciudad Juárez (UTC-7). GitHub entrega los cron de este repo con retraso (horas,
+# a veces); para precios eso solo corre la lectura, no la rompe. Se puede lanzar a mano en
+# cualquier momento (Run workflow).
+
+on:
+  schedule:
+    - cron: '17 16 * * *'
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: '¿Escribir los precios? (si no, solo genera el reporte)'
+        type: boolean
+        default: true
+      max_salto:
+        description: 'Tope de variación permitida, en %'
+        type: choice
+        default: '25'
+        options: ['15', '25', '40', '60']
+
+# Grupo PROPIO y no `datos-comparalo`: en un grupo de concurrencia GitHub cancela la corrida que
+# está ESPERANDO cuando llega otra, y un cron de esta podría cancelar una corrida grande que Alan
+# lanzó a mano y estaba en cola. En lugar de eso, el primer paso espera a que termine cualquier
+# otra corrida del repo, y el commit hace rebase (si choca, no publica nada).
+concurrency:
+  group: precios-honor
+  cancel-in-progress: false
+
+jobs:
+  honor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+      - name: Esperar a que termine otra corrida de datos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 25); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs?status=in_progress&per_page=50" \
+                  --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length" || echo 0)
+            if [ "${n:-0}" = "0" ]; then echo "Nada más corriendo."; exit 0; fi
+            echo "Hay $n corrida(s) en curso; espero un minuto ($i/25)."
+            sleep 60
+          done
+          echo "Sigo después de 25 minutos: el rebase del final protege la base."
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm install
+
+      - name: Precio y disponibilidad de las ofertas de HONOR
+        env:
+          APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
+          MAX_SALTO: ${{ inputs.max_salto || '25' }}
+        run: node scripts/precios-honor.mjs --max-salto="$MAX_SALTO" $APLICAR
+
+      - name: Sumar la corrida al resumen del día (HONOR + Temu)
+        if: always()
+        continue-on-error: true
+        run: node scripts/resumen-precios-tiendas.mjs --md
+
+      - name: Aplicar pausas a las páginas
+        run: node scripts/sync-pausas.js
+
+      - name: Cuadrar los contadores de los hubs
+        run: node scripts/sync-hub-counts.js
+
+      - name: Revisar el sitio
+        run: node scripts/check-site.js
+
+      - name: Revisar que los datos estén sanos
+        run: node scripts/validar-datos.js
+
+      - name: Commit y push si hay cambios
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # -u y no -A: solo lo ya versionado que tocó esta corrida, más los dos reportes por nombre.
+          git add -u
+          git add scripts/precios-honor-report.json scripts/reportes/precios-tiendas.json 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git commit -m "chore(honor): precios de HONOR $(TZ=America/Ciudad_Juarez date +'%Y-%m-%d %H:%M')"
+          for intento in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::El rebase chocó con otro commit del remoto. No se publica nada; la siguiente corrida lo vuelve a intentar."
+              exit 1
+            fi
+            node scripts/validar-datos.js || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push rechazado (intento $intento de 3); vuelvo a traer el remoto."
+          done
+          echo "::error::No se pudo publicar después de 3 intentos."
+          exit 1

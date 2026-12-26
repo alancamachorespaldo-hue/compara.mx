@@ -62,7 +62,9 @@ Lee el `CLAUDE.md` del repo antes: sus reglas de git (nada de `git stash`, archi
      `--forzar`.
    Luego `node scripts/precios-temu.mjs <lectura> --aplicar`. Escribe las capturas
    `scripts/temu/<cat>.json`, el histórico `scripts/temu/historico.json`, el reporte
-   `scripts/temu/precios-report.json` y corre `sync-temu.mjs` en las páginas tocadas.
+   `scripts/temu/precios-report.json` (con `resumen` y `descuentos`), suma la corrida a
+   `scripts/reportes/precios-tiendas.json` (el resumen del día junto con HONOR) y corre
+   `sync-temu.mjs` en las páginas tocadas.
    Qué decide solo: precio nuevo con `fecha` de hoy (la tarjeta dice «Precio del 26 dic»); un
    producto que Temu no reconoce dos lecturas seguidas queda `retirado` y sale de su página;
    si vuelve, entra solo.
@@ -78,7 +80,8 @@ Lee el `CLAUDE.md` del repo antes: sus reglas de git (nada de `git stash`, archi
    gráfica aparece a partir de 7 días de lecturas; antes dice «empezamos a registrar…».
 
 9. **Commit y push.** `git status` y `git diff --stat`: solo deben aparecer las páginas con
-   Temu, `scripts/temu/*.json` y `assets/data/historico/*.json`. Agrega por nombre, un commit
+   Temu, `scripts/temu/*.json`, `scripts/reportes/precios-tiendas.json` y
+   `assets/data/historico/*.json`. Agrega por nombre, un commit
    `data(temu): precios del <fecha>` con el resumen (cuántos cambiaron, retirados, saltos),
    `git pull --rebase`, `node scripts/check-site.js` y `git push`. Si el push se queda colgado
    pidiendo credenciales, usa
@@ -86,9 +89,10 @@ Lee el `CLAUDE.md` del repo antes: sus reglas de git (nada de `git stash`, archi
    Comprueba en `https://comparalo.mx/<categoría>/` (con `curl`, no con el navegador) que el
    precio nuevo ya está, 1-2 min después.
 
-10. **Contarle a Alan**, corto: cuántos productos se leyeron, cuántos cambiaron de precio (los
-    más grandes), retirados o que volvieron, saltos pendientes de su visto bueno, y que ya está
-    publicado.
+10. **Contarle a Alan**, corto: cuántos productos se leyeron, cuántos bajaron, subieron y
+    quedaron igual (el `resumen` del reporte), retirados o que volvieron, saltos pendientes de su
+    visto bueno, los `descuentos` que valga la pena promocionar (bajaron 15 % o más y al menos
+    40 pesos), y que ya está publicado.
 
 ## Dónde vive cada cosa
 

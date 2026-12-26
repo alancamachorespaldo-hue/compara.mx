@@ -104,6 +104,12 @@ jobs:
           if [ "$CATEGORIA" = "all" ]; then AMBITO=""; else AMBITO="--categoria=$CATEGORIA"; fi
           node scripts/precios-honor.mjs $AMBITO --max-salto="$MAX_SALTO" $APLICAR
 
+      # Suma la lectura de HONOR al resumen del día (scripts/reportes/precios-tiendas.json), el
+      # mismo que alimentan el workflow «Precios de HONOR» y la corrida de Temu.
+      - name: Sumar HONOR al resumen de precios de tiendas
+        continue-on-error: true
+        run: node scripts/resumen-precios-tiendas.mjs --md
+
       - name: Anotar qué productos están publicados en cada página
         run: node scripts/marcar-publicados.js
 
@@ -376,6 +382,7 @@ jobs:
           git add precios assets/data/precios assets/data/avisos assets/data/buscador.json 2>/dev/null || true
           git add scripts/alertas-report.json 2>/dev/null || true
           git add scripts/enlaces-revividos-report.json 2>/dev/null || true
+          git add scripts/precios-honor-report.json scripts/reportes/precios-tiendas.json 2>/dev/null || true
           # las tarjetas que acaba de dibujar la corrida (archivos nuevos: `git add -u` no los ve)
           git add assets/img/redes/auto 2>/dev/null || true
           if git diff --staged --quiet; then

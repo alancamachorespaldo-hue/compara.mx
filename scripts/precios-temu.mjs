@@ -29,6 +29,12 @@
    Este histórico NO alimenta alertas por correo: la política de Temu prohíbe su marca en
    correos, y alertas-enviar.mjs lee historico-precios.json, que es solo de Mercado Libre.
 
+   El reporte (scripts/temu/precios-report.json) trae además `resumen` (revisados, bajaron,
+   subieron, igual, no reconocidos, retirados, vuelven, salto, error) y `descuentos`: lo que bajó
+   al menos 15 % y al menos 40 pesos contra la lectura anterior, que es lo que vale la pena revisar
+   para una publicación (Temu mueve centavos todos los días; eso no es una oferta). Después
+   resumen-precios-tiendas.mjs lo junta con el de HONOR en scripts/reportes/precios-tiendas.json.
+
    --ids imprime la lista de goodsId para el panel.
    Con --aplicar escribe las capturas, el histórico y el reporte, y corre sync-temu.mjs en las
    categorías tocadas. Después: generar-historico.js y check-site.js (los hace la skill).
@@ -95,7 +101,9 @@ function anotar(clave, precio) {
   s.ultimo = HOY; s.n += 1;
 }
 
-const rep = { fecha: HOY, generado: new Date().toISOString(), tope: TOPE, categorias: {}, totales: {} };
+const rep = { tienda: 'temu', fecha: HOY, generado: new Date().toISOString(), tope: TOPE, categorias: {}, totales: {} };
+const ES_DESCUENTO = (antes, ahora) => antes > 0 && ahora < antes && (antes - ahora) / antes >= 0.15 && antes - ahora >= 40;
+const descuentos = [];
 const cuenta = k => { rep.totales[k] = (rep.totales[k] || 0) + 1; };
 const tocadas = [];
 
@@ -123,7 +131,11 @@ for (const f of capturas()) {
 
     if (p.retirado) { delete p.retirado; delete p._retiradoFecha; rc.vuelven.push(p.goodsId); cuenta('vuelve'); }
     if (p._fallos) delete p._fallos;
-    if (x.precio !== p.precio) { rc.cambios.push({ goodsId: p.goodsId, antes: p.precio, ahora: x.precio }); cuenta('cambio'); }
+    if (x.precio !== p.precio) {
+      rc.cambios.push({ goodsId: p.goodsId, antes: p.precio, ahora: x.precio });
+      cuenta('cambio'); cuenta(x.precio < p.precio ? 'bajo' : 'subio');
+      if (ES_DESCUENTO(p.precio, x.precio)) descuentos.push({ categoria: cat, goodsId: String(p.goodsId), nombre: String(p.nombre || '').slice(0, 120), antes: p.precio, ahora: x.precio, pct: Math.round((p.precio - x.precio) / p.precio * 100), link: p.linkTemu || null });
+    }
     else { rc.igual++; cuenta('igual'); }
     p.precio = x.precio;
     if (x.calificacion != null) p.calificacion = x.calificacion;
@@ -139,6 +151,15 @@ for (const f of capturas()) {
   console.log(`${cat}: ${n('cambios')} cambian · ${rc.igual} igual · ${n('saltos')} salto · ${n('fallos')} no reconocidos · ${n('retirados')} retirados · ${n('vuelven')} vuelven${rc.sinLectura ? ` · ${rc.sinLectura} sin lectura` : ''}`);
 }
 
+const T = (k) => rep.totales[k] || 0;
+rep.resumen = {
+  revisados: lectura.length, bajaron: T('bajo'), subieron: T('subio'), igual: T('igual'),
+  no_reconocidos: T('fallo'), retirados: T('retirado'), vuelven: T('vuelve'),
+  fuera_por_salto: T('salto'), error: T('error') + T('sin_precio'),
+};
+rep.descuentos = descuentos.sort((a, b) => b.pct - a.pct);
+if (descuentos.length) console.log(`Descuentos para revisar: ${descuentos.length}`);
+
 if (!hist.fechas.includes(HOY)) hist.fechas.push(HOY);
 hist.fechas.sort();
 hist.generado = new Date().toISOString();
@@ -147,6 +168,8 @@ console.log('Totales:', JSON.stringify(rep.totales));
 if (!APLICAR) { console.log('(simulacro: --aplicar para escribir)'); process.exit(0); }
 fs.writeFileSync(HIST, JSON.stringify(hist) + '\n');
 fs.writeFileSync(REPORTE, JSON.stringify(rep, null, 1) + '\n');
+// El resumen del día junto con HONOR (scripts/reportes/precios-tiendas.json). No toca páginas.
+spawnSync(process.execPath, [path.join(RAIZ, 'scripts/resumen-precios-tiendas.mjs')], { stdio: 'inherit' });
 if (tocadas.length) {
   const r = spawnSync(process.execPath, [path.join(RAIZ, 'scripts/sync-temu.mjs'), `--categoria=${tocadas.join(',')}`, '--aplicar'], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status || 1);

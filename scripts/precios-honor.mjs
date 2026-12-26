@@ -18,10 +18,23 @@
  *   · freno de emergencia: si casi ninguna lectura sale bien, no escribe nada y falla (si honor.com
  *     cambia su página, se vería todo roto a la vez).
  *
+ * DE DÓNDE LEE (26-dic-2026): de la ficha de honor.com del SKU (`fichaUrl` que el feed trae para
+ * cada EAN y que guarda scripts/bandeja-honor.json), NO del `aw_deep_link`. Abrir el enlace de Awin
+ * desde un robot cuenta como un clic de afiliado que no hizo nadie: ensucia las estadísticas de
+ * Awin y es justo el tipo de tráfico que las redes de afiliados marcan como inválido (la misma
+ * razón por la que la corrida de Temu nunca abre un temu.to). La ficha trae el mismo JSON-LD por
+ * SKU, así que el resultado es idéntico. Si un EAN no tiene ficha en la bandeja, se usa el enlace
+ * de Awin como antes; `--via-awin` fuerza el comportamiento viejo para todas.
+ *
+ * REPORTE: scripts/precios-honor-report.json (se publica con el commit de la corrida) con
+ * `resumen` (revisadas, bajaron, subieron, igual, agotadas, reactivadas, salto, error, sin SKU) y
+ * `descuentos`: lo que bajó lo bastante para valer una publicación (ver ES_DESCUENTO). Después
+ * resumen-precios-tiendas.mjs lo junta con el de Temu en scripts/reportes/precios-tiendas.json.
+ *
  * Uso:
  *   node scripts/precios-honor.mjs            # simulacro
  *   node scripts/precios-honor.mjs --aplicar  # escribe base + páginas
- *   [--categoria=a,b] [--concurrencia=4] [--max-salto=25] [--umbral=2] [--forzar]
+ *   [--categoria=a,b] [--concurrencia=4] [--max-salto=25] [--umbral=2] [--forzar] [--via-awin]
  *
  * Después de --aplicar: sync-pausas.js (y lo demás del pipeline de precios).
  */
@@ -41,11 +54,26 @@ const CATS = (val('categoria', '') || '').split(',').filter(Boolean);
 const CONC = Math.max(1, Math.min(8, Number(val('concurrencia', 4))));
 const MAX_SALTO = Number(val('max-salto', 25)) / 100;
 const UMBRAL = Math.max(1, Number(val('umbral', 2)));
+const VIA_AWIN = has('--via-awin');
 const HOY = new Date().toISOString().slice(0, 10);
+/* Una bajada «para promocionar»: al menos 8 % o al menos 1,000 pesos contra la lectura anterior.
+   HONOR mueve poco sus precios y casi siempre en escalones de cientos o miles de pesos, así que
+   los centavos de redondeo nunca disparan esto. */
+const ES_DESCUENTO = (antes, ahora) => antes > 0 && ahora < antes && ((antes - ahora) / antes >= 0.08 || antes - ahora >= 1000);
 const BASE = 'scripts/merged-admin.json';
 const ROOT = process.cwd();
 
 const base = JSON.parse(readFileSync(BASE, 'utf8'));
+
+/* EAN → ficha de honor.com del SKU (del feed). Sin bandeja o sin ficha, se lee por Awin. */
+const fichaPorEan = new Map();
+try {
+  const band = JSON.parse(readFileSync('scripts/bandeja-honor.json', 'utf8'));
+  for (const q of band.productos || []) {
+    if (q && q.ean && typeof q.fichaUrl === 'string' && /^https:\/\/www\.honor\.com\/mx\//.test(q.fichaUrl)) fichaPorEan.set(String(q.ean), q.fichaUrl);
+  }
+} catch { /* sin bandeja: todo por Awin */ }
+const urlDeLectura = (of) => (!VIA_AWIN && of.idExterno && fichaPorEan.get(String(of.idExterno))) || of.link;
 
 async function pool(items, n, fn) {
   const out = new Array(items.length); let i = 0;
@@ -70,12 +98,17 @@ console.log(`HONOR precios/disponibilidad${APLICAR ? '' : '  (SIMULACRO)'}: ${ob
 if (!objetivos.length) { console.log('  Nada que revisar.'); process.exit(0); }
 
 const filas = await pool(objetivos, CONC, async (t) => {
-  const r = await resolverHonor(t.of.link);
-  return { t, r };
+  const url = urlDeLectura(t.of);
+  const r = await resolverHonor(url);
+  return { t, r, via: url === t.of.link ? 'awin' : 'ficha' };
 });
 
+// El precio de antes de ESTA corrida: el paso de aplicar cambia la oferta en memoria y el reporte
+// se escribe después.
+for (const f of filas) f.precioPrevio = f.t.of.precio ?? null;
+
 // Clasificar sin escribir todavía (para que el freno vea los totales).
-const cuenta = { ok: 0, sin_cambio: 0, agotado: 0, salto: 0, error: 0, sin_sku: 0, reactivada: 0 };
+const cuenta = { ok: 0, sin_cambio: 0, agotado: 0, salto: 0, error: 0, sin_sku: 0, reactivada: 0, bajo: 0, subio: 0 };
 for (const fila of filas) {
   const { t, r } = fila;
   const of = t.of, prev = of.precio ?? null;
@@ -94,6 +127,7 @@ for (const fila of filas) {
   fila.estado = (prev === r.precio) ? 'sin_cambio' : 'ok';
   fila.nuevoPrecio = r.precio;
   cuenta[fila.estado]++;
+  if (fila.estado === 'ok' && prev != null) { fila.cambio = r.precio < prev ? 'bajo' : 'subio'; cuenta[fila.cambio]++; }
 }
 
 // Freno: si casi ninguna lectura útil salió bien, no se escribe nada.
@@ -135,18 +169,35 @@ for (const fila of filas) {
 }
 
 function escribirReporte(aplicado) {
+  const nombre = (p) => String(p.nombre || p.modelo || p.id || '').slice(0, 120);
+  const descuentos = filas
+    .filter((f) => f.estado === 'ok' && ES_DESCUENTO(f.precioPrevio, f.nuevoPrecio))
+    .map((f) => ({
+      categoria: f.t.cat, id: f.t.p.id ?? null, nombre: nombre(f.t.p), antes: f.precioPrevio, ahora: f.nuevoPrecio,
+      pct: Math.round((f.precioPrevio - f.nuevoPrecio) / f.precioPrevio * 100), link: f.t.of.link,
+    }))
+    .sort((a, b) => b.pct - a.pct);
   const rep = {
+    tienda: 'honor',
     generado: new Date().toISOString(), aplicado, totales: cuenta, revisadas: objetivos.length,
+    resumen: {
+      revisadas: objetivos.length,
+      bajaron: cuenta.bajo, subieron: cuenta.subio, igual: cuenta.sin_cambio,
+      agotadas: cuenta.agotado, reactivadas: cuenta.reactivada,
+      fuera_por_salto: cuenta.salto, sin_sku: cuenta.sin_sku, error: cuenta.error,
+      leidas_por_ficha: filas.filter((f) => f.via === 'ficha').length,
+    },
+    descuentos,
     detalle: filas.map((f) => ({
-      categoria: f.t.cat, id: f.t.p.id, mlId: f.t.p.mlId ?? null, link: f.t.of.link,
-      estado: f.estado, detalle: f.detalle ?? null, marcado: f.marcado ?? null,
-      precioAntes: f.t.of.precio ?? null, precioLeido: f.r.precio ?? null, sku: f.r.sku ?? null,
+      categoria: f.t.cat, id: f.t.p.id, nombre: nombre(f.t.p), mlId: f.t.p.mlId ?? null, link: f.t.of.link, via: f.via,
+      estado: f.estado, cambio: f.cambio ?? null, detalle: f.detalle ?? null, marcado: f.marcado ?? null,
+      precioAntes: f.precioPrevio, precioLeido: f.r.precio ?? null, sku: f.r.sku ?? null,
     })),
   };
   writeFileSync('scripts/precios-honor-report.json', JSON.stringify(rep, null, 2));
 }
 
-console.log(`  con stock: ${cuenta.ok + cuenta.sin_cambio} (bajaron/cambiaron ${cuenta.ok}) · agotadas ${cuenta.agotado} · reactivadas ${cuenta.reactivada}`);
+console.log(`  con stock: ${cuenta.ok + cuenta.sin_cambio} (bajaron ${cuenta.bajo} · subieron ${cuenta.subio} · igual ${cuenta.sin_cambio}) · agotadas ${cuenta.agotado} · reactivadas ${cuenta.reactivada}`);
 console.log(`  fuera por salto: ${cuenta.salto} · sin SKU: ${cuenta.sin_sku} · error (sin tocar): ${cuenta.error}`);
 
 if (!APLICAR) {
