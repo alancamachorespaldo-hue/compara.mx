@@ -47,7 +47,7 @@ window.CMX_SUBS = [
   { name: 'Cafeteras',   sub: 'Espresso, cápsulas, automáticas',  icon: '☕', url: '/electrodomesticos/cafeteras/', tags: ['cafetera','cafe','nespresso','dolce gusto','espresso'] },
   { name: 'Estufas', sub: 'De piso, gabinete, empotrables y de mesa', icon: '🔥', url: '/electrodomesticos/estufas/', tags: ['estufa','parrilla','cocina','quemadores','estufa de gas','parrilla empotrable','anafre'] },
   { name: 'Refrigeradores', sub: 'French door, side by side, top mount', icon: '🧊', url: '/electrodomesticos/refrigeradores/', tags: ['refrigerador','refri','nevera','heladera','frigobar','french door','side by side'] },
-  { name: 'Ollas de Cocción Lenta', sub: 'Programables, con tapa de vidrio', icon: '🍲', url: '/electrodomesticos/ollas/', tags: ['olla','slow cooker','crock pot','crockpot','coccion lenta'] },
+  { name: 'Ollas Eléctricas', sub: 'Cocción lenta, presión y arroceras', icon: '🍲', url: '/electrodomesticos/ollas/', tags: ['olla','slow cooker','crock pot','crockpot','coccion lenta','olla de presion','olla express','arrocera','multiolla'] },
   { name: 'Controles',   sub: 'Para consola y PC',                icon: '🎮', url: '/videojuegos/controles/',      tags: ['control','joystick','gamepad'] },
   { name: 'Teclados y mouse gamer', sub: 'Mecánicos, inalámbricos y kits', icon: '⌨️', url: '/videojuegos/teclados-mouse/', tags: ['teclado','mouse','raton','ratón','teclado mecanico','mouse gamer','teclado gamer','razer','logitech','redragon','aula'] },
   { name: 'Juegos',      sub: 'Físicos y digitales',              icon: '👾', url: '/videojuegos/juegos/',         tags: ['juego','videojuego'] },

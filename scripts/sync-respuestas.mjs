@@ -63,7 +63,7 @@ const CLAVE = {
   estufas:                 { spec: 'quemadores', nombre: 'el número de quemadores', unidad: [' quemador', ' quemadores'], rango: [1, 8] },
   refrigeradores:          { spec: 'capacidadL', nombre: 'la capacidad', unidad: ' L', rango: [2, 900], planas: true },
   lavadoras:               { spec: 'capacidadKg', nombre: 'la capacidad', unidad: ' kg', rango: [3, 30], planas: true },
-  ollas:                   { spec: 'capacidadL', nombre: 'la capacidad', unidad: ' L', rango: [0.5, 20], planas: true },
+  // ollas sin característica: unas se miden en litros, otras en tazas y varias fichas traen cuartos de galón
   proteina:                { spec: 'contenidoGramos', nombre: 'el tamaño del bote', unidad: ' g', rango: [100, 6000] },
   creatina:                { spec: 'contenidoGramos', nombre: 'el tamaño del bote', unidad: ' g', rango: [30, 3000] },
   omega3:                  { spec: 'porciones', nombre: 'las porciones por envase', unidad: [' porción', ' porciones'], rango: [10, 800] },
