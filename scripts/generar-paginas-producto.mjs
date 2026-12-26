@@ -474,7 +474,35 @@ const fechaCorta = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || 
  * dirección con la que ya están indexados. Sin esto la página vieja se borra y queda en 404. */
 const SLUG_FIJO = {
   'proteina|164': 'birdman-birdman-creatina-monohidratada-proteina-performance-1-14kg-sab',
+  'laptops|14': 'apple-macbook-air-13-m5-16gb-512gb-azul-cielo',
+  'laptops|22': 'apple-macbook-air-13-m5-16gb-512gb-blanco-estelar',
+  'laptops|30': 'acer-nitro-v-16s-ryzen-7-260-32gb-1tb-rtx-5060-gaming',
 };
+
+/* Páginas de un producto que resultó ser OTRO que ya tenemos (la misma publicación dada de alta dos
+ * veces). En vez de borrarse y dar 404, la dirección vieja lleva a la del producto que se queda. */
+const REDIRIGIDAS = {
+  laptops: { 'apple-macbook-air-15-m5-16gb-512gb-azul-cielo': 'apple-macbook-air-13-m5-16gb-512gb-azul-cielo' },
+};
+const htmlRedireccion = (url) => `<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${url}">
+<meta http-equiv="refresh" content="0;url=${url}">
+<title>Redirigiendo…</title>
+<script>window.location.replace("${url}")</script>
+<script>(function(){try{var s=null;try{s=localStorage}catch(e){}if(/[?&]bot=off/.test(location.search)){if(s)s.removeItem('cmx-bot');return}var b=/[?&]bot=claude/.test(location.search)||/ Claude\\/\\d/.test(navigator.userAgent)||!!(s&&s.getItem('cmx-bot'));if(b&&s)s.setItem('cmx-bot','1');if(b||location.protocol==="file:"||/^(localhost|127\\.0\\.0\\.1|\\[::1\\]|::1)$|\\.local$|\\.test$|\\.netlify\\.app$/.test(location.hostname)){window['ga-disable-G-9TKZ4ER13X']=true;if(window.console&&console.info)console.info('[comparalo] GA4 apagado: revision o fuera de produccion')}}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9TKZ4ER13X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9TKZ4ER13X');</script>
+</head>
+<body>
+<p>Redirigiendo… <a href="${url}">Haz clic si no redirige automáticamente</a></p>
+<script src="/js/onboarding.js" defer></script>
+</body>
+</html>
+`;
 
 /* PÁGINAS QUE SE CONSERVAN AUNQUE HOY NO TENGAN HISTORIAL (25-dic-2026, decisión de Alan). Ya estaban
  * indexadas: a cinco se les corrigió el enlace y su serie empezó de cero, y una se quedó sin enlace.
@@ -1412,6 +1440,16 @@ for (const s of LISTA) {
     const destino = join(INDICES, `${s.sec}.json`);
     const texto = JSON.stringify(indice);
     if (!existsSync(destino) || readFileSync(destino, 'utf8') !== texto) writeFileSync(destino, texto);
+  }
+
+  for (const [viejo, nuevo] of Object.entries(REDIRIGIDAS[s.sec] || {})) {
+    if (!vistos.has(nuevo) || vistos.has(viejo)) continue;   // sin destino no se redirige a un 404
+    vistos.add(viejo);
+    const destino = join(dir, viejo, 'index.html');
+    const html = htmlRedireccion(`${BASE}/precios/${s.sec}/${nuevo}/`);
+    if (!DRY && (!existsSync(destino) || readFileSync(destino, 'utf8').replace(/\r\n/g, '\n') !== html)) {
+      mkdirSync(join(dir, viejo), { recursive: true }); writeFileSync(destino, html);
+    }
   }
 
   /* Lo que ya no cumple se va: una página de precios de algo que no se vende
