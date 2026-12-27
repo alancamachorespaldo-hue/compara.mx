@@ -830,11 +830,11 @@
       var list = function (w) { return w.map(function (r) { return r.why; }).join(', ').replace(/, ([^,]*)$/, ' y $1'); };
       var resumen = '', ticks = function (a) { return '<ul class="cl-ticks">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
       if (W >= 0) {
-        resumen = '<p>El <b>' + esc(short(ps[W])) + '</b> destaca por ' + esc(list(wins[W])) + '.</p>';
-        ps.forEach(function (p, i) { if (i !== W && wins[i].length) resumen += '<p>El <b>' + esc(short(p)) + '</b> es mejor en ' + esc(list(wins[i])) + '.</p>'; });
+        resumen = '<p><b>' + esc(short(ps[W])) + '</b> destaca por ' + esc(list(wins[W])) + '.</p>';
+        ps.forEach(function (p, i) { if (i !== W && wins[i].length) resumen += '<p><b>' + esc(short(p)) + '</b> es mejor en ' + esc(list(wins[i])) + '.</p>'; });
       } else if (top > 0) {
         resumen = '<p>No hay un ganador claro: cada uno sobresale en algo distinto.</p>';
-        ps.forEach(function (p, i) { if (wins[i].length) resumen += '<p>El <b>' + esc(short(p)) + '</b> destaca por ' + esc(list(wins[i])) + '.</p>'; });
+        ps.forEach(function (p, i) { if (wins[i].length) resumen += '<p><b>' + esc(short(p)) + '</b> destaca por ' + esc(list(wins[i])) + '.</p>'; });
       } else resumen = '<p>Con los datos disponibles no hay diferencias que permitan declarar un ganador. Revisa las características en la tabla.</p>';
       var nRows = (body.match(/<tr>/g) || []).length;
       var veredicto = W >= 0
