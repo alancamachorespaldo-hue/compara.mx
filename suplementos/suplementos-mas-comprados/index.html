@@ -35,7 +35,7 @@
   "headline": "Suplementos más comprados en México 2026: proteína, creatina, omega 3 y magnesio por objetivo y edad",
   "description": "Los suplementos que más mexicanos compran en Amazon y Mercado Libre, organizados por objetivo de salud y edad.",
   "datePublished": "2026-08-20",
-  "dateModified": "2026-08-20",
+  "dateModified": "2026-12-26",
   "author": { "@type": "Organization", "name": "comparalo.mx" },
   "publisher": { "@type": "Organization", "name": "comparalo.mx", "url": "https://comparalo.mx" },
   "url": "https://comparalo.mx/suplementos/suplementos-mas-comprados/",
@@ -290,8 +290,8 @@
 
   /* ─── Checklist ─── */
   .check { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 1rem 0 1.2rem; }
-  .check li { display: flex; align-items: flex-start; gap: .6rem; font-size: 15px; }
-  .check li::before {
+  .check li { position: relative; padding-left: 1.5rem; font-size: 15px; }
+  .check li::before { position: absolute; left: 0; top: 0;
     content: '✓'; font-size: 12px; font-weight: 700; color: var(--verde);
     background: var(--vbg); width: 22px; height: 22px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
@@ -619,7 +619,7 @@
   <!-- CTA interno -->
   <div class="cta-box" role="complementary" aria-label="Enlace a comparador de suplementos">
     <h3>Compara precios de proteína, creatina y omega 3 en México</h3>
-    <p>En comparalo.mx tienes los mejores suplementos del mercado con precios actualizados de Amazon MX y Mercado Libre, lado a lado, sin abrir 10 pestañas.</p>
+    <p>En comparalo.mx tienes los mejores suplementos del mercado con su precio de Mercado Libre al día, lado a lado, sin abrir 10 pestañas.</p>
     <!-- Fix #6: texto ancla keyword-rich -->
     <a href="/suplementos/" class="cta-btn">Ver comparativa de suplementos por precio en México →</a>
   </div>
@@ -627,7 +627,7 @@
   <!-- ═══ PRODUCTOS DESTACADOS ═══ -->
   <h2 id="productos">Suplementos más comprados en Amazon MX y Mercado Libre: los productos top de 2026</h2>
 
-  <p>Los siguientes son los productos que ocupan las primeras posiciones de bestsellers en ambas plataformas (agosto 2026). Puedes compararlos lado a lado en <a href="/suplementos/">comparalo.mx/suplementos</a>.</p>
+  <p>Una opción conocida para cada objetivo, con su precio de hoy en Mercado Libre. Puedes compararlos lado a lado en <a href="/suplementos/">comparalo.mx/suplementos</a>.</p>
 
   <div class="prod-grid" role="list" aria-label="Productos más vendidos">
 
@@ -644,11 +644,10 @@
         <span class="prod-badge pb-best">★ Proteína #1 mundial</span>
         <div class="prod-nombre">Gold Standard 100% Whey</div>
         <div class="prod-marca">Optimum Nutrition</div>
-        <div class="prod-desc">24 g proteína/porción · Aislado + Concentrado · +22,000 reseñas en ML · Marca #1 en nutrición deportiva (Euromonitor 2026)</div>
+        <div class="prod-desc">24 g proteína/porción · Aislado + Concentrado · Más de 39,000 reseñas en ML · Marca #1 en nutrición deportiva (Euromonitor 2026)</div>
         <div class="prod-precio"><b data-cmx-pl="proteina:110">$1,899</b> <span>MXN · 2.27 kg · Mercado Libre</span></div>
         <div class="prod-btns">
-          <a class="btn-amz" href="https://www.amazon.com.mx/s?k=gold+standard+whey&linkCode=ll2&tag=guiasdecomp01-20" target="_blank" rel="nofollow sponsored" aria-label="Ver Gold Standard Whey en Amazon México" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_amazon',{'event_category':'afiliado','event_label':'gold standard whey','page_section':'articulo'});}">Ir a Amazon →</a>
-          <a class="btn-ml" data-cmx-prod="proteina:110" href="https://meli.la/13gtZVJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Gold Standard Whey en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml','page_section':'articulo'});}">Ir a Mercado Libre →</a>
+          <a class="btn-ml" data-cmx-prod="proteina:110" href="https://meli.la/13gtZVJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Gold Standard Whey en Mercado Libre">Ir a Mercado Libre →</a>
           <a class="btn-comparalo" href="/suplementos/proteina/" aria-label="Comparar proteínas whey en comparalo.mx">Comparar precios →</a>
         </div>
       </div>
@@ -658,19 +657,19 @@
     <div class="prod-card" role="listitem">
       <a class="prod-img-wrap" href="/suplementos/creatina/" aria-label="Ver creatinas en comparalo.mx">
         <img class="prod-img" src="https://http2.mlstatic.com/D_NQ_NP_2X_674167-MLA107589116091_022026-F.webp"
-          alt="B Life Creatina Monohidratada 600g — creatina más vendida en Amazon México"
+          alt="B Life Creatina Monohidratada 600g — creatina micronizada"
           loading="lazy" onerror="this.style.display='none'">
         <span class="prod-img-ph">⚡</span>
         <span class="prod-img-label">Ver creatinas →</span>
       </a>
       <div class="prod-body">
-        <span class="prod-badge pb-amz">Top AMZ MX</span>
+        <span class="prod-badge pb-amz">Micronizada</span>
         <div class="prod-nombre">Creatina Monohidratada 600 g</div>
         <div class="prod-marca">B Life · Marca mexicana</div>
-        <div class="prod-desc">120 porciones de 5 g · Sin sabor · Micronizada · 100% natural · Alta pureza certificada · Vegana</div>
-        <div class="prod-precio">Consulta el precio en Amazon <span>· 600 g</span></div>
+        <div class="prod-desc">120 porciones de 5 g · Sin sabor · Se disuelve fácil</div>
+        <div class="prod-precio"><b data-cmx-pl="creatina:27">$449</b> <span>MXN · 600 g · Mercado Libre</span></div>
         <div class="prod-btns">
-          <a class="btn-amz" href="https://www.amazon.com.mx/s?k=b+life+creatina&linkCode=ll2&tag=guiasdecomp01-20" target="_blank" rel="nofollow sponsored" aria-label="Ver B Life Creatina en Amazon México" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_amazon',{'event_category':'afiliado','event_label':'b life creatina','page_section':'articulo'});}">Ir a Amazon →</a>
+          <a class="btn-ml" data-cmx-prod="creatina:27" href="https://meli.la/1uuPM9J" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver B Life Creatina en Mercado Libre">Ir a Mercado Libre →</a>
           <a class="btn-comparalo" href="/suplementos/creatina/" aria-label="Comparar creatinas en comparalo.mx">Comparar creatinas →</a>
         </div>
       </div>
@@ -678,20 +677,22 @@
 
     <!-- Card 3: B Life Omega 3 -->
     <div class="prod-card" role="listitem">
-      <a class="prod-img-wrap" href="/suplementos/" aria-label="Ver omega 3 en comparalo.mx">
-        
+      <a class="prod-img-wrap" href="/suplementos/omega3/" aria-label="Ver omega 3 en comparalo.mx">
+        <img class="prod-img" src="https://http2.mlstatic.com/D_NQ_NP_664304-MLA113798340188_072026-F.jpg"
+          alt="B Life Omega 3 Aceite de Salmón 180 cápsulas"
+          loading="lazy" onerror="this.style.display='none'">
         <span class="prod-img-ph">❤️</span>
         <span class="prod-img-label">Ver omega 3 →</span>
       </a>
       <div class="prod-body">
-        <span class="prod-badge pb-amz">Top AMZ · Salud</span>
-        <div class="prod-nombre">Omega 3 Aceite de Salmón 200 cáps.</div>
+        <span class="prod-badge pb-amz">Corazón</span>
+        <div class="prod-nombre">Omega 3 Aceite de Salmón 180 cáps.</div>
         <div class="prod-marca">B Life · Marca mexicana</div>
-        <div class="prod-desc">1,000 mg por cápsula · EPA y DHA · Ingredientes naturales · 200 días de consumo por envase</div>
-        <div class="prod-precio">Consulta el precio en Amazon <span>· 200 cáps.</span></div>
+        <div class="prod-desc">300 mg de EPA + 200 mg de DHA por cápsula · Aceite de salmón · 180 porciones</div>
+        <div class="prod-precio"><b data-cmx-pl="omega3:40">$268</b> <span>MXN · 180 cáps. · Mercado Libre</span></div>
         <div class="prod-btns">
-          <a class="btn-amz" href="https://www.amazon.com.mx/s?k=b+life+omega+3&linkCode=ll2&tag=guiasdecomp01-20" target="_blank" rel="nofollow sponsored" aria-label="Ver B Life Omega 3 en Amazon México" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_amazon',{'event_category':'afiliado','event_label':'b life omega 3','page_section':'articulo'});}">Ir a Amazon →</a>
-          <a class="btn-comparalo" href="/suplementos/" aria-label="Comparar omega 3 en comparalo.mx">Comparar omega 3 →</a>
+          <a class="btn-ml" data-cmx-prod="omega3:40" href="https://meli.la/2TWx35h" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver B Life Omega 3 en Mercado Libre">Ir a Mercado Libre →</a>
+          <a class="btn-comparalo" href="/suplementos/omega3/" aria-label="Comparar omega 3 en comparalo.mx">Comparar omega 3 →</a>
         </div>
       </div>
     </div>
@@ -700,19 +701,19 @@
     <div class="prod-card" role="listitem">
       <a class="prod-img-wrap" href="/suplementos/magnesio/" aria-label="Ver magnesio en comparalo.mx">
         <img class="prod-img" src="https://http2.mlstatic.com/D_NQ_NP_975020-MLA120006631920_112026-F.jpg"
-          alt="Beyond Vitamins Magnesio Complex 4 en 1 — magnesio glicinato más vendido en México"
+          alt="Beyond Vitamins Magnesio Complex 4 en 1 — fórmula de cuatro magnesios"
           loading="lazy" onerror="this.style.display='none'">
         <span class="prod-img-ph">😴</span>
         <span class="prod-img-label">Ver magnesio →</span>
       </a>
       <div class="prod-body">
-        <span class="prod-badge pb-best">Bestseller · Sueño</span>
+        <span class="prod-badge pb-best">4 formas en 1</span>
         <div class="prod-nombre">Magnesio Complex 4 en 1</div>
         <div class="prod-marca">Beyond Vitamins · Marca mexicana</div>
-        <div class="prod-desc">4 formas de magnesio · Citrato + Glicinato + Gluconato + Óxido · 710 mg puro/cápsula · Sin rellenos</div>
-        <div class="prod-precio">Consulta el precio en Amazon <span>· 60 cáps.</span></div>
+        <div class="prod-desc">4 formas de magnesio · Citrato + Glicinato + Gluconato + Óxido · 710 mg por cápsula</div>
+        <div class="prod-precio"><b data-cmx-pl="magnesio:105">$199</b> <span>MXN · 60 cáps. · Mercado Libre</span></div>
         <div class="prod-btns">
-          <a class="btn-amz" href="https://www.amazon.com.mx/s?k=beyond+vitamins+magnesio+complex&linkCode=ll2&tag=guiasdecomp01-20" target="_blank" rel="nofollow sponsored" aria-label="Ver Beyond Vitamins Magnesio en Amazon México" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_amazon',{'event_category':'afiliado','event_label':'beyond vitamins magnesio complex','page_section':'articulo'});}">Ir a Amazon →</a>
+          <a class="btn-ml" data-cmx-prod="magnesio:105" href="https://meli.la/25q2uBH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Beyond Vitamins Magnesio en Mercado Libre">Ir a Mercado Libre →</a>
           <a class="btn-comparalo" href="/suplementos/magnesio/" aria-label="Comparar magnesio en comparalo.mx">Comparar magnesio →</a>
         </div>
       </div>
@@ -722,20 +723,19 @@
     <div class="prod-card" role="listitem">
       <a class="prod-img-wrap" href="/suplementos/creatina/" aria-label="Ver creatinas en comparalo.mx">
         <img class="prod-img" src="https://http2.mlstatic.com/D_NQ_NP_686583-MLA119310150533_102026-F.jpg"
-          alt="GAT Sport Creatina Monohidratada 500g — creatina para deportistas en Amazon México"
+          alt="GAT Sport Creatina Monohidratada 500g — creatina en polvo para deportistas"
           loading="lazy" onerror="this.style.display='none'">
         <span class="prod-img-ph">🏋️</span>
         <span class="prod-img-label">Ver creatinas →</span>
       </a>
       <div class="prod-body">
-        <span class="prod-badge pb-amz">Top AMZ · Deportes</span>
+        <span class="prod-badge pb-amz">Monohidratada</span>
         <div class="prod-nombre">100% Creatina Monohidratada 500 g</div>
         <div class="prod-marca">GAT Sport</div>
-        <div class="prod-desc">100 porciones · Sin sabor · Micronizada alta pureza · Para hombres y mujeres · Reconocida por usuarios avanzados</div>
+        <div class="prod-desc">100 porciones de 5 g · Polvo · Creatina pura, sin mezclas</div>
         <div class="prod-precio"><b data-cmx-pl="creatina:60">$344</b> <span>MXN · 500 g · Mercado Libre</span></div>
         <div class="prod-btns">
-          <a class="btn-amz" href="https://www.amazon.com.mx/s?k=gat+sport+creatina&linkCode=ll2&tag=guiasdecomp01-20" target="_blank" rel="nofollow sponsored" aria-label="Ver GAT Sport Creatina en Amazon México" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_amazon',{'event_category':'afiliado','event_label':'gat sport creatina','page_section':'articulo'});}">Ir a Amazon →</a>
-          <a class="btn-ml" data-cmx-prod="creatina:60" href="https://meli.la/1Ce67QR" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver GAT Creatina en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml','page_section':'articulo'});}">Ir a Mercado Libre →</a>
+          <a class="btn-ml" data-cmx-prod="creatina:60" href="https://meli.la/1Ce67QR" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver GAT Creatina en Mercado Libre">Ir a Mercado Libre →</a>
           <a class="btn-comparalo" href="/suplementos/creatina/" aria-label="Comparar creatinas en comparalo.mx">Comparar creatinas →</a>
         </div>
       </div>
@@ -745,19 +745,19 @@
     <div class="prod-card" role="listitem">
       <a class="prod-img-wrap" href="/suplementos/proteina/" aria-label="Ver proteínas en comparalo.mx">
         <img class="prod-img" src="https://http2.mlstatic.com/D_NQ_NP_2X_895097-MLA114502276399_072026-F.webp"
-          alt="Birdman Falcon Performance Proteína — proteína mexicana sin acné ni inflamación"
+          alt="Birdman Falcon Performance Proteína — proteína vegana mexicana con creatina"
           loading="lazy" onerror="this.style.display='none'">
         <span class="prod-img-ph">🦅</span>
         <span class="prod-img-label">Ver proteínas →</span>
       </a>
       <div class="prod-body">
-        <span class="prod-badge pb-best">Marca MX · Sin acné</span>
+        <span class="prod-badge pb-best">Vegana + creatina</span>
         <div class="prod-nombre">Falcon Performance Proteína</div>
         <div class="prod-marca">Birdman · Marca mexicana</div>
-        <div class="prod-desc">30 g proteína + 3 g creatina/porción · Sin inflamación · Sin acné · Múltiples sabores · 50 porciones · 1.9 kg</div>
-        <div class="prod-precio">Consulta el precio en Amazon <span>· 1.9 kg</span></div>
+        <div class="prod-desc">30 g de proteína vegetal por porción, con creatina · 41 porciones · 1.9 kg</div>
+        <div class="prod-precio"><b data-cmx-pl="proteina:111">$1,325</b> <span>MXN · 1.9 kg · Mercado Libre</span></div>
         <div class="prod-btns">
-          <a class="btn-amz" href="https://www.amazon.com.mx/s?k=birdman+falcon+performance&linkCode=ll2&tag=guiasdecomp01-20" target="_blank" rel="nofollow sponsored" aria-label="Ver Birdman Falcon en Amazon México" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_amazon',{'event_category':'afiliado','event_label':'birdman falcon performance','page_section':'articulo'});}">Ir a Amazon →</a>
+          <a class="btn-ml" data-cmx-prod="proteina:111" href="https://meli.la/1PsvmvJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Birdman Falcon Performance en Mercado Libre">Ir a Mercado Libre →</a>
           <a class="btn-comparalo" href="/suplementos/proteina/" aria-label="Comparar proteínas en comparalo.mx">Comparar proteínas →</a>
         </div>
       </div>
@@ -784,13 +784,13 @@
   <!-- CTA final -->
   <div class="cta-box" role="complementary">
     <h3>¿Listo para elegir tu suplemento?</h3>
-    <p>Compara proteína whey, creatina, omega 3 y magnesio de las marcas más vendidas en México — con precios reales de Amazon y Mercado Libre en un solo lugar.</p>
+    <p>Compara proteína whey, creatina, omega 3 y magnesio de las marcas más vendidas en México — con su precio de hoy en un solo lugar.</p>
     <a href="/suplementos/" class="cta-btn">Ver precios de proteína, creatina y omega 3 en México →</a>
   </div>
 
   <!-- Aviso de afiliados -->
   <p class="afiliado-aviso" role="note">
-    Como afiliados de Amazon MX (tag: guiasdecomp01-20) y Mercado Libre MX, podemos recibir una comisión por compras realizadas a través de nuestros enlaces, sin costo adicional para ti. Los precios mostrados son orientativos y pueden variar. Última verificación: agosto 2026.
+    Como afiliados de Amazon MX (tag: guiasdecomp01-20) y Mercado Libre MX, podemos recibir una comisión por compras realizadas a través de nuestros enlaces, sin costo adicional para ti. Los precios se actualizan con cada revisión y pueden variar. Última revisión del texto: diciembre 2026.
   </p>
 
   <!-- Fuentes -->
@@ -818,7 +818,7 @@
 /* affiliate click tracking */
 document.addEventListener('click',function(e){
   var btn=e.target.closest('.btn-amz,.btn-ml');
-  if(!btn)return;
+  if(!btn||btn.hasAttribute('data-cmx-fuera'))return;
   if(typeof gtag!=='function')return;
   var evt=btn.classList.contains('btn-ml')?'affiliate_click_ml':'affiliate_click_amazon';
   var label=btn.dataset.gaLabel||btn.getAttribute('aria-label')||'';
