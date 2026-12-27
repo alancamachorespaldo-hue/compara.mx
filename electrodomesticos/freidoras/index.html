@@ -623,7 +623,7 @@ const productos = [
     marca: "Welikera",
     modelo: null,
     tipo: "freidora-aire",
-    precio: 920,
+    precio: 923,
     capacidad: 7.5,
     tempMax: 200,
     potencia: 1500,
@@ -660,7 +660,7 @@ const productos = [
     marca: "Ninja",
     modelo: "FN101GY",
     tipo: "freidora-aire",
-    precio: 3824,
+    precio: 3506,
     capacidad: 3.8,
     tempMax: 232,
     potencia: 1500,
@@ -2737,7 +2737,11 @@ const productos = [
     panel: "tactil",
     ventana: true,
     antiadherente: true,
-    funciones: ["asar", "freir", "tostar"],
+    funciones: [
+      "asar",
+      "freir",
+      "tostar"
+    ],
     programas: null,
     estrellas: 5,
     resenas: null,
@@ -2747,7 +2751,7 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_919307-MLA107509732510_032026-F.jpg",
     videoResena: null,
     precioML: 988,
-    vendidos: 50,
+    vendidos: 50
   },
   {
     id: 101,
@@ -2764,7 +2768,12 @@ const productos = [
     panel: "tactil",
     ventana: true,
     antiadherente: true,
-    funciones: ["freir", "asar", "recalentar", "deshidratar"],
+    funciones: [
+      "freir",
+      "asar",
+      "recalentar",
+      "deshidratar"
+    ],
     programas: null,
     estrellas: 4.8,
     resenas: null,
@@ -2774,8 +2783,8 @@ const productos = [
     img: "https://http2.mlstatic.com/D_NQ_NP_829702-MLA110684428212_052026-F.jpg",
     videoResena: null,
     precioML: 776,
-    vendidos: 100,
-  },
+    vendidos: 100
+  }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 
