@@ -473,6 +473,15 @@ const fechaCorta = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || 
 /* Productos a los que se les corrigió el nombre después de publicar su página: conservan la
  * dirección con la que ya están indexados. Sin esto la página vieja se borra y queda en 404. */
 const SLUG_FIJO = {
+  // 27-dic-2026: su RAM anunciada incluía memoria virtual; se corrigió el dato, no la dirección.
+  'celulares_android|android-doogee-bladegtpro-512gb-32gb': 'doogee-bladegtpro-512-gb-32-gb-ram',
+  'celulares_android|android-doogee-note58-pro-256gb-32gb': 'doogee-note58-pro-256-gb-32-gb-ram',
+  'celulares_android|android-doogee-s200e-256gb-48gb': 'doogee-s200e-256-gb-48-gb-ram',
+  'celulares_android|android-doogee-v-max-2-512gb-48gb': 'doogee-v-max-2-512-gb-48-gb-ram',
+  'celulares_android|android-oscal-flat-3c-mini-32gb-12gb': 'oscal-flat-3c-mini-32-gb-12-gb-ram',
+  'celulares_android|android-doogee-s-cyber-256gb-20gb': 'doogee-s-cyber-256-gb-20-gb-ram',
+  'celulares_android|android-doogee-s119-512gb-32gb': 'doogee-s119-512-gb-32-gb-ram',
+  'celulares_android|android-blackview-bv4800-pro-128gb-12gb': 'blackview-bv4800-pro-128-gb-12-gb-ram',
   'proteina|164': 'birdman-birdman-creatina-monohidratada-proteina-performance-1-14kg-sab',
   'laptops|14': 'apple-macbook-air-13-m5-16gb-512gb-azul-cielo',
   'laptops|22': 'apple-macbook-air-13-m5-16gb-512gb-blanco-estelar',
