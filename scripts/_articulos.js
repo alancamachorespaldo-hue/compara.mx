@@ -41,7 +41,7 @@ const ARTICULO = {
    singularizar un titulo que ya es plural, asi que estas dos preguntan en plural. */
 const PLURALIA = new Set(['tecnologia_lentes', 'tecnologia_audifonos',
   'mascotas_perros_suplementos', 'mascotas_perros_transportadoras',
-  'mascotas_perros_juguetes']);
+  'mascotas_perros_juguetes', 'mascotas_perros_croquetas']);
 
 /** true si esta categoría solo se nombra en plural. */
 export function soloPlural(clave) { return PLURALIA.has(clave); }

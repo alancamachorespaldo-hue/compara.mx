@@ -208,7 +208,7 @@ ${sangria}</section>
 ${sangria}${FIN}`;
 }
 
-const textoPlano = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const textoPlano = (html) => html.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 /* ── por categoría ───────────────────────────────────────────────────────── */
 const res = { fecha: new Date().toISOString().slice(0, 10), aplicado: APLICAR, paginas: [], sin: [] };
