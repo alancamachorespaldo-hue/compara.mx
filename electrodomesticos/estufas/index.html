@@ -66,7 +66,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type":"Question","name":"¿Cuánto cuesta una estufa en México?","acceptedAnswer":{"@type":"Answer","text":"Hoy seguimos 328 estufas en Mercado Libre, de $139 a $123,999. La mitad cuesta menos de $3,309. Lo que más cambia con el precio es el número de quemadores: en el tercio más barato lo normal son 4 quemadores y en el más caro, 5 quemadores. Las marcas con más modelos son Supra (22), Mabe (21) y Acros (18). Son precios de hoy de la publicación a la que lleva nuestro enlace; los revisamos todos los días."}},
+        {"@type":"Question","name":"¿Cuánto cuesta una estufa en México?","acceptedAnswer":{"@type":"Answer","text":"Hoy seguimos 327 estufas en Mercado Libre, de $139 a $48,799. La mitad cuesta menos de $3,258. Lo que más cambia con el precio es el número de quemadores: en el tercio más barato lo normal son 4 quemadores y en el más caro, 5 quemadores. Las marcas con más modelos son Supra (22), Mabe (21) y Acros (18). Son precios de hoy de la publicación a la que lleva nuestro enlace; los revisamos todos los días."}},
         {
           "@type": "Question",
           "name": "¿Cuántos quemadores necesito?",
@@ -273,7 +273,7 @@
       <!-- cmx-resp:start (lo escribe scripts/sync-respuestas.mjs; no editar a mano) -->
       <section class="cmx-histxt cmx-resp" aria-labelledby="cmx-resp-h">
         <h2 id="cmx-resp-h">¿Cuánto cuesta una estufa en México?</h2>
-        <p>Hoy seguimos <strong>328 estufas</strong> en Mercado Libre, de <strong>$139</strong> a <strong>$123,999</strong>. La mitad cuesta menos de <strong>$3,309</strong>. Lo que más cambia con el precio es el número de quemadores: en el tercio más barato lo normal son <strong>4 quemadores</strong> y en el más caro, <strong>5 quemadores</strong>. Las marcas con más modelos son Supra (22), Mabe (21) y Acros (18). Son precios de hoy de la publicación a la que lleva nuestro enlace; los revisamos todos los días.</p>
+        <p>Hoy seguimos <strong>327 estufas</strong> en Mercado Libre, de <strong>$139</strong> a <strong>$48,799</strong>. La mitad cuesta menos de <strong>$3,258</strong>. Lo que más cambia con el precio es el número de quemadores: en el tercio más barato lo normal son <strong>4 quemadores</strong> y en el más caro, <strong>5 quemadores</strong>. Las marcas con más modelos son Supra (22), Mabe (21) y Acros (18). Son precios de hoy de la publicación a la que lleva nuestro enlace; los revisamos todos los días.</p>
       </section>
       <!-- cmx-resp:end -->
       <!-- cmx-ofcta (lo escribe scripts/sync-ofertas-cta.js; no editar a mano) -->
@@ -4352,23 +4352,7 @@ const productos = [
     vendidos: null,
     especs: { encendido: "Electrónico", gas: "Multigas", ancho: 76, alto: 6, profundidad: 50, parrillas: "Hierro", valvulas: true, potenciaW: 11, modelo: "PGVT-02" },
   },
-  {
-    id: 223,
-    nombre: "Parrilla Gas Napoleon Prestige PRO 665 5 Quemadores Empotrable Acero",
-    marca: "Napoleon",
-    linkML: "https://meli.la/1B6jxUj",
-    linkAmz: null,
-    mlId: null,
-    precioML: 123999,
-    precioAmz: null,
-    activo: null,
-    estadoML: null,
-    imagen: "https://http2.mlstatic.com/D_NQ_NP_746233-MLA99956864301_112025-F.jpg",
-    estrellas: null,
-    resenas: null,
-    vendidos: null,
-    especs: { quemadores: 5, encendido: "Electrónico", energia: "Gas", ancho: 91.4, alto: 56.5, profundidad: 63.6, parrillas: "Acero", modelo: "Prestige PRO 665 RB" },
-  },
+  
   {
     id: 224,
     nombre: "Estufa Whirlpool Al Piso 30 Gas Full Side Door Acero Inoxid",
@@ -6159,7 +6143,7 @@ const productos = [
   [['piso', '21 81 92 126 141 154 199 216 313'], ['hornoEmp', '40 48 60 66 71 120'], ['gabinete', '70'],
    ['mesa', '82 114 157 159 168 226 234 236 245 250 292'], ['comercial', '38 46 98 104 158 287 295 319'], ['portatil', '99 318'],
    ['empotrable', '16 25 37 41 43 53 58 115 133 145 151 162 165 177 181 183 184 198 219 225 229 289 305'],
-   ['-', '67 223']].forEach(function (g) { g[1].split(' ').forEach(function (id) { TIPO_ID[id] = g[0]; }); });
+   ['-', '67']].forEach(function (g) { g[1].split(' ').forEach(function (id) { TIPO_ID[id] = g[0]; }); });
   var N = function (p) { return String(p.nombre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
   var tipoK = function (p) {
     if (TIPO_ID[p.id]) return TIPO_ID[p.id] === '-' ? null : TIPO_ID[p.id];
