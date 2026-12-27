@@ -1,5 +1,5 @@
 /**
- * cmx-top.js — «Los mejores celulares»: filtros, historial, avisos y comparador.
+ * cmx-top.js — «Los mejores celulares»: filtros, ficha técnica, historial, avisos y comparador.
  * El historial (cmx-historico.js) y los avisos (cmx-alertas.js) son los mismos del sitio. El
  * comparador es propio porque el de los listados solo abre UNA categoría y aquí un iPhone se
  * compara contra un Android. Los datos (`#tc-datos`) los escribe generar-top-celulares.mjs.
@@ -18,27 +18,27 @@
   /* ── Filtros ── */
   var lista = $('tc-l'), filas = [].slice.call(lista.children);
   function filtra(e) {
-    var m = $('tc-m').value, r = $('tc-p').value.split('-').map(Number), o = $('tc-o').value, n = 0;
+    var m = $('tc-m').value, t = $('tc-t').value, r = $('tc-p').value.split('-').map(Number), o = $('tc-o').value, n = 0;
     filas.sort(function (a, b) { return o === 'p' ? a.dataset.p - b.dataset.p : b.dataset[o] - a.dataset[o] || b.dataset.n - a.dataset.n; });
     filas.forEach(function (x) {
-      var s = (!m || x.dataset.m === m) && +x.dataset.p >= r[0] && +x.dataset.p <= r[1];
+      var s = (!m || x.dataset.m === m) && (!t || x.dataset.t.split(' ').indexOf(t) >= 0) && +x.dataset.p >= r[0] && +x.dataset.p <= r[1];
       x.hidden = !s; if (s) n++; lista.appendChild(x);
     });
-    $('tc-cta').textContent = n ? n + (n === 1 ? ' celular' : ' celulares') : 'Ningún celular con ese filtro. Prueba otra marca o precio.';
+    $('tc-cta').textContent = n ? n + (n === 1 ? ' celular' : ' celulares') : 'Ningún celular con ese filtro. Prueba otra marca, precio o tienda.';
     if (e) ga('top_filtro', { filtro: e.target.id.slice(3), valor: e.target.value });
   }
-  ['tc-m', 'tc-p', 'tc-o'].forEach(function (i) { $(i).addEventListener('change', filtra); });
+  ['tc-m', 'tc-p', 'tc-t', 'tc-o'].forEach(function (i) { $(i).addEventListener('change', filtra); });
 
   /* ── Historial y avisos ── */
   if (window.cmxHist) window.cmxHist.init(['celulares_android', 'celulares_iphone']);
   var lado = function (p) { return p.c === 'celulares_iphone' ? 'iphone' : 'android'; };
   /* Misma pareja (categoría, id) y misma página que usan los listados: con otra, el aviso se
      guardaría pero nunca encontraría su bajada. */
-  var ficha = function (p) { return { categoria: 'celulares-' + lado(p), id: p.v, nombre: p.n, url: '/celulares/' + lado(p) + '/', precio: p.p }; };
+  var ficha = function (p) { return { categoria: 'celulares-' + lado(p), id: p.v, nombre: p.n, url: '/celulares/' + lado(p) + '/', precio: p.pm }; };
   function historial(p) {
     if (!window.cmxHist) return;
     var a = ficha(p);
-    window.cmxHist.abrir(p.v, { cat: p.c, nombre: p.n, nombreFull: p.n, img: p.g, chip: p.gb, precio: p.p, link: p.l, section: SEC, origen: 'top', favKey: a.categoria, favId: p.v, favPid: p.v, favUrl: a.url });
+    window.cmxHist.abrir(p.v, { cat: p.c, nombre: p.n, nombreFull: p.n, img: p.g, chip: p.gb, precio: p.pm, link: p.l, section: SEC, origen: 'top', favKey: a.categoria, favId: p.v, favPid: p.v, favUrl: a.url });
   }
   function conAlertas(fn) {
     var n = 0;
@@ -62,6 +62,57 @@
   window.addEventListener('cmx:aviso-pedido', pintaAvisos);
   conAlertas(pintaAvisos);
 
+  /* ── Tiendas ── La más barata primero; la segunda lleva su precio. */
+  function botones(p, sec) {
+    return p.ti.map(function (t, k) {
+      var h = t.t === 'honor', d = ' data-n="' + esc(p.n) + '" data-v="' + t.p + '" data-sec="' + sec + '" href="' + esc(t.l) + '" target="_blank" rel="nofollow sponsored noopener">';
+      return (k ? '<small>' + (h ? 'En HONOR' : 'En Mercado Libre') + ': ' + money(t.p) + '</small>' : '')
+        + (h ? '<a class="tc-ml tc-honor"' + d + 'Ver en <img src="/assets/img/tiendas/honor.svg" alt="HONOR" width="74" height="14"></a>' : '<a class="tc-ml"' + d + 'Ver en Mercado Libre</a>');
+    }).join('');
+  }
+
+  /* ── Ficha técnica ── Un solo celular: sus fotos, su nota explicada y sus datos. La parte de la
+     nota se toma de la tarjeta, que ya la trae escrita, para no tener el mismo texto dos veces. */
+  var fic = $('tc-fic'), focoF = null;
+  var url = function (f, t) { return /^http/.test(f) ? f : 'https://http2.mlstatic.com/D_NQ_NP_' + f + '-' + t + '.webp'; };
+  var limpia = function (re) { if (re.test(location.hash)) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} };
+  /* Una foto que falla se vuelve a pedir, cada vez con más espera; si tampoco llega, se quita la
+     miniatura en vez de dejar el hueco. */
+  function terca(img, f, tams, alFinal) {
+    var n = 0;
+    img.onerror = function () {
+      if (++n >= tams.length || /^http/.test(f)) { img.onerror = null; if (alFinal) alFinal(); return; }
+      setTimeout(function () { img.src = url(f, tams[n]) + (n > 1 ? '?r=' + n : ''); }, 500 * n);
+    };
+    img.src = url(f, tams[0]);
+  }
+  function verFicha(i, origen) {
+    var p = porId[i], c = document.getElementById(i) || document.getElementById('b-' + i); if (!p || !p.f || !c) return;
+    var det = c.querySelector('.tc-d'), k = c.querySelector('.tc-i').cloneNode(true); k.removeChild(k.querySelector('h3'));
+    var nota = det.cloneNode(true); nota.removeChild(nota.querySelector('summary'));
+    $('tc-fic-t').textContent = p.n;
+    $('tc-fic-b').innerHTML = '<div class="tc-fg"><div class="tc-gal"><div class="tc-gv">' + (p.f[0] ? '<img id="tc-gi" alt="' + esc(p.n) + '" referrerpolicy="no-referrer">' : '') + '</div>'
+      + (p.f.length > 1 ? '<div class="tc-gt">' + p.f.map(function (f, n) { return '<button type="button" data-foto="' + n + '" aria-pressed="' + !n + '" aria-label="Foto ' + (n + 1) + ' de ' + p.f.length + '"><img alt="" width="52" height="52" referrerpolicy="no-referrer"></button>'; }).join('') + '</div>' : '') + '</div>'
+      + '<div class="tc-fd">' + k.innerHTML + c.querySelector('.tc-s').outerHTML
+      + '<div class="tc-k"><strong>' + money(p.p) + '</strong><small>' + esc(p.e) + '</small>' + botones(p, SEC + '_ficha') + '</div>'
+      + '<div class="tc-a">' + c.querySelector('.tc-a').innerHTML + '</div></div></div>'
+      + '<h3>Por qué tiene esta nota</h3><div class="tc-fn">' + nota.innerHTML + '</div>'
+      + (p.x.length ? '<h3>Más características</h3><dl class="tc-fx">' + p.x.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl><p class="tc-f">' + esc(p.xf) + '</p>' : '');
+    [].forEach.call(fic.querySelectorAll('.tc-gt img'), function (g, n) { terca(g, p.f[n], ['I', 'R', 'I', 'O'], function () { g.parentNode.remove(); }); });
+    if ($('tc-gi')) terca($('tc-gi'), p.f[0], ['O', 'O', 'V']);
+    fic.dataset.i = i; pintaSel(); pintaAvisos();
+    if (!fic.open) { focoF = document.activeElement; fic.showModal(); }
+    fic.scrollTop = 0;
+    try { history.replaceState(null, '', '#ficha=' + i); } catch (e) {}
+    ga('top_ficha', { product_name: p.n, page_section: SEC, origen: origen || 'tarjeta' });
+  }
+  fic.addEventListener('close', function () { limpia(/^#ficha=/); if (focoF && focoF.focus) focoF.focus({ preventScroll: true }); });
+  function cambiaFoto(b) {
+    terca($('tc-gi'), porId[fic.dataset.i].f[+b.dataset.foto], ['O', 'O', 'V']);
+    [].forEach.call(fic.querySelectorAll('[data-foto]'), function (x) { x.setAttribute('aria-pressed', x === b); });
+    ga('top_ficha_foto', { product_name: porId[fic.dataset.i].n, page_section: SEC });
+  }
+
   /* ── Comparador ── */
   var sel = [], dock = $('tc-dock'), dlg = $('tc-cmp'), foco = null;
   function opciones(elegido, texto) {
@@ -77,7 +128,7 @@
   function pintaSel() {
     [].forEach.call(document.querySelectorAll('[data-cmp]'), function (b) {
       var on = sel.indexOf(b.dataset.cmp) >= 0;
-      b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Elegido' : 'Compáralo';
+      b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = on ? 'Elegido ✓' : 'Compáralo';
     });
     dock.hidden = !sel.length;
     document.body.classList.toggle('tc-con-dock', !!sel.length);
@@ -133,7 +184,7 @@
       + L.map(function (p, k) {
         return '<th scope="col">' + (p.g ? '<img src="' + esc(p.g) + '" alt="" referrerpolicy="no-referrer">' : '')
           + '<b>' + esc(p.n) + '</b><small>' + esc(p.gb) + '</small><strong>' + money(p.p) + '</strong>'
-          + '<a class="tc-ml" data-n="' + esc(p.n) + '" data-v="' + p.p + '" data-sec="top_celulares_comparativa" href="' + esc(p.l) + '" target="_blank" rel="nofollow sponsored noopener">Ver en Mercado Libre</a>'
+          + botones(p, SEC + '_comparativa')
           + '<select data-cambia="' + k + '" aria-label="Cambiar ' + esc(p.n) + ' por otro">' + opciones('', 'Cambiar por otro') + '</select></th>';
       }).join('') + '</tr></thead><tbody>'
       + fila(L, 'Nota', function (p) { return p.n2; })
@@ -149,11 +200,11 @@
     ga('compare_start', { page_section: SEC, productos: L.map(function (p) { return p.n; }).join(' | '), value: L.length, origen: origen || 'barra' });
     var firma = sel.join();
     if (window.cmxHist) window.cmxHist.cargar().then(function () {
-      if (firma === sel.join() && $('tc-cmp-h')) $('tc-cmp-h').innerHTML = window.cmxHist.comparativa(L.map(function (p) { return { id: p.v, cat: p.c, nombre: p.n, link: p.l, precio: p.p }; }));
+      if (firma === sel.join() && $('tc-cmp-h')) $('tc-cmp-h').innerHTML = window.cmxHist.comparativa(L.filter(function (p) { return p.l; }).map(function (p) { return { id: p.v, cat: p.c, nombre: p.n, link: p.l, precio: p.pm }; }));
     });
   }
   dlg.addEventListener('close', function () {
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    limpia(/^#comparar=/);
     if (foco && foco.focus) foco.focus();
   });
   dlg.addEventListener('change', function (e) {
@@ -167,16 +218,23 @@
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null, el; if (!t) return;
-    if ((el = t.closest('.tc-ml,.cl-btn-ml'))) ga('affiliate_click_ml', { page_section: el.dataset.sec || SEC + '_historial', product_name: el.dataset.n, price: +el.dataset.v, platform: 'mercado_libre' });
+    /* La ficha es un diálogo: el historial y el aviso se abrirían detrás de ella. */
+    if (fic.open && t.closest('[data-hist],[data-aviso],[data-cmp]')) fic.close();
+    if ((el = t.closest('.tc-honor'))) ga('affiliate_click_honor', { page_section: el.dataset.sec, product_name: el.dataset.n, price: +el.dataset.v, platform: 'honor' });
+    else if ((el = t.closest('.tc-ml,.cl-btn-ml'))) ga('affiliate_click_ml', { page_section: el.dataset.sec || SEC + '_historial', product_name: el.dataset.n, price: +el.dataset.v, platform: 'mercado_libre' });
     else if ((el = t.closest('[data-hist]'))) historial(porId[el.dataset.hist]);
     else if ((el = t.closest('[data-aviso]'))) aviso(porId[el.dataset.aviso]);
     else if ((el = t.closest('[data-cmp]'))) alterna(el.dataset.cmp);
     else if ((el = t.closest('[data-quita]'))) alterna(el.dataset.quita);
-    else if (t.closest('[data-cierra]') || t === dlg) dlg.close();
+    else if ((el = t.closest('[data-foto]'))) cambiaFoto(el);
+    else if ((el = t.closest('a[href^="#ficha="]'))) { e.preventDefault(); verFicha(el.getAttribute('href').slice(7)); }
+    else if ((el = t.closest('.tc-d summary'))) { e.preventDefault(); verFicha(el.closest('.tc-c').id.replace(/^b-/, ''), 'boton'); }
+    else if (t.closest('[data-cierra]') || t === dlg || t === fic) (fic.open ? fic : dlg).close();
   });
 
-  /* Un enlace compartido abre la misma comparación. */
+  /* Un enlace compartido abre la misma ficha o la misma comparación. */
   function delHash() {
+    var f = location.hash.match(/^#ficha=([\w-]+)$/); if (f) return verFicha(f[1], 'enlace');
     var m = location.hash.match(/^#comparar=(.+)/); if (!m) return;
     sel = m[1].split(',').filter(function (i, k, a) { return porId[i] && a.indexOf(i) === k; }).slice(0, MAX);
     pintaSel(); abre('enlace');

@@ -54,21 +54,33 @@ try {
   }
 } catch { /* sin reporte no hay nada en espera */ }
 
+/* Las tiendas donde se vende HOY, de la más barata a la más cara. La nota usa el precio más bajo.
+   HONOR vive en `ofertas[]` y solo cuenta «disponible»: agotado no es una opción. */
+const tiendasDe = (p, k) => {
+  const t = [];
+  if (!p.pausaML && p.linkML && p.precioML > 0 && dias(p._precioLinkFecha) <= DIAS_PRECIO && !ENESPERA.has(k)) t.push({ t: 'ml', p: p.precioML, l: p.linkML });
+  for (const o of p.ofertas || []) if (o.tienda === 'honor' && o.estado === 'disponible' && o.link && o.precio > 0 && dias(o.fecha) <= DIAS_PRECIO) t.push({ t: 'honor', p: o.precio, l: o.link });
+  return t.sort((a, b) => a.p - b.p);
+};
+let FHONOR = {};
+try { FHONOR = JSON.parse(lee('scripts/honor-fichas.json')); FHONOR = FHONOR.fichas || FHONOR; } catch { /* sin fichas de HONOR la ficha técnica sale con lo de la nota */ }
+
 const cand = [];
 for (const v of N.versiones) {
   const k = v.cat + ':' + v.id, p = DB[k];
-  if (!p || p.activo === false || p._eliminado || p._publicar === false || p.pausaML || !p.linkML || !(p.precioML > 0)) continue;
-  if (dias(p._precioLinkFecha) > DIAS_PRECIO || ENESPERA.has(k)) continue;
+  if (!p || p.activo === false || p._eliminado || p._publicar === false) continue;
+  const ti = tiendasDe(p, k);
+  if (!ti.length) continue;
   /* La ficha y la nota tienen que decir lo mismo: si alguien cambia una y no la otra, se avisa. */
   const mp = parseFloat(p.especs?.cam), ram = parseFloat(p.especs?.ram);
   if (mp && Math.abs(mp - N.modelos[v.modelo].cam.mp) >= 1) console.log(`::warning::${v.id}: la ficha dice ${mp} MP y la nota ${N.modelos[v.modelo].cam.mp} MP`);
   if (ram && v.ram && ram !== v.ram) console.log(`::warning::${v.id}: la ficha dice ${ram} GB de RAM y la nota ${v.ram}`);
-  const pr = p.precioML, esp = Math.exp(N.recta.A + N.recta.B * v.q);
+  const pr = ti[0].p, esp = Math.exp(N.recta.A + N.recta.B * v.q);
   /* Un habitual a más del doble o a menos de la mitad no es una rebaja: casi siempre es otra
      publicación u otro dato mal leído. Se califica como precio normal. */
   const h = MIN30[k]?.[4], hab = h && pr / h > 0.5 && pr / h < 2 ? h : null;
   const valor = cl(7 - 6 * Math.log(pr / esp)), momento = hab ? cl(7 - 20 * (pr / hab - 1)) : 7;
-  cand.push({ ...v, k, p, pr, esp, hab, hoy: (25 * valor + 15 * momento) / 40, nota: 0.6 * v.q + 0.25 * valor + 0.15 * momento, m: N.modelos[v.modelo] });
+  cand.push({ ...v, k, p, ti, ml: ti.find((t) => t.t === 'ml'), pr, esp, hab, hoy: (25 * valor + 15 * momento) / 40, nota: 0.6 * v.q + 0.25 * valor + 0.15 * momento, m: N.modelos[v.modelo] });
 }
 cand.sort((a, b) => b.nota - a.nota || a.pr - b.pr);
 const vistos = new Set(), todos = cand.filter((c) => !vistos.has(c.modelo) && vistos.add(c.modelo));
@@ -96,8 +108,14 @@ const conviene = (c) => {
 };
 const RES = { hd: 'HD', fhd: 'Full HD+', k15: '1.5K', qhd: 'QHD+' };
 const VID = { '8k': '8K', '4k60': '4K a 60 cuadros', '4k30': '4K a 30 cuadros', 1080: 'hasta 1080p o 1440p' };
-const pl = (c, extra = '') => `<span data-cmx-pl="${c.k}" data-cmx-inline${extra}>${M(c.pr)}</span>`;
-const boton = (c, sec) => `<a class="tc-ml" data-cmx-prod="${c.k}" data-n="${E(c.modelo)}" data-v="${c.pr}" data-sec="${sec}" href="${c.p.linkML}" target="_blank" rel="nofollow sponsored noopener">Ver en Mercado Libre</a>`;
+/* `data-cmx-pl` es el precio de Mercado Libre: si hoy la más barata es otra tienda, la cifra va suelta. */
+const pl = (c) => (c.ti[0].t === 'ml' ? `<span data-cmx-pl="${c.k}" data-cmx-inline>${M(c.pr)}</span>` : M(c.pr));
+const HONOR_IC = '<img src="/assets/img/tiendas/honor.svg" alt="HONOR" width="74" height="14">';
+const boton = (c, sec) => c.ti.map((t, i) => {
+  const d = `data-n="${E(c.modelo)}" data-v="${t.p}" data-sec="${sec}" href="${E(t.l)}" target="_blank" rel="nofollow sponsored noopener"`;
+  const otra = i ? `<small>${t.t === 'honor' ? 'En HONOR' : 'En Mercado Libre'}: ${M(t.p)}</small>` : '';
+  return otra + (t.t === 'honor' ? `<a class="tc-ml tc-honor" ${d}>Ver en ${HONOR_IC}</a>` : `<a class="tc-ml" data-cmx-prod="${c.k}" ${d}>Ver en Mercado Libre</a>`);
+}).join('');
 const alt = (c) => E(`${c.modelo} de ${cap(c.gb)}`);
 /* La foto original pesa más de 100 KB; la terminación -V es la misma en 320 px. */
 const chica = (u) => (/mlstatic\.com/.test(u) ? u.replace(/_2X_/, '_').replace(/-[FO](?=[-.][^/]*$)/, '-V') : u);
@@ -113,21 +131,27 @@ const detalle = (c) => {
     ['Carga', bat.ct || (bat.w ? `Carga de ${bat.w} W` : '')],
     ['Actualizaciones', c.m.respaldo || 'La marca no publica cuántos años.'],
   ].filter((x) => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('');
-  return `<details class="tc-d"><summary>Por qué tiene esta nota</summary><div class="tc-dg"><ul class="tc-b">${filas}</ul><dl>${d}</dl></div>
-<p>${c.hab ? `Precio habitual de los últimos 30 días: ${M(c.hab)}. ` : 'Aún no tenemos 30 días de historial de este precio, así que cuenta como normal. '}${HIST[c.k] ? `<a href="${HIST[c.k]}">Ver su historial de precio</a>.` : ''}</p>
+  return `<details class="tc-d"><summary>Ficha técnica y por qué tiene esta nota</summary><div class="tc-dg"><ul class="tc-b">${filas}</ul><dl>${d}</dl></div>
+<p>${c.hab ? `Precio habitual de los últimos 30 días: ${M(c.hab)}. ` : 'Aún no tenemos 30 días de historial de este precio, así que cuenta como normal. '}${c.ti.length > 1 ? 'El historial es el de Mercado Libre. ' : ''}${HIST[c.k] ? `<a href="${HIST[c.k]}">Ver su historial de precio</a>.` : ''}</p>
 <p class="tc-f">Fuentes: ${c.m.fuentes.map((s) => `<a href="${E(s.u)}" target="_blank" rel="noopener nofollow">${E(s.t)}</a>`).join(' · ')}</p></details>`;
 };
-const tarjeta = (c, i, sec) => `<li class="tc-c" id="${i ? '' : 'b-'}${slug(c.modelo)}" data-m="${E(c.m.marca)}" data-p="${c.pr}" data-n="${c.nota.toFixed(3)}" data-q="${c.q}" data-c="${c.s.camara}" data-b="${c.s.bateria}">
-<div class="tc-r">${i ? `<span class="tc-pos">${i}</span>` : ''}${foto(c)}</div>
-<div class="tc-i"><h3>${E(c.modelo)}</h3><p class="tc-v">${cap(c.gb)}${c.ram ? ` · ${c.ram} GB de RAM` : ''} · ${E(c.m.chip)}${c.m.plegable ? ' · Plegable' : ''}</p>
+/* El historial y los avisos salen del precio de Mercado Libre: en lo que solo vende HONOR no hay
+   de dónde cumplirlos, así que esos botones no se ofrecen. */
+const LOGO = '<img src="/logopng.png" alt="" width="34" height="34">';
+const acciones = (c) => `<button type="button" class="tc-cb" data-cmp="${slug(c.modelo)}" aria-pressed="false">${LOGO}<span>Compáralo</span></button>`
+  + (c.ml ? `<button type="button" data-hist="${slug(c.modelo)}">Historial de precio</button><button type="button" data-aviso="${slug(c.modelo)}" aria-pressed="false">Avísame si baja</button>` : '');
+const tarjeta = (c, i, sec) => `<li class="tc-c" id="${i ? '' : 'b-'}${slug(c.modelo)}" data-m="${E(c.m.marca)}" data-p="${c.pr}" data-t="${c.ti.map((t) => t.t).join(' ')}" data-n="${c.nota.toFixed(3)}" data-q="${c.q}" data-c="${c.s.camara}" data-b="${c.s.bateria}">
+<div class="tc-r">${i ? `<span class="tc-pos">${i}</span>` : ''}<a href="#ficha=${slug(c.modelo)}" tabindex="-1" aria-hidden="true">${foto(c)}</a></div>
+<div class="tc-i"><h3><a href="#ficha=${slug(c.modelo)}">${E(c.modelo)}</a></h3><p class="tc-v">${cap(c.gb)}${c.ram ? ` · ${c.ram} GB de RAM` : ''} · ${E(c.m.chip)}${c.m.plegable ? ' · Plegable' : ''}</p>
 <p>${conviene(c)}</p>${c.importado ? '<p class="tc-w">Es una versión importada: confirma garantía y bandas con el vendedor.</p>' : ''}</div>
 <div class="tc-s"><div class="tc-n"><b>${F(c.nota)}</b><span>Nota</span></div><div><b>${F(c.q)}</b><span>Características</span></div><div><b>${F(c.hoy)}</b><span>Precio de hoy</span></div></div>
 <div class="tc-k"><strong>${pl(c)}</strong><small>${estado(c)}</small>${boton(c, sec)}</div>
-<div class="tc-a"><button type="button" data-cmp="${slug(c.modelo)}" aria-pressed="false">Compáralo</button><button type="button" data-hist="${slug(c.modelo)}">Historial de precio</button><button type="button" data-aviso="${slug(c.modelo)}" aria-pressed="false">Avísame si baja</button></div>
+<div class="tc-a">${acciones(c)}</div>
 ${detalle(c)}</li>`;
 
 /* Cómo está el precio de hoy frente a sus últimos 30 días. */
 const estado = (c) => {
+  if (!c.ml) return 'Precio de la tienda oficial';
   const [min, , n] = MIN30[c.k] || [];
   if (!c.hab || !(n >= 14)) return 'Aún sin historial suficiente';
   const dif = Math.round((c.pr / c.hab - 1) * 100);
@@ -147,13 +171,14 @@ const g = top[0], rapidas = [
 
 const [a, m, d] = hoyMx.split('-'), MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1];
 const titulo = `Los ${top.length} mejores celulares en México (${MES} ${a})`;
-const desc = `Los ${top.length} mejores celulares en México con nota propia: 60% características y 40% precio de hoy. Fuentes a la vista y precios de Mercado Libre.`;
+const desc = `Los ${top.length} mejores celulares en México con nota propia: 60% características y 40% precio de hoy. Fuentes a la vista y precios de varias tiendas.`;
 const nModelos = todos.length;
 const faq = [
   ['¿Cuál es el mejor celular en México hoy?', `Con nuestra nota, el ${g.modelo} de ${cap(g.gb)}, con ${F(g.nota)} de 10. La nota junta características y precio de hoy, así que puede cambiar cuando cambian los precios.`],
   ['¿Por qué un celular más caro puede tener menor nota?', 'Porque 40% de la nota depende del precio. Un modelo muy completo pierde puntos si cuesta bastante más que otros con características parecidas o más de lo que costaba en los últimos 30 días.'],
   ['¿Más megapíxeles significan mejor cámara?', 'No por sí solos. Por eso no damos puntos por megapíxeles: calificamos el tamaño del sensor, la estabilización óptica, el acercamiento óptico, el ultra gran angular y el video.'],
-  ['¿Puedo saber cuándo baja de precio?', 'Sí. Toca «Avísame si baja» en el celular que te interesa y elige correo o notificación en tu teléfono. También puedes abrir su historial de los últimos 30 días.'],
+  ['¿Puedo saber cuándo baja de precio?', 'Sí. Toca «Avísame si baja» en el celular que te interesa y elige correo o notificación en tu teléfono. También puedes abrir su historial de los últimos 30 días. Está en los modelos que se venden en Mercado Libre.'],
+  ['¿En qué tiendas revisan el precio?', 'En Mercado Libre y en la tienda oficial de HONOR. Si un celular está en las dos, calificamos con el precio más bajo y te mostramos ambos.'],
   ['¿Las marcas pagan por aparecer?', 'No. Ganamos una comisión si compras desde nuestros enlaces, pero la comisión no entra en la nota ni cambia el orden.'],
 ];
 const ld = { '@context': 'https://schema.org', '@graph': [
@@ -162,10 +187,45 @@ const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'ItemList', name: titulo, numberOfItems: top.length, itemListElement: top.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.modelo, url: `${URL_}#${slug(c.modelo)}` })) },
   { '@type': 'FAQPage', mainEntity: faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) },
 ] };
-/* Lo que usan el comparador, el historial y los avisos. */
+/* Lo que la ficha técnica agrega a la nota: datos del anuncio de Mercado Libre o de la ficha oficial
+   de HONOR. Solo lo que viene escrito y es verosímil (un vendedor puede poner 15 cm de grosor). */
+const extra = (c) => {
+  const e = c.p.especs || {}; let a = c.p._mlAtributos || {}; const ho = FHONOR['celulares_android:' + c.id]?.atributos || FHONOR[c.id]?.atributos || null;
+  const h = (re) => { const x = ho && Object.entries(ho).find(([k]) => re.test(k)); return x ? String(x[1]).trim() : ''; };
+  const num = (v, x, y) => { const n = parseFloat(String(v || '').replace(',', '.')); return n >= x && n <= y ? n : null; };
+  const f = [], pon = (t, v) => { if (v) f.push([t, String(v)]); };
+  const pulg = num(e.pantalla, 4, 9) || num(h(/^Pantalla · Tamaño/), 4, 9);
+  /* El cuerpo de un teléfono mide un poco más que su pantalla. Si no, el vendedor copió la ficha de
+     otro modelo (el iPhone 18 Pro Max traía las del 18 Pro): sus medidas, peso y resolución no valen. */
+  const cm = (k, x, y) => num(h(new RegExp('Peso · ' + k)) ? parseFloat(h(new RegExp('Peso · ' + k)).replace(',', '.')) / 10 : / cm$/.test(a[k === 'Base' ? 'Ancho' : k] || '') && a[k === 'Base' ? 'Ancho' : k], x, y);
+  const al = cm('Altura', 13, 18), an = cm('Base', 6, 16), diag = al && an && pulg ? Math.hypot(al, an) / (pulg * 2.54) : null;
+  const pf = num(h(/Peso · Profundidad/) || (/ mm$/.test(a.Profundidad || '') && a.Profundidad), 4, 13);
+  if (diag && (diag < 1 || diag > 1.1) && !c.m.plegable && !ho) a = {};
+  const res = (h(/^Pantalla · Resolución/) || a['Resolución de la pantalla'] || '').match(/(\d{3,4})\D+(\d{3,4})/);
+  pon('Tamaño de pantalla', pulg && `${pulg} pulgadas`);
+  pon('Resolución', res && `${Math.max(res[1], res[2])} × ${Math.min(res[1], res[2])} píxeles`);
+  const fr = num(h(/^Cámara frontal · Cámara frontal/) || a['Resolución de la cámara frontal principal'], 2, 100);
+  pon('Cámara frontal', fr && `${fr} MP`);
+  const peso = num((h(/Peso · Peso/).match(/(\d{3}(?:[.,]\d+)?) ?g/) || [])[1] || (/ g$/.test(a.Peso || '') && a.Peso), 120, 320);
+  pon('Peso', peso && `${peso} g`);
+  pon('Medidas', diag >= 1 && diag <= 1.1 && pf && `${+al.toFixed(2)} × ${+an.toFixed(2)} cm, ${+pf.toFixed(1)} mm de grosor`);
+  const red = h(/^Red · Internet/) || a['Red móvil'] || '';
+  pon('Red', /5G/.test(red) ? '5G' : /4G/.test(red) ? '4G' : '');
+  const nfc = h(/NFC/);
+  pon('NFC (pagos sin contacto)', nfc ? (/^no/i.test(nfc) ? 'No' : 'Sí') : a['Con NFC'] || e.nfc);
+  pon('eSIM', a['Con eSIM']);
+  pon('Resistencia al agua y polvo', (a['Clasificación IP'] || '').split(/\s*(?:&|\/| e )\s*/).join(', ').replace(/, ([^,]+)$/, ' y $1'));
+  pon('Color', String(e.color || '').replace(/\.$/, ''));
+  return { x: f, xf: ho ? (c.p._mlAtributos ? 'Ficha oficial de HONOR México y anuncio en Mercado Libre.' : 'Ficha oficial de HONOR México.') : 'Datos del anuncio en Mercado Libre.' };
+};
+/* De cada foto de ML viaja solo su clave: el navegador pide el tamaño que le toca. */
+const fotos = (c) => { const v = [c.p.imagen, ...(c.p._mlFotos || [])].filter(Boolean).map((u) => (u.match(/mlstatic\.com\/D_NQ_NP_(?:2X_)?(\d+-ML[A-Z]\d+_\d+)-/) || [])[1] || u); return [...new Set(v)].slice(0, 8); };
+/* Lo que usan la ficha, el comparador, el historial y los avisos. */
+const enHonor = todos.filter((c) => c.ti.some((t) => t.t === 'honor')), masHonor = enHonor.filter((c) => !top.includes(c) && !baratos.some((b) => b.modelo === c.modelo));
+const conFicha = new Set([...top, ...baratos, ...masHonor]);
 const datos = [...top.map((c) => [c, 1]), ...todos.filter((c) => !top.includes(c)).map((c) => [baratos.find((b) => b.modelo === c.modelo) || c, 0])].map(([c, t]) => {
   const { cam, scr, bat } = c.m, r1 = (x) => Math.round(x * 100) / 100;
-  return { i: slug(c.modelo), t, n: c.modelo, c: c.cat, v: c.id, gb: cap(c.gb), l: c.p.linkML, g: c.p.imagen ? chica(c.p.imagen) : '', p: c.pr, n2: +F(c.nota), q: r1(c.q), h: r1(c.hoy), e: estado(c), s: c.s, d: {
+  return { i: slug(c.modelo), t, n: c.modelo, c: c.cat, v: c.id, gb: cap(c.gb), l: c.ml?.l || '', pm: c.ml?.p || 0, ti: c.ti, ...(conFicha.has(c) ? { f: fotos(c), ...extra(c) } : {}), g: c.p.imagen ? chica(c.p.imagen) : '', p: c.pr, n2: +F(c.nota), q: r1(c.q), h: r1(c.hoy), e: estado(c), s: c.s, d: {
     camara: `${cam.mp} MP, ${cam.ois ? 'con' : 'sin'} estabilización óptica${cam.zoom > 1 ? `, acercamiento de ${cam.zoom}x` : ''}${VID[cam.video] ? `, video ${VID[cam.video]}` : ''}`,
     chip: c.m.chip, pantalla: `${c.p.especs?.pantalla ? c.p.especs.pantalla.replace(/\s*"/, ' pulgadas') + ', ' : ''}${scr.oled ? 'OLED' : 'LCD'}, ${scr.hz} Hz, ${RES[scr.res]}`,
     bateria: [bat.h && `${bat.h} horas por carga`, bat.mah && `${bat.mah.toLocaleString('en-US')} mAh`, bat.w && `carga de ${bat.w} W`].filter(Boolean).join(', '),
@@ -216,7 +276,7 @@ ${zona('cmx-bc')}
 <main class="tc-main">
 <header>
 <h1>Los ${top.length} mejores celulares en México</h1>
-<p class="tc-lead">Calificamos ${nModelos} modelos que se venden hoy en Mercado Libre. La nota junta lo que ofrece cada celular con lo que cuesta hoy, así que el orden cambia cuando cambian los precios.</p>
+<p class="tc-lead">Calificamos ${nModelos} modelos que se venden hoy en varias tiendas. La nota junta lo que ofrece cada celular con lo que cuesta hoy, así que el orden cambia cuando cambian los precios.${enHonor.length ? ' También puedes ver los que vende la <a href="#hon">tienda oficial de HONOR</a>.' : ''}</p>
 <p class="tc-meta">Precios del ${+d} de ${MES} de ${a}. Si compras desde nuestros enlaces ganamos una comisión, sin costo extra para ti y sin que cambie la nota. <a href="#como">Cómo calificamos</a></p>
 </header>
 <section aria-labelledby="rap"><h2 id="rap">Respuesta rápida</h2><ul class="tc-q">${rapidas}</ul></section>
@@ -224,6 +284,7 @@ ${zona('cmx-bc')}
 <div class="tc-fil">
 <label>Marca<select id="tc-m"><option value="">Todas</option>${marcas.map((x) => `<option>${x}</option>`).join('')}</select></label>
 <label>Precio<select id="tc-p"><option value="0-1e9">Todos</option><option value="0-10000">Hasta $10,000</option><option value="10000-20000">$10,000 a $20,000</option><option value="20000-1e9">Más de $20,000</option></select></label>
+<label>Tienda<select id="tc-t"><option value="">Todas</option><option value="ml">Mercado Libre</option><option value="honor">HONOR</option></select></label>
 <label>Ordenar por<select id="tc-o"><option value="n">Nota</option><option value="q">Características</option><option value="c">Cámara</option><option value="b">Batería y carga</option><option value="p">Menor precio</option></select></label>
 </div>
 <p id="tc-cta" aria-live="polite">${top.length} celulares</p>
@@ -235,8 +296,13 @@ ${baratos.length ? `<section aria-labelledby="bar"><h2 id="bar">Los mejores hast
 <ul class="tc-l">
 ${baratos.map((c) => tarjeta(c, 0, 'top_celulares_5000')).join('\n')}
 </ul></section>` : ''}
+${enHonor.length ? `<section aria-labelledby="hon"><h2 id="hon">En la tienda oficial de HONOR</h2>
+<p>${top.some((c) => enHonor.includes(c)) ? `De la lista, HONOR vende directamente ${top.filter((c) => enHonor.includes(c)).map((c) => `<a href="#ficha=${slug(c.modelo)}">${E(c.modelo)}</a> (nota ${F(c.nota)})`).join(' y ')}. ` : ''}${masHonor.length ? `Estos también se venden ahí, pero su nota no les alcanzó para entrar a los ${top.length}.` : ''}</p>
+${masHonor.length ? `<ul class="tc-l">
+${masHonor.map((c) => tarjeta(c, 0, 'top_celulares_honor')).join('\n')}
+</ul>` : ''}</section>` : ''}
 <section id="como" aria-labelledby="como-h"><h2 id="como-h">Cómo calificamos</h2>
-<p>La ponderación es nuestra. Los datos vienen de los fabricantes, del registro europeo de productos y de medios especializados. Cada celular tiene sus fuentes en «Por qué tiene esta nota». No probamos los teléfonos en persona.</p>
+<p>La ponderación es nuestra. Los datos vienen de los fabricantes, del registro europeo de productos y de medios especializados. Cada celular tiene sus fuentes en su ficha técnica. No probamos los teléfonos en persona.</p>
 <div class="tc-t"><table><thead><tr><th>Qué cuenta</th><th>Peso</th><th>Qué miramos</th></tr></thead><tbody>
 <tr><td>Cámara</td><td>14%</td><td>Estabilización óptica, tamaño del sensor, acercamiento óptico, ultra gran angular y video. Los megapíxeles no dan puntos.</td></tr>
 <tr><td>Procesador</td><td>14%</td><td>Rendimiento medido en Geekbench 6.</td></tr>
@@ -246,7 +312,7 @@ ${baratos.map((c) => tarjeta(c, 0, 'top_celulares_5000')).join('\n')}
 <tr><td>Respaldo</td><td>4%</td><td>Garantía y servicio en México, años de actualizaciones y que no infle la RAM.</td></tr>
 <tr><td>RAM</td><td>4%</td><td>Solo la física. La memoria virtual no cuenta.</td></tr>
 <tr><td>Opiniones y ventas</td><td>2%</td><td>Calificación y ventas en Mercado Libre, cuando las hay.</td></tr>
-<tr><td>Precio de hoy</td><td>40%</td><td>25% contra otros con características parecidas y 15% contra su propio precio de los últimos 30 días.</td></tr>
+<tr><td>Precio de hoy</td><td>40%</td><td>25% contra otros con características parecidas y 15% contra su propio precio de los últimos 30 días. Usamos el más bajo de las tiendas que lo venden.</td></tr>
 </tbody></table></div>
 <p>Cuando falta un dato que no es indispensable, su peso se reparte entre los demás.</p>
 <h3>Qué pedimos para entrar</h3>
@@ -259,9 +325,10 @@ ${zona('cmx-related')}
 ${zona('cmx-footer')}
 <div class="tc-dock" id="tc-dock" role="region" aria-label="Celulares para comparar" hidden>
 <ul id="tc-dock-l"></ul><select id="tc-dock-s" aria-label="Agregar otro celular"></select>
-<button type="button" class="tc-go" id="tc-dock-go" disabled>Comparar</button><button type="button" class="tc-x" id="tc-dock-x">Limpiar</button>
+<button type="button" class="tc-go" id="tc-dock-go" disabled>${LOGO}<span>Compáralo</span></button><button type="button" class="tc-x" id="tc-dock-x">Limpiar</button>
 <p id="tc-dock-m" aria-live="polite"></p></div>
-<dialog class="tc-cmp" id="tc-cmp" aria-labelledby="tc-cmp-t"><div class="tc-cmp-in"><header><h2 id="tc-cmp-t">Compáralo</h2><button type="button" data-cierra aria-label="Cerrar la comparación">×</button></header><div id="tc-cmp-b"></div></div></dialog>
+<dialog class="tc-cmp" id="tc-cmp" aria-labelledby="tc-cmp-t"><div class="tc-cmp-in"><header><h2 id="tc-cmp-t">${LOGO} Compáralo</h2><button type="button" data-cierra aria-label="Cerrar la comparación">×</button></header><div id="tc-cmp-b"></div></div></dialog>
+<dialog class="tc-cmp tc-fic" id="tc-fic" aria-labelledby="tc-fic-t"><div class="tc-cmp-in"><header><h2 id="tc-fic-t"></h2><button type="button" data-cierra aria-label="Cerrar la ficha">×</button></header><div id="tc-fic-b"></div></div></dialog>
 <script type="application/json" id="tc-datos">${JSON.stringify(datos).replace(/</g, '\\u003c')}</script>
 <script src="/assets/js/cmx-historico.js"></script>
 <script src="/assets/js/cmx-alertas.js" defer></script>
