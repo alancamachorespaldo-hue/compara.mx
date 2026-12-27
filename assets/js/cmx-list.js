@@ -132,6 +132,9 @@
         if (vmap.usable && !vmap.usable(v) && !hvend(v)) return;
         var l = vmap.chip(v); if (seen[l]) return; seen[l] = 1; out.push({ v: v, label: l });
       });
+      /* `cumple(v, filtros)`: con un filtro puesto, solo las opciones que lo pasan (ropa por contorno
+         de pecho). Si ninguna lo pasa se dejan todas. */
+      if (vmap.cumple) { var ok = out.filter(function (x) { return vmap.cumple(x.v, st.sel); }); if (ok.length) out = ok; }
       return out;
     };
     var dropOf = function (p, v) { return v !== undefined && cfg.drop ? cfg.drop(p, v) : getDrop(p); };
@@ -323,6 +326,12 @@
       }).join('');
       return specs;
     }
+    document.addEventListener('change', function (ev) {
+      var el = ev.target; if (!el || !el.hasAttribute || !el.hasAttribute('data-varsel')) return;
+      var id = el.closest('.cl-card').getAttribute('data-id');
+      st.vsel[id] = el.value; render();
+      var n = document.querySelector('.cl-card[data-id="' + id + '"] [data-varsel]'); if (n) n.focus({ preventScroll: true });
+    });
     function chipsDe(p, vv) {
       var vopt = vmap ? vopts(p) : [];
       /* Cada opción con SU precio: el chip decía «256 GB» y «512 GB» sin decir qué costaba cada
@@ -333,7 +342,11 @@
       var vprecio = function (o) { var n = cfg.price ? cfg.price(p, o.v) : null; return typeof n === 'number' && n > 0 ? n : null; };
       var vprecios = vopt.map(vprecio);
       var hayDistintos = vprecios.filter(function (n) { return n != null; }).filter(function (n, i, a) { return a.indexOf(n) === i; }).length > 1;
-      var chips = vopt.length > 1 ? '<div class="cl-vars" role="group" aria-label="Elige la opción">' + vopt.map(function (o, i) {
+      /* Muchas opciones (ropa: hasta trece tallas): una lista desplegable en vez de una torre de botones. */
+      if (vmap && vmap.lista && vopt.length > vmap.lista) return '<label class="cl-var-l"><span>' + esc(vmap.titulo(p)) + '</span><select data-varsel>' + vopt.map(function (o, i) {
+        return '<option value="' + esc(o.label) + '"' + (vmap.chip(vv) === o.label ? ' selected' : '') + '>' + esc(o.label) + (hayDistintos && vprecios[i] != null ? ' · ' + esc(money(vprecios[i]).replace(' MXN', '')) : '') + '</option>';
+      }).join('') + '</select></label>';
+      var chips = vopt.length > 1 ? (vmap.titulo ? '<p class="cl-vars-t">' + esc(vmap.titulo(p)) + '</p>' : '') + '<div class="cl-vars" role="group" aria-label="Elige la opción">' + vopt.map(function (o, i) {
         var act = vmap.chip(vv) === o.label;
         /* Sin etiqueta no hay precio: un chip que solo dice «$23,499» no se sabe a qué opción
            pertenece. Pasa cuando la página descarta una capacidad que no se cree (el Pixel 10 Pro
