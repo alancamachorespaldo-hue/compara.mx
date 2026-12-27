@@ -63,13 +63,13 @@
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [{"@type":"Question","name":"¿Cuánto cuesta un peluche Pokémon en México?","acceptedAnswer":{"@type":"Answer","text":"Hoy seguimos 51 peluches Pokémon en Mercado Libre, de $163 a $2,799. La mitad cuesta menos de $719. Las marcas con más modelos son Pokémon (29), Jazwares (3) y Jazwares - Squishmallows (3). Son precios de hoy de la publicación a la que lleva nuestro enlace; los revisamos todos los días."}},
+      "mainEntity": [{"@type":"Question","name":"¿Cuánto cuesta un peluche Pokémon en México?","acceptedAnswer":{"@type":"Answer","text":"Hoy seguimos 75 peluches Pokémon en Mercado Libre, de $163 a $4,027. La mitad cuesta menos de $785. Las marcas con más modelos son Pokémon (46), Jazwares (3) y Jazwares - Squishmallows (3). Son precios de hoy de la publicación a la que lleva nuestro enlace; los revisamos todos los días."}},
         {
           "@type": "Question",
           "name": "¿Cómo sé de qué tamaño es un peluche Pokémon?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cada tarjeta enseña la altura en centímetros cuando la ficha de Mercado Libre la trae, y el filtro de tamaño los separa en hasta 15 cm (para escritorio, mochila o llavero), de 15 a 25 cm (el tamaño clásico de regalo) y más de 25 cm (para abrazar o decorar). Si un peluche no dice su altura, lo dejamos sin dato en vez de adivinarla por el nombre."
+            "text": "Cada tarjeta dice los centímetros cuando los trae el anuncio, y el filtro los separa en hasta 15 cm (escritorio o mochila), 16 a 25 cm (el tamaño clásico de regalo) y más de 25 cm (para abrazar o decorar). Algunos vendedores miden el largo o incluyen la cola: revisa en la publicación cómo se midió."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "¿Cuál es la diferencia entre un peluche oficial y una imitación?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Los oficiales llevan la licencia de Pokémon y suelen venir de Pokémon Center o de distribuidores con licencia; las imitaciones copian al personaje sin ella. La calidad del bordado, la etiqueta con la marca y un precio muy por debajo del resto de la misma categoría son las pistas más claras. Desde aquí no podemos verificar al vendedor: revisa su reputación en la publicación antes de pagar."
+            "text": "Los oficiales llevan la licencia de Pokémon y suelen venir de Pokémon Center o de distribuidores con licencia; las imitaciones copian al personaje sin ella. La calidad del bordado, la etiqueta con la marca y un precio muy por debajo del resto de la misma categoría son las pistas más claras. La Línea que mostramos es la que dice el anuncio: que diga «Pokémon Center» no prueba que lo sea, sobre todo si es muy barato. Desde aquí no podemos verificar al vendedor: revisa su reputación en la publicación antes de pagar."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "¿Los peluches son hipoalergénicos o se pueden lavar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Lo decimos cuando la ficha lo informa: la fila Hipoalergénico sale con Sí o No solo si Mercado Libre lo registra. Si te importa por una alergia, filtra por «Hipoalergénico» y revisa además la etiqueta de cuidado del producto que recibas, porque no todos los vendedores llenan ese dato."
+            "text": "No te guíes solo por el anuncio: ese dato lo llena cada vendedor y no siempre es confiable. Lo mostramos al comparar, como «según la ficha». Si hay una alergia en casa, pregunta por el relleno y la tela antes de comprar, y revisa la etiqueta de lavado cuando te llegue."
           }
         },
         {
@@ -101,7 +101,15 @@
           "name": "¿De dónde salen los datos y los precios?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El nombre, la imagen y las medidas salen de la ficha oficial del catálogo de Mercado Libre. El personaje lo capturamos nosotros a mano, porque en esa ficha viene mal en varios casos. El precio lo revisamos todos los días abriendo la publicación a la que lleva nuestro enlace, así que es el que verás al dar clic."
+            "text": "El nombre y la imagen salen de la ficha de Mercado Libre. El personaje, el tamaño y la línea los sacamos primero del nombre del anuncio, porque la ficha trae varios mal; en los dudosos vimos la foto. El precio lo revisamos todos los días abriendo la publicación a la que lleva nuestro enlace, así que es el que verás al dar clic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta un peluche Pokémon en México?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hoy seguimos 51 peluches Pokémon en Mercado Libre, de $163 a $2,799. La mitad cuesta menos de $719. Las marcas con más modelos son Pokémon (29), Jazwares (3) y Jazwares - Squishmallows (3). Son precios de hoy de la publicación a la que lleva nuestro enlace; los revisamos todos los días."
           }
         }
       ]
@@ -113,6 +121,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@300..900&display=swap">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
 <link rel="stylesheet" href="/assets/css/cmx-list.css">
 <link rel="stylesheet" href="/assets/css/cmx-hub.css">
@@ -171,7 +180,7 @@ if(b==='1'||q||h==='localhost'||h==='127.0.0.1'||h==='::1'||/\.(local|test)$/.te
 <div class="cmx-bc"><ol aria-label="Ruta de navegación"><li><a href="/">Inicio</a></li><li><a href="/pokemon/">Pokémon</a></li><li aria-current="page">Peluches Pokémon</li></ol></div>
 <!-- cmx-bc:end -->
 
-<main class="cl">
+<main class="cl cl--v">
 <section class="cl-hero" aria-labelledby="cl-h1">
   <div class="cl-hero-in">
     <div class="cl-hero-tx">
@@ -210,7 +219,7 @@ if(b==='1'||q||h==='localhost'||h==='127.0.0.1'||h==='::1'||/\.(local|test)$/.te
     <div class="cl-chips" id="cl-chips" aria-live="polite"></div>
     <label class="cl-sort">Ordenar<span class="cl-sr"> resultados</span>:
         <select id="cl-sort">
-          <option value="default">Recomendados</option>
+          <option value="default">Buen precio primero</option>
           <option value="precio-asc">Precio más bajo</option>
           <option value="precio-desc">Precio más alto</option>
         </select>
@@ -230,6 +239,7 @@ if(b==='1'||q||h==='localhost'||h==='127.0.0.1'||h==='::1'||/\.(local|test)$/.te
     <!-- cmx-verif:start (lo escribe scripts/sync-verificado.mjs; no editar a mano) -->
     <p class="cmx-verif">Precios de Mercado Libre verificados el <time datetime="2026-12-26">26 de diciembre de 2026</time></p>
     <!-- cmx-verif:end -->
+    <p class="cl-v-nota">«Buen precio»: al menos 3 % menos de lo habitual. Mensualidades, envío y devolución se confirman en la tienda.</p>
     <div class="cl-grid" id="cl-grid" data-ga-section="comparison"></div>
     <div class="cl-empty" id="cl-empty" hidden></div>
     <div class="cl-more" id="cl-more" hidden><button type="button" id="cl-more-btn">Mostrar más</button></div>
@@ -258,15 +268,15 @@ if(b==='1'||q||h==='localhost'||h==='127.0.0.1'||h==='::1'||/\.(local|test)$/.te
         <thead><tr><th scope="col">Producto</th><th scope="col">Precio de hoy</th><th scope="col">Mínimo del periodo</th></tr></thead>
         <tbody>
         <tr><th scope="row"><a href="https://meli.la/25NX3Ja" target="_blank" rel="sponsored nofollow noopener">Peluche Pokémon Cubone Pokemon Center Color Carterpie</a></th><td>$163</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
+        <tr><th scope="row"><a href="https://meli.la/33AiRVy" target="_blank" rel="sponsored nofollow noopener">Pokémon Weedle Plush 20 cm con Pikachu Squirtle Charmander</a></th><td>$189</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
         <tr><th scope="row"><a href="https://meli.la/1jtTHjX" target="_blank" rel="sponsored nofollow noopener">Peluche Pokémon Legendario Lugia Pokemon Center 16 Cm</a></th><td>$225</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
         <tr><th scope="row"><a href="https://meli.la/1j3JwdM" target="_blank" rel="sponsored nofollow noopener">Peluche Eevee Pokemon Kawaii Eeveelution Felpa Divertido Color Jolteon Pokémon</a></th><td>$229</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
         <tr><th scope="row"><a href="https://meli.la/1bcDsUD" target="_blank" rel="sponsored nofollow noopener">Peluche Pokémon Pikachu Cosplay Mega Charizard Juguetes De Peluche Amarillo</a></th><td>$249</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
+        <tr><th scope="row"><a href="https://meli.la/2CUh9sV" target="_blank" rel="sponsored nofollow noopener">Pichu Peluche Pokemon Center Pikachu Raichu Eevee Sylveon</a></th><td>$268</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
         <tr><th scope="row"><a href="https://meli.la/15MKEjb" target="_blank" rel="sponsored nofollow noopener">Peluche Pokemon Charmander</a></th><td>$274</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
         <tr><th scope="row"><a href="https://meli.la/2JzEXTk" target="_blank" rel="sponsored nofollow noopener">Peluche Eevee Pokemon Cute Felpa Divertido Modelo A Escoger Color Eevee 2</a></th><td>$280</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
         <tr><th scope="row"><a href="https://meli.la/2AXwHeF" target="_blank" rel="sponsored nofollow noopener">Gengar Peluche Pokémon Primera Generación</a></th><td>$289</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
-        <tr><th scope="row"><a href="https://meli.la/2Ghe1Sw" target="_blank" rel="sponsored nofollow noopener">Pokemon Plush: Teselia - Darumaka Peluche</a></th><td>$350</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
-        <tr><th scope="row"><a href="https://meli.la/1y1Uy4Z" target="_blank" rel="sponsored nofollow noopener">Gengar Peluche Pokemon Pequeño</a></th><td>$359</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
-        <tr><th scope="row"><a href="https://meli.la/2cWiy7U" target="_blank" rel="sponsored nofollow noopener">Peluche Pokémon Plush 22 de Pikachu con juguete de color Pikachu normal</a></th><td>$360</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
+        <tr><th scope="row"><a href="https://meli.la/1qc1vcp" target="_blank" rel="sponsored nofollow noopener">Peluche Pokémon Mega Charizard X Premium - 25 Cm</a></th><td>$299</td><td class="cl-t30-na">Sin histórico suficiente</td></tr>
         </tbody>
       </table>
     </section>
@@ -274,23 +284,23 @@ if(b==='1'||q||h==='localhost'||h==='127.0.0.1'||h==='::1'||/\.(local|test)$/.te
     <!-- cmx-resp:start (lo escribe scripts/sync-respuestas.mjs; no editar a mano) -->
     <section class="cmx-histxt cmx-resp" aria-labelledby="cmx-resp-h">
       <h2 id="cmx-resp-h">¿Cuánto cuesta un peluche Pokémon en México?</h2>
-      <p>Hoy seguimos <strong>51 peluches Pokémon</strong> en Mercado Libre, de <strong>$163</strong> a <strong>$2,799</strong>. La mitad cuesta menos de <strong>$719</strong>. Las marcas con más modelos son Pokémon (29), Jazwares (3) y Jazwares - Squishmallows (3). Son precios de hoy de la publicación a la que lleva nuestro enlace; los revisamos todos los días.</p>
+      <p>Hoy seguimos <strong>75 peluches Pokémon</strong> en Mercado Libre, de <strong>$163</strong> a <strong>$4,027</strong>. La mitad cuesta menos de <strong>$785</strong>. Las marcas con más modelos son Pokémon (46), Jazwares (3) y Jazwares - Squishmallows (3). Son precios de hoy de la publicación a la que lleva nuestro enlace; los revisamos todos los días.</p>
     </section>
     <!-- cmx-resp:end -->
     <section class="cl-box cl-faq" aria-labelledby="cl-faq-h">
       <div class="cl-box-head"><h2 id="cl-faq-h"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00843D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.5"/><line x1="12" y1="17.5" x2="12.01" y2="17.5"/></svg>Preguntas frecuentes</h2></div>
-      <details><summary>¿Cómo sé de qué tamaño es un peluche Pokémon?</summary><p>Cada tarjeta enseña la <strong>altura en centímetros</strong> cuando la ficha de Mercado Libre la trae, y el filtro de tamaño los separa en <strong>hasta 15 cm</strong> (para escritorio, mochila o llavero), de <strong>15 a 25 cm</strong> (el tamaño clásico de regalo) y <strong>más de 25 cm</strong> (para abrazar o decorar). Si un peluche no dice su altura, lo dejamos sin dato en vez de adivinarla por el nombre.</p></details>
-      <details><summary>¿Cuál es la diferencia entre un peluche oficial y una imitación?</summary><p>Los oficiales llevan la licencia de Pokémon y suelen venir de Pokémon Center o de distribuidores con licencia; las imitaciones copian al personaje sin ella. La calidad del bordado, la etiqueta con la marca y un precio muy por debajo del resto de la misma categoría son las pistas más claras. Desde aquí no podemos verificar al vendedor: revisa su reputación en la publicación antes de pagar.</p></details>
-      <details><summary>¿Los peluches son hipoalergénicos o se pueden lavar?</summary><p>Lo decimos cuando la ficha lo informa: la fila <strong>Hipoalergénico</strong> sale con Sí o No solo si Mercado Libre lo registra. Si te importa por una alergia, filtra por «Hipoalergénico» y revisa además la etiqueta de cuidado del producto que recibas, porque no todos los vendedores llenan ese dato.</p></details>
+      <details><summary>¿Cómo sé de qué tamaño es un peluche Pokémon?</summary><p>Cada tarjeta dice los <strong>centímetros</strong> cuando los trae el anuncio, y el filtro los separa en <strong>hasta 15 cm</strong> (escritorio o mochila), <strong>16 a 25 cm</strong> (el tamaño clásico de regalo) y <strong>más de 25 cm</strong> (para abrazar o decorar). Algunos vendedores miden el largo o incluyen la cola: revisa en la publicación cómo se midió.</p></details>
+      <details><summary>¿Cuál es la diferencia entre un peluche oficial y una imitación?</summary><p>Los oficiales llevan la licencia de Pokémon y suelen venir de Pokémon Center o de distribuidores con licencia; las imitaciones copian al personaje sin ella. La calidad del bordado, la etiqueta con la marca y un precio muy por debajo del resto de la misma categoría son las pistas más claras. La <strong>Línea</strong> que mostramos es la que dice el anuncio: que diga «Pokémon Center» no prueba que lo sea, sobre todo si es muy barato. Desde aquí no podemos verificar al vendedor: revisa su reputación en la publicación antes de pagar.</p></details>
+      <details><summary>¿Los peluches son hipoalergénicos o se pueden lavar?</summary><p>No te guíes solo por el anuncio: ese dato lo llena cada vendedor y no siempre es confiable. Lo mostramos al comparar, como «según la ficha». Si hay una alergia en casa, pregunta por el relleno y la tela antes de comprar, y revisa la etiqueta de lavado cuando te llegue.</p></details>
       <details><summary>¿Para qué edad son?</summary><p>La edad recomendada la fija cada fabricante y no es la misma en todos: hay peluches de colección pensados para adultos y otros para niños pequeños. Un peluche con ojos o piezas bordadas es más seguro para un bebé que uno con piezas pegadas, pero eso solo lo dice el empaque, así que no lo afirmamos desde la ficha.</p></details>
-      <details><summary>¿De dónde salen los datos y los precios?</summary><p>El nombre, la imagen y las medidas salen de la ficha oficial del catálogo de Mercado Libre. El personaje lo capturamos nosotros a mano, porque en esa ficha viene mal en varios casos. El precio lo revisamos todos los días abriendo la publicación a la que lleva nuestro enlace, así que es el que verás al dar clic.</p></details>
+      <details><summary>¿De dónde salen los datos y los precios?</summary><p>El nombre y la imagen salen de la ficha de Mercado Libre. El personaje, el tamaño y la línea los sacamos primero del nombre del anuncio, porque la ficha trae varios mal; en los dudosos vimos la foto. El precio lo revisamos todos los días abriendo la publicación a la que lleva nuestro enlace, así que es el que verás al dar clic.</p></details>
     </section>
 
     <section class="cl-box cl-editorial" aria-labelledby="cl-ed-h">
       <h2 id="cl-ed-h"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00843D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>¿Qué peluche de Pokémon comprar en México?</h2>
       <p>Un <strong>peluche de Pokémon</strong> se elige por tres cosas: <strong>quién es</strong>, <strong>cuánto mide</strong> y <strong>de dónde viene</strong>. El personaje es lo que decide si le va a gustar; la altura, si es para llevar en la mochila o para dormir con él; y el origen, si es un producto con licencia oficial o una copia.</p>
-      <p><strong>Cómo comparar.</strong> Empieza por el <strong>tamaño</strong>, porque dos peluches del mismo personaje pueden costar muy distinto solo por medir el triple. Después fíjate en el <strong>material</strong> (felpa suave o terciopelo) y en si la ficha lo marca como <strong>hipoalergénico</strong>. Para comparar precios entre peluches de distinto tamaño, divide entre los centímetros: un peluche de 68 cm a un precio parecido al de uno de 15 cm es mucha más felpa por tu dinero.</p>
-      <p><strong>Mercado Libre.</strong> Los peluches que seguimos son catálogos de Mercado Libre México y se actualizan de precio todos los días. En un producto con licencia conviene fijarse en la reputación del vendedor. Lo que la ficha no informa lo dejamos en blanco; nunca lo rellenamos con lo que diga el título.</p>
+      <p><strong>Cómo comparar.</strong> Empieza por el <strong>tamaño</strong>, porque dos peluches del mismo personaje pueden costar muy distinto solo por medir el triple. Después fíjate en la <strong>línea</strong> (Pokémon Center, Squishmallows, Jazwares…), que explica buena parte del precio. Para comparar precios entre peluches de distinto tamaño, divide entre los centímetros: un peluche de 68 cm a un precio parecido al de uno de 15 cm es mucha más felpa por tu dinero.</p>
+      <p><strong>Mercado Libre.</strong> Los peluches que seguimos son catálogos de Mercado Libre México y se actualizan de precio todos los días. En un producto con licencia conviene fijarse en la reputación del vendedor. Si el anuncio no deja claro un dato, lo dejamos en blanco.</p>
       <p class="fine">Precios sujetos a cambio. comparalo.mx puede recibir comisión por compras a través de los enlaces de afiliado de Mercado Libre. Pokémon es marca de sus respectivos dueños; comparalo.mx no está afiliado a The Pokémon Company.</p>
     </section>
   </div>
@@ -315,7 +325,7 @@ if(b==='1'||q||h==='localhost'||h==='127.0.0.1'||h==='::1'||/\.(local|test)$/.te
     </ul>
     <form class="hub-form" id="hub-form" action="https://docs.google.com/forms/d/e/1FAIpQLScI3hNm1pX6oo2cnxVqHnTBjOkfsEqBGw0bE3lYc3p0huxzOQ/formResponse" method="post" target="hub-form-sink">
       <h3>¿Qué quieres que comparemos?</h3>
-      <label class="hub-field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="7" y1="9" x2="13" y2="9"/><line x1="7" y1="13" x2="11" y2="13"/></svg><span class="hub-sr">Producto que quieres comparar</span><input type="text" name="entry.1897553618" placeholder="Croquetas, suplementos para perro, transportadora…" required maxlength="200" autocomplete="off"></label>
+      <label class="hub-field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="7" y1="9" x2="13" y2="9"/><line x1="7" y1="13" x2="11" y2="13"/></svg><span class="hub-sr">Producto que quieres comparar</span><input type="text" name="entry.1897553618" placeholder="Cartas, peluches, figuras de Pokémon…" required maxlength="200" autocomplete="off"></label>
       <label class="hub-field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg><span class="hub-sr">Tu correo electrónico</span><input type="email" name="entry.90518688" placeholder="Tu correo electrónico" required maxlength="200" autocomplete="email"></label>
       <button type="submit">Solicitar comparativa →</button>
       <p class="hub-form-msg" id="hub-form-msg" role="status" aria-live="polite"></p>
@@ -1585,10 +1595,38 @@ const productos = [
   var e = function (p) { return p.especs || {}; };
   var num = function (v) { return typeof v === 'number' && isFinite(v) ? v : null; };
   var precio = function (p) { return p.linkML ? (p.precioML == null ? null : p.precioML) : null; };
-  var personaje = function (p) { return e(p).personaje || null; };
+  var nom = function (p) { return p.nombre || ''; };
+  /* Personaje: la ficha lo trae mal en muchos (un Gengar como «Umbreon», una Gardevoir como «Pikachu»).
+     Cuenta el primero que dice el nombre; donde el nombre engaña o no lo dice, se decidió viendo la foto. */
+  var PERSONAJE = { 10: 'Charmander', 17: 'Flareon', 27: 'Jolteon', 30: 'Mew', 31: 'Jolteon', 32: 'Vaporeon', 38: 'Zapdos', 47: 'Cynthia (entrenadora)',
+    51: 'Caterpie', 52: 'Haunter', 70: 'Weedle', 74: 'Varios personajes' };
+  var NOMBRES = /pikachu|pichu|eevee|umbreon|glaceon|sylveon|leafeon|vaporeon|snorlax|gengar|charizard|charmander|cubone|lugia|gyarados|lapras|lucario|darumaka|mimikyu|pancham|kabutops|cobalion|gardevoir|scorbunny|jirachi|giratina|vulpix|latios|piplup|mightyena|shaymin/i;
+  var personaje = function (p) {
+    if (PERSONAJE[p.id]) return PERSONAJE[p.id];
+    var m = NOMBRES.exec(nom(p));
+    return m ? m[0].charAt(0).toUpperCase() + m[0].slice(1).toLowerCase() : null;
+  };
+  /* Línea: lo que dice el anuncio, que no prueba la licencia. */
+  var linea = function (p) {
+    var n = nom(p) + ' ' + (p.marca || e(p).marca || '');
+    if (/squishmallows/i.test(nom(p))) return 'Squishmallows';
+    if (/sitting cut/i.test(n)) return 'Sitting Cuties';
+    if (/pok[eé]mon cent(er|ro)|pok[eé]mon fit|pokefit/i.test(n)) return 'Pokémon Center';
+    if (/san ?ei/i.test(n)) return 'San-ei';
+    return /jazwares/i.test(n) ? 'Jazwares' : null;
+  };
   var material = function (p) { return e(p).material || null; };
   var hipo = function (p) { return e(p).hipoalergenico || null; };
-  var alturaN = function (p) { return num(e(p).altura); };
+  /* Tamaño: manda el nombre, en centímetros o en pulgadas. */
+  var alturaN = function (p) {
+    var n = nom(p), m = /(\d+) ?cm\b/i.exec(n);
+    if (m) return +m[1];
+    if (p.id == 67) return 17;
+    m = /(\d+) pulgadas/i.exec(n);
+    if (m || p.id == 62) return Math.round((m ? +m[1] : 8) * 2.54);
+    var v = num(e(p).altura);
+    return v == null ? null : Math.round(v);
+  };
   var altura = function (p) { var n = alturaN(p); return n == null ? null : n + ' cm'; };
   var estrellas = function (p) { var v = num(p.estrellas); return v == null ? null : v.toFixed(1).replace('.0', '') + ' de 5'; };
   var vendidosN = function (p) { return num(p.vendidos); };
@@ -1597,6 +1635,8 @@ const productos = [
   CmxList.init({
     items: productos,
     section: 'pokemon_peluches',
+    tarjeta: 'veredicto',
+    resumen: function (p) { return [personaje(p), altura(p), linea(p)]; },
     historico: 'pokemon_peluches',
     favKey: 'pokemon_peluches',
     title: 'Peluches Pokémon',
@@ -1605,31 +1645,29 @@ const productos = [
     img: function (p) { return p.imagen || ''; },
     link: function (p) { return p.linkML; },
     price: function (p) { return precio(p); },
-    text: function (p) { var x = e(p); return p.nombre + ' peluche pokemon ' + (x.personaje || '') + ' ' + (x.material || ''); },
-    rank: function (p) { var x = e(p); return (x.personaje ? 2 : 0) + (x.altura ? 2 : 0) + (x.hipoalergenico ? 1 : 0) + (num(p.estrellas) ? 1 : 0); },
+    text: function (p) { var x = e(p); return p.nombre + ' peluche pokemon ' + (personaje(p) || '') + ' ' + (linea(p) || '') + ' ' + (x.material || ''); },
+    rank: function (p) { return (personaje(p) ? 2 : 0) + (alturaN(p) ? 2 : 0) + (linea(p) ? 1 : 0) + (num(p.estrellas) ? 1 : 0); },
     specs: [
       { label: 'Personaje', icon: 'tag', get: personaje },
-      { label: 'Altura', icon: 'screen', get: altura },
-      { label: 'Material', icon: 'spark', get: material },
-      { label: 'Hipoalergénico', icon: 'spark', get: hipo }
+      { label: 'Tamaño', icon: 'screen', get: altura },
+      { label: 'Línea (según el anuncio)', icon: 'tag', get: linea },
+      { label: 'Material', icon: 'spark', get: material }
     ],
     facets: [
       { id: 'personaje', title: 'Personaje', limit: 8, get: personaje },
       { id: 'altura', title: 'Qué tan grande es', options: [
         ['chico', 'Hasta 15 cm', function (p) { var n = alturaN(p); return n != null && n <= 15; }],
-        ['medio', '15 a 25 cm', function (p) { var n = alturaN(p); return n != null && n > 15 && n <= 25; }],
+        ['medio', '16 a 25 cm', function (p) { var n = alturaN(p); return n != null && n > 15 && n <= 25; }],
         ['grande', 'Más de 25 cm', function (p) { var n = alturaN(p); return n != null && n > 25; }]
       ] },
-      { id: 'hipo', title: 'Hipoalergénico', options: [
-        ['si', 'Sí es hipoalergénico', function (p) { return e(p).hipoalergenico === 'Sí'; }]
-      ] },
-      { id: 'material', title: 'Material', get: material }
+      { id: 'linea', title: 'Línea (según el anuncio)', get: linea }
     ],
     compare: { rows: [
       { label: 'Personaje', icon: 'tag', get: personaje },
-      { label: 'Altura', icon: 'screen', get: altura, score: alturaN, why: 'ser más grande', pick: 'Quieres un peluche para abrazar' },
+      { label: 'Tamaño', icon: 'screen', get: altura, score: alturaN, why: 'ser más grande', pick: 'Quieres un peluche para abrazar' },
+      { label: 'Línea (según el anuncio)', icon: 'tag', get: linea },
       { label: 'Material', icon: 'spark', get: material },
-      { label: 'Hipoalergénico', icon: 'spark', get: hipo, score: function (p) { var v = e(p).hipoalergenico; return v == null ? null : (v === 'Sí' ? 1 : 0); }, why: 'ser hipoalergénico', pick: 'Es para alguien con alergias' },
+      { label: 'Hipoalergénico (según la ficha)', icon: 'spark', get: hipo },
       { label: 'Calificación en Mercado Libre', icon: 'star', get: estrellas },
       { label: 'Unidades vendidas', icon: 'cart', get: vendidos, score: vendidosN, why: 'ser el que más gente ya compró', pick: 'Prefieres ir sobre seguro' }
     ] }

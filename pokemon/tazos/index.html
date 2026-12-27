@@ -85,7 +85,7 @@
           "name": "¿Cuántos tazos trae una colección completa de 1.ª generación?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La primera generación son 151 Pokémon, así que un set completo busca cubrir esos 151. Los sets que seguimos hablan de 160 piezas o más: una parte de más suelen ser repetidos o fichas extra, y eso depende de cada vendedor. Fíjate en la fila Piezas cuando la ficha la trae."
+            "text": "La primera generación son 151 Pokémon, así que un set completo busca cubrir esos 151. Si un set anuncia más, como uno de 160, las demás pueden ser repetidas o extra: pregúntale al vendedor. Fíjate en la fila Piezas cuando la ficha la trae."
           }
         },
         {
@@ -113,6 +113,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@300..900&display=swap">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
 <link rel="stylesheet" href="/assets/css/cmx-list.css">
 <link rel="stylesheet" href="/assets/css/cmx-hub.css">
@@ -171,7 +172,7 @@ if(b==='1'||q||h==='localhost'||h==='127.0.0.1'||h==='::1'||/\.(local|test)$/.te
 <div class="cmx-bc"><ol aria-label="Ruta de navegación"><li><a href="/">Inicio</a></li><li><a href="/pokemon/">Pokémon</a></li><li aria-current="page">Tazos Pokémon</li></ol></div>
 <!-- cmx-bc:end -->
 
-<main class="cl">
+<main class="cl cl--v">
 <section class="cl-hero" aria-labelledby="cl-h1">
   <div class="cl-hero-in">
     <div class="cl-hero-tx">
@@ -210,7 +211,7 @@ if(b==='1'||q||h==='localhost'||h==='127.0.0.1'||h==='::1'||/\.(local|test)$/.te
     <div class="cl-chips" id="cl-chips" aria-live="polite"></div>
     <label class="cl-sort">Ordenar<span class="cl-sr"> resultados</span>:
         <select id="cl-sort">
-          <option value="default">Recomendados</option>
+          <option value="default">Buen precio primero</option>
           <option value="precio-asc">Precio más bajo</option>
           <option value="precio-desc">Precio más alto</option>
         </select>
@@ -230,6 +231,7 @@ if(b==='1'||q||h==='localhost'||h==='127.0.0.1'||h==='::1'||/\.(local|test)$/.te
     <!-- cmx-verif:start (lo escribe scripts/sync-verificado.mjs; no editar a mano) -->
     <p class="cmx-verif">Precios de Mercado Libre verificados el <time datetime="2026-12-26">26 de diciembre de 2026</time></p>
     <!-- cmx-verif:end -->
+    <p class="cl-v-nota">«Buen precio»: al menos 3 % menos de lo habitual. Mensualidades, envío y devolución se confirman en la tienda.</p>
     <div class="cl-grid" id="cl-grid" data-ga-section="comparison"></div>
     <div class="cl-empty" id="cl-empty" hidden></div>
     <div class="cl-more" id="cl-more" hidden><button type="button" id="cl-more-btn">Mostrar más</button></div>
@@ -270,7 +272,7 @@ if(b==='1'||q||h==='localhost'||h==='127.0.0.1'||h==='::1'||/\.(local|test)$/.te
       <div class="cl-box-head"><h2 id="cl-faq-h"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00843D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.5"/><line x1="12" y1="17.5" x2="12.01" y2="17.5"/></svg>Preguntas frecuentes</h2></div>
       <details><summary>¿Qué son los tazos de Pokémon?</summary><p>Son fichas redondas coleccionables con la imagen de un Pokémon. En México se hicieron famosos en los años 90 y 2000, cuando venían de regalo en botanas, y se juegan igual que las clásicas pogs: se apilan boca abajo y se lanzan para voltearlos. Hoy se venden sueltos, en sets y en colecciones completas.</p></details>
       <details><summary>¿Son originales o reediciones?</summary><p>Es la pregunta más importante y la ficha de Mercado Libre casi nunca la contesta. Muchos de los sets actuales son reimpresiones o armados de coleccionista, no las fichas de aquellas botanas. Por eso no escribimos «original» ni «vintage» en ninguna tarjeta: lo que no informa el catálogo se queda en blanco, y conviene preguntarle al vendedor antes de comprar.</p></details>
-      <details><summary>¿Cuántos tazos trae una colección completa de 1.ª generación?</summary><p>La primera generación son 151 Pokémon, así que un set completo busca cubrir esos 151. Los sets que seguimos hablan de 160 piezas o más: una parte de más suelen ser repetidos o fichas extra, y eso depende de cada vendedor. Fíjate en la fila <strong>Piezas</strong> cuando la ficha la trae.</p></details>
+      <details><summary>¿Cuántos tazos trae una colección completa de 1.ª generación?</summary><p>La primera generación son 151 Pokémon, así que un set completo busca cubrir esos 151. Si un set anuncia más, como uno de 160, las demás pueden ser repetidas o extra: pregúntale al vendedor. Fíjate en la fila <strong>Piezas</strong> cuando la ficha la trae.</p></details>
       <details><summary>¿Qué significa tazos 3D?</summary><p>Son tazos con relieve o efecto tridimensional, distintos de los planos tradicionales. Se coleccionan aparte y suelen venderse como set. El filtro <strong>Estilo</strong> los separa cuando la ficha lo dice.</p></details>
       <details><summary>¿De dónde salen los datos y los precios?</summary><p>El nombre, la imagen y las piezas salen de la ficha oficial del catálogo de Mercado Libre. La colección la capturamos nosotros. El precio lo revisamos todos los días abriendo la publicación a la que lleva nuestro enlace, así que es el que verás al dar clic.</p></details>
     </section>
@@ -304,7 +306,7 @@ if(b==='1'||q||h==='localhost'||h==='127.0.0.1'||h==='::1'||/\.(local|test)$/.te
     </ul>
     <form class="hub-form" id="hub-form" action="https://docs.google.com/forms/d/e/1FAIpQLScI3hNm1pX6oo2cnxVqHnTBjOkfsEqBGw0bE3lYc3p0huxzOQ/formResponse" method="post" target="hub-form-sink">
       <h3>¿Qué quieres que comparemos?</h3>
-      <label class="hub-field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="7" y1="9" x2="13" y2="9"/><line x1="7" y1="13" x2="11" y2="13"/></svg><span class="hub-sr">Producto que quieres comparar</span><input type="text" name="entry.1897553618" placeholder="Croquetas, suplementos para perro, transportadora…" required maxlength="200" autocomplete="off"></label>
+      <label class="hub-field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="7" y1="9" x2="13" y2="9"/><line x1="7" y1="13" x2="11" y2="13"/></svg><span class="hub-sr">Producto que quieres comparar</span><input type="text" name="entry.1897553618" placeholder="Cartas, peluches, figuras de Pokémon…" required maxlength="200" autocomplete="off"></label>
       <label class="hub-field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg><span class="hub-sr">Tu correo electrónico</span><input type="email" name="entry.90518688" placeholder="Tu correo electrónico" required maxlength="200" autocomplete="email"></label>
       <button type="submit">Solicitar comparativa →</button>
       <p class="hub-form-msg" id="hub-form-msg" role="status" aria-live="polite"></p>
@@ -406,6 +408,7 @@ const productos = [
   var estilo = function (p) { return e(p).estilo || null; };
   var piezasN = function (p) { return num(e(p).piezas); };
   var piezas = function (p) { var n = piezasN(p); return n == null ? null : n + ' piezas'; };
+  var porPieza = function (p) { var n = piezasN(p), v = precio(p); return n && v ? '$' + (v / n).toFixed(2) + ' por tazo' : null; };
   var estrellas = function (p) { var v = num(p.estrellas); return v == null ? null : v.toFixed(1).replace('.0', '') + ' de 5'; };
   var vendidosN = function (p) { return num(p.vendidos); };
   var vendidos = function (p) { var n = vendidosN(p); return n == null ? null : (n >= 1000 ? '+' + Math.round(n / 1000) + ' mil vendidos' : '+' + n + ' vendidos'); };
@@ -413,6 +416,8 @@ const productos = [
   CmxList.init({
     items: productos,
     section: 'pokemon_tazos',
+    tarjeta: 'veredicto',
+    resumen: function (p) { return [coleccion(p), piezas(p), estilo(p)]; },
     historico: 'pokemon_tazos',
     favKey: 'pokemon_tazos',
     title: 'Tazos Pokémon',
@@ -437,6 +442,7 @@ const productos = [
     compare: { rows: [
       { label: 'Colección', icon: 'tag', get: coleccion },
       { label: 'Piezas', icon: 'spark', get: piezas, score: piezasN, why: 'traer más piezas', pick: 'Quieres la colección más completa' },
+      { label: 'Costo por tazo', icon: 'tag', get: porPieza },
       { label: 'Estilo', icon: 'spark', get: estilo },
       { label: 'Calificación en Mercado Libre', icon: 'star', get: estrellas },
       { label: 'Unidades vendidas', icon: 'cart', get: vendidos, score: vendidosN, why: 'ser el que más gente ya compró', pick: 'Prefieres ir sobre seguro' }
