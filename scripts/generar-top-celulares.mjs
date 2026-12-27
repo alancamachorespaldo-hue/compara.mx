@@ -266,6 +266,7 @@ ${zona('cmx-footer')}
 <script src="/assets/js/cmx-historico.js"></script>
 <script src="/assets/js/cmx-alertas.js" defer></script>
 <script src="/assets/js/cmx-top.js" defer></script>
+<script src="/assets/js/share.js" defer></script>
 <script src="/js/onboarding.js" defer></script>
 <script src="/js/site-nav.js" defer></script>
 </body>
