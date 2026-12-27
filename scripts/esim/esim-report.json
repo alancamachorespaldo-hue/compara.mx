@@ -1,10 +1,10 @@
 {
- "generado": "2026-12-26T17:41:56.209Z",
+ "generado": "2026-12-27T18:05:44.885Z",
  "tiendas": {
   "simbye": {
    "tienda": "simbye",
    "archivo": "simbye (descargado de ESIM_SIMBYE_FEED_URL)",
-   "fechaArchivo": "2026-12-26T17:41:59.096Z",
+   "fechaArchivo": "2026-12-27T18:05:47.993Z",
    "columnas": 69,
    "leidas": 784,
    "validas": 784,
@@ -15,13 +15,13 @@
    "monedas": {
     "EUR": 784
    },
-   "fechaCatalogo": "2026-12-26T17:41:59.096Z",
+   "fechaCatalogo": "2026-12-27T18:05:47.993Z",
    "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
   },
   "wanderly": {
    "tienda": "wanderly",
    "archivo": "wanderly (descargado de getwanderly.com)",
-   "fechaArchivo": "2026-12-26T17:42:03.777Z",
+   "fechaArchivo": "2026-12-27T18:05:52.000Z",
    "columnas": 29,
    "leidas": 6888,
    "validas": 6888,
@@ -333,16 +333,16 @@
    "monedas": {
     "USD": 6888
    },
-   "fechaCatalogo": "2026-12-26T17:42:03.623Z",
+   "fechaCatalogo": "2026-12-27T18:05:51.843Z",
    "fechaCatalogoOrigen": "last_updated más reciente del catálogo"
   },
   "evasim": {
    "tienda": "evasim",
    "archivo": "evasim (descargado de ESIM_EVASIM_FEED_URL)",
-   "fechaArchivo": "2026-12-26T17:42:06.883Z",
+   "fechaArchivo": "2026-12-27T18:05:54.888Z",
    "columnas": 28,
-   "leidas": 2790,
-   "validas": 2517,
+   "leidas": 2804,
+   "validas": 2532,
    "omitidas": {
     "no_a_la_venta": {
      "n": 155,
@@ -357,24 +357,19 @@
      "motivo": "el feed no trae países en ISO y el destino «Africa 23» no es un país (paquete regional o nombre nuevo): sin la lista de países no se puede publicar"
     }
    },
-   "errores": [
-    {
-     "fila": 2791,
-     "error": "número de columnas distinto a la cabecera"
-    }
-   ],
+   "errores": [],
    "avisos": [],
    "duplicados": [],
    "monedas": {
-    "EUR": 2517
+    "EUR": 2532
    },
-   "fechaCatalogo": "2026-12-26T04:00:14Z",
+   "fechaCatalogo": "2026-12-27T04:00:13Z",
    "fechaCatalogoOrigen": "last_updated más reciente del catálogo"
   },
   "simlocal": {
    "tienda": "simlocal",
    "archivo": "simlocal (descargado de ESIM_SIMLOCAL_FEED_URL)",
-   "fechaArchivo": "2026-12-26T17:42:09.314Z",
+   "fechaArchivo": "2026-12-27T18:05:56.793Z",
    "columnas": 32,
    "leidas": 497,
    "validas": 488,
@@ -396,7 +391,7 @@
    "monedas": {
     "USD": 488
    },
-   "fechaCatalogo": "2026-12-26T17:42:09.314Z",
+   "fechaCatalogo": "2026-12-27T18:05:56.793Z",
    "fechaCatalogoOrigen": "fecha del archivo descargado (el feed no trae fecha por fila)"
   }
  },
