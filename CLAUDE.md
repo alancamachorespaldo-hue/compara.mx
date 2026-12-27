@@ -516,6 +516,17 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   `aplicar-productos.yml`, y **`check-site.js` falla** si una guía enseña un enlace que no es de un
   producto en venta, un precio distinto al de la base o un botón sin `data-cmx-prod`. Al escribir una
   guía: nada de «por $925 más» ni «hoy está en su mínimo»; esas frases caducan y ningún script las ve.
+- **Los 50 mejores celulares (`/guias/celulares/mejores-celulares-mexico/`, 27-dic-2026).** La página
+  entera la escribe `generar-top-celulares.mjs`: no se edita a mano. Nota = 60% características + 40%
+  precio de hoy, con las características verificadas en `scripts/notas-celulares.json` (con fuentes) y el
+  precio, el enlace y el habitual de 30 días de la base y del listado. Corre en `precios-por-link.yml`,
+  `publicar-nuevos.yml` y `aplicar-productos.yml`, después de `sync-min30.mjs`. Para entrar: datos
+  completos, nota de 7 o más, a la venta, precio leído hace 7 días o menos, sin un precio en espera en el
+  reporte, y una versión por modelo; con menos de 20 falla y no escribe nada. **Si cambias la RAM o la
+  cámara de un celular con nota, cámbiala también en `notas-celulares.json`**: la corrida avisa si no
+  coinciden. Un celular nuevo no entra solo: hay que investigarlo y agregarlo ahí. El comparador es propio
+  (`assets/js/cmx-top.js`) porque mezcla iPhone y Android; se comparte con `#comparar=a,b,c`. El historial
+  y los avisos son los del sitio, con la categoría e id de la variante del listado.
 - `sync-guias-retirados.js [--aplicar] [--guia=<trozo de la ruta>]` — **un producto que se muere no
   puede tumbar la corrida de precios**. Cuando `precios-por-link.mjs` borra un producto, este sale
   del array de su página; si alguna guía lo anunciaba, su ficha se queda apuntando a un `modeloBase`

@@ -1,0 +1,275 @@
+#!/usr/bin/env node
+/**
+ * generar-top-celulares.mjs — arma /guias/celulares/mejores-celulares-mexico/: los 50 celulares
+ * con mejor nota Compáralo al precio de hoy.
+ *
+ *   node scripts/generar-top-celulares.mjs [--dry-run]
+ *
+ * La nota es 60 % características y 40 % precio de hoy. Las características salen de
+ * scripts/notas-celulares.json (investigadas a mano, con fuentes) y NO cambian con el precio.
+ * El precio sale de merged-admin.json y el habitual, de `cl-min30` del listado (mediana de 30 días).
+ * La recta del precio esperado (`recta`) va fija a propósito: si se recalculara cada día, la nota
+ * de un teléfono se movería porque cambió el precio de otro.
+ *
+ * Requisitos para entrar: datos completos (si falta uno no está en el JSON), nota de 7 o más, en
+ * venta y con precio leído de su enlace en los últimos 7 días. Una versión por modelo: la mejor.
+ * La página se reescribe entera: no se edita a mano. Encabezado y pie los pone sync-site.js.
+ */
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
+import { resolve } from 'path';
+
+const ROOT = resolve(import.meta.dirname, '..');
+const DRY = process.argv.includes('--dry-run');
+/** En false la página lleva noindex: versión de prueba, sin sitemap ni enlaces. */
+const INDEXAR = true;
+const RUTA = '/guias/celulares/mejores-celulares-mexico/';
+const URL_ = 'https://comparalo.mx' + RUTA;
+const NOTA_MIN = 7, TOPE = 50, DIAS_PRECIO = 7;
+
+const lee = (f) => readFileSync(resolve(ROOT, f), 'utf8');
+const N = JSON.parse(lee('scripts/notas-celulares.json'));
+const base = JSON.parse(lee('scripts/merged-admin.json'));
+const DB = {}, MIN30 = {}, HIST = {};
+for (const [cat, sec] of [['celulares_android', 'android'], ['celulares_iphone', 'iphone']]) {
+  for (const p of base[cat]) DB[cat + ':' + p.id] = p;
+  const h = lee(`celulares/${sec}/index.html`);
+  const blob = (id) => JSON.parse((h.match(new RegExp(`id="${id}"[^>]*>([\\s\\S]*?)</script>`)) || [])[1] || '{}');
+  for (const [k, v] of Object.entries(blob('cl-min30'))) MIN30[cat + ':' + k] = v;
+  for (const [k, v] of Object.entries(blob('cl-ppag'))) HIST[cat + ':' + k] = `/precios/${sec}/${v}/`;
+}
+
+const cl = (x) => Math.max(1, Math.min(10, x));
+const hoyMx = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
+const dias = (f) => (Date.parse(hoyMx) - Date.parse(String(f || '1970-01-01').slice(0, 10))) / 864e5;
+
+/* Un precio que la corrida dejó en espera porque el enlace enseña otro muy distinto: hasta que se
+   confirme, ese celular no entra. Anunciar aquí una cifra y que la tienda abra con otra es justo
+   lo que esta página no puede permitirse. */
+const ENESPERA = new Set();
+try {
+  const rep = JSON.parse(lee('scripts/precios-link-report.json')).productos;
+  for (const x of Array.isArray(rep) ? rep : Object.values(rep)) {
+    const k = x.categoria + ':' + x.id, p = DB[k];
+    if (p && x.precioEnLink > 0 && Math.abs(x.precioEnLink / p.precioML - 1) > 0.25) ENESPERA.add(k);
+  }
+} catch { /* sin reporte no hay nada en espera */ }
+
+const cand = [];
+for (const v of N.versiones) {
+  const k = v.cat + ':' + v.id, p = DB[k];
+  if (!p || p.activo === false || p._eliminado || p._publicar === false || p.pausaML || !p.linkML || !(p.precioML > 0)) continue;
+  if (dias(p._precioLinkFecha) > DIAS_PRECIO || ENESPERA.has(k)) continue;
+  /* La ficha y la nota tienen que decir lo mismo: si alguien cambia una y no la otra, se avisa. */
+  const mp = parseFloat(p.especs?.cam), ram = parseFloat(p.especs?.ram);
+  if (mp && Math.abs(mp - N.modelos[v.modelo].cam.mp) >= 1) console.log(`::warning::${v.id}: la ficha dice ${mp} MP y la nota ${N.modelos[v.modelo].cam.mp} MP`);
+  if (ram && v.ram && ram !== v.ram) console.log(`::warning::${v.id}: la ficha dice ${ram} GB de RAM y la nota ${v.ram}`);
+  const pr = p.precioML, esp = Math.exp(N.recta.A + N.recta.B * v.q);
+  /* Un habitual a más del doble o a menos de la mitad no es una rebaja: casi siempre es otra
+     publicación u otro dato mal leído. Se califica como precio normal. */
+  const h = MIN30[k]?.[4], hab = h && pr / h > 0.5 && pr / h < 2 ? h : null;
+  const valor = cl(7 - 6 * Math.log(pr / esp)), momento = hab ? cl(7 - 20 * (pr / hab - 1)) : 7;
+  cand.push({ ...v, k, p, pr, esp, hab, hoy: (25 * valor + 15 * momento) / 40, nota: 0.6 * v.q + 0.25 * valor + 0.15 * momento, m: N.modelos[v.modelo] });
+}
+cand.sort((a, b) => b.nota - a.nota || a.pr - b.pr);
+const vistos = new Set(), todos = cand.filter((c) => !vistos.has(c.modelo) && vistos.add(c.modelo));
+/* Se compara la nota como se enseña (un decimal), para que nadie vea un 7.0 fuera de la lista. */
+const top = todos.filter((c) => +c.nota.toFixed(1) >= NOTA_MIN).slice(0, TOPE);
+const barVistos = new Set();
+const baratos = cand.filter((c) => c.pr <= 5000 && !barVistos.has(c.modelo) && barVistos.add(c.modelo)).slice(0, 3);
+if (top.length < 20) { console.error(`Solo ${top.length} celulares cumplen: no se escribe nada.`); console.log('::error::Top de celulares sin actualizar: casi ningún celular cumple los requisitos.'); process.exit(1); }
+
+/* ── Textos ─────────────────────────────────────────── */
+const E = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const M = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const F = (n) => (n == null ? '—' : n.toFixed(1));
+const cap = (gb) => (gb >= 1024 ? gb / 1024 + ' TB' : gb + ' GB');
+const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\+/g, '-plus').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const K = { camara: ['Cámara', 14], chip: ['Procesador', 14], pantalla: ['Pantalla', 8], bateria: ['Batería y carga', 8], alm: ['Almacenamiento', 6], respaldo: ['Respaldo', 4], ram: ['RAM', 4], op: ['Opiniones y ventas', 2] };
+const DICE = { camara: 'la cámara', chip: 'el procesador', pantalla: 'la pantalla', bateria: 'la batería y la carga', alm: 'el almacenamiento', respaldo: 'el respaldo de la marca', ram: 'la memoria RAM' };
+const media = Object.fromEntries(Object.keys(DICE).map((k) => { const x = top.map((c) => c.s[k]).filter((v) => v != null); return [k, x.reduce((a, b) => a + b, 0) / x.length]; }));
+const conviene = (c) => {
+  const o = Object.keys(DICE).filter((k) => c.s[k] != null).map((k) => [k, (c.s[k] - media[k]) * Math.sqrt(K[k][1])]).sort((a, b) => b[1] - a[1]);
+  const mas = o.filter((x) => x[1] > 0 && c.s[x[0]] >= 7).slice(0, 2).map((x) => DICE[x[0]]), peor = o.at(-1);
+  const r = c.pr / c.esp;
+  const precio = r < 0.88 ? 'Cuesta menos que otros con características parecidas.' : r > 1.15 ? 'Cuesta más que otros con características parecidas.' : 'Su precio va de acuerdo con lo que ofrece.';
+  return (mas.length ? `Destaca por ${mas.join(' y ')}. ` : 'Es parejo, sin un punto que sobresalga. ') + (peor[1] < -0.5 ? `Lo más flojo frente al resto de la lista: ${DICE[peor[0]]}. ` : '') + precio;
+};
+const RES = { hd: 'HD', fhd: 'Full HD+', k15: '1.5K', qhd: 'QHD+' };
+const VID = { '8k': '8K', '4k60': '4K a 60 cuadros', '4k30': '4K a 30 cuadros', 1080: 'hasta 1080p o 1440p' };
+const pl = (c, extra = '') => `<span data-cmx-pl="${c.k}" data-cmx-inline${extra}>${M(c.pr)}</span>`;
+const boton = (c, sec) => `<a class="tc-ml" data-cmx-prod="${c.k}" data-n="${E(c.modelo)}" data-v="${c.pr}" data-sec="${sec}" href="${c.p.linkML}" target="_blank" rel="nofollow sponsored noopener">Ver en Mercado Libre</a>`;
+const alt = (c) => E(`${c.modelo} de ${cap(c.gb)}`);
+/* La foto original pesa más de 100 KB; la terminación -V es la misma en 320 px. */
+const chica = (u) => (/mlstatic\.com/.test(u) ? u.replace(/_2X_/, '_').replace(/-[FO](?=[-.][^/]*$)/, '-V') : u);
+const foto = (c) => (c.p.imagen ? `<img src="${E(chica(c.p.imagen))}" alt="${alt(c)}" width="120" height="120" loading="lazy" referrerpolicy="no-referrer">` : '');
+
+const detalle = (c) => {
+  const { cam, bat, scr } = c.m;
+  const filas = Object.keys(K).map((k) => `<li><span>${K[k][0]}</span><i><b style="width:${(c.s[k] || 0) * 10}%"></b></i><span>${F(c.s[k])}</span></li>`).join('');
+  const d = [
+    ['Cámara', `${cam.mp} MP, ${cam.ois ? 'con' : 'sin'} estabilización óptica, sensor de 1/${cam.sensor} de pulgada${cam.zoom > 1 ? `, acercamiento óptico de ${cam.zoom}x` : ''}${cam.uw ? `, ultra gran angular de ${cam.uw} MP` : ''}${VID[cam.video] ? `, video ${VID[cam.video]}` : ''}.`],
+    ['Pantalla', `${scr.oled ? 'OLED' : 'LCD'}, ${scr.hz} Hz, ${RES[scr.res]}.`],
+    ['Batería', [bat.h && `${bat.h} horas por carga en la prueba europea`, bat.cic && `${bat.cic.toLocaleString('en-US')} cargas de vida útil`, bat.mah && `${bat.mah.toLocaleString('en-US')} mAh`].filter(Boolean).join(', ') + '.'],
+    ['Carga', bat.ct || (bat.w ? `Carga de ${bat.w} W` : '')],
+    ['Actualizaciones', c.m.respaldo || 'La marca no publica cuántos años.'],
+  ].filter((x) => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('');
+  return `<details class="tc-d"><summary>Por qué tiene esta nota</summary><div class="tc-dg"><ul class="tc-b">${filas}</ul><dl>${d}</dl></div>
+<p>${c.hab ? `Precio habitual de los últimos 30 días: ${M(c.hab)}. ` : 'Aún no tenemos 30 días de historial de este precio, así que cuenta como normal. '}${HIST[c.k] ? `<a href="${HIST[c.k]}">Ver su historial de precio</a>.` : ''}</p>
+<p class="tc-f">Fuentes: ${c.m.fuentes.map((s) => `<a href="${E(s.u)}" target="_blank" rel="noopener nofollow">${E(s.t)}</a>`).join(' · ')}</p></details>`;
+};
+const tarjeta = (c, i, sec) => `<li class="tc-c" id="${i ? '' : 'b-'}${slug(c.modelo)}" data-m="${E(c.m.marca)}" data-p="${c.pr}" data-n="${c.nota.toFixed(3)}" data-q="${c.q}" data-c="${c.s.camara}" data-b="${c.s.bateria}">
+<div class="tc-r">${i ? `<span class="tc-pos">${i}</span>` : ''}${foto(c)}</div>
+<div class="tc-i"><h3>${E(c.modelo)}</h3><p class="tc-v">${cap(c.gb)}${c.ram ? ` · ${c.ram} GB de RAM` : ''} · ${E(c.m.chip)}${c.m.plegable ? ' · Plegable' : ''}</p>
+<p>${conviene(c)}</p>${c.importado ? '<p class="tc-w">Es una versión importada: confirma garantía y bandas con el vendedor.</p>' : ''}</div>
+<div class="tc-s"><div class="tc-n"><b>${F(c.nota)}</b><span>Nota</span></div><div><b>${F(c.q)}</b><span>Características</span></div><div><b>${F(c.hoy)}</b><span>Precio de hoy</span></div></div>
+<div class="tc-k"><strong>${pl(c)}</strong><small>${estado(c)}</small>${boton(c, sec)}</div>
+<div class="tc-a"><button type="button" data-cmp="${slug(c.modelo)}" aria-pressed="false">Compáralo</button><button type="button" data-hist="${slug(c.modelo)}">Historial de precio</button><button type="button" data-aviso="${slug(c.modelo)}" aria-pressed="false">Avísame si baja</button></div>
+${detalle(c)}</li>`;
+
+/* Cómo está el precio de hoy frente a sus últimos 30 días. */
+const estado = (c) => {
+  const [min, , n] = MIN30[c.k] || [];
+  if (!c.hab || !(n >= 14)) return 'Aún sin historial suficiente';
+  const dif = Math.round((c.pr / c.hab - 1) * 100);
+  if (c.pr <= min && dif <= -3) return `Su precio más bajo en 30 días (${-dif}% menos que lo habitual)`;
+  if (dif <= -3) return `${-dif}% menos que lo habitual`;
+  if (dif >= 3) return `${dif}% más que lo habitual`;
+  return 'Su precio habitual';
+};
+const mejor = (f, filtro = () => true) => top.filter(filtro).sort((a, b) => f(b) - f(a) || b.nota - a.nota)[0];
+const g = top[0], rapidas = [
+  ['La mejor nota', g, `Nota ${F(g.nota)}`],
+  ['La mejor cámara', mejor((c) => c.s.camara), (c) => `Cámara ${F(c.s.camara)}`],
+  ['La mejor batería y carga', mejor((c) => c.s.bateria), (c) => `Batería ${F(c.s.bateria)}`],
+  ['El mejor hasta $10,000', mejor((c) => c.nota, (c) => c.pr <= 10000), (c) => `Nota ${F(c.nota)}`],
+  ['El iPhone mejor calificado', mejor((c) => c.nota, (c) => c.m.marca === 'Apple'), (c) => `Nota ${F(c.nota)}`],
+].filter((x) => x[1]).map(([t, c, d]) => `<li><span>${t}</span><a href="#${slug(c.modelo)}">${E(c.modelo)}</a><small>${typeof d === 'function' ? d(c) : d} · ${pl(c)}</small></li>`).join('');
+
+const [a, m, d] = hoyMx.split('-'), MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1];
+const titulo = `Los ${top.length} mejores celulares en México (${MES} ${a})`;
+const desc = `Los ${top.length} mejores celulares en México con nota propia: 60% características y 40% precio de hoy. Fuentes a la vista y precios de Mercado Libre.`;
+const nModelos = todos.length;
+const faq = [
+  ['¿Cuál es el mejor celular en México hoy?', `Con nuestra nota, el ${g.modelo} de ${cap(g.gb)}, con ${F(g.nota)} de 10. La nota junta características y precio de hoy, así que puede cambiar cuando cambian los precios.`],
+  ['¿Por qué un celular más caro puede tener menor nota?', 'Porque 40% de la nota depende del precio. Un modelo muy completo pierde puntos si cuesta bastante más que otros con características parecidas o más de lo que costaba en los últimos 30 días.'],
+  ['¿Más megapíxeles significan mejor cámara?', 'No por sí solos. Por eso no damos puntos por megapíxeles: calificamos el tamaño del sensor, la estabilización óptica, el acercamiento óptico, el ultra gran angular y el video.'],
+  ['¿Puedo saber cuándo baja de precio?', 'Sí. Toca «Avísame si baja» en el celular que te interesa y elige correo o notificación en tu teléfono. También puedes abrir su historial de los últimos 30 días.'],
+  ['¿Las marcas pagan por aparecer?', 'No. Ganamos una comisión si compras desde nuestros enlaces, pero la comisión no entra en la nota ni cambia el orden.'],
+];
+const ld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Article', headline: titulo, description: desc, image: 'https://comparalo.mx/fotos/og/celulares-og.jpg', inLanguage: 'es-MX', datePublished: '2026-12-27', dateModified: hoyMx, author: { '@type': 'Organization', name: 'comparalo.mx', url: 'https://comparalo.mx/' }, publisher: { '@type': 'Organization', name: 'comparalo.mx', url: 'https://comparalo.mx/' }, mainEntityOfPage: URL_ },
+  { '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Celulares', '/celulares/'], ['Mejores celulares en México', RUTA]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: 'https://comparalo.mx' + u })) },
+  { '@type': 'ItemList', name: titulo, numberOfItems: top.length, itemListElement: top.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.modelo, url: `${URL_}#${slug(c.modelo)}` })) },
+  { '@type': 'FAQPage', mainEntity: faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) },
+] };
+/* Lo que usan el comparador, el historial y los avisos. */
+const datos = [...top.map((c) => [c, 1]), ...todos.filter((c) => !top.includes(c)).map((c) => [baratos.find((b) => b.modelo === c.modelo) || c, 0])].map(([c, t]) => {
+  const { cam, scr, bat } = c.m, r1 = (x) => Math.round(x * 100) / 100;
+  return { i: slug(c.modelo), t, n: c.modelo, c: c.cat, v: c.id, gb: cap(c.gb), l: c.p.linkML, g: c.p.imagen ? chica(c.p.imagen) : '', p: c.pr, n2: +F(c.nota), q: r1(c.q), h: r1(c.hoy), e: estado(c), s: c.s, d: {
+    camara: `${cam.mp} MP, ${cam.ois ? 'con' : 'sin'} estabilización óptica${cam.zoom > 1 ? `, acercamiento de ${cam.zoom}x` : ''}${VID[cam.video] ? `, video ${VID[cam.video]}` : ''}`,
+    chip: c.m.chip, pantalla: `${c.p.especs?.pantalla ? c.p.especs.pantalla.replace(/\s*"/, ' pulgadas') + ', ' : ''}${scr.oled ? 'OLED' : 'LCD'}, ${scr.hz} Hz, ${RES[scr.res]}`,
+    bateria: [bat.h && `${bat.h} horas por carga`, bat.mah && `${bat.mah.toLocaleString('en-US')} mAh`, bat.w && `carga de ${bat.w} W`].filter(Boolean).join(', '),
+    alm: cap(c.gb), ram: c.ram ? c.ram + ' GB' : 'La marca no la publica', respaldo: c.importado ? 'Versión importada: confirma la garantía' : c.m.respaldo || 'Sin años de actualizaciones publicados' } };
+});
+const marcas = [...new Set(top.map((c) => c.m.marca))].sort();
+/* Lo que sync-site.js escribe entre marcadores se conserva de la versión anterior. */
+const dest = resolve(ROOT, '.' + RUTA + 'index.html'), viejo = existsSync(dest) ? readFileSync(dest, 'utf8') : '';
+const ref = lee('guias/celulares/mejores-celulares-calidad-precio/index.html');
+const zona = (n) => { const r = new RegExp(`<!-- ${n}:start -->[\\s\\S]*?<!-- ${n}:end -->`); return (viejo.match(r) || [`<!-- ${n}:start --><!-- ${n}:end -->`])[0]; };
+const gaLocal = ref.match(/<script>\(function\(\)\{try\{var s=null[\s\S]*?<\/script>/)[0];
+const iconos = ref.match(/<link rel="icon"[^\n]*\n<link rel="icon"[^\n]*/)[0];
+
+const html = `<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${titulo}</title>
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${URL_}">
+<meta name="robots" content="${INDEXAR ? 'index, follow' : 'noindex, nofollow'}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${URL_}">
+<meta property="og:title" content="${titulo}">
+<meta property="og:description" content="${desc}">
+<meta property="og:image" content="https://comparalo.mx/fotos/og/celulares-og.jpg">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="comparalo.mx">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+${iconos}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@300..900&display=swap" rel="stylesheet">
+${gaLocal}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9TKZ4ER13X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9TKZ4ER13X');</script>
+<script src="/assets/js/analytics.js" defer></script>
+<link rel="stylesheet" href="/assets/css/cmx-site.css">
+<link rel="stylesheet" href="/assets/css/cmx-list.css">
+<link rel="stylesheet" href="/assets/css/cmx-top.css">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body class="tc" data-guide-id="mejores-celulares-mexico" data-category="celulares">
+${zona('cmx-header')}
+${zona('cmx-bc')}
+<main class="tc-main">
+<header>
+<h1>Los ${top.length} mejores celulares en México</h1>
+<p class="tc-lead">Calificamos ${nModelos} modelos que se venden hoy en Mercado Libre. La nota junta lo que ofrece cada celular con lo que cuesta hoy, así que el orden cambia cuando cambian los precios.</p>
+<p class="tc-meta">Precios del ${+d} de ${MES} de ${a}. Si compras desde nuestros enlaces ganamos una comisión, sin costo extra para ti y sin que cambie la nota. <a href="#como">Cómo calificamos</a></p>
+</header>
+<section aria-labelledby="rap"><h2 id="rap">Respuesta rápida</h2><ul class="tc-q">${rapidas}</ul></section>
+<section aria-labelledby="lista"><h2 id="lista">La lista completa</h2>
+<div class="tc-fil">
+<label>Marca<select id="tc-m"><option value="">Todas</option>${marcas.map((x) => `<option>${x}</option>`).join('')}</select></label>
+<label>Precio<select id="tc-p"><option value="0-1e9">Todos</option><option value="0-10000">Hasta $10,000</option><option value="10000-20000">$10,000 a $20,000</option><option value="20000-1e9">Más de $20,000</option></select></label>
+<label>Ordenar por<select id="tc-o"><option value="n">Nota</option><option value="q">Características</option><option value="c">Cámara</option><option value="b">Batería y carga</option><option value="p">Menor precio</option></select></label>
+</div>
+<p id="tc-cta" aria-live="polite">${top.length} celulares</p>
+<ol class="tc-l" id="tc-l">
+${top.map((c, i) => tarjeta(c, i + 1, 'top_celulares')).join('\n')}
+</ol></section>
+${baratos.length ? `<section aria-labelledby="bar"><h2 id="bar">Los mejores hasta $5,000</h2>
+<p>${top.some((c) => c.pr <= 5000) ? 'Estos son los mejor calificados de su precio.' : `Ninguno llega al ${NOTA_MIN} que pedimos para entrar a la lista. Son los mejor calificados de su precio, no de los mejores de México.`}</p>
+<ul class="tc-l">
+${baratos.map((c) => tarjeta(c, 0, 'top_celulares_5000')).join('\n')}
+</ul></section>` : ''}
+<section id="como" aria-labelledby="como-h"><h2 id="como-h">Cómo calificamos</h2>
+<p>La ponderación es nuestra. Los datos vienen de los fabricantes, del registro europeo de productos y de medios especializados. Cada celular tiene sus fuentes en «Por qué tiene esta nota». No probamos los teléfonos en persona.</p>
+<div class="tc-t"><table><thead><tr><th>Qué cuenta</th><th>Peso</th><th>Qué miramos</th></tr></thead><tbody>
+<tr><td>Cámara</td><td>14%</td><td>Estabilización óptica, tamaño del sensor, acercamiento óptico, ultra gran angular y video. Los megapíxeles no dan puntos.</td></tr>
+<tr><td>Procesador</td><td>14%</td><td>Rendimiento medido en Geekbench 6.</td></tr>
+<tr><td>Pantalla</td><td>8%</td><td>Fluidez, resolución y si es OLED o LCD.</td></tr>
+<tr><td>Batería y carga</td><td>8%</td><td>Horas por carga y vida útil del registro europeo, y tiempo de carga. Si el modelo no está en ese registro, usamos su capacidad.</td></tr>
+<tr><td>Almacenamiento</td><td>6%</td><td>Los GB de la versión que enlazamos.</td></tr>
+<tr><td>Respaldo</td><td>4%</td><td>Garantía y servicio en México, años de actualizaciones y que no infle la RAM.</td></tr>
+<tr><td>RAM</td><td>4%</td><td>Solo la física. La memoria virtual no cuenta.</td></tr>
+<tr><td>Opiniones y ventas</td><td>2%</td><td>Calificación y ventas en Mercado Libre, cuando las hay.</td></tr>
+<tr><td>Precio de hoy</td><td>40%</td><td>25% contra otros con características parecidas y 15% contra su propio precio de los últimos 30 días.</td></tr>
+</tbody></table></div>
+<p>Cuando falta un dato que no es indispensable, su peso se reparte entre los demás.</p>
+<h3>Qué pedimos para entrar</h3>
+<ul><li>Datos completos de cámara, procesador, pantalla, batería y carga. Otros ${N.sinNota} modelos de nuestro catálogo no tienen nota porque les falta alguno.</li><li>Nota de ${NOTA_MIN} o más.</li><li>Que se venda hoy, con precio revisado en los últimos ${DIAS_PRECIO} días.</li><li>Una sola versión por modelo: la de mejor nota.</li></ul></section>
+<section aria-labelledby="faq"><h2 id="faq">Preguntas frecuentes</h2>${faq.map(([q, r]) => `<h3>${E(q)}</h3><p>${E(r)}</p>`).join('')}</section>
+<section aria-labelledby="mas"><h2 id="mas">Si ya tienes un presupuesto</h2>
+<ul><li><a href="/guias/celulares/celulares-menos-3000-mexico/">Celulares por menos de $3,000</a></li><li><a href="/guias/celulares/mejores-celulares-menos-5000/">Celulares por menos de $5,000</a></li><li><a href="/guias/celulares/celulares-5000-10000-mexico/">Celulares de $5,000 a $10,000</a></li><li><a href="/guias/celulares/mejores-celulares-calidad-precio/">Celulares calidad-precio</a></li><li><a href="/guias/celulares/iphone-menos-20000-mexico/">iPhone por menos de $20,000</a></li></ul></section>
+</main>
+${zona('cmx-related')}
+${zona('cmx-footer')}
+<div class="tc-dock" id="tc-dock" role="region" aria-label="Celulares para comparar" hidden>
+<ul id="tc-dock-l"></ul><select id="tc-dock-s" aria-label="Agregar otro celular"></select>
+<button type="button" class="tc-go" id="tc-dock-go" disabled>Comparar</button><button type="button" class="tc-x" id="tc-dock-x">Limpiar</button>
+<p id="tc-dock-m" aria-live="polite"></p></div>
+<dialog class="tc-cmp" id="tc-cmp" aria-labelledby="tc-cmp-t"><div class="tc-cmp-in"><header><h2 id="tc-cmp-t">Compáralo</h2><button type="button" data-cierra aria-label="Cerrar la comparación">×</button></header><div id="tc-cmp-b"></div></div></dialog>
+<script type="application/json" id="tc-datos">${JSON.stringify(datos).replace(/</g, '\\u003c')}</script>
+<script src="/assets/js/cmx-historico.js"></script>
+<script src="/assets/js/cmx-alertas.js" defer></script>
+<script src="/assets/js/cmx-top.js" defer></script>
+<script src="/js/onboarding.js" defer></script>
+<script src="/js/site-nav.js" defer></script>
+</body>
+</html>
+`;
+console.log(`Top ${top.length} de ${todos.length} modelos con precio vigente · 1.º ${g.modelo} ${F(g.nota)} · último ${top.at(-1).modelo} ${F(top.at(-1).nota)} · hasta $5,000: ${baratos.map((c) => c.modelo + ' ' + F(c.nota)).join(', ')}`);
+if (!DRY) { mkdirSync(resolve(dest, '..'), { recursive: true }); writeFileSync(dest, html); }

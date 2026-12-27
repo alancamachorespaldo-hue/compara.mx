@@ -109,6 +109,13 @@ jobs:
           node scripts/sync-guias-enlaces.mjs --aplicar
           node scripts/sync-guias-minimos.mjs --aplicar
 
+      # La lista de los 50 mejores celulares: vuelve a calificar con el precio de HOY y reescribe
+      # la página entera (orden, precios, enlaces, comparador). Va después de los mínimos de 30
+      # días, de donde sale el precio habitual, y de las guías, para que nadie la pise.
+      - name: Volver a calificar los mejores celulares
+        if: ${{ inputs.aplicar }}
+        run: node scripts/generar-top-celulares.mjs
+
       # El catalogo minimo que lee /avisos/ (nombre, foto, precio y enlace por
       # producto). Faltaba aqui: hasta el 23-dic-2026 solo corria en
       # precios-por-link.yml, asi que un producto recien publicado no tenia ficha

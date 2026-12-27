@@ -224,6 +224,12 @@ jobs:
       - name: Actualizar el minimo y el maximo de 30 dias de las guias
         run: node scripts/sync-guias-minimos.mjs --aplicar
 
+      # La lista de los 50 mejores celulares: vuelve a calificar con el precio de HOY y reescribe
+      # la página entera (orden, precios, enlaces, comparador). Va después de los mínimos de 30
+      # días, de donde sale el precio habitual, y de las guías, para que nadie la pise.
+      - name: Volver a calificar los mejores celulares
+        run: node scripts/generar-top-celulares.mjs
+
       # Guías de Amazon (plantilla cg): esconde del HTML el producto marcado disponible:false
       # (agotado o pausado en Amazon) y restaura el que vuelva. Sin API, la bandera se pone a mano.
       - name: Esconder de las guías de Amazon los productos no disponibles

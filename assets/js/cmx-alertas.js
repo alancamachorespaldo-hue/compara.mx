@@ -333,7 +333,7 @@
 
     var producto = [{
       categoria: cat, id: id, nombre: ctx.nombreFull || ctx.nombre || '',
-      url: location.pathname, precio: typeof ctx.precio === 'number' ? ctx.precio : null,
+      url: ctx.favUrl || location.pathname, precio: typeof ctx.precio === 'number' ? ctx.precio : null,
     }];
     var caja2 = formulario({
       id: 'cmx-al-h',
