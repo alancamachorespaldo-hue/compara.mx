@@ -18,6 +18,7 @@ import { CATEGORIAS } from './categorias.js';
 import { leerArray } from './_html-precios.js';
 import { resolverFamilia, identidadFamiliaAndroid, slugFamilia } from './_familias-alta.js';
 import { imagenInfo } from './_imagen-info.js';
+import { leerGuiasAmz } from './_guias-amz-datos.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..');
@@ -795,6 +796,8 @@ const salida = {
   // no se verían en ninguna parte: ni cuáles son, ni cuál espera imagen, ni con qué nombre
   // hay que subirla. Viaja recortada a lo pendiente y sin los textos enteros.
   redesCola,
+  // Todos los productos de Amazon que anuncian las guías, para revisarlos a mano en el Centro.
+  enlacesAmz: leerGuiasAmz().map(({ url, titulo, productos: ps }) => ({ url, titulo, productos: ps })),
   nutrimental: nutriResumen,
   categoriasSinRegistrar: sinRegistrar,
   categorias,

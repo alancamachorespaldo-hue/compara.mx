@@ -6,7 +6,7 @@
  * productos CONCRETOS de Amazon (/dp/<ASIN>). Un ASIN se cae cuando el vendedor agota el
  * stock o pausa la publicación, y entonces el enlace deja de llevar al producto. No hay API
  * gratis que lo detecte (la PA-API pide ventas previas y raspar Amazon va contra sus TOS), así
- * que la disponibilidad se marca A MANO: cada producto del arreglo lleva `disponible:true|false`
+ * que la disponibilidad se marca A MANO, en «Enlaces de Amazon» del Centro (aplicar-amazon-guias.mjs): cada producto del arreglo lleva `disponible:true|false`
  * (si falta, se asume disponible → las guías viejas no cambian).
  *
  * Este generador lleva esa bandera al HTML ESTÁTICO, que es lo que ve Google y quien da clic:
@@ -33,45 +33,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIRS_GUIAS as DIRS, listarHtml, extraerObjeto } from './_guias-amz-datos.js';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
-const DIRS = ['guias', 'guias-compra'];
-
-/* ── Descubre las guías con CMX_GUIA_AMZ ── */
-function listarHtml(dir, acc) {
-  const abs = path.join(RAIZ, dir);
-  if (!fs.existsSync(abs)) return acc;
-  for (const ent of fs.readdirSync(abs, { withFileTypes: true })) {
-    const rel = path.join(dir, ent.name);
-    if (ent.isDirectory()) listarHtml(rel, acc);
-    else if (ent.name.endsWith('.html')) acc.push(rel);
-  }
-  return acc;
-}
-
-/* Extrae el objeto literal de window.CMX_GUIA_AMZ con conteo de llaves (respeta comillas). */
-function extraerObjeto(html) {
-  const marca = 'window.CMX_GUIA_AMZ';
-  const iMarca = html.indexOf(marca);
-  if (iMarca < 0) return null;
-  const iLlave = html.indexOf('{', iMarca);
-  if (iLlave < 0) return null;
-  let prof = 0, comilla = null, esc = false;
-  for (let i = iLlave; i < html.length; i++) {
-    const c = html[i];
-    if (comilla) {
-      if (esc) { esc = false; }
-      else if (c === '\\') { esc = true; }
-      else if (c === comilla) { comilla = null; }
-      continue;
-    }
-    if (c === '"' || c === "'" || c === '`') { comilla = c; continue; }
-    if (c === '{') prof++;
-    else if (c === '}') { prof--; if (prof === 0) return html.slice(iLlave, i + 1); }
-  }
-  return null;
-}
 
 function idsNoDisponibles(html, archivo) {
   const lit = extraerObjeto(html);

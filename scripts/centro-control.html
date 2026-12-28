@@ -786,6 +786,7 @@ node scripts/check-site.js" type="button">Copiar</button></div></div></li>
       <!-- POR CONECTAR -->
       <section class="view" id="v-captura" hidden></section>
       <section class="view" id="v-guias" hidden></section>
+      <section class="view" id="v-enlacesamz" hidden></section>
       <section class="view" id="v-analitica" hidden></section>
       <section class="view" id="v-visitantes" hidden></section>
       <section class="view" id="v-plan" hidden></section>
@@ -838,6 +839,7 @@ var MODULOS=[
   {id:'nueva',ico:'+',nombre:'Nueva categoría',titulo:'Nueva categoría',sub:'Captura la categoría y sus primeros productos',grupo:'Crecimiento'},
   {id:'captura',ico:'⤓',nombre:'Captura Amazon',titulo:'Captura Amazon',sub:'Sube el producto, su enlace y sus características: la ficha la arma la categoría',grupo:'Crecimiento'},
   {id:'guias',ico:'▸',nombre:'Guías Amazon',titulo:'Guías Amazon',sub:'Centro de Productos Amazon: inventario, ASIN, enlaces y paquetes de guía',grupo:'Crecimiento'},
+  {id:'enlacesamz',ico:'↗',nombre:'Enlaces de Amazon',titulo:'Enlaces de Amazon',sub:'Los productos que anuncian tus guías: ábrelos y marca cuáles siguen a la venta',grupo:'Crecimiento'},
   {id:'analitica',ico:'∿',nombre:'Analítica',titulo:'Analítica',sub:'Visitas, clics a tienda e impresiones en Google',grupo:'Crecimiento'},
   {id:'visitantes',ico:'⊙',nombre:'Historial de visitantes',titulo:'Historial de visitantes',sub:'Quién llegó, por dónde pasó y a qué le dio clic, visitante por visitante',grupo:'Crecimiento'},
   {id:'plan',ico:'◎',nombre:'Planificador',titulo:'Planificador',sub:'Tareas de la semana, objetivos y avances, guardados en tu cuenta',grupo:'Crecimiento'},
@@ -881,6 +883,7 @@ function ir(id){
   if(id==='plan')pintarPlan();
   if(id==='redes')pintarRedes();
   if(id==='guias')pintarGuias();
+  if(id==='enlacesamz')pintarEnlacesAmz();
   if(id==='analitica')pintarAnalitica();
   if(id==='visitantes')pintarVisitantes();
   if(id==='avisos')pintarAvisos();
@@ -5902,6 +5905,10 @@ function iniciarPlan(){
       if(VIEW==='analitica'&&AP&&AF)anPintarDash();
       if(VIEW==='plan')pRefrescar();   // los KPI de la semana llevan su meta al lado
     },function(){});
+    db.collection('enlacesamz').onSnapshot(function(s2){
+      EAMZ={}; EAMZLISTO=true; s2.docs.forEach(function(d2){EAMZ[d2.id]=pCopia(d2.data())});
+      if(VIEW==='enlacesamz')pintarEnlacesAmz(); else eaBadge();
+    },function(){});
     // Lo preparado para Facebook e Instagram. Publicar es cosa del workflow; esto es el borrador.
     db.collection('publicaciones').onSnapshot(function(s2){
       RPUB=s2.docs.map(function(d2){var o=pCopia(d2.data());o.id=d2.id;return o});
@@ -8809,6 +8816,70 @@ function hvDetalle(ix){
 }
 
 /* ───────── avisos de precio ───────── */
+/* ───────── Enlaces de Amazon (27-dic-2026) ─────────
+   Los productos que anuncian las guías, sacados de las propias guías por generar-centro.js: una
+   guía nueva aparece sola. Amazon no deja revisar sus páginas por programa, así que la revisión
+   es a ojo y aquí queda guardada (colección enlacesamz, un documento por ASIN). Los enlaces van
+   SIN la etiqueta de afiliado a propósito: un clic nuestro no debe contar en la cuenta. */
+var EAMZ={}, EAMZLISTO=false, EAF='todos', EADIAS=7;
+var EANOM={ok:['ok','Sigue a la venta'],agotado:['bad','Agotado'],otro:['bad','Abre otro producto']};
+function eaGuias(){return (D&&D.enlacesAmz)||[]}
+function eaDias(e){return e&&e.fecha?Math.floor((Date.now()-new Date(e.fecha).getTime())/864e5):null}
+function eaToca(p){var d=eaDias(EAMZ[p.asin]);return d===null||d>=EADIAS}
+/* Lo marcado que la guía todavía no refleja. */
+function eaFalta(p){var e=EAMZ[p.asin];return !!e&&((e.estado==='ok')!==p.disponible)}
+function eaUnicos(filtro){
+  var v={},r=[];eaGuias().forEach(function(g){g.productos.forEach(function(p){if(filtro(p)&&!v[p.asin]){v[p.asin]=1;r.push(p)}})});return r;
+}
+function eaBadge(){
+  var b=document.querySelector('[data-badge="enlacesamz"]');if(!b)return;
+  var n=EAMZLISTO?eaUnicos(eaToca).length:0;b.textContent=n;b.hidden=!n;
+}
+function eaCuando(e){var d=eaDias(e);return d===null?'Sin revisar':d<=0?'Revisado hoy':d===1?'Revisado ayer':'Revisado hace '+d+' días'}
+function pintarEnlacesAmz(){
+  var c=el('v-enlacesamz');if(!c)return; eaBadge();
+  if(!D){c.innerHTML='<div class="empty">Cargando…</div>';return}
+  if(!eaGuias().length){c.innerHTML='<div class="empty">Ninguna guía tiene enlaces de Amazon todavía.</div>';return}
+  var todos=eaUnicos(function(){return true}),toca=eaUnicos(eaToca),falta=eaUnicos(eaFalta);
+  var pasa={todos:function(){return true},toca:eaToca,falta:eaFalta}[EAF];
+  var filtro=function(k,t,n){return '<button class="btn sm'+(EAF===k?' act':'')+'" type="button" aria-pressed="'+(EAF===k)+'" data-eaf="'+k+'">'+t+' ('+n+')</button>'};
+  var h='<p class="note" style="margin:0 0 12px;color:var(--muted)">Abre cada producto y marca lo que veas. Los enlaces de aquí no llevan tu etiqueta, para no generar clics tuyos.</p>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px">'+
+    filtro('todos','Todos',todos.length)+filtro('toca','Por revisar',toca.length)+filtro('falta','Falta actualizar la guía',falta.length)+
+    '<button class="btn pri sm" type="button" id="eaCopiar"'+(falta.length?'':' disabled')+'>Copiar cambios'+(falta.length?' ('+falta.length+')':'')+'</button></div>';
+  if(falta.length)h+='<p class="note" style="margin:0 0 14px;color:var(--muted)">«Copiar cambios» y pégalo en el chat de Claude Code: ahí se quitan o regresan a la guía.</p>';
+  if(!EAMZLISTO)h+='<p class="note" style="margin:0 0 14px;color:var(--warn)">Conectando con tu cuenta. En un momento podrás marcar.</p>';
+  var n=0;
+  eaGuias().forEach(function(g){
+    var ps=g.productos.filter(pasa);if(!ps.length)return;n+=ps.length;
+    h+='<div class="sec"><div class="sech"><h2>'+esc(g.titulo)+'</h2><a class="note" href="https://comparalo.mx'+esc(g.url)+'?bot=claude" target="_blank" rel="noopener">Ver la guía ↗</a></div>'+
+      '<div class="tbl-wrap"><table><thead><tr><th>Producto</th><th>Estado</th><th>¿Qué viste en Amazon?</th></tr></thead><tbody>'+
+      ps.map(function(p){
+        var e=EAMZ[p.asin],est=e&&EANOM[e.estado];
+        var bt=function(k,t){return '<button class="btn sm'+(e&&e.estado===k?' act':'')+'" type="button" aria-pressed="'+!!(e&&e.estado===k)+'"'+(EAMZLISTO?'':' disabled')+' data-ea="'+k+'" data-asin="'+esc(p.asin)+'">'+t+'</button>'};
+        return '<tr><td style="min-width:210px"><a href="https://www.amazon.com.mx/dp/'+esc(p.asin)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(p.nombre)+'</b> ↗</a><br><span class="note" style="color:var(--muted);font-size:12px">'+esc(p.asin)+'</span></td>'+
+          '<td>'+(est?'<span class="chip '+est[0]+'">'+est[1]+'</span> ':'')+(p.disponible?'':'<span class="chip mute">Fuera de la guía</span> ')+(eaFalta(p)?'<span class="chip warn">Falta actualizar</span> ':'')+
+          '<div style="font-size:12px;margin-top:4px;color:var(--'+(eaToca(p)?'warn':'muted')+')">'+eaCuando(e)+'</div></td>'+
+          '<td><div style="display:flex;flex-wrap:wrap;gap:6px">'+bt('ok','Sigue')+bt('agotado','Agotado')+bt('otro','Es otro')+'</div></td></tr>';
+      }).join('')+'</tbody></table></div></div>';
+  });
+  if(!n)h+='<div class="empty">'+(EAF==='toca'?'Todo revisado esta semana.':'No hay cambios pendientes.')+'</div>';
+  c.innerHTML=h;
+  c.onclick=function(ev){
+    var f=ev.target.closest('[data-eaf]');if(f){EAF=f.getAttribute('data-eaf');pintarEnlacesAmz();return}
+    if(ev.target.closest('#eaCopiar')){
+      copiar(JSON.stringify({revisionAmazon:eaUnicos(eaFalta).map(function(p){return {asin:p.asin,estado:EAMZ[p.asin].estado,nombre:p.nombre}})}));return;
+    }
+    var b=ev.target.closest('[data-ea]');if(!b||!PDB)return;
+    var a=b.getAttribute('data-asin'),antes=EAMZ[a],rec={estado:b.getAttribute('data-ea'),fecha:new Date().toISOString()};
+    EAMZ[a]=rec;pintarEnlacesAmz();
+    PDB.collection('enlacesamz').doc(a).set(rec).then(function(){},function(){
+      if(antes)EAMZ[a]=antes;else delete EAMZ[a];
+      if(VIEW==='enlacesamz')pintarEnlacesAmz();toast('No se pudo guardar. Inténtalo otra vez');
+    });
+  };
+}
+
 function pintarAvisos(){
   var v=el('v-avisos');
   var av=D.alertas||null;
