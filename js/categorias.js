@@ -31,6 +31,13 @@ window.CMX_CATS = [
   { name: 'Tarjetas Pokémon TCG', sub: 'Sobres, bundles, Elite Trainer Box y cajas, por formato, idioma y colección', icon: '🃏', url: '/pokemon/tarjetas-tcg/', tags: ['pokemon','pokémon','tcg','tarjetas','cartas','sobres','booster','bundle','elite trainer box','etb','mini tin','coleccionables','trading card game','prismatic evolutions','charizard','pikachu'] },
   { name: 'Peluches Pokémon', sub: 'Por personaje, tamaño y material', icon: '🧸', url: '/pokemon/peluches/', tags: ['pokemon','pokémon','peluche','peluches','pikachu','snorlax','gengar','eevee','umbreon','gyarados','lugia','pokemon center','felpa'] },
   { name: 'Tazos Pokémon', sub: 'Sets de la 1.ª generación, 3D y colecciones', icon: '🪙', url: '/pokemon/tazos/', tags: ['pokemon','pokémon','tazos','tazo','pogs','coleccion','1ra generacion','sabritas','coleccionables'] },
+  { name: 'Tiendas que comparamos', sub: 'Mercado Libre, Temu, HONOR, eSIM y Amazon',       icon: '🏬', url: '/tiendas/',                      tags: ['tienda','tiendas','comparar tiendas'] },
+  { name: 'Temu',                   sub: 'Productos de Temu por categoría',                icon: '🛍️', url: '/tiendas/temu/',                 tags: ['temu'] },
+  { name: 'HONOR',                  sub: 'Tienda oficial: celulares, tablets y relojes',   icon: '📱', url: '/tiendas/honor/',                tags: ['honor'] },
+  { name: 'Mercado Libre',          sub: 'Precios, historial y avisos',                    icon: '🛒', url: '/tiendas/mercado-libre/',        tags: ['mercado libre','mercadolibre','meli'] },
+  { name: 'Guías de Amazon',        sub: 'Qué comprar en Amazon México',                   icon: '📦', url: '/tiendas/amazon/',               tags: ['amazon'] },
+  { name: 'Historial de precios',   sub: 'Mira si hoy está en su precio más bajo',         icon: '📉', url: '/precios/',                      tags: ['historial','historico','precio historico','minimo'] },
+  { name: 'Avisos de precio',       sub: 'Recibe un correo cuando baje',                   icon: '🔔', url: '/alertas/',                      tags: ['alerta','alertas','aviso','avisos','notificacion','correo'] },
   { name: 'eSIM de viaje',          sub: 'Compara planes de datos por país',              icon: '🌐', url: '/esim/',                         tags: ['esim','e-sim','sim','chip','datos','internet','viaje','viajar','roaming','plan de datos','travel','extranjero'] },
   { name: 'Guías de compra',        sub: 'Guías de compra en Amazon México',               icon: '📦', url: '/guias-compra/',                 tags: ['guia','guias','comprar','compra','ofertas','recomendaciones','amazon'] }
 ];

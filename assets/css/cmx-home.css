@@ -42,13 +42,6 @@ body { background: #fff; color: var(--hm-text); }
 .hm-spark { position: absolute; right: 22px; top: 8px; z-index: 2; }
 .hm-br-m { display: none; }
 
-/* ── Franja de beneficios ─────────────────────────────────── */
-.hm-ben { position: relative; z-index: 3; max-width: calc(var(--hm-max) - 56px); margin: -46px auto 0; background: #fff; border-radius: 18px; box-shadow: 0 6px 22px rgba(15,23,42,.10); display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; padding: 14px 26px; }
-.hm-ben > div { display: flex; align-items: center; gap: 12px; padding: 4px 18px 4px 0; font: 700 15px/1.2 'Asap', system-ui, sans-serif; letter-spacing: -.3px; color: var(--hm-text); }
-.hm-ben > div + div { border-left: 1px solid var(--hm-border); padding-left: 22px; }
-.hm-ben svg { flex-shrink: 0; color: var(--hm-green-action); }
-.hm-ben-m { display: none; }
-
 /* ── Secciones ────────────────────────────────────────────── */
 .hm-sec { max-width: var(--hm-max); margin: 0 auto; padding: 26px 28px 0; }
 .hm-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
@@ -135,11 +128,6 @@ body { background: #fff; color: var(--hm-text); }
   .hm-search button { width: 44px; height: 40px; padding: 0; justify-content: center; }
   .hm-search button span { display: none; }
 
-  .hm-ben { display: none; }
-  .hm-ben-m { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: -52px 12px 0; }
-  .hm-ben-m > div { display: flex; flex-direction: column; align-items: center; gap: 5px; font: 700 12px/1.1 'Asap', system-ui, sans-serif; letter-spacing: -.3px; color: var(--hm-text); }
-  .hm-ben-m i { width: 46px; height: 46px; border-radius: 13px; background: #fff; box-shadow: 0 3px 10px rgba(15,23,42,.14); display: grid; place-items: center; color: var(--hm-green-action); }
-
   .hm-sec { padding: 20px 14px 0; }
   .hm-head { margin-bottom: 10px; gap: 8px; }
   .hm-head h2 { font-size: 20px; letter-spacing: -.7px; gap: 8px; }
@@ -208,3 +196,77 @@ body { background: #fff; color: var(--hm-text); }
   .hm-esim-dests a { flex: 0 0 auto; }
   .hm-esim-cta { justify-content: center; height: 46px; font-size: 16px; }
 }
+
+/* ── Tiendas que comparamos (sustituye a la franja de beneficios, 28-dic-2026) ── */
+.hm-st { position: relative; z-index: 3; max-width: calc(var(--hm-max) - 56px); margin: -46px auto 0; background: #fff; border-radius: 18px; box-shadow: 0 6px 22px rgba(15,23,42,.12); padding: 16px 20px 18px; }
+.hm-st-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.hm-st-hd h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.6px; }
+.hm-st-hd a { font-size: 15px; font-weight: 800; color: var(--hm-green-action); }
+.hm-st-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.hm-st-g a { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 14px; border: 1px solid #D5DED9; border-radius: 14px; color: var(--hm-text); }
+.hm-st-g a:hover { border-color: var(--hm-green); background: var(--hm-green-soft); color: var(--hm-text); }
+.hm-st-l { flex: 0 0 48px; display: grid; place-items: center; color: var(--hm-green-action); }
+.hm-st-l img { display: block; width: auto; max-width: 48px; height: auto; max-height: 36px; object-fit: contain; }
+.hm-st-t { min-width: 0; }
+.hm-st-t b { display: block; font-size: 16px; line-height: 1.15; letter-spacing: -.3px; }
+.hm-st-t small { font-size: 13.5px; color: #475569; }
+
+/* ── Herramientas ─────────────────────────────────────────── */
+.hm-tools { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: stretch; padding-bottom: 14px; }
+.hm-ej { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 20px; border-radius: 18px; background: var(--hm-green-soft); color: var(--hm-text); }
+.hm-ej:hover { color: var(--hm-text); box-shadow: 0 0 0 2px var(--hm-green-action); }
+.hm-ej-hd { display: flex; align-items: center; gap: 12px; }
+.hm-ej-hd img { width: 56px; height: 56px; object-fit: contain; mix-blend-mode: multiply; flex: 0 0 auto; }
+.hm-ej small { display: block; font-size: 13px; color: #3F5A4E; }
+.hm-ej-hd b { font-size: 16px; line-height: 1.25; letter-spacing: -.3px; }
+.hm-ej-c { width: 100%; height: 110px; }
+.hm-ej-c polyline { fill: none; stroke: var(--hm-green-action); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.hm-ej-n { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hm-ej-n b { font-size: 20px; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.hm-ej-n span:first-child b { color: var(--hm-green); }
+.hm-tools-l { display: grid; }
+.hm-tools-l a { display: flex; align-items: center; gap: 16px; padding: 13px 4px; color: var(--hm-text); }
+.hm-tools-l a + a { border-top: 1px solid var(--hm-border); }
+.hm-tools-l svg { flex: 0 0 auto; color: var(--hm-green-action); }
+.hm-tools-l h3 { margin: 0 0 2px; font-size: 18.5px; font-weight: 800; letter-spacing: -.5px; }
+.hm-tools-l a:hover h3 { color: var(--hm-green); text-decoration: underline; }
+.hm-tools-l p { margin: 0; font-size: 15.5px; line-height: 1.4; color: #475569; }
+
+/* ── Preguntas frecuentes ─────────────────────────────────── */
+.hm-faq { padding-bottom: 44px; }
+.hm-faq h2 { margin: 0 0 10px; font-size: 27px; font-weight: 800; letter-spacing: -1px; }
+.hm-faq details { border-top: 1px solid var(--hm-border); max-width: 860px; }
+.hm-faq summary { cursor: pointer; padding: 14px 0; }
+.hm-faq summary h3 { display: inline; font-size: 17px; font-weight: 700; letter-spacing: -.2px; }
+.hm-faq p { margin: 0 0 16px; max-width: 760px; font-size: 16px; line-height: 1.55; color: #334155; }
+.hm-faq p a { color: var(--hm-green); font-weight: 700; }
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .hm-st { margin-left: 28px; margin-right: 28px; }
+  .hm-st-g a { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+@media (max-width: 900px) {
+  .hm-st { margin: -50px 12px 0; padding: 13px 12px; }
+  .hm-st-hd { margin-bottom: 9px; }
+  .hm-st-hd h2 { font-size: 17px; letter-spacing: -.4px; }
+  .hm-st-hd a { font-size: 0; }
+  .hm-st-hd a::after { content: 'Ver todas →'; font-size: 14px; }
+  .hm-st-g { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .hm-st-g a { grid-column: span 2; flex-direction: column; justify-content: center; gap: 5px; min-height: 84px; padding: 8px 4px; text-align: center; }
+  .hm-st-g a:nth-child(n+4) { grid-column: span 3; flex-direction: row; min-height: 56px; text-align: left; }
+  .hm-st-l { flex: 0 0 auto; }
+  .hm-st-l img { max-width: 44px; max-height: 28px; }
+  .hm-st-l svg { width: 28px; height: 28px; }
+  .hm-st-t b { font-size: 14px; }
+  .hm-st-t small { font-size: 12.5px; }
+  .hm-tools { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hm-ej { padding: 14px; }
+  .hm-ej-c { height: 84px; }
+  .hm-tools-l h3 { font-size: 17px; }
+  .hm-tools-l p { font-size: 14.5px; }
+  .hm-faq h2 { font-size: 20px; letter-spacing: -.7px; }
+}
+
+/* El SVG de HONOR no trae medidas propias: sin ancho fijo se encoge a nada. */
+.hm-st-g a[data-tienda="honor"] img { width: 48px; max-width: none; height: 9px; }
+@media (max-width: 900px) { .hm-st-g a[data-tienda="honor"] img { width: 72px; height: 14px; } }

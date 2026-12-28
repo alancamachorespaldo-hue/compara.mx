@@ -199,6 +199,14 @@
 
   /* ── arranque ───────────────────────────────────────────────────────────── */
 
+  /* «temu» u «honor» son tiendas, no productos: el enlace a su página va delante de los resultados. */
+  function tienda(q) {
+    var t = String(q).toLowerCase(), c = (window.CMX_CATS || []).filter(function (x) {
+      return x.url.indexOf('/tiendas/') === 0 && (x.tags || []).some(function (g) { return (' ' + t + ' ').indexOf(' ' + g + ' ') > -1; });
+    })[0];
+    if (c) $('bu-indice').insertAdjacentHTML('afterbegin', '<a class="bu-chip" href="' + esc(c.url) + '">' + esc(c.icon) + ' Ver la tienda: ' + esc(c.name) + '</a>');
+  }
+
   function buscar(q) {
     document.title = q ? q + ' — Buscar en comparalo.mx' : 'Buscar en comparalo.mx';
     var caja = $('bu-in');
@@ -215,6 +223,7 @@
     $('bu-cuerpo').innerHTML = '<p class="bu-load">Buscando «' + esc(q) + '»…</p>';
     window.CMXBuscador.cargar().then(function () {
       pintar(q, window.CMXBuscador.agrupado(q));
+      tienda(q);
     }).catch(function () {
       $('bu-cuerpo').innerHTML = '<p class="bu-load">No pudimos cargar el buscador. Recarga la página en un momento.</p>';
     });

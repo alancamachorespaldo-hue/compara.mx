@@ -826,6 +826,12 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   bicis» — adivinar el género por la terminación falla en cuatro de 29) y `_faq-ld.js` (meter o
   quitar una pregunta del `FAQPage`; solo toca páginas que YA tienen uno, y descarta el cambio
   si el JSON no parsea: un JSON-LD roto se lleva por delante el Article y el BreadcrumbList).
+- `generar-tiendas.mjs [--dry-run]` — escribe `/tiendas/`, `/tiendas/{mercado-libre,temu,honor,amazon}/`,
+  `/precios/` (portada del historial) y dos bloques del inicio entre marcadores: `cmx-tiendas` (la franja de
+  tiendas) y `cmx-ejemplo` (la curva real). **No se editan a mano**: se cambia el script. Las cuentas salen de
+  las páginas de hoy; corre en `precios-por-link.yml` antes de `sync-site.js`. Sin enlaces de afiliado, y
+  Amazon sin precios. Una tienda nueva se agrega ahí, en `FOOT_TIENDAS` de `sync-site.js` y en
+  `js/categorias.js`. Eventos: `tiendas_clic`, `home_tienda`, `home_herramienta`.
 - `check-site.js` — validaciones del sitio (ver abajo).
 
 ## La bandeja de productos nuevos (el alta por API, nov-2026)

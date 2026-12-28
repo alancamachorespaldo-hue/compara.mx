@@ -203,7 +203,7 @@ const SHARE_BTN = '<button class="btn-share" onclick="shareCurrentPage()" title=
 /* Encabezado del rediseño (Categorías ▾ · Comparativas · Guías de compra · Ofertas · buscar · menú).
    Solo lo llevan las páginas listadas aquí; conforme se apruebe cada página se agrega su ruta.
    Sus estilos viven en /assets/css/cmx-home.css mientras solo lo use el inicio. */
-const HUBS_V2 = ['/hogar/', '/electrodomesticos/', '/suplementos/', '/tecnologia/', '/entretenimiento/', '/celulares/', '/bicis/', '/videojuegos/', '/mascotas/', '/mascotas/perros/', '/pokemon/', '/guias/', '/guias-compra/', '/guias-compra/celulares-android/', '/guias-compra/celulares-iphone/', '/guias-compra/freidoras/', '/guias-compra/laptops/', '/guias-compra/smartwatches/'];
+const HUBS_V2 = ['/tiendas/', '/tiendas/mercado-libre/', '/tiendas/temu/', '/tiendas/honor/', '/tiendas/amazon/', '/precios/', '/hogar/', '/electrodomesticos/', '/suplementos/', '/tecnologia/', '/entretenimiento/', '/celulares/', '/bicis/', '/videojuegos/', '/mascotas/', '/mascotas/perros/', '/pokemon/', '/guias/', '/guias-compra/', '/guias-compra/celulares-android/', '/guias-compra/celulares-iphone/', '/guias-compra/freidoras/', '/guias-compra/laptops/', '/guias-compra/smartwatches/'];
 /* Listados que ya usan la plantilla cmx-list */
 const LISTS_V2 = ['/hogar/salas/', '/tecnologia/lentes-inteligentes/', '/tecnologia/smartwatches/', '/tecnologia/bocinas/', '/tecnologia/tablets/', '/celulares/android/', '/celulares/iphone/', '/suplementos/proteina/', '/laptops/', '/electrodomesticos/cafeteras/', '/suplementos/omega3/', '/suplementos/complejo-b/', '/suplementos/creatina/', '/videojuegos/consolas/', '/bicicletas/bici-ruta/', '/bicicletas/bici-electricas/', '/bicicletas/bici-montana/', '/electrodomesticos/freidoras/', '/electrodomesticos/microondas/', '/electrodomesticos/ollas/', '/electrodomesticos/refrigeradores/', '/electrodomesticos/lavadoras/', '/electrodomesticos/estufas/', '/entretenimiento/televisiones/', '/tecnologia/audifonos/', '/entretenimiento/streaming/', '/videojuegos/controles/', '/videojuegos/teclados-mouse/', '/videojuegos/juegos/', '/mascotas/perros/croquetas/', '/mascotas/perros/suplementos/', '/mascotas/perros/transportadoras/', '/mascotas/perros/juguetes/', '/mascotas/perros/ropa/', '/pokemon/tarjetas-tcg/', '/pokemon/peluches/', '/pokemon/tazos/'];
 /* Guías con el sistema nuevo (skill guia-ml-noviembre-2026): mismo encabezado que los listados */
@@ -243,7 +243,8 @@ function headerV2Html(extra) {
           ${cats}
         </div>
       </div>
-      <a href="/#categorias">Comparativas</a>
+      <a href="/tiendas/">Tiendas</a>
+      <a href="/precios/">Historial</a>
       <a href="/guias/">Guías de compra</a>
       <a class="cmx-hd2-ofertas" href="/ofertas/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/></svg> Ofertas</a>
     </nav>
@@ -343,16 +344,20 @@ function relatedHtml(p) {
 <!-- cmx-related:end -->`;
 }
 
-const FOOT_CATS = [['Celulares', '/celulares/'], ['Android', '/celulares/android/'], ['iPhone', '/celulares/iphone/'], ['Laptops', '/laptops/'], ['Electrodomésticos', '/electrodomesticos/'], ['Suplementos', '/suplementos/'], ['Bicicletas', '/bicis/'], ['Videojuegos', '/videojuegos/'], ['Tecnología', '/tecnologia/'], ESIM_LINK];
+// Tiendas y herramientas del pie (28-dic-2026): son enlaces de todo el sitio hacia /tiendas/ y /precios/.
+const FOOT_TIENDAS = [['Mercado Libre', '/tiendas/mercado-libre/'], ['Temu', '/tiendas/temu/'], ['HONOR', '/tiendas/honor/'], ['Guías de Amazon', '/tiendas/amazon/'], ESIM_LINK, ['Todas las tiendas', '/tiendas/']];
+const FOOT_HERR = [['Historial de precios', '/precios/'], ['Avisos de precio', '/alertas/'], ['Ofertas de hoy', '/ofertas/']];
+const FOOT_CATS = [['Celulares', '/celulares/'], ['Android', '/celulares/android/'], ['iPhone', '/celulares/iphone/'], ['Laptops', '/laptops/'], ['Electrodomésticos', '/electrodomesticos/'], ['Suplementos', '/suplementos/'], ['Bicicletas', '/bicis/'], ['Videojuegos', '/videojuegos/'], ['Tecnología', '/tecnologia/']];
 function footerV2Html(mlOnly) {
   const li = (a) => a.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('');
   const col = (title, items, cls) => `<div class="cmx-ft2-col${cls || ''}"><h3><button type="button" aria-expanded="false" onclick="var c=this.closest('.cmx-ft2-col');this.setAttribute('aria-expanded',c.classList.toggle('open'))">${title}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></h3><ul>${li(items)}</ul></div>`;
   return `<!-- cmx-footer:start -->
 <div class="cmx-ft2" role="contentinfo" id="cmx-ft"><div class="cmx-ft2-in">
 <div class="cmx-ft2-grid">
-<div class="cmx-ft2-brand"><a class="cmx-ft2-logo" href="/" aria-label="comparalo.mx, inicio"><img src="/logopng.png" alt="" width="40" height="40" loading="lazy"><span>comparalo<i>.mx</i></span></a><p>Seguimos los precios de Mercado Libre a diario, con histórico, para que decidas con datos qué comprar y cuándo.</p></div>
-${col('Categorías', [['Celulares', '/celulares/'], ['Laptops', '/laptops/'], ['Electrodomésticos', '/electrodomesticos/'], ['Suplementos', '/suplementos/'], ['Bicicletas', '/bicis/'], ['Videojuegos', '/videojuegos/'], ['Tecnología', '/tecnologia/'], ESIM_LINK, ['Todas las categorías', '/#categorias']], ' cmx-ft2-cats')}
-${col('Recursos', [['Guías y artículos', '/guias/'], ['Cómo comparamos', '/#metodo'], ['Quiénes somos', '/sobre-nosotros/'], ['Contacto', '/contacto/']])}
+<div class="cmx-ft2-brand"><a class="cmx-ft2-logo" href="/" aria-label="comparalo.mx, inicio"><img src="/logopng.png" alt="" width="40" height="40" loading="lazy"><span>comparalo<i>.mx</i></span></a><p>Compara productos de Mercado Libre, Temu y HONOR, revisa el historial de precios y decide qué comprar y cuándo.</p></div>
+${col('Categorías', [['Celulares', '/celulares/'], ['Laptops', '/laptops/'], ['Electrodomésticos', '/electrodomesticos/'], ['Suplementos', '/suplementos/'], ['Bicicletas', '/bicis/'], ['Videojuegos', '/videojuegos/'], ['Tecnología', '/tecnologia/'], ['Todas las categorías', '/#categorias']], ' cmx-ft2-cats')}
+${col('Tiendas', FOOT_TIENDAS)}
+${col('Recursos', [...FOOT_HERR, ['Guías y artículos', '/guias/'], ['Cómo comparamos', '/#metodo'], ['Quiénes somos', '/sobre-nosotros/'], ['Contacto', '/contacto/']])}
 ${col('Legal', [['Aviso de afiliados', '/aviso-afiliados/'], ['Privacidad', '/privacidad/'], ['Términos', '/terminos/']])}
 </div>
 <p class="cmx-ft2-bottom">comparalo.mx participa en los programas de afiliados de las tiendas que enlazamos (Mercado Libre, Amazon México, HONOR y Temu): si compras desde nuestros enlaces podemos recibir una comisión, sin costo adicional para ti. <a href="/aviso-afiliados/">Leer el aviso de afiliados completo</a>. Los precios y la disponibilidad pueden cambiar; confirma el precio final en la tienda. © 2026 comparalo.mx</p>
@@ -369,9 +374,10 @@ function footerHtml(p) {
 <div class="cmx-ft" role="contentinfo" id="cmx-ft"><div class="cmx-ft-in">
 <div class="cmx-ft-disc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div><h2>Aviso de afiliados</h2><p>comparalo.mx participa en los programas de afiliados de las tiendas que enlaza (Mercado Libre, Amazon México, HONOR y Temu) y es un sitio independiente. Si compras a través de nuestros enlaces recibimos una comisión, sin costo adicional para ti. Esa comisión no influye en el orden ni en las recomendaciones. <a href="/aviso-afiliados/">Leer el aviso de afiliados completo</a></p></div></div>
 <div class="cmx-ft-grid">
-<div><span class="cmx-ft-brand"><img src="/logopng.png" alt="" width="28" height="28" loading="lazy">comparalo<i>.mx</i></span><p>Seguimos los precios de Mercado Libre a diario, con histórico, para que decidas con datos qué comprar y cuándo.</p></div>
+<div><span class="cmx-ft-brand"><img src="/logopng.png" alt="" width="28" height="28" loading="lazy">comparalo<i>.mx</i></span><p>Compara productos de Mercado Libre, Temu y HONOR, revisa el historial de precios y decide qué comprar y cuándo.</p></div>
 <div><h3>Categorías</h3><ul>${li(FOOT_CATS)}</ul></div>
-<div><h3>Recursos</h3><ul>${li([['Guías y artículos', '/guias/'], ['Cómo comparamos', '/#metodo'], ['Quiénes somos', '/sobre-nosotros/'], ['Contacto', '/contacto/'], ['Mapa del sitio', '/sitemap.xml']])}</ul></div>
+<div><h3>Tiendas</h3><ul>${li(FOOT_TIENDAS)}</ul></div>
+<div><h3>Recursos</h3><ul>${li([...FOOT_HERR, ['Guías y artículos', '/guias/'], ['Cómo comparamos', '/#metodo'], ['Quiénes somos', '/sobre-nosotros/'], ['Contacto', '/contacto/'], ['Mapa del sitio', '/sitemap.xml']])}</ul></div>
 <div><h3>Legal</h3><ul>${li([['Aviso de afiliados', '/aviso-afiliados/'], ['Privacidad', '/privacidad/'], ['Términos', '/terminos/']])}</ul></div>
 </div>
 <p class="cmx-ft-bottom">Los precios y la disponibilidad pueden cambiar en cualquier momento. Confirma el precio final en la tienda antes de pagar. © 2026 comparalo.mx</p>

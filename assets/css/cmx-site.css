@@ -277,7 +277,7 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 .cmx-ft-disc svg { flex-shrink: 0; margin-top: 2px; }
 .cmx-ft-disc h2 { font-size: 14px; font-weight: 800; color: #fff; margin: 0 0 4px; }
 .cmx-ft-disc p { margin: 0; font-size: 13.5px; line-height: 1.6; }
-.cmx-ft-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
+.cmx-ft-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 32px; }
 .cmx-ft-brand { display: flex; align-items: center; gap: 7px; color: #fff; font-weight: 800; font-size: 19px; letter-spacing: -.6px; }
 .cmx-ft-brand img { height: 28px; width: 28px; object-fit: contain; display: block; }
 .cmx-ft-brand i { font-style: normal; color: #6EE7B7; }
@@ -309,7 +309,7 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 .cmx-hd2 .cmx-hd-logo img { width: 56px; height: 56px; margin: 0 -4px 0 -8px; }
 .cmx-hd2 .cmx-hd-logo span { font-size: 39px; font-weight: 800; letter-spacing: -1.9px; color: #0B3B2A; line-height: 1; }
 .cmx-hd2 .cmx-hd-logo i { color: #EF1B24; font-size: .74em; letter-spacing: -.5px; }
-.cmx-hd2-nav { display: flex; align-items: center; gap: 46px; margin: 0 26px 0 auto; }
+.cmx-hd2-nav { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 34px); margin: 0 22px 0 auto; }
 .cmx-hd2-nav > a, .cmx-hd2-ddbtn { font: 700 17px/1 'Asap', system-ui, sans-serif; letter-spacing: -.4px; color: #111827; background: none; border: 0; padding: 10px 2px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .cmx-hd2-nav > a:hover, .cmx-hd2-ddbtn:hover { color: #006847; }
 .cmx-hd2-nav > a.cmx-hd2-ofertas { background: #F6D94A; border-radius: 999px; padding: 10px 18px; color: #111827; }
@@ -331,7 +331,8 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
   .cmx-hd2 .cmx-hd-searchbtn svg { width: 20px; height: 20px; color: #111827; flex-shrink: 0; }
   .cmx-hd2-searchtx { display: inline; white-space: nowrap; }
 }
-@media (max-width: 1279px) and (min-width: 901px) { .cmx-hd2-nav { gap: 30px; } }
+@media (max-width: 1279px) and (min-width: 901px) { .cmx-hd2-nav { gap: clamp(8px, 1.5vw, 20px); margin-right: 12px; } }
+@media (max-width: 1040px) and (min-width: 901px) { .cmx-hd2 .cmx-hd-logo span { font-size: 32px; letter-spacing: -1.5px; } .cmx-hd2-nav > a, .cmx-hd2-ddbtn { font-size: 16px; } }
 .cmx-hd2-ddbtn:focus-visible, .cmx-hd2-nav > a:focus-visible, .cmx-hd2-burger:focus-visible { outline: 2px solid #006847; outline-offset: 3px; border-radius: 8px; }
 @media (max-width: 900px) {
   .cmx-hd2 .cmx-hd-in { height: 60px; padding: 0 14px; gap: 8px; }
@@ -361,7 +362,7 @@ html[data-cmx-filters="panel"] #toolbar-mobile { display: none !important; }
 .cmx-ft2-in { max-width: var(--cmx-shell-max, 1240px); margin: 0 auto; }
 .cmx-ft2 a { color: rgba(255,255,255,.82); text-decoration: none; }
 .cmx-ft2 a:hover, .cmx-ft2 a:focus-visible { color: #fff; text-decoration: underline; outline: none; }
-.cmx-ft2-grid { display: grid; grid-template-columns: 1.55fr 1.9fr 1fr .9fr; gap: 40px; }
+.cmx-ft2-grid { display: grid; grid-template-columns: 1.5fr 1.8fr 1fr 1.1fr .9fr; gap: 32px; }
 .cmx-ft2-logo { display: inline-flex; align-items: center; gap: 2px; }
 .cmx-ft2-logo:hover { text-decoration: none !important; }
 .cmx-ft2-logo img { width: 40px; height: 40px; margin-left: -6px; display: block; }

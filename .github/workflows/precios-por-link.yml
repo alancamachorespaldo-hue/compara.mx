@@ -185,6 +185,11 @@ jobs:
       - name: Escribir la pagina de precio de cada producto
         run: node scripts/generar-paginas-producto.mjs
 
+      # /tiendas/, /precios/ y los dos bloques del inicio: cuentas y ejemplo de historial con datos de hoy.
+      - name: Actualizar las páginas de tiendas y el historial
+        continue-on-error: true
+        run: node scripts/generar-tiendas.mjs
+
       # El generador deja el encabezado y el pie como marcadores vacios, que es
       # la regla de la casa: esos bloques solo los escribe sync-site.js. Hace
       # falta aqui porque cada corrida puede estrenar paginas —un producto entra
@@ -372,7 +377,7 @@ jobs:
           # a mano, así que su archivo nacía sin versionar y no se publicaba nunca; quien seguía
           # uno de esos productos no lo veía en «Mis avisos de precio».
           # Sigue sin ser `-A`: son tres rutas concretas con dueño conocido, no el árbol entero.
-          git add precios assets/data/precios assets/data/avisos assets/data/buscador.json 2>/dev/null || true
+          git add tiendas precios assets/data/precios assets/data/avisos assets/data/buscador.json 2>/dev/null || true
           git add scripts/alertas-report.json 2>/dev/null || true
           git add scripts/enlaces-revividos-report.json 2>/dev/null || true
           # las tarjetas que acaba de dibujar la corrida (archivos nuevos: `git add -u` no los ve)
