@@ -8824,7 +8824,10 @@ function hvDetalle(ix){
 var EAMZ={}, EAMZLISTO=false, EAF='todos', EADIAS=7;
 var EANOM={ok:['ok','Sigue a la venta'],agotado:['bad','Agotado'],otro:['bad','Abre otro producto']};
 function eaGuias(){return (D&&D.enlacesAmz)||[]}
-function eaDias(e){return e&&e.fecha?Math.floor((Date.now()-new Date(e.fecha).getTime())/864e5):null}
+/* Días de calendario, no de 24 horas: lo revisado anoche es «ayer». */
+function eaDia(d,mas){d=new Date(d);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+(mas||0))}
+function eaDias(e){return e&&e.fecha?Math.round((eaDia(Date.now())-eaDia(e.fecha))/864e5):null}
+function eaFecha(d){return d.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()]+' '+d.getFullYear()}
 function eaToca(p){var d=eaDias(EAMZ[p.asin]);return d===null||d>=EADIAS}
 /* Lo marcado que la guía todavía no refleja. */
 function eaFalta(p){var e=EAMZ[p.asin];return !!e&&((e.estado==='ok')!==p.disponible)}
@@ -8835,7 +8838,11 @@ function eaBadge(){
   var b=document.querySelector('[data-badge="enlacesamz"]');if(!b)return;
   var n=EAMZLISTO?eaUnicos(eaToca).length:0;b.textContent=n;b.hidden=!n;
 }
-function eaCuando(e){var d=eaDias(e);return d===null?'Sin revisar':d<=0?'Revisado hoy':d===1?'Revisado ayer':'Revisado hace '+d+' días'}
+function eaCuando(e){
+  var d=eaDias(e);if(d===null)return 'Sin revisar';
+  return 'Revisado el '+eaFecha(eaDia(e.fecha))+' · '+(d<=0?'hoy':d===1?'ayer':'hace '+d+' días')+
+    '<br>'+(d>=EADIAS?'Tocaba revisarlo el ':'Próxima revisión: ')+eaFecha(eaDia(e.fecha,EADIAS));
+}
 function pintarEnlacesAmz(){
   var c=el('v-enlacesamz');if(!c)return; eaBadge();
   if(!D){c.innerHTML='<div class="empty">Cargando…</div>';return}
