@@ -221,7 +221,7 @@ function pagina({ url, titulo, desc, h1, lead, logo, migas, cuerpo, faq, fecha, 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Asap:wght@300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
-<link rel="stylesheet" href="/assets/css/cmx-tiendas.css">
+<link rel="stylesheet" href="/assets/css/cmx-tiendas.css?v=20261228b">
 ${GA}
 <script type="application/ld+json">
 ${JSON.stringify(ld).replace(/</g, '\\u003c')}
@@ -362,13 +362,23 @@ escribir('tiendas/honor/index.html', pagina({
 }));
 
 /* ── /tiendas/amazon/ ──────────────────────────────────── */
+/* Foto de cada guía: la misma que ya lleva en /guias-compra/; si no tiene, una genérica de su categoría.
+   Nunca una foto de Amazon: su programa solo permite las que entrega su API, y no tenemos acceso. */
+const fotoHub = Object.fromEntries([...leer('guias-compra/index.html').matchAll(/class="gc-card" href="([^"]+)"><img src="([^"]+)"/g)].map((m) => [m[1], m[2]]));
+const FOTO_CAT = [[/macbook/, 'https://http2.mlstatic.com/D_NQ_NP_2X_966662-MLA108047405525_032026-F.webp'], [/celular|samsung|iphone/, 'https://http2.mlstatic.com/D_NQ_NP_724003-MLA99989849311_112025-F.jpg'], [/freidora/, 'https://http2.mlstatic.com/D_NQ_NP_2X_705276-MLA99484793716_112025-F.webp'], [/laptop/, 'https://http2.mlstatic.com/D_NQ_NP_2X_982361-MLA105898975225_012026-F.webp'],
+  [/smartwatch/, 'https://http2.mlstatic.com/D_NQ_NP_623224-MLA99565300348_122025-F.jpg']];
+const fotoGuia = (u) => {
+  const propia = fotoHub[u];
+  const src = propia && !/amazon/i.test(propia) ? propia : (FOTO_CAT.find(([re]) => re.test(u)) || [])[1];
+  return src ? `<img class="ti-foto" src="${src}" alt="" width="260" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
+};
 const gAmz = guiasAmz.filter((g) => g.url !== '/guias-compra/').sort((a, b) => b.url.split('/').length - a.url.split('/').length || a.url.localeCompare(b.url));
 escribir('tiendas/amazon/index.html', pagina({
   url: '/tiendas/amazon/', titulo: 'Guías de compra de Amazon México | comparalo.mx',
   desc: 'Guías para elegir qué comprar en Amazon México: celulares, laptops, freidoras y smartwatches, con diferencias entre modelos y para quién es cada uno.',
   h1: 'Guías de compra de Amazon México', lead: 'Te ayudamos a elegir modelo: qué cambia entre uno y otro, para quién conviene y en qué fijarte. El precio y la disponibilidad se consultan en Amazon.',
   logo: LOGO.amazon, migas: [MIGA, ['Amazon', '/tiendas/amazon/']], lista: gAmz.map((g) => [g.titulo, g.url]), noTiendas: 'amazon',
-  cuerpo: `<section class="ti-sec" aria-labelledby="ti-guias"><h2 id="ti-guias">Elige una guía</h2><div class="ti-grid ti-grid--g">${gAmz.map((g) => `<a class="ti-card" href="${g.url}"><h3>${g.titulo}</h3><p>${g.desc}</p><span class="ti-go">Leer la guía <span aria-hidden="true">→</span></span></a>`).join('')}</div></section>`,
+  cuerpo: `<section class="ti-sec" aria-labelledby="ti-guias"><h2 id="ti-guias">Elige una guía</h2><div class="ti-grid ti-grid--g">${gAmz.map((g) => `<a class="ti-card" href="${g.url}">${fotoGuia(g.url)}<h3>${g.titulo}</h3><p>${g.desc}</p><span class="ti-go">Leer la guía <span aria-hidden="true">→</span></span></a>`).join('')}</div></section>`,
   faq: [
     ['¿Comparan los precios de Amazon?', 'No. En las guías explicamos las diferencias entre modelos; el precio vigente se consulta en Amazon.'],
     ['¿Puedo recibir avisos de precio de Amazon?', 'No. Los avisos y el historial de comparalo.mx no incluyen productos de Amazon.'],

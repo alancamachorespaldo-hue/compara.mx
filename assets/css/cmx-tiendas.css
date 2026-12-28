@@ -26,6 +26,7 @@
 .ti .ti-card:hover { border-color: #006847; background: #F4FAF6; }
 .ti-logo { display: flex; align-items: center; height: 44px; color: #006847; }
 .ti-logo img { max-height: 40px; object-fit: contain; }
+.ti-card .ti-foto { display: block; width: 100%; height: 160px; object-fit: contain; margin-bottom: 6px; mix-blend-mode: multiply; }
 .ti-card h3 { font-size: 19px; }
 .ti-card p { font-size: 15px; color: #475569; }
 .ti-go { margin-top: auto; padding-top: 6px; font-weight: 800; font-size: 15px; color: #006847; }
