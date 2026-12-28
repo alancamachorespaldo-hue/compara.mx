@@ -150,6 +150,9 @@ jobs:
       - name: Poner en las páginas el enlace vigente de Mercado Libre
         run: node scripts/sync-enlaces-ml.mjs --aplicar
 
+      - name: Amazon solo en sus guías
+        run: node scripts/quitar-amazon.mjs --aplicar
+
       - name: Aplicar pausas a páginas HTML
         run: node scripts/sync-pausas.js
 
@@ -298,6 +301,9 @@ jobs:
       # sitio de hoy y IndexNow (que solo anuncia lo que está en el sitemap) ve fechas frescas.
       - name: Regenerar el sitemap
         run: node scripts/generar-sitemap.js
+
+      - name: Amazon solo en sus guías
+        run: node scripts/quitar-amazon.mjs --aplicar
 
       - name: Revisar el sitio
         run: node scripts/check-site.js

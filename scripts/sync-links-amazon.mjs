@@ -69,6 +69,10 @@ for (const lista of Object.values(BASE)) {
   }
 }
 
+if (!quitar) {
+  console.error('Apagado el 27-dic-2026: los enlaces de Amazon solo van en sus guías (ver scripts/_amazon-permitido.js).');
+  process.exit(1);
+}
 const claves = todas ? Object.keys(CATEGORIAS) : (pedidas.length ? pedidas : []);
 if (!claves.length) {
   console.error('Dime qué sincronizar: --categoria=cafeteras o --todas');

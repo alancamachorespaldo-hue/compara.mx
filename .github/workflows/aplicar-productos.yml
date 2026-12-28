@@ -81,6 +81,9 @@ jobs:
         if: ${{ inputs.aplicar }}
         run: node scripts/sync-enlaces-ml.mjs --aplicar
 
+      - name: Amazon solo en sus guías
+        run: node scripts/quitar-amazon.mjs --aplicar
+
       # Las pausas, lo inactivo y lo eliminado no los escribe aplicar-productos.mjs en el HTML:
       # los aplica esto, con el mismo criterio con el que la página decide qué enseñar. Y un
       # producto que recupera su enlace vuelve a la página por aquí.

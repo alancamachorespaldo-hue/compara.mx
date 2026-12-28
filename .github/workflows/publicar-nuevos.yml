@@ -107,6 +107,9 @@ jobs:
         if: ${{ inputs.aplicar }}
         run: node scripts/sync-enlaces-ml.mjs --aplicar
 
+      - name: Amazon solo en sus guías
+        run: node scripts/quitar-amazon.mjs --aplicar
+
       - name: Aplicar pausas a las páginas
         if: ${{ inputs.aplicar }}
         run: node scripts/sync-pausas.js

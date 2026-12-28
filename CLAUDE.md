@@ -13,6 +13,13 @@ conectado al repositorio).
   `check-site.js` los marca como error. El 20-nov-2026 se migraron de golpe las 1,043
   apariciones de `comparalo20-20` que quedaban. Si aparece una nueva, viene de una página
   vieja sin confirmar o de un script que la genera: corrígela, no agregues el tag a la lista.
+- **Enlaces de Amazon SOLO en sus guías (27-dic-2026, decisión de Alan).** La lista única es
+  `scripts/_amazon-permitido.js`: `/guias-compra/` y tres guías de `/guias/`. Amazon ya cerró dos cuentas y su
+  política prohíbe el seguimiento y las alertas de precio sin permiso por escrito, que es lo que hacen los
+  listados, `/precios/` y los 50 mejores celulares. `quitar-amazon.mjs --aplicar` apaga `linkAmz` en lo público
+  (la base lo conserva) y corre en los workflows de datos; `check-site.js` falla si uno aparece fuera. Una guía
+  nueva se agrega a esa lista Y se registra en la cuenta de afiliado. Un enlace interno hacia una guía de
+  Amazon sí puede ir en cualquier página. `sync-links-amazon.mjs` quedó apagado (solo sirve con `--quitar`).
 - **GA4 `G-9TKZ4ER13X`** debe estar en todas las páginas HTML. No quitarlo, reemplazarlo ni reimplementarlo.
 - No modificar `/assets/js/analytics.js`.
 - No cambiar precios, especificaciones, ratings, número de reseñas, imágenes, links ni IDs de productos

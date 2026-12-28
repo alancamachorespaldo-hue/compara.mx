@@ -50,6 +50,9 @@ jobs:
       - name: Aplicar cambios de productos.json a los HTML
         run: node scripts/sync-html.js
 
+      - name: Amazon solo en sus guías
+        run: node scripts/quitar-amazon.mjs --aplicar
+
       - name: Revisar que los datos estén sanos
         run: node scripts/validar-datos.js
 

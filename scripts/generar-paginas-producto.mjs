@@ -272,7 +272,11 @@ const ASIN_DE_VARIOS = (() => {
   return malos;
 })();
 
+/* APAGADO (27-dic-2026): estas páginas son historial y avisos de precio, que Amazon no permite
+   junto a sus enlaces sin permiso por escrito. Ver `_amazon-permitido.js`. */
+const AMAZON_EN_HISTORIAL = false;
 function amazonDe(ficha) {
+  if (!AMAZON_EN_HISTORIAL) return null;
   const u = String((ficha && ficha.linkAmz) || '').trim();
   if (!u) return null;
   const m = /\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Za-z0-9]{10})(?![A-Za-z0-9])/.exec(u)

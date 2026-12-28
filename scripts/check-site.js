@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Validaciones del sitio. Uso: node scripts/check-site.js   (exit 1 si hay errores)
+import { esGuiaAmazon, RE_ENLACE_AMZ } from './_amazon-permitido.js';
 import { readFileSync, readdirSync, statSync, existsSync } from 'fs';
 import { join, relative, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -132,6 +133,11 @@ for (const abs of walk(ROOT)) {
       if (!propio) err(file, `enlace directo a la tienda, sin afiliado: ${m[1].slice(0, 90)}`);
     }
   }
+
+  // Enlaces de Amazon SOLO en sus guías (27-dic-2026): la lista vive en _amazon-permitido.js.
+  if (!esGuiaAmazon(file) && !/^(_interno|admin|scripts|privacidad)\//.test(file.replace(/\\/g, '/')))
+    for (const m of html.replace(/<script[^>]*ld\+json[^>]*>[\s\S]*?<\/script>/gi, '').matchAll(RE_ENLACE_AMZ))
+      err(file, `enlace de Amazon fuera de sus guías: ${m[1].slice(0, 70)} (corre: node scripts/quitar-amazon.mjs --aplicar)`);
 
   // Ningún precio de Amazon escrito a mano (25-dic-2026): su programa solo deja mostrar los que da
   // su propia API. Se mira lo visible: una cifra rotulada AMZ/Amazon y una tarjeta con cifra cuyo
