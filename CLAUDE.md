@@ -533,6 +533,10 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   entran a los 50 van en su propio bloque. La ficha (`#ficha=<slug>`, eventos `top_ficha` y
   `top_ficha_foto`) usa `_mlFotos`, `_mlAtributos` y `honor-fichas.json`; si las medidas del anuncio no
   corresponden a su pantalla, se descartan medidas, peso y resolución.
+  **Filtros (`#tc-fil`, 27-dic-2026).** Columna fija a la izquierda desde 981 px; debajo de eso, panel que
+  abre «Filtrar» en la barra pegajosa. Precio y nota se miden en LA MISMA versión que cumple la capacidad:
+  las otras capacidades con nota salen como «También en 512 GB» (`otras()`) y la que cumple se resalta. La
+  tarjeta se acomoda por el ancho de su lista (`@container lista`), no de la pantalla.
 - `sync-guias-retirados.js [--aplicar] [--guia=<trozo de la ruta>]` — **un producto que se muere no
   puede tumbar la corrida de precios**. Cuando `precios-por-link.mjs` borra un producto, este sale
   del array de su página; si alguna guía lo anunciaba, su ficha se queda apuntando a un `modeloBase`

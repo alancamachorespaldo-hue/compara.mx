@@ -111,10 +111,17 @@ const VID = { '8k': '8K', '4k60': '4K a 60 cuadros', '4k30': '4K a 30 cuadros', 
 /* `data-cmx-pl` es el precio de Mercado Libre: si hoy la más barata es otra tienda, la cifra va suelta. */
 const pl = (c) => (c.ti[0].t === 'ml' ? `<span data-cmx-pl="${c.k}" data-cmx-inline>${M(c.pr)}</span>` : M(c.pr));
 const HONOR_IC = '<img src="/assets/img/tiendas/honor.svg" alt="HONOR" width="74" height="14">';
+const ML_IC = '<img class="tc-mi" src="/logomercado-ic.png" alt="" width="30" height="21">', IR = '<span aria-hidden="true">↗</span>';
 const boton = (c, sec) => c.ti.map((t, i) => {
   const d = `data-n="${E(c.modelo)}" data-v="${t.p}" data-sec="${sec}" href="${E(t.l)}" target="_blank" rel="nofollow sponsored noopener"`;
   const otra = i ? `<small>${t.t === 'honor' ? 'En HONOR' : 'En Mercado Libre'}: ${M(t.p)}</small>` : '';
-  return otra + (t.t === 'honor' ? `<a class="tc-ml tc-honor" ${d}>Ver en ${HONOR_IC}</a>` : `<a class="tc-ml" data-cmx-prod="${c.k}" ${d}>Ver en Mercado Libre</a>`);
+  return otra + (t.t === 'honor' ? `<a class="tc-ml tc-honor" ${d}>Ver en ${HONOR_IC}${IR}</a>` : `<a class="tc-ml" data-cmx-prod="${c.k}" ${d}>${ML_IC}Ver en Mercado Libre${IR}</a>`);
+}).join('');
+/* Las otras capacidades del mismo modelo que también tienen nota y precio de hoy: la mejor de cada una. */
+const otras = (c) => { const ya = new Set([c.gb]); return cand.filter((x) => x.modelo === c.modelo && !ya.has(x.gb) && ya.add(x.gb)).sort((x, y) => x.gb - y.gb); };
+const versiones = (c, sec) => otras(c).map((o) => {
+  const t = o.ti[0], h = t.t === 'honor';
+  return `<p class="tc-o" data-g="${o.gb}" data-p="${o.pr}" data-n="${F(o.nota)}"><span>También en <b>${cap(o.gb)}</b>: ${pl(o)} · nota ${F(o.nota)}</span> <a class="tc-ml tc-mini${h ? ' tc-honor' : ''}"${h ? '' : ` data-cmx-prod="${o.k}"`} data-n="${E(o.modelo + ' ' + cap(o.gb))}" data-v="${t.p}" data-sec="${sec}" href="${E(t.l)}" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver ${E(o.modelo)} de ${cap(o.gb)} en ${h ? 'HONOR' : 'Mercado Libre'}">${h ? HONOR_IC : ML_IC}Ver ${IR}</a></p>`;
 }).join('');
 const alt = (c) => E(`${c.modelo} de ${cap(c.gb)}`);
 /* La foto original pesa más de 100 KB; la terminación -V es la misma en 320 px. */
@@ -138,12 +145,13 @@ const detalle = (c) => {
 /* El historial y los avisos salen del precio de Mercado Libre: en lo que solo vende HONOR no hay
    de dónde cumplirlos, así que esos botones no se ofrecen. */
 const LOGO = '<img src="/logopng.png" alt="" width="34" height="34">';
+const CAMPANA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>';
 const acciones = (c) => `<button type="button" class="tc-cb" data-cmp="${slug(c.modelo)}" aria-pressed="false">${LOGO}<span>Compáralo</span></button>`
-  + (c.ml ? `<button type="button" data-hist="${slug(c.modelo)}">Historial de precio</button><button type="button" data-aviso="${slug(c.modelo)}" aria-pressed="false">Avísame si baja</button>` : '');
-const tarjeta = (c, i, sec) => `<li class="tc-c" id="${i ? '' : 'b-'}${slug(c.modelo)}" data-m="${E(c.m.marca)}" data-p="${c.pr}" data-t="${c.ti.map((t) => t.t).join(' ')}" data-n="${c.nota.toFixed(3)}" data-q="${c.q}" data-c="${c.s.camara}" data-b="${c.s.bateria}">
+  + (c.ml ? `<button type="button" data-hist="${slug(c.modelo)}">Historial de precio</button><button type="button" data-aviso="${slug(c.modelo)}" aria-pressed="false">${CAMPANA}<span>Avísame si baja</span></button>` : '');
+const tarjeta = (c, i, sec) => `<li class="tc-c" id="${i ? '' : 'b-'}${slug(c.modelo)}" data-m="${E(c.m.marca)}" data-p="${c.pr}" data-t="${c.ti.map((t) => t.t).join(' ')}" data-g="${c.gb}" data-n="${c.nota.toFixed(3)}" data-q="${c.q}" data-c="${c.s.camara}" data-b="${c.s.bateria}">
 <div class="tc-r">${i ? `<span class="tc-pos">${i}</span>` : ''}<a href="#ficha=${slug(c.modelo)}" tabindex="-1" aria-hidden="true">${foto(c)}</a></div>
 <div class="tc-i"><h3><a href="#ficha=${slug(c.modelo)}">${E(c.modelo)}</a></h3><p class="tc-v">${cap(c.gb)}${c.ram ? ` · ${c.ram} GB de RAM` : ''} · ${E(c.m.chip)}${c.m.plegable ? ' · Plegable' : ''}</p>
-<p>${conviene(c)}</p>${c.importado ? '<p class="tc-w">Es una versión importada: confirma garantía y bandas con el vendedor.</p>' : ''}</div>
+<p>${conviene(c)}</p>${c.importado ? '<p class="tc-w">Es una versión importada: confirma garantía y bandas con el vendedor.</p>' : ''}${i ? versiones(c, sec) : ''}</div>
 <div class="tc-s"><div class="tc-n"><b>${F(c.nota)}</b><span>Nota</span></div><div><b>${F(c.q)}</b><span>Características</span></div><div><b>${F(c.hoy)}</b><span>Precio de hoy</span></div></div>
 <div class="tc-k"><strong>${pl(c)}</strong><small>${estado(c)}</small>${boton(c, sec)}</div>
 <div class="tc-a">${acciones(c)}</div>
@@ -167,7 +175,7 @@ const g = top[0], rapidas = [
   ['La mejor batería y carga', mejor((c) => c.s.bateria), (c) => `Batería ${F(c.s.bateria)}`],
   ['El mejor hasta $10,000', mejor((c) => c.nota, (c) => c.pr <= 10000), (c) => `Nota ${F(c.nota)}`],
   ['El iPhone mejor calificado', mejor((c) => c.nota, (c) => c.m.marca === 'Apple'), (c) => `Nota ${F(c.nota)}`],
-].filter((x) => x[1]).map(([t, c, d]) => `<li><span>${t}</span><a href="#${slug(c.modelo)}">${E(c.modelo)}</a><small>${typeof d === 'function' ? d(c) : d} · ${pl(c)}</small></li>`).join('');
+].filter((x) => x[1]).map(([t, c, d]) => `<li><a href="#ficha=${slug(c.modelo)}" tabindex="-1" aria-hidden="true">${foto(c)}</a><div><span>${t}</span><a href="#ficha=${slug(c.modelo)}">${E(c.modelo)}</a><small>${typeof d === 'function' ? d(c) : d} · ${pl(c)}</small></div></li>`).join('');
 
 const [a, m, d] = hoyMx.split('-'), MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1];
 const titulo = `Los ${top.length} mejores celulares en México (${MES} ${a})`;
@@ -239,6 +247,9 @@ const zona = (n) => { const r = new RegExp(`<!-- ${n}:start -->[\\s\\S]*?<!-- ${
 const gaLocal = ref.match(/<script>\(function\(\)\{try\{var s=null[\s\S]*?<\/script>/)[0];
 const iconos = ref.match(/<link rel="icon"[^\n]*\n<link rel="icon"[^\n]*/)[0];
 
+const gbs = [...new Set(top.flatMap((c) => [c.gb, ...otras(c).map((o) => o.gb)]))].sort((x, y) => x - y);
+const radios = (n, l) => l.map(([v, t], i) => `<label><input type="radio" name="${n}" value="${v}"${i ? '' : ' checked'}>${t}</label>`).join('');
+
 const html = `<!DOCTYPE html>
 <html lang="es-MX">
 <head>
@@ -281,16 +292,22 @@ ${zona('cmx-bc')}
 </header>
 <section aria-labelledby="rap"><h2 id="rap">Respuesta rápida</h2><ul class="tc-q">${rapidas}</ul></section>
 <section aria-labelledby="lista"><h2 id="lista">La lista completa</h2>
-<div class="tc-fil">
-<label>Marca<select id="tc-m"><option value="">Todas</option>${marcas.map((x) => `<option>${x}</option>`).join('')}</select></label>
-<label>Precio<select id="tc-p"><option value="0-1e9">Todos</option><option value="0-10000">Hasta $10,000</option><option value="10000-20000">$10,000 a $20,000</option><option value="20000-1e9">Más de $20,000</option></select></label>
-<label>Tienda<select id="tc-t"><option value="">Todas</option><option value="ml">Mercado Libre</option><option value="honor">HONOR</option></select></label>
-<label>Ordenar por<select id="tc-o"><option value="n">Nota</option><option value="q">Características</option><option value="c">Cámara</option><option value="b">Batería y carga</option><option value="p">Menor precio</option></select></label>
-</div>
-<p id="tc-cta" aria-live="polite">${top.length} celulares</p>
+<div class="tc-lay">
+<form class="tc-fil" id="tc-fil" aria-label="Filtrar celulares">
+<div class="tc-fh"><b>Filtrar</b><button type="button" id="tc-fx" aria-label="Cerrar filtros">×</button></div>
+<fieldset><legend>Precio</legend>${radios('p', [['0-1e9', 'Todos'], ['0-8000', 'Hasta $8,000'], ['0-10000', 'Hasta $10,000'], ['0-15000', 'Hasta $15,000'], ['0-20000', 'Hasta $20,000'], ['20000.01-1e9', 'Más de $20,000']])}</fieldset>
+<fieldset><legend>Capacidad</legend>${gbs.map((x) => `<label><input type="checkbox" name="g" value="${x}">${cap(x)}</label>`).join('')}</fieldset>
+<fieldset><legend>Nota</legend>${radios('n', [['0-10', 'Todas'], ['8-10', 'De 8 a 10'], ['7.5-7.9', 'De 7.5 a 7.9'], ['7-7.4', 'De 7 a 7.4']])}</fieldset>
+<label class="tc-fs">Marca<select name="m"><option value="">Todas</option>${marcas.map((x) => `<option>${x}</option>`).join('')}</select></label>
+<label class="tc-fs">Tienda<select name="t"><option value="">Todas</option><option value="ml">Mercado Libre</option><option value="honor">HONOR</option></select></label>
+<div class="tc-fp"><button type="button" class="tc-x" id="tc-fl" hidden>Quitar filtros</button><button type="button" class="tc-go" id="tc-fv">Ver ${top.length} celulares</button></div>
+</form>
+<div class="tc-lc">
+<div class="tc-bar"><button type="button" class="tc-x" id="tc-fb" aria-expanded="false" aria-controls="tc-fil">Filtrar</button><p id="tc-cta" aria-live="polite">${top.length} celulares</p>
+<label>Ordenar<select id="tc-o"><option value="n">Mejor nota</option><option value="q">Características</option><option value="c">Cámara</option><option value="b">Batería y carga</option><option value="p">Menor precio</option></select></label></div>
 <ol class="tc-l" id="tc-l">
 ${top.map((c, i) => tarjeta(c, i + 1, 'top_celulares')).join('\n')}
-</ol></section>
+</ol></div></div></section>
 ${baratos.length ? `<section aria-labelledby="bar"><h2 id="bar">Los mejores hasta $5,000</h2>
 <p>${top.some((c) => c.pr <= 5000) ? 'Estos son los mejor calificados de su precio.' : `Ninguno llega al ${NOTA_MIN} que pedimos para entrar a la lista. Son los mejor calificados de su precio, no de los mejores de México.`}</p>
 <ul class="tc-l">

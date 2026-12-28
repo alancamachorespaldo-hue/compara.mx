@@ -17,17 +17,49 @@
 
   /* ── Filtros ── */
   var lista = $('tc-l'), filas = [].slice.call(lista.children);
+  var form = $('tc-fil'), barra = document.querySelector('.tc-bar');
+  var dentro = function (v, r) { r = r.split('-').map(Number); return v >= r[0] && v <= r[1]; };
   function filtra(e) {
-    var m = $('tc-m').value, t = $('tc-t').value, r = $('tc-p').value.split('-').map(Number), o = $('tc-o').value, n = 0;
+    var F = form.elements, m = F.m.value, t = F.t.value, p = F.p.value, q = F.n.value, o = $('tc-o').value, n = 0;
+    var g = [].filter.call(form.querySelectorAll('[name=g]'), function (x) { return x.checked; }).map(function (x) { return x.value; });
+    /* Precio y nota se miden en LA MISMA versión que cumple la capacidad: un 512 GB de $14,000 no
+       vale para «512 GB hasta $10,000» solo porque el de 256 GB cueste $9,000. */
+    var va = function (x) { return (!g.length || g.indexOf(x.dataset.g) >= 0) && dentro(+x.dataset.p, p) && dentro(+(+x.dataset.n).toFixed(1), q); };
     filas.sort(function (a, b) { return o === 'p' ? a.dataset.p - b.dataset.p : b.dataset[o] - a.dataset[o] || b.dataset.n - a.dataset.n; });
     filas.forEach(function (x) {
-      var s = (!m || x.dataset.m === m) && (!t || x.dataset.t.split(' ').indexOf(t) >= 0) && +x.dataset.p >= r[0] && +x.dataset.p <= r[1];
+      var yo = va(x), s = yo;
+      [].forEach.call(x.querySelectorAll('.tc-o'), function (v) { var si = g.length > 0 && va(v); v.classList.toggle('es-esta', si); s = s || si; });
+      s = s && (!m || x.dataset.m === m) && (!t || x.dataset.t.split(' ').indexOf(t) >= 0);
       x.hidden = !s; if (s) n++; lista.appendChild(x);
     });
-    $('tc-cta').textContent = n ? n + (n === 1 ? ' celular' : ' celulares') : 'Ningún celular con ese filtro. Prueba otra marca, precio o tienda.';
-    if (e) ga('top_filtro', { filtro: e.target.id.slice(3), valor: e.target.value });
+    var k = !!m + !!t + (p !== '0-1e9') + (q !== '0-10') + (g.length > 0), txt = n + (n === 1 ? ' celular' : ' celulares');
+    $('tc-cta').textContent = n ? txt : 'Ningún celular con esos filtros';
+    $('tc-fv').textContent = n ? 'Ver ' + txt : 'Ningún celular';
+    $('tc-fb').textContent = k ? 'Filtrar (' + k + ')' : 'Filtrar';
+    $('tc-fl').hidden = !k;
+    if (e && e.target.name) ga('top_filtro', { filtro: { m: 'marca', t: 'tienda', p: 'precio', n: 'nota', g: 'capacidad' }[e.target.name], valor: e.target.value, activo: e.target.type !== 'checkbox' || e.target.checked });
+    if (e && e.target.id === 'tc-o') ga('top_filtro', { filtro: 'orden', valor: o });
+    if (e && !form.classList.contains('es-abierto')) alInicio();
   }
-  ['tc-m', 'tc-p', 'tc-t', 'tc-o'].forEach(function (i) { $(i).addEventListener('change', filtra); });
+  /* Si ya bajaste, el resultado empieza arriba de lo que ves: se vuelve al principio de la lista. */
+  function alInicio() {
+    var y = lista.getBoundingClientRect().top - barra.offsetHeight - 72;
+    if (y < 0) window.scrollTo(0, window.pageYOffset + y);
+  }
+  function panel(si) {
+    form.classList.toggle('es-abierto', si); document.body.classList.toggle('tc-quieto', si);
+    $('tc-fb').setAttribute('aria-expanded', si);
+    if (si) $('tc-fx').focus(); else { $('tc-fb').focus({ preventScroll: true }); alInicio(); }
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  form.addEventListener('change', filtra); $('tc-o').addEventListener('change', filtra);
+  $('tc-fl').addEventListener('click', function (e) { form.reset(); filtra(e); });
+  $('tc-fb').addEventListener('click', function (e) { e.stopPropagation(); panel(true); });
+  $('tc-fx').addEventListener('click', function () { panel(false); });
+  $('tc-fv').addEventListener('click', function () { panel(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && form.classList.contains('es-abierto')) panel(false); });
+  document.addEventListener('click', function (e) { if (form.classList.contains('es-abierto') && document.contains(e.target) && !form.contains(e.target)) panel(false); });
+  filtra(); /* el navegador puede devolver los filtros marcados al regresar a la página */
 
   /* ── Historial y avisos ── */
   if (window.cmxHist) window.cmxHist.init(['celulares_android', 'celulares_iphone']);
@@ -48,7 +80,7 @@
     var A = window.cmxAlertas; if (!A) return;
     [].forEach.call(document.querySelectorAll('[data-aviso]'), function (b) {
       var p = porId[b.dataset.aviso], ya = A.yaPedido(ficha(p).categoria, p.v);
-      b.setAttribute('aria-pressed', ya); b.textContent = ya ? '✓ Te avisamos' : 'Avísame si baja';
+      b.setAttribute('aria-pressed', ya); b.querySelector('span').textContent = ya ? 'Te avisamos ✓' : 'Avísame si baja';
     });
   }
   function aviso(p) {
@@ -63,11 +95,12 @@
   conAlertas(pintaAvisos);
 
   /* ── Tiendas ── La más barata primero; la segunda lleva su precio. */
+  var IR = '<span aria-hidden="true">↗</span>';
   function botones(p, sec) {
     return p.ti.map(function (t, k) {
       var h = t.t === 'honor', d = ' data-n="' + esc(p.n) + '" data-v="' + t.p + '" data-sec="' + sec + '" href="' + esc(t.l) + '" target="_blank" rel="nofollow sponsored noopener">';
       return (k ? '<small>' + (h ? 'En HONOR' : 'En Mercado Libre') + ': ' + money(t.p) + '</small>' : '')
-        + (h ? '<a class="tc-ml tc-honor"' + d + 'Ver en <img src="/assets/img/tiendas/honor.svg" alt="HONOR" width="74" height="14"></a>' : '<a class="tc-ml"' + d + 'Ver en Mercado Libre</a>');
+        + (h ? '<a class="tc-ml tc-honor"' + d + 'Ver en <img src="/assets/img/tiendas/honor.svg" alt="HONOR" width="74" height="14">' + IR + '</a>' : '<a class="tc-ml"' + d + '<img class="tc-mi" src="/logomercado-ic.png" alt="" width="30" height="21">Ver en Mercado Libre' + IR + '</a>');
     }).join('');
   }
 
