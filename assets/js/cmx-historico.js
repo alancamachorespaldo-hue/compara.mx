@@ -348,7 +348,7 @@
       var hay = graficable(d);
       modal.querySelector('.cl-hm-box').innerHTML = cuerpo(d, fechas, ctx, hay);
       var x = modal.querySelector('.cl-hm-x'); if (x) x.focus();
-      /* "Avísame si baja": lo pinta /assets/js/cmx-alertas.js. Aquí solo se
+      /* "Recibir aviso si baja": lo pinta /assets/js/cmx-alertas.js. Aquí solo se
          avisa, para que el histórico siga funcionando aunque ese script no
          esté cargado en la página. Un producto de Temu NO lo lleva: la política de Temu
          prohíbe su marca en correos, y un aviso de precio es justo eso. */

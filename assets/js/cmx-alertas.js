@@ -1,5 +1,5 @@
 /**
- * cmx-alertas.js — "Avísame si baja de precio" (alertas por correo, fase 1).
+ * cmx-alertas.js — "Recibe un aviso si baja de precio" (alertas por correo, fase 1).
  *
  * Dos puntos de captura, los dos donde la intención ya está puesta:
  *   1. el panel de Guardados: "avísame de mis N guardados" (lo masivo);
@@ -71,7 +71,7 @@
 
   var MENSAJE = {
     correo: 'Revisa el correo: parece que le falta algo.',
-    sin_productos: 'Primero elige algún producto con «Avísame si baja».',
+    sin_productos: 'Primero elige algún producto con «Recibir aviso si baja».',
     envio: 'No pudimos mandar el correo de confirmación. Inténtalo en un rato.',
     red: 'No hubo conexión. Inténtalo otra vez.',
     servidor: 'Algo falló de nuestro lado. Inténtalo más tarde.',
@@ -188,7 +188,7 @@
     } else if (iosSinInicio()) {
       var d = document.createElement('details');
       d.className = 'cmx-al-ios';
-      d.innerHTML = '<summary>¿Prefieres una notificación en tu iPhone?</summary><ol><li>Toca <b>Compartir</b> en Safari.</li><li>Elige <b>Agregar a pantalla de inicio</b>.</li><li>Abre comparalo.mx desde ese icono y toca «Avísame si baja».</li></ol>';
+      d.innerHTML = '<summary>¿Prefieres una notificación en tu iPhone?</summary><ol><li>Toca <b>Compartir</b> en Safari.</li><li>Elige <b>Agregar a pantalla de inicio</b>.</li><li>Abre comparalo.mx desde ese icono y toca «Recibir aviso si baja».</li></ol>';
       box.appendChild(d);
     }
   }
@@ -232,7 +232,7 @@
       var productos = o.productos();
       if (!productos.length) { diga(MENSAJE.sin_productos, 'mal'); return; }
 
-      // Clic en el botón "Avísame" con un correo válido: el paso de "dejó su
+      // Clic en el botón "Activar aviso" con un correo válido: el paso de "dejó su
       // correo" del embudo, distinto de "avisame_si_baja" (el clic de la tarjeta,
       // que a veces ni abre esta ventana porque el correo ya está en el equipo).
       ga('avisame_correo', { origen: o.origen, value: productos.length });
@@ -294,13 +294,13 @@
     }
     var box = formulario({
       id: 'cmx-al-sv',
-      titulo: 'Avísame si bajan de precio',
+      titulo: 'Recibe un aviso si bajan de precio',
       texto: nuevos.length === items.length
         ? (items.length === 1
             ? 'Te escribimos solo cuando el producto que guardaste baje de precio en Mercado Libre, con su histórico de 30 días.'
             : 'Te escribimos solo cuando alguno de tus ' + items.length + ' guardados baje de precio en Mercado Libre, con su histórico de 30 días.')
         : 'Ya sigues ' + (items.length - nuevos.length) + ' de tus ' + items.length + '. Agrega ' + (nuevos.length === 1 ? 'el que falta' : 'los ' + nuevos.length + ' que faltan') + ' con el mismo correo.',
-      cta: 'Avísame',
+      cta: 'Activar aviso',
       origen: 'panel_guardados',
       productos: function () { return items; },
     });
@@ -337,9 +337,9 @@
     }];
     var caja2 = formulario({
       id: 'cmx-al-h',
-      titulo: 'Avísame si baja',
+      titulo: 'Recibe un aviso si baja',
       texto: 'Te mandamos un correo cuando este producto baje de precio, con su gráfica de 30 días. Nada más.',
-      cta: 'Avísame',
+      cta: 'Activar aviso',
       origen: 'historico',
       compacto: true,
       push: true,
@@ -352,7 +352,7 @@
     ga('alerta_ver', { origen: 'historico', page_section: cat });
   }
 
-  /* ── 3. Desde la tarjeta: "Avísame si baja" ──────────────────────────────
+  /* ── 3. Desde la tarjeta: "Recibir aviso si baja" ──────────────────────────────
      Es el punto de captura que importa. El corazón de guardar llevaba 28 días
      con CERO clics —1,173 vistas, 167 clics a tienda, ni un guardado— porque
      guardar, por sí solo, no le devuelve nada a quien lo pulsa. Aquí el botón
@@ -377,7 +377,7 @@
       var listo = false;
       var bd = document.createElement('div');
       bd.className = 'cmx-al-bd';
-      bd.innerHTML = '<div class="cmx-al-win" role="dialog" aria-modal="true" aria-label="Avísame si baja de precio">'
+      bd.innerHTML = '<div class="cmx-al-win" role="dialog" aria-modal="true" aria-label="Recibe un aviso si baja de precio">'
         + '<button type="button" class="cmx-al-x" aria-label="Cerrar">&times;</button></div>';
       var win = bd.querySelector('.cmx-al-win');
       var antes = document.activeElement;
@@ -393,10 +393,10 @@
 
       win.appendChild(formulario({
         id: 'cmx-al-card',
-        titulo: 'Avísame si baja de precio',
+        titulo: 'Recibe un aviso si baja de precio',
         texto: (producto.nombre ? '«' + producto.nombre + '». ' : '')
           + (conPush ? 'Elige cómo quieres enterarte el día que baje en Mercado Libre.' : 'Déjanos tu correo y te escribimos el día que baje en Mercado Libre, con su histórico de 30 días. Nada de correos diarios.'),
-        cta: 'Avísame',
+        cta: 'Activar aviso',
         origen: origen,
         productos: function () { return [producto]; },
         hecho: function (r) {
@@ -420,7 +420,7 @@
   }
 
   /* Devuelve true solo si el aviso quedó pedido de verdad. Quien llama apaga
-     el botón cuando sale false: un botón que dice "Te avisamos" después de un
+     el botón cuando sale false: un botón que dice "Aviso activado" después de un
      error es peor que no tenerlo. */
   function pedir(producto, origen, op) {
     if (!producto || !producto.categoria || !producto.id) return Promise.resolve(false);

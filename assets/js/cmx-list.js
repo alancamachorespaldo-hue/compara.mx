@@ -31,7 +31,7 @@
     doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/>',
     chart: '<line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="12" width="3.5" height="7"/><rect x="10.2" y="7" width="3.5" height="12"/><rect x="15.4" y="14" width="3.5" height="5"/>',
     chev: '<polyline points="6 9 12 15 18 9"/>',
-    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    baja: '<polyline points="3 7 9.5 13.5 13.5 9.5 21 17"/><polyline points="21 11 21 17 15 17"/>',
     mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
     check: '<polyline points="4 12.5 9.5 18 20 6"/>',
     sliders: '<line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/><circle cx="8" cy="7" r="2.6" fill="currentColor"/><circle cx="16" cy="12" r="2.6" fill="currentColor"/><circle cx="10" cy="17" r="2.6" fill="currentColor"/>'
@@ -96,7 +96,7 @@
       }
       return null;
     };
-    /* Solo-Temu: su tarjeta no ofrece «Avísame si baja» (la política de Temu prohíbe su marca en
+    /* Solo-Temu: su tarjeta no ofrece «Recibir aviso si baja» (la política de Temu prohíbe su marca en
        correos). El histórico de 30 días SÍ, desde el 26-dic-2026: lo registra precios-temu.mjs
        con la lectura diaria del panel y viaja en el mismo archivo con `tienda:'temu'`. */
     var soloTemu = function (p) { var l = cfg.link ? cfg.link(p) : null; return !!tvend(p) && !l && !hvend(p); };
@@ -383,12 +383,12 @@
         + (ho ? '<a class="cl-btn-honor cl-v-honor" href="' + esc(ho.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (ho.precio || 0) + '"><b>' + (solo ? 'Ver en' : c(ho.precio) + ' en') + '</b>' + HONOR_IC + '<span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' : '')
         + amzTira(p, vv) + hist
         + '<div class="cl-v-acc' + (soloAmz ? ' cl-v-acc--uno' : '') + '"><button type="button" class="cl-v-b' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '">' + svg(on ? IC.check : IC.sliders, 17, 2.2) + '<span>' + (on ? 'Elegido' : 'Comparar') + '</span></button>'
-        + (soloAmz ? '</div>' : '<button type="button" class="cl-v-b' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme si baja de precio: ') + name + '">' + svg(fav ? IC.check : IC.bell, 17, 2.2) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si&nbsp;baja') + '</span></button></div>')
+        + (soloAmz ? '</div>' : '<button type="button" class="cl-v-b' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Recibir aviso si baja de precio: ') + name + '">' + svg(fav ? IC.check : IC.baja, 17, 2.2) + '<span>' + (fav ? 'Aviso activado' : 'Recibir aviso si&nbsp;baja') + '</span></button></div>')
         + (cfg.extra ? (cfg.extra(p) || '') : '')
         + '</article>';
     }
     /* Producto solo de Temu con la misma forma que los demás. Sin veredicto (su precio se lee a
-       mano y no siempre a diario) y sin «Avísame si baja» (su política prohíbe la marca en correos). */
+       mano y no siempre a diario) y sin «Recibir aviso si baja» (su política prohíbe la marca en correos). */
     function cardTemu(p, on) {
       var o = tvend(p), name = esc(cfg.name(p)), h = histBtn(p);
       var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(o.fecha || ''));
@@ -420,8 +420,8 @@
       var chips = chipsDe(p, vv), st1 = soloTemu(p);
       return '<article class="cl-card' + (on ? ' is-sel' : '') + (st1 ? ' cl-card--temu' : '') + '" data-id="' + esc(p.id) + '">'
         + '<div class="cl-card-top"><button type="button" class="cl-cmp" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '"><i></i>' + (on ? 'Comparando' : 'Comparar') + '</button>'
-        + (st1 ? '' : '<button type="button" class="cl-fav' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Avisarme por correo si baja de precio: ') + name + '">'
-        + svg(fav ? IC.check : IC.mail, 15, 2.4) + '<span>' + (fav ? 'Te avisamos' : 'Avísame si baja') + '</span></button>') + '</div>'
+        + (st1 ? '' : '<button type="button" class="cl-fav' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Recibir aviso por correo si baja de precio: ') + name + '">'
+        + svg(fav ? IC.check : IC.baja, 15, 2.4) + '<span>' + (fav ? 'Aviso activado' : 'Recibir aviso si baja') + '</span></button>') + '</div>'
         + (d ? '<span class="cl-drop">&#8722;' + d.pct + '% · Bajó ' + money(d.ahorro).replace(' MXN', '') + '</span>' : '')
         + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
         + '<h3 class="cl-card-name">' + name + '</h3>' + bdgHtml + social(p) + chips
@@ -682,7 +682,7 @@
        Escalones: con rebaja real frente a lo habitual, en su mínimo sin esa rebaja, normal, y al
        final lo que hoy está alto. Dentro de cada uno se conserva el orden de `cfg.rank`. */
     /* El módulo de avisos se carga aparte y en un celular lento puede llegar después del
-     primer toque: se le espera (10 s) en vez de encender un «Te avisamos» sin aviso. */
+     primer toque: se le espera (10 s) en vez de encender un «Aviso activado» sin aviso. */
   function conAlertas(fn) {
     var n = 0;
     (function mira() { if (window.cmxAlertas || n++ > 100) fn(window.cmxAlertas || null); else setTimeout(mira, 100); })();
@@ -987,7 +987,7 @@
       if ((el = t.closest('[data-fav]'))) {
         /* El botón pide el aviso y se enciende SOLO cuando quedó pedido. Antes se
            encendía al tocarlo y se apagaba si el alta fallaba, pero quien se iba con la
-           ventana abierta se quedaba con un «Te avisamos» guardado y sin ningún aviso. */
+           ventana abierta se quedaba con un «Aviso activado» guardado y sin ningún aviso. */
         var id = String(el.closest('.cl-card').getAttribute('data-id'));
         var p = byId[id];
         var marca = function (on) {

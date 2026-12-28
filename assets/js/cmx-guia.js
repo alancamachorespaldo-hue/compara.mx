@@ -50,6 +50,7 @@
     spark: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>',
     tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/>',
     heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+    baja: '<polyline points="3 7 9.5 13.5 13.5 9.5 21 17"/><polyline points="21 11 21 17 15 17"/>',
     mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
     check: '<polyline points="4 12.5 9.5 18 20 6"/>',
     /* electrodomésticos */
@@ -166,7 +167,7 @@
   function esFav(it) { var f = favDe(it); return !!f && cajon(f).has(it.id); }
   function totalFavs() { var n = 0; for (var k in cajones) n += cajones[k].size; return n; }
   /* El módulo de avisos se carga aparte y en un celular lento puede llegar después del
-     primer toque: se le espera (10 s) en vez de encender un «Te avisamos» sin aviso. */
+     primer toque: se le espera (10 s) en vez de encender un «Aviso activado» sin aviso. */
   function conAlertas(fn) {
     var n = 0;
     (function mira() { if (window.cmxAlertas || n++ > 100) fn(window.cmxAlertas || null); else setTimeout(mira, 100); })();
@@ -250,8 +251,8 @@
   function favBtn(it, section) {
     if (it.retirado || !favDe(it)) return '';
     var on = esFav(it);
-    return '<button type="button" class="cl-fav' + (on ? ' is-on' : '') + '" data-cg-fav="' + esc(it.id) + '" data-ga-section="' + section + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Dejar de recibir avisos de precio: ' : 'Avisarme por correo si baja de precio: ') + esc(it.nombre) + '">'
-      + svg(on ? IC.check : IC.mail, 15, 2.4) + '<span>' + (on ? 'Te avisamos' : 'Avísame si baja') + '</span></button>';
+    return '<button type="button" class="cl-fav' + (on ? ' is-on' : '') + '" data-cg-fav="' + esc(it.id) + '" data-ga-section="' + section + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Dejar de recibir avisos de precio: ' : 'Recibir aviso por correo si baja de precio: ') + esc(it.nombre) + '">'
+      + svg(on ? IC.check : IC.baja, 15, 2.4) + '<span>' + (on ? 'Aviso activado' : 'Recibir aviso si baja') + '</span></button>';
   }
   /* Tarjeta del listado de la categoría (cl-card) */
   function card(it, section, withTag) {
@@ -654,7 +655,7 @@
   paint();
   spy();
 
-  /* Alertas de precio por correo: el botón "Avísame si baja" de cada ficha.
+  /* Alertas de precio por correo: el botón "Recibir aviso si baja" de cada ficha.
      Solo hace falta donde la guía tiene favoritos declarados (FAV). */
   if (FAV && !window.__cmxAlertasLoaded) {
     window.__cmxAlertasLoaded = 1;

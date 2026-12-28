@@ -74,7 +74,7 @@
            pantalla, que es lo único que la persona vino a ver. */
         texto: 'Te escribimos solo cuando baje, nunca a diario.',
         textoPush: 'Elige cómo quieres enterarte. Solo cuando baje, nunca a diario.',
-        cta: 'Avísame',
+        cta: 'Activar aviso',
         push: true,
         pushListo: function () {
           ga('avisame_si_baja', { page_section: 'pagina_producto', product_name: datos().nombre });

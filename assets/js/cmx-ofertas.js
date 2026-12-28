@@ -89,14 +89,14 @@
   /* El botón dice lo que hace, y lo dice en los dos estados. El HTML estático
      lo escribe siempre apagado, porque lo guardado vive en este dispositivo. */
   var ICO = {
-    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    baja: '<polyline points="3 7 9.5 13.5 13.5 9.5 21 17"/><polyline points="21 11 21 17 15 17"/>',
     check: '<polyline points="4 12.5 9.5 18 20 6"/>',
   };
   function pintaFav(b, on) {
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.classList.toggle('is-on', !!on);
     b.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-      + (on ? ICO.check : ICO.bell) + '</svg><span>' + (on ? 'Te avisamos' : 'Avísame si&nbsp;baja') + '</span>';
+      + (on ? ICO.check : ICO.baja) + '</svg><span>' + (on ? 'Aviso activado' : 'Recibir aviso si&nbsp;baja') + '</span>';
   }
 
   /* ── Selección (siempre dentro de una sola categoría) ── */
@@ -386,7 +386,7 @@
   } catch (e) {}
 
   /* El módulo de avisos se carga aparte y en un celular lento puede llegar después del
-     primer toque: se le espera (10 s) en vez de encender un «Te avisamos» sin aviso. */
+     primer toque: se le espera (10 s) en vez de encender un «Aviso activado» sin aviso. */
   function conAlertas(fn) {
     var n = 0;
     (function mira() { if (window.cmxAlertas || n++ > 100) fn(window.cmxAlertas || null); else setTimeout(mira, 100); })();
@@ -447,7 +447,7 @@
     document.head.appendChild(sv);
   }
 
-  /* Alertas de precio por correo: el botón "Avísame si baja" de cada ficha.
+  /* Alertas de precio por correo: el botón "Recibir aviso si baja" de cada ficha.
      La página de ofertas tiene el mismo botón en cada tarjeta. */
   if (!window.__cmxAlertasLoaded) {
     window.__cmxAlertasLoaded = 1;

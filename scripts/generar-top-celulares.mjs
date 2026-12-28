@@ -145,9 +145,9 @@ const detalle = (c) => {
 /* El historial y los avisos salen del precio de Mercado Libre: en lo que solo vende HONOR no hay
    de dónde cumplirlos, así que esos botones no se ofrecen. */
 const LOGO = '<img src="/logopng.png" alt="" width="34" height="34">';
-const CAMPANA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>';
+const BAJA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 7 9.5 13.5 13.5 9.5 21 17"/><polyline points="21 11 21 17 15 17"/></svg>';
 const acciones = (c) => `<button type="button" class="tc-cb" data-cmp="${slug(c.modelo)}" aria-pressed="false">${LOGO}<span>Compáralo</span></button>`
-  + (c.ml ? `<button type="button" data-hist="${slug(c.modelo)}">Historial de precio</button><button type="button" data-aviso="${slug(c.modelo)}" aria-pressed="false">${CAMPANA}<span>Avísame si baja</span></button>` : '');
+  + (c.ml ? `<button type="button" data-hist="${slug(c.modelo)}">Historial de precio</button><button type="button" data-aviso="${slug(c.modelo)}" aria-pressed="false">${BAJA}<span>Recibir aviso si baja</span></button>` : '');
 const tarjeta = (c, i, sec) => `<li class="tc-c" id="${i ? '' : 'b-'}${slug(c.modelo)}" data-m="${E(c.m.marca)}" data-p="${c.pr}" data-t="${c.ti.map((t) => t.t).join(' ')}" data-g="${c.gb}" data-n="${c.nota.toFixed(3)}" data-q="${c.q}" data-c="${c.s.camara}" data-b="${c.s.bateria}">
 <div class="tc-r">${i ? `<span class="tc-pos">${i}</span>` : ''}<a href="#ficha=${slug(c.modelo)}" tabindex="-1" aria-hidden="true">${foto(c)}</a></div>
 <div class="tc-i"><h3><a href="#ficha=${slug(c.modelo)}">${E(c.modelo)}</a></h3><p class="tc-v">${cap(c.gb)}${c.ram ? ` · ${c.ram} GB de RAM` : ''} · ${E(c.m.chip)}${c.m.plegable ? ' · Plegable' : ''}</p>
@@ -185,7 +185,7 @@ const faq = [
   ['¿Cuál es el mejor celular en México hoy?', `Con nuestra nota, el ${g.modelo} de ${cap(g.gb)}, con ${F(g.nota)} de 10. La nota junta características y precio de hoy, así que puede cambiar cuando cambian los precios.`],
   ['¿Por qué un celular más caro puede tener menor nota?', 'Porque 40% de la nota depende del precio. Un modelo muy completo pierde puntos si cuesta bastante más que otros con características parecidas o más de lo que costaba en los últimos 30 días.'],
   ['¿Más megapíxeles significan mejor cámara?', 'No por sí solos. Por eso no damos puntos por megapíxeles: calificamos el tamaño del sensor, la estabilización óptica, el acercamiento óptico, el ultra gran angular y el video.'],
-  ['¿Puedo saber cuándo baja de precio?', 'Sí. Toca «Avísame si baja» en el celular que te interesa y elige correo o notificación en tu teléfono. También puedes abrir su historial de los últimos 30 días. Está en los modelos que se venden en Mercado Libre.'],
+  ['¿Puedo saber cuándo baja de precio?', 'Sí. Toca «Recibir aviso si baja» en el celular que te interesa y elige correo o notificación en tu teléfono. También puedes abrir su historial de los últimos 30 días. Está en los modelos que se venden en Mercado Libre.'],
   ['¿En qué tiendas revisan el precio?', 'En Mercado Libre y en la tienda oficial de HONOR. Si un celular está en las dos, calificamos con el precio más bajo y te mostramos ambos.'],
   ['¿Las marcas pagan por aparecer?', 'No. Ganamos una comisión si compras desde nuestros enlaces, pero la comisión no entra en la nota ni cambia el orden.'],
 ];

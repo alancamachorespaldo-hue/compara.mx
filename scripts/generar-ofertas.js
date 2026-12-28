@@ -140,7 +140,7 @@ const IC = {
   chart: '<line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="12" width="3.5" height="7"/><rect x="10.2" y="7" width="3.5" height="12"/><rect x="15.4" y="14" width="3.5" height="5"/>',
   arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/>',
   cmp: '<line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/><circle cx="8" cy="7" r="2.6" fill="currentColor"/><circle cx="16" cy="12" r="2.6" fill="currentColor"/><circle cx="10" cy="17" r="2.6" fill="currentColor"/>',
-  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  baja: '<polyline points="3 7 9.5 13.5 13.5 9.5 21 17"/><polyline points="21 11 21 17 15 17"/>',
   heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
   mail: '<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
   check: '<polyline points="4 12.5 9.5 18 20 6"/>',
@@ -319,7 +319,7 @@ function tarjeta(cat, o, cfg) {
     + (h ? `<button type="button" class="cl-v-hist" data-hist="${esc(cat + ':' + o.id)}"><span>Historial de precios</span>${ic('arrow', 14)}</button>` : '')
     + `<div class="cl-v-acc${cfg.comparar ? '' : ' of-uno'}">`
     + (cfg.comparar ? `<button type="button" class="cl-v-b" data-pick aria-pressed="false" aria-label="Comparar: ${name}">${ic('cmp', 17)}<span>Comparar</span></button>` : '')
-    + `<button type="button" class="cl-v-b" data-fav aria-pressed="false" aria-label="Avisarme si baja de precio: ${name}">${ic('bell', 17)}<span>Avísame si&nbsp;baja</span></button></div></article>`;
+    + `<button type="button" class="cl-v-b" data-fav aria-pressed="false" aria-label="Recibir aviso si baja de precio: ${name}">${ic('baja', 17)}<span>Recibir aviso si&nbsp;baja</span></button></div></article>`;
 }
 
 const menos = (o) => money(o.ahorro) + ' menos que antes';

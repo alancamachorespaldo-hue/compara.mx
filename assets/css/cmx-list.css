@@ -695,7 +695,7 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-hm-side img { max-width: 74px; height: 70px; margin: 0; }
   .cl-hm-side .cl-hm-name, .cl-hm-side .cl-hm-chip { grid-column: 2; }
   .cl-hm-side .cl-hm-name { font-size: 15px; }
-  /* "Avísame si baja" lo inyecta cmx-alertas.js dentro del .cl-hm-side; sin esto
+  /* "Recibir aviso si baja" lo inyecta cmx-alertas.js dentro del .cl-hm-side; sin esto
      cae en la columna de la imagen y sale comprimido en vertical. */
   .cl-hm-side .cmx-al, .cl-hm-side .cmx-al-ya { grid-column: 1 / -1; }
   /* Precio actual y botón de Mercado Libre lado a lado: el CTA queda a la vista y
@@ -711,7 +711,7 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-hm-stats dt { font-size: 10px; }
   .cl-hm-stats dd { font-size: 12.5px; }
   .cl-hm-stats dd span { display: none; }
-  /* "Avísame si baja" más compacto: cabecera y texto ajustados y el correo + botón en una fila. */
+  /* "Recibir aviso si baja" más compacto: cabecera y texto ajustados y el correo + botón en una fila. */
   .cl-hm-side .cmx-al--mini { padding: 11px 12px; margin-top: 2px; }
   .cl-hm-side .cmx-al--mini .cmx-al-hd { margin-bottom: 4px; }
   .cl-hm-side .cmx-al--mini .cmx-al-hd b { font-size: 13.5px; }
