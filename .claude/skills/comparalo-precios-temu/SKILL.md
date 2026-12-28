@@ -48,7 +48,10 @@ Lee el `CLAUDE.md` del repo antes: sus reglas de git (nada de `git stash`, archi
    `__leerPrecios([...])` en el panel. Corre en segundo plano en la página: una llamada de
    `javascript_tool` se corta a los 45 s, así que espera con llamadas cortas tipo
    `for(let i=0;i<40&&!__lectFin;i++) await __sl(1000); ({fin:__lectFin, n:__lect.length})`
-   y no la relances mientras corre. Avísale a Alan que tarda ~13 min.
+   y no la relances mientras corre. Avísale a Alan que tarda ~15-20 min. No hace falta tener el
+   panel a la vista: las esperas van en un Worker, que el navegador no frena. Lo que falla se
+   relee solo hasta dos veces (`__vuelta`). Un `code` 9000103 es error de Temu y no toca el
+   producto; 9000104 («no es elegible») cuenta como no reconocido.
 
 5. **Sacar la lectura.** Cuando `__lectFin` sea `true`, saca `__lectCompacta()` (la forma
    compacta, ~25 KB; en dos mitades con `slice` si hiciera falta) y escríbela en un archivo del scratchpad, p. ej.
