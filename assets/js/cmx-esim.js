@@ -50,7 +50,7 @@
   function marca(c, tienda, cls) {
     var tt = (c.tiendas && c.tiendas[tienda]) || {}, nom = tt.nombre || tienda;
     if (tt.logotipo) return '<span class="' + cls + ' ' + cls + '--logotipo"><img src="' + esc(tt.logotipo) + '" alt="' + esc(nom) + '"></span>';
-    if (tt.logo) return '<span class="' + cls + ' ' + cls + '--logo"><img src="' + esc(tt.logo) + '" alt="">' + esc(nom) + '</span>';
+    if (tt.logo) return '<span class="' + cls + ' ' + cls + '--logo"><img src="' + esc(tt.logo) + '" alt="' + esc(nom) + '" aria-hidden="true">' + esc(nom) + '</span>';
     return '<span class="' + cls + '">' + esc(nom) + '</span>';
   }
   function badge(c, tienda) { return marca(c, tienda, 'es-marca'); }
@@ -483,7 +483,7 @@
     var ids = Object.keys(S.sel), d = $('es-dock');
     if (!ids.length) { d.hidden = true; return; }
     d.hidden = false;
-    d.innerHTML = '<div class="es-dock-in"><span class="es-dock-items">' + ids.map(function (id) { var p = S.selP[id]; return '<span class="es-dock-item">' + ((C.tiendas[p.t] || {}).logo ? '<img src="' + esc(C.tiendas[p.t].logo) + '" alt="" width="18" height="18">' : '') + esc((C.tiendas[p.t] || {}).nombre || p.t) + ' · ' + esc(titulo(p, t, lang)) + ' <button type="button" data-cmp="' + esc(id) + '" aria-label="' + esc(t.quitar) + '">×</button></span>'; }).join('') + '</span>'
+    d.innerHTML = '<div class="es-dock-in"><span class="es-dock-items">' + ids.map(function (id) { var p = S.selP[id]; return '<span class="es-dock-item">' + ((C.tiendas[p.t] || {}).logo ? '<img src="' + esc(C.tiendas[p.t].logo) + '" alt="' + esc(C.tiendas[p.t].nombre || '') + '" aria-hidden="true" width="18" height="18">' : '') + esc((C.tiendas[p.t] || {}).nombre || p.t) + ' · ' + esc(titulo(p, t, lang)) + ' <button type="button" data-cmp="' + esc(id) + '" aria-label="' + esc(t.quitar) + '">×</button></span>'; }).join('') + '</span>'
       + '<button type="button" class="es-dock-clear" data-cmpclear>' + esc(t.limpiarSel) + '</button><button type="button" class="es-dock-go" data-cmpgo' + (ids.length < 2 ? ' disabled' : '') + '>' + esc(fmt(t.compararN, { n: ids.length })) + '</button></div>';
   }
   var IC = {
