@@ -158,3 +158,5 @@
 .tc-k{grid-template-columns:minmax(0,1fr) max-content;gap:0 10px}.tc-k .tc-ml{padding:0 9px;gap:5px;font-size:.96rem}.tc-k .tc-mi{width:24px;height:17px}.tc-k .tc-honor img:not(.tc-mi){width:66px}
 }
 @container lista (max-width:310px){.tc-k{display:block}.tc-k small{margin:0 0 8px;max-width:none}}
+/* Listas por grupo (laptops: normales y gamer). */
+.tc-main .tc-gr h2{margin:0 0 4px;scroll-margin-top:84px}.tc-main .tc-gr+.tc-gr{margin-top:44px}.tc-main .tc-gr>p{margin:0 0 10px}

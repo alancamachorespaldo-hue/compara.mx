@@ -1,0 +1,1319 @@
+{
+ "fecha": "2026-12-28",
+ "nota": "Características verificadas a mano con las fuentes de cada modelo. cpu y gpu: puntuación total de NanoReview, leída el 2026-12-28. recta: ln(precio esperado) = A + B × nota de características, ajustada ese día con las laptops a la venta.",
+ "sinNota": 71,
+ "recta": {
+  "normal": {
+   "A": 7.484,
+   "B": 0.31
+  },
+  "gamer": {
+   "A": 7.19,
+   "B": 0.409
+  }
+ },
+ "cpu": {
+  "AMD Ryzen 7 260": 62,
+  "AMD Ryzen 9 9955HX3D": 82,
+  "Intel Core i7-13650HX": 57,
+  "AMD Ryzen 5 220": 52,
+  "Intel Core i7-12650H": 50,
+  "AMD Ryzen 7 7445H": 52,
+  "AMD Ryzen 7 170": 52,
+  "AMD Ryzen 5 8645HS": 58,
+  "AMD Ryzen 5 7535HS": 46,
+  "Apple M5": 81,
+  "Apple A18 Pro": 65,
+  "Intel Core i9-13900H": 58,
+  "AMD Ryzen AI 5 430": 53,
+  "AMD Ryzen AI 9 465": 67,
+  "AMD Ryzen AI 5 330": 52,
+  "Intel Core Ultra 5 225H": 64,
+  "AMD Ryzen 5 150": 48,
+  "Intel Core 5 120U": 48,
+  "Intel Core Ultra 7 355": 59,
+  "Intel Core Ultra 7 258V": 59,
+  "Intel Core Ultra 5 226V": 55,
+  "AMD Ryzen 7 250": 60,
+  "AMD Ryzen AI 7 350": 63,
+  "Intel Core 5 210H": 50,
+  "Snapdragon X X1-26-100": 52,
+  "Intel Core Ultra 5 135H": 52,
+  "AMD Ryzen 7 5825U": 44,
+  "Intel Core Ultra 7 256V": 58
+ },
+ "gpu": {
+  "GeForce RTX 5080": 62,
+  "GeForce RTX 5070": 46,
+  "GeForce RTX 5060": 42,
+  "GeForce RTX 4060": 36,
+  "GeForce RTX 4050": 31
+ },
+ "modelos": {
+  "MacBook Air 13 M5": {
+   "marca": "Apple",
+   "gamer": false,
+   "cpu": "Apple M5",
+   "pulg": 13.6,
+   "res": "2560x1664",
+   "panel": "IPS",
+   "hz": null,
+   "nits": 500,
+   "color": "P3",
+   "tactil": false,
+   "kg": 1.23,
+   "wh": 53.8,
+   "ramMax": null,
+   "soldada": true,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha: Apple",
+     "u": "https://www.apple.com/lae/macbook-air/specs/"
+    },
+    {
+     "t": "EveryMac",
+     "u": "https://www.everymac.com/systems/apple/macbook-air/specs/macbook-air-m5-10-core-cpu-8-core-gpu-13-2026-specs.html"
+    }
+   ]
+  },
+  "Acer Nitro V 16S AI": {
+   "marca": "Acer",
+   "gamer": true,
+   "cpu": "AMD Ryzen 7 260",
+   "gpu": "GeForce RTX 5070",
+   "gpuW": null,
+   "pulg": 16,
+   "res": "1920x1200",
+   "panel": "IPS",
+   "hz": 180,
+   "nits": null,
+   "color": null,
+   "tactil": false,
+   "kg": 2.1,
+   "wh": 76,
+   "ramMax": null,
+   "soldada": null,
+   "exacto": false,
+   "aviso": "Se vende con dos pantallas: 1920 × 1200 o 2560 × 1600. El anuncio dice la segunda; confírmalo con el vendedor. Aquí califica con la primera.",
+   "fuentes": [
+    {
+     "t": "Notebookcheck: Acer Nitro V 16S ANV16S-41",
+     "u": "https://www.notebookcheck.net/Acer-Nitro-V-16S-ANV16S-41.1190152.0.html"
+    }
+   ]
+  },
+  "HP OmniBook 7 17": {
+   "marca": "HP",
+   "gamer": false,
+   "cpu": "Intel Core Ultra 7 258V",
+   "pulg": 17.3,
+   "res": "1920x1080",
+   "panel": "IPS",
+   "hz": null,
+   "nits": 400,
+   "color": "100% sRGB",
+   "tactil": true,
+   "kg": 2.46,
+   "wh": 83,
+   "ramMax": null,
+   "soldada": true,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Costco (17-dc0373cl)",
+     "u": "https://www.costco.com/p/-/hp-omnibook-7-173-ai-laptop-intel-core-ultra-7-258v-copilot-pc-fhd-touchscreen-32gb-ram-1tb-ssd-windows-11-home/4000401116"
+    },
+    {
+     "t": "Ficha de serie: HP (17-dc0000)",
+     "u": "https://support.hp.com/lv-en/document/ish_12102705-12102764-16"
+    }
+   ]
+  },
+  "Lenovo Legion Pro 7 16": {
+   "marca": "Lenovo",
+   "gamer": true,
+   "cpu": "AMD Ryzen 9 9955HX3D",
+   "gpu": "GeForce RTX 5080",
+   "gpuW": 175,
+   "pulg": 16,
+   "res": "2560x1600",
+   "panel": "OLED",
+   "hz": 240,
+   "nits": 500,
+   "color": "100% DCI-P3",
+   "tactil": false,
+   "kg": 2.56,
+   "wh": 99.9,
+   "ramMax": 64,
+   "soldada": false,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha: Lenovo PSREF 83RU0021LM (copia en Grupo CVA)",
+     "u": "https://apicvaservices.grupocva.com/api/v2/pdf_service/descarga_ficha/10483387"
+    },
+    {
+     "t": "Ficha: Lenovo PSREF, serie",
+     "u": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_7_16AFR10H/Legion_Pro_7_16AFR10H_Spec.html"
+    }
+   ]
+  },
+  "MacBook Pro 14 M5": {
+   "marca": "Apple",
+   "gamer": false,
+   "cpu": "Apple M5",
+   "pulg": 14.2,
+   "res": "3024x1964",
+   "panel": "Mini-LED",
+   "hz": 120,
+   "nits": 1000,
+   "color": "P3",
+   "tactil": false,
+   "kg": 1.55,
+   "wh": 72.4,
+   "ramMax": null,
+   "soldada": true,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha: Apple soporte",
+     "u": "https://support.apple.com/125405"
+    },
+    {
+     "t": "EveryMac",
+     "u": "https://everymac.com/ultimate-mac-lookup/?identify=A3434"
+    }
+   ]
+  },
+  "MacBook Neo 13": {
+   "marca": "Apple",
+   "gamer": false,
+   "cpu": "Apple A18 Pro",
+   "pulg": 13,
+   "res": "2408x1506",
+   "panel": "IPS",
+   "hz": 60,
+   "nits": 500,
+   "color": "100% sRGB",
+   "tactil": false,
+   "kg": 1.23,
+   "wh": 36.5,
+   "ramMax": null,
+   "soldada": true,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha: Apple",
+     "u": "https://www.apple.com/ae/macbook-neo/specs/"
+    },
+    {
+     "t": "MacRumors",
+     "u": "https://www.macrumors.com/roundup/macbook-neo"
+    },
+    {
+     "t": "The Apple Wiki",
+     "u": "https://theapplewiki.com/wiki/MacBook_Neo"
+    }
+   ]
+  },
+  "Lenovo LOQ 15": {
+   "marca": "Lenovo",
+   "gamer": true,
+   "cpu": "AMD Ryzen 7 170",
+   "gpu": "GeForce RTX 4050",
+   "gpuW": 65,
+   "pulg": 15.6,
+   "res": "1920x1080",
+   "panel": "IPS",
+   "hz": 144,
+   "nits": 300,
+   "color": "100% sRGB",
+   "tactil": false,
+   "kg": 1.8,
+   "wh": 57.5,
+   "ramMax": null,
+   "soldada": false,
+   "exacto": false,
+   "fuentes": [
+    {
+     "t": "Ficha: Lenovo PSREF, serie LOQ 15ARP10E",
+     "u": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF"
+    },
+    {
+     "t": "Best Buy: 83S0007FUS",
+     "u": "https://www.bestbuy.com/product/lenovo-loq-15-6-2k-gaming-laptop-amd-ryzen-7-170-2025-16gb-memory-nvidia-geforce-rtx-4050-512-ssd-luna-grey/JJGH3Q67WX"
+    }
+   ]
+  },
+  "Lenovo IdeaPad 5 2 en 1 14": {
+   "marca": "Lenovo",
+   "gamer": false,
+   "cpu": "AMD Ryzen AI 7 350",
+   "pulg": 14,
+   "res": "1920x1200",
+   "panel": "OLED",
+   "hz": 60,
+   "nits": 400,
+   "color": "100% DCI-P3",
+   "tactil": true,
+   "kg": 1.5,
+   "wh": 57,
+   "ramMax": 16,
+   "soldada": true,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha de serie: Lenovo PSREF",
+     "u": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_5_2_in_1_14AKP10/IdeaPad_5_2_in_1_14AKP10_Spec.pdf"
+    },
+    {
+     "t": "PCEL (83KT002TLM)",
+     "u": "https://www.pcel.com/Lenovo?limit=100"
+    }
+   ]
+  },
+  "Asus Vivobook S16 (Ryzen 7)": {
+   "marca": "Asus",
+   "gamer": false,
+   "cpu": "AMD Ryzen 7 260",
+   "pulg": 16,
+   "res": "1920x1200",
+   "panel": "IPS",
+   "hz": 144,
+   "nits": 300,
+   "color": "45% NTSC",
+   "tactil": false,
+   "kg": 1.7,
+   "wh": 70,
+   "ramMax": 32,
+   "soldada": false,
+   "exacto": false,
+   "fuentes": [
+    {
+     "t": "Ficha: ASUS Vivobook S16 (M3607HA)",
+     "u": "https://www.asus.com/bt/laptops/for-home/vivobook/asus-vivobook-s16-m3607/techspec/"
+    },
+    {
+     "t": "Ficha: ASUS Perú M3607HA",
+     "u": "https://www.asus.com/pe/laptops/for-home/vivobook/asus-vivobook-s16-m3607/techspec/"
+    },
+    {
+     "t": "ASUS México Vivobook S14",
+     "u": "https://www.asus.com/mx/laptops/for-home/vivobook/asus-vivobook-s14-m3407/techspec/"
+    }
+   ]
+  },
+  "HP Victus 15 (Ryzen 5)": {
+   "marca": "HP",
+   "gamer": true,
+   "cpu": "AMD Ryzen 5 8645HS",
+   "gpu": "GeForce RTX 4050",
+   "gpuW": null,
+   "pulg": 15.6,
+   "res": "1920x1080",
+   "panel": "IPS",
+   "hz": 144,
+   "nits": 300,
+   "color": "62.5% sRGB",
+   "tactil": false,
+   "kg": 2.29,
+   "wh": 70,
+   "ramMax": null,
+   "soldada": null,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Cyberpuerta: ficha de BK9L6LA",
+     "u": "https://cdn.cyberpuerta.mx/storage/articles/multimedia/698/a8f/1bc/698a8f1bc2cd77.74363964.pdf"
+    }
+   ]
+  },
+  "Dell 14 Plus 2 en 1": {
+   "marca": "Dell",
+   "gamer": false,
+   "cpu": "Intel Core Ultra 7 256V",
+   "pulg": 14,
+   "res": "1920x1200",
+   "panel": "IPS",
+   "hz": 60,
+   "nits": 300,
+   "color": "45% NTSC",
+   "tactil": true,
+   "kg": 1.61,
+   "wh": 64,
+   "ramMax": 16,
+   "soldada": true,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha Cyberpuerta (LDB04250-7137BLU-PUS)",
+     "u": "https://cdn.cyberpuerta.mx/storage/articles/multimedia/68d/5b4/cb0/68d5b4cb0246a7.09825546.pdf"
+    },
+    {
+     "t": "Ficha de serie: Dell",
+     "u": "https://www.dell.com/en-us/shop/dell-laptops/spd/dellplus142n1laptopdb04250"
+    }
+   ]
+  },
+  "Asus Vivobook S16 (Ryzen 5)": {
+   "marca": "Asus",
+   "gamer": false,
+   "cpu": "AMD Ryzen 5 220",
+   "pulg": 16,
+   "res": "1920x1200",
+   "panel": "IPS",
+   "hz": 144,
+   "nits": 300,
+   "color": "45% NTSC",
+   "tactil": false,
+   "kg": 1.7,
+   "wh": 70,
+   "ramMax": 32,
+   "soldada": false,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha: ASUS Vivobook S16 (M3607HA)",
+     "u": "https://www.asus.com/bt/laptops/for-home/vivobook/asus-vivobook-s16-m3607/techspec/"
+    },
+    {
+     "t": "Ficha: ASUS Perú M3607HA",
+     "u": "https://www.asus.com/pe/laptops/for-home/vivobook/asus-vivobook-s16-m3607/techspec/"
+    },
+    {
+     "t": "ASUS Malasia Vivobook S14",
+     "u": "https://www.asus.com/my/laptops/for-home/vivobook/asus-vivobook-s14-m3407/techspec/"
+    }
+   ]
+  },
+  "Lenovo Legion 5 16": {
+   "marca": "Lenovo",
+   "gamer": true,
+   "cpu": "Intel Core i7-13650HX",
+   "gpu": "GeForce RTX 4060",
+   "gpuW": 140,
+   "pulg": 16,
+   "res": "2560x1600",
+   "panel": "IPS",
+   "hz": 165,
+   "nits": 350,
+   "color": "100% sRGB",
+   "tactil": false,
+   "kg": 2.36,
+   "wh": 80,
+   "ramMax": 64,
+   "soldada": false,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Cyberpuerta: ficha de 83DG00N5LM",
+     "u": "https://cdn.cyberpuerta.mx/storage/articles/multimedia/685/ac1/52d/685ac152d540d8.96288429.pdf"
+    },
+    {
+     "t": "Ficha: Lenovo PSREF, serie 16IRX9",
+     "u": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_16IRX9/Legion_5_16IRX9_Spec.pdf"
+    }
+   ]
+  },
+  "Lenovo IdeaPad Slim 3 15": {
+   "marca": "Lenovo",
+   "gamer": false,
+   "cpu": "Intel Core Ultra 7 355",
+   "pulg": 15.3,
+   "res": "1920x1200",
+   "panel": "IPS",
+   "hz": null,
+   "nits": 400,
+   "color": null,
+   "tactil": null,
+   "kg": null,
+   "wh": null,
+   "ramMax": null,
+   "soldada": false,
+   "exacto": false,
+   "fuentes": [
+    {
+     "t": "Ficha de serie: Lenovo PSREF",
+     "u": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IPH11/IdeaPad_Slim_3_15IPH11_Spec.PDF"
+    }
+   ]
+  },
+  "Asus Vivobook 15 (Core 5)": {
+   "marca": "Asus",
+   "gamer": false,
+   "cpu": "Intel Core 5 120U",
+   "pulg": 15.6,
+   "res": "1920x1080",
+   "panel": "IPS",
+   "hz": 60,
+   "nits": 250,
+   "color": "45% NTSC",
+   "tactil": null,
+   "kg": 1.7,
+   "wh": 42,
+   "ramMax": null,
+   "soldada": null,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Cyberpuerta: 90NB13Y1-M03770",
+     "u": "https://www.cyberpuerta.mx/Computadoras/Laptops/Laptop-ASUS-Vivobook-15-15-6-1920x1080-Full-HD-Intel-Core-5-120U-8GB-512GB-SSD-Windows-11-Home-Espanol.html"
+    },
+    {
+     "t": "Ficha: ASUS México Vivobook 15 (X1504)",
+     "u": "https://www.asus.com/mx/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
+    },
+    {
+     "t": "Ficha: ASUS Suiza X1504",
+     "u": "https://www.asus.com/ch-en/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
+    }
+   ]
+  },
+  "HP OmniBook X Flip 14 (Core Ultra 5)": {
+   "marca": "HP",
+   "gamer": false,
+   "cpu": "Intel Core Ultra 5 226V",
+   "pulg": 14,
+   "res": "1920x1200",
+   "panel": "IPS",
+   "hz": 60,
+   "nits": 400,
+   "color": "62.5% sRGB",
+   "tactil": true,
+   "kg": 1.4,
+   "wh": 59,
+   "ramMax": null,
+   "soldada": true,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha: HP (B5UJ1UA)",
+     "u": "https://support.hp.com/us-en/product/product-specs/hp-omnibook-x-flip-14-inch-2-in-1-laptop-next-gen-ai-pc-14-fm0000/model/2102686821?sku=B5UJ1UA"
+    },
+    {
+     "t": "Ficha de serie: HP (14-fm0000)",
+     "u": "https://support.hp.com/us-en/document/ish_11984822-11984844-16"
+    },
+    {
+     "t": "Best Buy (14-fm0013dx)",
+     "u": "https://www.bestbuy.com/product/hp-omnibook-x-flip-2-in-1-copilot-pc-14-2k-touch-screen-laptop-intel-core-ultra-5-226v-16gb-memory-512gb-ssd-atmospheric-blue/JJGQJRKGTJ"
+    }
+   ]
+  },
+  "Asus Zenbook 14 (Ryzen AI 5)": {
+   "marca": "Asus",
+   "gamer": false,
+   "cpu": "AMD Ryzen AI 5 430",
+   "pulg": 14,
+   "res": "1920x1200",
+   "panel": "OLED",
+   "hz": 60,
+   "nits": 400,
+   "color": "100% DCI-P3",
+   "tactil": null,
+   "kg": 1.2,
+   "wh": 75,
+   "ramMax": null,
+   "soldada": true,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "El Palacio de Hierro: UM3406GA-QD173W",
+     "u": "https://www.elpalaciodehierro.com/asus-laptop-zenbook-14-amd-ryzen-ai-5-ram-32-gb-ssd-512-gb-45369613.html"
+    },
+    {
+     "t": "Ficha: ASUS México Zenbook 14 (UM3406)",
+     "u": "https://www.asus.com/mx/laptops/for-home/zenbook/asus-zenbook-14-oled-um3406/techspec/"
+    },
+    {
+     "t": "Ficha: ASUS global Zenbook 14 (UM3406)",
+     "u": "https://www.asus.com/laptops/for-home/zenbook/asus-zenbook-14-oled-um3406/techspec/"
+    },
+    {
+     "t": "Notebookcheck: UM3406GA",
+     "u": "https://www.notebookcheck.net/Asus-Zenbook-14-UM3406GA.1242382.0.html"
+    }
+   ]
+  },
+  "HP ProBook 4 G1a 16": {
+   "marca": "HP",
+   "gamer": false,
+   "cpu": "AMD Ryzen 7 250",
+   "pulg": 16,
+   "res": "1920x1200",
+   "panel": "IPS",
+   "hz": 60,
+   "nits": 300,
+   "color": "62.5% sRGB",
+   "tactil": false,
+   "kg": 1.75,
+   "wh": 56,
+   "ramMax": null,
+   "soldada": false,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha: HP México (D6UA1AT)",
+     "u": "https://www.hp.com/mx-es/shop/laptop-hp-probook-4-aig1a-de-16-pulgadas-d6ua1at.html"
+    },
+    {
+     "t": "Hoja de datos de serie: HP",
+     "u": "https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c09139152"
+    },
+    {
+     "t": "B&H (D4EC4UT, misma serie)",
+     "u": "https://www.bhphotovideo.com/c/product/1948721-REG/hp_d4ec4ut_aba_16_probook_4_g1a.html"
+    }
+   ]
+  },
+  "HP Victus 15 (Ryzen 7)": {
+   "marca": "HP",
+   "gamer": true,
+   "cpu": "AMD Ryzen 7 7445H",
+   "gpu": "GeForce RTX 4050",
+   "gpuW": null,
+   "pulg": 15.6,
+   "res": "1920x1080",
+   "panel": "IPS",
+   "hz": 144,
+   "nits": 300,
+   "color": "62.5% sRGB",
+   "tactil": false,
+   "kg": 2.29,
+   "wh": null,
+   "ramMax": null,
+   "soldada": null,
+   "exacto": false,
+   "fuentes": [
+    {
+     "t": "Ficha: HP 15-fb3022la (BT4F2LA), misma serie",
+     "u": "https://pcb.inc.hp.com/dc/api/productsheet/pe-mx/2103125714/pdf/BT4F2LA.pdf"
+    },
+    {
+     "t": "Ficha: HP 15-fb3019la (BT4F6LA), misma serie",
+     "u": "https://pcb.inc.hp.com/dc/api/productsheet/pe-mx/2103125723/pdf/BT4F6LA.pdf"
+    },
+    {
+     "t": "Éxito: 15-fb3021la",
+     "u": "https://www.exito.com/computador-portatil-gaming-hp-victus-amd-ryzen-7-7445h-ram-16-gb-512-gb-ssd-15-fb3021la-3222047/p"
+    }
+   ]
+  },
+  "MSI Cyborg 15": {
+   "marca": "MSI",
+   "gamer": true,
+   "cpu": "Intel Core i7-12650H",
+   "gpu": "GeForce RTX 4060",
+   "gpuW": 45,
+   "pulg": 15.6,
+   "res": "1920x1080",
+   "panel": "IPS",
+   "hz": 144,
+   "nits": null,
+   "color": "45% NTSC",
+   "tactil": false,
+   "kg": 1.98,
+   "wh": 53.5,
+   "ramMax": 64,
+   "soldada": false,
+   "exacto": false,
+   "aviso": "La ficha de MSI para este número dice 8 GB de RAM y el anuncio 16 GB: confírmalo con el vendedor.",
+   "fuentes": [
+    {
+     "t": "Ficha: MSI Cyborg 15 A12VF-043US (CYBORG1512043)",
+     "u": "https://storage-asset.msi.com/excelSku/us/nb/Cyborg%2015%20A12VF-043US.pdf"
+    },
+    {
+     "t": "Ficha: MSI Cyborg 15 A12VF-1610MY, misma serie",
+     "u": "https://storage-asset.msi.com/specSheet/my/nb/Cyborg%2015%20A12VF-1610MY.pdf"
+    }
+   ]
+  },
+  "HP OmniBook X Flip 14 (Core Ultra 7)": {
+   "marca": "HP",
+   "gamer": false,
+   "cpu": "Intel Core Ultra 7 355",
+   "pulg": 14,
+   "res": "1920x1200",
+   "panel": "OLED",
+   "hz": null,
+   "nits": 300,
+   "color": "95% DCI-P3",
+   "tactil": true,
+   "kg": 1.4,
+   "wh": 59,
+   "ramMax": null,
+   "soldada": true,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha: HP (D3KN6UA)",
+     "u": "https://support.hp.com/us-en/product/product-specs/hp-omnibook-x-flip-14-inch-2-in-1-laptop-next-gen-ai-pc-14-kb0000/model/2103369450?sku=d3kn6ua"
+    },
+    {
+     "t": "Best Buy (14-kb0023dx)",
+     "u": "https://www.bestbuy.com/product/hp-omnibook-x-flip-2-in-1-14-2k-oled-touchscreen-laptop-intel-core-ultra-7-2026-16gb-memory-1tb-ssd-copilot-meteor-silver/JJGWKPCJJ3"
+    },
+    {
+     "t": "Ficha de serie: HP Canadá (14-kb0000ca)",
+     "u": "https://www.hp.com/ca-en/shop/products/laptops/hp-omnibook-x-flip-2-in-1-laptop-next-gen-ai-14-kb0000ca-d4aa3ua-abl"
+    },
+    {
+     "t": "Hoja de serie (Elgiganten)",
+     "u": "https://www.elgiganten.se/document/dv_doc_D1800014084417/1048140/hp-omnibook-x-flip-14-u7-35532512oled-14-copilot-pc.PDF"
+    }
+   ]
+  },
+  "Lenovo ThinkPad P16s Gen 3": {
+   "marca": "Lenovo",
+   "gamer": false,
+   "cpu": "Intel Core Ultra 5 135H",
+   "pulg": 16,
+   "res": "1920x1200",
+   "panel": "IPS",
+   "hz": 60,
+   "nits": null,
+   "color": null,
+   "tactil": null,
+   "kg": 1.82,
+   "wh": null,
+   "ramMax": 96,
+   "soldada": false,
+   "exacto": false,
+   "aviso": "Se vende con y sin gráfica dedicada, y el anuncio no dice cuál es: confírmalo con el vendedor.",
+   "fuentes": [
+    {
+     "t": "Ficha de serie: Lenovo PSREF",
+     "u": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_P16s_Gen_3_Intel/ThinkPad_P16s_Gen_3_Intel_Spec.pdf"
+    }
+   ]
+  },
+  "MSI Thin A15": {
+   "marca": "MSI",
+   "gamer": true,
+   "cpu": "AMD Ryzen 5 7535HS",
+   "gpu": "GeForce RTX 4050",
+   "gpuW": 45,
+   "pulg": 15.6,
+   "res": "1920x1080",
+   "panel": "IPS",
+   "hz": 144,
+   "nits": null,
+   "color": "45% NTSC",
+   "tactil": false,
+   "kg": 1.86,
+   "wh": 52.4,
+   "ramMax": 64,
+   "soldada": false,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha: MSI Thin A15 B7VE-466US (THINA15B7466)",
+     "u": "https://storage-asset.msi.com/excelSku/us/nb/Thin%20A15%20B7VE-466US.pdf"
+    },
+    {
+     "t": "Ficha: MSI Thin A15 B7VE-609HU, misma serie",
+     "u": "https://storage-asset.msi.com/specSheet/hu/nb/Thin%20A15%20B7VE-609HU.pdf"
+    }
+   ]
+  },
+  "Alienware 15": {
+   "marca": "Alienware",
+   "gamer": true,
+   "cpu": "AMD Ryzen 5 220",
+   "gpu": "GeForce RTX 4050",
+   "gpuW": null,
+   "pulg": 15.3,
+   "res": "1920x1200",
+   "panel": null,
+   "hz": 165,
+   "nits": 300,
+   "color": "62.5% sRGB",
+   "tactil": false,
+   "kg": 2.2,
+   "wh": 54,
+   "ramMax": null,
+   "soldada": null,
+   "exacto": false,
+   "fuentes": [
+    {
+     "t": "Ficha: Dell Alienware 15 DA15265 (RTX 4050)",
+     "u": "https://www.dell.com/en-us/shop/dell-laptops/spd/alienware15da15265"
+    }
+   ]
+  },
+  "Lenovo Legion 5 15": {
+   "marca": "Lenovo",
+   "gamer": true,
+   "cpu": "Intel Core i7-13650HX",
+   "gpu": "GeForce RTX 5060",
+   "gpuW": 115,
+   "pulg": 15.1,
+   "res": "2560x1600",
+   "panel": "OLED",
+   "hz": 165,
+   "nits": 500,
+   "color": "100% DCI-P3",
+   "tactil": false,
+   "kg": 1.9,
+   "wh": null,
+   "ramMax": null,
+   "soldada": false,
+   "exacto": false,
+   "fuentes": [
+    {
+     "t": "Ficha: Lenovo PSREF, serie 15IRX10",
+     "u": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IRX10/Legion_5_15IRX10_Spec.PDF"
+    },
+    {
+     "t": "Notebookcheck: 15IRX10 i7-13650HX RTX 5060",
+     "u": "https://www.notebookcheck.net/Lenovo-Legion-5-15IRX10-i7-13650HX-RTX-5060.1096636.0.html"
+    }
+   ]
+  },
+  "Asus Zenbook S16": {
+   "marca": "Asus",
+   "gamer": false,
+   "cpu": "AMD Ryzen AI 9 465",
+   "pulg": 16,
+   "res": "2880x1800",
+   "panel": "OLED",
+   "hz": 120,
+   "nits": 500,
+   "color": "100% DCI-P3",
+   "tactil": true,
+   "kg": 1.5,
+   "wh": 83,
+   "ramMax": 24,
+   "soldada": true,
+   "exacto": false,
+   "fuentes": [
+    {
+     "t": "Ficha: ASUS México Zenbook S16 (UM5606)",
+     "u": "https://www.asus.com/mx/laptops/for-home/zenbook/asus-zenbook-s-16-um5606/techspec/"
+    },
+    {
+     "t": "Ficha: ASUS India",
+     "u": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-s-16-um5606/techspec/"
+    }
+   ]
+  },
+  "Asus Vivobook S14": {
+   "marca": "Asus",
+   "gamer": false,
+   "cpu": "AMD Ryzen AI 5 330",
+   "pulg": 14,
+   "res": "1920x1200",
+   "panel": "OLED",
+   "hz": 60,
+   "nits": 300,
+   "color": "95% DCI-P3",
+   "tactil": null,
+   "kg": 1.4,
+   "wh": 70,
+   "ramMax": null,
+   "soldada": false,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha: ASUS México Vivobook S14 (M3407)",
+     "u": "https://www.asus.com/mx/laptops/for-home/vivobook/asus-vivobook-s14-m3407/techspec/"
+    },
+    {
+     "t": "Ficha: ASUS Suiza Vivobook S14 (M3407)",
+     "u": "https://www.asus.com/ch-en/laptops/for-home/vivobook/asus-vivobook-s14-m3407/techspec/"
+    }
+   ]
+  },
+  "Lenovo V14 G5": {
+   "marca": "Lenovo",
+   "gamer": false,
+   "cpu": "Intel Core 5 210H",
+   "pulg": 14,
+   "res": "1920x1080",
+   "panel": "TN",
+   "hz": 60,
+   "nits": 250,
+   "color": "45% NTSC",
+   "tactil": false,
+   "kg": 1.37,
+   "wh": 47,
+   "ramMax": 32,
+   "soldada": false,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha Cyberpuerta (83GU003ELM)",
+     "u": "https://cdn.cyberpuerta.mx/storage/articles/multimedia/68f/7a4/1ba/68f7a41baebbe4.83698356.pdf"
+    },
+    {
+     "t": "Ficha de serie: Lenovo PSREF",
+     "u": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo/Lenovo_V14_G5_IRL/Lenovo_V14_G5_IRL_Spec.pdf"
+    }
+   ]
+  },
+  "Lenovo IdeaPad Slim 3 15 (Ryzen 7)": {
+   "marca": "Lenovo",
+   "gamer": false,
+   "cpu": "AMD Ryzen 7 5825U",
+   "pulg": 15.6,
+   "res": "1920x1080",
+   "panel": "IPS",
+   "hz": null,
+   "nits": 300,
+   "color": "45% NTSC",
+   "tactil": true,
+   "kg": 1.62,
+   "wh": 47,
+   "ramMax": 16,
+   "soldada": true,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha: Lenovo PSREF (82XM00LMUS)",
+     "u": "https://psref.lenovo.com/Detail/IdeaPad_Slim_3_15ABR8?M=82XM00LMUS"
+    },
+    {
+     "t": "Ficha de serie: Lenovo PSREF",
+     "u": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15ABR8/IdeaPad_Slim_3_15ABR8_Spec.html"
+    },
+    {
+     "t": "Best Buy (82XM00LMUS)",
+     "u": "https://www.bestbuy.com/product/lenovo-ideapad-slim-3-15-6-full-hd-touchscreen-laptop-amd-ryzen-7-5825u-2022-16gb-memory-512gb-ssd-arctic-grey/JJGSH2ZQWS"
+    }
+   ]
+  },
+  "Asus Vivobook 16": {
+   "marca": "Asus",
+   "gamer": false,
+   "cpu": "Intel Core i9-13900H",
+   "pulg": 16,
+   "res": "1920x1200",
+   "panel": "IPS",
+   "hz": 60,
+   "nits": null,
+   "color": "45% NTSC",
+   "tactil": false,
+   "kg": 1.88,
+   "wh": 42,
+   "ramMax": 32,
+   "soldada": false,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "ASUS EE. UU.: F1605VA-WS96",
+     "u": "https://asus.com/us/laptops/for-home/vivobook/vivobook-16-laptop-f1605/where-to-buy"
+    },
+    {
+     "t": "Ficha: ASUS EE. UU. F1605",
+     "u": "https://www.asus.com/us/laptops/for-home/vivobook/vivobook-16-laptop-f1605/techspec/"
+    }
+   ]
+  },
+  "Asus Zenbook 14 (Core Ultra 5)": {
+   "marca": "Asus",
+   "gamer": false,
+   "cpu": "Intel Core Ultra 5 225H",
+   "pulg": 14,
+   "res": "1920x1200",
+   "panel": "OLED",
+   "hz": 60,
+   "nits": 400,
+   "color": "100% DCI-P3",
+   "tactil": null,
+   "kg": 1.28,
+   "wh": 75,
+   "ramMax": 16,
+   "soldada": true,
+   "exacto": false,
+   "fuentes": [
+    {
+     "t": "Ficha: ASUS México Zenbook 14 (UX3405)",
+     "u": "https://www.asus.com/mx/laptops/for-home/zenbook/asus-zenbook-14-oled-ux3405/techspec/"
+    },
+    {
+     "t": "Kakaku: UX3405CA con 225H",
+     "u": "https://kakaku.com/item/J0000047221/spec/"
+    }
+   ]
+  },
+  "Asus Vivobook 15 (Ryzen 5)": {
+   "marca": "Asus",
+   "gamer": false,
+   "cpu": "AMD Ryzen 5 150",
+   "pulg": 15.6,
+   "res": "1920x1080",
+   "panel": "IPS",
+   "hz": 60,
+   "nits": 250,
+   "color": "45% NTSC",
+   "tactil": false,
+   "kg": 1.7,
+   "wh": 42,
+   "ramMax": 24,
+   "soldada": false,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Abasteo: D1502NAQ-R58512",
+     "u": "https://www.abasteo.mx/Desktop-y-Portatiles/Laptops/Laptop-ASUS-Vivobook-15-15-6-1920x1080-Full-HD-AMD-Ryzen-5-150-16GB-512GB-SSD-Windows-11-Home-Espanol.html"
+    },
+    {
+     "t": "Ficha: ASUS M1502NAQ",
+     "u": "https://www.asus.com/bt/laptops/for-home/vivobook/vivobook-15-m1502/techspec/"
+    }
+   ]
+  },
+  "HP OmniBook 5 16": {
+   "marca": "HP",
+   "gamer": false,
+   "cpu": "Intel Core Ultra 7 355",
+   "pulg": 16,
+   "res": "1920x1200",
+   "panel": null,
+   "hz": null,
+   "nits": null,
+   "color": null,
+   "tactil": true,
+   "kg": 1.63,
+   "wh": 68,
+   "ramMax": null,
+   "soldada": false,
+   "exacto": false,
+   "fuentes": [
+    {
+     "t": "Ficha de serie: HP (16-cd0000)",
+     "u": "https://support.hp.com/us-en/document/ish_14094736-14094776-16"
+    },
+    {
+     "t": "DeviceBeast",
+     "u": "https://devicebeast.com/laptops/hp-omnibook-5-16-cd0000"
+    }
+   ]
+  },
+  "Lenovo IdeaPad Slim 3x 15": {
+   "marca": "Lenovo",
+   "gamer": false,
+   "cpu": "Snapdragon X X1-26-100",
+   "pulg": 15.3,
+   "res": "1920x1200",
+   "panel": "IPS",
+   "hz": 60,
+   "nits": 300,
+   "color": "45% NTSC",
+   "tactil": null,
+   "kg": 1.55,
+   "wh": null,
+   "ramMax": 24,
+   "soldada": true,
+   "exacto": false,
+   "aviso": "Usa Windows para procesador ARM: revisa que tus programas sean compatibles.",
+   "fuentes": [
+    {
+     "t": "Ficha de serie: Lenovo PSREF",
+     "u": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15Q8X10/IdeaPad_Slim_3_15Q8X10_Spec.pdf"
+    }
+   ]
+  },
+  "Dell 16 Plus 2 en 1": {
+   "marca": "Dell",
+   "gamer": false,
+   "cpu": "Intel Core Ultra 7 256V",
+   "pulg": 16,
+   "res": "1920x1200",
+   "panel": null,
+   "hz": 60,
+   "nits": 300,
+   "color": null,
+   "tactil": true,
+   "kg": 2.05,
+   "wh": 64,
+   "ramMax": 16,
+   "soldada": true,
+   "exacto": true,
+   "fuentes": [
+    {
+     "t": "Ficha de serie: Dell",
+     "u": "https://www.dell.com/en-us/shop/cty/spd/dellplus162n1laptopdb06250"
+    },
+    {
+     "t": "Best Buy (LDB06250-7144BLU-PUS)",
+     "u": "https://www.bestbuy.com/site/-/6620392.p?cmp=RMX"
+    }
+   ]
+  }
+ },
+ "versiones": [
+  {
+   "id": "14",
+   "modelo": "MacBook Air 13 M5",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "22",
+   "modelo": "MacBook Air 13 M5",
+   "ram": 16,
+   "gb": 1024
+  },
+  {
+   "id": "75",
+   "modelo": "MacBook Air 13 M5",
+   "ram": 24,
+   "gb": 1024
+  },
+  {
+   "id": "30",
+   "modelo": "Acer Nitro V 16S AI",
+   "ram": 32,
+   "gb": 1024
+  },
+  {
+   "id": "53",
+   "modelo": "HP OmniBook 7 17",
+   "ram": 32,
+   "gb": 1024
+  },
+  {
+   "id": "54",
+   "modelo": "Lenovo Legion Pro 7 16",
+   "ram": 32,
+   "gb": 1024
+  },
+  {
+   "id": "73",
+   "modelo": "MacBook Pro 14 M5",
+   "ram": 16,
+   "gb": 1024
+  },
+  {
+   "id": "74",
+   "modelo": "MacBook Neo 13",
+   "ram": 8,
+   "gb": 512
+  },
+  {
+   "id": "ml_MLM1066172746",
+   "modelo": "MacBook Neo 13",
+   "ram": 8,
+   "gb": 512
+  },
+  {
+   "id": "92",
+   "modelo": "MacBook Neo 13",
+   "ram": 8,
+   "gb": 256
+  },
+  {
+   "id": "77",
+   "modelo": "MacBook Neo 13",
+   "ram": 8,
+   "gb": 256
+  },
+  {
+   "id": "ml_MLM1066172675",
+   "modelo": "MacBook Neo 13",
+   "ram": 8,
+   "gb": 256
+  },
+  {
+   "id": "ml_MLM1066172677",
+   "modelo": "MacBook Neo 13",
+   "ram": 8,
+   "gb": 256
+  },
+  {
+   "id": "110",
+   "modelo": "MacBook Neo 13",
+   "ram": 8,
+   "gb": 256
+  },
+  {
+   "id": "106",
+   "modelo": "MacBook Neo 13",
+   "ram": 8,
+   "gb": 256
+  },
+  {
+   "id": "91",
+   "modelo": "Lenovo LOQ 15",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "101",
+   "modelo": "Lenovo IdeaPad 5 2 en 1 14",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "107",
+   "modelo": "Asus Vivobook S16 (Ryzen 7)",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "112",
+   "modelo": "HP Victus 15 (Ryzen 5)",
+   "ram": 8,
+   "gb": 512
+  },
+  {
+   "id": "117",
+   "modelo": "Dell 14 Plus 2 en 1",
+   "ram": 16,
+   "gb": 1024
+  },
+  {
+   "id": "120",
+   "modelo": "Asus Vivobook S16 (Ryzen 5)",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "121",
+   "modelo": "Lenovo Legion 5 16",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "129",
+   "modelo": "Lenovo IdeaPad Slim 3 15",
+   "ram": 24,
+   "gb": 1024
+  },
+  {
+   "id": "136",
+   "modelo": "Asus Vivobook 15 (Core 5)",
+   "ram": 8,
+   "gb": 512
+  },
+  {
+   "id": "140",
+   "modelo": "HP OmniBook X Flip 14 (Core Ultra 5)",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "141",
+   "modelo": "Asus Zenbook 14 (Ryzen AI 5)",
+   "ram": 32,
+   "gb": 512
+  },
+  {
+   "id": "165",
+   "modelo": "Asus Zenbook 14 (Ryzen AI 5)",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "147",
+   "modelo": "HP ProBook 4 G1a 16",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "150",
+   "modelo": "HP Victus 15 (Ryzen 7)",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "156",
+   "modelo": "MSI Cyborg 15",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "160",
+   "modelo": "HP OmniBook X Flip 14 (Core Ultra 7)",
+   "ram": 16,
+   "gb": 1024
+  },
+  {
+   "id": "166",
+   "modelo": "Lenovo ThinkPad P16s Gen 3",
+   "ram": 32,
+   "gb": 1024
+  },
+  {
+   "id": "167",
+   "modelo": "MSI Thin A15",
+   "ram": 8,
+   "gb": 512
+  },
+  {
+   "id": "177",
+   "modelo": "Alienware 15",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "185",
+   "modelo": "Lenovo Legion 5 15",
+   "ram": 32,
+   "gb": 1024
+  },
+  {
+   "id": "186",
+   "modelo": "Asus Zenbook S16",
+   "ram": 24,
+   "gb": 512
+  },
+  {
+   "id": "187",
+   "modelo": "Asus Vivobook S14",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "189",
+   "modelo": "Lenovo V14 G5",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "190",
+   "modelo": "Lenovo IdeaPad Slim 3 15 (Ryzen 7)",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "ml_MLM54489352",
+   "modelo": "Asus Vivobook 16",
+   "ram": 16,
+   "gb": 1024
+  },
+  {
+   "id": "ml_MLM69533291",
+   "modelo": "Asus Zenbook 14 (Core Ultra 5)",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "ml_MLM80256211",
+   "modelo": "Asus Vivobook 15 (Ryzen 5)",
+   "ram": 16,
+   "gb": 512
+  },
+  {
+   "id": "ml_MLM80023002",
+   "modelo": "HP OmniBook 5 16",
+   "ram": 24,
+   "gb": 1024
+  },
+  {
+   "id": "ml_MLM53516976",
+   "modelo": "Lenovo IdeaPad Slim 3x 15",
+   "ram": 24,
+   "gb": 512
+  },
+  {
+   "id": "ml_MLM53983379",
+   "modelo": "Dell 16 Plus 2 en 1",
+   "ram": 16,
+   "gb": 1024
+  }
+ ]
+}

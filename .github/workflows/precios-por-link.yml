@@ -226,6 +226,12 @@ jobs:
       - name: Volver a calificar los mejores celulares
         run: node scripts/generar-top-celulares.mjs
 
+      # Lo mismo para las 30 mejores laptops. Si no puede armarse deja la página como estaba: no
+      # vale la pena perder los precios del día por ella.
+      - name: Volver a calificar las mejores laptops
+        continue-on-error: true
+        run: node scripts/generar-top-laptops.mjs
+
       # Guías de Amazon (plantilla cg): esconde del HTML el producto marcado disponible:false
       # (agotado o pausado en Amazon) y restaura el que vuelva. Sin API, la bandera se pone a mano.
       - name: Esconder de las guías de Amazon los productos no disponibles

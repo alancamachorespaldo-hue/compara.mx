@@ -119,6 +119,13 @@ jobs:
         if: ${{ inputs.aplicar }}
         run: node scripts/generar-top-celulares.mjs
 
+      # Lo mismo para las 30 mejores laptops. Si no puede armarse deja la página como estaba: no
+      # vale la pena perder los precios del día por ella.
+      - name: Volver a calificar las mejores laptops
+        if: ${{ inputs.aplicar }}
+        continue-on-error: true
+        run: node scripts/generar-top-laptops.mjs
+
       # El catalogo minimo que lee /avisos/ (nombre, foto, precio y enlace por
       # producto). Faltaba aqui: hasta el 23-dic-2026 solo corria en
       # precios-por-link.yml, asi que un producto recien publicado no tenia ficha

@@ -544,6 +544,15 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   abre «Filtrar» en la barra pegajosa. Precio y nota se miden en LA MISMA versión que cumple la capacidad:
   las otras capacidades con nota salen como «También en 512 GB» (`otras()`) y la que cumple se resalta. La
   tarjeta se acomoda por el ancho de su lista (`@container lista`), no de la pantalla.
+- **Las 30 mejores laptops (`/guias/laptops/mejores-laptops-mexico/`, 28-dic-2026).** Gemela del top de celulares: la escribe
+  `generar-top-laptops.mjs` y no se edita a mano. Dos grupos que NO se comparan entre sí, 22 normales y 8
+  gamer (`TOPE`), cada uno con sus pesos. Las características, las fuentes, las pruebas de NanoReview y la
+  recta del precio esperado viven en `scripts/notas-laptops.json`; una laptop nueva se verifica y se agrega
+  ahí. Corre en los mismos tres workflows, con `continue-on-error`. Comparte `cmx-top.js` y `cmx-top.css`:
+  lo que cambia de una página a otra va en `#tc-cfg`. HONOR no entra por ahora: sus cinco MagicBook están
+  agotadas o sin confirmar, y no llegarían al 7.
+- **El botón de avisos dice «Recibir aviso si baja» (28-dic-2026)**, con el icono `baja`, y encendido «Aviso
+  activado». Antes «Avísame si baja» se leía como que la persona tenía que avisarnos.
 - `sync-guias-retirados.js [--aplicar] [--guia=<trozo de la ruta>]` — **un producto que se muere no
   puede tumbar la corrida de precios**. Cuando `precios-por-link.mjs` borra un producto, este sale
   del array de su página; si alguna guía lo anunciaba, su ficha se queda apuntando a un `modeloBase`
