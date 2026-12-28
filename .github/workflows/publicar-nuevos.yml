@@ -195,7 +195,7 @@ jobs:
           # Un archivo por categoría de la bandeja, y el catálogo de avisos de una categoría
           # que aún no lo tenía (le pasó a bici-ruta el 23-dic-2026): `-u` solo ve los que ya
           # están versionados, y al publicar puede aparecer uno nuevo.
-          git add scripts/centro-bandeja assets/data/buscador.json assets/data/avisos 2>/dev/null || true
+          git add scripts/centro-bandeja assets/data/buscador.json assets/data/categorias.json assets/data/avisos 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios: ningún producto entró."
             exit 0

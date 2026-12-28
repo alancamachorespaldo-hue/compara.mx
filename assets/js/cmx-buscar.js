@@ -63,7 +63,7 @@
     return '<article class="cl-card bu-card">'
       + (img
         ? '<div class="cl-card-img"><img src="' + esc(img) + '" alt="' + nom + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>'
-        : '<div class="cl-card-img bu-noimg" aria-hidden="true">' + cat.ic + '</div>')
+        : '<div class="cl-card-img bu-noimg" aria-hidden="true">' + vis(cat.u) + '</div>')
       + '<h3 class="cl-card-name">' + nom + '</h3>'
       + '<p class="bu-cat">' + esc(cat.t) + (p.marca ? ' · ' + esc(p.marca) : '') + '</p>'
       + '<div class="cl-price' + (honor ? ' cl-price--honor' : '') + '">'
@@ -77,6 +77,9 @@
       + '<a class="bu-ficha" href="' + esc(verFicha) + '" data-ficha="' + esc(cat.k) + '">Ver la ficha y su histórico &rsaquo;</a>'
       + '</article>';
   }
+
+  /* La foto de la categoría (js/categorias.js), que comparten las cajas de búsqueda. */
+  function vis(u) { return window.CMX_VIS ? window.CMX_VIS(u) : ''; }
 
   /* La palabra que se le pasa al filtro de texto del listado. */
   function filtroListado(q) {
@@ -111,7 +114,7 @@
       + ', con su precio y el enlace a la tienda.</p>';
 
     indice.innerHTML = res.cats.map(function (f) {
-      return '<a class="bu-chip" href="#bu-' + esc(f.cat.k) + '">' + f.cat.ic + ' ' + esc(f.cat.t)
+      return '<a class="bu-chip" href="#bu-' + esc(f.cat.k) + '">' + vis(f.cat.u) + esc(f.cat.t)
         + ' <b>' + f.items.length + '</b></a>';
     }).join('');
 
@@ -129,7 +132,7 @@
           + (filtro === q ? ' con este filtro' : ' con «' + esc(filtro) + '»') + ' &rsaquo;</a>'
         : '<a class="bu-sec-link" href="' + esc(c.u) + '">Ir a ' + esc(c.t) + ' &rsaquo;</a>';
       return '<section class="bu-sec" id="bu-' + esc(c.k) + '" data-cat="' + esc(c.k) + '">'
-        + '<header class="bu-sec-hd"><h2>' + c.ic + ' ' + esc(c.t) + ' <em>' + n + (n === 1 ? ' producto' : ' productos') + '</em></h2>'
+        + '<header class="bu-sec-hd"><h2>' + vis(c.u) + esc(c.t) + ' <em>' + n + (n === 1 ? ' producto' : ' productos') + '</em></h2>'
         + verTodos + '</header>'
         + '<div class="cl-grid bu-grid" data-grid="' + esc(c.k) + '"></div>'
         + (n > TOPE_INICIAL ? '<button type="button" class="bu-mas" data-mas="' + esc(c.k) + '">Ver más de ' + esc(c.t) + ' (' + (n - TOPE_INICIAL) + ')</button>' : '')
@@ -193,7 +196,7 @@
     var caja = $('bu-todas');
     if (!caja || !window.CMX_CATS) return;
     caja.innerHTML = window.CMX_CATS.map(function (c) {
-      return '<a class="bu-chip" href="' + esc(c.url) + '">' + c.icon + ' ' + esc(c.name) + '</a>';
+      return '<a class="bu-chip" href="' + esc(c.url) + '">' + vis(c.url) + esc(c.name) + '</a>';
     }).join('');
   }
 
@@ -204,7 +207,7 @@
     var t = String(q).toLowerCase(), c = (window.CMX_CATS || []).filter(function (x) {
       return x.url.indexOf('/tiendas/') === 0 && (x.tags || []).some(function (g) { return (' ' + t + ' ').indexOf(' ' + g + ' ') > -1; });
     })[0];
-    if (c) $('bu-indice').insertAdjacentHTML('afterbegin', '<a class="bu-chip" href="' + esc(c.url) + '">' + esc(c.icon) + ' Ver la tienda: ' + esc(c.name) + '</a>');
+    if (c) $('bu-indice').insertAdjacentHTML('afterbegin', '<a class="bu-chip" href="' + esc(c.url) + '">' + vis(c.url) + 'Ver la tienda: ' + esc(c.name) + '</a>');
   }
 
   function buscar(q) {
@@ -249,7 +252,7 @@
 
     sh.innerHTML = '<h3>Ir a una categoría de tus resultados</h3>' + dock.filas.map(function (f) {
       return '<a href="#bu-' + esc(f.cat.k) + '" data-salta="' + esc(f.cat.k) + '">'
-        + '<span>' + esc(f.cat.ic || '🔎') + '</span><span>' + esc(f.cat.t) + '</span>'
+        + vis(f.cat.u) + '<span>' + esc(f.cat.t) + '</span>'
         + '<b>' + f.items.length + '</b></a>';
     }).join('');
     marcarActual(true);
@@ -276,7 +279,7 @@
     dock.actual = i;
     var c = dock.filas[i].cat, go = $('bu-dock-go');
     go.href = c.u;
-    go.innerHTML = '<span>' + esc(c.ic || '🔎') + '</span><span>Ir a ' + esc(c.t) + '</span><span>&rsaquo;</span>';
+    go.innerHTML = vis(c.u) + '<span>Ir a ' + esc(c.t) + '</span><span>&rsaquo;</span>';
     go.setAttribute('data-k', c.k);
   }
 

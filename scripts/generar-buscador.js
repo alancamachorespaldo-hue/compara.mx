@@ -20,7 +20,8 @@
  *
  * NO lleva imágenes a propósito: son ~3,000 productos y una URL de foto pesa
  * más que el nombre, así que el índice pasaría de ~200 KB a ~450 KB para
- * enseñar seis miniaturas. El buscador pinta el icono de la categoría.
+ * enseñar seis miniaturas. El buscador saca la foto de cada producto de
+ * `assets/data/avisos/` y la de la categoría de `assets/img/categorias/`.
  *
  * Correrlo después de `sync-pausas.js`, en el workflow de precios.
  */
@@ -78,6 +79,29 @@ function campo(html, nombre) {
   return m ? m[1] : '';
 }
 
+/* Las cuentas que enseña el buscador junto a cada categoría: las TARJETAS que se ven en su
+   listado (una familia es una, y lo de Temu también cuenta) y cuántas bajaron de precio, con la
+   misma regla que su filtro «Bajó de precio» (assets/js/price-drops.js). */
+const bajadas = JSON.parse(fs.readFileSync(path.join(RAIZ, 'assets', 'data', 'bajadas.json'), 'utf8')).categorias || {};
+const HACE_30 = Date.now() - 30 * 864e5;
+const rutas = {};
+function contar(clave, url, html, tarjetas, precios) {
+  const con = new Set();
+  for (const d of bajadas[clave] || []) {
+    const v = precios.get(String(d.id));
+    if (!v || d.plataforma === 'amazon' || (d.fecha && Date.parse(d.fecha) < HACE_30)) continue;
+    if (typeof v.precio === 'number' && Math.abs(v.precio - d.ahora) > 1) continue;
+    con.add(v.tarjeta);
+  }
+  const temu = /\/\*TEMU:start[\s\S]*?\*\/([\s\S]*?)\/\*TEMU:end/.exec(html);
+  const n = tarjetas.size + (temu ? (temu[1].match(/\{"id":"temu-/g) || []).length : 0);
+  // El mismo número sube a sus portadas: /electrodomesticos/cafeteras/ suma en /electrodomesticos/.
+  const partes = url.split('/').filter(Boolean);
+  const suben = partes.map((_, i) => '/' + partes.slice(0, i + 1).join('/') + '/');
+  if (partes[0] === 'bicicletas') suben[0] = '/bicis/';
+  for (const u of suben) { rutas[u] = rutas[u] || [0, 0]; rutas[u][0] += n; rutas[u][1] += con.size; }
+}
+
 const cats = [];
 const prods = [];
 let ocultos = 0;
@@ -112,7 +136,7 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
   const planos = [];
   for (const p of r.datos) {
     if (Array.isArray(p.variantes) && p.variantes.length) {
-      for (const v of p.variantes) planos.push({ ...p, ...v, nombre: v.nombre || p.nombre });
+      for (const v of p.variantes) planos.push({ ...p, ...v, nombre: v.nombre || p.nombre, _tarjeta: p.id || p.modeloBase || p.nombre });
     } else planos.push(p);
   }
 
@@ -126,6 +150,7 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
 
   const ci = cats.length;
   let n = 0;
+  const tarjetas = new Set(), precios = new Map();
   for (const crudo of planos) {
     if (crudo.id == null) continue;
     const p = trasPausa(crudo, pausas[crudo.id]);
@@ -137,9 +162,13 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
     if (!nombre) continue;
     prods.push([ci, idxMarca(p.marca || MARCA_FIJA[clave]), String(p.id), nombre.slice(0, 140), precio]);
     n++;
+    const tarjeta = String(crudo._tarjeta || p.id);
+    tarjetas.add(tarjeta);
+    precios.set(String(p.id), { tarjeta, precio: p.precioML ?? p.precio });
   }
   if (!n) { saltadas.push(clave + ' (sin productos visibles)'); continue; }
 
+  contar(clave, url, htmlDestino, tarjetas, precios);
   cats.push({
     k: clave,
     t: cat.titulo || clave,
@@ -167,6 +196,7 @@ const salida = {
 if (aplicar) {
   fs.mkdirSync(path.dirname(SALIDA), { recursive: true });
   fs.writeFileSync(SALIDA, JSON.stringify(salida) + '\n');
+  fs.writeFileSync(path.join(RAIZ, 'assets', 'data', 'categorias.json'), JSON.stringify({ generado: salida.generado, rutas }) + '\n');
 }
 
 const kb = (JSON.stringify(salida).length / 1024).toFixed(0);

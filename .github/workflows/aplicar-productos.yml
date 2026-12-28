@@ -167,7 +167,7 @@ jobs:
           git add -u
           # Y por nombre lo que puede ser NUEVO, que `-u` no ve: el archivo de una categoría de
           # la bandeja y el catálogo de avisos de una que aún no lo tenía.
-          git add scripts/centro-bandeja assets/data/buscador.json assets/data/avisos 2>/dev/null || true
+          git add scripts/centro-bandeja assets/data/buscador.json assets/data/categorias.json assets/data/avisos 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios: ningún producto se movió (puede que el tope de salto los frenara; mira el paso de arriba)."
             exit 0

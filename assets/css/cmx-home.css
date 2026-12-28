@@ -27,7 +27,13 @@ body { background: #fff; color: var(--hm-text); }
 .hm-search button { flex-shrink: 0; height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--hm-green-action); color: #fff; font: 700 17px 'Asap', system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 .hm-search button:hover { background: var(--hm-green); }
 .hm-search:focus-within { outline: 3px solid rgba(255,255,255,.55); outline-offset: 2px; }
-.hm-search-wrap .search-dropdown { top: calc(100% + 8px); border-radius: 16px; max-height: 340px; overflow-y: auto; }
+.hm-search-wrap .search-dropdown { top: calc(100% + 8px); border-radius: 16px; max-height: 420px; overflow-y: auto; }
+.hm-search-wrap .search-dropdown a { padding: 8px 14px; gap: 12px; }
+.sd-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); padding: 4px 4px 10px; }
+.sd-g { grid-column: 1 / -1; padding: 12px 14px 4px; font-size: 15px; font-weight: 800; color: #0F172A; letter-spacing: -.01em; }
+.sd-nada { margin: 0; padding: 0 16px 16px; font-size: 14px; color: #64748b; }
+.hm-search-wrap .cmx-cv:empty { display: none; }
+.hm-hero:has(.search-dropdown.open) { overflow-x: clip; overflow-y: visible; z-index: 5; }
 
 /* Composición de productos: fotos reales (fondo blanco) fundidas sobre un halo claro */
 .hm-art { position: relative; height: 300px; align-self: end; }

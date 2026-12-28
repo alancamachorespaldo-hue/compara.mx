@@ -58,8 +58,122 @@ window.CMX_SUBS = [
   { name: 'Controles',   sub: 'Para consola y PC',                icon: '🎮', url: '/videojuegos/controles/',      tags: ['control','joystick','gamepad'] },
   { name: 'Teclados y mouse gamer', sub: 'Mecánicos, inalámbricos y kits', icon: '⌨️', url: '/videojuegos/teclados-mouse/', tags: ['teclado','mouse','raton','ratón','teclado mecanico','mouse gamer','teclado gamer','razer','logitech','redragon','aula'] },
   { name: 'Juegos',      sub: 'Físicos y digitales',              icon: '👾', url: '/videojuegos/juegos/',         tags: ['juego','videojuego'] },
-  { name: 'Televisiones', sub: '4K, Full HD, QLED y OLED',        icon: '📺', url: '/entretenimiento/televisiones/', tags: ['television','televisor','tv','pantalla','smart tv','4k','qled','oled','hisense','tcl','samsung','lg','roku tv','google tv'] }
+  { name: 'Televisiones', sub: '4K, Full HD, QLED y OLED',        icon: '📺', url: '/entretenimiento/televisiones/', tags: ['television','televisor','tv','pantalla','smart tv','4k','qled','oled','hisense','tcl','samsung','lg','roku tv','google tv'] },
+  { name: 'Lavadoras', sub: 'Automáticas, semiautomáticas y de carga frontal', icon: '🧺', url: '/electrodomesticos/lavadoras/', tags: ['lavadora','lavadoras','lavasecadora'] },
+  { name: 'Bicis eléctricas', sub: 'Urbanas, plegables y scooters', icon: '🚲', url: '/bicicletas/bici-electricas/', tags: ['bici electrica','ebike','e-bike','scooter'] },
+  { name: 'Bicis de montaña', sub: 'Rodada, velocidades y suspensión', icon: '🚵', url: '/bicicletas/bici-montana/', tags: ['mtb','bici de montana','montana'] },
+  { name: 'Bicis gravel y ruta', sub: 'Para asfalto y terracería', icon: '🚴', url: '/bicicletas/bici-ruta/', tags: ['gravel','ruta','bici de ruta'] }
 ];
+
+/* ── Cómo se VE cada categoría en los buscadores (28-dic-2026) ───────────────
+   Una foto de producto y sus cuentas, en vez de un emoticón. Lo usan las tres
+   cajas de búsqueda y /buscar/. Las fotos son miniaturas propias
+   (assets/img/categorias/); las cuentas las escribe scripts/generar-buscador.js
+   en assets/data/categorias.json con cada corrida de datos. Una categoría sin
+   foto sale con un icono de línea, nunca con un hueco. */
+window.CMX_FOTO = {
+  '/laptops/': 'laptops', '/suplementos/': 'suplementos', '/bicis/': 'hub-bicis', '/celulares/': 'celulares',
+  '/celulares/android/': 'celulares_android', '/celulares/iphone/': 'celulares_iphone',
+  '/electrodomesticos/': 'electrodomesticos', '/electrodomesticos/freidoras/': 'freidoras', '/electrodomesticos/microondas/': 'microondas',
+  '/electrodomesticos/cafeteras/': 'cafeteras', '/electrodomesticos/estufas/': 'estufas', '/electrodomesticos/refrigeradores/': 'refrigeradores',
+  '/electrodomesticos/lavadoras/': 'lavadoras', '/electrodomesticos/ollas/': 'ollas',
+  '/suplementos/proteina/': 'proteina', '/suplementos/creatina/': 'creatina', '/suplementos/magnesio/': 'magnesio',
+  '/suplementos/omega3/': 'omega3', '/suplementos/complejo-b/': 'complejo_b',
+  '/videojuegos/': 'videojuegos', '/videojuegos/consolas/': 'videojuegos_consolas', '/videojuegos/controles/': 'videojuegos_controles',
+  '/videojuegos/teclados-mouse/': 'videojuegos_teclados_mouse', '/videojuegos/juegos/': 'videojuegos_juegos',
+  '/tecnologia/': 'tecnologia', '/tecnologia/bocinas/': 'tecnologia_bocinas', '/tecnologia/audifonos/': 'tecnologia_audifonos',
+  '/tecnologia/smartwatches/': 'tecnologia_smartwatches', '/tecnologia/tablets/': 'tecnologia_tablets', '/tecnologia/lentes-inteligentes/': 'tecnologia_lentes',
+  '/entretenimiento/': 'entretenimiento', '/entretenimiento/streaming/': 'streaming', '/entretenimiento/televisiones/': 'televisiones',
+  '/bicicletas/bici-electricas/': 'bicis', '/bicicletas/bici-montana/': 'bicisMontana', '/bicicletas/bici-ruta/': 'bicisGravelRuta',
+  '/hogar/': 'hogar', '/hogar/salas/': 'hogar_salas', '/mascotas/': 'mascotas', '/mascotas/perros/': 'perros',
+  '/mascotas/perros/croquetas/': 'mascotas_perros_croquetas', '/mascotas/perros/suplementos/': 'mascotas_perros_suplementos',
+  '/mascotas/perros/transportadoras/': 'mascotas_perros_transportadoras', '/mascotas/perros/juguetes/': 'mascotas_perros_juguetes', '/mascotas/perros/ropa/': 'mascotas_perros_ropa',
+  '/pokemon/': 'pokemon', '/pokemon/tarjetas-tcg/': 'pokemon_tarjetas', '/pokemon/peluches/': 'pokemon_peluches', '/pokemon/tazos/': 'pokemon_tazos'
+};
+
+/* El orden en que se enseñan sin escribir nada. Lo que no esté aquí sale al final, en «Más». */
+window.CMX_GRUPOS = [
+  { t: 'Celulares', u: '/celulares/', de: ['/celulares/android/', '/celulares/iphone/'] },
+  { t: 'Tecnología', u: '/tecnologia/', de: ['/laptops/', '/tecnologia/tablets/', '/tecnologia/audifonos/', '/tecnologia/smartwatches/', '/tecnologia/bocinas/', '/tecnologia/lentes-inteligentes/'] },
+  { t: 'Electrodomésticos', u: '/electrodomesticos/', de: ['/electrodomesticos/cafeteras/', '/electrodomesticos/freidoras/', '/electrodomesticos/microondas/', '/electrodomesticos/refrigeradores/', '/electrodomesticos/lavadoras/', '/electrodomesticos/estufas/', '/electrodomesticos/ollas/'] },
+  { t: 'Entretenimiento', u: '/entretenimiento/', de: ['/entretenimiento/televisiones/', '/entretenimiento/streaming/'] },
+  { t: 'Videojuegos', u: '/videojuegos/', de: ['/videojuegos/consolas/', '/videojuegos/juegos/', '/videojuegos/controles/', '/videojuegos/teclados-mouse/'] },
+  { t: 'Suplementos', u: '/suplementos/', de: ['/suplementos/proteina/', '/suplementos/creatina/', '/suplementos/magnesio/', '/suplementos/omega3/', '/suplementos/complejo-b/'] },
+  { t: 'Bicicletas', u: '/bicis/', de: ['/bicicletas/bici-electricas/', '/bicicletas/bici-montana/', '/bicicletas/bici-ruta/'] },
+  { t: 'Mascotas', u: '/mascotas/', de: ['/mascotas/perros/croquetas/', '/mascotas/perros/suplementos/', '/mascotas/perros/transportadoras/', '/mascotas/perros/juguetes/', '/mascotas/perros/ropa/'] },
+  { t: 'Hogar', u: '/hogar/', de: ['/hogar/salas/'] },
+  { t: 'Pokémon', u: '/pokemon/', de: ['/pokemon/tarjetas-tcg/', '/pokemon/peluches/', '/pokemon/tazos/'] },
+  { t: 'Tiendas', u: '/tiendas/', de: ['/tiendas/mercado-libre/', '/tiendas/temu/', '/tiendas/honor/', '/tiendas/amazon/'] },
+  { t: 'Herramientas', u: '', de: ['/precios/', '/alertas/', '/esim/', '/guias-compra/'] }
+];
+
+(function () {
+  var LOGO = { '/tiendas/temu/': '/assets/img/tiendas/temu.png', '/tiendas/honor/': '/assets/img/tiendas/honor.svg', '/tiendas/mercado-libre/': '/logomercado-ic.png' };
+  var T = {
+    lupa: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    tienda: '<path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10h18M9 20v-6h6v6"/>',
+    curva: '<path d="M4 4v16h16M7 9l4 4 3-3 5 6"/>',
+    aviso: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+    globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    guia: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6"/>',
+    caja: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>'
+  };
+  var IC = { '/tiendas/': 'tienda', '/tiendas/amazon/': 'guia', '/precios/': 'curva', '/alertas/': 'aviso', '/esim/': 'globo', '/guias-compra/': 'guia', buscar: 'lupa' };
+  var D = null, P = null;
+  function num(n) { return Number(n).toLocaleString('es-MX'); }
+
+  /* El cuadro de la izquierda: foto, logo de la tienda o icono de línea. */
+  window.CMX_VIS = function (url) {
+    var f = window.CMX_FOTO[url], src = f ? '/assets/img/categorias/' + f + '.webp' : LOGO[url];
+    return '<span class="cmx-cv' + (src ? '' : ' cmx-cv--ic') + '" aria-hidden="true">' + (src
+      ? '<img src="' + src + '" alt="" loading="lazy" decoding="async">'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + T[IC[url] || 'caja'] + '</svg>') + '</span>';
+  };
+  /* [productos, cuántos bajaron de precio] o null si no se sabe. */
+  window.CMX_NUM = function (url) { return D && D.rutas[url] || null; };
+  /* «163 productos · 66 bajaron de precio»; sin cuentas, la descripción de siempre. */
+  window.CMX_META = function (url, sub) {
+    var n = window.CMX_NUM(url);
+    if (!n) return String(sub || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    return num(n[0]) + (n[0] === 1 ? ' producto' : ' productos')
+      + (n[1] ? '<i class="cmx-cb">' + num(n[1]) + (n[1] === 1 ? ' bajó de precio' : ' bajaron de precio') + '</i>' : '');
+  };
+  window.CMX_CARGA = function (fn) {
+    if (D) { fn(); return; }
+    if (!P) P = fetch('/assets/data/categorias.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { D = j && j.rutas ? j : null; }).catch(function () {});
+    P.then(function () { if (D) fn(); });
+  };
+
+  /* Un producto lleva SU foto, nunca la de la categoría: sería enseñar otro producto. Sale del
+     catálogo de /avisos/ (el índice del buscador no trae fotos) y se rellena al llegar. */
+  var CAT = {};
+  window.CMX_VIS_PROD = function (p) {
+    return '<span class="cmx-cv" aria-hidden="true" data-fk="' + String(p.cat.f || p.cat.k).replace(/"/g, '') + '" data-fi="' + String(p.id).replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"></span>';
+  };
+  window.CMX_FOTOS_PROD = function (raiz) {
+    [].forEach.call(raiz.querySelectorAll('.cmx-cv[data-fk]'), function (el) {
+      var k = el.getAttribute('data-fk');
+      CAT[k] = CAT[k] || fetch('/assets/data/avisos/' + encodeURIComponent(k) + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      CAT[k].then(function (j) {
+        var it = j && j.items && j.items[el.getAttribute('data-fi')];
+        if (!it || !it.i || el.firstChild) return;
+        var im = document.createElement('img');
+        im.alt = ''; im.decoding = 'async'; im.referrerPolicy = 'no-referrer';
+        im.src = /mlstatic\.com/.test(it.i) ? it.i.replace(/-[A-Z]\.(webp|jpe?g)$/, '-V.webp') : it.i;
+        im.onerror = function () { im.remove(); };
+        el.appendChild(im);
+      });
+    });
+  };
+
+  if (typeof document === 'undefined') return; // sync-site.js lo lee desde Node
+  var st = document.createElement('style');
+  st.textContent = '.cmx-cv{flex-shrink:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:52px;height:52px;padding:5px;background:#fff;border:1px solid #e6e9e7;border-radius:10px;color:#006847}'
+    + '.cmx-cv img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;margin:0;border-radius:0}'
+    + '.cmx-cv--ic{background:#f0f8f3;border-color:#dcebe3}.cmx-cv svg{width:24px;height:24px;display:block}'
+    + '.cmx-cb{display:block;font-style:normal;font-weight:700;color:#006847}';
+  document.head.appendChild(st);
+})();
 
 (window.__cmxQ || []).forEach(function (fn) { try { fn(); } catch (e) {} });
 window.__cmxQ = [];

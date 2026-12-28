@@ -81,16 +81,17 @@
   }
 
   function itemHtml(c, i) {
-    var subHtml = c.sub ? '<span class="cmx-ns-item-sub">' + esc(c.sub) + '</span>' : '';
+    var meta = window.CMX_META(c.url, c.sub);
+    var subHtml = meta ? '<span class="cmx-ns-item-sub">' + meta + '</span>' : '';
     return '<a class="cmx-ns-item" role="option" href="' + esc(c.url) + '" data-i="' + i + '">'
-      + '<span class="cmx-ns-item-ic">' + c.icon + '</span>'
+      + window.CMX_VIS(c.url)
       + '<span class="cmx-ns-item-text"><span class="cmx-ns-item-nm">' + esc(c.name) + '</span>' + subHtml + '</span>'
       + '</a>';
   }
 
   function marcaHtml(m) {
     return '<a class="cmx-ns-item" role="option" href="' + esc(m.url) + '">'
-      + '<span class="cmx-ns-item-ic">' + m.cat.ic + '</span>'
+      + window.CMX_VIS(m.cat.u)
       + '<span class="cmx-ns-item-text"><span class="cmx-ns-item-nm">' + esc(m.marca) + ' en ' + esc(m.cat.t) + '</span>'
       + '<span class="cmx-ns-item-sub">' + m.n + (m.n === 1 ? ' producto' : ' productos') + '</span></span>'
       + '</a>';
@@ -99,7 +100,7 @@
   function prodHtml(p) {
     var pr = window.CMXBuscador ? window.CMXBuscador.precio(p.precio) : '';
     return '<a class="cmx-ns-item cmx-ns-prod" role="option" href="' + esc(p.url) + '">'
-      + '<span class="cmx-ns-item-ic">' + p.cat.ic + '</span>'
+      + window.CMX_VIS_PROD(p)
       + '<span class="cmx-ns-item-text"><span class="cmx-ns-item-nm cmx-ns-wrap2">' + esc(p.nombre) + '</span>'
       + '<span class="cmx-ns-item-sub">' + esc(p.cat.t) + (pr ? ' · <b>' + pr + '</b>' : '') + '</span></span>'
       + '</a>';
@@ -111,7 +112,7 @@
   function todoHtml(q, extra) {
     var n = extra && extra.total ? ' <b>' + extra.total + '</b>' : '';
     return '<a class="cmx-ns-item cmx-ns-all" role="option" href="/buscar/?q=' + encodeURIComponent(q) + '">'
-      + '<span class="cmx-ns-item-ic">🔎</span>'
+      + window.CMX_VIS('buscar')
       + '<span class="cmx-ns-item-text"><span class="cmx-ns-item-nm">Ver todo lo de «' + esc(q) + '»' + n + '</span>'
       + '<span class="cmx-ns-item-sub">Todos los resultados, por categoría</span></span></a>';
   }
@@ -136,6 +137,7 @@
       html = '<div class="cmx-ns-empty">Sin coincidencias. Prueba con «proteína», «samsung» o «freidora».</div>';
     }
     dd.innerHTML = html;
+    window.CMX_FOTOS_PROD(dd);
     dd.hidden = false;
   }
 
@@ -168,14 +170,12 @@
       'border-bottom:1px solid var(--bd,#e2e2dc)}',
       '.cmx-ns-item:last-child{border-bottom:none}',
       '.cmx-ns-item:hover,.cmx-ns-item.cmx-ns-active{background:#f0f8f3;text-decoration:none}',
-      '.cmx-ns-item-ic{font-size:18px;flex-shrink:0;width:24px;text-align:center;line-height:1}',
+      '.cmx-ns .cmx-cv{width:42px;height:42px;padding:4px;border-radius:8px}',
       '.cmx-ns-item-text{display:flex;flex-direction:column;gap:1px;min-width:0}',
       '.cmx-ns-item-nm{font-size:13px;font-weight:700;color:var(--tx,#0F172A);white-space:nowrap}',
       '.cmx-ns-item:hover .cmx-ns-item-nm,.cmx-ns-item.cmx-ns-active .cmx-ns-item-nm{color:var(--ac,#006847)}',
       '.cmx-ns-item-sub{font-size:11px;color:var(--tx2,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.cmx-ns-item-sub b{color:var(--ac,#006847);font-weight:800}',
-      '.cmx-ns-prod{align-items:flex-start}',
-      '.cmx-ns-prod .cmx-ns-item-ic{margin-top:2px}',
       '.cmx-ns-wrap2{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}',
       '.cmx-ns-load{padding:10px 14px;font-size:12px;color:var(--tx2,#64748b)}',
       '.cmx-ns-all{background:#f0f8f3}',
@@ -219,7 +219,11 @@
     function show() {
       var raw = input.value.trim();
       var q = norm(raw);
-      if (!q) { renderDd(dd, CATS, true); sync(); return; }
+      if (!q) {
+        var todas = CATS.concat(SUBS), orden = [];
+        (window.CMX_GRUPOS || []).forEach(function (g) { g.de.forEach(function (u) { todas.forEach(function (c) { if (c.url === u) orden.push(c); }); }); });
+        renderDd(dd, orden, true); sync(); return;
+      }
       var extra = { cargando: true };
       if (window.CMXBuscador && window.CMXBuscador.listo) {
         extra = window.CMXBuscador.buscar(raw, { tope: 7, topeMarcas: 5 });
@@ -236,7 +240,10 @@
     function hide() { dd.hidden = true; sync(); }
 
     input.addEventListener('input', show);
-    input.addEventListener('focus', show);
+    input.addEventListener('focus', function () {
+      show();
+      window.CMX_CARGA(function () { if (!dd.hidden) show(); });
+    });
 
     input.addEventListener('keydown', function (e) {
       var items = [].slice.call(dd.querySelectorAll('.cmx-ns-item'));

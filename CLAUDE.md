@@ -1888,6 +1888,13 @@ de Samsung, que está repartido en seis listados distintos.
   cuando los tokens se aflojan de Y a O, una errata **no** cuenta como coincidencia: tiene que
   estar la palabra. Cinco letras siguen cubriendo lo que de verdad se teclea mal (xiomi, cosory,
   nespreso).
+- **Categorías con foto y cuentas, sin emoticones (28-dic-2026, decisión de Alan: «es muy de IA»).** Las
+  cajas de búsqueda y `/buscar/` enseñan cada categoría con una foto y «179 productos · 66 bajaron de
+  precio», agrupadas por sección. Todo vive en `js/categorias.js` (`CMX_FOTO`, `CMX_GRUPOS`, `CMX_VIS`,
+  `CMX_META`); las fotos son miniaturas propias en `assets/img/categorias/`, y las cuentas las escribe
+  `generar-buscador.js` en `assets/data/categorias.json` contando TARJETAS, para que coincidan con el
+  contador del listado. Una categoría nueva se agrega a `CMX_FOTO` y a `CMX_GRUPOS`. Un producto lleva
+  siempre su propia foto, nunca la de la categoría.
 - **Dónde aterriza cada resultado.** Una marca va a `<listado>#q=<marca>` y un producto a
   `<listado>#prod=<id>`; los dos los aplica `cmx-list.js` al cargar y en `hashchange`. `#prod=`
   es el mismo filtro de un producto que `#ver=` (el de los correos de aviso) pero con su propio

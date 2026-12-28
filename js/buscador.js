@@ -229,6 +229,7 @@
     var prods = encontrados.slice(0, opts.tope || 8).map(function (r) {
       var c = idx.cats[r.p.c];
       return {
+        id: r.p.id,
         nombre: r.p.n,
         marca: r.p.marca,
         precio: r.p.precio,
