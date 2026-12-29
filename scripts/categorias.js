@@ -1296,6 +1296,11 @@ export const CATEGORIAS = {
   bicis: {
     titulo: 'Bicis eléctricas', file: 'bicis/index.html', varName: 'ELECTRICAS',
     descuentos: 'bicis/descuentos.json',
+    /* Lo lee la guía /guias/bicis/bicicletas-electricas-por-presupuesto/ para sus precios vivos. */
+    catalogMini: {
+      salida: ['bicicletas', 'bici-electricas', 'catalog-mini.json'],
+      especs: ['motor', 'velocidad', 'batAh', 'voltaje', 'batTipo', 'peso', 'rueda', 'plegable', 'removible', 'cargaMax'],
+    },
     descubrir: {
       terminos: [
         'bicicleta electrica', 'bici electrica plegable', 'bicicleta electrica de montaña',

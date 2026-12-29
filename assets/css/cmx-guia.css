@@ -331,6 +331,8 @@ body.cg{--cl-green:#006847;--cl-green-dark:#004D38;--cl-green-deep:#013A2B;--cl-
 .cg .cl-card .cmx-rango{margin:0}
 /* «Comparar» y el aviso no caben juntos en una tarjeta angosta: el aviso baja de línea en vez de salirse */
 .cg .cl-card-top{flex-wrap:wrap;gap:6px}
+/* El botón de aviso puede bajar a otro renglón: la rebaja va en el flujo para no taparlo. */
+.cg .cl-card .cl-drop{position:static;display:block;width:fit-content;align-self:flex-start;margin:6px 0 2px}
 .cg-model{grid-template-columns:minmax(0,1fr) 256px}
 .cg-pcw{position:sticky;top:92px}
 .cg-mini-cmp{border:1.5px solid var(--cl-green-action);border-radius:999px;background:#fff;color:var(--cl-green);font-size:12px;font-weight:800;padding:1px 9px;cursor:pointer;white-space:nowrap;vertical-align:1px}
