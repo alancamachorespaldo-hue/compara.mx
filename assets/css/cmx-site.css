@@ -501,6 +501,11 @@ li.cmx-verif::before { content: none; }
 .cmx-al-toast { position: fixed; left: 50%; bottom: 22px; z-index: 950; transform: translate(-50%, 18px); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; max-width: calc(100% - 28px); padding: 12px 18px; border-radius: 999px; background: #0B3B2A; color: #fff; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .22); }
 .cmx-al-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 .cmx-al-toast.is-mal { background: #8A1C1C; }
+.cmx-al-toast.con-accion { width: min(400px, calc(100% - 28px)); border-radius: 18px; }
+.cmx-al-toast.con-accion.is-on { pointer-events: auto; }
+.cmx-al-toast button { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: 12px; background: #fff; color: #004D38; font: inherit; font-weight: 800; cursor: pointer; }
+.cmx-al-toast button:disabled { opacity: .6; }
+.cmx-al-fin { display: block; width: 100%; margin-top: 8px; min-height: 44px; }
 @media (max-width: 600px) { .cmx-al-toast { bottom: 86px; } }
 
 .cmx-alp { max-width: 640px; margin: 48px auto 64px; width: calc(100% - 32px); }

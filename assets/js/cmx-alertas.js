@@ -109,7 +109,51 @@
   var esMovil = esIOS || /Android/i.test(navigator.userAgent);
   var EQUIPO = esMovil ? 'este celular' : 'esta computadora';
   /* La confirmación dice SIEMPRE por dónde llega: «te escribimos» podía ser correo, notificación o mensaje. */
-  var LISTO_PUSH = 'Listo: te mandamos una notificación a ' + EQUIPO + ' si baja de precio.';
+  var EN = 'en ' + EQUIPO;
+  /* CORREO, CELULAR O LOS DOS (28-dic-2026). Lo que tiene pedido un producto y el canal que le falta. */
+  var clave = function (p) { return p.categoria + ':' + p.id; };
+  function tieneCorreo(p) { var m = mem(); return !!(m.hechos && m.hechos[clave(p)]); }
+  function tienePush(p) { var m = mem(); return !!(m.push && m.push[clave(p)]); }
+  function falta(p) {
+    if (tieneCorreo(p) && !tienePush(p)) return pushAqui() && pushPuede() ? 'celular' : '';
+    return tienePush(p) && !tieneCorreo(p) ? 'correo' : '';
+  }
+  function textoListo(p) {
+    var c = tieneCorreo(p), u = tienePush(p);
+    return c && u ? 'Listo: si baja de precio te avisamos por correo y con una notificación ' + EN + '.'
+      : u ? 'Listo: te mandamos una notificación a ' + EQUIPO + ' si baja de precio.'
+        : 'Listo: te mandamos un correo a ' + correoGuardado() + ' si baja de precio.';
+  }
+  function textoFalta(p) { var f = falta(p); return f === 'celular' ? 'También ' + EN : f ? 'También por correo' : ''; }
+  /* Lo elegido vale para los siguientes productos: quien pidió los dos canales no vuelve a elegir. */
+  function recuerdaCanal(p) { var m = mem(), c = tieneCorreo(p), u = tienePush(p); m.canal = c && u ? 'ambos' : u ? 'celular' : 'correo'; guardaMem(m); }
+  /* Suma el canal que falta a un aviso ya pedido. */
+  function agrega(p) {
+    var f = falta(p);
+    if (f === 'celular') return pushAlta([p], 'agregar').then(function (r) {
+      if (!r || !r.ok) { aviso(r && r.error === 'permiso' ? 'No diste permiso para las notificaciones. Tu aviso por correo sigue activo.' : errorDe(r), 'mal'); return false; }
+      recuerdaCanal(p); aviso(textoListo(p)); return true;
+    });
+    if (f !== 'correo') return Promise.resolve(false);
+    var e = correoGuardado();
+    if (!e) return ventana(p, 'agregar', {});
+    return alta(e, [p], 'agregar').then(function (r) {
+      if (!r || !r.ok) { aviso(errorDe(r), 'mal'); return false; }
+      recuerdaCanal(p); aviso(r.estado === 'activo' ? textoListo(p) : textoConfirma(e)); return true;
+    });
+  }
+  function textoConfirma(e) { return 'Te mandamos un correo a ' + e + ' para confirmarlo. Revisa tu bandeja y la carpeta de spam.'; }
+  /* La línea «Aviso activado» con el botón para sumar el otro canal. */
+  function lineaEstado(p) {
+    var d = document.createElement('div');
+    (function pinta() {
+      var c = tieneCorreo(p), u = tienePush(p), t = textoFalta(p);
+      d.innerHTML = '<p class="cmx-al-ya">Aviso activado: si baja de precio te avisamos ' + (c && u ? 'por correo y con una notificación ' + EN : u ? 'con una notificación ' + EN : 'por correo') + '.</p>'
+        + (t ? '<button type="button" class="cmx-al-oc">' + t + '</button>' : '');
+      if (t) d.lastChild.addEventListener('click', function () { var b = this; b.disabled = true; agrega(p).then(function () { b.disabled = false; pinta(); }); });
+    }());
+    return d;
+  }
   function pushPuede() {
     return !!PUSH_KEY && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && Notification.permission !== 'denied';
   }
@@ -165,13 +209,13 @@
       caja.className = 'cmx-al-push';
       caja.innerHTML = '<button type="button" class="cmx-al-pb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>'
         + '<span><b>' + (esMovil ? 'Notificarme en este celular' : 'Notificarme en esta computadora') + '</b><small>Sin dejar tu correo</small></span></button>'
-        + '<p class="cmx-al-msg" role="status" aria-live="polite" hidden></p><p class="cmx-al-o"><span>o por correo</span></p>';
+        + '<p class="cmx-al-msg" role="status" aria-live="polite" hidden></p><p class="cmx-al-o"><span>por correo</span></p>';
       box.querySelector('.cmx-al-tx').insertAdjacentElement('afterend', caja);
       caja.querySelector('.cmx-al-pb').addEventListener('click', function () {
         var bt = this, av = caja.querySelector('.cmx-al-msg');
         bt.disabled = true;
         pushAlta(productos(), origen).then(function (r) {
-          if (r && r.ok) { listo(r); aviso(LISTO_PUSH); return; }
+          if (r && r.ok) { var p1 = productos()[0]; recuerdaCanal(p1); listo(r); aviso(textoListo(p1)); return; }
           bt.disabled = Notification.permission === 'denied';
           var fo = box.querySelector('form'); if (fo) fo.hidden = false;
           av.hidden = false; av.className = 'cmx-al-msg is-mal'; av.textContent = errorDe(r);
@@ -181,7 +225,7 @@
          la gráfica, que es a lo que se vino. */
       if (box.classList.contains('cmx-al--mini')) {
         var o = caja.querySelector('.cmx-al-o'), f = box.querySelector('form');
-        o.innerHTML = '<button type="button" class="cmx-al-oc" aria-expanded="false">Prefiero un correo</button>';
+        o.innerHTML = '<button type="button" class="cmx-al-oc" aria-expanded="false">Recibirlo por correo</button>';
         f.hidden = true;
         o.firstChild.addEventListener('click', function () {
           f.hidden = !f.hidden; this.setAttribute('aria-expanded', String(!f.hidden));
@@ -211,7 +255,7 @@
       + '<label class="cmx-al-lb" for="' + o.id + '">Tu correo</label>'
       + '<div class="cmx-al-row">'
       + '<input id="' + o.id + '" class="cmx-al-in" type="email" name="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>'
-      + '<button type="submit" class="cmx-al-go">' + esc(o.cta) + '</button></div>'
+      + '<button type="submit" class="cmx-al-go">' + esc(conPush ? 'Recibir por correo' : o.cta) + '</button></div>'
       + '<input type="text" class="cmx-al-hp" name="apellido2" tabindex="-1" autocomplete="off" aria-hidden="true">'
       + '<p class="cmx-al-legal">Solo te escribimos cuando baje de precio, nunca a diario. Te das de baja con un clic desde cualquier correo. '
       + '<a href="/privacidad/">Aviso de privacidad</a>.</p>'
@@ -247,13 +291,25 @@
         if (!r || !r.ok) return diga(errorDe(r), 'mal');
         if (r.estado === 'activo') {
           box.classList.add('is-ok');
-          diga('Listo: te mandamos un correo a ' + email + ' si ' + (productos.length === 1 ? 'baja de precio.' : 'alguno baja de precio.'), 'ok');
+          diga(productos.length === 1 ? textoListo(productos[0]) : 'Listo: te mandamos un correo a ' + email + ' si alguno baja de precio.', 'ok');
+          var fin = box.parentNode && box.parentNode.querySelector('.cmx-al-fin'); if (fin) fin.hidden = true;
         } else {
           box.classList.add('is-ok');
           diga('Te mandamos un correo a ' + email + '. DALE CLIC AL BOTÓN PARA CONFIRMAR: hasta que lo hagas no te llega ningún aviso. Si no lo ves en unos minutos, míralo en spam o en promociones, y si estaba ahí márcalo como «no es spam» para que te lleguen los avisos de precio.', 'ok');
         }
         form.querySelector('.cmx-al-row').hidden = true;
-        var pu = box.querySelector('.cmx-al-push'); if (pu) pu.hidden = true;
+        recuerdaCanal(productos[0]);
+        /* Con el correo ya dado se sigue ofreciendo la notificación, debajo de la confirmación. */
+        var pu = box.querySelector('.cmx-al-push') || (box.parentNode && box.parentNode.querySelector('.cmx-al-push'));
+        if (pu) {
+          pu.hidden = productos.length !== 1 || falta(productos[0]) !== 'celular';
+        }
+        if (pu && !pu.hidden) {
+          pu.querySelector('.cmx-al-o').hidden = true;
+          pu.querySelector('.cmx-al-pb b').textContent = 'Recibirlo también ' + EN;
+          pu.querySelector('.cmx-al-pb small').textContent = 'Además del correo';
+          form.insertAdjacentElement('afterend', pu);
+        }
         if (o.hecho) o.hecho(r, productos);
       });
     });
@@ -325,19 +381,16 @@
     var compra = lado.querySelector('.cl-hm-buy');
     var pon = function (el) { if (compra) compra.insertAdjacentElement('afterend', el); else lado.appendChild(el); };
     var dila = function () {
-      var ya = document.createElement('p');
-      ya.className = 'cmx-al-ya';
-      ya.textContent = mem().push && mem().push[cat + ':' + id] ? 'Aviso activado: te mandamos una notificación a ' + EQUIPO + ' si baja de precio.' : 'Aviso activado: te mandamos un correo si este producto baja de precio.';
-      return ya;
+      return lineaEstado(producto[0]);
     };
     // El listado enciende el botón de su tarjeta: el aviso es el mismo, se pida donde se pida.
     var avisaLista = function () { window.dispatchEvent(new CustomEvent('cmx:aviso-pedido', { detail: { id: id, pid: ctx.favPid } })); };
-    if (yaPedido(cat, id)) { pon(dila()); return; }
-
     var producto = [{
       categoria: cat, id: id, nombre: ctx.nombreFull || ctx.nombre || '',
       url: ctx.favUrl || location.pathname, precio: typeof ctx.precio === 'number' ? ctx.precio : null,
     }];
+    if (yaPedido(cat, id)) { pon(dila()); return; }
+
     var caja2 = formulario({
       id: 'cmx-al-h',
       titulo: 'Recibe un aviso si baja',
@@ -363,13 +416,18 @@
      tenemos el correo en este dispositivo, un clic basta y no se abre nada. */
 
   var toastT = null;
-  function aviso(texto, clase) {
+  function aviso(texto, clase, accion) {
     var t = document.querySelector('.cmx-al-toast');
     if (!t) { t = document.createElement('div'); t.className = 'cmx-al-toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
     t.textContent = texto;
-    t.className = 'cmx-al-toast is-on' + (clase ? ' is-' + clase : '');
+    if (accion) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = accion.t;
+      b.addEventListener('click', function () { b.disabled = true; accion.f(); });
+      t.appendChild(b);
+    }
+    t.className = 'cmx-al-toast is-on' + (clase ? ' is-' + clase : '') + (accion ? ' con-accion' : '');
     clearTimeout(toastT);
-    toastT = setTimeout(function () { t.className = 'cmx-al-toast'; }, 4200);
+    toastT = setTimeout(function () { t.className = 'cmx-al-toast'; }, accion ? 9000 : 4200);
   }
 
   /* La ventana solo aparece cuando falta el correo: una vez dado, el resto de
@@ -398,19 +456,31 @@
         id: 'cmx-al-card',
         titulo: 'Recibe un aviso si baja de precio',
         texto: (producto.nombre ? '«' + producto.nombre + '». ' : '')
-          + (conPush ? '¿Cómo quieres enterarte el día que baje?' : 'Déjanos tu correo y te escribimos el día que baje, con su histórico de 30 días. Nada de correos diarios.'),
-        cta: 'Activar aviso',
+          + (conPush ? '¿Cómo quieres enterarte el día que baje? Elige uno o los dos.' : 'Déjanos tu correo y te escribimos el día que baje, con su histórico de 30 días. Nada de correos diarios.'),
+        cta: conPush ? 'Recibir por correo' : 'Activar aviso',
         origen: origen,
         productos: function () { return [producto]; },
         hecho: function (r) {
           listo = !!(r && r.ok);
-          if (listo && op && op.push) { var mc = mem(); mc.canal = 'correo'; guardaMem(mc); }
-          if (listo) { var pu = win.querySelector('.cmx-al-push'); if (pu) pu.hidden = true; resolve(true); }   // el botón se enciende ya, sin esperar a que cierre
+          if (listo) resolve(true);   // el botón se enciende ya, sin esperar a que cierre
+          if (op && op.push && falta(producto) === 'celular') { conListo('Solo por correo'); return; }
           setTimeout(cierra, r && r.estado === 'activo' ? 1200 : 3200);
         },
       }));
 
-      if (op && op.push) pintaPush(win, function () { return [producto]; }, origen, function () { listo = true; cierra(); });
+      /* La ventana no se cierra al elegir uno: deja sumar el otro o terminar así. */
+      function conListo(texto) {
+        var b = win.querySelector('.cmx-al-fin');
+        if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'cmx-al-oc cmx-al-fin'; b.addEventListener('click', cierra); win.appendChild(b); }
+        b.textContent = texto;
+      }
+      if (op && op.push) pintaPush(win, function () { return [producto]; }, origen, function () {
+        listo = true; resolve(true);
+        if (tieneCorreo(producto)) { cierra(); return; }
+        var pu = win.querySelector('.cmx-al-push');
+        pu.innerHTML = '<p class="cmx-al-msg is-ok">Listo: te mandamos una notificación a ' + EQUIPO + ' si baja de precio.</p><p class="cmx-al-o"><span>¿También por correo?</span></p>';
+        conListo('Solo ' + EN);
+      });
 
       bd.addEventListener('click', function (e) { if (e.target === bd) cierra(); });
       bd.querySelector('.cmx-al-x').addEventListener('click', cierra);
@@ -422,29 +492,35 @@
     });
   }
 
+  /* Dice por dónde llega y, si hay otro canal disponible, ofrece sumarlo ahí mismo. */
+  function listoYFalta(p) {
+    var t = textoFalta(p);
+    aviso(textoListo(p), '', t ? { t: t, f: function () { agrega(p); } } : null);
+  }
+
   /* Devuelve true solo si el aviso quedó pedido de verdad. Quien llama apaga
      el botón cuando sale false: un botón que dice "Aviso activado" después de un
      error es peor que no tenerlo. */
   function pedir(producto, origen, op) {
     if (!producto || !producto.categoria || !producto.id) return Promise.resolve(false);
     if (yaPedido(producto.categoria, producto.id)) return Promise.resolve(true);
-    if (op && op.push && pushActivo()) {
-      return pushAlta([producto], origen || 'tarjeta').then(function (r) {
-        if (!r || !r.ok) { aviso(MENSAJE[r && r.error === 'red' ? 'red' : 'servidor'], 'mal'); return false; }
-        aviso(LISTO_PUSH);
+    var email = correoGuardado(), canal = mem().canal;
+    var porCel = !!(op && op.push) && pushActivo(), porCorreo = !!email && (!porCel || canal === 'correo' || canal === 'ambos');
+    if (porCel) {
+      return Promise.all([pushAlta([producto], origen || 'tarjeta'), porCorreo ? alta(email, [producto], origen || 'tarjeta') : null]).then(function (rs) {
+        var r = rs[0], c = rs[1];
+        if (!(r && r.ok) && !(c && c.ok)) { aviso(MENSAJE[r && r.error === 'red' ? 'red' : 'servidor'], 'mal'); return false; }
+        listoYFalta(producto);
         return true;
       });
     }
-    var email = correoGuardado();
     // Quien ya dejó su correo también tiene que poder elegir la notificación: se le pregunta
     // UNA vez (`mem().canal`) y, si sigue con el correo, vuelve a ser un solo toque.
     var ofrece = !!(op && op.push) && !mem().canal && (pushPuede() || (!!PUSH_KEY && esIOS && !navigator.standalone));
     if (!email || ofrece) return ventana(producto, origen || 'tarjeta', op);
     return alta(email, [producto], origen || 'tarjeta').then(function (r) {
       if (!r || !r.ok) { aviso(errorDe(r), 'mal'); return false; }
-      aviso(r.estado === 'activo'
-        ? 'Listo: te mandamos un correo a ' + email + ' si baja de precio.'
-        : 'Te mandamos un correo a ' + email + ' para confirmarlo. Revisa tu bandeja y la carpeta de spam.');
+      if (r.estado === 'activo') listoYFalta(producto); else aviso(textoConfirma(email));
       return true;
     });
   }
@@ -472,5 +548,5 @@
     if (!yaT) ga('push_toque', { product_name: h1 ? h1.textContent.trim() : '', page_section: h1 ? 'pagina_producto' : 'listado' });
   }
 
-  window.cmxAlertas = { api: api, porPush: function (cat, id) { var m = mem(); return !!(m.push && m.push[cat + ':' + id]); }, alta: alta, pedir: pedir, olvida: olvida, aviso: aviso, formulario: formulario, guardados: guardados, yaPedido: yaPedido, correoGuardado: correoGuardado, correoOk: correoOk, errorDe: errorDe };
+  window.cmxAlertas = { api: api, lineaEstado: lineaEstado, porPush: function (cat, id) { var m = mem(); return !!(m.push && m.push[cat + ':' + id]); }, alta: alta, pedir: pedir, olvida: olvida, aviso: aviso, formulario: formulario, guardados: guardados, yaPedido: yaPedido, correoGuardado: correoGuardado, correoOk: correoOk, errorDe: errorDe };
 })();
