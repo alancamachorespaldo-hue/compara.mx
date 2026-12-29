@@ -808,6 +808,23 @@ const salida = {
 };
 
 const dest = path.join(RAIZ, 'scripts', 'centro-datos.json');
+/* Los campos vacíos no viajan (29-dic-2026). De 5,763 productos con ~50 campos, casi un tercio del
+   archivo eran `null` y `false` repetidos. `_vacios` dice qué valor tenía cada uno y el Centro los
+   repone al cargar (`reponerVacios`), así que ninguna vista nota la diferencia. */
+const vacios = {};
+for (const k of new Set(productos.flatMap((p) => Object.keys(p)))) {
+  const n = { null: 0, false: 0 };
+  let faltan = false;
+  for (const p of productos) {
+    if (!(k in p) || p[k] === undefined) { faltan = true; break; }
+    if (p[k] === null) n.null++; else if (p[k] === false) n.false++;
+  }
+  // Un campo que no lleva todo el mundo no se toca: reponerlo se lo pondría a quien no lo tenía.
+  if (!faltan && n.null + n.false > 0) vacios[k] = n.false > n.null ? false : null;
+}
+salida._vacios = vacios;
+salida.productos = productos.map((p) => Object.fromEntries(
+  Object.entries(p).filter(([k, v]) => !(k in vacios) || v !== vacios[k])));
 fs.writeFileSync(dest, JSON.stringify(salida));
 const kb = (fs.statSync(dest).size / 1024).toFixed(0);
 console.log(`centro-datos.json escrito (${kb} KB)`);

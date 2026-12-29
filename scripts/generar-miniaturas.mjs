@@ -94,8 +94,13 @@ async function miniatura(url) {
 
 const base = JSON.parse(fs.readFileSync(BASE, 'utf8'));
 const previo = fs.existsSync(SALIDA) ? JSON.parse(fs.readFileSync(SALIDA, 'utf8')) : {};
-const fuentes = previo.__fuentes || {};
+// De qué URL salió cada miniatura. Va en un archivo APARTE (29-dic-2026): solo le sirve a este script,
+// y dentro de imagenes.json eran ~650 KB que el Centro se bajaba para tirarlos.
+const FUENTES = path.join(DIR, 'centro-imagenes-fuentes.json');
+const fuentes = previo.__fuentes || (fs.existsSync(FUENTES) ? JSON.parse(fs.readFileSync(FUENTES, 'utf8')) : {});
 const imagenes = { ...previo };
+// Las repetidas se guardan una sola vez (ver el final): aquí se vuelven a abrir.
+for (const k of Object.keys(imagenes)) if (typeof imagenes[k] === 'string' && imagenes[k][0] === '=') imagenes[k] = imagenes[imagenes[k].slice(1)];
 delete imagenes.__fuentes;
 
 const pendientes = [];
@@ -203,7 +208,15 @@ async function worker(cola) {
 const cola = pendientes.slice().reverse();
 await Promise.all(Array.from({ length: Math.max(1, CONC) }, () => worker(cola)));
 
-const salida = { ...imagenes, __fuentes: fuentes };
+fs.writeFileSync(FUENTES, JSON.stringify(fuentes));
+// La misma foto sirve a varios productos (tallas, colores, base y bandeja): va una vez y las demás
+// llevan `=<clave de la primera>`, que el Centro resuelve en `pedirImgs`.
+const primera = new Map();
+const salida = {};
+for (const [k, v] of Object.entries(imagenes)) {
+  if (primera.has(v)) salida[k] = '=' + primera.get(v);
+  else { primera.set(v, k); salida[k] = v; }
+}
 fs.writeFileSync(SALIDA, JSON.stringify(salida));
 const mb = (fs.statSync(SALIDA).size / 1048576).toFixed(2);
 console.log(`\n${ok} bajadas · ${fallo} sin imagen · ${Object.keys(imagenes).length} en total`);

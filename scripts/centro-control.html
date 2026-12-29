@@ -1122,7 +1122,10 @@ function pedirImgs(){
   if(IMGS!==null)return; IMGS={};
   fetch('imagenes.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})
     .then(function(j){
-      if(!j)return; delete j.__fuentes; IMGS=j;
+      if(!j)return; delete j.__fuentes;
+      /* Una foto repetida viaja una sola vez; las demás dicen «=clave de la primera». */
+      Object.keys(j).forEach(function(k){ if(j[k]&&j[k].charAt(0)==='=')j[k]=j[j[k].slice(1)]||''; });
+      IMGS=j;
       if(VIEW==='productos'){pintarProductos(); if(pSel)detalle(pSel);}
       if(VIEW==='captura')pintarCaptura();
       if(VIEW==='honor')pintarHonor();
@@ -9159,11 +9162,18 @@ function pintarHonor(){
 }
 
 /* ───────── arranque ───────── */
+/* datos.json viaja sin los campos vacíos; `_vacios` dice cuáles eran y qué valor tenían. */
+function reponerVacios(j){
+  var v=j&&j._vacios; if(!v)return j;
+  var ks=Object.keys(v);
+  (j.productos||[]).forEach(function(p){ ks.forEach(function(k){ if(!(k in p))p[k]=v[k]; }); });
+  return j;
+}
 fetch('datos.json').then(function(r){
   if(!r.ok)throw new Error('HTTP '+r.status);
   return r.json();
 }).then(function(j){
-  D=j;
+  D=reponerVacios(j);
   var g=new Date(j.generado);
   el('dataStamp').innerHTML='Datos del '+g.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})+
     '<br>'+fmt(j.totales.productos)+' productos · '+j.totales.categorias+' categorías';

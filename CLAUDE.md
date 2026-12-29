@@ -1166,6 +1166,12 @@ iba a ~20 MB. Con «Todas las categorías» el Gestor enseña un resumen —las 
 categoría. **Leer el artifact antes de
 republicar** (lo exige la herramienta y evita pisar lo que Alan haya guardado dentro de la página).
 
+**El Centro va aligerado (29-dic-2026).** `datos.json` no lleva los campos vacíos: `_vacios` dice cuáles eran y
+`reponerVacios()` los devuelve al cargar; quien lea `centro-datos.json` desde un script no debe comparar con `=== null`.
+En `imagenes.json` una foto repetida va una vez y las demás dicen `=<clave>`; las URL de origen viven aparte, en
+`centro-imagenes-fuentes.json` (sin commit). Ese día salieron de la bandeja 9,046 fichas que el generador de afiliados ya
+había rechazado (`_afiliadoEstado: 'no_apto'` sin enlace): quedan como lápida, así que no se vuelven a buscar.
+
 **`bandeja-ids.json`, y por qué es obligatorio (21-dic-2026).** Lo que capturas en la bandeja
 —el enlace, el ✓/✗, la cola de publicar, la de eliminar— vive en la colección `bandeja` de la base
 del Centro y deja de servir cuando el repo da esa ficha por `publicado` o `eliminado`. De eso se
