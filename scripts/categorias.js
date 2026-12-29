@@ -1405,6 +1405,11 @@ export const CATEGORIAS = {
   bicisGravelRuta: {
     titulo: 'Bicis gravel y ruta', file: 'bicis/index.html', varName: 'GRAVELRUTA',
     descuentos: 'bicis/descuentos.json',
+    /* Lo lee la guía /guias/bicis/mejores-bicicletas-de-ruta/ para sus precios vivos. */
+    catalogMini: {
+      salida: ['bicicletas', 'bici-ruta', 'catalog-mini.json'],
+      especs: ['rodada', 'velocidades', 'frenos', 'peso', 'cargaMax'],
+    },
     descubrir: {
       terminos: [
         'bicicleta de ruta', 'bicicleta gravel', 'bicicleta ruta carbono',
