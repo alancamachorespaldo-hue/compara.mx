@@ -189,6 +189,12 @@ for (const it of lista) {
     valores: 'valores' in it ? fusionarValores(prev.valores, it.valores) : (prev.valores ?? {}),
     vitaminas: 'vitaminas' in it ? (Array.isArray(it.vitaminas) ? it.vitaminas : []) : (prev.vitaminas ?? []),
     ingredientes: 'ingredientes' in it ? (Array.isArray(it.ingredientes) ? it.ingredientes.map(String) : []) : (prev.ingredientes ?? []),
+    // Solo donde la categoría mezcla formatos (creatina): 'g' | 'capsulas' | 'gomitas'. Manda sobre nutriPorcion.
+    ...(it.medida || prev.medida ? { medida: it.medida || prev.medida } : {}),
+    // Piezas por envase que la tabla no dice y salen del anuncio: la página no las atribuye a la etiqueta.
+    ...((it.unidadesDe || prev.unidadesDe) === 'vendedor' ? { unidadesDe: 'vendedor' } : {}),
+    // `aviso` SÍ se publica (la tabla se contradice o no es de este envase); `observaciones` es nota interna.
+    ...(('aviso' in it ? it.aviso : prev.aviso) ? { aviso: String('aviso' in it ? it.aviso : prev.aviso).trim() } : {}),
     observaciones: 'observaciones' in it ? (vacio(it.observaciones) ? null : String(it.observaciones).trim()) : (prev.observaciones ?? null),
   };
 

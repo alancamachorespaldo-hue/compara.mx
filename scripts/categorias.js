@@ -667,6 +667,9 @@ export const CATEGORIAS = {
   },
   creatina: {
     titulo: 'Creatina', file: 'suplementos/creatina/index.html', varName: 'productos', nutrimental: true,
+    // Abierta el 28-dic-2026: con tabla arriba, sin tabla hasta abajo (decisión de Alan).
+    nutriPublicar: true,
+    nutriPorcion: 'g', // polvos; una ficha de cápsulas lleva su propia `medida: 'capsulas'` en `nutri`
     descuentos: 'suplementos/creatina/descuentos.json',
     catalogMini: {
       salida: ['suplementos', 'creatina', 'catalog-mini.json'],
