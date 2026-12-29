@@ -722,7 +722,7 @@ export const CATEGORIAS = {
     },
   },
   complejo_b: {
-    titulo: 'Complejo B', file: 'suplementos/complejo-b/index.html', varName: 'PRODUCTOS', nutrimental: true,
+    titulo: 'Complejo B', file: 'suplementos/complejo-b/index.html', varName: 'PRODUCTOS', nutrimental: true, nutriPublicar: true,
     descuentos: 'suplementos/complejo-b/descuentos.json',
     descubrir: {
       terminos: [

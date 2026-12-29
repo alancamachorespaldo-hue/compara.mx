@@ -53,6 +53,10 @@ function publico(nutri, medida) {
   };
 }
 
+/** Complejo B: qué se nombra de cada etiqueta. */
+const VIT_B = [['vitamina_b1_mg', 'B1', 'mg'], ['vitamina_b2_mg', 'B2', 'mg'], ['vitamina_b3_mg', 'B3', 'mg'], ['vitamina_b5_mg', 'B5', 'mg'],
+  ['vitamina_b6_mg', 'B6', 'mg'], ['vitamina_b7_mcg', 'B7', 'µg'], ['vitamina_b9_mcg', 'B9', 'µg'], ['vitamina_b12_mcg', 'B12', 'µg']];
+
 /** Una línea de datos por producto, como texto indexable. */
 function lineaSeo(v, medida) {
   const n = v.nutri, val = n.valores || {};
@@ -64,10 +68,11 @@ function lineaSeo(v, medida) {
   if (epa) datos.push('EPA ' + miles(epa) + ' mg');
   if (dha) datos.push('DHA ' + miles(dha) + ' mg');
   if (ed > 0) datos.push('EPA+DHA ' + miles(ed) + ' mg'); else if (o3) datos.push('omega 3 ' + miles(o3) + ' mg');
+  for (const [k, l, u] of VIT_B) { const x = num(val[k]); if (x) datos.push(l + ' ' + miles(x) + ' ' + u); }
   // Qué miden `porcion` y `unidades` lo dice nutriPorcion (categorias.js): en polvo son gramos y porciones.
-  const porc = n.porcion ? ' por porción de ' + escHtml(n.porcion) + (medida === 'g' ? ' g' : medida === 'capsulas' ? (num(n.porcion) === 1 ? ' cápsula' : ' cápsulas') : medida === 'gomitas' ? ' gomitas' : '') : '';
+  const porc = n.porcion ? ' por porción de ' + escHtml(n.porcion) + (medida === 'g' ? ' g' : medida === 'capsulas' ? (num(n.porcion) === 1 ? ' cápsula' : ' cápsulas') : medida === 'gomitas' ? ' gomitas' : medida === 'tabletas' ? (num(n.porcion) === 1 ? ' tableta' : ' tabletas') : medida === 'ml' ? ' ml' : '') : '';
   const serv = medida === 'g' ? num(n.unidades)
-    : ((medida === 'capsulas' || medida === 'gomitas') && num(n.unidades) && num(n.porcion)) ? Math.floor(num(n.unidades) / num(n.porcion)) : null;
+    : (['capsulas', 'gomitas', 'tabletas', 'ml'].includes(medida) && num(n.unidades) && num(n.porcion)) ? Math.floor(num(n.unidades) / num(n.porcion)) : null;
   const envase = serv ? '; ' + serv + ' porciones por envase' : (num(n.unidades) ? '; ' + miles(num(n.unidades)) + ' por envase' : '');
   const cuerpo = datos.length ? datos.join(', ') + porc + envase + '.' : 'etiqueta nutrimental verificada.';
   return '<li><strong>' + escHtml(v.nombre) + ':</strong> ' + cuerpo + '</li>';
@@ -131,7 +136,7 @@ for (const [clave, c] of cats) {
     if (!b || !b.nutri) return;
     if (!b.nutri.verificado) { saltados++; return; }
     NUTRI[p.id] = publico(b.nutri, c.nutriPorcion);
-    if (b.pausaML && !b.linkAmz) return; // pausado: la tarjeta no se ve, así que el texto no lo cuenta
+    if ((b.pausaML || !b.linkML) && !b.linkAmz) return; // pausado o sin tienda: la tarjeta no se ve, así que el texto no lo cuenta
     verif.push({ id: p.id, nombre: p.nombre || b.nombre || String(p.id), nutri: b.nutri });
   });
 

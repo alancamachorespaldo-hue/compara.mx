@@ -54,7 +54,13 @@
     vitamina_b5_mg: 'Vitamina B5 (mg)', vitamina_b6_mg: 'Vitamina B6 (mg)', vitamina_b7_mcg: 'Vitamina B7 / Biotina (mcg)',
     vitamina_b9_mcg: 'Vitamina B9 / Ácido fólico (mcg)', vitamina_b12_mcg: 'Vitamina B12 (mcg)',
     acido_folico_mcg: 'Ácido fólico (mcg)', biotina_mcg: 'Biotina (mcg)', acido_pantotenico_mg: 'Ácido pantoténico (mg)', niacina_mg: 'Niacina (mg)',
-    vitamina_c_mg: 'Vitamina C (mg)', zinc_mg: 'Zinc (mg)',
+    vitamina_c_mg: 'Vitamina C (mg)', zinc_mg: 'Zinc (mg)', folato_efd_mcg: 'Folato, en equivalentes de folato (mcg EFD)',
+    vitamina_a_mcg: 'Vitamina A (mcg)', vitamina_e_mg: 'Vitamina E (mg)', vitamina_k_mcg: 'Vitamina K (mcg)', inositol_mg: 'Inositol (mg)',
+    bitartrato_colina_mg: 'Bitartrato de colina (mg)', paba_mg: 'PABA (mg)', benfotiamina_mg: 'Benfotiamina (mg)', mezcla_mg: 'Mezcla patentada (mg)',
+    betabel_mg: 'Betabel (mg)', curcuma_mg: 'Raíz de cúrcuma (mg)', inulina_mg: 'Inulina de agave (mg)', arandano_mg: 'Arándano (mg)', te_verde_mg: 'Té verde (mg)',
+    germen_trigo_mg: 'Aceite de germen de trigo (mg)', calcio_coral_mg: 'Calcio de coral (mg)', lecitina_soya_mg: 'Lecitina de soya (mg)',
+    gluconato_calcio_mg: 'Gluconato de calcio (mg)', sulfato_ferroso_mg: 'Sulfato ferroso (mg)', extracto_manzana_mg: 'Extracto de manzana (mg)',
+    extracto_papaya_mg: 'Extracto de papaya (mg)', extracto_cereza_mg: 'Extracto de cereza (mg)',
     // minerales, aminoácidos y otros que traen las etiquetas
     grasas_trans_mg: 'Grasas trans (mg)', otras_grasas_g: 'Otras grasas (g)', aceite_aguacate_g: 'Aceite de aguacate (g)',
     fosforo_mg: 'Fósforo (mg)', cobre_mg: 'Cobre (mg)', cloruro_mg: 'Cloruro (mg)', probioticos_ufc: 'Probióticos (UFC)',
@@ -64,7 +70,7 @@
     metionina_mg: 'Metionina (mg)', triptofano_mg: 'Triptófano (mg)', asparagina_mg: 'Asparagina (mg)', acido_hialuronico_mg: 'Ácido hialurónico (mg)',
     myo_inositol_g: 'Myo-inositol (g)', d_chiro_inositol_mg: 'D-chiro-inositol (mg)',
   };
-  var PIEZA = { capsulas: ['cápsula', 'cápsulas'], gomitas: ['gomita', 'gomitas'] };
+  var PIEZA = { capsulas: ['cápsula', 'cápsulas'], gomitas: ['gomita', 'gomitas'], tabletas: ['tableta', 'tabletas'], ml: ['ml', 'ml'] };
   function nlabel(k) { return NLAB[k] || String(k).replace(/_/g, ' '); }
 
   function de(p) { return (window.CMX_NUTRI && p) ? window.CMX_NUTRI[p.id] : null; }
