@@ -144,6 +144,21 @@ function temu(cat, productos) {
   }
 }
 
+/* HONOR Y XIAOMI (29-dic-2026). Su precio diario lo guarda historico-tiendas.mjs. Si el producto
+   también se vende en ML, va dentro de su ficha como `otras.<tienda>` y la ventana dibuja una línea
+   por tienda; si solo lo vende la marca, esa serie es la suya, con `tienda`. Nunca se mezclan. */
+const MARCAS_H = resolve(ROOT, 'scripts/historico-tiendas.json');
+const marcasH = existsSync(MARCAS_H) ? JSON.parse(readFileSync(MARCAS_H, 'utf8')).series : {};
+function marcas(cat, p, productos) {
+  for (const o of p.ofertas || []) {
+    const s = o && marcasH[`${o.tienda}|${cat}|${p.id}`];
+    if (!s) continue;
+    const r = resumen(s), id = String(p.id);
+    if (p.linkML && productos[id]) (productos[id].otras ??= {})[o.tienda] = r;
+    else if (!p.linkML && r.n) productos[id] = { ...r, nombre: p.nombre, tienda: o.tienda };
+  }
+}
+
 mkdirSync(DIR, { recursive: true });
 const escritos = new Set();
 let totalProd = 0, conGrafica = 0, conAtipicos = 0;
@@ -173,6 +188,7 @@ for (const [cat, lista] of Object.entries(porCategoria)) {
     if (r.estado === 'completo' || r.estado === 'parcial') conGrafica++;
     if (r.atipicos) conAtipicos++;
   }
+  for (const p of lista) if (p.activo !== false && publicado(p) && p.id != null) marcas(cat, p, productos);
   // El id de la pagina no siempre es el de la base (streaming: base "streaming-12", pagina "12"),
   // y cmx-historico.js busca por el id que la pagina le pasa. Se agregan alias POR linkML, la
   // misma regla con la que sync-pausas.js empareja: si el enlace no empata, no hay alias y la

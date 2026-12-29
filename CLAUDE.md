@@ -282,6 +282,20 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   crear, así que el Centro deja «Dar de alta». **No vale para iPhone ni Android**: ahí la familia
   sí es ficha editorial (chip, USB, zoom, los saltos de precio) y crearla de oficio la dejaría
   medio vacía.
+- **XIAOMI, TIENDA OFICIAL (29-dic-2026).** Va en `ofertas[]` como HONOR y usa su mismo lugar en la tarjeta
+  (`MARCA_IC` de `cmx-list.js`). `precios-xiaomi.mjs` lee precio y existencias de go.buy.mi.com (el `in_stock` del
+  feed es 1 en todo, también en lo agotado) y corre en `precios-honor.yml`. Elige el color más barato con
+  existencias y cambia el enlace a ese color. Se agrega a un producto ya publicado con
+  `--vincular=<categoria>:<id>=<gid>`, solo si es el mismo modelo, RAM y capacidad; una «Versión Global» no lo es.
+  Los enlaces de Awin viven en `scripts/xiaomi-enlaces.json`. Evento `affiliate_click_xiaomi`, que sí suma a
+  «clics a tienda». Prohíben los anuncios de pago (buscadores, Facebook Ads y Google Ads).
+- **MANDA LA TIENDA MÁS BARATA, Y CADA TIENDA TIENE SU HISTORIAL (29-dic-2026, decisión de Alan).** En `cmx-list.js`
+  `price()` es el más bajo entre Mercado Libre y HONOR o Xiaomi (precio grande, primer botón, orden, filtro y
+  comparativa); `priceML()` es solo el de Mercado Libre, y con él van el veredicto y los avisos. A igual precio gana
+  Mercado Libre, y una oferta sin leer hace más de 3 días no se pone primero. `historico-tiendas.mjs` guarda el
+  precio diario de HONOR y Xiaomi en `scripts/historico-tiendas.json` (corre en `precios-honor.yml`) y
+  `generar-historico.js` lo publica como `otras.<tienda>`: nunca se mezcla con la serie de Mercado Libre. La ventana
+  dibuja la segunda línea con 7 días registrados.
 - `_honor-especs.js` — **la regla única para leer las características de un producto de HONOR
   desde su NOMBRE**, que es casi lo único que da el feed de Awin (`specifications` es marketing).
   Hasta dic-2026 solo se leían RAM, capacidad y color, así que las 11 tablets y las 5 laptops de

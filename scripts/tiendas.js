@@ -85,6 +85,24 @@ export const TIENDAS = {
     },
   },
 
+  // Tienda oficial de Xiaomi en México (Awin la aprobó el 28-dic-2026). Entra como segunda tienda de
+  // productos que ya se venden en Mercado Libre. Precio y existencias: precios-xiaomi.mjs.
+  xiaomi: {
+    nombre: 'Xiaomi',
+    logo: '/assets/img/tiendas/xiaomi.jpg',    // logo oficial del perfil de Awin, sin modificar
+    color: '#ff6900',
+    boton: 'Ver en Xiaomi',
+    botonCorto: 'Xiaomi',
+    afiliacion: 'awin',
+    advertiserId: '105617',
+    feedId: '98204',
+    publisherId: '3148038',
+    fuente: 'mi.com',              // el in_stock del feed es 1 en todo, también en lo agotado
+    moneda: 'MXN',
+    tracking: { modo: 'feed', columna: 'aw_deep_link', formato: 'pclick' },
+    condiciones: 'Comisión 2% sin IVA, cookie 30 días. Prohíbe anuncios en buscadores, Facebook Ads y Google Ads, y cupones u ofertas que no estén en Awin.',
+  },
+
   // ── eSIM de viaje (Compáralo eSIM, dic-2026) ─────────────────────────────────────────────
   // No son tiendas de productos físicos: venden PLANES de datos. Viven en su propia sección
   // (/esim/, /en/esim/, /de/esim/) y su importador es scripts/importar-esim.mjs, pero se

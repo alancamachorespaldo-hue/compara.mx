@@ -215,6 +215,7 @@ function specsTarjeta(ficha, catKey) {
 const TIENDAS = {
   ml:    { clave: 'ml',    nombre: 'Mercado Libre', corto: 'ML',    logo: '/logomercado-ic.png',          w: 32, h: 22 },
   honor: { clave: 'honor', nombre: 'HONOR',         corto: 'HONOR', logo: '/assets/img/tiendas/honor.svg', w: 54, h: 16 },
+  xiaomi: { clave: 'xiaomi', nombre: 'Xiaomi',      corto: 'Xiaomi', logo: '', w: 0, h: 0 },
 };
 const TIENDA_OTRA = { clave: 'otra', nombre: 'la tienda', corto: 'la tienda', logo: '', w: 0, h: 0 };
 function tiendaDe(link, oferta) {

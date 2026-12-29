@@ -32,7 +32,7 @@ const db = JSON.parse(readFileSync(resolve(ROOT, 'scripts/merged-admin.json'), '
 // precio y no pausada/agotada. Un producto solo-HONOR no tiene linkML ni linkAmz, así que sin esto
 // el loop de pausas lo borraba de la página aunque tuviera una oferta viva. Es el gemelo, en las
 // páginas, del filtro `items` de cada listado: lo que no tiene ninguna tienda no se ve.
-const HON = `var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&x.tienda==='honor'&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};`;
+const HON = `var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&(x.tienda==='honor'||x.tienda==='xiaomi')&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};`;
 
 // Loop para arrays planos. Quita el producto si al aplicar la pausa se queda SIN NINGUNA tienda:
 // desde la baja de la cuenta de Amazon casi ningún producto tiene linkAmz, así que pausar ML
@@ -63,7 +63,7 @@ function textoArray(html, varName) {
 // solo-HONOR no tiene linkML ni linkAmz pero SÍ tiene tienda, así que no está "sin tienda" ni retirado.
 const MALOS_OF = new Set(['pausada', 'agotado', 'omitida', 'no_existe']);
 const tieneHonor = p => Array.isArray(p.ofertas) && p.ofertas.some(o =>
-  o && o.tienda === 'honor' && o.link && typeof o.precio === 'number' && !MALOS_OF.has(o.estado));
+  o && (o.tienda === 'honor' || o.tienda === 'xiaomi') && o.link && typeof o.precio === 'number' && !MALOS_OF.has(o.estado));
 function ocultosDe(dato) {
   return (db[dato] || [])
     .filter(p => p.pausaML || p.pausaAmz || p._eliminado === true || p.activo === false ||

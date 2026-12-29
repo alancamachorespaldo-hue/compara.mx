@@ -64,7 +64,20 @@
      lleva la clase de la tarjeta (`cl-btn-temu` + data-n/data-v) para que el delegado de
      cmx-list.js mande `affiliate_click_temu`. */
   var TEMU_IC = '<img class="cl-temu-logo" src="/assets/img/tiendas/temu.png" alt="">';
+  /* HONOR y Xiaomi (29-dic-2026): su precio se guarda aparte. Si el producto también está en Mercado
+     Libre viene en `otras.<tienda>` y se dibuja como segunda línea; si solo lo vende la marca, es su serie. */
+  var MARCA = {
+    honor: { n: 'HONOR', c: '#1D4ED8', ic: '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">' },
+    xiaomi: { n: 'Xiaomi', c: '#E05500', ic: '<img class="cl-honor-ic cl-xiaomi-ic" src="/assets/img/tiendas/xiaomi.jpg" alt="Xiaomi">' }
+  };
+  function botonMarca(t, link, nombre, precio, origen) {
+    if (!link) return '';
+    return '<a class="cl-btn-honor cl-h-btn-ml" href="' + esc(link) + '" target="_blank" rel="sponsored nofollow noopener" data-t="' + t + '"'
+      + ' data-n="' + esc(nombre || '') + '" data-v="' + (Number(precio) || 0) + '" data-origen="' + esc(origen || '') + '">'
+      + '<b>Ver en</b> ' + MARCA[t].ic + ' <span aria-hidden="true">&#8599;</span></a>';
+  }
   function botonTienda(d, link, nombre, precio, origen) {
+    if (d && MARCA[d.tienda]) return botonMarca(d.tienda, link, nombre, precio, origen);
     if (!(d && d.tienda === 'temu')) return botonML(link, nombre, precio, origen);
     if (!link) return '';
     return '<a class="cl-btn-temu cl-h-btn-temu" href="' + esc(link) + '" target="_blank" rel="sponsored nofollow noopener"'
@@ -171,8 +184,9 @@
     var n = fechas.length, val = diaria(d, n), seg = tramos(val);
     if (!seg.length) return '';
     var W = o.w || 640, H = o.h || 250;
-    var PT = o.badge ? 26 : 12, PB = 26, PR = o.badge ? 58 : 10, PL = o.ejeY ? 52 : 6;
+    var PT = o.badge ? 26 : 12, PB = 26, PR = o.badge || o.otra ? 58 : 10, PL = o.ejeY ? 52 : 6;
     var lo = o.lo != null ? o.lo : d.min, hi = o.hi != null ? o.hi : d.max;
+    if (o.otra) { lo = Math.min(lo, o.otra.d.min); hi = Math.max(hi, o.otra.d.max); }
     var ejes = ticks(lo, hi, 5);
     if (ejes.length) { lo = Math.min(lo, ejes[0]); hi = Math.max(hi, ejes[ejes.length - 1]); }
     var span = hi - lo || Math.max(1, hi * 0.05);
@@ -185,28 +199,39 @@
     }).join('');
 
     // Área bajo la línea + línea escalonada.
-    var area = '', lineas = seg.map(function (s) {
+    var area = '', traza = function (s, color) {
       var dd = 'M' + x(s[0][0]).toFixed(1) + ' ' + y(s[0][1]).toFixed(1);
       for (var m = 1; m < s.length; m++) dd += ' H' + x(s[m][0]).toFixed(1) + ' V' + y(s[m][1]).toFixed(1);
-      if (o.area !== false) {
+      if (o.area !== false && !o.otra) {
         area += '<path d="' + dd + ' V' + y(lo).toFixed(1) + ' H' + x(s[0][0]).toFixed(1) + ' Z" fill="#00843D" opacity=".08"/>';
       }
-      return '<path d="' + dd + '" fill="none" stroke="#00843D" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
-    }).join('');
+      return '<path d="' + dd + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+    };
+    var lineas = seg.map(function (s) { return traza(s, '#00843D'); }).join('');
 
-    var puentes = '';
-    for (var s2 = 1; s2 < seg.length; s2++) {
+    /* Segunda tienda: otra línea en la misma escala. Las dos llevan su precio al final, y si quedan
+       casi a la misma altura se separan para que no se encimen. */
+    var segO = o.otra ? tramos(diaria(o.otra.d, n)) : [];
+    lineas += segO.map(function (s) { return traza(s, o.otra.color); }).join('');
+
+    var puentes = '', puente = function (seg) { for (var s2 = 1; s2 < seg.length; s2++) {
       var a = seg[s2 - 1][seg[s2 - 1].length - 1], b = seg[s2][0];
       puentes += '<path d="M' + x(a[0]).toFixed(1) + ' ' + y(a[1]).toFixed(1) + ' L' + x(b[0]).toFixed(1) + ' ' + y(b[1]).toFixed(1)
         + '" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="4 4"/>';
-    }
+    } };
+    puente(seg); puente(segO);
 
     var ult = seg[seg.length - 1][seg[seg.length - 1].length - 1];
     var cx = x(ult[0]), cy = y(ult[1]);
     var punto = '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4" fill="#00843D" stroke="#fff" stroke-width="2"/>';
 
     var badge = '';
-    if (o.badge) {
+    if (segO.length) {
+      var ut = segO[segO.length - 1], uo = ut[ut.length - 1], ox = x(uo[0]), oy = y(uo[1]), t1 = cy, t2 = oy;
+      if (Math.abs(t1 - t2) < 14) { var medio = (t1 + t2) / 2, arriba = t1 < t2 || (t1 === t2 && ult[1] >= uo[1]); t1 = medio + (arriba ? -7 : 7); t2 = medio + (arriba ? 7 : -7); }
+      var fin = function (ty, v, col) { return '<text x="' + (W - PR + 8) + '" y="' + (ty + 4).toFixed(1) + '" font-size="12" font-weight="700" fill="' + col + '">' + money(v) + '</text>'; };
+      punto += '<circle cx="' + ox.toFixed(1) + '" cy="' + oy.toFixed(1) + '" r="4" fill="' + o.otra.color + '" stroke="#fff" stroke-width="2"/>' + fin(t1, ult[1], '#00843D') + fin(t2, uo[1], o.otra.color);
+    } else if (o.badge) {
       var bw = 78, bh = 30, bx = Math.min(W - bw - 2, cx - bw / 2 + 24), by = Math.max(2, cy - bh - 12);
       badge = '<g><rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw + '" height="' + bh + '" rx="7" fill="#00843D"/>'
         + '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 13).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">' + money(ult[1]) + '</text>'
@@ -215,7 +240,7 @@
 
     // Marca del mínimo del periodo (solo si no coincide con el último punto).
     var marcaMin = '';
-    if (o.minimo && d.min !== ult[1]) {
+    if (o.minimo && !segO.length && d.min !== ult[1]) {
       var im = -1;
       for (var q = 0; q < val.length; q++) if (val[q] === d.min) { im = q; break; }
       if (im >= 0) {
@@ -238,7 +263,7 @@
 
     return '<svg class="cl-h-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img"'
       + ' aria-label="Precio de los últimos ' + n + ' días: de ' + mxn(d.inicio) + ' a ' + mxn(d.actual)
-      + ', mínimo ' + mxn(d.min) + ' el ' + fecha(d.minFecha, 'larga') + ', máximo ' + mxn(d.max) + ' el ' + fecha(d.maxFecha, 'larga') + '.">'
+      + ', mínimo ' + mxn(d.min) + ' el ' + fecha(d.minFecha, 'larga') + ', máximo ' + mxn(d.max) + ' el ' + fecha(d.maxFecha, 'larga') + '.' + (segO.length ? ' En ' + esc(o.otra.nombre) + ': hoy ' + mxn(o.otra.d.actual) + ', mínimo ' + mxn(o.otra.d.min) + ', máximo ' + mxn(o.otra.d.max) + '.' : '') + '">'
       + rejilla + area + puentes + lineas + marcaMin + punto + badge + fechasTxt + '</svg>';
   }
 
@@ -278,10 +303,28 @@
         + '. Precio de Temu registrado por comparalo.mx desde el ' + esc(fecha(d.desde, 'larga'))
         + ' (' + d.n + (d.n === 1 ? ' registro' : ' registros') + '), leído una vez al día de nuestro panel de afiliado. No incluye cupones ni el descuento de primera compra.</span></p>';
     }
+    if (MARCA[d.tienda]) {
+      return '<p class="cl-h-fuente">' + svgIc(IC_INFO, 14, 1.8)
+        + '<span>Última actualización: ' + esc(fecha(d.actualFecha, 'completa')) + '. Precio de la tienda oficial de ' + MARCA[d.tienda].n
+        + ' registrado por comparalo.mx desde el ' + esc(fecha(d.desde, 'larga')) + ' (' + d.n + (d.n === 1 ? ' registro' : ' registros') + ').</span></p>';
+    }
     return '<p class="cl-h-fuente">' + svgIc(IC_INFO, 14, 1.8)
       + '<span>Última actualización: ' + esc(fecha(d.actualFecha, 'completa'))
       + '. Datos de la publicación en Mercado Libre registrados por comparalo.mx desde el ' + esc(fecha(d.desde, 'larga'))
       + ' (' + d.n + (d.n === 1 ? ' registro' : ' registros') + '). Es el precio de la misma publicación que abre el botón; otro vendedor puede tener uno distinto.</span></p>';
+  }
+
+  /** Las dos tiendas, una por renglón. Mínimo y máximo de la marca, desde que se puede dibujar su línea. */
+  function dosTiendas(d, od, ot, precio) {
+    var m = MARCA[ot.tienda], ok = graficable(od), rayita = '<span class="cl-hd-n">—</span>';
+    var fila = function (nom, col, hoy, a, b) {
+      return '<tr><th scope="row"><i style="background:' + col + '"></i>' + nom + '</th><td><b>' + money(hoy) + '</b></td><td>' + a + '</td><td>' + b + '</td></tr>';
+    };
+    return '<table class="cl-hd"><thead><tr><th scope="col">Tienda</th><th scope="col">Hoy</th><th scope="col">Mínimo</th><th scope="col">Máximo</th></tr></thead><tbody>'
+      + fila('Mercado Libre', '#00843D', precio, money(d.min), money(d.max))
+      + fila(m.n, m.c, ot.precio, ok ? money(od.min) : rayita, ok ? money(od.max) : rayita) + '</tbody></table>'
+      + (ok ? '' : '<p class="cl-h-nota">' + (od && od.desde ? 'Empezamos a registrar ' + m.n + ' el ' + esc(fecha(od.desde, 'larga')) + '. Su línea aparece cuando tengamos 7 días de precios.'
+        : 'Todavía no registramos el historial de ' + m.n + '.') + '</p>');
   }
 
   /** Registro de precios: los cambios del periodo, del más reciente al más antiguo. */
@@ -370,6 +413,11 @@
     if (!hay) return cab + '<div class="cl-hm-body"><div class="cl-hm-main">' + sinDatos(d) + '</div></div>';
 
     var precio = typeof ctx.precio === 'number' ? ctx.precio : d.actual;
+    var ot = ctx.otra && MARCA[ctx.otra.tienda] ? ctx.otra : null, od = ot && d.otras ? d.otras[ot.tienda] : null;
+    var linea2 = ot && graficable(od) ? { d: od, color: MARCA[ot.tienda].c, nombre: MARCA[ot.tienda].n } : null;
+    var bML = botonTienda(d, ctx.link, ctx.nombreFull || ctx.nombre, precio, 'historico_modal');
+    var bOt = ot ? botonMarca(ot.tienda, ot.link, ctx.nombreFull || ctx.nombre, ot.precio, 'historico_modal') : '';
+    var otPrimero = ot && ot.precio < precio;
     var lado = '<aside class="cl-hm-side">'
       + (ctx.img ? '<img src="' + esc(ctx.img) + '" alt="" referrerpolicy="no-referrer">' : '')
       + '<p class="cl-hm-name">' + esc(ctx.nombre || '') + '</p>'
@@ -377,15 +425,16 @@
       // Precio actual y el botón de afiliado juntos: en móvil van lado a lado para que el CTA
       // quede a la vista sin empujar la gráfica hacia abajo.
       + '<div class="cl-hm-buy">'
-      + '<div class="cl-hm-now"><span>Precio actual</span><b>' + mxn(precio) + '</b></div>'
-      + botonTienda(d, ctx.link, ctx.nombreFull || ctx.nombre, precio, 'historico_modal')
+      + '<div class="cl-hm-now"><span>' + (ot ? 'Precio más bajo hoy' : 'Precio actual') + '</span><b>' + mxn(otPrimero ? ot.precio : precio) + '</b></div>'
+      + (ot ? '<div class="cl-hd-b">' + (otPrimero ? bOt + bML : bML + bOt) + '</div>' : bML)
       + '</div>'
-      + '<dl class="cl-hm-stats">'
+      + (ot ? '' : '<dl class="cl-hm-stats">'
       + '<div><dt>Mínimo (30 días)</dt><dd>' + mxn(d.min) + ' <span>' + esc(fecha(d.minFecha, 'larga')) + '</span></dd></div>'
       + '<div><dt>Máximo (30 días)</dt><dd>' + mxn(d.max) + ' <span>' + esc(fecha(d.maxFecha, 'larga')) + '</span></dd></div>'
       + '<div><dt>Variación del periodo</dt><dd>' + variacion(d) + '</dd></div>'
-      + '</dl>'
+      + '</dl>')
       + '</aside>';
+    var reg = !linea2 ? registro(d, fechas) : '<h4 class="cl-hd-h">Mercado Libre</h4>' + registro(d, fechas) + '<h4 class="cl-hd-h">' + linea2.nombre + '</h4>' + registro(od, fechas);
 
     var tabs = '<div class="cl-hm-tabs" role="tablist">'
       + '<button type="button" class="is-on" role="tab" aria-selected="true" data-tab="graf">' + svgIc(IC_CHART, 16, 1.8) + ' Gráfica de precios</button>'
@@ -393,19 +442,21 @@
 
     // En escritorio el registro va bajo la gráfica (hay espacio); en móvil, en el acordeón.
     var panelGraf = '<div class="cl-hm-panel" data-panel="graf">'
-      + '<div class="cl-h-graf">' + chart(d, fechas, { w: 640, h: 250, ejeY: true, badge: true, minimo: true, marcas: 6 }) + '</div>'
+      + (ot ? dosTiendas(d, od, ot, precio) : '')
+      + '<div class="cl-h-graf">' + chart(d, fechas, { w: 640, h: 250, ejeY: true, badge: true, minimo: true, marcas: 6, otra: linea2 }) + '</div>'
+      + (ot ? '<p class="cl-h-nota">' + (linea2 ? '' : 'La gráfica es solo de Mercado Libre. ') + 'Los avisos de precio siguen el de Mercado Libre.</p>' : '')
       + pieDatos(d) + notas(d, fechas, ctx.precio)
-      + '<div class="cl-hm-regwrap"><h3 class="cl-hm-h3">Registro de precios (últimos 30 días)</h3>' + registro(d, fechas) + '</div>'
+      + '<div class="cl-hm-regwrap"><h3 class="cl-hm-h3">Registro de precios (últimos 30 días)</h3>' + reg + '</div>'
       + '</div>';
 
     var panelReg = '<div class="cl-hm-panel" data-panel="reg" hidden>'
-      + '<h3 class="cl-hm-h3">Registro de precios (últimos 30 días)</h3>' + registro(d, fechas) + '</div>';
+      + '<h3 class="cl-hm-h3">Registro de precios (últimos 30 días)</h3>' + reg + '</div>';
 
     // En móvil el registro va plegado bajo la gráfica (no hay pestañas).
     var acordeon = '<div class="cl-hm-acc">'
       + '<button type="button" class="cl-hm-acc-b" aria-expanded="false" data-acc>' + svgIc(IC_TABLE, 16, 1.8)
       + '<span>Registro de precios</span>' + svgIc(IC_CHEV, 16, 2.4) + '</button>'
-      + '<div class="cl-hm-acc-p" hidden>' + registro(d, fechas) + '</div></div>';
+      + '<div class="cl-hm-acc-p" hidden>' + reg + '</div></div>';
 
     return cab + '<div class="cl-hm-body">' + lado + '<div class="cl-hm-main">' + tabs + panelGraf + panelReg + acordeon + '</div></div>';
   }

@@ -11,8 +11,8 @@
  */
 const HONOR_CAIDA = ['pausada', 'agotado', 'omitida', 'no_existe'];
 
-/** La oferta de HONOR que la página enseña, o undefined. */
-export const ofertaHonor = (p) => (Array.isArray(p.ofertas) ? p.ofertas : []).find((o) => o && o.tienda === 'honor'
+/** La oferta de la tienda de la marca (HONOR o Xiaomi) que la página enseña, o undefined. */
+export const ofertaHonor = (p) => (Array.isArray(p.ofertas) ? p.ofertas : []).find((o) => o && (o.tienda === 'honor' || o.tienda === 'xiaomi')
   && o.link && typeof o.precio === 'number' && !HONOR_CAIDA.includes(o.estado));
 
 /** El bloque de pausas de una página, como objeto { id: { ml, amz } }. */
