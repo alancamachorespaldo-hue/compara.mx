@@ -49,6 +49,7 @@ function publico(nutri, medida) {
     etiquetaImg: nutri.etiquetaImg || '', porcion: nutri.porcion || '', unidades: nutri.unidades || '',
     valores: nutri.valores || {}, vitaminas: nutri.vitaminas || [], ingredientes: nutri.ingredientes || [],
     ...(nutri.unidadesDe ? { unidadesDe: nutri.unidadesDe } : {}),
+    ...(nutri.kit ? { kit: nutri.kit } : {}),
     ...(nutri.aviso ? { aviso: nutri.aviso } : {}),
   };
 }
@@ -56,6 +57,10 @@ function publico(nutri, medida) {
 /** Complejo B: qué se nombra de cada etiqueta. */
 const VIT_B = [['vitamina_b1_mg', 'B1', 'mg'], ['vitamina_b2_mg', 'B2', 'mg'], ['vitamina_b3_mg', 'B3', 'mg'], ['vitamina_b5_mg', 'B5', 'mg'],
   ['vitamina_b6_mg', 'B6', 'mg'], ['vitamina_b7_mcg', 'B7', 'µg'], ['vitamina_b9_mcg', 'B9', 'µg'], ['vitamina_b12_mcg', 'B12', 'µg']];
+
+/** Magnesio: el elemental y, si la etiqueta no lo declara, el peso de sus compuestos (que no es lo mismo). */
+const COMP_MG = [['citrato', 'citrato'], ['glicinato', 'glicinato'], ['bisglicinato', 'bisglicinato'], ['treonato', 'L-treonato'], ['malato', 'malato'],
+  ['taurato', 'taurato'], ['gluconato', 'gluconato'], ['oxido', 'óxido'], ['cloruro', 'cloruro']];
 
 /** Una línea de datos por producto, como texto indexable. */
 function lineaSeo(v, medida) {
@@ -69,10 +74,14 @@ function lineaSeo(v, medida) {
   if (dha) datos.push('DHA ' + miles(dha) + ' mg');
   if (ed > 0) datos.push('EPA+DHA ' + miles(ed) + ' mg'); else if (o3) datos.push('omega 3 ' + miles(o3) + ' mg');
   for (const [k, l, u] of VIT_B) { const x = num(val[k]); if (x) datos.push(l + ' ' + miles(x) + ' ' + u); }
+  const elem = num(val.magnesio_elemental_mg);
+  if (elem) datos.push('magnesio elemental ' + miles(elem) + ' mg');
+  else if (num(val.complejo_magnesio_mg)) datos.push('complejo de magnesio ' + miles(num(val.complejo_magnesio_mg)) + ' mg (peso de los compuestos)');
+  else for (const [k, l] of COMP_MG) { const x = num(val[k + '_magnesio_mg']); if (x) datos.push(l + ' de magnesio ' + miles(x) + ' mg'); }
   // Qué miden `porcion` y `unidades` lo dice nutriPorcion (categorias.js): en polvo son gramos y porciones.
-  const porc = n.porcion ? ' por porción de ' + escHtml(n.porcion) + (medida === 'g' ? ' g' : medida === 'capsulas' ? (num(n.porcion) === 1 ? ' cápsula' : ' cápsulas') : medida === 'gomitas' ? ' gomitas' : medida === 'tabletas' ? (num(n.porcion) === 1 ? ' tableta' : ' tabletas') : medida === 'ml' ? ' ml' : '') : '';
+  const porc = n.porcion ? ' por porción de ' + escHtml(n.porcion) + (medida === 'g' ? ' g' : medida === 'capsulas' ? (num(n.porcion) === 1 ? ' cápsula' : ' cápsulas') : medida === 'gomitas' ? ' gomitas' : medida === 'tabletas' ? (num(n.porcion) === 1 ? ' tableta' : ' tabletas') : medida === 'ml' ? ' ml' : medida === 'sobres' ? ' sobre' : '') : '';
   const serv = medida === 'g' ? num(n.unidades)
-    : (['capsulas', 'gomitas', 'tabletas', 'ml'].includes(medida) && num(n.unidades) && num(n.porcion)) ? Math.floor(num(n.unidades) / num(n.porcion)) : null;
+    : (['capsulas', 'gomitas', 'tabletas', 'ml', 'sobres'].includes(medida) && num(n.unidades) && num(n.porcion)) ? Math.floor(num(n.unidades) / num(n.porcion)) : null;
   const envase = serv ? '; ' + serv + ' porciones por envase' : (num(n.unidades) ? '; ' + miles(num(n.unidades)) + ' por envase' : '');
   const cuerpo = datos.length ? datos.join(', ') + porc + envase + '.' : 'etiqueta nutrimental verificada.';
   return '<li><strong>' + escHtml(v.nombre) + ':</strong> ' + cuerpo + '</li>';

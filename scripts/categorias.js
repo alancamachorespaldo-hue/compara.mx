@@ -636,6 +636,8 @@ export const CATEGORIAS = {
   },
   magnesio: {
     titulo: 'Magnesio', file: 'suplementos/magnesio/index.html', varName: 'productos', nutrimental: true,
+    // Abierta el 29-dic-2026, igual que creatina y complejo B: con tabla arriba, sin tabla hasta abajo.
+    nutriPublicar: true, // cada ficha lleva su propia `medida` en `nutri`
     descuentos: 'suplementos/magnesio/descuentos.json',
     descubrir: {
       terminos: [

@@ -42,7 +42,18 @@
     proteina_g: 'Proteína (g)', bcaa_g: 'BCAA (g)', bcaa_mg: 'BCAA (mg)', leucina_mg: 'Leucina (mg)', glutamina_mg: 'Glutamina (mg)',
     aminoacidos_g: 'Aminoácidos (g)', calcio_mg: 'Calcio (mg)', hierro_mg: 'Hierro (mg)', potasio_mg: 'Potasio (mg)',
     // magnesio
-    magnesio_mg: 'Magnesio (mg)', magnesio_elemental_mg: 'Magnesio elemental (mg)',
+    magnesio_mg: 'Magnesio (mg)', magnesio_elemental_mg: 'Magnesio elemental (mg)', complejo_magnesio_mg: 'Complejo de magnesio (mg)',
+    citrato_magnesio_mg: 'Citrato de magnesio (mg)', glicinato_magnesio_mg: 'Glicinato de magnesio (mg)', bisglicinato_magnesio_mg: 'Bisglicinato de magnesio (mg)',
+    treonato_magnesio_mg: 'L-treonato de magnesio (mg)', malato_magnesio_mg: 'Malato de magnesio (mg)', taurato_magnesio_mg: 'Taurato de magnesio (mg)',
+    gluconato_magnesio_mg: 'Gluconato de magnesio (mg)', oxido_magnesio_mg: 'Óxido de magnesio (mg)', cloruro_magnesio_mg: 'Cloruro de magnesio (mg)',
+    lactato_magnesio_mg: 'Lactato de magnesio (mg)', orotato_magnesio_mg: 'Orotato de magnesio (mg)', magnesio_marino_mg: 'Magnesio marino (mg)',
+    estearato_magnesio_mg: 'Estearato de magnesio (mg)', citrato_potasio_mg: 'Citrato de potasio (mg)', piperina_mg: 'Piperina (mg)', pimienta_negra_mg: 'Pimienta negra (mg)',
+    teanina_mg: 'L-teanina (mg)', manzanilla_mg: 'Manzanilla (mg)', melatonina_mg: 'Melatonina (mg)', pasiflora_mg: 'Pasiflora (mg)', valeriana_mg: 'Valeriana (mg)',
+    melena_leon_mg: 'Melena de león (mg)', camu_camu_mg: 'Camu camu (mg)', acerola_mg: 'Acerola (mg)', colageno_mg: 'Colágeno (mg)', alfa_gpc_mg: 'Alfa-GPC (mg)',
+    mezcla_liposomal_mg: 'Mezcla liposomal (mg)', minerales_traza_mg: 'Minerales traza (mg)', gaba_mg: 'GABA (mg)', gluconato_zinc_mg: 'Gluconato de zinc (mg)',
+    estevia_mg: 'Estevia (mg)', sucralosa_mg: 'Sucralosa (mg)', semilla_uva_mg: 'Semilla de uva (mg)', platano_mg: 'Plátano (mg)', brocoli_mg: 'Brócoli (mg)',
+    espinaca_mg: 'Espinaca (mg)', manzana_mg: 'Manzana (mg)', acido_malico_mg: 'Ácido málico (mg)', lactobacilos_millones: 'Lactobacilos (millones)',
+    proteina_soya_mg: 'Proteína de soya (mg)', carbonato_calcio_mg: 'Carbonato de calcio (mg)',
     // creatina
     creatina_g: 'Creatina (g)', creatina_mg: 'Creatina (mg)', creatina_monohidrato_g: 'Creatina monohidrato (g)',
     creatina_hcl_mg: 'Creatina HCl (mg)', creatina_acido_libre_mg: 'Creatina de ácido libre (mg)', astragin_mg: 'AstraGin® (mg)',
@@ -70,7 +81,7 @@
     metionina_mg: 'Metionina (mg)', triptofano_mg: 'Triptófano (mg)', asparagina_mg: 'Asparagina (mg)', acido_hialuronico_mg: 'Ácido hialurónico (mg)',
     myo_inositol_g: 'Myo-inositol (g)', d_chiro_inositol_mg: 'D-chiro-inositol (mg)',
   };
-  var PIEZA = { capsulas: ['cápsula', 'cápsulas'], gomitas: ['gomita', 'gomitas'], tabletas: ['tableta', 'tabletas'], ml: ['ml', 'ml'] };
+  var PIEZA = { capsulas: ['cápsula', 'cápsulas'], gomitas: ['gomita', 'gomitas'], tabletas: ['tableta', 'tabletas'], ml: ['ml', 'ml'], sobres: ['sobre', 'sobres'] };
   function nlabel(k) { return NLAB[k] || String(k).replace(/_/g, ' '); }
 
   function de(p) { return (window.CMX_NUTRI && p) ? window.CMX_NUTRI[p.id] : null; }
@@ -91,7 +102,7 @@
     /* La tarjeta ya enseña su costo por porción con p.porciones: si la etiqueta dice otra cantidad,
        aquí no se da un segundo costo distinto del mismo producto. */
     var cuadra = serv && (!p.porciones || Math.round(Number(p.porciones)) === Math.round(serv));
-    var pr = priceFn && cuadra ? priceFn(p) : null;
+    var pr = priceFn && cuadra && !n.kit ? /* n.kit: el precio incluye otro producto */ priceFn(p) : null;
     var epadha = (Number(n.valores && n.valores.epa_mg) || 0) + (Number(n.valores && n.valores.dha_mg) || 0);
     var cps = (pr && serv) ? pr / Math.round(serv) : null; // porciones enteras, igual que la tarjeta
     var cpg = (cps != null && epadha > 0) ? cps / epadha * 1000 : null;
