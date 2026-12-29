@@ -356,53 +356,118 @@
       }).join('') + '</div>' : '';
       return chips;
     }
+    /* TARJETA CON GRÁFICA (28-dic-2026, todas las categorías). «Compáralo» y el aviso van arriba de la foto, el historial es un botón
+       con la curva real y el resto de la tarjeta abre la tienda. Solo «Compáralo» elige producto. */
+    function accionesArriba(p, on, fav, name, conAviso) {
+      return '<div class="cl-n-top"><button type="button" class="cl-n-cmp' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Compáralo con otro producto: ') + name + '"><img src="/logopng.png" alt="" width="28" height="28"><span>' + (on ? 'Elegido ✓' : 'Compáralo') + '</span></button>'
+        + (conAviso ? '<button type="button" class="cl-n-av' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Recibir aviso si baja de precio: ') + name + '" title="' + (fav ? 'Aviso activado' : 'Recibir aviso si baja') + '">' + svg(fav ? IC.check : IC.baja, 18, 2.2) + '<span class="lg">' + (fav ? 'Aviso activado' : 'Recibir aviso si&nbsp;baja') + '</span><span class="sm" aria-hidden="true">' + (fav ? 'Activo' : 'Aviso') + '</span></button>' : '')
+        + '</div>';
+    }
+    /* Conserva la etiqueta y los data-* del enlace o botón de siempre (de ahí cuelgan los clics y los
+       eventos) y solo cambia lo de dentro. Sin historial suficiente no hay curva: lo dice. */
+    function histGrafica(p, vv, r) {
+      var base = ppagBtn(p, vv), h = histBtn(p, vv), src = base || h;
+      if (!src) return '';
+      var c = function (n) { return money(n).replace(' MXN', ''); }, tag = base ? 'a' : 'button';
+      var abre = src.slice(0, src.indexOf('>') + 1).replace(base ? 'cl-ppag-b' : 'cl-hist-b', 'cl-n-hist');
+      return abre + '<span class="cl-n-hh"><b>Historial de precios</b>' + svg(IC.arrow, 15, 2.4) + '</span>'
+        + (r ? '<span class="cl-n-g is-' + (r.k || 'igual') + '" data-curva="' + esc(idPrecio(p, vv)) + '" data-hoy="' + (r === 'temu' ? tvend(p).precio : price(p, vv)) + '"' + (r === 'temu' ? ' hidden' : '') + '></span>' : '')
+        + '<span class="cl-n-mm"' + (r && r !== 'temu' ? ' hidden>Entre ' + c(r.min) + ' y ' + c(r.max) + ' en 30 días' : '>Aún juntamos sus precios') + '</span></' + tag + '>';
+    }
+    /* La curva sale del mismo archivo que abre la ventana del historial. Se baja una vez, ya pintado
+       el listado. Un día sin registro corta la línea: no se rellena. */
+    function pintaCurvas() {
+      if (cfg.tarjeta !== 'veredicto' || !window.cmxHist || !document.querySelector('[data-curva]:empty')) return;
+      window.cmxHist.cargar().then(function (j) {
+        [].forEach.call(document.querySelectorAll('[data-curva]:empty'), function (el) {
+          var d = j && window.cmxHist.de(el.getAttribute('data-curva'));
+          var mm = el.parentNode.querySelector('.cl-n-mm'), ok = window.cmxHist.graficable(d);
+          el.hidden = !ok; if (mm) mm.hidden = ok;
+          if (!ok) return;
+          var n = j.fechas.length, ini = d.p[0][0], hueco = {}, k = -1, v = null, dias = [];
+          (d.huecos || []).forEach(function (i) { hueco[i] = 1; });
+          for (var i = ini; i < n; i++) {
+            while (d.p[k + 1] && d.p[k + 1][0] <= i) v = d.p[++k][1];
+            dias.push(hueco[i] ? null : v);
+          }
+          var vals = dias.filter(function (x) { return x != null; }), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+          var W = 240, H = 94, BASE = 76, paso = (W - 12) / Math.max(1, dias.length - 1);
+          var X = function (i) { return +(2 + i * paso).toFixed(1); }, Y = function (x) { return hi === lo ? 44 : +(22 + (hi - x) / (hi - lo) * 32).toFixed(1); };
+          /* Cada cifra va donde ocurrió: el máximo sobre su pico y el mínimo bajo su punto más bajo.
+             En las esquinas, «Máx.» caía junto al punto de hoy y se leía como el precio actual. */
+          var hoy = +el.getAttribute('data-hoy'), c = function (x) { return money(x).replace(' MXN', ''); };
+          var cifra = function (x, cls, txt) {
+            var b = dias.lastIndexOf(x), a = b;
+            while (dias[a - 1] === x) a--;
+            var q = (X(hoy === x ? b : (a + b) / 2) / W * 100).toFixed(1);
+            return '<em class="' + cls + '" style="left:' + q + '%;transform:translateX(-' + q + '%)">' + (hoy === x ? 'Hoy, ' + txt + ' ' : txt.slice(0, 1).toUpperCase() + txt.slice(1, 3) + '. ') + c(x) + '</em>';
+          };
+          var cifras = hi === lo ? '<em class="es-min" style="left:50%;transform:translateX(-50%)">Sin cambios: ' + c(lo) + '</em>'
+            : cifra(hi, 'es-max', 'máximo') + cifra(lo, 'es-min', 'mínimo');
+          /* Fechas de 10 en 10 días hacia atrás (de 5 en 5 no caben en celular). Se cuentan en el
+             calendario y no por posición: hay días sin registro, y si esa fecha falta se coloca entre
+             las dos vecinas. */
+          var fechas = '', guias = '', dia = function (t) { return Date.parse(String(t).slice(0, 10) + 'T00:00:00Z') / 864e5; };
+          for (var t = dia(j.fechas[n - 1]), a = n - 1; a >= ini; t -= 10) {
+            while (a >= ini && dia(j.fechas[a]) > t) a--;
+            if (a < ini) break;
+            var t0 = dia(j.fechas[a]), pos = a - ini + (t > t0 ? (t - t0) / (dia(j.fechas[a + 1]) - t0) : 0);
+            var f = new Date(t * 864e5), w = (X(pos) / W * 100).toFixed(1);
+            guias += 'M' + X(pos) + ' ' + BASE + 'v4';
+            fechas += '<time style="left:' + w + '%;transform:translateX(-' + w + '%)">' + f.getUTCDate() + '<span> ' + MES_T[f.getUTCMonth()] + '</span></time>';
+          }
+          var linea = '', area = '', desde = null, ult = 0;
+          dias.forEach(function (x, i) {
+            if (x == null) { if (desde != null) { area += 'V' + BASE + 'H' + X(desde) + 'Z'; desde = null; } return; }
+            var t = desde == null ? 'M' + X(i) + ' ' + Y(x) : 'H' + X(i) + 'V' + Y(x);
+            if (desde == null) desde = i;
+            linea += t; area += t; ult = i;
+          });
+          if (desde != null) area += 'V' + BASE + 'H' + X(desde) + 'Z';
+          el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><path d="' + guias + 'M0 ' + BASE + 'H' + W + '" fill="none" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="' + area + '" fill="currentColor" opacity=".13"/><path d="' + linea + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
+            + '<i style="left:' + (X(ult) / W * 100).toFixed(1) + '%;top:' + (Y(dias[ult]) / H * 100).toFixed(1) + '%"></i>' + cifras + fechas;
+        });
+      });
+    }
     function cardVeredicto(p, on, fav, vv, v) {
       var ml = cfg.link(p, vv), ho = honorOf(p, vv), solo = !ml && ho,
         soloAmz = !ml && !ho;   // solo en Amazon: sin precio (no se puede escribir) ni aviso de bajada
-      var name = esc(cfg.name(p)), r = solo || soloAmz ? null : veredicto(p, v, vv), pp = ppagBtn(p, vv), c = function (n) { return money(n).replace(' MXN', ''); };
+      var name = esc(cfg.name(p)), r = solo || soloAmz ? null : veredicto(p, v, vv), c = function (n) { return money(n).replace(' MXN', ''); };
       var res = (cfg.resumen ? cfg.resumen(p, vv) : []).filter(Boolean).map(esc).join(' · ');
       /* Sin veredicto (menos de 7 días de precios, o se vende solo en HONOR) quedaba un hueco en su
          lugar: ahí van las características, que sustituyen al renglón de resumen. */
       var sp = r ? '' : specsDe(p, vv);
       if (sp) res = '';
-      var junta = !r && !solo && !soloAmz && (sp.match(/<li>/g) || []).length < 4;
-      var hist = pp ? pp.replace('cl-ppag-b', 'cl-v-hist').replace(/>[\s\S]*<\/a>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</a>')
-        : histBtn(p, vv).replace('cl-hist-b', 'cl-v-hist').replace(/>[\s\S]*<\/button>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</button>');
       var bdg = cfg.badge ? cfg.badge(p) : null;   // etiqueta nutrimental (suplementos)
-      return '<article class="cl-card cl-card--v' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
-        + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
+      return '<article class="cl-card cl-card--v cl-card--n' + (ml ? '' : ' cl-card--solo') + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
+        + accionesArriba(p, on, fav, name, !soloAmz) + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
         + '<h3 class="cl-card-name">' + name + '</h3>'
         + (bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : '')
         + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(vmap && vv ? vv : p) + chipsDe(p, vv) + (sp ? '<ul class="cl-specs cl-v-specs">' + sp + '</ul>' : '')
         + '<div class="cl-v-box"><p class="cl-v-precio">' + (solo ? c(ho.precio) + (ho.precioAntes > ho.precio ? ' <s>' + c(ho.precioAntes) + '</s>' : '') : soloAmz ? 'Precio en Amazon' : typeof v === 'number' ? c(v) : 'Consulta el precio') + '</p>'
-        + (r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>'
-          + (r.pos == null ? '' : '<div class="cl-v-rango" role="img" aria-label="Entre un mínimo de ' + c(r.min) + ' y un máximo de ' + c(r.max) + ' desde el ' + dia(MIN30_DESDE) + '"><i class="is-' + r.k + '" style="left:' + r.pos + '%"></i></div>'
-          + '<p class="cl-v-ext" aria-hidden="true"><span>Mín. ' + c(r.min) + '</span><span>Máx. ' + c(r.max) + '</span></p>')
-          : junta ? '<p class="cl-v-ver is-igual"><b>Historial en camino</b><span>Aún juntamos sus precios</span></p>' : '')
+        + (r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>' : '')
+        + (ml ? histGrafica(p, vv, r) : '')
         + (ml ? '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' : '') + '</div>'
         + (ho ? '<a class="cl-btn-honor cl-v-honor" href="' + esc(ho.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (ho.precio || 0) + '"><b>' + (solo ? 'Ver en' : c(ho.precio) + ' en') + '</b>' + HONOR_IC + '<span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' : '')
-        + amzTira(p, vv) + hist
-        + '<div class="cl-v-acc' + (soloAmz ? ' cl-v-acc--uno' : '') + '"><button type="button" class="cl-v-b' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '">' + svg(on ? IC.check : IC.sliders, 17, 2.2) + '<span>' + (on ? 'Elegido' : 'Comparar') + '</span></button>'
-        + (soloAmz ? '</div>' : '<button type="button" class="cl-v-b' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Recibir aviso si baja de precio: ') + name + '">' + svg(fav ? IC.check : IC.baja, 17, 2.2) + '<span>' + (fav ? 'Aviso activado' : 'Recibir aviso si&nbsp;baja') + '</span></button></div>')
+        + amzTira(p, vv)
         + (cfg.extra ? (cfg.extra(p) || '') : '')
         + '</article>';
     }
     /* Producto solo de Temu con la misma forma que los demás. Sin veredicto (su precio se lee a
        mano y no siempre a diario) y sin «Recibir aviso si baja» (su política prohíbe la marca en correos). */
     function cardTemu(p, on) {
-      var o = tvend(p), name = esc(cfg.name(p)), h = histBtn(p);
+      var o = tvend(p), name = esc(cfg.name(p));
       var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(o.fecha || ''));
       var res = (cfg.resumen ? cfg.resumen(p) : []).filter(Boolean).map(esc).join(' · ');
-      return '<article class="cl-card cl-card--v cl-card--temu' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
-        + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
+      return '<article class="cl-card cl-card--v cl-card--temu cl-card--n' + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
+        + accionesArriba(p, on, false, name, false) + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
         + '<h3 class="cl-card-name">' + name + '</h3>' + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(p)
         + '<div class="cl-v-box"><p class="cl-v-precio">' + money(o.precio).replace(' MXN', '') + '</p>'
         + '<p class="cl-v-ver is-temu"><b>En Temu</b><span>' + (m ? 'Precio del ' + (+m[3]) + ' ' + MES_T[(+m[2]) - 1] + ' · ' : '') + 'Enlace de afiliado</span></p>'
         + '<a class="cl-btn-temu" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '">' + TEMU_IC + '<span>Ver en Temu</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>'
         + '<p class="cl-temu-cod">¿Primera compra en la app? Código <b>' + TEMU_COD + '</b>: 30% de descuento '
         + '<button type="button" class="cl-temu-copy" data-cod="' + TEMU_COD + '">Copiar</button></p></div>'
-        + (h ? h.replace('cl-hist-b', 'cl-v-hist').replace(/>[\s\S]*<\/button>$/, '><span>Historial de precios</span>' + svg(IC.arrow, 14, 2.4) + '</button>') : '')
-        + '<div class="cl-v-acc cl-v-acc--uno"><button type="button" class="cl-v-b' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Comparar: ') + name + '">' + svg(on ? IC.check : IC.sliders, 17, 2.2) + '<span>' + (on ? 'Elegido' : 'Comparar') + '</span></button></div>'
+        + histGrafica(p, undefined, 'temu')
         + (cfg.extra ? (cfg.extra(p) || '') : '') + '</article>';
     }
     function card(p) {
@@ -758,6 +823,7 @@
       more.hidden = list.length <= st.shown;
       if (!more.hidden) more.firstElementChild.textContent = 'Mostrar más (' + (list.length - st.shown) + ' restantes)';
       stick();
+      if (cfg.tarjeta === 'veredicto') { clearTimeout(render._c); render._c = setTimeout(pintaCurvas, st.curvas ? 0 : 300); st.curvas = 1; }
     }
 
     /* ── Selección y dock ── */

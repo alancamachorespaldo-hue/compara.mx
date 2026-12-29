@@ -1032,3 +1032,62 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-temu-copy:hover { background: #ffe6cf; }
 .cl-temu-nota { box-sizing: border-box; width: calc(100% - 24px); max-width: 1200px; margin: 18px auto 0; padding: 10px 16px; font-size: 13px; color: #6b4a1f; background: #fff7ef; border: 1px solid #fbd9b8; border-radius: 12px; }
 .cl-temu-nota b { color: #b35400; letter-spacing: .3px; }
+
+/* Tarjeta con gráfica (listados con cfg.tarjeta «veredicto»): acciones arriba, historial como botón con su curva y
+   toda la tarjeta abre la tienda. Lo que tiene su propia acción va una capa por encima. */
+.cl-card--n { cursor: pointer; }
+.cl-card--n .cl-v-box { position: static; }
+.cl-card--n :is(.cl-n-top, .cl-n-hist, .cl-v-honor, .cl-vars, .cl-var-l, .cl-temu-cod, .cl-amz) { position: relative; z-index: 1; }
+/* Sin Mercado Libre, la tienda que sí lo vende (HONOR o Amazon) es la que abre la tarjeta. */
+.cl-card--n.cl-card--solo .cl-v-box + a { position: static; z-index: auto; }
+.cl-card--n.cl-card--solo .cl-v-box + a::after { content: ''; position: absolute; inset: 0; }
+.cl-card--n.cl-card--solo .cl-v-honor + .cl-amz { position: relative; }
+.cl-n-top { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.cl-n-top button { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 1.5px solid #D5DDE1; border-radius: 10px; background: #fff; color: var(--cl-text); font: inherit; font-size: 13px; font-weight: 700; line-height: 1.1; text-align: left; cursor: pointer; }
+.cl-n-top svg { flex: 0 0 auto; }
+.cl-n-top button.cl-n-cmp { padding-left: 7px; border-color: #006847; color: #00573A; font-size: 14px; font-weight: 800; }
+.cl-n-cmp img { width: 28px; height: 28px; object-fit: contain; flex: 0 0 auto; }
+.cl-n-top button.cl-n-cmp.is-on { background: #DCEFE4; color: #004D38; }
+.cl-n-av .sm { display: none; }
+.cl-n-av svg { color: var(--cl-green-action); }
+.cl-n-top button.cl-n-av.is-on { border-color: var(--cl-green-action); background: #E6F6EC; color: #00573A; }
+.cl-n-top button:hover, .cl-n-hist:hover { border-color: var(--cl-green-action); }
+.cl-n-top button:focus-visible, .cl-n-hist:focus-visible { outline: 3px solid var(--cl-text); outline-offset: 2px; }
+.cl-n-hist { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 10px; border: 1.5px solid #BFE0CD; border-radius: 12px; background: #fff; color: var(--cl-text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.cl-n-hh { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13.5px; line-height: 1.2; color: #00602F; }
+.cl-n-hh svg { flex: 0 0 auto; }
+.cl-n-g { position: relative; display: block; height: 94px; margin-top: 4px; color: #00843D; }
+.cl-n-g[hidden] { display: none; }
+.cl-n-g.is-igual { color: #64748B; }
+.cl-n-g.is-alto { color: #C46A00; }
+.cl-n-g svg { display: block; width: 100%; height: 100%; }
+.cl-n-g i { position: absolute; width: 11px; height: 11px; border: 2px solid #fff; border-radius: 50%; background: currentColor; transform: translate(-50%, -50%); }
+.cl-n-g em { position: absolute; font-size: 12px; font-style: normal; font-weight: 600; line-height: 14px; white-space: nowrap; color: var(--cl-text2); }
+.cl-n-g .es-max { top: 0; }
+.cl-n-g .es-min { top: 60px; }
+.cl-n-g time { position: absolute; bottom: 0; font-size: 11px; line-height: 14px; white-space: pre; color: var(--cl-text2); }
+/* Con cuatro fechas en una tarjeta de celular, las de en medio van sin el mes. */
+.cl-n-g time:is(:nth-of-type(2), :nth-of-type(3)) span { display: none; }
+@container (min-width: 226px) { .cl-n-g time:is(:nth-of-type(2), :nth-of-type(3)) span { display: inline; } }
+.cl-n-mm[hidden] { display: none; }
+.cl-n-mm { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; margin-top: 5px; font-size: 12px; line-height: 1.3; color: var(--cl-text2); }
+@container clcard (max-width: 230px) {
+  .cl-n-top button { font-size: 12.5px; padding: 0 9px; }
+  .cl-n-top { gap: 5px; }
+  .cl-n-top button.cl-n-cmp { gap: 3px; min-width: 0; padding: 0 6px 0 4px; font-size: 12.5px; }
+  .cl-n-cmp img { width: 22px; height: 22px; }
+  .cl-n-av .lg, .cl-n-av .sm { display: none; }
+  .cl-n-top button.cl-n-av { justify-content: center; flex: 0 0 44px; padding: 0; }
+  .cl-n-hist { padding: 7px 8px; }
+  .cl-n-hh { font-size: 12px; }
+}
+@container clcard (min-width: 185px) and (max-width: 230px) {
+  .cl-n-av .sm { display: inline; }
+  .cl-n-top button.cl-n-av { flex: 0 1 auto; padding: 0 9px; }
+}
+@container clcard (max-width: 150px) {
+  .cl-n-top button { font-size: 11.5px; padding: 0 6px; gap: 4px; }
+  .cl-n-cmp img { width: 20px; height: 20px; }
+  .cl-n-top button.cl-n-av { flex-basis: 40px; }
+  .cl-n-mm, .cl-n-g em { font-size: 11px; }
+}

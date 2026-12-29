@@ -1750,6 +1750,14 @@ no casaba con ninguna bajada y ese aviso no salía nunca. `idPrecio()` de `cmx-l
 (con `cfg.histId`) y `cmx-aviso-var:<favKey>` recuerda cuál se pidió, para poder quitarlo. Los pedidos
 antes, y los de las guías, se resuelven con `modelos` de `assets/data/avisos/<favKey>.json`.
 
+**La tarjeta de los listados (28-dic-2026, decisión de Alan: «me gustó mucho»).** Vale para las 38 categorías
+con `tarjeta: 'veredicto'` y vive en `cardVeredicto()` y `cardTemu()` de `cmx-list.js`. Tocar la tarjeta
+abre la tienda (Mercado Libre; si no lo vende, HONOR o Amazon) y **solo «Compáralo» elige el producto**.
+«Compáralo», con el logo, y el aviso van arriba de la foto; el historial es un botón con la curva real, que
+pinta `pintaCurvas()` con el archivo de `cmx-historico.js`: el máximo y el mínimo van donde ocurrieron y las
+fechas de 10 en 10 días; la escala de precios vive solo en la gráfica grande, porque en la tarjeta no cabe. Un control nuevo dentro de la tarjeta necesita
+`z-index: 1` en el bloque «Tarjeta con gráfica» de `cmx-list.css`, o el enlace de la tienda lo tapa.
+
 **Tarjeta «veredicto» y `<main class="cl cl--v">`** (Consolas, Celulares Android, iPhone, Tablets, Laptops, Televisiones, Streaming, Lentes inteligentes, Freidoras, Controles, Cafeteras, Juegos, Audífonos, Smartwatches, Bocinas, Refrigeradores, Lavadoras, Ollas, Salas, Pokémon, Microondas, Estufas, Teclados y mouse, Croquetas, Juguetes para perro, Ropa para perro, Suplementos para perro, Transportadoras, los cinco listados de suplementos y las bicis eléctricas, de montaña y de ruta, para copiar a las demás): en escritorio
 de 1200 px o más, el contador y las notas suben al hueco junto a «Filtros» y las tarjetas empiezan
 debajo de la barra. Con chips de filtro puestos, el texto vuelve a su renglón.
