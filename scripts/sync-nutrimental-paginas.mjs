@@ -48,6 +48,7 @@ function publico(nutri, medida) {
     medida: nutri.medida || medida || '',
     etiquetaImg: nutri.etiquetaImg || '', porcion: nutri.porcion || '', unidades: nutri.unidades || '',
     valores: nutri.valores || {}, vitaminas: nutri.vitaminas || [], ingredientes: nutri.ingredientes || [],
+    ...(nutri.unidadesDe ? { unidadesDe: nutri.unidadesDe } : {}),
     ...(nutri.aviso ? { aviso: nutri.aviso } : {}),
   };
 }
