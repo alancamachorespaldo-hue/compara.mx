@@ -72,7 +72,7 @@
 
   /* Arma el botón de la tarjeta + el contenido del recuadro (oculto hasta el clic). `priceFn(p)`
      devuelve el precio vivo para los costos; si no se pasa, se omiten los costos. */
-  function extra(p, priceFn) {
+  function extra(p, priceFn, sinBoton) {   // sinBoton: la página abre el recuadro desde la etiqueta de arriba
     var n = de(p); if (!n) return '';
     var rows = '';
     Object.keys(n.valores || {}).forEach(function (k) { var v = n.valores[k]; if (v === '' || v == null) return; rows += '<tr><th>' + esc(nlabel(k)) + '</th><td>' + esc(v) + '</td></tr>'; });
@@ -98,7 +98,7 @@
     var vit = (n.vitaminas || []).map(function (v) { return esc((v.nombre || '') + (v.cantidad ? ' (' + v.cantidad + ')' : '')); }).filter(Boolean).join(', ');
     var ing = (n.ingredientes || []).map(esc).filter(Boolean).join(', ');
     var img = n.etiquetaImg ? '<button type="button" class="cl-nutri-img" data-nutimg="' + esc(n.etiquetaImg) + '" data-nutname="' + esc(p.nombre) + '"><img src="' + esc(n.etiquetaImg) + '" alt="Etiqueta nutrimental de ' + esc(p.nombre) + '" loading="lazy" referrerpolicy="no-referrer"><span>Ampliar etiqueta</span></button>' : '';
-    return '<button type="button" class="cl-nutri-trigger" data-nutri-open>Datos de la etiqueta nutrimental</button>' +
+    return (sinBoton ? '' : '<button type="button" class="cl-nutri-trigger" data-nutri-open>Datos de la etiqueta nutrimental</button>') +
       '<div class="cl-nutri-src" hidden>' +
         '<h4 class="cl-nutri-h">Etiqueta nutrimental · ' + esc(p.nombre) + '</h4>' +
         '<div class="cl-nutri-bd">' + img +

@@ -1118,3 +1118,5 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-table td.cl-largo { font-size: 12.5px; line-height: 1.4; text-align: left; }
 @media (max-width: 600px) { .cl-fotos-tabs button { font-size: 11px; padding: 4px 3px; gap: 3px; } .cl-et img { width: 88px; height: 88px; } .cl-table td.cl-largo, .cl-et-ojo { font-size: 11.5px; } .cl-et-ojo { padding: 6px; } .cl-fuente { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .cl-fotos-tira { scroll-behavior: auto; } }
+.cl-card--v .cl-nutri-ver { position: relative; z-index: 1; min-height: 34px; padding: 5px 12px; border: 1px solid var(--cl-green); font: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.15; text-align: left; cursor: pointer; }
+.cl-nutri-ver:hover { background: var(--cl-green); color: #fff; }

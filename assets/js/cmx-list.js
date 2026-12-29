@@ -457,7 +457,9 @@
       return '<article class="cl-card cl-card--v cl-card--n' + (ml ? '' : ' cl-card--solo') + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
         + accionesArriba(p, on, fav, name, !soloAmz) + fotosDe(p, name)
         + '<h3 class="cl-card-name">' + name + '</h3>'
-        + (bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : cfg.sinBadge ? '<div class="cl-nutri-badge is-vend"><span>' + esc(cfg.sinBadge) + '</span></div>' : '')
+        /* `badgeAbre`: la etiqueta es también el botón que abre los datos (la página quita el de abajo). */
+        + (bdg && cfg.badgeAbre ? '<button type="button" class="cl-nutri-badge cl-nutri-ver" data-nutri-open>' + svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 18, 2.2) + '<span>' + esc(bdg) + '</span></button>'
+          : bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : cfg.sinBadge ? '<div class="cl-nutri-badge is-vend"><span>' + esc(cfg.sinBadge) + '</span></div>' : '')
         + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(vmap && vv ? vv : p) + chipsDe(p, vv) + (sp ? '<ul class="cl-specs cl-v-specs">' + sp + '</ul>' : '')
         + '<div class="cl-v-box"><p class="cl-v-precio">' + (solo ? c(ho.precio) + (ho.precioAntes > ho.precio ? ' <s>' + c(ho.precioAntes) + '</s>' : '') : soloAmz ? 'Precio en Amazon' : typeof v === 'number' ? c(v) : 'Consulta el precio') + '</p>'
         + (r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>' : '')

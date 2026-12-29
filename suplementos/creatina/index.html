@@ -2802,14 +2802,15 @@ const productos = [
   };
 
   CmxList.init({
-    badge: function (p) { return eti(p) ? 'Con tabla nutrimental' : null; },
+    badge: function (p) { return eti(p) ? 'Ver tabla nutrimental' : null; },
+    badgeAbre: true,
     /* Sin tabla nutrimental en sus fotos: se conserva, pero hasta abajo (decisión de Alan, 28-dic-2026). */
     alFinal: function (p) { return !eti(p); },
     alFinalTitulo: 'Sin tabla nutrimental en sus fotos',
     alFinalTexto: 'Estas creatinas no enseñan su tabla nutrimental en Mercado Libre. Los datos que ves son los del vendedor y no pudimos comprobarlos.',
     foto2: function (p) { return window.cmxNutri ? window.cmxNutri.foto(p) : null; },
     sinBadge: 'Datos del vendedor',
-    extra: function (p) { return window.cmxNutri ? window.cmxNutri.extra(p, precio) : ''; },
+    extra: function (p) { return window.cmxNutri ? window.cmxNutri.extra(p, precio, true) : ''; },
     items: items,
     section: 'suplementos_creatina',
     /* histórico de precio de 30 días */
