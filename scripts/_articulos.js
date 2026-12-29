@@ -30,6 +30,7 @@ const ARTICULO = {
   pokemon_tarjetas: 'los',
   pokemon_peluches: 'los',
   pokemon_tazos: 'los',
+  motos: 'las',
 };
 
 /**

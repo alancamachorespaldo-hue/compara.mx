@@ -81,6 +81,10 @@
  */
 
 export const CATEGORIAS = {
+  /* MOTOS (dic-2026): publicaciones SIN ficha de catálogo. Cada producto se identifica por `itemId`
+     (el número de su publicación) y no por `mlId`; precios-por-link.mjs y revivir-enlaces.mjs lo
+     entienden. No lleva `descubrir`: no hay catálogo donde buscar, el alta es por enlaces. */
+  motos: { titulo: 'Motos', file: 'motos/index.html', varName: 'productos' },
   // ── Cómputo ────────────────────────────────────────────────────────────────
   laptops: {
     titulo: 'Laptops', file: 'laptops/index.html', varName: 'productos',

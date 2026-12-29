@@ -68,6 +68,7 @@ como páginas ni enlazarlos.
 | Proteína / Omega 3 / Magnesio / Creatina | `/suplementos/<sub>/` | `productos` |
 | Complejo B | `/suplementos/complejo-b/` | `PRODUCTOS` |
 | Vitamina D | `/suplementos/vitamina-d/` | `PRODUCTOS` |
+| Motos | `/motos/` | `productos` (sin ficha de catálogo: ver la nota de motos) |
 | Celulares | `/celulares/`, `/celulares/iphone/`, `/celulares/android/` | — |
 | Ofertas (todas las categorías) | `/ofertas/` | — (la arma `generar-ofertas.js`) |
 
@@ -557,6 +558,13 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   publica la de uso ligero (`ligero`), cuenta al 65 %. Lee Mercado Libre y HONOR. Filtros propios: `k` (tu celular)
   y `f` («que tenga», se cumple todo lo marcado). Solo marcas con ficha técnica pública: los relojes genéricos no
   se pueden comprobar.
+- **Motos (`/motos/`, 29-dic-2026): productos SIN ficha de catálogo.** Mercado Libre no tiene catálogo de motos,
+  así que no hay `mlId`: cada una se identifica por `itemId` (el número de su publicación) y, si lo trae, `upId`
+  (MLMU…). `mismaPublicacion()` de `precios-por-link.mjs` decide si el enlace abre la nuestra; otra publicación es
+  `link_otro` por parecido que sea el nombre, porque «DM200» y «DM250» casi se llaman igual. `revivir-enlaces.mjs`
+  usa lo mismo. Las características salen de la descripción del anuncio (`/items/{itemId}/description` responde 200) y
+  se revisaron a mano: lo que no dice queda «Sin dato», nunca «No». No lleva `descubrir`: el alta es por enlaces de
+  Alan. Las de outlet llevan `outlet`, `anio` y «· Outlet» en el nombre. Fotos en `-F.webp`, una por moto.
 - **El botón de avisos dice «Recibir aviso si baja» (28-dic-2026)**, con el icono `baja`, y encendido «Aviso
   activado». Antes «Avísame si baja» se leía como que la persona tenía que avisarnos.
 - `sync-guias-retirados.js [--aplicar] [--guia=<trozo de la ruta>]` — **un producto que se muere no

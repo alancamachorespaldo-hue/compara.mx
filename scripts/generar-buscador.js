@@ -54,6 +54,7 @@ const ICONOS = {
   pokemon_tarjetas: '🃏',
   pokemon_peluches: '🧸',
   pokemon_tazos: '🪙',
+  motos: '🏍️',
   hogar_salas: '🛋️',
   celulares_android: '🤖', celulares_iphone: '🍎',
 };

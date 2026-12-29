@@ -43,6 +43,7 @@ export const NOMBRES = {
   pokemon_tarjetas: ['producto de cartas Pokémon', 'productos de cartas Pokémon'],
   pokemon_peluches: ['peluche Pokémon', 'peluches Pokémon'],
   pokemon_tazos: ['set de tazos Pokémon', 'sets de tazos Pokémon'],
+  motos: ['moto', 'motos'],
   celulares_iphone: ['iPhone', 'iPhone'],
 };
 

@@ -235,6 +235,16 @@ function aPapelera(entradas) {
   }, null, 2), 'utf8');
 }
 
+/**
+ * ¿El enlace abre la publicación de este producto? Para lo que NO tiene ficha de catálogo (motos):
+ * se reconoce por su número de publicación (`itemId`) o por el MLMU que las agrupa (`upId`).
+ * true / false, o null si el producto no se identifica así (tiene catálogo, o no hay con qué comparar).
+ */
+export function mismaPublicacion(p, r) {
+  if (p.mlId || !(p.itemId || p.upId) || !(r?.itemId || r?.upId)) return null;
+  return !!((p.itemId && r.itemId === p.itemId) || (p.upId && r.upId === p.upId));
+}
+
 // ── Principal ────────────────────────────────────────────────────────────────
 async function main() {
   const registradas = clavesDeDatos();
@@ -364,7 +374,8 @@ async function main() {
     // idioma. Importa porque el catálogo que hace de tarjeta por defecto es además un producto
     // del sitio (`tecnologia_lentes/29`, las gafas de 8 MP, con nombre en inglés): sin esto, su
     // propio enlace lo haría pasar por muerto y la corrida lo borraría.
-    const esElNuestro = r.mlId && p.mlId && r.mlId === p.mlId;
+    const publicacion = mismaPublicacion(p, r);
+    const esElNuestro = publicacion === true || (r.mlId && p.mlId && r.mlId === p.mlId);
     if (!esElNuestro && repetida && (sim < PARECIDO_MIN || (ajena && sim < PARECIDO_DEFECTO))) {
       // El enlace acabó en las búsquedas recientes de la cuenta, que es lo que Mercado Libre
       // devuelve cuando el destino ya no existe. O sea: el producto murió, no el enlace.
@@ -373,13 +384,15 @@ async function main() {
         + (ajena ? ' (abre ' + r.mlId + ', no ' + p.mlId + ')' : '');
       return fila;
     }
-    if (titulosDefecto.has(claveTitulo(r)) && sim < PARECIDO_DEFECTO) {
+    if (!esElNuestro && titulosDefecto.has(claveTitulo(r)) && sim < PARECIDO_DEFECTO) {
       fila.estado = 'tarjeta_defecto';
       fila.detalle = 'el producto ya no existe: el enlace acaba en las búsquedas recientes de la cuenta'
         + ' (abre «' + String(r.titulo).slice(0, 50) + '»)';
       return fila;
     }
-    if (r.mlId && p.mlId && r.mlId !== p.mlId && sim < PARECIDO_MIN) {
+    // Sin catálogo, otra publicación es otro producto por parecido que sea el nombre: «Italika DM200»
+    // y «Italika DM250» comparten casi todas las palabras y cuestan distinto.
+    if (publicacion === false || (r.mlId && p.mlId && r.mlId !== p.mlId && sim < PARECIDO_MIN)) {
       fila.estado = 'link_otro';
       fila.detalle = 'el enlace abre "' + String(r.titulo || '').slice(0, 60) + '"';
       return fila;
