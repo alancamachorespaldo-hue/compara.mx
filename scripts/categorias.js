@@ -1348,6 +1348,11 @@ export const CATEGORIAS = {
   bicisMontana: {
     titulo: 'Bicis de montaña', file: 'bicis/index.html', varName: 'MONTANA',
     descuentos: 'bicis/descuentos.json',
+    /* Lo lee la guía /guias/bicis/bicicletas-montana-menos-10000/ para sus precios vivos. */
+    catalogMini: {
+      salida: ['bicicletas', 'bici-montana', 'catalog-mini.json'],
+      especs: ['rodada', 'velocidades', 'suspension', 'frenos', 'peso', 'cargaMax'],
+    },
     /* Montaña y gravel/ruta comparten el dominio MLM-BICYCLES, así que lo único que las separa
        es el atributo BICYCLE_TYPE («Mountain bike» / «De ruta»). Sin ese filtro, buscar
        «bicicleta de montaña» y «bicicleta de ruta» llenaría las dos bandejas con lo mismo. */
