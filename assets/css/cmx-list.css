@@ -1048,7 +1048,6 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-n-top button.cl-n-cmp { padding-left: 7px; border-color: #006847; color: #00573A; font-size: 14px; font-weight: 800; }
 .cl-n-cmp img { width: 28px; height: 28px; object-fit: contain; flex: 0 0 auto; }
 .cl-n-top button.cl-n-cmp.is-on { background: #DCEFE4; color: #004D38; }
-.cl-n-av .sm { display: none; }
 .cl-n-av svg { color: var(--cl-green-action); }
 .cl-n-top button.cl-n-av.is-on { border-color: var(--cl-green-action); background: #E6F6EC; color: #00573A; }
 .cl-n-top button:hover, .cl-n-hist:hover { border-color: var(--cl-green-action); }
@@ -1076,18 +1075,17 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-n-top { gap: 5px; }
   .cl-n-top button.cl-n-cmp { gap: 3px; min-width: 0; padding: 0 6px 0 4px; font-size: 12.5px; }
   .cl-n-cmp img { width: 22px; height: 22px; }
-  .cl-n-av .lg, .cl-n-av .sm { display: none; }
-  .cl-n-top button.cl-n-av { justify-content: center; flex: 0 0 44px; padding: 0; }
+  /* En celular cada botón en su renglón: «Aviso» a secas no decía qué pasa al tocarlo. */
+  .cl-n-top { flex-direction: column; }
+  .cl-n-top button, .cl-n-top button.cl-n-cmp { justify-content: center; gap: 6px; width: 100%; padding: 0 6px; }
+  .cl-n-top button.cl-n-av { border-color: #9AD3B4; background: #E6F6EC; color: #00573A; }
+  .cl-n-top button.cl-n-av.is-on { border-color: #006847; background: #006847; color: #fff; }
+  .cl-n-av.is-on svg { color: #fff; }
   .cl-n-hist { padding: 7px 8px; }
   .cl-n-hh { font-size: 12px; }
-}
-@container clcard (min-width: 185px) and (max-width: 230px) {
-  .cl-n-av .sm { display: inline; }
-  .cl-n-top button.cl-n-av { flex: 0 1 auto; padding: 0 9px; }
 }
 @container clcard (max-width: 150px) {
   .cl-n-top button { font-size: 11.5px; padding: 0 6px; gap: 4px; }
   .cl-n-cmp img { width: 20px; height: 20px; }
-  .cl-n-top button.cl-n-av { flex-basis: 40px; }
   .cl-n-mm, .cl-n-g em { font-size: 11px; }
 }

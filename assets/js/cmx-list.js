@@ -360,7 +360,7 @@
        con la curva real y el resto de la tarjeta abre la tienda. Solo «Compáralo» elige producto. */
     function accionesArriba(p, on, fav, name, conAviso) {
       return '<div class="cl-n-top"><button type="button" class="cl-n-cmp' + (on ? ' is-on' : '') + '" data-pick aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de la comparación: ' : 'Compáralo con otro producto: ') + name + '"><img src="/logopng.png" alt="" width="28" height="28"><span>' + (on ? 'Elegido ✓' : 'Compáralo') + '</span></button>'
-        + (conAviso ? '<button type="button" class="cl-n-av' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Recibir aviso si baja de precio: ') + name + '" title="' + (fav ? 'Aviso activado' : 'Recibir aviso si baja') + '">' + svg(fav ? IC.check : IC.baja, 18, 2.2) + '<span class="lg">' + (fav ? 'Aviso activado' : 'Recibir aviso si&nbsp;baja') + '</span><span class="sm" aria-hidden="true">' + (fav ? 'Activo' : 'Aviso') + '</span></button>' : '')
+        + (conAviso ? '<button type="button" class="cl-n-av' + (fav ? ' is-on' : '') + '" data-fav aria-pressed="' + fav + '" aria-label="' + (fav ? 'Dejar de recibir avisos de precio: ' : 'Recibir aviso si baja de precio: ') + name + '" title="' + (fav ? 'Aviso activado' : 'Recibir aviso si baja') + '">' + svg(fav ? IC.check : IC.baja, 18, 2.2) + '<span>' + (fav ? 'Aviso activado' : 'Recibir aviso si&nbsp;baja') + '</span></button>' : '')
         + '</div>';
     }
     /* Conserva la etiqueta y los data-* del enlace o botón de siempre (de ahí cuelgan los clics y los
