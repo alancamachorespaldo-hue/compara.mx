@@ -1151,7 +1151,7 @@ en un panel, el panel es el Centro.
 | Gestión Productos (gestor) | https://claude.ai/artifact/BTt8aRBCUZQNWvGAS81rTt | `scripts/admin-artifact.html` (desde `admin-template.html` con `generar-admin.js`) | **retirado como panel.** Se sigue generando y no se ha borrado, pero no se le manda a Alan |
 
 Republicar el Centro: `node scripts/generar-centro.js` y publicar `scripts/centro-control.html`
-con `files: {"datos.json": "scripts/centro-datos.json", "imagenes.json": "scripts/centro-imagenes.json",
+con `files: {"datos.json": "scripts/centro-datos.json", "imagenes.json": "scripts/centro-imagenes/indice.json",
 "analitica.json": "scripts/analitica.json", "bandeja-ids.json": "scripts/centro-bandeja-ids.json"}`
 sobre esa URL, **más un archivo por categoría de la
 bandeja**: cada `scripts/centro-bandeja/<clave>.json` va como `bandeja-<clave>.json` (31 hoy; el
@@ -1169,7 +1169,9 @@ republicar** (lo exige la herramienta y evita pisar lo que Alan haya guardado de
 **El Centro va aligerado (29-dic-2026).** `datos.json` no lleva los campos vacíos: `_vacios` dice cuáles eran y
 `reponerVacios()` los devuelve al cargar; quien lea `centro-datos.json` desde un script no debe comparar con `=== null`.
 En `imagenes.json` una foto repetida va una vez y las demás dicen `=<clave>`; las URL de origen viven aparte, en
-`centro-imagenes-fuentes.json` (sin commit). Ese día salieron de la bandeja 9,046 fichas que el generador de afiliados ya
+`centro-imagenes-fuentes.json` (sin commit). **Las fotos se publican en partes**: `scripts/centro-imagenes/indice.json` como
+`imagenes.json` y cada `N.json` como `imagenes-N.json` (unos 3 MB; un solo archivo de 12 MB no subía con la red lenta). Si un
+publish «could not be attached», mandar los archivos por tandas, el índice al final. Ese día salieron de la bandeja 9,046 fichas que el generador de afiliados ya
 había rechazado (`_afiliadoEstado: 'no_apto'` sin enlace): quedan como lápida, así que no se vuelven a buscar.
 
 **`bandeja-ids.json`, y por qué es obligatorio (21-dic-2026).** Lo que capturas en la bandeja

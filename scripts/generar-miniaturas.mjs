@@ -220,5 +220,20 @@ for (const [k, v] of Object.entries(imagenes)) {
 fs.writeFileSync(SALIDA, JSON.stringify(salida));
 const mb = (fs.statSync(SALIDA).size / 1048576).toFixed(2);
 console.log(`\n${ok} bajadas · ${fallo} sin imagen · ${Object.keys(imagenes).length} en total`);
-console.log(`scripts/centro-imagenes.json — ${mb} MB (se publica como imagenes.json)`);
-if (fs.statSync(SALIDA).size > 15 * 1048576) console.warn('OJO: pasa de 15 MB, el artifact no lo va a aceptar.');
+console.log(`scripts/centro-imagenes.json — ${mb} MB`);
+/* AL CENTRO VAN EN PARTES (29-dic-2026). Un solo archivo de 12 MB no se podía subir con la red lenta y
+   ya rozaba el tope del artifact. `centro-imagenes.json` sigue siendo la copia entera de trabajo;
+   lo que se publica es la carpeta: `indice.json` como `imagenes.json` y `N.json` como `imagenes-N.json`. */
+const PARTES = path.join(DIR, 'centro-imagenes');
+fs.mkdirSync(PARTES, { recursive: true });
+for (const f of fs.readdirSync(PARTES)) if (/^(\d+|indice)\.json$/.test(f)) fs.unlinkSync(path.join(PARTES, f));
+const partes = [{}];
+let pesa = 0;
+for (const [k, v] of Object.entries(salida)) {
+  if (pesa > 3 * 1048576) { partes.push({}); pesa = 0; }
+  partes[partes.length - 1][k] = v;
+  pesa += k.length + v.length + 6;
+}
+partes.forEach((p, i) => fs.writeFileSync(path.join(PARTES, `${i + 1}.json`), JSON.stringify(p)));
+fs.writeFileSync(path.join(PARTES, 'indice.json'), JSON.stringify({ _partes: partes.length }));
+console.log(`${partes.length} partes en scripts/centro-imagenes/ (indice.json → imagenes.json, N.json → imagenes-N.json)`);
