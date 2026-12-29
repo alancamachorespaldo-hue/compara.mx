@@ -429,6 +429,21 @@
         });
       });
     }
+    /* Foto de la tarjeta. Con `cfg.foto2(p)` → { img, t, alt } son dos: el producto y, por ejemplo, su
+       tabla nutrimental. Se cambia deslizando o con las pestañas; la segunda abre el recuadro de datos. */
+    function fotosDe(p, name) {
+      var f = cfg.foto2 ? cfg.foto2(p) : null, im = '<img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer">';
+      if (!f || !f.img) return '<div class="cl-card-img">' + im + '</div>';
+      return '<div class="cl-fotos"><div class="cl-fotos-tira"><div class="cl-card-img" data-foto-ir>' + im + '</div>'
+        + '<button type="button" class="cl-card-img cl-foto2" data-nutri-open aria-label="' + esc(f.alt) + '"><img src="' + esc(f.img) + '" alt="' + esc(f.alt) + '" loading="lazy" referrerpolicy="no-referrer"></button></div>'
+        + '<div class="cl-fotos-tabs"><button type="button" data-foto="0" class="is-on" aria-pressed="true"><i>1</i>Producto</button><button type="button" data-foto="1" aria-pressed="false"><i>2</i>' + esc(f.t) + '</button></div></div>';
+    }
+    /* La pestaña encendida sigue a la foto que se ve, se cambie con el dedo o con el botón. */
+    document.addEventListener('scroll', function (e) {
+      var t = e.target; if (!t.classList || !t.classList.contains('cl-fotos-tira')) return;
+      var n = t.scrollLeft > t.clientWidth / 2 ? 1 : 0;
+      [].forEach.call(t.parentNode.querySelectorAll('[data-foto]'), function (b, i) { b.classList.toggle('is-on', i === n); b.setAttribute('aria-pressed', String(i === n)); });
+    }, true);
     function cardVeredicto(p, on, fav, vv, v) {
       var ml = cfg.link(p, vv), ho = honorOf(p, vv), solo = !ml && ho,
         soloAmz = !ml && !ho;   // solo en Amazon: sin precio (no se puede escribir) ni aviso de bajada
@@ -440,9 +455,9 @@
       if (sp) res = '';
       var bdg = cfg.badge ? cfg.badge(p) : null;   // etiqueta nutrimental (suplementos)
       return '<article class="cl-card cl-card--v cl-card--n' + (ml ? '' : ' cl-card--solo') + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
-        + accionesArriba(p, on, fav, name, !soloAmz) + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
+        + accionesArriba(p, on, fav, name, !soloAmz) + fotosDe(p, name)
         + '<h3 class="cl-card-name">' + name + '</h3>'
-        + (bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : '')
+        + (bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : cfg.sinBadge ? '<div class="cl-nutri-badge is-vend"><span>' + esc(cfg.sinBadge) + '</span></div>' : '')
         + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(vmap && vv ? vv : p) + chipsDe(p, vv) + (sp ? '<ul class="cl-specs cl-v-specs">' + sp + '</ul>' : '')
         + '<div class="cl-v-box"><p class="cl-v-precio">' + (solo ? c(ho.precio) + (ho.precioAntes > ho.precio ? ' <s>' + c(ho.precioAntes) + '</s>' : '') : soloAmz ? 'Precio en Amazon' : typeof v === 'number' ? c(v) : 'Consulta el precio') + '</p>'
         + (r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>' : '')
@@ -874,9 +889,12 @@
          «Mercado Libre» a secas: cada precio dice de qué tienda es. */
       var hayTemu = ps.some(soloTemu);
       var tiendaDe = function (p) { return soloTemu(p) ? 'Temu' : 'Mercado Libre'; };
-      var rows = [{ id: 'precio', label: hayTemu ? 'Precio' : 'Precio en Mercado Libre', icon: 'tag', get: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? money(v) + (hayTemu ? ' en ' + tiendaDe(p) : '') : null; }, score: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? -v : null; }, why: 'menor precio', pick: 'Buscas el precio más bajo' }].concat(cfg.compare.rows);
+      var rows = [{ id: 'precio', label: hayTemu ? 'Precio' : 'Precio en Mercado Libre', icon: 'tag', get: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? money(v) + (hayTemu ? ' en ' + tiendaDe(p) : '') : null; }, score: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? -v : null; }, why: 'menor precio', pick: 'Buscas el precio más bajo' }].concat(cfg.compare.rows, cfg.compare.extra ? cfg.compare.extra(ps) : []);
       var wins = ps.map(function () { return []; });
       var body = rows.map(function (r) {
+        /* `grupo`: renglón de título. `html(p)`: celda ya armada (la foto de la etiqueta). */
+        if (r.grupo) return '<tr class="cl-row-g"><td colspan="' + (ps.length + 1) + '"><b>' + esc(r.grupo) + '</b>' + (r.nota ? '<small>' + esc(r.nota) + '</small>' : '') + '</td></tr>';
+        if (r.html) return '<tr><td><span class="cl-row-lbl">' + svg(IC[r.icon] || IC.tag, 18) + esc(r.label) + '</span></td>' + ps.map(function (p) { return '<td>' + r.html(p) + '</td>'; }).join('') + '</tr>';
         var vals = ps.map(function (p) { return r.get(p, V(p)); }), sc = r.score ? ps.map(function (p) { return r.score(p, V(p)); }) : ps.map(function () { return null; });
         if (vals.every(function (v) { return v == null || v === ''; })) return '';
         var known = sc.filter(function (x) { return x != null; }), best = null;
@@ -884,12 +902,14 @@
         var cells = vals.map(function (v, i) {
           /* `aplica(p)` (opcional): un mouse no tiene tamaño de teclado; eso no es un dato que falte. */
           if ((v == null || v === '') && r.aplica && !r.aplica(ps[i])) return '<td class="cl-nd">No aplica</td>';
+          if ((v == null || v === '') && r.falta) return '<td class="cl-nd">Sin dato<small>' + esc(r.falta(ps[i])) + '</small></td>';
           if (v == null || v === '') return '<td class="cl-nd">Sin dato<small>Verifícalo en la publicación de ' + tiendaDe(ps[i]) + '</small></td>';
           var win = best != null && sc[i] === best;
           if (win) wins[i].push(r);
-          return '<td>' + (win ? '<span class="cl-best">' + esc(v) + '</span>' : esc(v)) + '</td>';
+          var fu = r.fuente ? r.fuente(ps[i]) : null;   // de dónde sale el dato: la etiqueta o el vendedor
+          return '<td' + (r.largo ? ' class="cl-largo"' : '') + '>' + (win ? '<span class="cl-best">' + esc(v) + '</span>' : esc(v)) + (fu ? '<small class="cl-fuente">' + esc(fu) + '</small>' : '') + '</td>';
         }).join('');
-        return '<tr><td><span class="cl-row-lbl">' + svg(IC[r.icon] || IC.tag, 18) + esc(r.label) + '</span></td>' + cells + '</tr>';
+        return '<tr><td><span class="cl-row-lbl">' + svg(IC[r.icon] || IC.tag, 18) + esc(r.label) + '</span>' + (r.nota ? '<small class="cl-fuente">' + esc(r.nota) + '</small>' : '') + '</td>' + cells + '</tr>';
       }).join('');
       var head = ps.map(function (p) { return '<th><div class="cl-th"><img src="' + esc(cfg.img(p)) + '" alt="' + esc(cfg.name(p)) + '" referrerpolicy="no-referrer"><b>' + esc(full(p)) + '</b>' + (soloTemu(p) ? temuBtn(p) : buy(p, price(p, V(p)), V(p))) + '</div></th>'; }).join('');
 
@@ -930,7 +950,7 @@
         + '<div class="cl-cmp-art">' + ps.map(function (p) { return '<img src="' + esc(cfg.img(p)) + '" alt="" referrerpolicy="no-referrer">'; }).join('<em>VS</em>') + '</div></div></div>'
         + '<div class="cl-cmp-body">'
         + '<div class="cl-panel"><h3>Resumen de la comparación</h3><div class="cl-note"><h4>' + logo + '¿Cuál conviene más?</h4>' + resumen + '</div>'
-        + ticks(['Comparamos ' + nRows + ' características', hayTemu ? 'Precios de Mercado Libre y de Temu (el de Temu, del día que se indica)' : 'Precios de Mercado Libre México', 'Datos tomados de la ficha de cada producto', 'Conclusión basada solo en los datos disponibles']) + '</div>'
+        + ticks(['Comparamos ' + nRows + ' características', hayTemu ? 'Precios de Mercado Libre y de Temu (el de Temu, del día que se indica)' : 'Precios de Mercado Libre México', cfg.compare.origen || 'Datos tomados de la ficha de cada producto', 'Conclusión basada solo en los datos disponibles']) + '</div>'
         + '<div class="cl-cmp-mid"><div class="cl-table-wrap"><table class="cl-table"><thead><tr><th>Característica</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>'
         + '<div id="cl-cmp-hist"></div>'
         + '<p class="cl-cmp-foot">Los precios pueden cambiar; confirma el precio final y la disponibilidad en Mercado Libre. Donde dice «Sin dato», abre la publicación (botón «Ver en Mercado Libre») y revisa la ficha técnica y las preguntas de los compradores: ahí suele aparecer. Si compras desde estos enlaces podemos recibir una comisión, sin costo adicional para ti. La comisión no influye en el veredicto.</p></div>'
@@ -1091,6 +1111,13 @@
         });
         return;
       }
+      if ((el = t.closest('[data-foto]'))) {
+        var tira = el.closest('.cl-fotos').querySelector('.cl-fotos-tira'), cual = +el.getAttribute('data-foto');
+        tira.scrollLeft = cual ? tira.scrollWidth : 0;
+        if (cual) ga('nutri_foto', { product_name: el.closest('.cl-card').querySelector('.cl-card-name').textContent, page_section: cfg.section });
+        return;
+      }
+      if ((el = t.closest('[data-foto-ir]'))) { var bt = el.closest('.cl-card').querySelector('.cl-btn-ml, .cl-v-honor'); if (bt) bt.click(); return; }   // la foto del producto sigue abriendo la tienda
       if ((el = t.closest('[data-nutimg]'))) { nutLightbox(el.getAttribute('data-nutimg'), el.getAttribute('data-nutname') || ''); return; }
       if ((el = t.closest('[data-nutri-open]'))) { var cc = el.closest('.cl-card'), sc = cc && cc.querySelector('.cl-nutri-src'); if (sc) nutModal(sc.innerHTML); return; }
       // En la tarjeta de veredicto solo elige el botón «Comparar»: un toque al desplazarse no debe elegir nada.

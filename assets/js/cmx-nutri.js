@@ -121,5 +121,36 @@
      lee lo verificado. Uso: cmxNutri.val(p, 'epa_mg'). */
   function val(p, clave) { var n = de(p); var v = n && n.valores ? n.valores[clave] : null; return num(v); }
 
-  window.cmxNutri = { de: de, badge: badge, extra: extra, nlabel: nlabel, val: val };
+  /* La foto de la etiqueta como segunda imagen de la tarjeta (cfg.foto2 de cmx-list.js). */
+  function chica(u) { return /mlstatic\.com/.test(u) ? String(u).replace(/-F\.jpg$/, '-O.webp') : u; }
+  function foto(p) { var n = de(p); return n && n.etiquetaImg ? { img: chica(n.etiquetaImg), t: 'Tabla nutrimental', alt: 'Tabla nutrimental de ' + p.nombre } : null; }
+
+  /* Renglones de la tabla nutrimental para la comparativa. Quien no la publica no enseña cifras aquí:
+     se dice que no la publica. `omite`: claves que la página ya compara arriba. */
+  function filas(ps, omite) {
+    if (!ps.some(de)) return [];
+    var falta = function (p) { return de(p) ? 'Su tabla no lo dice' : 'No publica su tabla nutrimental'; };
+    var out = [{ grupo: 'Tabla nutrimental, por porción', nota: 'Leída de la foto de la etiqueta. Cada marca define su porción: compárala antes que las demás cifras.' },
+      { label: 'Foto de la etiqueta', icon: 'tag', html: function (p) {
+        var n = de(p);
+        if (!n || !n.etiquetaImg) return '<span class="cl-et-no">No publica su tabla nutrimental<small>Sus datos son los del vendedor</small></span>';
+        return '<button type="button" class="cl-et" data-nutimg="' + esc(n.etiquetaImg) + '" data-nutname="' + esc(p.nombre) + '"><img src="' + esc(chica(n.etiquetaImg)) + '" alt="Tabla nutrimental de ' + esc(p.nombre) + '" loading="lazy" referrerpolicy="no-referrer"><span>Ampliar</span></button>';
+      } },
+      { label: 'Tamaño de la porción', icon: 'tag', falta: falta, get: function (p) {
+        var n = de(p); if (!n || !n.porcion) return null;
+        return n.medida === 'g' ? n.porcion + ' g' : PIEZA[n.medida] ? n.porcion + ' ' + PIEZA[n.medida][num(n.porcion) === 1 ? 0 : 1] : n.porcion;
+      } }], claves = [];
+    ps.forEach(function (p) { var n = de(p); Object.keys((n && n.valores) || {}).forEach(function (k) { if (claves.indexOf(k) < 0 && (omite || []).indexOf(k) < 0 && k !== 'energia_kj') claves.push(k); }); });
+    claves.forEach(function (k) {
+      var m = /^(.*) \(([^)]+)\)$/.exec(nlabel(k));
+      out.push({ label: m ? m[1] : nlabel(k), icon: 'tag', falta: falta, get: function (p) { var n = de(p), v = n && n.valores ? n.valores[k] : null; return v == null || v === '' ? null : v + (m ? ' ' + m[2] : ''); } });
+    });
+    var lista = function (n) { return ((n && n.vitaminas) || []).map(function (v) { return (v.nombre || '') + (v.cantidad ? ' (' + v.cantidad + ')' : ''); }).filter(Boolean).join(', ') || null; };
+    out.push({ label: 'Vitaminas', icon: 'tag', largo: true, falta: falta, get: function (p) { return lista(de(p)); } });
+    out.push({ label: 'Ingredientes', icon: 'tag', largo: true, falta: falta, get: function (p) { var n = de(p); return ((n && n.ingredientes) || []).join(', ') || null; } });
+    if (ps.some(function (p) { return de(p) && de(p).aviso; })) out.push({ label: 'Ojo con esta etiqueta', icon: 'tag', html: function (p) { var n = de(p); return n && n.aviso ? '<span class="cl-et-ojo">' + esc(n.aviso) + '</span>' : '<span class="cl-et-na">—</span>'; } });
+    return out;
+  }
+
+  window.cmxNutri = { foto: foto, filas: filas, de: de, badge: badge, extra: extra, nlabel: nlabel, val: val };
 })();

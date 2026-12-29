@@ -2763,6 +2763,12 @@ const productos = [
   var costo5 = function (p) { var c = costo(p), g = gpp(p); return c != null && g ? c / g * 5 : null; };
   /* «100% pura» no se sostiene si la lista de ingredientes de la etiqueta trae algo más que creatina y la cápsula. */
   var pura = function (p) { var e = eti(p); return !!p.creatinaPura && !(e && (e.ingredientes || []).filter(function (x) { return !/cápsula/i.test(x); }).length > 1); };
+  /* De dónde sale cada dato que se compara: la foto de su etiqueta o la ficha del vendedor. */
+  var DE_ET = 'De su etiqueta', DE_VE = 'Dato del vendedor';
+  var gEt = function (p) { return !!(eti(p) && window.cmxNutri.val(p, 'creatina_g')); };
+  var nEt = function (p) { var e = eti(p); return !!(e && parseFloat(e.unidades) > 0 && (e.medida === 'g' || parseFloat(e.porcion) > 0)); };
+  var ingEt = function (p) { var e = eti(p); return !!(e && (e.ingredientes || []).length); };
+  var impura = function (p) { return ingEt(p) && !pura(p) && eti(p).ingredientes.filter(function (x) { return !/cápsula/i.test(x); }).length > 1; };
   var esBlend = function (p) { return /blend|mezcla/i.test(p.tipoCreatina || ''); };
   var neto = function (p) { var v = num(p.contenidoGramos != null ? p.contenidoGramos : p.pesoNeto); return v != null && v >= 50 ? v : null; };
   /* Porciones: en un polvo de monohidrato puro, porciones × gramos por porción debe cuadrar con el peso neto.
@@ -2800,7 +2806,9 @@ const productos = [
     /* Sin tabla nutrimental en sus fotos: se conserva, pero hasta abajo (decisión de Alan, 28-dic-2026). */
     alFinal: function (p) { return !eti(p); },
     alFinalTitulo: 'Sin tabla nutrimental en sus fotos',
-    alFinalTexto: 'Estas creatinas no publican su tabla nutrimental en Mercado Libre, así que no pudimos comprobar qué trae cada porción.',
+    alFinalTexto: 'Estas creatinas no enseñan su tabla nutrimental en Mercado Libre. Los datos que ves son los del vendedor y no pudimos comprobarlos.',
+    foto2: function (p) { return window.cmxNutri ? window.cmxNutri.foto(p) : null; },
+    sinBadge: 'Datos del vendedor',
     extra: function (p) { return window.cmxNutri ? window.cmxNutri.extra(p, precio) : ''; },
     items: items,
     section: 'suplementos_creatina',
@@ -2852,19 +2860,22 @@ const productos = [
         ['ttp', 'Third Party Tested', function (p) { return cert(p, 'Third Party Tested'); }],
         ['fbs', 'Free of Banned Substances', function (p) { return cert(p, 'Free of Banned Substances'); }]] }
     ],
-    compare: { rows: [
+    compare: {
+      origen: 'Cada dato dice si sale de la etiqueta o del vendedor',
+      extra: function (ps) { return window.cmxNutri ? window.cmxNutri.filas(ps, ['creatina_g']) : []; },
+      rows: [
       { label: 'Calificación en Mercado Libre', icon: 'star', get: calif, score: function (p) { var r = num(p.resenas); return r != null && r >= 30 ? num(p.estrellas) : null; }, why: 'mejor calificación de los compradores', pick: 'Priorizas la mejor calificación de los compradores' },
-      { label: 'Tipo de creatina', icon: 'tag', get: tipo },
-      { label: 'Presentación', icon: 'tag', get: pres },
-      { label: 'Creatina por porción', icon: 'spark', get: function (p) { var g = gpp(p); return g != null ? g + ' g' : null; } },
-      { label: 'Porciones', icon: 'cart', get: function (p) { return porc(p); }, score: function (p) { return porc(p); }, why: 'más porciones por envase', pick: 'Quieres que el envase te dure más tiempo' },
-      { label: 'Peso neto', icon: 'tag', get: function (p) { var c = neto(p); return c != null ? c.toLocaleString('es-MX') + ' g' : null; } },
-      { label: 'Costo por porción', icon: 'tag', get: function (p) { var c = costo(p); return c != null ? peso(c) : null; }, score: function (p) { var c = costo(p); return c != null ? -c : null; }, why: 'menor costo por porción', pick: 'Quieres gastar menos en cada toma' },
-      { label: 'Costo por 5 g de creatina', icon: 'tag', get: function (p) { var c = costo5(p); return c != null ? peso(c) : null; }, score: function (p) { var c = costo5(p); return c != null ? -c : null; }, why: 'pagar menos por la misma cantidad de creatina', pick: 'Quieres pagar menos por la misma cantidad de creatina' },
-      { label: '100% pura', icon: 'spark', get: function (p) { return sino(pura(p)); }, score: function (p) { return pura(p) ? 1 : null; }, why: 'ser 100% pura', pick: 'Quieres creatina sin aditivos ni mezclas' },
-      { label: 'Creapure®', icon: 'spark', get: function (p) { return sino(cert(p, 'Creapure')); }, score: function (p) { return cert(p, 'Creapure') ? 1 : null; }, why: 'el sello Creapure®', pick: 'Priorizas el sello de pureza Creapure®' },
-      { label: 'CreaClean', icon: 'spark', get: function (p) { return sino(cert(p, 'CreaClean')); }, score: function (p) { return cert(p, 'CreaClean') ? 1 : null; }, why: 'la certificación CreaClean', pick: 'Priorizas la certificación CreaClean' },
-      { label: 'Third Party Tested', icon: 'spark', get: function (p) { return sino(cert(p, 'Third Party Tested')); }, score: function (p) { return cert(p, 'Third Party Tested') ? 1 : null; }, why: 'estar probada por terceros', pick: 'Priorizas un producto probado por terceros' }
+      { label: 'Tipo de creatina', icon: 'tag', nota: 'Según el vendedor', get: tipo },
+      { label: 'Presentación', icon: 'tag', nota: 'Según el vendedor', get: pres },
+      { label: 'Creatina por porción', icon: 'spark', fuente: function (p) { return gEt(p) ? DE_ET : DE_VE; }, get: function (p) { var g = gpp(p); return g != null ? g + ' g' : null; } },
+      { label: 'Porciones', icon: 'cart', fuente: function (p) { return nEt(p) ? DE_ET : DE_VE; }, get: function (p) { return porc(p); }, score: function (p) { return porc(p); }, why: 'más porciones por envase', pick: 'Quieres que el envase te dure más tiempo' },
+      { label: 'Peso neto', icon: 'tag', nota: 'Según el vendedor', get: function (p) { var c = neto(p); return c != null ? c.toLocaleString('es-MX') + ' g' : null; } },
+      { label: 'Costo por porción', icon: 'tag', fuente: function (p) { return nEt(p) ? 'Con las porciones de su etiqueta' : 'Con las porciones del vendedor'; }, get: function (p) { var c = costo(p); return c != null ? peso(c) : null; }, score: function (p) { var c = costo(p); return c != null ? -c : null; }, why: 'menor costo por porción', pick: 'Quieres gastar menos en cada toma' },
+      { label: 'Costo por 5 g de creatina', icon: 'tag', fuente: function (p) { return gEt(p) && nEt(p) ? 'Con los datos de su etiqueta' : gEt(p) || nEt(p) ? 'Con datos de la etiqueta y del vendedor' : 'Con datos del vendedor'; }, get: function (p) { var c = costo5(p); return c != null ? peso(c) : null; }, score: function (p) { var c = costo5(p); return c != null ? -c : null; }, why: 'pagar menos por la misma cantidad de creatina', pick: 'Quieres pagar menos por la misma cantidad de creatina' },
+      { label: '100% pura', icon: 'spark', fuente: function (p) { return ingEt(p) ? 'Según los ingredientes de su etiqueta' : DE_VE; }, get: function (p) { return pura(p) ? 'Sí' : impura(p) ? 'No, lleva otros ingredientes' : null; }, score: function (p) { return pura(p) ? 1 : null; }, why: 'ser 100% pura', pick: 'Quieres creatina sin aditivos ni mezclas' },
+      { label: 'Creapure®', icon: 'spark', nota: 'Según el vendedor', get: function (p) { return sino(cert(p, 'Creapure')); }, score: function (p) { return cert(p, 'Creapure') ? 1 : null; }, why: 'el sello Creapure®', pick: 'Priorizas el sello de pureza Creapure®' },
+      { label: 'CreaClean', icon: 'spark', nota: 'Según el vendedor', get: function (p) { return sino(cert(p, 'CreaClean')); }, score: function (p) { return cert(p, 'CreaClean') ? 1 : null; }, why: 'la certificación CreaClean', pick: 'Priorizas la certificación CreaClean' },
+      { label: 'Third Party Tested', icon: 'spark', nota: 'Según el vendedor', get: function (p) { return sino(cert(p, 'Third Party Tested')); }, score: function (p) { return cert(p, 'Third Party Tested') ? 1 : null; }, why: 'estar probada por terceros', pick: 'Priorizas un producto probado por terceros' }
     ] }
   });
 })();
