@@ -52,9 +52,9 @@
 
     function pintaYaPedido() {
       var cel = window.cmxAlertas.porPush && window.cmxAlertas.porPush(CAT, ID);
-      hueco.innerHTML = '<div class="pp-al-ok"><b>✓ Ya te avisamos de este producto</b>'
-        + (cel ? '<p>Te llega una notificación a este dispositivo cuando baje de precio.</p>'
-          : '<p>Te escribimos en cuanto baje de precio. Si no te llegan nuestros correos, '
+      hueco.innerHTML = '<div class="pp-al-ok"><b>✓ Aviso activado</b>'
+        + (cel ? '<p>Te mandamos una notificación a este dispositivo cuando baje de precio.</p>'
+          : '<p>Te mandamos un correo en cuanto baje de precio. Si no te llegan nuestros correos, '
         + 'revisa la carpeta de spam y márcalos como «no es spam».</p>')
         + '<button type="button" class="pp-al-quitar">Dejar de seguirlo</button></div>';
       hueco.querySelector('.pp-al-quitar').addEventListener('click', function () {
@@ -319,6 +319,21 @@
      porque su precio no se publica: las reglas de Associates solo dejan
      enseñarlo si viene de su API, y entonces caduca en 24 horas. */
   var CANON = { ml: ['affiliate_click_ml', 'mercado_libre'], honor: ['affiliate_click_honor', 'honor'], amazon: ['affiliate_click_amazon', 'amazon'] };
+
+  /* «Compáralo» con un producto recomendado: el de la columna de al lado o el del panel del celular.
+     Aparte de click_comparar_categoria, que es la comparación armada en el listado. */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('.pp-v-cmp, .pp-f-cmp') : null;
+    if (!a) return;
+    var li = a.closest('li'), h = document.querySelector('.pp-hd h1'), n = li && li.querySelector('.pp-v-n, .pp-f-n, b');
+    manda('click_comparar_recomendacion', {
+      product_name: (h ? h.textContent.trim() : '').slice(0, 100),
+      recomendado: (n ? n.textContent.trim() : '').slice(0, 100),
+      page_section: 'pagina_producto',
+      category: cuerpo.getAttribute('data-pp-cat') || '',
+      origen: a.classList.contains('pp-f-cmp') ? 'panel_celular' : 'recomendados',
+    });
+  }, true);
 
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('[data-pp-ml]') : null;
