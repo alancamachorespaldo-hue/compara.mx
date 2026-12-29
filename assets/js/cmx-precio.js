@@ -51,12 +51,9 @@
     try { ya = !!(window.cmxAlertas.yaPedido && window.cmxAlertas.yaPedido(CAT, ID)); } catch (e) {}
 
     function pintaYaPedido() {
-      var cel = window.cmxAlertas.porPush && window.cmxAlertas.porPush(CAT, ID);
-      hueco.innerHTML = '<div class="pp-al-ok"><b>✓ Aviso activado</b>'
-        + (cel ? '<p>Te mandamos una notificación a este dispositivo cuando baje de precio.</p>'
-          : '<p>Te mandamos un correo en cuanto baje de precio. Si no te llegan nuestros correos, '
-        + 'revisa la carpeta de spam y márcalos como «no es spam».</p>')
+      hueco.innerHTML = '<div class="pp-al-ok"><div data-pp-estado></div>'
         + '<button type="button" class="pp-al-quitar">Dejar de seguirlo</button></div>';
+      hueco.querySelector('[data-pp-estado]').appendChild(window.cmxAlertas.lineaEstado(datos()));
       hueco.querySelector('.pp-al-quitar').addEventListener('click', function () {
         window.cmxAlertas.olvida({ categoria: CAT, id: ID }, 'usuario');
         ga('avisame_quitar', { page_section: 'pagina_producto', product_name: datos().nombre });
@@ -73,7 +70,7 @@
            y con el texto largo empujaba el precio fuera de la primera
            pantalla, que es lo único que la persona vino a ver. */
         texto: 'Te escribimos solo cuando baje, nunca a diario.',
-        textoPush: 'Elige cómo quieres enterarte. Solo cuando baje, nunca a diario.',
+        textoPush: 'Elige uno o los dos. Solo cuando baje, nunca a diario.',
         cta: 'Activar aviso',
         push: true,
         pushListo: function () {
