@@ -34,7 +34,7 @@
   function body() {
     var cs = cats(), el = panel.querySelector('.cmx-sv-body');
     if (!cs.length) {
-      el.innerHTML = '<div class="cmx-sv-empty">' + SOBRE + '<h3>Aún no sigues ningún precio</h3><p>Dale a «Recibir aviso si baja» en cualquier producto y aparecerá aquí. Te escribimos el día que baje, nunca a diario.</p></div>';
+      el.innerHTML = '<div class="cmx-sv-empty">' + SOBRE + '<h3>Aún no sigues ningún precio</h3><p>Dale a «Recibir aviso si baja» en cualquier producto y aparecerá aquí. Te avisamos el día que baje, por correo o con una notificación, nunca a diario.</p></div>';
       aviso(el);
       return;
     }

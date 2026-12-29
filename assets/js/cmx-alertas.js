@@ -107,6 +107,9 @@
      que en una pestaña de Safari se ofrece el correo y se explica cómo activarla. */
   var esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var esMovil = esIOS || /Android/i.test(navigator.userAgent);
+  var EQUIPO = esMovil ? 'este celular' : 'esta computadora';
+  /* La confirmación dice SIEMPRE por dónde llega: «te escribimos» podía ser correo, notificación o mensaje. */
+  var LISTO_PUSH = 'Listo: te mandamos una notificación a ' + EQUIPO + ' si baja de precio.';
   function pushPuede() {
     return !!PUSH_KEY && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && Notification.permission !== 'denied';
   }
@@ -168,7 +171,7 @@
         var bt = this, av = caja.querySelector('.cmx-al-msg');
         bt.disabled = true;
         pushAlta(productos(), origen).then(function (r) {
-          if (r && r.ok) { listo(r); aviso('Listo: te llega una notificación si baja de precio.'); return; }
+          if (r && r.ok) { listo(r); aviso(LISTO_PUSH); return; }
           bt.disabled = Notification.permission === 'denied';
           var fo = box.querySelector('form'); if (fo) fo.hidden = false;
           av.hidden = false; av.className = 'cmx-al-msg is-mal'; av.textContent = errorDe(r);
@@ -244,7 +247,7 @@
         if (!r || !r.ok) return diga(errorDe(r), 'mal');
         if (r.estado === 'activo') {
           box.classList.add('is-ok');
-          diga('Listo: ya seguimos ' + (productos.length === 1 ? 'ese producto' : 'esos ' + productos.length + ' productos') + ' con este correo.', 'ok');
+          diga('Listo: te mandamos un correo a ' + email + ' si ' + (productos.length === 1 ? 'baja de precio.' : 'alguno baja de precio.'), 'ok');
         } else {
           box.classList.add('is-ok');
           diga('Te mandamos un correo a ' + email + '. DALE CLIC AL BOTÓN PARA CONFIRMAR: hasta que lo hagas no te llega ningún aviso. Si no lo ves en unos minutos, míralo en spam o en promociones, y si estaba ahí márcalo como «no es spam» para que te lleguen los avisos de precio.', 'ok');
@@ -287,8 +290,8 @@
       var ya = document.createElement('p');
       ya.className = 'cmx-al-ya';
       ya.textContent = items.length === 1
-        ? 'Te avisamos si este producto baja de precio.'
-        : 'Te avisamos si cualquiera de estos ' + items.length + ' baja de precio.';
+        ? 'Aviso activado para este producto.'
+        : 'Avisos activados para estos ' + items.length + ' productos.';
       body.appendChild(ya);
       return;
     }
@@ -324,7 +327,7 @@
     var dila = function () {
       var ya = document.createElement('p');
       ya.className = 'cmx-al-ya';
-      ya.textContent = mem().push && mem().push[cat + ':' + id] ? 'Te llega una notificación a este dispositivo si baja de precio.' : 'Ya te avisamos si este producto baja de precio.';
+      ya.textContent = mem().push && mem().push[cat + ':' + id] ? 'Aviso activado: te mandamos una notificación a ' + EQUIPO + ' si baja de precio.' : 'Aviso activado: te mandamos un correo si este producto baja de precio.';
       return ya;
     };
     // El listado enciende el botón de su tarjeta: el aviso es el mismo, se pida donde se pida.
@@ -395,7 +398,7 @@
         id: 'cmx-al-card',
         titulo: 'Recibe un aviso si baja de precio',
         texto: (producto.nombre ? '«' + producto.nombre + '». ' : '')
-          + (conPush ? 'Elige cómo quieres enterarte el día que baje en Mercado Libre.' : 'Déjanos tu correo y te escribimos el día que baje en Mercado Libre, con su histórico de 30 días. Nada de correos diarios.'),
+          + (conPush ? '¿Cómo quieres enterarte el día que baje?' : 'Déjanos tu correo y te escribimos el día que baje, con su histórico de 30 días. Nada de correos diarios.'),
         cta: 'Activar aviso',
         origen: origen,
         productos: function () { return [producto]; },
@@ -428,7 +431,7 @@
     if (op && op.push && pushActivo()) {
       return pushAlta([producto], origen || 'tarjeta').then(function (r) {
         if (!r || !r.ok) { aviso(MENSAJE[r && r.error === 'red' ? 'red' : 'servidor'], 'mal'); return false; }
-        aviso('Listo: te llega una notificación si baja de precio.');
+        aviso(LISTO_PUSH);
         return true;
       });
     }
@@ -440,7 +443,7 @@
     return alta(email, [producto], origen || 'tarjeta').then(function (r) {
       if (!r || !r.ok) { aviso(errorDe(r), 'mal'); return false; }
       aviso(r.estado === 'activo'
-        ? 'Listo: te escribimos si baja de precio.'
+        ? 'Listo: te mandamos un correo a ' + email + ' si baja de precio.'
         : 'Te mandamos un correo a ' + email + ' para confirmarlo. Revisa tu bandeja y la carpeta de spam.');
       return true;
     });

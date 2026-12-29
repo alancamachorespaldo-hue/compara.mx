@@ -166,7 +166,7 @@ ${cabecera()}
 <tr><td style="padding:24px 24px 26px">
 <h1 style="margin:0 0 10px;font:800 22px/1.3 ${FUENTE};letter-spacing:-.5px;color:#102a24">Confirma que quieres estas alertas</h1>
 <p style="margin:0 0 18px;font:16px/1.55 ${FUENTE};color:#33443f">
-Falta un paso. Da clic en el botón y te avisaremos <b>solo cuando alguno de estos productos baje de precio</b> en Mercado Libre. Nada de correos diarios.</p>
+Falta un paso. Da clic en el botón y te avisaremos <b>solo cuando alguno de estos productos baje de precio</b>. Nada de correos diarios.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px">${lista}</table>${resto}
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px">
 <tr><td style="background:#006847;border-radius:10px">
@@ -373,7 +373,7 @@ ${cabecera()}
 <tr><td style="padding:24px 24px 6px">
 <h1 style="margin:0 0 10px;font:800 22px/1.3 ${FUENTE};letter-spacing:-.5px;color:#102a24">${n === 1 ? 'Bajó de precio' : `Bajaron ${n} de tus productos`}</h1>
 <p style="margin:0 0 20px;font:16px/1.55 ${FUENTE};color:#33443f">
-Esto es lo que cambió en Mercado Libre desde la última vez que te escribimos. El precio lo vimos hoy; en Mercado Libre puede cambiar en cualquier momento.</p>
+Esto es lo que cambió desde la última vez que te escribimos. El precio lo vimos hoy; la tienda puede cambiarlo en cualquier momento.</p>
 ${fichas}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 6px"><tr>
 <td style="padding:14px 16px;background:#f2f8f5;border:1px solid #d9e8e1;border-radius:10px">
@@ -547,7 +547,8 @@ async function seguidos() {
       vistos.set(k, { categoria: String(f.categoria), id: String(f.producto_id), url: String(f.url || ''), personas: 1, avisado: precio });
     }
   }
-  return { ok: true, productos: [...vistos.values()], total: vistos.size };
+  // `tiendas`: de quién puede avisar esta versión sin que el correo diga «Mercado Libre».
+  return { ok: true, productos: [...vistos.values()], total: vistos.size, tiendas: ['ml', 'honor'] };
 }
 
 async function enviar(bajas: Baja[], seco: boolean) {
