@@ -18,8 +18,17 @@ export const enlaceDe = (gid) => {
   return v ? `https://www.awin1.com/pclick.php?p=${v.p}&a=${t.publisherId}&m=${t.advertiserId}` : null;
 };
 
-/** Las variantes de un modelo: Map(gid → { precio, disponible }). Lanza si no se pudo leer. */
-export async function leerModelo(slug, { timeoutMs = 15000 } = {}) {
+/** Las variantes de un modelo: Map(gid → { precio, disponible, img }). Lanza si no se pudo leer. */
+export async function leerModelo(slug, { timeoutMs = 15000, intentos = 3 } = {}) {
+  for (let i = 1; ; i++) {
+    try { return await leerUnaVez(slug, timeoutMs); } catch (e) {
+      if (i >= intentos) throw e;
+      await new Promise((r) => setTimeout(r, 1500 * i));
+    }
+  }
+}
+
+async function leerUnaVez(slug, timeoutMs) {
   const r = await fetch(API + encodeURIComponent(slug), {
     headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'https://www.mi.com/mx/' }, signal: AbortSignal.timeout(timeoutMs),
   });
@@ -30,7 +39,8 @@ export async function leerModelo(slug, { timeoutMs = 15000 } = {}) {
   return new Map(items.map((x) => {
     const moneda = x.currency == null || x.currency === 'MXN' || x.currency === '$';
     const precio = moneda && Number(x.price) > 0 ? Number(x.price) : null;
-    return [String(x.item_id), { precio, disponible: !!x.is_sale && !x.is_out_of_stock && !x.is_not_for_sale }];
+    const foto = ((x.resource_list || []).find((i) => i.type === 'image') || {}).src;
+    return [String(x.item_id), { precio, disponible: !!x.is_sale && !x.is_out_of_stock && !x.is_not_for_sale, img: foto ? `${foto}?thumb=1&w=500&h=500&f=webp&q=85` : null }];
   }));
 }
 

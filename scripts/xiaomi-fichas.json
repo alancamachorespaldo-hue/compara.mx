@@ -1,0 +1,27 @@
+{
+ "_nota": "Características de cada modelo, leídas a mano de su ficha oficial (mi.com/mx/product/<slug>/specs/) el 29-dic-2026. Las usa alta-xiaomi.mjs. `familia` = el modelo ya está en /celulares/android/ y solo se le agregan versiones. nfc null = la ficha no lo menciona o advierte que depende del mercado.",
+ "modelos": {
+  "poco-x8-pro-max": { "familia": "xiaomi-poco-x8-pro-max" },
+  "poco-x8-pro": { "familia": "xiaomi-poco-x8-pro" },
+  "xiaomi-17": { "familia": "xiaomi-17" },
+  "xiaomi-17t": { "familia": "xiaomi-17t" },
+  "poco-m8s-5g": { "familia": "xiaomi-poco-m8s-5g" },
+  "redmi-a7-pro": { "familia": "xiaomi-a7-pro" },
+  "poco-c71": { "familia": "poco-poco-c71" },
+  "poco-f9-pro": { "familia": "poco-poco-f9-pro" },
+  "redmi-note-15-pro-plus-5g": { "familia": "xiaomi-redmi-note-15-pro-plus" },
+  "redmi-note-17-pro-5g": { "familia": "xiaomi-redmi-note-17-pro-5g" },
+  "poco-f7-ultra": { "modelo": "POCO F7 Ultra", "chip": "Snapdragon 8 Elite", "pantalla": 6.67, "hz": 120, "cam": 50, "camFrontal": 32, "mah": 5300, "nfc": true },
+  "poco-f8-pro": { "modelo": "POCO F8 Pro", "chip": "Snapdragon 8 Elite", "pantalla": 6.59, "hz": 120, "cam": 50, "camFrontal": 20, "mah": 6210, "nfc": true },
+  "poco-f8-ultra": { "modelo": "POCO F8 Ultra", "chip": "Snapdragon 8 Elite Gen 5", "pantalla": 6.9, "hz": 120, "cam": 50, "camFrontal": 32, "mah": 6500, "nfc": true },
+  "poco-m8-pro-5g": { "modelo": "POCO M8 Pro 5G", "chip": "Snapdragon 7s Gen 4", "pantalla": 6.83, "hz": 120, "cam": 50, "camFrontal": 32, "mah": 6500, "nfc": true },
+  "xiaomi-17-ultra": { "modelo": "17 Ultra", "chip": "Snapdragon 8 Elite Gen 5", "pantalla": 6.9, "hz": 120, "cam": 50, "camFrontal": 50, "mah": 6000, "nfc": true },
+  "poco-c81-pro": { "modelo": "POCO C81 Pro", "chip": "UNISOC T7250", "pantalla": 6.9, "hz": 120, "cam": 13, "camFrontal": 8, "mah": 6000, "nfc": null },
+  "poco-x8": { "modelo": "POCO X8", "chip": "Snapdragon 6s Gen 4", "pantalla": 6.83, "hz": 120, "cam": 50, "camFrontal": 16, "mah": 8340, "nfc": true },
+  "poco-x8s": { "modelo": "POCO X8s", "chip": "Snapdragon 7 Gen 4", "pantalla": 6.35, "hz": 120, "cam": 50, "camFrontal": 20, "mah": 6330, "nfc": null },
+  "redmi-note-17": { "modelo": "Redmi Note 17", "chip": "Snapdragon 6s 4G Gen 2", "pantalla": 6.99, "hz": 120, "cam": 50, "camFrontal": 16, "mah": 7700, "nfc": false },
+  "redmi-note-17-pro-max-5g": { "modelo": "Redmi Note 17 Pro Max 5G", "chip": "Snapdragon 6 Gen 5", "pantalla": 6.83, "hz": 120, "cam": 50, "camFrontal": 32, "mah": 9210, "nfc": null },
+  "xiaomi-18-pro": { "modelo": "18 Pro", "chip": "Snapdragon 8 Elite Gen 6", "pantalla": 6.4, "hz": 120, "cam": 200, "camFrontal": 50, "mah": 6000, "nfc": false },
+  "xiaomi-18-pro-max": { "modelo": "18 Pro Max", "chip": "Snapdragon 8 Elite Extreme Gen 6", "pantalla": 6.9, "hz": 120, "cam": 200, "camFrontal": 50, "mah": 7050, "nfc": false }
+ }
+}

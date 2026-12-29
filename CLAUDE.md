@@ -289,6 +289,11 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   `--vincular=<categoria>:<id>=<gid>`, solo si es el mismo modelo, RAM y capacidad; una «Versión Global» no lo es.
   Los enlaces de Awin viven en `scripts/xiaomi-enlaces.json`. Evento `affiliate_click_xiaomi`, que sí suma a
   «clics a tienda». Prohíben los anuncios de pago (buscadores, Facebook Ads y Google Ads).
+- `alta-xiaomi.mjs [--aplicar]` — da de alta en `/celulares/android/` los celulares que Xiaomi vende HOY y que no
+  tienen su botón (29-dic-2026). Las características salen de `scripts/xiaomi-fichas.json`, leídas a mano de la ficha
+  oficial de mi.com/mx; un modelo que no esté ahí se reporta y no entra. Una versión que ya estaba recibe la oferta, y si
+  se había retirado porque murió su enlace de Mercado Libre, vuelve solo con Xiaomi. Se puede repetir sin duplicar.
+  Precio y existencias diarias: `precios-xiaomi.mjs`, en la misma corrida que HONOR (`precios-honor.yml`).
 - **MANDA LA TIENDA MÁS BARATA, Y CADA TIENDA TIENE SU HISTORIAL (29-dic-2026, decisión de Alan).** En `cmx-list.js`
   `price()` es el más bajo entre Mercado Libre y HONOR o Xiaomi (precio grande, primer botón, orden, filtro y
   comparativa); `priceML()` es solo el de Mercado Libre, y con él van el veredicto y los avisos. A igual precio gana
