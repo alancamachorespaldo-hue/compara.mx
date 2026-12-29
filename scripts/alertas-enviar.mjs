@@ -93,7 +93,6 @@ function main() {
   const { entradas } = require(p('scripts', 'categorias.js'));
   const porPagina = new Map();
   for (const [clave, info] of entradas()) {
-    if (!bajadas.categorias[clave]) continue;
     const url = '/' + String(info.file || '').replace(/index\.html$/, '');
     if (!porPagina.has(url)) porPagina.set(url, []);
     porPagina.get(url).push(clave);
@@ -230,6 +229,20 @@ function main() {
   return (async () => {
     const seg = await api('seguidos');
     const productos = seg.productos || [];
+    /* Lo que solo vende HONOR (28-dic-2026): su tarjeta ofrece el aviso, pero su precio no está en
+       bajadas.json, que es de Mercado Libre y además alimenta redes y ofertas. Se agrega solo aquí,
+       y solo si la función ya tiene los textos sin «Mercado Libre» (lo dice en `tiendas`). */
+    if ((seg.tiendas || []).includes('honor')) {
+      const base = leer(p('scripts', 'merged-admin.json')) || {};
+      for (const [clave, lista] of Object.entries(base)) {
+        for (const x of Array.isArray(lista) ? lista : []) {
+          if (x.activo === false || x._eliminado || x._publicar === false || (x.linkML && !x.pausaML)) continue;
+          const o = (x.ofertas || []).find((f) => f.tienda === 'honor' && f.link && !['agotado', 'sin_verificar'].includes(f.estado));
+          if (!o || !(o.precioAntes > o.precio) || indice.has(clave + '|' + x.id)) continue;
+          indice.set(clave + '|' + x.id, { id: String(x.id), nombre: x.nombre, antes: o.precioAntes, ahora: o.precio, pct: Math.round((1 - o.precio / o.precioAntes) * 100), _cat: clave });
+        }
+      }
+    }
     if (!productos.length) {
       console.log('Nadie sigue ningún producto todavía: no hay a quién escribirle.');
       // Con --prueba se sigue: la prueba no necesita suscriptores, se arma con
