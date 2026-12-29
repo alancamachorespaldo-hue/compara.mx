@@ -1089,3 +1089,9 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-n-cmp img { width: 20px; height: 20px; }
   .cl-n-mm, .cl-n-g em { font-size: 11px; }
 }
+
+/* Rótulo que separa lo que va al final del listado (cfg.alFinalTitulo) */
+.cl-corte { grid-column: 1 / -1; margin: 18px 0 4px; padding-top: 18px; border-top: 1px solid var(--cl-border); }
+.cl-corte h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: var(--cl-text); }
+.cl-corte p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--cl-text2); }
+.cl-nutri-aviso { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: #FFF6E0; color: #6B4A00; font-size: 12.5px; line-height: 1.45; }

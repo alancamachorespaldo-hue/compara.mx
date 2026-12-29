@@ -25,6 +25,7 @@ import { CATEGORIAS } from './categorias.js';
 import { leerArray } from './_html-precios.js';
 import { ponerFaqLd, quitarFaqLd } from './_faq-ld.js';
 import { articuloPlural } from './_articulos.js';
+import { NOMBRES } from './_nombres.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const RAIZ = resolve(__dirname, '..');
@@ -44,24 +45,28 @@ const miles = n => n.toLocaleString('es-MX');
 /** Lo que viaja inline a la tarjeta: sin `observaciones` (son notas internas de revisión). */
 function publico(nutri, medida) {
   return {
-    medida: medida || '',
+    medida: nutri.medida || medida || '',
     etiquetaImg: nutri.etiquetaImg || '', porcion: nutri.porcion || '', unidades: nutri.unidades || '',
     valores: nutri.valores || {}, vitaminas: nutri.vitaminas || [], ingredientes: nutri.ingredientes || [],
+    ...(nutri.aviso ? { aviso: nutri.aviso } : {}),
   };
 }
 
 /** Una línea de datos por producto, como texto indexable. */
 function lineaSeo(v, medida) {
   const n = v.nutri, val = n.valores || {};
+  medida = n.medida || medida;
+  const cre = num(val.creatina_g);
   const epa = num(val.epa_mg), dha = num(val.dha_mg), ed = (epa || 0) + (dha || 0), o3 = num(val.omega3_mg);
   const datos = [];
+  if (cre) datos.push('creatina ' + miles(cre) + ' g');
   if (epa) datos.push('EPA ' + miles(epa) + ' mg');
   if (dha) datos.push('DHA ' + miles(dha) + ' mg');
   if (ed > 0) datos.push('EPA+DHA ' + miles(ed) + ' mg'); else if (o3) datos.push('omega 3 ' + miles(o3) + ' mg');
   // Qué miden `porcion` y `unidades` lo dice nutriPorcion (categorias.js): en polvo son gramos y porciones.
-  const porc = n.porcion ? ' por porción de ' + escHtml(n.porcion) + (medida === 'g' ? ' g' : medida === 'capsulas' ? ' cápsula(s)' : '') : '';
+  const porc = n.porcion ? ' por porción de ' + escHtml(n.porcion) + (medida === 'g' ? ' g' : medida === 'capsulas' ? (num(n.porcion) === 1 ? ' cápsula' : ' cápsulas') : medida === 'gomitas' ? ' gomitas' : '') : '';
   const serv = medida === 'g' ? num(n.unidades)
-    : (medida === 'capsulas' && num(n.unidades) && num(n.porcion)) ? Math.round(num(n.unidades) / num(n.porcion)) : null;
+    : ((medida === 'capsulas' || medida === 'gomitas') && num(n.unidades) && num(n.porcion)) ? Math.floor(num(n.unidades) / num(n.porcion)) : null;
   const envase = serv ? '; ' + serv + ' porciones por envase' : (num(n.unidades) ? '; ' + miles(num(n.unidades)) + ' por envase' : '');
   const cuerpo = datos.length ? datos.join(', ') + porc + envase + '.' : 'etiqueta nutrimental verificada.';
   return '<li><strong>' + escHtml(v.nombre) + ':</strong> ' + cuerpo + '</li>';
@@ -69,16 +74,16 @@ function lineaSeo(v, medida) {
 
 /** Bloque SEO estático para el área editorial. */
 function seoSection(clave, titulo, verif, medida) {
-  const noun = titulo.toLowerCase();
+  const noun = NOMBRES[clave]?.[1] || titulo.toLowerCase();
   let art = 'los'; try { art = articuloPlural(clave, noun) || 'los'; } catch (e) { /* default */ }
   const eds = verif.map(v => edDe(v.nutri.valores)).filter(x => x != null).sort((a, b) => a - b);
   const rango = eds.length ? ' El EPA+DHA por porción va de <strong>' + miles(eds[0]) + ' mg</strong> a <strong>' + miles(eds[eds.length - 1]) + ' mg</strong>.' : '';
-  const intro = 'De ' + art + ' ' + noun + ' que comparamos, <strong>' + verif.length + '</strong> traen su etiqueta nutrimental verificada a mano desde la foto del bote.' + rango + ' Estos son sus valores por porción:';
+  const intro = 'De ' + art + ' ' + noun + ' que comparamos, <strong>' + verif.length + '</strong> enseñan su tabla nutrimental en las fotos de Mercado Libre, y de ahí la leímos.' + rango + ' Estos son sus valores por porción:';
   const items = verif.map(v => lineaSeo(v, medida)).join('');
   return '<section class="cmx-histxt cmx-nutri-seo" aria-labelledby="cmx-nutri-h">' +
-    '<h2 id="cmx-nutri-h">Datos nutrimentales de ' + art + ' ' + noun + ' (etiqueta verificada)</h2>' +
+    '<h2 id="cmx-nutri-h">Datos nutrimentales de ' + art + ' ' + noun + ' (leídos de la etiqueta)</h2>' +
     '<p>' + intro + '</p><ul class="cmx-nutri-list">' + items + '</ul>' +
-    '<p class="cmx-nutri-nota">Valores por porción tomados de la etiqueta del producto en Mercado Libre y verificados a mano. No sustituyen la información del empaque ni son consejo médico.</p>' +
+    '<p class="cmx-nutri-nota">Valores por porción leídos de la foto de la etiqueta en Mercado Libre. No sustituyen la información del empaque ni son consejo médico.</p>' +
     '</section>';
 }
 
@@ -125,6 +130,7 @@ for (const [clave, c] of cats) {
     if (!b || !b.nutri) return;
     if (!b.nutri.verificado) { saltados++; return; }
     NUTRI[p.id] = publico(b.nutri, c.nutriPorcion);
+    if (b.pausaML && !b.linkAmz) return; // pausado: la tarjeta no se ve, así que el texto no lo cuenta
     verif.push({ id: p.id, nombre: p.nombre || b.nombre || String(p.id), nutri: b.nutri });
   });
 

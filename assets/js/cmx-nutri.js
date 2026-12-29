@@ -45,6 +45,7 @@
     magnesio_mg: 'Magnesio (mg)', magnesio_elemental_mg: 'Magnesio elemental (mg)',
     // creatina
     creatina_g: 'Creatina (g)', creatina_mg: 'Creatina (mg)', creatina_monohidrato_g: 'Creatina monohidrato (g)',
+    creatina_hcl_mg: 'Creatina HCl (mg)', creatina_acido_libre_mg: 'Creatina de ácido libre (mg)', astragin_mg: 'AstraGin® (mg)',
     // vitamina D
     vitamina_d_ui: 'Vitamina D (UI)', vitamina_d_mcg: 'Vitamina D (mcg)', vitamina_d3_ui: 'Vitamina D3 (UI)', vitamina_d3_mcg: 'Vitamina D3 (mcg)',
     vitamina_k2_mcg: 'Vitamina K2 (mcg)',
@@ -63,6 +64,7 @@
     metionina_mg: 'Metionina (mg)', triptofano_mg: 'Triptófano (mg)', asparagina_mg: 'Asparagina (mg)', acido_hialuronico_mg: 'Ácido hialurónico (mg)',
     myo_inositol_g: 'Myo-inositol (g)', d_chiro_inositol_mg: 'D-chiro-inositol (mg)',
   };
+  var PIEZA = { capsulas: ['cápsula', 'cápsulas'], gomitas: ['gomita', 'gomitas'] };
   function nlabel(k) { return NLAB[k] || String(k).replace(/_/g, ' '); }
 
   function de(p) { return (window.CMX_NUTRI && p) ? window.CMX_NUTRI[p.id] : null; }
@@ -79,7 +81,7 @@
        polvo son «30.5 gramos» y ya las PORCIONES del bote. Dividir gramos entre porciones daba
        «30.5 cápsulas · 1 porción» y un costo por porción disparatado. Sin medida no se calcula. */
     var uni = num(n.unidades), por = num(n.porcion);
-    var serv = n.medida === 'g' ? uni : (n.medida === 'capsulas' && uni && por) ? Math.round(uni / por) : null;
+    var serv = n.medida === 'g' ? uni : (PIEZA[n.medida] && uni && por) ? Math.floor(uni / por) : null; // una porción incompleta no es porción
     /* La tarjeta ya enseña su costo por porción con p.porciones: si la etiqueta dice otra cantidad,
        aquí no se da un segundo costo distinto del mismo producto. */
     var cuadra = serv && (!p.porciones || Math.round(Number(p.porciones)) === Math.round(serv));
@@ -92,7 +94,7 @@
     if (cpg != null) eco += '<li><b>Costo por 1 g de EPA+DHA:</b> ' + peso(cpg) + '</li>';
     var porcTxt = n.medida === 'g'
       ? [por ? 'Porción: ' + esc(n.porcion) + ' g' : '', serv ? esc(n.unidades) + ' porciones por envase' : ''].filter(Boolean).join(' · ')
-      : (n.porcion ? 'Porción: ' + esc(n.porcion) + (n.medida === 'capsulas' ? (por === 1 ? ' cápsula' : ' cápsulas') : '') : '') + (n.unidades ? ((n.porcion ? ' · ' : '') + esc(n.unidades) + ' por envase' + (serv ? ' (' + serv + ' porciones)' : '')) : '');
+      : (n.porcion ? 'Porción: ' + esc(n.porcion) + (PIEZA[n.medida] ? ' ' + PIEZA[n.medida][por === 1 ? 0 : 1] : '') : '') + (n.unidades ? ((n.porcion ? ' · ' : '') + esc(n.unidades) + ' por envase' + (serv ? ' (' + serv + ' porciones)' : '')) : '');
     var vit = (n.vitaminas || []).map(function (v) { return esc((v.nombre || '') + (v.cantidad ? ' (' + v.cantidad + ')' : '')); }).filter(Boolean).join(', ');
     var ing = (n.ingredientes || []).map(esc).filter(Boolean).join(', ');
     var img = n.etiquetaImg ? '<button type="button" class="cl-nutri-img" data-nutimg="' + esc(n.etiquetaImg) + '" data-nutname="' + esc(p.nombre) + '"><img src="' + esc(n.etiquetaImg) + '" alt="Etiqueta nutrimental de ' + esc(p.nombre) + '" loading="lazy" referrerpolicy="no-referrer"><span>Ampliar etiqueta</span></button>' : '';
@@ -102,11 +104,12 @@
         '<div class="cl-nutri-bd">' + img +
           '<div class="cl-nutri-data">' +
             (porcTxt ? '<p class="cl-nutri-porc">' + porcTxt + '</p>' : '') +
+            (n.aviso ? '<p class="cl-nutri-aviso"><b>Ojo:</b> ' + esc(n.aviso) + '</p>' : '') +
             (rows ? '<table class="cl-nutri-tbl"><caption>Por porción</caption><tbody>' + rows + '</tbody></table>' : '') +
             (eco ? '<ul class="cl-nutri-eco">' + eco + '</ul>' : '') +
             (vit ? '<p class="cl-nutri-x"><b>Vitaminas:</b> ' + vit + '</p>' : '') +
             (ing ? '<p class="cl-nutri-x"><b>Ingredientes:</b> ' + ing + '</p>' : '') +
-            '<p class="cl-nutri-note">Tomado de la etiqueta del producto en Mercado Libre y verificado a mano. No sustituye la información del empaque ni es consejo médico.</p>' +
+            '<p class="cl-nutri-note">Leído de la foto de la etiqueta que publica Mercado Libre. No sustituye la información del empaque ni es consejo médico.</p>' +
           '</div>' +
         '</div>' +
       '</div>';

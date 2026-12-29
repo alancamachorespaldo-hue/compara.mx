@@ -816,6 +816,12 @@
       }
       empty.hidden = true;
       var cards = list.slice(0, st.shown).map(card);
+      /* `cfg.alFinalTitulo`: rótulo donde empieza lo que `cfg.alFinal` manda abajo (suplementos sin
+         tabla nutrimental). Solo en el orden por defecto, que es el único que los separa. */
+      if (cfg.alFinalTitulo && st.sort === 'default') {
+        var corte = list.findIndex(cfg.alFinal);
+        if (corte >= 0 && corte < cards.length) cards[corte] = '<div class="cl-corte"><h2>' + esc(cfg.alFinalTitulo) + '</h2><p>' + esc(cfg.alFinalTexto || '') + '</p></div>' + cards[corte];
+      }
       if (!chips.length && !st.favOnly && list.length > 4) (GUIAS_AMZ[cfg.section] || []).forEach(function (g, i) {
         var en = 4 + i * 9; if (cards.length >= en) cards.splice(en, 0, guiaAmz(g)); // la 5ª ficha, y si hay otra, la 14ª
       });
