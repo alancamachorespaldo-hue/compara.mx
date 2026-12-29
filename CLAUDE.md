@@ -551,6 +551,12 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   ahí. Corre en los mismos tres workflows, con `continue-on-error`. Comparte `cmx-top.js` y `cmx-top.css`:
   lo que cambia de una página a otra va en `#tc-cfg`. HONOR no entra por ahora: sus cinco MagicBook están
   agotadas o sin confirmar, y no llegarían al 7.
+- **Los mejores smartwatches (`/guias/tecnologia/mejores-smartwatches-mexico/`, 29-dic-2026).** Tercer top: lo escribe
+  `generar-top-smartwatches.mjs`, con las características verificadas en `scripts/notas-smartwatches.json`. Una sola
+  lista (nota de 7 o más) y una tabla con los que no llegaron. La batería es la de USO NORMAL; si la marca solo
+  publica la de uso ligero (`ligero`), cuenta al 65 %. Lee Mercado Libre y HONOR. Filtros propios: `k` (tu celular)
+  y `f` («que tenga», se cumple todo lo marcado). Solo marcas con ficha técnica pública: los relojes genéricos no
+  se pueden comprobar.
 - **El botón de avisos dice «Recibir aviso si baja» (28-dic-2026)**, con el icono `baja`, y encendido «Aviso
   activado». Antes «Avísame si baja» se leía como que la persona tenía que avisarnos.
 - `sync-guias-retirados.js [--aplicar] [--guia=<trozo de la ruta>]` — **un producto que se muere no

@@ -24,6 +24,8 @@
   function filtra(e) {
     var F = form.elements, m = F.m.value, t = F.t ? F.t.value : '', gr = F.k ? F.k.value : '', p = F.p.value, q = F.n.value, o = $('tc-o').value, n = 0;
     var g = [].filter.call(form.querySelectorAll('[name=g]'), function (x) { return x.checked; }).map(function (x) { return x.value; });
+    /* «Que tenga»: aquí se cumple TODO lo marcado, al revés que las capacidades. */
+    var f = [].filter.call(form.querySelectorAll('[name=f]'), function (x) { return x.checked; }).map(function (x) { return x.value; });
     /* Precio y nota se miden en LA MISMA versión que cumple la capacidad: un 512 GB de $14,000 no
        vale para «512 GB hasta $10,000» solo porque el de 256 GB cueste $9,000. */
     var va = function (x) { return (!g.length || g.indexOf(x.dataset.g) >= 0) && dentro(+x.dataset.p, p) && dentro(+(+x.dataset.n).toFixed(1), q); };
@@ -31,16 +33,16 @@
     filas.forEach(function (x) {
       var yo = va(x), s = yo;
       [].forEach.call(x.querySelectorAll('.tc-o'), function (v) { var si = g.length > 0 && va(v); v.classList.toggle('es-esta', si); s = s || si; });
-      s = s && (!gr || x.dataset.k === gr) && (!m || x.dataset.m === m) && (!t || x.dataset.t.split(' ').indexOf(t) >= 0);
+      s = s && (!gr || x.dataset.k.split(' ').indexOf(gr) >= 0) && f.every(function (v) { return x.dataset.f.split(' ').indexOf(v) >= 0; }) && (!m || x.dataset.m === m) && (!t || x.dataset.t.split(' ').indexOf(t) >= 0);
       x.hidden = !s; if (s) n++; x.parentNode.appendChild(x);
     });
     grupos.forEach(function (x) { x.hidden = !x.querySelector('.tc-l > li:not([hidden])'); });
-    var k = !!m + !!t + !!gr + (p !== '0-1e9') + (q !== '0-10') + (g.length > 0), txt = n + ' ' + (n === 1 ? UNO : VARIOS);
+    var k = !!m + !!t + !!gr + (p !== '0-1e9') + (q !== '0-10') + (g.length > 0) + (f.length > 0), txt = n + ' ' + (n === 1 ? UNO : VARIOS);
     $('tc-cta').textContent = n ? txt : NINGUNO + ' con esos filtros';
     $('tc-fv').textContent = n ? 'Ver ' + txt : NINGUNO;
     $('tc-fb').textContent = k ? 'Filtrar (' + k + ')' : 'Filtrar';
     $('tc-fl').hidden = !k;
-    if (e && e.target.name) ga('top_filtro', { filtro: { m: 'marca', t: 'tienda', p: 'precio', n: 'nota', k: 'tipo', g: C.g || 'capacidad' }[e.target.name], valor: e.target.value, activo: e.target.type !== 'checkbox' || e.target.checked });
+    if (e && e.target.name) ga('top_filtro', { filtro: { m: 'marca', t: 'tienda', p: 'precio', n: 'nota', k: C.k || 'tipo', f: 'que_tenga', g: C.g || 'capacidad' }[e.target.name], valor: e.target.value, activo: e.target.type !== 'checkbox' || e.target.checked });
     if (e && e.target.id === 'tc-o') ga('top_filtro', { filtro: 'orden', valor: o });
     if (e && !form.classList.contains('es-abierto')) alInicio();
   }
@@ -231,7 +233,7 @@
       + fila(L, 'Precio de hoy', function (p) { return p.h; }, function (p) { return p.e; }, 1)
       + PARTES.map(function (k) { return fila(L, k[1], function (p) { return p.s[k[0]]; }, function (p) { return p.d[k[0]]; }); }).join('')
       + '</tbody></table></div>'
-      + (L.length < MAX ? '<p><label class="tc-mas">Agregar ' + (C.otro || 'otro celular') + '<select data-mas>' + opciones('', C.otro ? 'Elige una' : 'Elige uno') + '</select></label></p>' : '')
+      + (L.length < MAX ? '<p><label class="tc-mas">Agregar ' + (C.otro || C.otroM || 'otro celular') + '<select data-mas>' + opciones('', C.otro ? 'Elige una' : 'Elige uno') + '</select></label></p>' : '')
       + '<div id="tc-cmp-h"></div>';
     $('tc-cmp-b').innerHTML = h;
     if (!dlg.open) { foco = document.activeElement; dlg.showModal(); dlg.scrollTop = 0; }

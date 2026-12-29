@@ -237,6 +237,10 @@ jobs:
         continue-on-error: true
         run: node scripts/generar-top-laptops.mjs
 
+      - name: Volver a calificar los mejores smartwatches
+        continue-on-error: true
+        run: node scripts/generar-top-smartwatches.mjs
+
       # Guías de Amazon (plantilla cg): esconde del HTML el producto marcado disponible:false
       # (agotado o pausado en Amazon) y restaura el que vuelva. Sin API, la bandera se pone a mano.
       - name: Esconder de las guías de Amazon los productos no disponibles

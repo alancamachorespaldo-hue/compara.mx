@@ -149,6 +149,11 @@ jobs:
         continue-on-error: true
         run: node scripts/generar-top-laptops.mjs
 
+      - name: Volver a calificar los mejores smartwatches
+        if: ${{ inputs.aplicar }}
+        continue-on-error: true
+        run: node scripts/generar-top-smartwatches.mjs
+
       # El catalogo minimo que lee /avisos/ (nombre, foto, precio y enlace por
       # producto). Faltaba aqui: hasta el 23-dic-2026 solo corria en
       # precios-por-link.yml, asi que un producto recien publicado no tenia ficha

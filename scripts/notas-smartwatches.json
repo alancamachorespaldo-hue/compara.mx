@@ -1,0 +1,1811 @@
+{
+ "fecha": "2026-12-29",
+ "nota": "Características verificadas a mano con las fuentes de cada modelo. bat: días en uso normal. ligero: la marca solo publica una cifra de uso ligero y para la nota cuenta al 65 %. recta: ln(precio esperado) = A + B × nota de características, ajustada el 2026-12-29.",
+ "sinNota": 92,
+ "recta": {
+  "A": 1.722,
+  "B": 0.876
+ },
+ "modelos": {
+  "Redmi Watch 6 Lite": {
+   "marca": "Xiaomi",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.96,
+   "panel": "AMOLED",
+   "res": "410 x 502",
+   "nits": 1500,
+   "siempre": true,
+   "bat": 12,
+   "batMax": 18,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": null,
+   "mapas": null,
+   "baro": false,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": null,
+   "ios": true,
+   "android": true,
+   "req": "con Android 8.0 o iOS 14.0 en adelante",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "vidrio curvo 2.5D (sin marca indicada)",
+   "caja": "plástico con recubrimiento metálico",
+   "peso": 27.8,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Xiaomi Global, especificaciones",
+     "u": "https://www.mi.com/global/product/redmi-watch-6-lite/specs/"
+    },
+    {
+     "t": "Xiaomi Global, descripción",
+     "u": "https://www.mi.com/global/product/redmi-watch-6-lite/"
+    },
+    {
+     "t": "Notebookcheck",
+     "u": "https://www.notebookcheck.net/1370990.html"
+    }
+   ]
+  },
+  "Huawei Watch GT 7 Pro": {
+   "marca": "Huawei",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.47,
+   "panel": "AMOLED",
+   "res": "466 x 466",
+   "nits": 3000,
+   "siempre": true,
+   "bat": 12,
+   "batMax": 21,
+   "gpsH": 51,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": null,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": "Android 9 o posterior, o iOS 13 o posterior",
+   "agua": "5 ATM",
+   "buceo": true,
+   "cristal": "zafiro",
+   "caja": "titanio",
+   "peso": 55.5,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Huawei México, especificaciones",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-gt7-pro/specs/"
+    },
+    {
+     "t": "Huawei México, características",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-gt7-pro/"
+    },
+    {
+     "t": "Gadgets & Wearables, ficha técnica",
+     "u": "https://gadgetsandwearables.com/technical-specs/huawei-watch-gt-7-pro/"
+    },
+    {
+     "t": "Huawei soporte, países con ECG",
+     "u": "https://consumer.huawei.com/uk/support/content/en-gb15893330"
+    },
+    {
+     "t": "Huawei / PR Newswire, Curve Pay",
+     "u": "https://www.prnewswire.com/es/comunicados-de-prensa/huawei-anuncia-la-expansion-de-los-pagos-contactless-con-curve-pay-a-los-dispositivos-huawei-watch-302717582.html"
+    }
+   ]
+  },
+  "Honor Watch X5i": {
+   "marca": "Honor",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.97,
+   "panel": "AMOLED",
+   "res": "390 x 450",
+   "nits": null,
+   "siempre": true,
+   "bat": 21,
+   "batMax": 21,
+   "gpsH": null,
+   "gps": "no",
+   "doble": false,
+   "mapas": null,
+   "baro": false,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": null,
+   "ios": true,
+   "android": true,
+   "req": "con Android 9.0 o iOS 15.1 en adelante",
+   "agua": "1 ATM, IP68",
+   "buceo": false,
+   "cristal": null,
+   "caja": "polímero",
+   "peso": 28.1,
+   "sop": null,
+   "ligero": true,
+   "aviso": "No tiene GPS y no es para nadar, aunque el anuncio diga lo contrario del GPS.",
+   "fuentes": [
+    {
+     "t": "HONOR México, especificaciones",
+     "u": "https://www.honor.com/mx/wearables/honor-watch-x5i/spec/"
+    },
+    {
+     "t": "HONOR México, descripción",
+     "u": "https://www.honor.com/mx/wearables/honor-watch-x5i/"
+    },
+    {
+     "t": "Notebookcheck",
+     "u": "https://www.notebookcheck.net/Honor-Watch-X5i-launches-with-AMOLED-display-and-Apple-Watch-inspired-design-for-the-equivalent-of-33.1265650.0.html"
+    }
+   ]
+  },
+  "Xiaomi Watch 5": {
+   "marca": "Xiaomi",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.54,
+   "panel": "AMOLED",
+   "res": "480 x 480",
+   "nits": 1500,
+   "siempre": true,
+   "bat": 6,
+   "batMax": 18,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": null,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": null,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": false,
+   "android": true,
+   "req": "solo con Android 8.0 o posterior; no funciona con iPhone",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "zafiro",
+   "caja": "acero inoxidable 316L",
+   "peso": 56,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Xiaomi México, especificaciones",
+     "u": "https://www.mi.com/mx/product/xiaomi-watch-5/specs/"
+    },
+    {
+     "t": "Xiaomi Global, descripción",
+     "u": "https://www.mi.com/global/product/xiaomi-watch-5/"
+    },
+    {
+     "t": "Notebookcheck",
+     "u": "https://www.notebookcheck.net/Xiaomi-releases-new-Wear-OS-smartwatch-globally.1236847.0.html"
+    },
+    {
+     "t": "Xataka, análisis",
+     "u": "https://www.xataka.com/analisis/xiaomi-watch-5-analisis-caracteristicas-especificaciones"
+    }
+   ]
+  },
+  "Apple Watch Series 11": {
+   "marca": "Apple",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.96,
+   "panel": "OLED",
+   "res": "416 x 496",
+   "nits": 2000,
+   "siempre": true,
+   "bat": 1,
+   "batMax": 1.6,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": false,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": false,
+   "req": "solo con iPhone 11 o posterior y iOS 26",
+   "agua": "50 m (5 ATM)",
+   "buceo": false,
+   "cristal": "Ion-X",
+   "caja": "aluminio",
+   "peso": 37.8,
+   "sop": "compatible con watchOS 27",
+   "fuentes": [
+    {
+     "t": "Apple, especificaciones Series 11",
+     "u": "https://support.apple.com/en-ae/125093"
+    },
+    {
+     "t": "Apple, disponibilidad de funciones de watchOS",
+     "u": "https://www.apple.com/watchos/feature-availability/"
+    },
+    {
+     "t": "Apple, bancos con Apple Pay en Latinoamérica",
+     "u": "https://support.apple.com/es-mx/109524"
+    },
+    {
+     "t": "MacRumors, watchOS 27",
+     "u": "https://www.macrumors.com/2026/06/08/watchos-27-drops-support-for-apple-watch-series-9-ultra-se-2/"
+    }
+   ]
+  },
+  "Redmi Watch 5 Lite": {
+   "marca": "Xiaomi",
+   "anio": 2024,
+   "exacto": true,
+   "pulg": 1.96,
+   "panel": "AMOLED",
+   "res": "410 x 502",
+   "nits": 600,
+   "siempre": true,
+   "bat": 18,
+   "batMax": 18,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": null,
+   "mapas": false,
+   "baro": false,
+   "pulso": true,
+   "ox": true,
+   "ecg": null,
+   "pres": false,
+   "temp": null,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": false,
+   "ios": true,
+   "android": true,
+   "req": "con Android 8.0 o iOS 12.0 en adelante",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": null,
+   "caja": "plástico",
+   "peso": 29.2,
+   "sop": null,
+   "ligero": true,
+   "fuentes": [
+    {
+     "t": "Gadgets & Wearables, ficha",
+     "u": "https://gadgetsandwearables.com/technical-specs/redmi-watch-4-lite/"
+    },
+    {
+     "t": "Xiaomi, especificaciones (sin abrir: 403 o página vacía)",
+     "u": "https://www.mi.com/ae-en/product/redmi-watch-5-lite/specs/"
+    }
+   ]
+  },
+  "Amazfit Active 3 Premium": {
+   "marca": "Amazfit",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.32,
+   "panel": "AMOLED",
+   "res": "466 x 466",
+   "nits": 3000,
+   "siempre": true,
+   "bat": 12,
+   "batMax": null,
+   "gpsH": 24,
+   "gps": "propio",
+   "doble": null,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": "Android 7.0 o iOS 14 o posteriores",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "zafiro",
+   "caja": "polímero con fibra, marco de acero inoxidable",
+   "peso": 38,
+   "sop": null,
+   "aviso": "Su pago sin contacto no funciona en México.",
+   "fuentes": [
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/amazfit-active-3-premium/"
+    },
+    {
+     "t": "Amazfit, Zepp Pay",
+     "u": "https://eu.amazfit.com/pages/zepp-pay"
+    },
+    {
+     "t": "TechRadar, reseña",
+     "u": "https://www.techradar.com/health-fitness/fitness-trackers/amazfit-active-3-premium-review-premium-performance-just-without-the-price"
+    }
+   ]
+  },
+  "Redmi Watch 6": {
+   "marca": "Xiaomi",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 2.07,
+   "panel": "AMOLED",
+   "res": "432 x 514",
+   "nits": 2000,
+   "siempre": true,
+   "bat": 12,
+   "batMax": 24,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": false,
+   "mapas": null,
+   "baro": false,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": "con Android 8.0 o iOS 14.0 en adelante; la música guardada solo funciona con Android",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": null,
+   "caja": "aluminio",
+   "peso": 31,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Xiaomi Global, especificaciones",
+     "u": "https://www.mi.com/global/product/redmi-watch-6/specs/"
+    },
+    {
+     "t": "Xiaomi Global, descripción",
+     "u": "https://www.mi.com/global/product/redmi-watch-6/"
+    },
+    {
+     "t": "Notebookcheck (sin abrir)",
+     "u": "https://www.notebookcheck.net/Xiaomi-releases-new-affordable-smartwatch-internationally-with-2-000-nit-AMOLED-display-and-NFC.1289560.0.html"
+    }
+   ]
+  },
+  "Apple Watch Series 12": {
+   "marca": "Apple",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.96,
+   "panel": "OLED",
+   "res": "416 x 496",
+   "nits": 2000,
+   "siempre": true,
+   "bat": 1,
+   "batMax": 1.6,
+   "gpsH": 10,
+   "gps": "propio",
+   "doble": false,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": false,
+   "req": "solo con iPhone 11 o posterior y iOS 27",
+   "agua": "50 m (5 ATM)",
+   "buceo": false,
+   "cristal": "Ceramic Shield 2",
+   "caja": "aluminio",
+   "peso": 32.2,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Apple, especificaciones Series 12",
+     "u": "https://www.apple.com/apple-watch-series-12/specs/"
+    },
+    {
+     "t": "Apple, disponibilidad de funciones de watchOS",
+     "u": "https://www.apple.com/watchos/feature-availability/"
+    },
+    {
+     "t": "Apple, bancos con Apple Pay en Latinoamérica",
+     "u": "https://support.apple.com/es-mx/109524"
+    }
+   ]
+  },
+  "Suunto Run": {
+   "marca": "Suunto",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.32,
+   "panel": "AMOLED",
+   "res": "466 x 466",
+   "nits": null,
+   "siempre": true,
+   "bat": 12,
+   "batMax": 20,
+   "gpsH": 30,
+   "gps": "propio",
+   "doble": true,
+   "mapas": false,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "no",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": null,
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "Gorilla Glass",
+   "caja": "poliamida con fibra de vidrio, bisel de acero inoxidable",
+   "peso": 36,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/suunto-run/"
+    },
+    {
+     "t": "Suunto, página del producto",
+     "u": "https://us.suunto.com/products/suunto-run-frost-gray"
+    }
+   ]
+  },
+  "Samsung Galaxy Watch9": {
+   "marca": "Samsung",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.5,
+   "panel": "AMOLED",
+   "res": "480 x 480",
+   "nits": 3000,
+   "siempre": true,
+   "bat": 1.25,
+   "batMax": 1.7,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": "estimada",
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": false,
+   "android": true,
+   "req": "solo con Android 13 o posterior; no funciona con iPhone; ECG y presión piden un celular Samsung Galaxy",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "zafiro",
+   "caja": "aluminio",
+   "peso": 34,
+   "sop": "Actualizaciones de seguridad hasta el 31 de julio de 2031 (ficha de Samsung Chile)",
+   "aviso": "El ECG y la presión piden un celular Samsung Galaxy. La presión es estimada y se calibra con un tensiómetro cada 4 semanas.",
+   "fuentes": [
+    {
+     "t": "Samsung Chile, SM-L350NZKACHO",
+     "u": "https://www.samsung.com/cl/watches/galaxy-watch/galaxy-watch9-44mm-graphite-bluetooth-sm-l350nzkacho/"
+    },
+    {
+     "t": "Gadgets & Wearables, ficha técnica",
+     "u": "https://gadgetsandwearables.com/technical-specs/samsung-galaxy-watch-9/"
+    },
+    {
+     "t": "Samsung Latinoamérica, ECG y presión",
+     "u": "https://www.samsung.com/latin/support/mobile-devices/mide-tu-ecg-con-el-galaxy-watch-series/"
+    },
+    {
+     "t": "Xataka México, Google Wallet con BBVA",
+     "u": "https://www.xataka.com.mx/banca-digital/google-wallet-compatible-tarjetas-bbva-mexico-posible-hacer-pagos-contacto-celular-smartwatch"
+    }
+   ]
+  },
+  "Huawei Watch Fit 3": {
+   "marca": "Huawei",
+   "anio": 2024,
+   "exacto": true,
+   "pulg": 1.82,
+   "panel": "AMOLED",
+   "res": "480 x 408",
+   "nits": 1500,
+   "siempre": true,
+   "bat": 7,
+   "batMax": 10,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": null,
+   "mapas": false,
+   "baro": false,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": null,
+   "ios": true,
+   "android": true,
+   "req": "Android 8 o posterior, o iOS 13 o posterior",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": null,
+   "caja": "aluminio",
+   "peso": 26,
+   "sop": null,
+   "aviso": "El anuncio mezcla «Fit 3» y «Fit 4»: por peso y pantalla es el Fit 3.",
+   "fuentes": [
+    {
+     "t": "Gadgets & Wearables, ficha técnica",
+     "u": "https://gadgetsandwearables.com/technical-specs/huawei-watch-fit-3/"
+    },
+    {
+     "t": "Huawei México, ficha del Watch Fit 4",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-fit4/specs/"
+    }
+   ]
+  },
+  "Apple Watch SE 2": {
+   "marca": "Apple",
+   "anio": 2022,
+   "exacto": true,
+   "pulg": null,
+   "panel": "OLED",
+   "res": "324 x 394",
+   "nits": 1000,
+   "siempre": false,
+   "bat": 0.75,
+   "batMax": null,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": false,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": false,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": false,
+   "req": "solo con iPhone Xs o posterior y iOS 18",
+   "agua": "50 m (5 ATM)",
+   "buceo": false,
+   "cristal": "Ion-X",
+   "caja": "aluminio",
+   "peso": 26.4,
+   "sop": "Ya no recibe versiones nuevas: Apple lo dejó fuera de watchOS 27 (junio de 2026). Solo quedarían parches de seguridad.",
+   "sinSoporte": 2,
+   "aviso": "Apple ya no le da versiones nuevas de sistema.",
+   "fuentes": [
+    {
+     "t": "Apple, especificaciones SE 2.ª gen.",
+     "u": "https://support.apple.com/en-ae/111853"
+    },
+    {
+     "t": "Apple, bancos con Apple Pay en Latinoamérica",
+     "u": "https://support.apple.com/es-mx/109524"
+    },
+    {
+     "t": "MacRumors, watchOS 27 deja fuera al SE 2",
+     "u": "https://www.macrumors.com/2026/06/08/watchos-27-drops-support-for-apple-watch-series-9-ultra-se-2/"
+    }
+   ]
+  },
+  "Samsung Galaxy Watch4": {
+   "marca": "Samsung",
+   "anio": 2021,
+   "exacto": true,
+   "pulg": 1.2,
+   "panel": "AMOLED",
+   "res": "396 x 396",
+   "nits": null,
+   "siempre": true,
+   "bat": null,
+   "batMax": 1.7,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": null,
+   "mapas": null,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": "estimada",
+   "temp": false,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": false,
+   "android": true,
+   "req": "solo con Android; no funciona con iPhone; ECG y presión piden un celular Samsung Galaxy",
+   "agua": "5 ATM",
+   "buceo": null,
+   "cristal": null,
+   "caja": "aluminio",
+   "peso": 25.9,
+   "sop": "Ya no recibe soporte: la última actualización fue la de agosto de 2026 (parche de seguridad del 5-ago-2026, publicada el 25-ago-2026). Su último sistema fue One UI 8 Watch.",
+   "sinSoporte": 3.5,
+   "aviso": "Ya no recibe actualizaciones: la última fue en agosto de 2026.",
+   "fuentes": [
+    {
+     "t": "Samsung Canadá, SM-R860",
+     "u": "https://www.samsung.com/ca/watches/galaxy-watch/galaxy-watch4-pink-gold-bluetooth-sm-r860nzdaxac"
+    },
+    {
+     "t": "Samsung, historial de versiones SM-R860",
+     "u": "https://doc.samsungmobile.com/SM-R860/019786210824/eng.html"
+    },
+    {
+     "t": "Notebookcheck, fin de soporte",
+     "u": "https://www.notebookcheck.net/Two-Samsung-smarwatches-lose-software-support-for-good.1398511.0.html"
+    },
+    {
+     "t": "O2, especificaciones",
+     "u": "https://www.o2.co.uk/help/phones-sims-and-devices/samsung/galaxy-watch4-android-wear-os/specifications"
+    },
+    {
+     "t": "Live Science, reseña",
+     "u": "https://www.livescience.com/samsung-galaxy-watch-4-review"
+    },
+    {
+     "t": "Samsung Latinoamérica, ECG y presión",
+     "u": "https://www.samsung.com/latin/support/mobile-devices/mide-tu-ecg-con-el-galaxy-watch-series/"
+    },
+    {
+     "t": "Xataka México, Google Wallet con BBVA",
+     "u": "https://www.xataka.com.mx/banca-digital/google-wallet-compatible-tarjetas-bbva-mexico-posible-hacer-pagos-contacto-celular-smartwatch"
+    }
+   ]
+  },
+  "Honor Watch 6": {
+   "marca": "Honor",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.46,
+   "panel": "AMOLED",
+   "res": "464 x 464",
+   "nits": 3000,
+   "siempre": true,
+   "bat": 17,
+   "batMax": 35,
+   "gpsH": 42,
+   "gps": "propio",
+   "doble": true,
+   "mapas": null,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": null,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": "con Android 9.0 o iOS 15.1 en adelante",
+   "agua": "5 ATM, IP69",
+   "buceo": false,
+   "cristal": null,
+   "caja": "aluminio con bisel de acero 316L (negro); acero inoxidable 316L (marrón)",
+   "peso": 41,
+   "sop": null,
+   "aviso": "Aunque el anuncio dice «presión arterial», solo da una tendencia de riesgo: no la mide.",
+   "fuentes": [
+    {
+     "t": "HONOR México, especificaciones",
+     "u": "https://www.honor.com/mx/wearables/honor-watch-6/spec/"
+    },
+    {
+     "t": "HONOR México, descripción",
+     "u": "https://www.honor.com/mx/wearables/honor-watch-6/"
+    },
+    {
+     "t": "Gadgets & Wearables, análisis",
+     "u": "https://gadgetsandwearables.com/2026/07/27/honor-watch-6-review/"
+    }
+   ]
+  },
+  "Honor Choice Watch": {
+   "marca": "Honor",
+   "anio": 2024,
+   "exacto": true,
+   "pulg": 1.95,
+   "panel": "AMOLED",
+   "res": "410 x 502",
+   "nits": 550,
+   "siempre": true,
+   "bat": 12,
+   "batMax": 12,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": null,
+   "mapas": null,
+   "baro": null,
+   "pulso": true,
+   "ox": true,
+   "ecg": null,
+   "pres": false,
+   "temp": null,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": null,
+   "ios": true,
+   "android": true,
+   "req": "con Android 9.0 o iOS 11.0 en adelante",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": null,
+   "caja": null,
+   "peso": 45,
+   "sop": null,
+   "ligero": true,
+   "fuentes": [
+    {
+     "t": "HONOR India (Honor Choice Haylou Watch)",
+     "u": "https://www.honor.com/in/honor-choice/haylou-smart-watch/"
+    },
+    {
+     "t": "GSMArena (sin abrir)",
+     "u": "https://m.gsmarena.com/honor_choice_watch-12832.php"
+    }
+   ]
+  },
+  "Honor Choice Watch 2 Pro": {
+   "marca": "Honor",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.97,
+   "panel": "AMOLED",
+   "res": "390 x 450",
+   "nits": null,
+   "siempre": true,
+   "bat": 14,
+   "batMax": 14,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": null,
+   "mapas": null,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": null,
+   "pres": false,
+   "temp": null,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": null,
+   "ios": null,
+   "android": true,
+   "req": null,
+   "agua": "5 ATM, IP68",
+   "buceo": false,
+   "cristal": "vidrio curvo 2.5D (sin marca indicada)",
+   "caja": "metal",
+   "peso": 29,
+   "sop": null,
+   "ligero": true,
+   "aviso": "HONOR no confirma si funciona con iPhone.",
+   "fuentes": [
+    {
+     "t": "HONOR España",
+     "u": "https://www.honor.com/es/honor-choice/watch-2-pro/"
+    }
+   ]
+  },
+  "Huawei Watch Fit 5": {
+   "marca": "Huawei",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.82,
+   "panel": "AMOLED",
+   "res": "480 x 408",
+   "nits": 2500,
+   "siempre": true,
+   "bat": 7,
+   "batMax": 10,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": "Android 9 o posterior, o iOS 13 o posterior",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": null,
+   "caja": "aluminio",
+   "peso": 27,
+   "sop": "Periodo de soporte declarado por Huawei Reino Unido: del 23-abr-2026 al 22-abr-2028",
+   "fuentes": [
+    {
+     "t": "Huawei Reino Unido, especificaciones",
+     "u": "https://consumer.huawei.com/uk/wearables/watch-fit5/specs/"
+    },
+    {
+     "t": "Huawei México, especificaciones",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-fit5/specs/"
+    },
+    {
+     "t": "Huawei México, características",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-fit5/"
+    },
+    {
+     "t": "Gadgets & Wearables, ficha técnica",
+     "u": "https://gadgetsandwearables.com/technical-specs/huawei-watch-fit-5/"
+    }
+   ]
+  },
+  "Redmi Watch 6 Active": {
+   "marca": "Xiaomi",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.85,
+   "panel": "AMOLED",
+   "res": "390 x 450",
+   "nits": 1200,
+   "siempre": true,
+   "bat": 12,
+   "batMax": 18,
+   "gpsH": null,
+   "gps": "del celular",
+   "doble": false,
+   "mapas": null,
+   "baro": false,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": null,
+   "ios": true,
+   "android": true,
+   "req": "con Android 8.0 o iOS 14.0 en adelante",
+   "agua": "IP68",
+   "buceo": false,
+   "cristal": "vidrio curvo 2.5D (sin marca indicada)",
+   "caja": "plástico con recubrimiento metálico",
+   "peso": 26,
+   "sop": null,
+   "aviso": "No tiene GPS propio y no es para nadar.",
+   "fuentes": [
+    {
+     "t": "Xiaomi UK, especificaciones",
+     "u": "https://www.mi.com/uk/product/redmi-watch-6-active/specs/"
+    },
+    {
+     "t": "Xiaomi Global, descripción",
+     "u": "https://www.mi.com/global/product/redmi-watch-6-active/"
+    },
+    {
+     "t": "Smartwatchlife",
+     "u": "https://www.smartwatchlife.jp/79009/"
+    },
+    {
+     "t": "Notebookcheck",
+     "u": "https://www.notebookcheck.net/1370990.html"
+    }
+   ]
+  },
+  "Honor Choice Watch 2i": {
+   "marca": "Honor",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.85,
+   "panel": "AMOLED",
+   "res": "390 x 450",
+   "nits": null,
+   "siempre": true,
+   "bat": 14,
+   "batMax": 14,
+   "gpsH": null,
+   "gps": "no",
+   "doble": false,
+   "mapas": null,
+   "baro": null,
+   "pulso": true,
+   "ox": true,
+   "ecg": null,
+   "pres": false,
+   "temp": null,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": null,
+   "ios": true,
+   "android": true,
+   "req": null,
+   "agua": "1 ATM, IP68",
+   "buceo": false,
+   "cristal": "vidrio 2.5D (sin marca indicada)",
+   "caja": "textura metálica (material sin indicar)",
+   "peso": 26,
+   "sop": null,
+   "ligero": true,
+   "aviso": "No tiene GPS y no es para nadar.",
+   "fuentes": [
+    {
+     "t": "HONOR México",
+     "u": "https://www.honor.com/mx/honor-choice/watch-2i/"
+    }
+   ]
+  },
+  "Huawei Watch D2": {
+   "marca": "Huawei",
+   "anio": 2024,
+   "exacto": true,
+   "pulg": 1.82,
+   "panel": "AMOLED",
+   "res": "480 x 408",
+   "nits": 1500,
+   "siempre": true,
+   "bat": 6,
+   "batMax": null,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": null,
+   "mapas": false,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": "brazalete",
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": null,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": "Android 8 o posterior, o iOS 13 o posterior",
+   "agua": "IP68",
+   "buceo": false,
+   "cristal": null,
+   "caja": "aluminio",
+   "peso": 40,
+   "sop": null,
+   "aviso": "Mide la presión con una correa que se infla. No es para nadar.",
+   "fuentes": [
+    {
+     "t": "Huawei México, especificaciones",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-d2/specs/"
+    },
+    {
+     "t": "Huawei México, características",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-d2/"
+    },
+    {
+     "t": "Notebookcheck, reseña",
+     "u": "https://www.notebookcheck.net/Huawei-Watch-D2-Smartwatch-review-Medical-blood-pressure-measurement-on-the-wrist.897832.0.html"
+    },
+    {
+     "t": "Gadgets & Wearables, ficha técnica",
+     "u": "https://gadgetsandwearables.com/technical-specs/huawei-watch-d2/"
+    },
+    {
+     "t": "Huawei soporte, países con ECG",
+     "u": "https://consumer.huawei.com/uk/support/content/en-gb15893330"
+    },
+    {
+     "t": "Huawei / PR Newswire, Curve Pay",
+     "u": "https://www.prnewswire.com/es/comunicados-de-prensa/huawei-anuncia-la-expansion-de-los-pagos-contactless-con-curve-pay-a-los-dispositivos-huawei-watch-302717582.html"
+    }
+   ]
+  },
+  "Huawei Band 10": {
+   "marca": "Huawei",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.47,
+   "panel": "AMOLED",
+   "res": "194 x 368",
+   "nits": null,
+   "siempre": true,
+   "bat": 8,
+   "batMax": 14,
+   "gpsH": null,
+   "gps": "del celular",
+   "doble": false,
+   "mapas": false,
+   "baro": false,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "no",
+   "musica": false,
+   "ios": true,
+   "android": true,
+   "req": "Android 9 o posterior, o iOS 13 o posterior",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": null,
+   "caja": "polímero",
+   "peso": 14,
+   "sop": null,
+   "aviso": "Es una pulsera, no un smartwatch: usa el GPS del celular.",
+   "fuentes": [
+    {
+     "t": "Huawei México, especificaciones",
+     "u": "https://consumer.huawei.com/mx/wearables/band10/specs/"
+    },
+    {
+     "t": "Huawei México, características",
+     "u": "https://consumer.huawei.com/mx/wearables/band10/"
+    },
+    {
+     "t": "Gadgets & Wearables, ficha técnica",
+     "u": "https://gadgetsandwearables.com/technical-specs/huawei-band-10/"
+    }
+   ]
+  },
+  "Xiaomi Smart Band 11 Active": {
+   "marca": "Xiaomi",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.47,
+   "panel": "LCD",
+   "res": "172 x 320",
+   "nits": null,
+   "siempre": null,
+   "bat": 8,
+   "batMax": 21,
+   "gpsH": null,
+   "gps": "no",
+   "doble": false,
+   "mapas": null,
+   "baro": false,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "no",
+   "musica": null,
+   "ios": true,
+   "android": true,
+   "req": "con Android 8.0 o iOS 14.0 en adelante",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "vidrio reforzado 2.5D",
+   "caja": null,
+   "peso": 18,
+   "sop": null,
+   "aviso": "Es una pulsera, no un smartwatch: no hace llamadas ni tiene GPS.",
+   "fuentes": [
+    {
+     "t": "Xiaomi México, especificaciones",
+     "u": "https://www.mi.com/mx/product/xiaomi-smart-band-11-active/specs/"
+    },
+    {
+     "t": "Xiaomi Global, descripción",
+     "u": "https://www.mi.com/global/product/xiaomi-smart-band-11-active/"
+    },
+    {
+     "t": "Smartwatchlife (sin abrir)",
+     "u": "https://www.smartwatchlife.jp/79007/"
+    }
+   ]
+  },
+  "Samsung Galaxy Watch Ultra2": {
+   "marca": "Samsung",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.52,
+   "panel": "AMOLED",
+   "res": "498 x 498",
+   "nits": 5000,
+   "siempre": true,
+   "bat": 2.5,
+   "batMax": 3.3,
+   "gpsH": 20,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": "estimada",
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "propia línea",
+   "musica": true,
+   "ios": false,
+   "android": true,
+   "req": "solo con Android 13 o posterior; no funciona con iPhone; ECG y presión piden un celular Samsung Galaxy",
+   "agua": "10 ATM",
+   "buceo": true,
+   "cristal": "zafiro",
+   "caja": "titanio",
+   "peso": 61.5,
+   "sop": "Actualizaciones de seguridad hasta el 31 de julio de 2031 (ficha de Samsung India)",
+   "aviso": "El ECG y la presión piden un celular Samsung Galaxy. La presión es estimada y se calibra con un tensiómetro cada 4 semanas.",
+   "fuentes": [
+    {
+     "t": "Samsung India, SM-L715F",
+     "u": "https://www.samsung.com/in/watches/galaxy-watch/galaxy-watch-ultra2-titanium-gray-lte-sm-l715fzkains/"
+    },
+    {
+     "t": "Samsung Líbano, SM-L715F",
+     "u": "https://www.samsung.com/lb/watches/galaxy-watch/galaxy-watch-ultra2-titanium-silver-lte-sm-l715fzsamid/"
+    },
+    {
+     "t": "Gadgets & Wearables, ficha técnica",
+     "u": "https://gadgetsandwearables.com/technical-specs/samsung-galaxy-watch-ultra-2/"
+    },
+    {
+     "t": "Samsung Latinoamérica, ECG y presión",
+     "u": "https://www.samsung.com/latin/support/mobile-devices/mide-tu-ecg-con-el-galaxy-watch-series/"
+    },
+    {
+     "t": "Xataka México, Google Wallet con BBVA",
+     "u": "https://www.xataka.com.mx/banca-digital/google-wallet-compatible-tarjetas-bbva-mexico-posible-hacer-pagos-contacto-celular-smartwatch"
+    }
+   ]
+  },
+  "Garmin Fenix 8 AMOLED": {
+   "marca": "Garmin",
+   "anio": 2024,
+   "exacto": true,
+   "pulg": 1.4,
+   "panel": "AMOLED",
+   "res": "454 x 454",
+   "nits": null,
+   "siempre": true,
+   "bat": 29,
+   "batMax": 41,
+   "gpsH": 84,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": null,
+   "agua": "10 ATM",
+   "buceo": true,
+   "cristal": "Corning Gorilla Glass",
+   "caja": "polímero con fibra, bisel de acero inoxidable",
+   "peso": 74,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Garmin, manual fēnix 8: batería",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-40B16F18-75A1-4B3E-8F1A-AB4919BC9E51.html"
+    },
+    {
+     "t": "Garmin, manual fēnix 8: especificaciones",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-0E0E1DD5-ABF5-4077-BA54-08D42C24353E.html"
+    },
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/garmin-fenix-8-51-mm-amoled/"
+    },
+    {
+     "t": "Abt, ficha del 010-02905-00",
+     "u": "https://www.abt.com/Garmin-fenix-8-Smartwatch-51mm-AMOLED-in-Slate-Gray-with-Black-Silicone-Band-0100290500/p/211047.html"
+    },
+    {
+     "t": "Garmin, dispositivos compatibles con Connect IQ",
+     "u": "https://developer.garmin.com/connect-iq/compatible-devices/"
+    },
+    {
+     "t": "Garmin México: Garmin Pay con BBVA (jul-2024)",
+     "u": "https://www.garmin.com/es-MX/blog/press-release/ya-esta-disponible-en-mexico-la-solucion-garmin-pay-para-tarjetahabientes-bbva-mexico/"
+    }
+   ]
+  },
+  "Garmin Fenix 9 Pro Solar": {
+   "marca": "Garmin",
+   "anio": 2026,
+   "exacto": true,
+   "pulg": 1.3,
+   "panel": "MIP",
+   "res": "260 x 260",
+   "nits": null,
+   "siempre": true,
+   "bat": 21,
+   "batMax": 34,
+   "gpsH": 54,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": null,
+   "agua": "10 ATM",
+   "buceo": true,
+   "cristal": "zafiro solar (Power Sapphire)",
+   "caja": "titanio",
+   "peso": 63,
+   "sop": null,
+   "aviso": "Los 21 días son sin contar el sol.",
+   "fuentes": [
+    {
+     "t": "Garmin, manual fēnix 9: batería",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-708A8F4D-9A78-49CF-9528-DE109BBCC472/EN-US/GUID-70B845C1-DFCF-4A56-BD2F-97934C89853E.html"
+    },
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/garmin-fenix-9-pro-47-mm-solar/"
+    },
+    {
+     "t": "Garmin, dispositivos compatibles con Connect IQ",
+     "u": "https://developer.garmin.com/connect-iq/compatible-devices/"
+    },
+    {
+     "t": "Garmin México: Garmin Pay con BBVA (jul-2024)",
+     "u": "https://www.garmin.com/es-MX/blog/press-release/ya-esta-disponible-en-mexico-la-solucion-garmin-pay-para-tarjetahabientes-bbva-mexico/"
+    }
+   ]
+  },
+  "Garmin Venu 4": {
+   "marca": "Garmin",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.4,
+   "panel": "AMOLED",
+   "res": "454 x 454",
+   "nits": 2000,
+   "siempre": true,
+   "bat": 12,
+   "batMax": 25,
+   "gpsH": 20,
+   "gps": "propio",
+   "doble": true,
+   "mapas": false,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": "iPhone o Android compatible",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "Corning Gorilla Glass 3",
+   "caja": "acero inoxidable y polímero con fibra",
+   "peso": 38,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Garmin México, presentación del Venu 4",
+     "u": "https://www.garmin.com/es-MX/blog/deportes/camina-hacia-un-estilo-de-vida-mas-saludable-con-el-venu-4-de-garmin/"
+    },
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/garmin-venu-4/"
+    },
+    {
+     "t": "Garmin, dispositivos compatibles con Connect IQ",
+     "u": "https://developer.garmin.com/connect-iq/compatible-devices/"
+    },
+    {
+     "t": "Garmin México: Garmin Pay con BBVA (jul-2024)",
+     "u": "https://www.garmin.com/es-MX/blog/press-release/ya-esta-disponible-en-mexico-la-solucion-garmin-pay-para-tarjetahabientes-bbva-mexico/"
+    }
+   ]
+  },
+  "Garmin Fenix 8 Solar": {
+   "marca": "Garmin",
+   "anio": 2024,
+   "exacto": true,
+   "pulg": 1.4,
+   "panel": "MIP",
+   "res": "280 x 280",
+   "nits": null,
+   "siempre": true,
+   "bat": 30,
+   "batMax": 48,
+   "gpsH": 95,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": null,
+   "agua": "10 ATM",
+   "buceo": true,
+   "cristal": "zafiro solar (Power Sapphire)",
+   "caja": "polímero con fibra, bisel de titanio",
+   "peso": 64,
+   "sop": null,
+   "aviso": "Los 30 días son sin contar el sol.",
+   "fuentes": [
+    {
+     "t": "Garmin, manual fēnix 8: batería",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-40B16F18-75A1-4B3E-8F1A-AB4919BC9E51.html"
+    },
+    {
+     "t": "Garmin, manual fēnix 8: especificaciones",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-0E0E1DD5-ABF5-4077-BA54-08D42C24353E.html"
+    },
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/garmin-fenix-8-51-mm-solar/"
+    },
+    {
+     "t": "Garmin, dispositivos compatibles con Connect IQ",
+     "u": "https://developer.garmin.com/connect-iq/compatible-devices/"
+    },
+    {
+     "t": "Garmin México: Garmin Pay con BBVA (jul-2024)",
+     "u": "https://www.garmin.com/es-MX/blog/press-release/ya-esta-disponible-en-mexico-la-solucion-garmin-pay-para-tarjetahabientes-bbva-mexico/"
+    }
+   ]
+  },
+  "Honor Watch 4 Pro": {
+   "marca": "Honor",
+   "anio": 2023,
+   "exacto": true,
+   "pulg": 1.5,
+   "panel": "AMOLED",
+   "res": "464 x 464",
+   "nits": null,
+   "siempre": true,
+   "bat": 14,
+   "batMax": 14,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": null,
+   "mapas": false,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": null,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": null,
+   "pagosMx": null,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": null,
+   "ios": true,
+   "android": true,
+   "req": "con Android 9.0 o iOS 12.0 en adelante",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": null,
+   "caja": "acero inoxidable con tapa trasera de polímero",
+   "peso": 50,
+   "sop": null,
+   "ligero": true,
+   "fuentes": [
+    {
+     "t": "HONOR México, especificaciones",
+     "u": "https://www.honor.com/mx/wearables/honor-watch4-pro/spec/"
+    },
+    {
+     "t": "HONOR México, descripción",
+     "u": "https://www.honor.com/mx/wearables/honor-watch4-pro/"
+    },
+    {
+     "t": "Gadgets & Wearables, ficha",
+     "u": "https://gadgetsandwearables.com/technical-specs/honor-watch-4-pro/"
+    }
+   ]
+  }
+ },
+ "versiones": [
+  {
+   "id": "5",
+   "modelo": "Redmi Watch 6 Lite",
+   "tam": ""
+  },
+  {
+   "id": "36",
+   "modelo": "Redmi Watch 6 Lite",
+   "tam": ""
+  },
+  {
+   "id": "8",
+   "modelo": "Huawei Watch GT 7 Pro",
+   "tam": "46 mm"
+  },
+  {
+   "id": "33",
+   "modelo": "Honor Watch X5i",
+   "tam": ""
+  },
+  {
+   "id": "32",
+   "modelo": "Honor Watch X5i",
+   "tam": ""
+  },
+  {
+   "id": "honor-6936520886715",
+   "modelo": "Honor Watch X5i",
+   "tam": ""
+  },
+  {
+   "id": "47",
+   "modelo": "Xiaomi Watch 5",
+   "tam": ""
+  },
+  {
+   "id": "50",
+   "modelo": "Apple Watch Series 11",
+   "tam": "46 mm"
+  },
+  {
+   "id": "70",
+   "modelo": "Redmi Watch 5 Lite",
+   "tam": ""
+  },
+  {
+   "id": "77",
+   "modelo": "Redmi Watch 5 Lite",
+   "tam": ""
+  },
+  {
+   "id": "74",
+   "modelo": "Amazfit Active 3 Premium",
+   "tam": ""
+  },
+  {
+   "id": "78",
+   "modelo": "Redmi Watch 6",
+   "tam": ""
+  },
+  {
+   "id": "82",
+   "modelo": "Apple Watch Series 12",
+   "tam": "42 mm",
+   "x": {
+    "pulg": null,
+    "res": "374 x 446",
+    "peso": 32.2
+   }
+  },
+  {
+   "id": "105",
+   "modelo": "Apple Watch Series 12",
+   "tam": "42 mm con red móvil",
+   "x": {
+    "pulg": null,
+    "res": "374 x 446",
+    "peso": 31.5,
+    "llam": "propia línea"
+   }
+  },
+  {
+   "id": "21",
+   "modelo": "Apple Watch Series 12",
+   "tam": "46 mm",
+   "x": {
+    "pulg": 1.96,
+    "res": "416 x 496",
+    "peso": 39.5
+   }
+  },
+  {
+   "id": "113",
+   "modelo": "Apple Watch Series 12",
+   "tam": "46 mm",
+   "x": {
+    "pulg": 1.96,
+    "res": "416 x 496",
+    "peso": 39.5
+   }
+  },
+  {
+   "id": "84",
+   "modelo": "Suunto Run",
+   "tam": ""
+  },
+  {
+   "id": "94",
+   "modelo": "Samsung Galaxy Watch9",
+   "tam": "44 mm"
+  },
+  {
+   "id": "104",
+   "modelo": "Huawei Watch Fit 3",
+   "tam": ""
+  },
+  {
+   "id": "107",
+   "modelo": "Apple Watch SE 2",
+   "tam": "40 mm"
+  },
+  {
+   "id": "109",
+   "modelo": "Samsung Galaxy Watch4",
+   "tam": "40 mm"
+  },
+  {
+   "id": "110",
+   "modelo": "Honor Watch 6",
+   "tam": ""
+  },
+  {
+   "id": "117",
+   "modelo": "Honor Watch 6",
+   "tam": ""
+  },
+  {
+   "id": "honor-6942785105409",
+   "modelo": "Honor Watch 6",
+   "tam": ""
+  },
+  {
+   "id": "120",
+   "modelo": "Honor Choice Watch",
+   "tam": ""
+  },
+  {
+   "id": "121",
+   "modelo": "Honor Choice Watch 2 Pro",
+   "tam": ""
+  },
+  {
+   "id": "126",
+   "modelo": "Huawei Watch Fit 5",
+   "tam": ""
+  },
+  {
+   "id": "128",
+   "modelo": "Redmi Watch 6 Active",
+   "tam": ""
+  },
+  {
+   "id": "131",
+   "modelo": "Honor Choice Watch 2i",
+   "tam": ""
+  },
+  {
+   "id": "118",
+   "modelo": "Honor Choice Watch 2i",
+   "tam": ""
+  },
+  {
+   "id": "139",
+   "modelo": "Huawei Watch D2",
+   "tam": ""
+  },
+  {
+   "id": "189",
+   "modelo": "Huawei Band 10",
+   "tam": ""
+  },
+  {
+   "id": "200",
+   "modelo": "Xiaomi Smart Band 11 Active",
+   "tam": ""
+  },
+  {
+   "id": "201",
+   "modelo": "Samsung Galaxy Watch Ultra2",
+   "tam": "47 mm"
+  },
+  {
+   "id": "23",
+   "modelo": "Samsung Galaxy Watch Ultra2",
+   "tam": "47 mm"
+  },
+  {
+   "id": "202",
+   "modelo": "Garmin Fenix 8 AMOLED",
+   "tam": "51 mm"
+  },
+  {
+   "id": "203",
+   "modelo": "Garmin Fenix 9 Pro Solar",
+   "tam": "47 mm"
+  },
+  {
+   "id": "204",
+   "modelo": "Garmin Venu 4",
+   "tam": "45 mm"
+  },
+  {
+   "id": "206",
+   "modelo": "Garmin Fenix 8 Solar",
+   "tam": "51 mm"
+  },
+  {
+   "id": "honor-6936520859481",
+   "modelo": "Honor Watch 4 Pro",
+   "tam": ""
+  },
+  {
+   "id": "205",
+   "modelo": "Garmin Fenix 8 AMOLED",
+   "tam": "47 mm, zafiro y titanio",
+   "x": {
+    "bat": 16,
+    "batMax": 23,
+    "gpsH": 47,
+    "cristal": "zafiro",
+    "caja": "polímero con fibra, bisel de titanio",
+    "peso": 52,
+    "aviso": "El anuncio trae dos claves distintas; confirma con el vendedor que sea AMOLED."
+   }
+  }
+ ]
+}
