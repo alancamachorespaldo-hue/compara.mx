@@ -901,6 +901,12 @@
         if (vals.every(function (v) { return v == null || v === ''; })) return '';
         var known = sc.filter(function (x) { return x != null; }), best = null;
         if (known.length >= 2 && Math.max.apply(null, known) > Math.min.apply(null, known)) best = Math.max.apply(null, known);
+        /* Semáforo (cfg.compare.semaforo): verde el dato más alto, rojo el más bajo, amarillo lo de en medio.
+           `nivel(p, ps)` ordena sin contar para el veredicto; si no está, manda `score`. Empate total: sin color. */
+        var nv = cfg.compare.semaforo ? (r.nivel ? ps.map(function (p) { return r.nivel(p, ps); }) : sc) : [], nk = nv.filter(function (x) { return x != null; });
+        var nMax = Math.max.apply(null, nk), nMin = Math.min.apply(null, nk), color = nk.length >= 2 && nMax > nMin;
+        var lv = function (i) { return !color || nv[i] == null ? null : nv[i] === nMax ? ['a', '▲'] : nv[i] === nMin ? ['c', '▼'] : ['b', '●']; };
+        var LUGAR = { a: 'Primer lugar', b: 'En medio', c: 'Último lugar' };
         var cells = vals.map(function (v, i) {
           /* `aplica(p)` (opcional): un mouse no tiene tamaño de teclado; eso no es un dato que falte. */
           if ((v == null || v === '') && r.aplica && !r.aplica(ps[i])) return '<td class="cl-nd">No aplica</td>';
@@ -908,8 +914,9 @@
           if (v == null || v === '') return '<td class="cl-nd">Sin dato<small>Verifícalo en la publicación de ' + tiendaDe(ps[i]) + '</small></td>';
           var win = best != null && sc[i] === best;
           if (win) wins[i].push(r);
+          var n = lv(i);
           var fu = r.fuente ? r.fuente(ps[i]) : null;   // de dónde sale el dato: la etiqueta o el vendedor
-          return '<td' + (r.largo ? ' class="cl-largo"' : '') + '>' + (win ? '<span class="cl-best">' + esc(v) + '</span>' : esc(v)) + (fu ? '<small class="cl-fuente">' + esc(fu) + '</small>' : '') + '</td>';
+          return '<td' + (r.largo ? ' class="cl-largo"' : '') + '>' + (win ? '<span class="cl-best">' + esc(v) + '</span>' : n ? '<span class="cl-lv cl-lv-' + n[0] + '"><i aria-hidden="true">' + n[1] + '</i>' + esc(v) + '<span class="cl-sr"> (' + LUGAR[n[0]] + ')</span></span>' : esc(v)) + (fu ? '<small class="cl-fuente">' + esc(fu) + '</small>' : '') + '</td>';
         }).join('');
         return '<tr><td><span class="cl-row-lbl">' + svg(IC[r.icon] || IC.tag, 18) + esc(r.label) + '</span>' + (r.nota ? '<small class="cl-fuente">' + esc(r.nota) + '</small>' : '') + '</td>' + cells + '</tr>';
       }).join('');
@@ -953,7 +960,7 @@
         + '<div class="cl-cmp-body">'
         + '<div class="cl-panel"><h3>Resumen de la comparación</h3><div class="cl-note"><h4>' + logo + '¿Cuál conviene más?</h4>' + resumen + '</div>'
         + ticks(['Comparamos ' + nRows + ' características', hayTemu ? 'Precios de Mercado Libre y de Temu (el de Temu, del día que se indica)' : 'Precios de Mercado Libre México', cfg.compare.origen || 'Datos tomados de la ficha de cada producto', 'Conclusión basada solo en los datos disponibles']) + '</div>'
-        + '<div class="cl-cmp-mid"><div class="cl-table-wrap"><table class="cl-table"><thead><tr><th>Característica</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>'
+        + '<div class="cl-cmp-mid">' + (cfg.compare.semaforo ? '<p class="cl-sem"><span class="cl-lv cl-lv-a"><i aria-hidden="true">▲</i>Primer lugar</span>' + (ps.length > 2 ? '<span class="cl-lv cl-lv-b"><i aria-hidden="true">●</i>En medio</span>' : '') + '<span class="cl-lv cl-lv-c"><i aria-hidden="true">▼</i>Último lugar</span><span>' + esc(cfg.compare.semaforo) + '</span></p>' : '') + '<div class="cl-table-wrap"><table class="cl-table"><thead><tr><th>Característica</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>'
         + '<div id="cl-cmp-hist"></div>'
         + '<p class="cl-cmp-foot">Los precios pueden cambiar; confirma el precio final y la disponibilidad en Mercado Libre. Donde dice «Sin dato», abre la publicación (botón «Ver en Mercado Libre») y revisa la ficha técnica y las preguntas de los compradores: ahí suele aparecer. Si compras desde estos enlaces podemos recibir una comisión, sin costo adicional para ti. La comisión no influye en el veredicto.</p></div>'
         + '<div class="cl-panel cl-verdict"><h3>' + logo + 'Veredicto de Compáralo</h3>' + veredicto + '</div>'

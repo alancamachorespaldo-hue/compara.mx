@@ -96,7 +96,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9TKZ4ER13X');</script>
 <script src="/assets/js/analytics.js" defer></script>
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
-<link rel="stylesheet" href="/assets/css/cmx-list.css?v=20261229">
+<link rel="stylesheet" href="/assets/css/cmx-list.css?v=20261229b">
 <link rel="stylesheet" href="/assets/css/cmx-hub.css">
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
@@ -368,7 +368,7 @@
 <div class="cl cl-cmp-view" id="cl-cmp-view" role="dialog" aria-modal="true" aria-label="Comparativa completa"></div>
 
 <script src="/assets/js/cmx-historico.js"></script>
-<script src="/assets/js/cmx-list.js?v=20261229"></script>
+<script src="/assets/js/cmx-list.js?v=20261229b"></script>
 <script src="/assets/js/cmx-nutri.js?v=20261229b"></script>
 <script type="application/json" id="pausas">{"109":{"ml":1,"amz":1}}</script>
 <script type="application/json" id="cl-min30" data-dias="30" data-desde="2026-11-27">{"101":[199,"2026-11-27",30,212,212],"102":[250,"2026-11-27",30,250,250],"104":[349,"2026-11-30",30,629,615],"106":[147,"2026-12-25",30,181,181],"107":[244,"2026-12-13",30,345,345],"109":[149,"2026-11-27",30,149,149],"110":[359,"2026-12-02",30,399,399],"111":[179,"2026-11-27",30,299,199],"112":[398,"2026-11-27",30,449,399],"113":[145,"2026-11-27",30,145,145],"116":[138,"2026-11-29",30,149,149],"117":[299,"2026-11-27",30,399,349],"118":[383,"2026-11-27",30,387,387],"136":[254,"2026-12-22",24,369,320],"137":[239,"2026-12-03",24,239,239],"139":[599,"2026-12-03",24,599,599],"140":[349,"2026-12-03",24,349,349],"141":[150,"2026-12-21",24,153,153],"142":[223,"2026-12-29",24,230,230],"143":[180,"2026-12-13",24,216,216],"145":[135,"2026-12-03",24,135,135]}</script>
@@ -1786,7 +1786,14 @@ const PRODUCTOS = [
     if (m === 'calif') { var r = num(p.resenas) || 0; v = num(p.estrellas); return v == null ? NO : (r >= 30 ? 1e9 : 0) + v * 1e6 + r; }
     return (forma(p) ? 1 : 0) + (porc(p) ? 1 : 0) + (calif(p) ? 1 : 0) + (precio(p) != null ? 1 : 0) + (num(p.resenas) || 0) / 1e5;
   };
-  var vit = function (k, label) { return { label: label, icon: 'spark', fuente: fuente, falta: function (p) { return eti(p) ? 'Su tabla no lo declara' : 'El vendedor no lo dice'; }, get: function (p) { return vitamina(p, k); } }; };
+  /* Orden por cantidad, para el semáforo. Solo entre etiquetas: el dato del vendedor no gana color.
+     El ácido fólico y sus equivalentes (EFD) no son la misma cuenta: si se mezclan, ese renglón va sin color. */
+  var nivelVit = function (k) { return function (p, ps) {
+    if (!eti(p)) return null;
+    if (k === 'b9' && ps.some(function (q) { return eti(q) && window.cmxNutri.val(q, 'vitamina_b9_mcg') == null && window.cmxNutri.val(q, 'folato_efd_mcg') != null; })) return ps.every(function (q) { return !eti(q) || window.cmxNutri.val(q, 'folato_efd_mcg') != null; }) ? window.cmxNutri.val(p, 'folato_efd_mcg') : null;
+    return window.cmxNutri.val(p, CLAVE[k]);
+  }; };
+  var vit = function (k, label) { return { nivel: nivelVit(k), label: label, icon: 'spark', fuente: fuente, falta: function (p) { return eti(p) ? 'Su tabla no lo declara' : 'El vendedor no lo dice'; }, get: function (p) { return vitamina(p, k); } }; };
 
   CmxList.init({
     badge: function (p) { return eti(p) ? 'Ver tabla nutrimental' : null; },
@@ -1839,13 +1846,14 @@ const PRODUCTOS = [
     ],
     compare: {
       origen: 'Cada dato dice si sale de la etiqueta o del vendedor',
+      semaforo: 'Los colores ordenan cantidades leídas de la etiqueta y precios. Más vitamina no siempre es mejor: revisa la porción.',
       extra: function (ps) { return window.cmxNutri ? window.cmxNutri.filas(ps, Object.keys(CLAVE).map(function (k) { return CLAVE[k]; })) : []; },
       rows: [
       { label: 'Calificación en Mercado Libre', icon: 'star', get: calif, score: function (p) { var r = num(p.resenas); return r != null && r >= 30 ? num(p.estrellas) : null; }, why: 'mejor calificación de los compradores', pick: 'Priorizas la mejor calificación de los compradores' },
       { label: 'Forma de B12', icon: 'tag', fuente: function (p) { return formaEt(p) ? DE_ET : DE_VE; }, get: forma },
       { label: 'Presentación', icon: 'tag', fuente: fuente, get: presen },
       { label: 'Porción', icon: 'cart', fuente: fuente, get: porPorcion },
-      { label: 'Porciones', icon: 'cart', fuente: function (p) { return nEt(p) ? DE_ET : DE_VE; }, get: function (p) { return porc(p); } },
+      { label: 'Porciones', icon: 'cart', nivel: porc, fuente: function (p) { return nEt(p) ? DE_ET : DE_VE; }, get: function (p) { return porc(p); } },
       { label: 'Costo por porción', icon: 'tag', fuente: function (p) { return nEt(p) ? 'Con las porciones de su etiqueta' : 'Con las porciones del vendedor'; }, get: function (p) { var c = costo(p); return c != null ? peso(c) : null; }, score: function (p) { var c = costo(p); return c != null ? -c : null; }, why: 'menor costo por porción', pick: 'Quieres gastar menos en cada toma' },
       vit('b1', 'B1 (tiamina)'),
       vit('b2', 'B2 (riboflavina)'),

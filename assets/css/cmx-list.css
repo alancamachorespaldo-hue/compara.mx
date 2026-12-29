@@ -1120,3 +1120,13 @@ body.cmx-hm-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .cl-fotos-tira { scroll-behavior: auto; } }
 .cl-card--v .cl-nutri-ver { position: relative; z-index: 1; min-height: 34px; padding: 5px 12px; border: 1px solid var(--cl-green); font: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.15; text-align: left; cursor: pointer; }
 .cl-nutri-ver:hover { background: var(--cl-green); color: #fff; }
+
+/* Semáforo de la comparativa (cfg.compare.semaforo): color y además un signo, para no depender solo del color */
+.cl-lv { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; padding: 5px 10px; font-weight: 700; }
+.cl-lv i { font-style: normal; font-size: 9px; line-height: 1; }
+.cl-lv-a { background: #DDF6E4; color: #00552B; }
+.cl-lv-b { background: #FFF3C4; color: #6B4E00; }
+.cl-lv-c { background: #FDE3E1; color: #9B1C12; }
+.cl-sem { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; padding: 12px 14px; font-size: 13px; color: var(--cl-text2); }
+.cl-sem .cl-lv { padding: 3px 8px; font-size: 12px; }
+@media (max-width: 600px) { .cl-lv { padding: 4px 6px; gap: 4px; } }

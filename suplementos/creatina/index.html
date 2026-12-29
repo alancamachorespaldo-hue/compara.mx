@@ -117,7 +117,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9TKZ4ER13X');</script>
 <script src="/assets/js/analytics.js" defer></script>
 <link rel="stylesheet" href="/assets/css/cmx-site.css">
-<link rel="stylesheet" href="/assets/css/cmx-list.css?v=20261229">
+<link rel="stylesheet" href="/assets/css/cmx-list.css?v=20261229b">
 <link rel="stylesheet" href="/assets/css/cmx-hub.css">
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
@@ -387,7 +387,7 @@
 <div class="cl cl-cmp-view" id="cl-cmp-view" role="dialog" aria-modal="true" aria-label="Comparativa completa"></div>
 
 <script src="/assets/js/cmx-historico.js"></script>
-<script src="/assets/js/cmx-list.js?v=20261229"></script>
+<script src="/assets/js/cmx-list.js?v=20261229b"></script>
 <script src="/assets/js/cmx-nutri.js?v=20261229b"></script>
 <script type="application/json" id="pausas">{"19":{"ml":1}}</script>
 <script type="application/json" id="cl-min30" data-dias="30" data-desde="2026-11-27">{"1":[359,"2026-11-29",30,549,447],"2":[277,"2026-12-14",30,298,298],"3":[279,"2026-11-27",30,297,297],"4":[194,"2026-11-29",30,229,229],"5":[468,"2026-12-11",30,590,526],"7":[239,"2026-11-27",30,299,299],"8":[680,"2026-11-27",30,800,800],"10":[247,"2026-11-27",30,298,298],"11":[465,"2026-12-04",30,533,512],"12":[589,"2026-11-30",30,615,599],"13":[268,"2026-12-23",30,298,298],"14":[488,"2026-11-27",30,559,559],"15":[395,"2026-11-27",30,459,459],"16":[172,"2026-12-02",30,175,175],"18":[347,"2026-11-29",30,388,388],"19":[348,"2026-11-27",30,348,348],"26":[646,"2026-12-21",30,682,655],"38":[279,"2026-12-28",30,319,319],"41":[359,"2026-12-02",30,399,399],"43":[269,"2026-11-27",30,429,343],"44":[236,"2026-11-27",30,418,236],"54":[311,"2026-11-30",27,469,383],"55":[548,"2026-12-08",27,590,557],"56":[172,"2026-11-30",27,277,261],"57":[465,"2026-12-22",27,495,495],"59":[675,"2026-12-22",27,700,699],"60":[295,"2026-12-27",19,344,344],"61":[689,"2026-12-23",7,689,689],"62":[636,"2026-12-23",7,656,636],"63":[459,"2026-12-23",7,459,459],"64":[1129,"2026-12-23",7,1129,1129],"65":[588,"2026-12-23",7,588,588],"66":[528,"2026-12-23",7,581,581],"67":[647,"2026-12-29",7,650,650],"68":[333,"2026-12-23",7,333,333],"69":[245,"2026-12-23",7,245,245],"70":[399,"2026-12-23",7,414,399],"71":[529,"2026-12-23",7,699,699],"72":[245,"2026-12-23",7,245,245],"73":[387,"2026-12-24",7,399,387],"74":[499,"2026-12-23",7,499,499],"75":[479,"2026-12-29",7,713,696],"76":[245,"2026-12-23",7,245,245],"77":[473,"2026-12-27",7,569,482],"78":[280,"2026-12-25",7,460,280],"79":[2354,"2026-12-23",7,2354,2354],"80":[299,"2026-12-23",7,299,299],"81":[569,"2026-12-23",7,569,569],"82":[391,"2026-12-28",7,445,445],"83":[251,"2026-12-23",7,251,251],"84":[360,"2026-12-23",7,360,360],"85":[443,"2026-12-23",7,443,443],"86":[869,"2026-12-23",7,869,869],"87":[150,"2026-12-23",7,150,150],"88":[666,"2026-12-28",7,740,740],"89":[698,"2026-12-23",7,698,698],"90":[540,"2026-12-23",7,540,540],"91":[522,"2026-12-23",7,522,522],"92":[647,"2026-12-29",7,697,697],"93":[549,"2026-12-23",7,549,549],"94":[1851,"2026-12-23",7,1851,1851]}</script>
@@ -2863,12 +2863,13 @@ const productos = [
     ],
     compare: {
       origen: 'Cada dato dice si sale de la etiqueta o del vendedor',
+      semaforo: 'Los colores ordenan cantidades y precios de esta comparación.',
       extra: function (ps) { return window.cmxNutri ? window.cmxNutri.filas(ps, ['creatina_g']) : []; },
       rows: [
       { label: 'Calificación en Mercado Libre', icon: 'star', get: calif, score: function (p) { var r = num(p.resenas); return r != null && r >= 30 ? num(p.estrellas) : null; }, why: 'mejor calificación de los compradores', pick: 'Priorizas la mejor calificación de los compradores' },
       { label: 'Tipo de creatina', icon: 'tag', nota: 'Según el vendedor', get: tipo },
       { label: 'Presentación', icon: 'tag', nota: 'Según el vendedor', get: pres },
-      { label: 'Creatina por porción', icon: 'spark', fuente: function (p) { return gEt(p) ? DE_ET : DE_VE; }, get: function (p) { var g = gpp(p); return g != null ? g + ' g' : null; } },
+      { label: 'Creatina por porción', icon: 'spark', nivel: function (p) { return gEt(p) ? gpp(p) : null; }, fuente: function (p) { return gEt(p) ? DE_ET : DE_VE; }, get: function (p) { var g = gpp(p); return g != null ? g + ' g' : null; } },
       { label: 'Porciones', icon: 'cart', fuente: function (p) { return nEt(p) ? DE_ET : DE_VE; }, get: function (p) { return porc(p); }, score: function (p) { return porc(p); }, why: 'más porciones por envase', pick: 'Quieres que el envase te dure más tiempo' },
       { label: 'Peso neto', icon: 'tag', nota: 'Según el vendedor', get: function (p) { var c = neto(p); return c != null ? c.toLocaleString('es-MX') + ' g' : null; } },
       { label: 'Costo por porción', icon: 'tag', fuente: function (p) { return nEt(p) ? 'Con las porciones de su etiqueta' : 'Con las porciones del vendedor'; }, get: function (p) { var c = costo(p); return c != null ? peso(c) : null; }, score: function (p) { var c = costo(p); return c != null ? -c : null; }, why: 'menor costo por porción', pick: 'Quieres gastar menos en cada toma' },
