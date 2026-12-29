@@ -79,6 +79,10 @@ export async function resolverAfiliado(url, { timeoutMs = 20000 } = {}) {
     const pid = pick(metaObj, 'pid'); // MLMP74471805 → MLM74471805
     mlId = /^MLMP\d{6,12}$/.test(pid || '') ? 'MLM' + pid.slice(4) : null;
   }
+  // Publicación sin ficha de catálogo (motos): MLMU… agrupa las publicaciones del mismo producto.
+  const upId = pick(metaObj, 'user_product_id');
+  // La foto de la tarjeta: para lo que no tiene catálogo es la única que se puede leer.
+  const foto = (/"pictures"\s*:\s*\[\s*\{\s*"id"\s*:\s*"([^"]+)"/.exec(card) || [])[1];
   const titulo = (/"title"\s*:\s*\{\s*"text"\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(card) || [])[1];
   const precio = (/"current_price"\s*:\s*\{\s*"value"\s*:\s*([\d.]+)/.exec(card) || [])[1];
   const urlProd = pick(metaObj, 'url');
@@ -109,6 +113,8 @@ export async function resolverAfiliado(url, { timeoutMs = 20000 } = {}) {
     ok: Boolean(itemId || mlId),
     itemId: /^MLM\d{6,12}$/.test(itemId || '') ? itemId : null,
     mlId,
+    upId: /^MLMU\d+$/.test(upId || '') ? upId : null,
+    imagen: foto ? `https://http2.mlstatic.com/D_NQ_NP_${foto}-F.jpg` : null,
     titulo: titulo ? un(titulo).replace(/\\"/g, '"') : null,
     precio: precio ? Math.round(Number(precio)) : null,
     estrellas,

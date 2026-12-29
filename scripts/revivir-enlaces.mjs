@@ -13,7 +13,7 @@
  * hacía falta sacar un enlace nuevo, porque el generador de afiliados devuelve el mismo meli.la.
  *
  * Vuelve SOLO si se cumple todo:
- *   · el enlace abre el mismo `mlId` que tiene la ficha;
+ *   · el enlace abre el mismo `mlId` que tiene la ficha (o, sin catálogo, su misma publicación);
  *   · no está pausado y trae precio;
  *   · el nombre se parece (PARECIDO_MIN): el mismo ID puede ser hoy otro artículo —un Roku pasó a
  *     ser una caja H313— o ser un modelo distinto del que dice nuestra ficha;
@@ -32,7 +32,7 @@ import { resolve, join } from 'path';
 import { tmpdir } from 'os';
 import { execFileSync } from 'child_process';
 import { clavesDeDatos, tituloDe } from './categorias.js';
-import { abrir, parecido, pool } from './precios-por-link.mjs';
+import { abrir, mismaPublicacion, parecido, pool } from './precios-por-link.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const REPORTE = resolve(ROOT, 'scripts/enlaces-revividos-report.json');
@@ -49,7 +49,7 @@ const fuera = p => p._eliminado === true || p.activo === false;
 /** ¿Vuelve, lo decide una persona, o sigue muerto? Sin red ni disco, para poder probarla. */
 export function decidir(p, r, { maxSalto = MAX_SALTO, repetido = null } = {}) {
   if (!r?.ok) return { estado: 'sin_abrir', motivo: r?.motivo ?? null };
-  if (!r.mlId || r.mlId !== p.mlId) return { estado: 'sigue_muerto' };
+  if (!mismaPublicacion(p, r) && (!r.mlId || r.mlId !== p.mlId)) return { estado: 'sigue_muerto' };
   if (r.pausada) return { estado: 'pausado' };
   if (!(r.precio > 0)) return { estado: 'pausado', motivo: 'no trae precio' };
   if (repetido) return { estado: 'decidir', motivo: 'ya está a la venta como ' + repetido };
@@ -70,7 +70,7 @@ async function main() {
   const tareas = [];
   for (const cat of (CATS.length ? CATS : registradas)) {
     for (const p of (db[cat] ?? [])) {
-      if (fuera(p) || p.linkML || !p._linkMuerto || !p.mlId) continue;
+      if (fuera(p) || p.linkML || !p._linkMuerto || !(p.mlId || p.itemId)) continue;
       if (p.pausaML && !p._pausaAuto) continue;          // pausa puesta a mano: no se toca
       tareas.push({ cat, p });
     }
@@ -80,7 +80,7 @@ async function main() {
   const res = await pool(tareas, CONCURRENCIA, async ({ cat, p }) => {
     const r = await abrir(p._linkMuerto);
     const otro = (db[cat] ?? []).find(x => x !== p && !fuera(x) && x.linkML
-      && (x.mlId === p.mlId || x.linkML === p._linkMuerto));
+      && ((p.mlId && x.mlId === p.mlId) || (p.itemId && x.itemId === p.itemId) || x.linkML === p._linkMuerto));
     return {
       categoria: cat, titulo: tituloDe(cat), id: String(p.id), nombre: p.nombre, mlId: p.mlId,
       link: p._linkMuerto, precioAntes: p.precioML ?? null, precioHoy: r?.precio ?? null,
@@ -93,7 +93,7 @@ async function main() {
   const vistos = new Set();
   for (const x of res) {
     if (x.estado !== 'revive') continue;
-    const k = x.categoria + ':' + x.mlId;
+    const k = x.categoria + ':' + (x.mlId || x.link);
     if (vistos.has(k)) { x.estado = 'decidir'; x.motivo = 'hay otra ficha oculta con el mismo ID'; }
     vistos.add(k);
   }
