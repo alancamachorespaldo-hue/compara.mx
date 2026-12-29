@@ -1,7 +1,7 @@
 {
  "fecha": "2026-12-29",
  "nota": "Características verificadas a mano con las fuentes de cada modelo. bat: días en uso normal. ligero: la marca solo publica una cifra de uso ligero y para la nota cuenta al 65 %. recta: ln(precio esperado) = A + B × nota de características, ajustada el 2026-12-29.",
- "sinNota": 92,
+ "sinNota": 93,
  "recta": {
   "A": 1.722,
   "B": 0.876
@@ -1569,6 +1569,983 @@
      "u": "https://gadgetsandwearables.com/technical-specs/honor-watch-4-pro/"
     }
    ]
+  },
+  "Garmin Forerunner 165": {
+   "marca": "Garmin",
+   "anio": 2024,
+   "exacto": true,
+   "pulg": 1.2,
+   "panel": "AMOLED",
+   "res": "390 x 390",
+   "nits": null,
+   "siempre": true,
+   "bat": 11,
+   "batMax": 20,
+   "gpsH": 19,
+   "gps": "propio",
+   "doble": false,
+   "mapas": false,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "no",
+   "musica": false,
+   "ios": true,
+   "android": true,
+   "req": null,
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "vidrio reforzado químicamente",
+   "caja": "polímero con fibra",
+   "peso": 39,
+   "sop": null,
+   "aviso": "Es la versión sin música.",
+   "fuentes": [
+    {
+     "t": "Garmin, manual Forerunner 165: batería",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-607F08F6-33FC-40BF-9727-84E54043D82D/EN-US/GUID-14A987C8-260E-4D95-828B-E4B9A40896FA.html"
+    },
+    {
+     "t": "Garmin, manual Forerunner 165: especificaciones",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-607F08F6-33FC-40BF-9727-84E54043D82D/EN-US/GUID-DF260354-8DA9-4665-9147-BAD155A08C20.html"
+    },
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/garmin-forerunner-165"
+    },
+    {
+     "t": "Scheels, ficha del 010-02863-20",
+     "u": "https://www.scheels.com/p/75375932659/?store=72"
+    },
+    {
+     "t": "DC Rainmaker, temperatura de muñeca (dic-2023)",
+     "u": "https://dcrainmaker.com/2023/12/garmin-wrist-temperature.html"
+    },
+    {
+     "t": "Garmin, dispositivos compatibles con Connect IQ",
+     "u": "https://developer.garmin.com/connect-iq/compatible-devices/"
+    },
+    {
+     "t": "Garmin México: Garmin Pay con BBVA (jul-2024)",
+     "u": "https://www.garmin.com/es-MX/blog/press-release/ya-esta-disponible-en-mexico-la-solucion-garmin-pay-para-tarjetahabientes-bbva-mexico/"
+    }
+   ]
+  },
+  "Garmin Forerunner 265": {
+   "marca": "Garmin",
+   "anio": 2023,
+   "exacto": true,
+   "pulg": 1.1,
+   "panel": "AMOLED",
+   "res": "360 x 360",
+   "nits": null,
+   "siempre": true,
+   "bat": 15,
+   "batMax": 15,
+   "gpsH": 24,
+   "gps": "propio",
+   "doble": true,
+   "mapas": false,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "no",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": null,
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "Corning Gorilla Glass 3",
+   "caja": "polímero con fibra",
+   "peso": 39,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Garmin, manual Forerunner 265: batería",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/EN-US/GUID-1BE364B2-ADAB-4A92-A444-5C13277B4A44.html"
+    },
+    {
+     "t": "Garmin, manual Forerunner 265: especificaciones",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/EN-US/GUID-4DC43516-617D-462D-A436-D840D5A9D5A6.html"
+    },
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/garmin-forerunner-265s"
+    },
+    {
+     "t": "DC Rainmaker, temperatura de muñeca (dic-2023)",
+     "u": "https://dcrainmaker.com/2023/12/garmin-wrist-temperature.html"
+    },
+    {
+     "t": "Garmin, dispositivos compatibles con Connect IQ",
+     "u": "https://developer.garmin.com/connect-iq/compatible-devices/"
+    },
+    {
+     "t": "Garmin México: Garmin Pay con BBVA (jul-2024)",
+     "u": "https://www.garmin.com/es-MX/blog/press-release/ya-esta-disponible-en-mexico-la-solucion-garmin-pay-para-tarjetahabientes-bbva-mexico/"
+    }
+   ]
+  },
+  "Garmin Forerunner 970": {
+   "marca": "Garmin",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.4,
+   "panel": "AMOLED",
+   "res": "454 x 454",
+   "nits": null,
+   "siempre": true,
+   "bat": 15,
+   "batMax": null,
+   "gpsH": 26,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": null,
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "zafiro",
+   "caja": "polímero con fibra, bisel de titanio",
+   "peso": 56,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Garmin, manual Forerunner 970: batería",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html"
+    },
+    {
+     "t": "Garmin, manual Forerunner 970: especificaciones",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-DEC2B782-96E8-4287-8C8A-5907CC9D3B35.html"
+    },
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/garmin-forerunner-970"
+    },
+    {
+     "t": "Garmin, dispositivos compatibles con Connect IQ",
+     "u": "https://developer.garmin.com/connect-iq/compatible-devices/"
+    },
+    {
+     "t": "Garmin México: Garmin Pay con BBVA (jul-2024)",
+     "u": "https://www.garmin.com/es-MX/blog/press-release/ya-esta-disponible-en-mexico-la-solucion-garmin-pay-para-tarjetahabientes-bbva-mexico/"
+    },
+    {
+     "t": "DC Rainmaker, reseña del Forerunner 970",
+     "u": "https://dcrainmaker.com/2025/06/garmin-forerunner-970-in-depth-review-brillance.html"
+    }
+   ]
+  },
+  "Garmin Venu 3": {
+   "marca": "Garmin",
+   "anio": 2023,
+   "exacto": true,
+   "pulg": 1.4,
+   "panel": "AMOLED",
+   "res": "454 x 454",
+   "nits": null,
+   "siempre": true,
+   "bat": 14,
+   "batMax": 26,
+   "gpsH": 26,
+   "gps": "propio",
+   "doble": false,
+   "mapas": false,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": null,
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "Corning Gorilla Glass 3",
+   "caja": "polímero con fibra, bisel de acero inoxidable",
+   "peso": 30,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Garmin, manual Venu 3: batería",
+     "u": "https://www8.garmin.com/manuals/webhelp/GUID-9CC4A873-E034-4A06-B2E0-636DCFE760EE/EN-US/GUID-4A987D5E-C976-4AB3-BD56-77D37ABDB269.html"
+    },
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/garmin-venu-3"
+    },
+    {
+     "t": "DC Rainmaker, temperatura de muñeca (dic-2023)",
+     "u": "https://dcrainmaker.com/2023/12/garmin-wrist-temperature.html"
+    },
+    {
+     "t": "Garmin, dispositivos compatibles con Connect IQ",
+     "u": "https://developer.garmin.com/connect-iq/compatible-devices/"
+    },
+    {
+     "t": "Garmin México: Garmin Pay con BBVA (jul-2024)",
+     "u": "https://www.garmin.com/es-MX/blog/press-release/ya-esta-disponible-en-mexico-la-solucion-garmin-pay-para-tarjetahabientes-bbva-mexico/"
+    }
+   ]
+  },
+  "Suunto Race 2": {
+   "marca": "Suunto",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.5,
+   "panel": "AMOLED",
+   "res": "466 x 466",
+   "nits": 2000,
+   "siempre": true,
+   "bat": 18,
+   "batMax": 30,
+   "gpsH": 55,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "no",
+   "musica": false,
+   "ios": true,
+   "android": true,
+   "req": null,
+   "agua": "10 ATM",
+   "buceo": false,
+   "cristal": "zafiro",
+   "caja": "poliamida con fibra de vidrio, bisel de acero inoxidable",
+   "peso": 76,
+   "sop": null,
+   "aviso": "No guarda música ni permite pagos.",
+   "fuentes": [
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/suunto-race-2"
+    },
+    {
+     "t": "DC Rainmaker, reseña",
+     "u": "https://www.dcrainmaker.com/2025/08/suunto-race-2-in-depth-review-finally-accurate.html"
+    },
+    {
+     "t": "Suunto, Race 2 All Black",
+     "u": "https://us.suunto.com/products/suunto-race-2-all-black"
+    }
+   ]
+  },
+  "Samsung Galaxy Watch8": {
+   "marca": "Samsung",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.34,
+   "panel": "AMOLED",
+   "res": "438 x 438",
+   "nits": 3000,
+   "siempre": true,
+   "bat": 1.25,
+   "batMax": 1.7,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": true,
+   "mapas": null,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": "estimada",
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": null,
+   "ios": false,
+   "android": true,
+   "req": "solo con Android 11 o posterior (una nota de Samsung pide Android 12); no funciona con iPhone; ECG y presión piden un celular Samsung Galaxy",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "zafiro",
+   "caja": "aluminio",
+   "peso": 30,
+   "sop": "Cuatro versiones nuevas de sistema y cinco años de parches de seguridad desde 2025 (Notebookcheck)",
+   "aviso": "El ECG y la presión piden un celular Samsung Galaxy. La presión es estimada y se calibra con un tensiómetro cada 4 semanas.",
+   "fuentes": [
+    {
+     "t": "Samsung Newsroom Reino Unido, ficha del Watch8",
+     "u": "https://news.samsung.com/uk/samsung-galaxy-watch8-series-ultra-comfort-from-sleep-to-workout"
+    },
+    {
+     "t": "Samsung México, SM-L320NZSAMXO",
+     "u": "https://www.samsung.com/mx/watches/galaxy-watch/galaxy-watch8-40mm-silver-bluetooth-sm-l320nzsamxo/"
+    },
+    {
+     "t": "Android Central, batería del Watch8",
+     "u": "https://www.androidcentral.com/wearables/samsung-galaxy-watch/samsung-galaxy-watch-8-battery-life"
+    },
+    {
+     "t": "Notebookcheck, actualizaciones",
+     "u": "https://www.notebookcheck.net/1350070.html"
+    },
+    {
+     "t": "Samsung Latinoamérica, ECG y presión",
+     "u": "https://www.samsung.com/latin/support/mobile-devices/mide-tu-ecg-con-el-galaxy-watch-series/"
+    },
+    {
+     "t": "Xataka México, Google Wallet con BBVA",
+     "u": "https://www.xataka.com.mx/banca-digital/google-wallet-compatible-tarjetas-bbva-mexico-posible-hacer-pagos-contacto-celular-smartwatch"
+    }
+   ]
+  },
+  "Huawei Watch Fit 4": {
+   "marca": "Huawei",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.82,
+   "panel": "AMOLED",
+   "res": "480 x 408",
+   "nits": 2000,
+   "siempre": true,
+   "bat": 7,
+   "batMax": 10,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": null,
+   "ios": true,
+   "android": true,
+   "req": "Android 8 o posterior, o iOS 13 o posterior",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": null,
+   "caja": "aluminio",
+   "peso": 27,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Huawei México, especificaciones",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-fit4/specs/"
+    },
+    {
+     "t": "Huawei México, características",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-fit4/"
+    },
+    {
+     "t": "Tech Advisor, reseña",
+     "u": "https://www.techadvisor.com/article/2915537/huawei-watch-fit-4-review.html"
+    },
+    {
+     "t": "Xataka México, lanzamiento",
+     "u": "https://www.xataka.com.mx/wearables/huawei-watch-fit-4-pro-freebuds-6-matepad-pro-12-2-lanzamiento-precio-mexico-caracteristicas-especificaciones-ficha-tecnica"
+    }
+   ]
+  },
+  "Huawei Watch Fit 4 Pro": {
+   "marca": "Huawei",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.82,
+   "panel": "AMOLED",
+   "res": "480 x 408",
+   "nits": 3000,
+   "siempre": true,
+   "bat": 7,
+   "batMax": 10,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": null,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": null,
+   "ios": true,
+   "android": true,
+   "req": "Android 8 o posterior, o iOS 13 o posterior",
+   "agua": "5 ATM",
+   "buceo": true,
+   "cristal": "zafiro",
+   "caja": "aluminio con bisel de titanio",
+   "peso": 30.4,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Huawei México, especificaciones",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-fit4-pro/specs/"
+    },
+    {
+     "t": "Huawei México, características",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-fit4-pro/"
+    },
+    {
+     "t": "Huawei soporte, países con ECG",
+     "u": "https://consumer.huawei.com/uk/support/content/en-gb15893330"
+    },
+    {
+     "t": "Notebookcheck, reseña",
+     "u": "https://www.notebookcheck.net/The-compact-titanium-smartwatch-reaches-3-000-nits-Huawei-Watch-Fit-4-Pro-review.1018049.0.html"
+    },
+    {
+     "t": "Expert Reviews",
+     "u": "https://www.expertreviews.co.uk/beauty-wellness/wearables/huawei-watch-fit-4-pro-review"
+    },
+    {
+     "t": "Xataka México, lanzamiento",
+     "u": "https://www.xataka.com.mx/wearables/huawei-watch-fit-4-pro-freebuds-6-matepad-pro-12-2-lanzamiento-precio-mexico-caracteristicas-especificaciones-ficha-tecnica"
+    }
+   ]
+  },
+  "Amazfit T-Rex 3 Pro": {
+   "marca": "Amazfit",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.5,
+   "panel": "AMOLED",
+   "res": "480 x 480",
+   "nits": 3000,
+   "siempre": true,
+   "bat": 25,
+   "batMax": null,
+   "gpsH": 38,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": "Android o iPhone (versión mínima sin confirmar)",
+   "agua": "10 ATM",
+   "buceo": true,
+   "cristal": "zafiro",
+   "caja": "polímero con fibra, bisel de titanio grado 5",
+   "peso": 52,
+   "sop": null,
+   "aviso": "Su pago sin contacto no funciona en México.",
+   "fuentes": [
+    {
+     "t": "Gadgets & Wearables, ficha técnica",
+     "u": "https://gadgetsandwearables.com/technical-specs/amazfit-t-rex-3-pro/"
+    },
+    {
+     "t": "Amazfit, Zepp Pay",
+     "u": "https://eu.amazfit.com/pages/zepp-pay"
+    }
+   ]
+  },
+  "Garmin Vivoactive 6": {
+   "marca": "Garmin",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.2,
+   "panel": "AMOLED",
+   "res": "390 x 390",
+   "nits": null,
+   "siempre": true,
+   "bat": 11,
+   "batMax": 21,
+   "gpsH": 21,
+   "gps": "propio",
+   "doble": false,
+   "mapas": false,
+   "baro": false,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "no",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": null,
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "Corning Gorilla Glass 3",
+   "caja": "polímero con fibra, bisel de aluminio",
+   "peso": 23,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Garmin, manual vívoactive 6 (PDF)",
+     "u": "https://static.garmin.com/pumac/vivoactive6_OM_EN-SG.pdf"
+    },
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/garmin-vivoactive-6/"
+    },
+    {
+     "t": "Digital Citizen, reseña",
+     "u": "https://www.digitalcitizen.life/garmin-vivoactive-6-review/"
+    },
+    {
+     "t": "Garmin México, presentación",
+     "u": "https://www.garmin.com/es-MX/blog/press-release/presentamos-a-vivoactive-6-el-nuevo-smartwatch-de-salud-y-fitness-de-garmin/"
+    },
+    {
+     "t": "Garmin, dispositivos compatibles con Connect IQ",
+     "u": "https://developer.garmin.com/connect-iq/compatible-devices/"
+    },
+    {
+     "t": "Garmin México: Garmin Pay con BBVA (jul-2024)",
+     "u": "https://www.garmin.com/es-MX/blog/press-release/ya-esta-disponible-en-mexico-la-solucion-garmin-pay-para-tarjetahabientes-bbva-mexico/"
+    }
+   ]
+  },
+  "Huawei Watch GT 6 Pro": {
+   "marca": "Huawei",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.47,
+   "panel": "AMOLED",
+   "res": "466 x 466",
+   "nits": 3000,
+   "siempre": true,
+   "bat": 12,
+   "batMax": 21,
+   "gpsH": 40,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": null,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": "Android 9 o posterior, o iOS 13 o posterior",
+   "agua": "5 ATM",
+   "buceo": true,
+   "cristal": "zafiro",
+   "caja": "titanio",
+   "peso": 54.7,
+   "sop": null,
+   "aviso": "Con iPhone, los mapas de Huawei no funcionan.",
+   "fuentes": [
+    {
+     "t": "Huawei México, especificaciones",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-gt6-pro/specs/"
+    },
+    {
+     "t": "Huawei México, características",
+     "u": "https://consumer.huawei.com/mx/wearables/watch-gt6-pro/"
+    },
+    {
+     "t": "Huawei soporte, países con ECG",
+     "u": "https://consumer.huawei.com/uk/support/content/en-gb15893330"
+    },
+    {
+     "t": "Gadgets & Wearables, ficha técnica",
+     "u": "https://gadgetsandwearables.com/technical-specs/huawei-watch-gt-6-pro/"
+    },
+    {
+     "t": "Notebookcheck, reseña",
+     "u": "https://www.notebookcheck.net/More-features-and-a-titanium-build-Huawei-Watch-GT-6-Pro-review.1120135.0.html"
+    },
+    {
+     "t": "Xataka México",
+     "u": "https://www.xataka.com.mx/wearables/reloj-inteligente-21-dias-bateria-robusto-diseno-totalmente-compatible-ios-android"
+    }
+   ]
+  },
+  "Amazfit Bip 6": {
+   "marca": "Amazfit",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.97,
+   "panel": "AMOLED",
+   "res": "390 x 450",
+   "nits": 2000,
+   "siempre": true,
+   "bat": 14,
+   "batMax": 26,
+   "gpsH": 32,
+   "gps": "propio",
+   "doble": null,
+   "mapas": true,
+   "baro": false,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": false,
+   "pagosMx": false,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": false,
+   "ios": true,
+   "android": true,
+   "req": "Android 7 o posterior, o iOS 14 o posterior",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "vidrio templado",
+   "caja": "aluminio con polímero reforzado con fibra",
+   "peso": 27.9,
+   "sop": null,
+   "aviso": "No guarda música, aunque el anuncio diga que sí.",
+   "fuentes": [
+    {
+     "t": "Gadgets & Wearables, ficha técnica",
+     "u": "https://gadgetsandwearables.com/technical-specs/amazfit-bip-6/"
+    },
+    {
+     "t": "Amazfit soporte, manual del Bip 6",
+     "u": "https://support.amazfit.com/it/amazfit_bip_6/docs/BEhndxFGYoDEObxwbSqcbPShnpd"
+    },
+    {
+     "t": "Notebookcheck, lanzamiento",
+     "u": "https://www.notebookcheck.net/Amazfit-Bip-6-now-officially-available-with-huge-upgrades-over-Bip-5-for-under-80.990404.0.html"
+    },
+    {
+     "t": "Amazfit, Zepp Pay",
+     "u": "https://eu.amazfit.com/pages/zepp-pay"
+    }
+   ]
+  },
+  "Xiaomi Watch S4": {
+   "marca": "Xiaomi",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.43,
+   "panel": "AMOLED",
+   "res": "466 x 466",
+   "nits": 2200,
+   "siempre": true,
+   "bat": 15,
+   "batMax": null,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": true,
+   "mapas": false,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": false,
+   "pres": false,
+   "temp": false,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": null,
+   "apps": false,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": true,
+   "req": "Android 8 o posterior, o iOS 14 o posterior",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": null,
+   "caja": "aluminio",
+   "peso": 44.5,
+   "sop": null,
+   "fuentes": [
+    {
+     "t": "Gadgets & Wearables, ficha técnica",
+     "u": "https://gadgetsandwearables.com/technical-specs/xiaomi-watch-s4/"
+    },
+    {
+     "t": "Gadgets & Wearables, reseña",
+     "u": "https://gadgetsandwearables.com/2025/03/02/xiaomi-watch-s4-review/"
+    },
+    {
+     "t": "Notebookcheck, lanzamiento global",
+     "u": "https://www.notebookcheck.net/Xiaomi-Watch-S4-now-official-globally-with-1-500-nit-AMOLED-display-and-up-to-15-days-battery-life.970652.0.html"
+    },
+    {
+     "t": "Xataka México",
+     "u": "https://www.xataka.com.mx/seleccion/smartwatch-xiaomi-bateria-que-dura-15-dias-esta-barato-que-nunca-amazon-compatible-iphone-android"
+    },
+    {
+     "t": "Xiaomi México, especificaciones (sin abrir, error 403)",
+     "u": "https://www.mi.com/mx/product/xiaomi-watch-s4/specs/"
+    }
+   ]
+  },
+  "Google Pixel Watch 4": {
+   "marca": "Google",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": 1.4,
+   "panel": "AMOLED",
+   "res": "456 x 456",
+   "nits": 3000,
+   "siempre": true,
+   "bat": 1.7,
+   "batMax": 3,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "ecgMx": false,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": false,
+   "android": true,
+   "req": "solo con Android 11 o posterior y cuenta de Google; no funciona con iPhone",
+   "agua": "5 ATM",
+   "buceo": false,
+   "cristal": "Corning Gorilla Glass 5",
+   "caja": "aluminio",
+   "peso": 36.7,
+   "sop": "Actualizaciones garantizadas por Google al menos hasta octubre de 2028",
+   "aviso": "Su electrocardiograma no está disponible en México.",
+   "fuentes": [
+    {
+     "t": "Google, especificaciones del Pixel Watch 4",
+     "u": "https://support.google.com/googlepixelwatch/answer/12651869?hl=en"
+    },
+    {
+     "t": "Google, países donde se vende",
+     "u": "https://support.google.com/googlepixelwatch/answer/12652073?hl=en"
+    },
+    {
+     "t": "Google, talleres autorizados",
+     "u": "https://support.google.com/googlepixelwatch/answer/16448755?hl=en"
+    },
+    {
+     "t": "iFixit, desarmado",
+     "u": "https://www.ifixit.com/News/113620/the-pixel-watch-4-is-the-most-repairable-smartwatch-on-the-market"
+    },
+    {
+     "t": "Xataka México, llegada y precio",
+     "u": "https://www.xataka.com.mx/wearables/smartwatch-definitivo-google-llega-a-mexico-pixel-watch-4-como-companero-pixel-10"
+    },
+    {
+     "t": "Google, calendario de actualizaciones",
+     "u": "https://support.google.com/product-documentation/answer/12799779?hl=en"
+    },
+    {
+     "t": "Google, países con ECG",
+     "u": "https://support.google.com/googlehealth/answer/14236718?hl=en"
+    },
+    {
+     "t": "Gadgets & Wearables",
+     "u": "https://gadgetsandwearables.com/technical-specs/google-pixel-watch-4/"
+    },
+    {
+     "t": "GSMArena",
+     "u": "https://m.gsmarena.com/google_pixel_watch_4-14088.php"
+    },
+    {
+     "t": "Xataka México, Google Wallet con BBVA",
+     "u": "https://www.xataka.com.mx/banca-digital/google-wallet-compatible-tarjetas-bbva-mexico-posible-hacer-pagos-contacto-celular-smartwatch"
+    }
+   ]
+  },
+  "Apple Watch Ultra 3": {
+   "marca": "Apple",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": null,
+   "panel": "OLED",
+   "res": "422 x 514",
+   "nits": 3000,
+   "siempre": true,
+   "bat": 1.75,
+   "batMax": 3,
+   "gpsH": null,
+   "gps": "propio",
+   "doble": true,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": true,
+   "ecg": true,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "propia línea",
+   "musica": true,
+   "ios": true,
+   "android": false,
+   "req": "solo con iPhone 11 o posterior y iOS 26",
+   "agua": "100 m (10 ATM)",
+   "buceo": true,
+   "cristal": "zafiro",
+   "caja": "titanio grado 5",
+   "peso": 61.6,
+   "sop": "compatible con watchOS 27",
+   "fuentes": [
+    {
+     "t": "Apple, especificaciones Ultra 3",
+     "u": "https://support.apple.com/en-us/125095"
+    },
+    {
+     "t": "Apple, disponibilidad de funciones de watchOS",
+     "u": "https://www.apple.com/watchos/feature-availability/"
+    },
+    {
+     "t": "Apple Latinoamérica, operadores con red celular",
+     "u": "https://www.apple.com/la/watch/cellular/"
+    },
+    {
+     "t": "Apple, bancos con Apple Pay en Latinoamérica",
+     "u": "https://support.apple.com/es-mx/109524"
+    },
+    {
+     "t": "9to5Mac, equipos compatibles con watchOS 27",
+     "u": "https://9to5mac.com/2026/06/08/watchos-27-compatibility-list/"
+    },
+    {
+     "t": "Apple México, gama actual",
+     "u": "https://www.apple.com/mx/watch/"
+    }
+   ]
+  },
+  "Apple Watch SE 3": {
+   "marca": "Apple",
+   "anio": 2025,
+   "exacto": true,
+   "pulg": null,
+   "panel": "OLED",
+   "res": "324 x 394",
+   "nits": 1000,
+   "siempre": true,
+   "bat": 0.75,
+   "batMax": 1.3,
+   "gpsH": 7,
+   "gps": "propio",
+   "doble": false,
+   "mapas": true,
+   "baro": true,
+   "pulso": true,
+   "ox": false,
+   "ecg": false,
+   "pres": false,
+   "temp": true,
+   "sueno": true,
+   "pagos": true,
+   "pagosMx": true,
+   "apps": true,
+   "llam": "por Bluetooth",
+   "musica": true,
+   "ios": true,
+   "android": false,
+   "req": "solo con iPhone 11 o posterior y iOS 27",
+   "agua": "50 m (5 ATM)",
+   "buceo": false,
+   "cristal": "Ion-X",
+   "caja": "aluminio",
+   "peso": 26.3,
+   "sop": "compatible con watchOS 27; Apple México lo sigue vendiendo",
+   "aviso": "No mide oxígeno en sangre ni hace electrocardiograma.",
+   "fuentes": [
+    {
+     "t": "Apple México, especificaciones SE 3",
+     "u": "https://www.apple.com/mx/apple-watch-se-3/specs/"
+    },
+    {
+     "t": "Apple, disponibilidad de funciones de watchOS",
+     "u": "https://www.apple.com/watchos/feature-availability/"
+    },
+    {
+     "t": "Apple, bancos con Apple Pay en Latinoamérica",
+     "u": "https://support.apple.com/es-mx/109524"
+    },
+    {
+     "t": "9to5Mac, equipos compatibles con watchOS 27",
+     "u": "https://9to5mac.com/2026/06/08/watchos-27-compatibility-list/"
+    }
+   ]
   }
  },
  "versiones": [
@@ -1806,6 +2783,91 @@
     "peso": 52,
     "aviso": "El anuncio trae dos claves distintas; confirma con el vendedor que sea AMOLED."
    }
+  },
+  {
+   "id": "207",
+   "modelo": "Garmin Forerunner 165",
+   "tam": "43 mm"
+  },
+  {
+   "id": "208",
+   "modelo": "Garmin Forerunner 265",
+   "tam": "42 mm"
+  },
+  {
+   "id": "209",
+   "modelo": "Garmin Forerunner 970",
+   "tam": "47 mm"
+  },
+  {
+   "id": "210",
+   "modelo": "Garmin Venu 3",
+   "tam": "45 mm"
+  },
+  {
+   "id": "211",
+   "modelo": "Suunto Race 2",
+   "tam": "49 mm"
+  },
+  {
+   "id": "212",
+   "modelo": "Samsung Galaxy Watch8",
+   "tam": "40 mm"
+  },
+  {
+   "id": "213",
+   "modelo": "Huawei Watch Fit 4",
+   "tam": ""
+  },
+  {
+   "id": "214",
+   "modelo": "Huawei Watch Fit 4 Pro",
+   "tam": ""
+  },
+  {
+   "id": "215",
+   "modelo": "Amazfit T-Rex 3 Pro",
+   "tam": "48 mm"
+  },
+  {
+   "id": "217",
+   "modelo": "Garmin Vivoactive 6",
+   "tam": "42 mm"
+  },
+  {
+   "id": "218",
+   "modelo": "Huawei Watch GT 6 Pro",
+   "tam": "46 mm"
+  },
+  {
+   "id": "219",
+   "modelo": "Amazfit Bip 6",
+   "tam": "46 mm"
+  },
+  {
+   "id": "220",
+   "modelo": "Xiaomi Watch S4",
+   "tam": "47 mm"
+  },
+  {
+   "id": "221",
+   "modelo": "Google Pixel Watch 4",
+   "tam": "45 mm"
+  },
+  {
+   "id": "222",
+   "modelo": "Apple Watch Ultra 3",
+   "tam": "49 mm, distribuidor autorizado"
+  },
+  {
+   "id": "223",
+   "modelo": "Apple Watch Ultra 3",
+   "tam": "49 mm"
+  },
+  {
+   "id": "224",
+   "modelo": "Apple Watch SE 3",
+   "tam": "40 mm"
   }
  ]
 }

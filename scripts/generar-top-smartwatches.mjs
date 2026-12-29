@@ -20,7 +20,7 @@ const DRY = process.argv.includes('--dry-run');
 const INDEXAR = true;
 const RUTA = '/guias/tecnologia/mejores-smartwatches-mexico/', URL_ = 'https://comparalo.mx' + RUTA;
 /** Tope de la lista. */
-const TOTAL = 50;
+const TOTAL = 25;
 const NOTA_MIN = 7, DIAS_PRECIO = 7, MINIMO = 10, CAT = 'tecnologia_smartwatches';
 
 const lee = (f) => readFileSync(resolve(ROOT, f), 'utf8');
@@ -42,11 +42,11 @@ const tramo = (x, t) => {
   return t.at(-1)[1];
 };
 const PESOS = { sal: 14, bat: 12, gps: 10, pan: 8, fun: 8, agua: 4, res: 4 };
-const RESPALDO = { Apple: 9.5, Samsung: 9, Garmin: 8.5, Huawei: 7.5, Xiaomi: 7.5, Honor: 7, Suunto: 7, Amazfit: 7 };
+const RESPALDO = { Apple: 9.5, Samsung: 9, Garmin: 8.5, Huawei: 7.5, Xiaomi: 7.5, Honor: 7, Google: 7.5, Suunto: 7, Amazfit: 7 };
 const batNota = (m) => (m.bat ?? m.batMax * 0.75) * (m.ligero ? 0.65 : 1);
 const partes = (m) => ({
   /* El ECG de Garmin no está confirmado en México: suma la mitad. La presión solo suma completa si la mide un brazalete. */
-  sal: cl(3.5 + (m.pulso ? 1 : 0) + (m.ox ? 1 : 0) + (m.sueno ? 0.5 : 0) + (m.temp ? 1.5 : 0) + (m.ecg ? (m.marca === 'Garmin' ? 1 : 2) : 0) + (m.pres === 'brazalete' ? 2 : m.pres ? 0.5 : 0)),
+  sal: cl(3.5 + (m.pulso ? 1 : 0) + (m.ox ? 1 : 0) + (m.sueno ? 0.5 : 0) + (m.temp ? 1.5 : 0) + (m.ecg && m.ecgMx !== false ? (m.marca === 'Garmin' ? 1 : 2) : 0) + (m.pres === 'brazalete' ? 2 : m.pres ? 0.5 : 0)),
   bat: tramo(batNota(m), [[0.7, 3], [1, 4], [1.25, 4.4], [2.5, 6], [5, 7], [8, 7.9], [12, 8.7], [16, 9.2], [21, 9.6], [29, 10]]),
   gps: m.gps === 'propio' ? cl(6 + (m.doble ? 1.3 : 0) + (m.mapas ? 1.4 : 0) + (m.baro ? 0.6 : 0) + (m.buceo ? 0.7 : 0)) : m.gps === 'del celular' ? 3.5 : 2.5,
   pan: cl((/MIP/.test(m.panel) ? 6.8 : /LCD/.test(m.panel) ? 5 : 7.4) + (m.nits >= 2500 ? 1.2 : m.nits >= 1500 ? 0.7 : m.nits >= 1000 ? 0.4 : 0) + (m.pulg >= 1.75 ? 0.4 : 0) + (m.siempre ? 0.4 : 0)),
@@ -109,7 +109,7 @@ const dd = (n) => (n < 1 ? `${Math.round(n * 24)} horas` : n < 2 ? `${Math.round
 const bateria = (m) => (m.bat == null ? `hasta ${dd(m.batMax)}` : m.ligero ? `hasta ${dd(m.bat)} en uso ligero` : `${dd(m.bat)} en uso normal${m.batMax > m.bat ? `, hasta ${dd(m.batMax)} como máximo` : ''}`);
 const conQue = (m) => (m.ios && m.android ? 'iPhone y Android' : m.ios ? 'solo iPhone' : m.ios == null ? 'Android' : 'solo Android');
 const pant = (m) => [m.pulg && `${m.pulg}″`, m.panel, m.res.replace(/ ?x ?/, ' × '), m.nits && `hasta ${m.nits.toLocaleString('en-US')} nits`].filter(Boolean).join(', ');
-const salud = (m) => [m.pulso && 'pulso', m.ox && 'oxígeno en sangre', m.sueno && 'sueño', m.temp && 'temperatura', m.ecg && 'electrocardiograma', m.pres === 'brazalete' ? 'presión con correa inflable' : m.pres && 'presión estimada'].filter(Boolean).join(', ');
+const salud = (m) => [m.pulso && 'pulso', m.ox && 'oxígeno en sangre', m.sueno && 'sueño', m.temp && 'temperatura', m.ecg && (m.ecgMx === false ? 'electrocardiograma (no en México)' : 'electrocardiograma'), m.pres === 'brazalete' ? 'presión con correa inflable' : m.pres && 'presión estimada'].filter(Boolean).join(', ');
 const gpsTx = (m) => (m.gps === 'propio' ? ['GPS propio', m.doble && 'de doble banda', m.mapas && 'mapas en el reloj', m.gpsH && `hasta ${m.gpsH} horas de GPS`, m.buceo && 'sirve para bucear'].filter(Boolean).join(', ') : m.gps === 'del celular' ? 'Usa el GPS del celular' : 'Sin GPS');
 const pagosTx = (m) => (m.pagosMx === true ? 'pago sin contacto en México' : m.pagos && m.pagosMx == null ? 'pago sin contacto, sin confirmar en México' : 'sin pagos en México');
 const funTx = (m) => [m.apps ? 'tienda amplia de apps' : 'sin tienda amplia de apps', pagosTx(m), m.llam === 'propia línea' ? 'llamadas con su propia línea' : /Bluetooth/.test(m.llam) ? 'llamadas por Bluetooth' : 'sin llamadas', m.musica && 'guarda música'].filter(Boolean).join(', ');
@@ -144,7 +144,7 @@ const BAJA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke
 const acciones = (c) => `<button type="button" class="tc-cb" data-cmp="${slug(c.modelo)}" aria-pressed="false">${LOGO}<span>Compáralo</span></button>`
   + (c.ml ? `<button type="button" data-hist="${slug(c.modelo)}">Historial de precio</button><button type="button" data-aviso="${slug(c.modelo)}" aria-pressed="false">${BAJA}<span>Recibir aviso si baja</span></button>` : '');
 /* Lo que se puede pedir en «Que tenga»: todo lo marcado tiene que estar. */
-const TIENE = { gps: ['GPS propio', (m) => m.gps === 'propio'], ecg: ['Electrocardiograma', (m) => m.ecg], pagos: ['Pagos en México', (m) => m.pagosMx === true], nadar: ['Para nadar', (m) => /ATM/.test(m.agua) && !/^1 ATM/.test(m.agua)], semana: ['Una semana de batería', (m) => batNota(m) >= 7], apps: ['Tienda de apps', (m) => m.apps] };
+const TIENE = { gps: ['GPS propio', (m) => m.gps === 'propio'], ecg: ['Electrocardiograma', (m) => m.ecg && m.ecgMx !== false], pagos: ['Pagos en México', (m) => m.pagosMx === true], nadar: ['Para nadar', (m) => /ATM/.test(m.agua) && !/^1 ATM/.test(m.agua)], semana: ['Una semana de batería', (m) => batNota(m) >= 7], apps: ['Tienda de apps', (m) => m.apps] };
 const tarjeta = (c, i) => `<li class="tc-c" id="${slug(c.modelo)}" data-k="${[c.m.ios && 'iphone', c.m.android && 'android'].filter(Boolean).join(' ')}" data-f="${Object.keys(TIENE).filter((k) => TIENE[k][1](c.m)).join(' ')}" data-m="${E(c.m.marca)}" data-p="${c.pr}" data-t="${[...new Set([c, ...otras(c)].flatMap((x) => x.ti.map((t) => t.t)))].join(' ')}" data-g="" data-n="${c.nota.toFixed(3)}" data-q="${c.q.toFixed(3)}" data-b="${batNota(c.m)}" data-s="${c.s.sal}">
 <div class="tc-r"><span class="tc-pos">${i}</span><a href="#ficha=${slug(c.modelo)}" tabindex="-1" aria-hidden="true">${foto(c)}</a></div>
 <div class="tc-i"><h3><a href="#ficha=${slug(c.modelo)}">${E(c.modelo)}</a></h3><p class="tc-v">${[c.tam, `Para ${conQue(c.m)}`.replace(/^Para solo /, 'Solo para '), bateria(c.m).split(',')[0], c.m.gps === 'propio' ? 'GPS propio' : c.m.gps === 'no' ? 'Sin GPS' : 'GPS del celular'].filter(Boolean).map(E).join(' · ')}</p>
@@ -179,10 +179,10 @@ const titulo = `Los ${top.length} mejores smartwatches en México (${MES} ${a})`
 const desc = `Los ${top.length} mejores smartwatches en México con nota propia: salud, batería, GPS y precio de hoy. Para iPhone y Android, con fuentes y precios revisados.`;
 const faq = [
   ['¿Cuál es el mejor smartwatch en México hoy?', `Con nuestra nota, el ${g.modelo}, con ${F(g.nota)} de 10.${ios ? ` Si tienes iPhone y quieres apps, el ${ios.modelo}, con ${F(ios.nota)}.` : ''} La nota incluye el precio de hoy, así que puede cambiar.`],
-  ['¿Sirve cualquier smartwatch con mi celular?', 'No. El Apple Watch solo funciona con iPhone, y los Samsung Galaxy Watch y el Xiaomi Watch 5 solo con Android. Usa el filtro «Tu celular» para ver los que te sirven.'],
+  ['¿Sirve cualquier smartwatch con mi celular?', 'No. El Apple Watch solo funciona con iPhone, y los Samsung Galaxy Watch, el Pixel Watch y el Xiaomi Watch 5 solo con Android. Usa el filtro «Tu celular» para ver los que te sirven.'],
   ['¿Por qué su batería dice menos días que el anuncio?', 'Porque muchos anuncios ponen la duración en uso ligero. Nosotros comparamos la de uso normal. Si la marca solo publica la de uso ligero, la contamos al 65% para no darle ventaja.'],
   ['¿Un smartwatch puede medir la presión arterial?', 'Casi ninguno. De los que calificamos, solo el Huawei Watch D2 la mide con una correa que se infla. Los Samsung la estiman y hay que calibrarlos con un tensiómetro. Ninguno sustituye una consulta médica.'],
-  ['¿Puedo pagar con el reloj en México?', 'Con Apple Watch, Samsung Galaxy Watch y los Garmin de la lista sí, si tu banco está incluido. En otros no lo pudimos confirmar y lo decimos en su ficha.'],
+  ['¿Puedo pagar con el reloj en México?', 'Con Apple Watch, Samsung Galaxy Watch, Pixel Watch y los Garmin de la lista sí, si tu banco está incluido. En otros no lo pudimos confirmar y lo decimos en su ficha.'],
   ['¿Puedo saber cuándo baja de precio?', 'Sí. Toca «Recibir aviso si baja» y elige correo, notificación en tu teléfono o los dos. También puedes abrir su historial de los últimos 30 días. Está en los que se venden en Mercado Libre.'],
   ['¿Las marcas pagan por aparecer?', 'No. Ganamos una comisión si compras desde nuestros enlaces, pero la comisión no entra en la nota ni cambia el orden.'],
 ];
@@ -220,7 +220,7 @@ const gaLocal = ref.match(/<script>\(function\(\)\{try\{var s=null[\s\S]*?<\/scr
 const iconos = ref.match(/<link rel="icon"[^\n]*\n<link rel="icon"[^\n]*/)[0];
 const radios = (n, l) => l.map(([v, t], i) => `<label><input type="radio" name="${n}" value="${v}"${i ? '' : ' checked'}>${t}</label>`).join('');
 /* Por qué no llegó: el precio si pesa más, o su parte más floja. */
-const motivo = (c) => (c.m.sinSoporte ? 'Ya no recibe versiones nuevas. ' : '') + (c.valor < 5.8 ? 'Caro para lo que ofrece.' : c.hab && c.momento < 5 ? 'Hoy está más caro que lo habitual.' : `Lo más flojo: ${DICE[orden(c).at(-1)[0]]}.`);
+const motivo = (c) => +c.nota.toFixed(1) >= NOTA_MIN ? 'Llegó al 7, pero otros tienen mejor nota.' : (c.m.sinSoporte ? 'Ya no recibe versiones nuevas. ' : '') + (c.valor < 5.8 ? 'Caro para lo que ofrece.' : c.hab && c.momento < 5 ? 'Hoy está más caro que lo habitual.' : `Lo más flojo: ${DICE[orden(c).at(-1)[0]]}.`);
 
 const html = `<!DOCTYPE html>
 <html lang="es-MX">
@@ -282,8 +282,8 @@ ${zona('cmx-bc')}
 ${top.map((c, i) => tarjeta(c, i + 1)).join('\n')}
 </ol>
 </div></div></section>
-${resto.length ? `<section aria-labelledby="resto"><h2 id="resto">Los que no llegaron al ${NOTA_MIN}</h2>
-<p>También los calificamos. Pueden entrar a la lista si baja su precio.</p>
+${resto.length ? `<section aria-labelledby="resto"><h2 id="resto">Otros que calificamos</h2>
+<p>No alcanzaron un lugar entre los ${top.length}. Pueden entrar si baja su precio.</p>
 <div class="tc-t"><table><thead><tr><th>Modelo</th><th>Nota</th><th>Precio de hoy</th><th>Por qué</th></tr></thead><tbody>
 ${resto.map((c) => `<tr><td><a href="/tecnologia/smartwatches/#prod=${encodeURIComponent(c.id)}">${E(c.modelo)}</a></td><td>${F(c.nota)}</td><td>${pl(c)}</td><td>${E(motivo(c))}</td></tr>`).join('\n')}
 </tbody></table></div></section>` : ''}
@@ -301,7 +301,7 @@ ${resto.map((c) => `<tr><td><a href="/tecnologia/smartwatches/#prod=${encodeURIC
 </tbody></table></div>
 <p>La nota final nunca pasa de la de características por más de un punto: lo barato no vuelve bueno a un reloj flojo. Si está en dos tiendas, usamos el precio más bajo.</p>
 <h3>Qué pedimos para entrar</h3>
-<ul><li>Ser de una marca con ficha técnica pública que podamos comprobar. Otras ${N.sinNota} publicaciones de nuestro catálogo no entran, sobre todo relojes de marcas poco conocidas: sus datos solo están en el anuncio y a veces se contradicen.</li><li>Nota de ${NOTA_MIN} o más.</li><li>Que se venda hoy, con precio revisado en los últimos ${DIAS_PRECIO} días.</li><li>Un solo lugar por modelo: el de la versión con mejor nota.</li></ul></section>
+<ul><li>Ser de una marca con ficha técnica pública que podamos comprobar. Otras ${N.sinNota} publicaciones de nuestro catálogo no entran, sobre todo relojes de marcas poco conocidas: sus datos solo están en el anuncio y a veces se contradicen.</li><li>Nota de ${NOTA_MIN} o más, y estar entre los ${TOTAL} mejores.</li><li>Que se venda hoy, con precio revisado en los últimos ${DIAS_PRECIO} días.</li><li>Un solo lugar por modelo: el de la versión con mejor nota.</li></ul></section>
 <section aria-labelledby="faq"><h2 id="faq">Preguntas frecuentes</h2>${faq.map(([q, r]) => `<h3>${E(q)}</h3><p>${E(r)}</p>`).join('')}</section>
 <section aria-labelledby="mas"><h2 id="mas">Sigue comparando</h2>
 <ul><li><a href="/tecnologia/smartwatches/">Todos los smartwatches</a></li><li><a href="/guias/tecnologia/como-elegir-smartwatch/">Cómo elegir un smartwatch</a></li><li><a href="/guias/celulares/mejores-celulares-mexico/">Los mejores celulares en México</a></li><li><a href="/guias/laptops/mejores-laptops-mexico/">Las mejores laptops en México</a></li></ul></section>
