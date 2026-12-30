@@ -3487,7 +3487,9 @@ window.productos = familias.flatMap(function(f) { return f.variantes.map(functio
         ['m', 'De 6.5″ a 6.8″', function (p) { var n = pulg(p); return n != null && n > 6.5 && n <= 6.8; }],
         ['l', 'Más de 6.8″', function (p) { var n = pulg(p); return n != null && n > 6.8; }]] }
     ],
-    compare: { rows: [
+    compare: {
+      semaforo: 'Los colores ordenan el precio y las cifras de cada ficha. Una cifra más alta no siempre significa un mejor celular: fíjate en lo que tú usas.',
+      rows: [
       { label: 'Calificación', icon: 'star', get: califV, score: function (p, v) { v = pick(p, v); return stars(v) && v.resenas >= 30 ? stars(v) : null; }, why: 'mejor calificación de los compradores', pick: 'Priorizas la opinión de quienes ya lo compraron' },
       { label: 'Vendidos', icon: 'cart', get: vendV, score: function (p, v) { v = pick(p, v); return v && v.vendidos ? v.vendidos : null; }, why: 'más unidades vendidas', pick: 'Prefieres el que más gente ya compró' },
       { label: 'Pantalla', icon: 'screen', get: function (p) { var n = pulg(p); return n ? n + '″' : null; } },
