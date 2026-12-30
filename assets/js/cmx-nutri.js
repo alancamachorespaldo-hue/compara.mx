@@ -104,6 +104,7 @@
     var cuadra = serv && (!p.porciones || Math.round(Number(p.porciones)) === Math.round(serv));
     var pr = priceFn && cuadra && !n.kit ? /* n.kit: el precio incluye otro producto */ priceFn(p) : null;
     var epadha = (Number(n.valores && n.valores.epa_mg) || 0) + (Number(n.valores && n.valores.dha_mg) || 0);
+    if (num(n.porcion) === 100 && n.medida === 'g') por = null; // tabla por 100 g, sin porción definida
     var cps = (pr && serv) ? pr / Math.round(serv) : null; // porciones enteras, igual que la tarjeta
     var cpg = (cps != null && epadha > 0) ? cps / epadha * 1000 : null;
     var eco = '';
@@ -122,7 +123,7 @@
           '<div class="cl-nutri-data">' +
             (porcTxt ? '<p class="cl-nutri-porc">' + porcTxt + '</p>' : '') +
             (n.aviso ? '<p class="cl-nutri-aviso"><b>Ojo:</b> ' + esc(n.aviso) + '</p>' : '') +
-            (rows ? '<table class="cl-nutri-tbl"><caption>Por porción</caption><tbody>' + rows + '</tbody></table>' : '') +
+            (rows ? '<table class="cl-nutri-tbl"><caption>' + (num(n.porcion) === 100 && n.medida === 'g' ? 'Por 100 g' : 'Por porción') + '</caption><tbody>' + rows + '</tbody></table>' : '') +
             (eco ? '<ul class="cl-nutri-eco">' + eco + '</ul>' : '') +
             (vit ? '<p class="cl-nutri-x"><b>Vitaminas:</b> ' + vit + '</p>' : '') +
             (ing ? '<p class="cl-nutri-x"><b>Ingredientes:</b> ' + ing + '</p>' : '') +

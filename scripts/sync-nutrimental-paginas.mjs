@@ -63,12 +63,17 @@ const COMP_MG = [['citrato', 'citrato'], ['glicinato', 'glicinato'], ['bisglicin
   ['taurato', 'taurato'], ['gluconato', 'gluconato'], ['oxido', 'óxido'], ['cloruro', 'cloruro']];
 
 /** Una línea de datos por producto, como texto indexable. */
-function lineaSeo(v, medida) {
+function lineaSeo(v, medida, clave) {
   const n = v.nutri, val = n.valores || {};
   medida = n.medida || medida;
   const cre = num(val.creatina_g);
   const epa = num(val.epa_mg), dha = num(val.dha_mg), ed = (epa || 0) + (dha || 0), o3 = num(val.omega3_mg);
   const datos = [];
+  if (clave === 'proteina') {
+    // El 0 también se dice (0 g de azúcares es un dato); lo que la tabla no declara, no se nombra.
+    const di = (k, l, u) => { if (val[k] != null && val[k] !== '') datos.push(l + ' ' + val[k] + ' ' + u); };
+    di('proteinas_g', 'proteína', 'g'); di('azucares_g', 'azúcares', 'g'); di('carbohidratos_g', 'carbohidratos', 'g'); di('energia_kcal', 'energía', 'kcal');
+  }
   if (cre) datos.push('creatina ' + miles(cre) + ' g');
   if (epa) datos.push('EPA ' + miles(epa) + ' mg');
   if (dha) datos.push('DHA ' + miles(dha) + ' mg');
@@ -79,7 +84,7 @@ function lineaSeo(v, medida) {
   else if (num(val.complejo_magnesio_mg)) datos.push('complejo de magnesio ' + miles(num(val.complejo_magnesio_mg)) + ' mg (peso de los compuestos)');
   else for (const [k, l] of COMP_MG) { const x = num(val[k + '_magnesio_mg']); if (x) datos.push(l + ' de magnesio ' + miles(x) + ' mg'); }
   // Qué miden `porcion` y `unidades` lo dice nutriPorcion (categorias.js): en polvo son gramos y porciones.
-  const porc = n.porcion ? ' por porción de ' + escHtml(n.porcion) + (medida === 'g' ? ' g' : medida === 'capsulas' ? (num(n.porcion) === 1 ? ' cápsula' : ' cápsulas') : medida === 'gomitas' ? ' gomitas' : medida === 'tabletas' ? (num(n.porcion) === 1 ? ' tableta' : ' tabletas') : medida === 'ml' ? ' ml' : medida === 'sobres' ? ' sobre' : '') : '';
+  const porc = medida === 'g' && num(n.porcion) === 100 ? ' por cada 100 g' : n.porcion ? ' por porción de ' + escHtml(n.porcion) + (medida === 'g' ? ' g' : medida === 'capsulas' ? (num(n.porcion) === 1 ? ' cápsula' : ' cápsulas') : medida === 'gomitas' ? ' gomitas' : medida === 'tabletas' ? (num(n.porcion) === 1 ? ' tableta' : ' tabletas') : medida === 'ml' ? ' ml' : medida === 'sobres' ? ' sobre' : '') : '';
   const serv = medida === 'g' ? num(n.unidades)
     : (['capsulas', 'gomitas', 'tabletas', 'ml', 'sobres'].includes(medida) && num(n.unidades) && num(n.porcion)) ? Math.floor(num(n.unidades) / num(n.porcion)) : null;
   const envase = serv ? '; ' + serv + ' porciones por envase' : (num(n.unidades) ? '; ' + miles(num(n.unidades)) + ' por envase' : '');
@@ -94,7 +99,7 @@ function seoSection(clave, titulo, verif, medida) {
   const eds = verif.map(v => edDe(v.nutri.valores)).filter(x => x != null).sort((a, b) => a - b);
   const rango = eds.length ? ' El EPA+DHA por porción va de <strong>' + miles(eds[0]) + ' mg</strong> a <strong>' + miles(eds[eds.length - 1]) + ' mg</strong>.' : '';
   const intro = 'De ' + art + ' ' + noun + ' que comparamos, <strong>' + verif.length + '</strong> enseñan su tabla nutrimental en las fotos de Mercado Libre, y de ahí la leímos, una por una.' + rango + ' Estos son sus valores por porción:';
-  const items = verif.map(v => lineaSeo(v, medida)).join('');
+  const items = verif.map(v => lineaSeo(v, medida, clave)).join('');
   return '<section class="cmx-histxt cmx-nutri-seo" aria-labelledby="cmx-nutri-h">' +
     '<h2 id="cmx-nutri-h">Tabla nutrimental de ' + art + ' ' + noun + ', revisada en 2026</h2>' +
     '<p>' + intro + '</p><ul class="cmx-nutri-list">' + items + '</ul>' +
@@ -103,10 +108,15 @@ function seoSection(clave, titulo, verif, medida) {
 }
 
 /** El texto exacto de la pregunta de FAQ (para ponerla y para quitarla cuando el candado se apaga). */
-function faqPregunta(clave, titulo) { return '¿Qué ' + titulo.toLowerCase() + ' tiene más EPA y DHA por porción?'; }
+function faqPregunta(clave, titulo) { return clave === 'proteina' ? '¿Cuántos gramos de proteína trae una porción de proteína en polvo?' : '¿Qué ' + titulo.toLowerCase() + ' tiene más EPA y DHA por porción?'; }
 
 /** Pregunta de FAQ con datos (concentración, que no cambia con el precio). */
 function faqDatos(clave, titulo, verif) {
+  if (clave === 'proteina') {
+    const g = verif.filter(v => num(v.nutri.porcion) && num(v.nutri.porcion) <= 60).map(v => num(v.nutri.valores?.proteinas_g)).filter(Boolean).sort((a, b) => a - b);
+    if (g.length < 10) return null;
+    return { pregunta: faqPregunta(clave, titulo), respuesta: 'Leímos ' + g.length + ' tablas nutrimentales de proteínas a la venta en México con porciones de hasta 60 g: lo más común son ' + miles(g[g.length >> 1]) + ' g de proteína por porción, y la mitad está entre ' + miles(g[g.length >> 2]) + ' y ' + miles(g[Math.floor(g.length * .75)]) + ' g. El tamaño de la porción cambia de una marca a otra, así que conviene comparar también cuánta proteína hay por cada 100 g de polvo.' };
+  }
   const noun = titulo.toLowerCase();
   let art = 'los'; try { art = articuloPlural(clave, noun) || 'los'; } catch (e) { /* default */ }
   const top = verif.map(v => ({ v, ed: edDe(v.nutri.valores) })).filter(x => x.ed > 0).sort((a, b) => b.ed - a.ed)[0];
