@@ -1114,7 +1114,7 @@ export const CATEGORIAS = {
     descuentos: 'tecnologia/lentes-inteligentes/descuentos.json',
     catalogMini: {
       salida: ['tecnologia', 'lentes-inteligentes', 'catalog-mini.json'],
-      especs: ['armazon', 'forma', 'micas', 'intercambiables', 'compatibilidad', 'camara', 'familia', 'generacion'],
+      especs: ['armazon', 'forma', 'micas', 'intercambiables', 'compatibilidad', 'camara', 'familia', 'generacion', 'video', 'bateria', 'bateriaEstuche', 'peso', 'agua'],
     },
     /* La categoría donde la API da menos: MLM459592 «Lentes Inteligentes» NO tiene ranking
        (404), así que aquí solo hay búsqueda, y de 150 resultados salen ~17 activos, casi todos

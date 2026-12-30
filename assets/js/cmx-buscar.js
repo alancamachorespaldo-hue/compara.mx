@@ -58,8 +58,8 @@
     var link = ficha && ficha.l ? ficha.l : '';
     var honor = !link && ficha && ficha.h ? ficha.h : '';   // solo lo vende HONOR
     var datos = '" target="_blank" rel="sponsored nofollow noopener" data-n="' + nom + '" data-v="' + (precio != null ? precio : '') + '"';
-    var ht = ficha && ficha.ht === 'xiaomi' ? 'xiaomi' : 'honor';
-    var hIc = ht === 'xiaomi' ? '<img class="cl-honor-ic cl-xiaomi-ic" src="/assets/img/tiendas/xiaomi.jpg" alt="Xiaomi">' : '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">';
+    var ht = ficha && /^(xiaomi|lentesworld)$/.test(ficha.ht) ? ficha.ht : 'honor';
+    var hIc = ht === 'xiaomi' ? '<img class="cl-honor-ic cl-xiaomi-ic" src="/assets/img/tiendas/xiaomi.jpg" alt="Xiaomi">' : ht === 'lentesworld' ? '<img class="cl-honor-ic cl-lw-ic" src="/assets/img/tiendas/lentesworld.svg" alt="LentesWorld">' : '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">';
     var verFicha = cat.u + (cat.l ? '#prod=' + encodeURIComponent(p.id) : '');
     return '<article class="cl-card bu-card">'
       + (img

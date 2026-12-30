@@ -1,4 +1,4 @@
-name: Precios de HONOR y Xiaomi
+name: Precios de HONOR, Xiaomi y LentesWorld
 
 # Precio y disponibilidad de las ofertas de HONOR, una vez al día. Es la ÚNICA lectura de HONOR:
 # hasta el 26-dic-2026 iba como paso de la corrida grande de precios (precios-por-link.yml), que
@@ -91,8 +91,17 @@ jobs:
           MAX_SALTO: ${{ inputs.max_salto || '25' }}
         run: node scripts/precios-xiaomi.mjs --max-salto="$MAX_SALTO" $APLICAR
 
+      # LentesWorld sale del feed de Awin. Si falla o viene incompleto no escribe nada.
+      - name: Precio y existencias de las ofertas de LentesWorld
+        continue-on-error: true
+        env:
+          AWIN_FEED_API_KEY: ${{ secrets.AWIN_FEED_API_KEY }}
+          APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
+          MAX_SALTO: ${{ inputs.max_salto || '25' }}
+        run: node scripts/precios-lentesworld.mjs --max-salto="$MAX_SALTO" $APLICAR
+
       # El precio de hoy de cada tienda, para la gráfica con una línea por tienda. Un día sin guardar no se recupera.
-      - name: Guardar el historial de HONOR y Xiaomi
+      - name: Guardar el historial de HONOR, Xiaomi y LentesWorld
         run: |
           node scripts/historico-tiendas.mjs ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
           node scripts/generar-historico.js

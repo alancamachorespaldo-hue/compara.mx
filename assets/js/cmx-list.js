@@ -49,7 +49,8 @@
   /* Tiendas de la propia marca. Comparten lugar en la tarjeta: un producto nunca está en las dos. */
   var MARCA_IC = {
     honor: '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">',
-    xiaomi: '<img class="cl-honor-ic cl-xiaomi-ic" src="/assets/img/tiendas/xiaomi.jpg" alt="Xiaomi">'
+    xiaomi: '<img class="cl-honor-ic cl-xiaomi-ic" src="/assets/img/tiendas/xiaomi.jpg" alt="Xiaomi">',
+    lentesworld: '<img class="cl-honor-ic cl-lw-ic" src="/assets/img/tiendas/lentesworld.svg" alt="LentesWorld">'
   };
   /* GUÍAS DE AMAZON DENTRO DEL LISTADO (24-dic-2026). Una ficha por guía, entre los productos, que
      lleva a la guía y no a Amazon: ahí están los botones de cada producto y su aviso. No es un
@@ -128,7 +129,7 @@
       l.forEach(function (x) { var o = hvend(x); if (o && fresca(o) && !(typeof n === 'number' && n <= o.precio)) n = o.precio; });
       return n;
     };
-    var MARCA_N = { honor: 'HONOR', xiaomi: 'Xiaomi' };
+    var MARCA_N = { honor: 'HONOR', xiaomi: 'Xiaomi', lentesworld: 'LentesWorld' };
     if (cfg.historico && window.cmxHist) window.cmxHist.init(cfg.historico);
     items.forEach(function (p) { byId[String(p.id)] = p; });
     var prices = items.map(function (p) { return price(p); }).filter(function (v) { return typeof v === 'number'; });
@@ -507,7 +508,7 @@
           : bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : cfg.sinBadge ? '<div class="cl-nutri-badge is-vend"><span>' + esc(cfg.sinBadge) + '</span></div>' : '')
         + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(vmap && vv ? vv : p) + chipsDe(p, vv) + (sp ? '<ul class="cl-specs cl-v-specs">' + sp + '</ul>' : '')
         + '<div class="cl-v-box"><p class="cl-v-precio">' + (g ? c(g.precio) : solo ? c(ho.precio) + (ho.precioAntes > ho.precio ? ' <s>' + c(ho.precioAntes) + '</s>' : '') : soloAmz ? 'Precio en Amazon' : typeof v === 'number' ? c(v) : 'Consulta el precio') + '</p>'
-        + (g ? '<p class="cl-v-ver is-bien"><b>' + (typeof vml === 'number' ? 'Más barato en ' + MARCA_N[g.tienda] + '</b><span>' + c(vml - g.precio) + ' menos que en Mercado Libre' : 'Precio en ' + MARCA_N[g.tienda] + '</b><span>Su tienda oficial') + '</span></p>'
+        + (g ? '<p class="cl-v-ver is-bien"><b>' + (typeof vml === 'number' ? 'Más barato en ' + MARCA_N[g.tienda] + '</b><span>' + c(vml - g.precio) + ' menos que en Mercado Libre' : 'Precio en ' + MARCA_N[g.tienda] + '</b><span>' + (g.tienda === 'lentesworld' ? 'Tienda de lentes' : 'Su tienda oficial')) + '</span></p>'
           : r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>' : '')
         + (ml ? histGrafica(p, vv, r) : solo ? histGrafica(p, vv, 'marca') : '')
         + (g ? btnMarca(p, g, 'Ver en', ' cl-v-prin') : ml ? '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' : '') + '</div>'
@@ -1014,7 +1015,7 @@
         + '<div class="cl-cmp-art">' + ps.map(function (p) { return '<img src="' + esc(cfg.img(p)) + '" alt="" referrerpolicy="no-referrer">'; }).join('<em>VS</em>') + '</div></div></div>'
         + '<div class="cl-cmp-body">'
         + '<div class="cl-panel"><h3>Resumen de la comparación</h3><div class="cl-note"><h4>' + logo + '¿Cuál conviene más?</h4>' + resumen + '</div>'
-        + ticks(['Comparamos ' + nRows + ' características', hayTemu ? 'Precios de Mercado Libre y de Temu (el de Temu, del día que se indica)' : varias ? 'Precios de Mercado Libre y de la tienda oficial de la marca' : 'Precios de Mercado Libre México', cfg.compare.origen || 'Datos tomados de la ficha de cada producto', 'Conclusión basada solo en los datos disponibles']) + '</div>'
+        + ticks(['Comparamos ' + nRows + ' características', hayTemu ? 'Precios de Mercado Libre y de Temu (el de Temu, del día que se indica)' : varias ? 'Precios de Mercado Libre y de las otras tiendas que ves en cada columna' : 'Precios de Mercado Libre México', cfg.compare.origen || 'Datos tomados de la ficha de cada producto', 'Conclusión basada solo en los datos disponibles']) + '</div>'
         + '<div class="cl-cmp-mid">' + (cfg.compare.semaforo ? '<p class="cl-sem"><span class="cl-lv cl-lv-a"><i aria-hidden="true">▲</i>Primer lugar</span>' + (ps.length > 2 ? '<span class="cl-lv cl-lv-b"><i aria-hidden="true">●</i>En medio</span>' : '') + '<span class="cl-lv cl-lv-c"><i aria-hidden="true">▼</i>Último lugar</span><span>' + esc(cfg.compare.semaforo) + '</span></p>' : '') + '<div class="cl-table-wrap"><table class="cl-table"><thead><tr><th>Característica</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>'
         + '<div id="cl-cmp-hist"></div>'
         + '<p class="cl-cmp-foot">Los precios pueden cambiar; confirma el precio final y la disponibilidad en la tienda. Donde dice «Sin dato», abre la publicación (botón «Ver en Mercado Libre») y revisa la ficha técnica y las preguntas de los compradores: ahí suele aparecer. Si compras desde estos enlaces podemos recibir una comisión, sin costo adicional para ti. La comisión no influye en el veredicto.</p></div>'

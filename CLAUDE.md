@@ -303,6 +303,11 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   `gb`. La batería es la máxima que anuncia la marca; en audífonos, la total con el estuche.
   Las fichas de las televisiones agotadas ya están escritas: cuando vuelvan a tener existencias, basta con repetir la corrida.
   Dos freidoras (Dual Zone 10L y Smart 6.5L) no tienen ficha a propósito: mi.com dice 220-240 V y en México son 127 V.
+- **LENTESWORLD (29-dic-2026).** Distribuidor de lentes (SmartBuyGlasses), no tienda oficial de una marca. Va en `ofertas[]` como Xiaomi.
+  `alta-lentesworld.mjs --categoria=…` publica lo que dice `lentesworld-fichas.json`: se liga SOLO por el mismo código de barras, porque el mismo
+  armazón cambia de precio según la mica. `precios-lentesworld.mjs` lee el feed 116777 de Awin y corre en `precios-honor.yml`; su `in_stock` es 1 en
+  todo, así que agotado = la fila desaparece dos corridas seguidas. Su sitio bloquea a los programas: no saltárselo, y nunca abrir el enlace de Awin.
+  Nada de afirmaciones médicas ni de «sin receta». Evento `affiliate_click_lentesworld`, que sí suma a «clics a tienda».
 - **MANDA LA TIENDA MÁS BARATA, Y CADA TIENDA TIENE SU HISTORIAL (29-dic-2026, decisión de Alan).** En `cmx-list.js`
   `price()` es el más bajo entre Mercado Libre y HONOR o Xiaomi (precio grande, primer botón, orden, filtro y
   comparativa); `priceML()` es solo el de Mercado Libre, y con él van el veredicto y los avisos. A igual precio gana
