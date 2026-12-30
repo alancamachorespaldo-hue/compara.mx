@@ -68,7 +68,8 @@
      Libre viene en `otras.<tienda>` y se dibuja como segunda línea; si solo lo vende la marca, es su serie. */
   var MARCA = {
     honor: { n: 'HONOR', c: '#1D4ED8', ic: '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">' },
-    xiaomi: { n: 'Xiaomi', c: '#E05500', ic: '<img class="cl-honor-ic cl-xiaomi-ic" src="/assets/img/tiendas/xiaomi.jpg" alt="Xiaomi">' }
+    xiaomi: { n: 'Xiaomi', c: '#E05500', ic: '<img class="cl-honor-ic cl-xiaomi-ic" src="/assets/img/tiendas/xiaomi.jpg" alt="Xiaomi">' },
+    lentesworld: { n: 'LentesWorld', c: '#B45309', ic: '<img class="cl-honor-ic cl-lw-ic" src="/assets/img/tiendas/lentesworld.svg" alt="LentesWorld">' }
   };
   function botonMarca(t, link, nombre, precio, origen) {
     if (!link) return '';
@@ -78,9 +79,9 @@
   }
   function botonTienda(d, link, nombre, precio, origen) {
     /* Un producto sin serie todavía no dice de qué tienda es, y salía «Ver en Mercado Libre» sobre un
-       enlace de Xiaomi: manda el enlace (105617 y 50221 son los anunciantes de Awin). */
-    var m = /awin1\.com\/.*[?&]m=(105617|50221)\b/.exec(link || '');
-    if (m) return botonMarca(m[1] === '105617' ? 'xiaomi' : 'honor', link, nombre, precio, origen);
+       enlace de Xiaomi: manda el enlace (105617, 50221 y 128565 son los anunciantes de Awin). */
+    var m = /awin1\.com\/.*[?&]m=(105617|50221|128565)\b/.exec(link || '');
+    if (m) return botonMarca({ 105617: 'xiaomi', 128565: 'lentesworld' }[m[1]] || 'honor', link, nombre, precio, origen);
     if (!d && /^https:\/\/temu\.to\//.test(link || '')) d = { tienda: 'temu' };
     if (d && MARCA[d.tienda]) return botonMarca(d.tienda, link, nombre, precio, origen);
     if (!(d && d.tienda === 'temu')) return botonML(link, nombre, precio, origen);

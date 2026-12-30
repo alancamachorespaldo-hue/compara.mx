@@ -943,6 +943,12 @@ body.cmx-hm-open { overflow: hidden; }
   .cl-card .cl-xiaomi-ic, .cl-card .cl-btn-honor .cl-xiaomi-ic { width: 54px; height: 13px; }
   .cl-card--v .cl-v-honor[data-t="xiaomi"] { gap: 4px; padding: 0 4px; font-size: 12px; }
 }
+/* LentesWorld: su logo oficial, 3.9 veces más ancho que alto. */
+.cl-honor-ic.cl-lw-ic, .cl-card .cl-lw-ic, .cl-card .cl-btn-honor .cl-lw-ic { width: 82px; max-width: 82px; height: 21px; }
+@media (max-width: 480px) {
+  .cl-card .cl-lw-ic, .cl-card .cl-btn-honor .cl-lw-ic { width: 62px; height: 16px; }
+  .cl-card--v .cl-v-honor[data-t="lentesworld"] { gap: 4px; padding: 0 4px; font-size: 12px; }
+}
 @media (max-width: 359px) { .cl-card .cl-xiaomi-ic, .cl-card .cl-btn-honor .cl-xiaomi-ic { width: 44px; height: 11px; } }
 .cl-v-precio s { font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--cl-text2); }
 .cl-card--v .cl-vars { margin: 2px 0 4px; }
@@ -1163,9 +1169,10 @@ body.cmx-hm-open { overflow: hidden; }
 }
 .cl-hm-side .cl-hd-b img, .cl-hm-side .cl-btn-honor img { margin: 0; max-width: none; }
 .cl-hm-side .cl-hd-b .cl-ml-ic { width: auto; height: 20px; }
-.cl-hm-side .cl-btn-honor .cl-honor-ic:not(.cl-xiaomi-ic) { width: auto; height: 13px; }
+.cl-hm-side .cl-btn-honor .cl-honor-ic:not(.cl-xiaomi-ic):not(.cl-lw-ic) { width: auto; height: 13px; }
 .cl-th .cl-btn-honor { height: 36px; margin: 0; padding: 0 12px; gap: 6px; font-size: 13px; }
 .cl-th .cl-btn-honor img { width: auto; height: 13px; margin: 0; }
+.cl-th .cl-btn-honor .cl-lw-ic { width: 70px; height: 18px; }
 .cl-th .cl-btn-honor .cl-xiaomi-ic { width: 60px; height: 15px; object-fit: cover; }
 @media (max-width: 359px) { .cl-card--n .cl-btn-ml.cl-v-sec { gap: 3px; padding: 0 4px; font-size: 12px; } }
 

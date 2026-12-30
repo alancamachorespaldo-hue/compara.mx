@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * historico-tiendas.mjs — guarda el precio de cada día de las tiendas de marca (HONOR y Xiaomi).
+ * historico-tiendas.mjs — guarda el precio de cada día de las tiendas de marca (HONOR, Xiaomi y LentesWorld).
  *
- * Lee lo que precios-honor.mjs y precios-xiaomi.mjs acaban de escribir en `ofertas[]` de la base y
+ * Lee lo que precios-honor.mjs, precios-xiaomi.mjs y precios-lentesworld.mjs acaban de escribir en `ofertas[]` de la base y
  * lo suma a scripts/historico-tiendas.json, con el MISMO formato comprimido que
  * historico-precios.json (tramos con registro `r` y cambios de precio `p`) y la clave
  * "<tienda>|<categoria>|<id>". Va en su propio archivo a propósito: el de Mercado Libre lo leen los
@@ -19,7 +19,7 @@ import { resolve } from 'path';
 
 const DIR = import.meta.dirname;
 const OUT = resolve(DIR, 'historico-tiendas.json');
-const TIENDAS = ['honor', 'xiaomi'];
+const TIENDAS = ['honor', 'xiaomi', 'lentesworld'];
 const DIAS_MAX = 400;
 const APLICAR = process.argv.includes('--aplicar');
 
@@ -71,7 +71,7 @@ if (tope) {
   }
 }
 
-console.log(`Historial de HONOR y Xiaomi${APLICAR ? '' : ' (SIMULACRO)'}: ${anotados} lecturas nuevas · ${nuevas} series nuevas · ${Object.keys(hist.series).length} en total`);
+console.log(`Historial de HONOR, Xiaomi y LentesWorld${APLICAR ? '' : ' (SIMULACRO)'}: ${anotados} lecturas nuevas · ${nuevas} series nuevas · ${Object.keys(hist.series).length} en total`);
 if (APLICAR && anotados) {
   hist.generado = new Date().toISOString();
   writeFileSync(OUT, JSON.stringify(hist) + '\n');

@@ -315,7 +315,7 @@
      nadie cambie ese `else`. El botón de Amazon va sin precio (`data-v="0"`)
      porque su precio no se publica: las reglas de Associates solo dejan
      enseñarlo si viene de su API, y entonces caduca en 24 horas. */
-  var CANON = { ml: ['affiliate_click_ml', 'mercado_libre'], honor: ['affiliate_click_honor', 'honor'], xiaomi: ['affiliate_click_xiaomi', 'xiaomi'], amazon: ['affiliate_click_amazon', 'amazon'] };
+  var CANON = { ml: ['affiliate_click_ml', 'mercado_libre'], honor: ['affiliate_click_honor', 'honor'], xiaomi: ['affiliate_click_xiaomi', 'xiaomi'], lentesworld: ['affiliate_click_lentesworld', 'lentesworld'], amazon: ['affiliate_click_amazon', 'amazon'] };
 
   /* «Compáralo» con un producto recomendado: el de la columna de al lado o el del panel del celular.
      Aparte de click_comparar_categoria, que es la comparación armada en el listado. */

@@ -103,6 +103,25 @@ export const TIENDAS = {
     condiciones: 'Comisión 2% sin IVA, cookie 30 días. Prohíbe anuncios en buscadores, Facebook Ads y Google Ads, y cupones u ofertas que no estén en Awin.',
   },
 
+  // Lentes de sol y lentes inteligentes (29-dic-2026). Es SmartBuyGlasses en México: distribuidor, no
+  // la tienda de una marca. Precio y existencias salen del feed de Awin (precios-lentesworld.mjs): su
+  // sitio bloquea a los programas y no hay que saltárselo.
+  lentesworld: {
+    nombre: 'LentesWorld',
+    logo: '/assets/img/tiendas/lentesworld.svg',
+    color: '#ff9900',
+    boton: 'Ver en LentesWorld',
+    botonCorto: 'LentesWorld',
+    afiliacion: 'awin',
+    advertiserId: '128565',
+    feedId: '116777',
+    publisherId: '3148038',
+    fuente: 'feed',
+    moneda: 'MXN',
+    tracking: { modo: 'feed', columna: 'aw_deep_link', formato: 'pclick' },
+    condiciones: 'Comisión 8% neto, cookie 30 días. Permite comparadores. Sin afirmaciones médicas ni decir que se compra sin receta.',
+  },
+
   // ── eSIM de viaje (Compáralo eSIM, dic-2026) ─────────────────────────────────────────────
   // No son tiendas de productos físicos: venden PLANES de datos. Viven en su propia sección
   // (/esim/, /en/esim/, /de/esim/) y su importador es scripts/importar-esim.mjs, pero se

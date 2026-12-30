@@ -343,8 +343,8 @@ if (existsSync(HIST_DIR)) {
           for (const o of p.ofertas) {
             for (const problema of validarOferta(o))
               err('scripts/merged-admin.json', `${cat}/${p.id}: oferta ${o && o.tienda}: ${problema}`);
-          for (const o of p.ofertas) if (o && o.tienda === 'xiaomi' && !esEnlaceAwinDe('xiaomi', o.link))
-            err('scripts/merged-admin.json', `${cat}/${p.id}: su enlace de Xiaomi no lleva nuestro seguimiento de Awin`);
+          for (const o of p.ofertas) if (o && (o.tienda === 'xiaomi' || o.tienda === 'lentesworld') && !esEnlaceAwinDe(o.tienda, o.link))
+            err('scripts/merged-admin.json', `${cat}/${p.id}: su enlace de ${o.tienda} no lleva nuestro seguimiento de Awin`);
           }
         }
       }
