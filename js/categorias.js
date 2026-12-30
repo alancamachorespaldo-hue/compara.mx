@@ -32,9 +32,10 @@ window.CMX_CATS = [
   { name: 'Tarjetas Pokémon TCG', sub: 'Sobres, bundles, Elite Trainer Box y cajas, por formato, idioma y colección', icon: '🃏', url: '/pokemon/tarjetas-tcg/', tags: ['pokemon','pokémon','tcg','tarjetas','cartas','sobres','booster','bundle','elite trainer box','etb','mini tin','coleccionables','trading card game','prismatic evolutions','charizard','pikachu'] },
   { name: 'Peluches Pokémon', sub: 'Por personaje, tamaño y material', icon: '🧸', url: '/pokemon/peluches/', tags: ['pokemon','pokémon','peluche','peluches','pikachu','snorlax','gengar','eevee','umbreon','gyarados','lugia','pokemon center','felpa'] },
   { name: 'Tazos Pokémon', sub: 'Sets de la 1.ª generación, 3D y colecciones', icon: '🪙', url: '/pokemon/tazos/', tags: ['pokemon','pokémon','tazos','tazo','pogs','coleccion','1ra generacion','sabritas','coleccionables'] },
-  { name: 'Tiendas que comparamos', sub: 'Mercado Libre, Temu, HONOR, eSIM y Amazon',       icon: '🏬', url: '/tiendas/',                      tags: ['tienda','tiendas','comparar tiendas'] },
+  { name: 'Tiendas que comparamos', sub: 'Mercado Libre, Temu, HONOR, Xiaomi, eSIM y Amazon',       icon: '🏬', url: '/tiendas/',                      tags: ['tienda','tiendas','comparar tiendas'] },
   { name: 'Temu',                   sub: 'Productos de Temu por categoría',                icon: '🛍️', url: '/tiendas/temu/',                 tags: ['temu'] },
   { name: 'HONOR',                  sub: 'Tienda oficial: celulares, tablets y relojes',   icon: '📱', url: '/tiendas/honor/',                tags: ['honor'] },
+  { name: 'Xiaomi',                 sub: 'Tienda oficial: celulares, tablets, relojes y más', icon: '📱', url: '/tiendas/xiaomi/',             tags: ['xiaomi'] },
   { name: 'Mercado Libre',          sub: 'Precios, historial y avisos',                    icon: '🛒', url: '/tiendas/mercado-libre/',        tags: ['mercado libre','mercadolibre','meli'] },
   { name: 'Guías de Amazon',        sub: 'Qué comprar en Amazon México',                   icon: '📦', url: '/tiendas/amazon/',               tags: ['amazon'] },
   { name: 'Historial de precios',   sub: 'Mira si hoy está en su precio más bajo',         icon: '📉', url: '/precios/',                      tags: ['historial','historico','precio historico','minimo'] },
@@ -106,12 +107,12 @@ window.CMX_GRUPOS = [
   { t: 'Mascotas', u: '/mascotas/', de: ['/mascotas/perros/croquetas/', '/mascotas/perros/suplementos/', '/mascotas/perros/transportadoras/', '/mascotas/perros/juguetes/', '/mascotas/perros/ropa/'] },
   { t: 'Hogar', u: '/hogar/', de: ['/hogar/salas/'] },
   { t: 'Pokémon', u: '/pokemon/', de: ['/pokemon/tarjetas-tcg/', '/pokemon/peluches/', '/pokemon/tazos/'] },
-  { t: 'Tiendas', u: '/tiendas/', de: ['/tiendas/mercado-libre/', '/tiendas/temu/', '/tiendas/honor/', '/tiendas/amazon/'] },
+  { t: 'Tiendas', u: '/tiendas/', de: ['/tiendas/mercado-libre/', '/tiendas/temu/', '/tiendas/honor/', '/tiendas/xiaomi/', '/tiendas/amazon/'] },
   { t: 'Herramientas', u: '', de: ['/precios/', '/alertas/', '/esim/', '/guias-compra/'] }
 ];
 
 (function () {
-  var LOGO = { '/tiendas/temu/': '/assets/img/tiendas/temu.png', '/tiendas/honor/': '/assets/img/tiendas/honor.svg', '/tiendas/mercado-libre/': '/logomercado-ic.png' };
+  var LOGO = { '/tiendas/temu/': '/assets/img/tiendas/temu.png', '/tiendas/honor/': '/assets/img/tiendas/honor.svg', '/tiendas/xiaomi/': '/assets/img/tiendas/xiaomi.jpg', '/tiendas/mercado-libre/': '/logomercado-ic.png' };
   var T = {
     lupa: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     tienda: '<path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10h18M9 20v-6h6v6"/>',
