@@ -966,7 +966,7 @@
           /* `aplica(p)` (opcional): un mouse no tiene tamaño de teclado; eso no es un dato que falte. */
           if ((v == null || v === '') && r.aplica && !r.aplica(ps[i])) return '<td class="cl-nd">No aplica</td>';
           if ((v == null || v === '') && r.falta) return '<td class="cl-nd">Sin dato<small>' + esc(r.falta(ps[i])) + '</small></td>';
-          if (v == null || v === '') return '<td class="cl-nd">Sin dato<small>Verifícalo en la publicación de ' + tiendaDe(ps[i]) + '</small></td>';
+          if (v == null || v === '') return '<td class="cl-nd">Sin dato<small>Verifícalo en la publicación de ' + precioDe(ps[i]) + '</small></td>';
           var win = best != null && sc[i] === best;
           if (win) wins[i].push(r);
           var n = lv(i);
