@@ -135,17 +135,51 @@ export async function pool(items, n, fn) {
 }
 
 /** ¿El motivo del fallo es culpa nuestra/de la red y no del enlace? Esos nunca tocan la base. */
-const esErrorNuestro = motivo => /^red:/.test(motivo || '') || /^http (429|5\d\d)/.test(motivo || '');
+// Un 403 es Mercado Libre cerrándonos la puerta, NO un enlace muerto (30-dic-2026). Ese día dos
+// corridas seguidas recibieron 403 a partir de ~2,400 enlaces y lo contaban como `link_roto`:
+// el freno las paró, pero con --forzar habrían RETIRADO ~3,000 enlaces vivos, y la reapertura de
+// la tarjeta por defecto daba por «vivos» a los que contestaban 403.
+const esErrorNuestro = motivo => /^red:/.test(motivo || '') || /^http (403|429|5\d\d)/.test(motivo || '');
+const esBloqueo = motivo => /^http 403/.test(motivo || '');
 /** La página no trae la tarjeta: o el enlace murió, o ML cambió la estructura (lo vigila el freno). */
 const sinTarjeta = motivo => /polycards|tarjeta destacada ilegible|tarjeta sin ids/.test(motivo || '');
 
-/** Abre el enlace, con dos reintentos cuando el fallo es de red o un 5xx. */
+// ESPERAR EL BLOQUEO EN VEZ DE SEGUIR TOCANDO LA PUERTA. Con el primer 403 todos los hilos se
+// detienen (1 min, luego 2, luego 4 como máximo) y se reintenta el mismo enlace; si el bloqueo no
+// se levanta en BLOQUEO_PRESUPUESTO, lo que falta se da por `error` sin pedirlo: seguir pidiendo
+// solo alarga el bloqueo. Un `error` nunca toca la base.
+const BLOQUEO_PRESUPUESTO = 15 * 60e3;
+const bloqueo = { hasta: 0, ronda: 0, esperado: 0, pausas: 0, rendido: false };
+export const estadoBloqueo = () => ({ ...bloqueo });
+
+/** Abre el enlace, con dos reintentos cuando el fallo es de red o un 5xx, y con pausa ante un 403. */
 export async function abrir(url) {
   let r = null;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0, b = 0; i < 3 && b < 5;) {
+    if (bloqueo.rendido) return { ok: false, motivo: 'http 403 · bloqueo de Mercado Libre: no se abrió' };
+    const falta = bloqueo.hasta - Date.now();
+    if (falta > 0) await sleep(falta);
     r = await resolverAfiliado(url).catch(e => ({ ok: false, motivo: 'red: ' + e.message }));
-    if (r.ok || !esErrorNuestro(r.motivo)) return r;
-    await sleep(1200 * (i + 1));
+    if (r.ok) { bloqueo.ronda = 0; return r; }
+    if (esBloqueo(r.motivo)) {
+      b++;
+      if (Date.now() >= bloqueo.hasta) {
+        const espera = Math.min(60e3 * 2 ** bloqueo.ronda, 4 * 60e3);
+        if (bloqueo.esperado + espera > BLOQUEO_PRESUPUESTO) {
+          bloqueo.rendido = true;
+          console.log('   ⛔ Mercado Libre sigue respondiendo 403 tras ' + Math.round(bloqueo.esperado / 60e3)
+            + ' min de pausas: lo que falta queda como error, sin pedirlo.');
+          return r;
+        }
+        bloqueo.ronda++; bloqueo.pausas++; bloqueo.esperado += espera;
+        bloqueo.hasta = Date.now() + espera;
+        console.log('   ⏸ Mercado Libre respondió 403 (bloqueo): pausa de ' + espera / 1000 + ' s y se reintenta…');
+      }
+      continue;
+    }
+    if (!esErrorNuestro(r.motivo)) return r;
+    i++;
+    await sleep(1200 * i);
   }
   return r;
 }
@@ -501,6 +535,12 @@ async function main() {
   if (frenado) {
     console.log('\n  ⛔ NO SE ESCRIBIÓ NADA EN LA BASE.');
     console.log('     Solo ' + resueltos + ' de ' + filas.length + ' productos se resolvieron bien y ' + malos + ' fallaron o se vieron caídos.');
+    const bloqueados = filas.filter(f => f.estado === 'error' && esBloqueo(f.detalle)).length;
+    if (bloqueados) {
+      console.log('     ' + bloqueados + ' de esos son un 403 de Mercado Libre: un BLOQUEO, no enlaces caídos.');
+      console.log('     No se retiró ni se borró nada. Espera una o dos horas y relánzala UNA vez:');
+      console.log('     lanzarla seguido alarga el bloqueo.');
+    }
     console.log('     Eso no son cientos de enlaces muriéndose a la vez: es la página de Mercado Libre');
     console.log('     cambiando de estructura, o un bloqueo. Mira scripts/precios-link-report.json');
     console.log('     antes de insistir. Si de verdad quieres aplicarlo tal cual, repite con --forzar.');
