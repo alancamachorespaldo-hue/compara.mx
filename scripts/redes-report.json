@@ -1,31 +1,55 @@
 {
-  "generado": "2026-12-30T03:00:27.610Z",
+  "generado": "2026-12-30T03:30:27.456Z",
   "aplicado": true,
   "cola": true,
   "version": "v27.0",
   "dia": "2026-12-29",
-  "total": 1,
+  "total": 4,
   "enCola": 75,
   "publicadas": [
     {
-      "id": "of-2026-12-29-laptops-87",
+      "id": "of-2026-12-29-resumen-tarde",
       "red": "facebook",
-      "postId": "1205859162621886_122133748497459163",
-      "url": "https://facebook.com/1205859162621886_122133748497459163",
-      "cuando": "2026-12-30T03:00:35.035Z"
+      "postId": "1205859162621886_122133750861459163",
+      "url": "https://facebook.com/1205859162621886_122133750861459163",
+      "cuando": "2026-12-30T03:30:31.835Z"
     },
     {
-      "id": "of-2026-12-29-laptops-87",
+      "id": "of-2026-12-29-resumen-tarde",
       "red": "instagram",
-      "postId": "18447036076181404",
-      "url": "https://www.instagram.com/p/18447036076181404",
-      "cuando": "2026-12-30T03:00:47.184Z"
+      "postId": "18096645716302916",
+      "url": "https://www.instagram.com/p/18096645716302916",
+      "cuando": "2026-12-30T03:30:40.036Z"
+    },
+    {
+      "id": "of-2026-12-29-celulares_iphone-apple-iphone-15-128gb",
+      "red": "facebook",
+      "postId": "1205859162621886_122133751179459163",
+      "url": "https://facebook.com/1205859162621886_122133751179459163",
+      "cuando": "2026-12-30T03:31:29.178Z"
+    },
+    {
+      "id": "of-2026-12-29-celulares_iphone-apple-iphone-15-128gb",
+      "red": "instagram",
+      "postId": "17919571974585475",
+      "url": "https://www.instagram.com/p/17919571974585475",
+      "cuando": "2026-12-30T03:31:39.349Z"
     }
   ],
   "fallidas": [],
   "rechazadas": [],
-  "omitidas": [],
+  "omitidas": [
+    {
+      "id": "of-2026-12-29-lavadoras-109",
+      "motivo": "tope de la corrida (2) alcanzado; sale en la siguiente"
+    },
+    {
+      "id": "of-2026-12-29-pokemon_tarjetas-86",
+      "motivo": "tope de la corrida (2) alcanzado; sale en la siguiente"
+    }
+  ],
   "ids": [
-    "of-2026-12-29-laptops-87"
+    "of-2026-12-29-resumen-tarde",
+    "of-2026-12-29-celulares_iphone-apple-iphone-15-128gb"
   ]
 }
