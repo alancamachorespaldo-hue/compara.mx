@@ -77,7 +77,7 @@ function lineaSeo(v, medida, clave) {
   if (cre) datos.push('creatina ' + miles(cre) + ' g');
   if (epa) datos.push('EPA ' + miles(epa) + ' mg');
   if (dha) datos.push('DHA ' + miles(dha) + ' mg');
-  if (ed > 0) datos.push('EPA+DHA ' + miles(ed) + ' mg'); else if (o3) datos.push('omega 3 ' + miles(o3) + ' mg');
+  if (ed > 0) datos.push('EPA+DHA ' + miles(ed) + ' mg'); else if (num(val.epa_dha_mg)) datos.push('EPA+DHA ' + miles(num(val.epa_dha_mg)) + ' mg'); else if (o3) datos.push('omega 3 ' + miles(o3) + ' mg');
   for (const [k, l, u] of VIT_B) { const x = num(val[k]); if (x) datos.push(l + ' ' + miles(x) + ' ' + u); }
   const elem = num(val.magnesio_elemental_mg);
   if (elem) datos.push('magnesio elemental ' + miles(elem) + ' mg');
