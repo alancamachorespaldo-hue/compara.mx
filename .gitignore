@@ -86,3 +86,10 @@ scripts/precios-honor-report.json
 # de la herramienta en esta máquina, no del proyecto.
 supabase/.temp/
 scripts/.redes-pasada.log
+
+# Historial de visitantes desde BigQuery (scripts/visitantes-bq.mjs): el recorrido de cada
+# visitante con su ciudad, y el registro que mantiene fijo su alias. NO van al repo: el repo
+# es el sitio, así que commitearlos los dejaría descargables en comparalo.mx. Se generan en
+# la máquina y se publican solo al lado del Centro, que es privado.
+scripts/visitantes.json
+scripts/.visitantes-alias.json

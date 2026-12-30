@@ -426,6 +426,8 @@ button.an-hero:hover{border-color:var(--ac)}
 /* ── Historial de visitantes ── */
 #v-visitantes .hv-nota{background:var(--warn-soft);color:var(--warn);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.5;margin-bottom:12px}
 #v-visitantes .hv-nota b{color:var(--warn)}
+#v-visitantes .hv-nota.ok{background:var(--ok-soft);color:var(--fg)}
+#v-visitantes .hv-nota.ok b{color:var(--ok)}
 #v-visitantes .hv-wrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:12px;align-items:start}
 @media (max-width:900px){#v-visitantes .hv-wrap{grid-template-columns:minmax(0,1fr)}}
 #v-visitantes .hv-filtros{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -9085,7 +9087,53 @@ var HV=null, HVsel=null, HVf={q:'',ciudad:'',rec:'',cat:'',act:'',desde:'',hasta
 var HV_MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function hvFechaLbl(fi){var s=(HV.R.fechas[fi]||'').split('-');return s.length===3?((+s[2])+' '+HV_MES[(+s[1])-1]):'';}
 
+/* visitantes.json: lo escribe scripts/visitantes-bq.mjs desde el export de GA4 a BigQuery y se
+   publica al lado del Centro. Trae el identificador real de navegador (ya convertido en alias) y
+   el de sesión, así que aquí no se reconstruye nada: cada visitante y cada sesión vienen hechos. */
+var VBQ=null;
+function hvPrepBQ(){
+  var J=VBQ, d=J.dic, R={fechas:J.fechas,desde:J.desde,hasta:J.hasta,dic:d};
+  var DEV={desktop:'Computadora',mobile:'Celular',tablet:'Tableta'};
+  var tienda={};(J.eventosTienda||[]).forEach(function(e){tienda[e]=1});
+  var inicio={};(J.marcaInicio||[]).forEach(function(e){inicio[e]=1});
+  var evT=d.evento.map(function(e){return tienda[e]?'t':''}), evIni=d.evento.map(function(e){return !!inicio[e]});
+  var arr=J.visitantes.map(function(v,i){
+    var base=String(v[0]).replace(/ \d+$/,'');
+    return {bq:true,ix:i,alias:v[0],inicial:base.charAt(0).toUpperCase(),ciudad:v[1],estado:v[2],disp:v[3],vida:v[4],seg:v[5],nuevo:!!v[6],
+      fuente:null,ses:[],dias:{},clics:0,cats:{},pags:{},clicPags:{},clicProds:{}};
+  });
+  var ses=J.sesiones.map(function(s){
+    var g=arr[s[0]];
+    var v={fi:null,ini:0,fin:0,abs:0,absFin:0,fuente:s[1],ciudad:g.ciudad,estado:g.estado,disp:g.disp,seg:s[2],num:s[3],pasos:[],pags:[],clics:0};
+    return v;
+  });
+  J.filas.forEach(function(f){
+    var v=ses[f[0]], g=arr[J.sesiones[f[0]][0]], abs=f[1]*1440+f[2];
+    if(v.fi===null){v.fi=f[1];v.ini=f[2];v.abs=abs;v.absFin=abs}
+    if(abs>v.absFin)v.absFin=abs;
+    g.dias[f[1]]=1;
+    if(evIni[f[3]])return;
+    var x=[f[1],f[2],v.fuente,g.ciudad,g.estado,g.disp,f[3],f[4],f[6],f[5]];
+    v.pasos.push(x);
+    var evn=d.evento[f[3]], pg=d.pagina[f[4]];
+    if(evn==='page_view'&&pg){var c=anCatNombre(anCat(pg));g.cats[c]=(g.cats[c]||0)+f[6];g.pags[pg]=(g.pags[pg]||0)+f[6];if(v.pags.indexOf(pg)<0)v.pags.push(pg)}
+    if(evT[f[3]]){v.clics+=f[6];g.clics+=f[6];if(pg)g.clicPags[pg]=(g.clicPags[pg]||0)+f[6];
+      if(f[5]>=0){var pr=d.producto[f[5]];g.clicProds[pr]=(g.clicProds[pr]||0)+f[6]}}
+  });
+  ses.forEach(function(v,i){if(v.fi===null)return;v.fin=v.absFin-v.fi*1440;arr[J.sesiones[i][0]].ses.push(v)});
+  arr=arr.filter(function(g){return g.ses.length});
+  arr.forEach(function(g,i){
+    g.ix=i; g.ses.sort(function(a,b){return a.abs-b.abs});
+    g.fuente=g.ses[0].fuente; g.nDias=Object.keys(g.dias).length; g.nVis=g.ses.length;
+    /* recurrente: ya había venido antes, aunque esa otra visita quede fuera de la ventana */
+    g.recurrente=g.nVis>1||(g.vida||0)>1;
+    g.primera=g.ses[0].abs; g.ultima=g.ses[g.ses.length-1].absFin;
+  });
+  return {arr:arr,R:R,bq:true,generado:J.generado,dev:d.dispositivo.map(function(x){return DEV[x]||x}),origen:d.fuente.map(anOrigen),evT:evT,prod:d.producto};
+}
+function hvSeg(s){s=s||0;if(s<60)return s+' s';var m=Math.floor(s/60);return m<60?(m+' min'+(s%60?' '+(s%60)+' s':'')):(Math.floor(m/60)+' h '+(m%60)+' min')}
 function hvPrep(){
+  if(VBQ&&VBQ.filas&&VBQ.filas.length)return hvPrepBQ();
   if(!AN||!AN.ga4||!AN.ga4.recorridos||!AN.ga4.recorridos.filas||!AN.ga4.recorridos.filas.length)return null;
   if(!AR)AR=arPrep(); if(!AR)return null;
   var R=AR.r, mapa={};
@@ -9115,7 +9163,7 @@ function hvPrep(){
     var base=R.dic.ciudad[g.ciudad]; if(base==='(sin ciudad)'||!base)base='Sin ciudad';
     cont[base]=(cont[base]||0)+1; g.alias=base+' '+cont[base]; g.inicial=base.charAt(0).toUpperCase(); g.ix=i;
   });
-  return {arr:arr, R:R};
+  return {arr:arr, R:R, dev:AR.dev, origen:AR.origen, evT:AR.evT};
 }
 
 function hvFiltrar(){
@@ -9135,7 +9183,7 @@ function hvFiltrar(){
 
 function pintarVisitantes(){
   var host=el('v-visitantes');
-  if(!AN){host.innerHTML='<div class="card" style="padding:16px"><div class="empty">Los números de GA4 todavía no han cargado. Si nunca cargan, <code>analitica.json</code> no está publicado al lado del Centro.</div></div>';return;}
+  if(!AN&&!VBQ){host.innerHTML='<div class="card" style="padding:16px"><div class="empty">Los números de GA4 todavía no han cargado. Si nunca cargan, <code>analitica.json</code> no está publicado al lado del Centro.</div></div>';return;}
   if(!HV)HV=hvPrep();
   if(!HV||!HV.arr.length){host.innerHTML='<div class="card" style="padding:16px"><div class="empty">Este <code>analitica.json</code> no trae recorridos minuto a minuto. Corre el workflow «📈 Analítica» (o <code>node scripts/analitica.mjs</code>) y vuelve a publicar el Centro.</div></div>';return;}
   var R=HV.R;
@@ -9143,7 +9191,8 @@ function pintarVisitantes(){
   var cats={};HV.arr.forEach(function(g){Object.keys(g.cats).forEach(function(c){cats[c]=1})});cats=Object.keys(cats).sort();
   var opt=function(sel,v,t){return '<option value="'+esc(v)+'"'+(sel===v?' selected':'')+'>'+esc(t)+'</option>'};
   host.innerHTML=
-    '<div class="hv-nota"><b>Datos reales, identidad aproximada.</b> Cada visitante se arma con los recorridos de GA4 agrupados por <b>origen + ciudad + dispositivo</b> ('+R.desde+' a '+R.hasta+'). La Data API no da identificador de usuario, así que dos personas con ese mismo perfil se ven como una y la recurrencia entre días es aproximada. El alias persistente de verdad (<code>user_pseudo_id</code>) llegará de BigQuery, ya activado. Nada aquí es inventado.</div>'+
+    (HV.bq?'<div class="hv-nota ok"><b>Visitantes reales, desde BigQuery.</b> Cada alias es un navegador: el mismo «'+esc(HV.arr[0].alias)+'» cada vez que vuelve, del '+anDia(R.desde)+' al '+anDia(R.hasta)+' (el envío de GA4 es diario, así que lo de hoy llega mañana). Solo México. Es anónimo: no hay nombre ni correo, y quien borra sus cookies o cambia de dispositivo aparece como visitante nuevo. Actualizado el '+esc(fecha(HV.generado))+'.</div>':
+    '<div class="hv-nota"><b>Datos reales, identidad aproximada.</b> Cada visitante se arma con los recorridos de GA4 agrupados por <b>origen + ciudad + dispositivo</b> ('+R.desde+' a '+R.hasta+'). La Data API no da identificador de usuario, así que dos personas con ese mismo perfil se ven como una y la recurrencia entre días es aproximada. El alias persistente de verdad (<code>user_pseudo_id</code>) llegará de BigQuery, ya activado. Nada aquí es inventado.</div>')+
     '<div class="hv-wrap">'+
       '<div>'+
         '<div class="hv-filtros">'+
@@ -9186,7 +9235,7 @@ function hvLista(){
       '<span class="hv-nm" style="flex:1;min-width:0">'+esc(g.alias)+
         ' <span class="chip '+(g.recurrente?'ac':'mute')+'" style="font-weight:700">'+(g.recurrente?'Recurrente':'Nuevo')+'</span>'+
         (g.clics>0?' <span class="chip amz">'+fmt(g.clics)+' clic'+(g.clics>1?'s':'')+'</span>':'')+
-        '<span class="hv-sub">'+esc(AR.dev[g.disp])+' · '+esc(AR.origen[g.fuente])+' · '+g.nVis+' visita'+(g.nVis>1?'s':'')+' · '+g.nDias+' día'+(g.nDias>1?'s':'')+'</span>'+
+        '<span class="hv-sub">'+esc(HV.dev[g.disp])+' · '+esc(HV.origen[g.fuente])+' · '+g.nVis+' visita'+(g.nVis>1?'s':'')+' · '+g.nDias+' día'+(g.nDias>1?'s':'')+'</span>'+
         (topc?'<span class="hv-chips">'+topc+'</span>':'')+
       '</span></button>';
   }).join('');
@@ -9194,17 +9243,17 @@ function hvLista(){
 
 function hvSesion(v){
   var R=HV.R, por={}, orden=[];
-  v.pasos.forEach(function(x){var k=x[1]+'|'+x[7];if(!por[k]){por[k]={min:x[1],pag:R.dic.pagina[x[7]],evs:[]};orden.push(k)}por[k].evs.push({ev:R.dic.evento[x[6]],n:x[8],tienda:AR.evT[x[6]]})});
+  v.pasos.forEach(function(x){var k=x[1]+'|'+x[7];if(!por[k]){por[k]={min:x[1],pag:R.dic.pagina[x[7]],evs:[]};orden.push(k)}por[k].evs.push({ev:R.dic.evento[x[6]],n:x[8],tienda:HV.evT[x[6]],prod:(HV.prod&&x[9]>=0)?HV.prod[x[9]]:''})});
   var pasos=orden.map(function(k){return por[k]}).sort(function(a,b){return a.min-b.min});
   var li=pasos.map(function(p,i){
     var vio=p.evs.some(function(e){return e.ev==='page_view'});
-    var chips=p.evs.filter(function(e){return e.ev!=='page_view'}).map(function(e){return '<span class="ev'+(e.tienda?' oro':'')+'">'+esc(arEvNom(e.ev))+(e.n>1?' ×'+e.n:'')+'</span>'}).join('');
-    return '<li><span class="t">'+arHora(p.min)+'</span><span class="q"><span class="ru">'+(i===0?'Llegó a ':(vio?'Pasó a ':'En '))+esc(p.pag||'—')+'</span>'+(chips?'<br>'+chips:'')+'</span></li>';
+    var chips=p.evs.filter(function(e){return e.ev!=='page_view'}).map(function(e){return '<span class="ev'+(e.tienda?' oro':'')+'">'+esc(arEvNom(e.ev))+(e.prod?' · '+esc(e.prod):'')+(e.n>1?' ×'+e.n:'')+'</span>'}).join('');
+    return '<li><span class="t">'+arHora(p.min%1440)+'</span><span class="q"><span class="ru">'+(i===0?'Llegó a ':(vio?'Pasó a ':'En '))+esc(p.pag||'—')+'</span>'+(chips?'<br>'+chips:'')+'</span></li>';
   }).join('');
-  var dur=v.fin-v.ini;
+  var dur=v.absFin-v.abs;
   return '<div class="an-v'+(v.clics?' clic':'')+'"><div class="hv-vh">'+
     '<span class="hora">'+esc(hvFechaLbl(v.fi))+' · '+arHora(v.ini)+'</span>'+
-    '<span class="mu">'+(dur?dur+' min · ':'')+v.pags.length+' '+(v.pags.length===1?'página':'páginas')+(v.clics?(' · '+v.clics+' clic a tienda'):'')+'</span>'+
+    '<span class="mu">'+(HV.bq?'por '+esc(HV.origen[v.fuente])+' · ':'')+(dur?dur+' min · ':'')+(HV.bq&&v.seg?hvSeg(v.seg)+' activo · ':'')+v.pags.length+' '+(v.pags.length===1?'página':'páginas')+(v.clics?(' · '+v.clics+' clic a tienda'):'')+'</span>'+
     '</div><ul class="an-pasos">'+li+'</ul></div>';
 }
 
@@ -9220,13 +9269,14 @@ function hvDetalle(ix){
   el('hvDet').innerHTML=
     '<div class="hv-dhead"><span class="hv-av">'+esc(g.inicial)+'</span><div><h3>'+esc(g.alias)+
       ' <span class="chip '+(g.recurrente?'ac':'mute')+'">'+(g.recurrente?'Recurrente':'Nuevo')+'</span></h3>'+
-      '<div class="hv-sub">'+esc(ciudad===estado?ciudad:ciudad+(estado?(', '+estado):''))+' · '+esc(AR.dev[g.disp])+' · llegó por '+esc(AR.origen[g.fuente])+'</div></div></div>'+
+      '<div class="hv-sub">'+esc(ciudad===estado?ciudad:ciudad+(estado?(', '+estado):''))+' · '+esc(HV.dev[g.disp])+' · llegó por '+esc(HV.origen[g.fuente])+'</div></div></div>'+
     '<div class="hv-stats">'+
       st(g.nVis,'Visitas (sesiones)')+st(g.nDias,'Días distintos')+st(fmt(g.clics),'Clics a tienda')+
-      st(esc(hvFechaLbl(p.fi))+' '+arHora(p.ini),'Primera visita')+st(esc(hvFechaLbl(u.fi))+' '+arHora(u.fin),'Última visita')+'</div>'+
+      (g.bq?st(hvSeg(g.seg),'Tiempo activo')+(g.vida?st(fmt(g.vida),'Visitas de por vida'):''):'')+
+      st(esc(hvFechaLbl(p.fi))+' '+arHora(p.ini),'Primera visita')+st(esc(hvFechaLbl(u.fi))+' '+arHora(u.fin%1440),'Última visita')+'</div>'+
     (topcats.length?'<div class="hv-sec">Intereses · categorías</div><div class="hv-ints">'+topcats.map(function(c){return '<span class="hv-int"><b>'+fmt(g.cats[c])+'</b> '+esc(c)+'</span>'}).join('')+'</div>':'')+
     (toppags.length?'<div class="hv-sec">Páginas más vistas</div><div class="hv-ints">'+toppags.map(function(pg){return '<span class="hv-int"><b>'+fmt(g.pags[pg])+'</b> '+esc(pg)+'</span>'}).join('')+'</div>':'')+
-    (clicPags.length?'<div class="hv-sec">Clics a tienda</div><div class="hv-ints">'+clicPags.map(function(pg){return '<span class="hv-int" style="background:var(--amz-soft);color:var(--amz)">🛒 <b>'+fmt(g.clicPags[pg])+'</b> '+esc(pg)+'</span>'}).join('')+'</div><div class="sm" style="margin-top:5px">El producto exacto del clic no viaja en estos datos (solo la página); llegará con los parámetros de evento de BigQuery.</div>':'')+
+    (clicPags.length?'<div class="hv-sec">Clics a tienda</div><div class="hv-ints">'+clicPags.map(function(pg){return '<span class="hv-int" style="background:var(--amz-soft);color:var(--amz)">🛒 <b>'+fmt(g.clicPags[pg])+'</b> '+esc(pg)+'</span>'}).join('')+'</div>'+(g.bq?(Object.keys(g.clicProds).length?'<div class="hv-sec">Productos a los que dio clic</div><div class="hv-ints">'+Object.keys(g.clicProds).sort(function(a,b){return g.clicProds[b]-g.clicProds[a]}).map(function(pr){return '<span class="hv-int"><b>'+fmt(g.clicProds[pr])+'</b> '+esc(pr)+'</span>'}).join('')+'</div>':''):'<div class="sm" style="margin-top:5px">El producto exacto del clic no viaja en estos datos (solo la página); llegará con los parámetros de evento de BigQuery.</div>'):'')+
     '<div class="hv-sec">Línea de tiempo · '+g.nVis+' sesion'+(g.nVis>1?'es':'')+'</div><div class="hv-tl">'+ses+'</div>';
 }
 
@@ -9599,6 +9649,10 @@ fetch('datos.json').then(function(r){
   anPer=store('anPer')||'7d';
   fetch('analitica.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})
     .then(function(j){if(j)anUsar(j,'archivo');else if(VIEW==='analitica'&&!AN)pintarAnalitica()});
+  // Historial de visitantes desde BigQuery (scripts/visitantes-bq.mjs). Si no está, la vista usa
+  // la aproximación con los recorridos de analitica.json y lo dice.
+  fetch('visitantes.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+    .then(function(j){if(j&&j.filas&&j.visitantes){VBQ=j;HV=null;HVsel=null;if(VIEW==='visitantes')pintarVisitantes()}});
   // Inventario de Amazon: el archivo publicado al lado, o lo último que se cargó a mano.
   fetch('amazon.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})
     .then(function(j){
