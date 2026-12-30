@@ -35,7 +35,7 @@
     aceite_linaza_mg: 'Aceite de linaza (mg)', aceite_oregano_mg: 'Aceite de orégano (mg)', aceite_semilla_negra_mg: 'Aceite de semilla negra (mg)',
     epa_mg: 'EPA (mg)', dha_mg: 'DHA (mg)', epa_dha_mg: 'EPA + DHA (mg)', otros_omega3_mg: 'Otros omega 3 (mg)', otros_acidos_grasos_mg: 'Otros ácidos grasos (mg)',
     omega3_mg: 'Omega 3 (mg)', omega6_mg: 'Omega 6 (mg)', omega9_mg: 'Omega 9 (mg)', ala_mg: 'ALA (mg)', fosfolipidos_mg: 'Fosfolípidos (mg)',
-    astaxantina_mg: 'Astaxantina (mg)', coenzima_q10_mg: 'Coenzima Q10 (mg)', colina_mg: 'Colina (mg)',
+    astaxantina_mg: 'Astaxantina (mg)', resveratrol_mg: 'Resveratrol (mg)', aceite_omega3_mg: 'Aceite de omega 3 (mg)', coenzima_q10_mg: 'Coenzima Q10 (mg)', colina_mg: 'Colina (mg)',
     esteres_esteroles_vegetales_mg: 'Ésteres de esteroles vegetales (mg)', beta_sitosterol_mg: 'Beta-sitosterol (mg)',
     epa_krill_mg: 'EPA de krill (mg)', dha_krill_mg: 'DHA de krill (mg)', epa_pescado_mg: 'EPA de pescado (mg)', dha_pescado_mg: 'DHA de pescado (mg)',
     // proteína
@@ -104,7 +104,9 @@
     var cuadra = serv && (!p.porciones || Math.round(Number(p.porciones)) === Math.round(serv));
     var pr = priceFn && cuadra && !n.kit ? /* n.kit: el precio incluye otro producto */ priceFn(p) : null;
     var epadha = (Number(n.valores && n.valores.epa_mg) || 0) + (Number(n.valores && n.valores.dha_mg) || 0);
+    if (num(n.porcion) === 100 && n.medida === 'g') por = null; // tabla por 100 g, sin porción definida
     var cps = (pr && serv) ? pr / Math.round(serv) : null; // porciones enteras, igual que la tarjeta
+    if (!epadha) epadha = Number(n.valores && n.valores.epa_dha_mg) || 0; // la tabla los da sumados
     var cpg = (cps != null && epadha > 0) ? cps / epadha * 1000 : null;
     var eco = '';
     if (cps != null) eco += '<li><b>Costo por porción:</b> ' + peso(cps) + '</li>';
@@ -122,7 +124,7 @@
           '<div class="cl-nutri-data">' +
             (porcTxt ? '<p class="cl-nutri-porc">' + porcTxt + '</p>' : '') +
             (n.aviso ? '<p class="cl-nutri-aviso"><b>Ojo:</b> ' + esc(n.aviso) + '</p>' : '') +
-            (rows ? '<table class="cl-nutri-tbl"><caption>Por porción</caption><tbody>' + rows + '</tbody></table>' : '') +
+            (rows ? '<table class="cl-nutri-tbl"><caption>' + (num(n.porcion) === 100 && n.medida === 'g' ? 'Por 100 g' : 'Por porción') + '</caption><tbody>' + rows + '</tbody></table>' : '') +
             (eco ? '<ul class="cl-nutri-eco">' + eco + '</ul>' : '') +
             (vit ? '<p class="cl-nutri-x"><b>Vitaminas:</b> ' + vit + '</p>' : '') +
             (ing ? '<p class="cl-nutri-x"><b>Ingredientes:</b> ' + ing + '</p>' : '') +
