@@ -107,6 +107,100 @@ function seoSection(clave, titulo, verif, medida) {
     '</section>';
 }
 
+/** Número de una etiqueta contando el 0 como dato (num() lo descarta). null = la tabla no lo declara. */
+const cero = v => { if (v == null || v === '') return null; const n = Number(String(v).replace(/[^\d.]/g, '')); return isFinite(n) ? n : null; };
+const mediana = a => { const o = a.filter(x => x != null).sort((x, y) => x - y); return o.length ? o[o.length >> 1] : null; };
+const edTotal = v => edDe(v) || num(v.epa_dha_mg);
+const totalB = v => VIT_B.filter(([k]) => num(v[k]) || (k === 'vitamina_b9_mcg' && num(v.folato_efd_mcg))).length;
+
+/**
+ * «¿Qué … te conviene según lo que buscas?»: criterios de comparación con cuentas hechas sobre las
+ * etiquetas. Son criterios de compra, NO de salud: no se dice para qué sirve ni cuánto tomar. Sin nombres
+ * de producto, porque este bloque no se reescribe a diario y un producto puede dejar de venderse.
+ */
+function objetivos(clave, verif) {
+  const V = verif.map(v => ({ n: v.nutri, v: v.nutri.valores || {}, p: num(v.nutri.porcion) }));
+  const cuenta = f => V.filter(f).length, N = V.length;
+  const b = t => '<strong>' + t + '</strong>';
+  if (clave === 'creatina') {
+    const kcal = V.filter(x => cero(x.v.energia_kcal) != null);
+    return ['creatina', [
+      ['Quieres 5 g de creatina por porción', b(cuenta(x => num(x.v.creatina_g) === 5) + ' de ' + N) + ' etiquetas dan 5 g por porción. Las demás dan menos.'],
+      ['Prefieres cápsulas o gomitas', 'mira cuántas piezas son una porción: ahí es donde un envase que parece grande se acaba antes.'],
+      ['Cuidas calorías o azúcar', 'de las ' + kcal.length + ' que declaran su energía, ' + b(kcal.filter(x => cero(x.v.energia_kcal) === 0).length) + ' dicen 0 kcal. La mayoría de las otras son de sabor.'],
+      ['Quieres gastar menos', 'ordena por «Menor costo/porción». Lo calculamos con las porciones de la etiqueta.'],
+    ]];
+  }
+  if (clave === 'complejo_b') {
+    const b12 = V.map(x => num(x.v.vitamina_b12_mcg)).filter(Boolean).sort((a, c) => a - c);
+    return ['complejo B', [
+      ['Buscas las 8 vitaminas B', b(cuenta(x => totalB(x.v) === 8) + ' de ' + N) + ' etiquetas declaran las ocho. En las demás no aparece alguna, aunque el frasco diga «complejo B».'],
+      ['Te importa la B12', 'va de ' + b(miles(b12[0]) + ' a ' + miles(b12[b12.length - 1]) + ' µg') + ' por porción, y la mitad trae ' + miles(mediana(b12)) + ' µg o menos. Es donde más cambian entre sí.'],
+      ['Quieres una sola toma al día', b(cuenta(x => x.p === 1)) + ' dan todo lo de su etiqueta en una cápsula o tableta; el resto pide dos o más.'],
+      ['Quieres gastar menos', 'ordena por «Menor costo por porción» y revisa que la porción sea la que de verdad vas a tomar.'],
+    ]];
+  }
+  if (clave === 'magnesio') {
+    const el = V.map(x => num(x.v.magnesio_elemental_mg)).filter(Boolean).sort((a, c) => a - c);
+    return ['magnesio', [
+      ['Quieres saber cuánto magnesio trae de verdad', 'busca el magnesio elemental. Solo ' + b(el.length + ' de ' + N) + ' etiquetas lo declaran; las otras dan el peso del compuesto (citrato, glicinato…), que siempre es mayor, o no lo aclaran.'],
+      ['Comparas cantidades', 'entre las que sí lo dicen, la mitad está en ' + b(miles(mediana(el)) + ' mg') + ' de magnesio elemental o menos por porción.'],
+      ['Buscas una forma en particular', 'filtra por citrato, glicinato, treonato u otra, y confirma en la tabla que sea la que más pesa: muchas son mezclas.'],
+      ['Quieres tomar pocas cápsulas', 'mira la porción antes que el frasco. En ' + b(cuenta(x => x.p > 0 && x.p <= 2 && /capsulas|tabletas/.test(x.n.medida || CATEGORIAS.magnesio.nutriPorcion || ''))) + ' etiquetas la porción es de una o dos piezas.'],
+    ]];
+  }
+  if (clave === 'proteina') {
+    const P = V.filter(x => x.p && x.p <= 60 && num(x.v.proteinas_g)), az = P.filter(x => cero(x.v.azucares_g) != null);
+    return ['proteína', [
+      ['Quieres más proteína por porción', b(P.filter(x => num(x.v.proteinas_g) >= 25).length + ' de ' + P.length) + ' etiquetas con porciones de hasta 60 g dan 25 g o más.'],
+      ['Buscas un polvo más concentrado', 'divide la proteína entre los gramos de la porción. Solo ' + b(P.filter(x => num(x.v.proteinas_g) / x.p >= .8).length) + ' llegan a 80 g de proteína por cada 100 g de polvo.'],
+      ['Cuidas el azúcar', 'de las ' + az.length + ' que lo declaran, ' + b(az.filter(x => cero(x.v.azucares_g) <= 1).length) + ' traen 1 g o menos por porción.'],
+      ['Quieres sumar calorías', 'los ganadores de peso traen porciones mucho más grandes: compáralos entre ellos, no contra una proteína aislada.'],
+      ['Quieres gastar menos', 'ordena por «Menor costo por 25 g de proteína», que iguala botes de distinto tamaño.'],
+    ]];
+  }
+  if (clave === 'omega3') {
+    const E = V.map(x => ({ ...x, ed: edTotal(x.v) })).filter(x => x.ed).sort((a, c) => a.ed - c.ed);
+    const una = E.filter(x => x.p === 1), kr = E.filter(x => num(x.v.aceite_krill_mg));
+    return ['omega 3', [
+      ['Quieres más EPA y DHA por porción', 'suma los dos, no el total de aceite. ' + b(E.filter(x => x.ed >= 1000).length + ' de ' + E.length) + ' etiquetas llegan a 1,000 mg; la mitad trae ' + miles(mediana(E.map(x => x.ed))) + ' mg o menos.'],
+      ['Quieres tomar una sola cápsula', b(una.length) + ' tienen porción de una pieza, y van de ' + miles(una[0].ed) + ' a ' + miles(una[una.length - 1].ed) + ' mg de EPA + DHA.'],
+      ['Te interesa el DHA', b(E.filter(x => num(x.v.dha_mg) && num(x.v.dha_mg) >= (num(x.v.epa_mg) || 0)).length || 'Ninguna') + ' de las que separan los dos trae tanto DHA como EPA. Compara su renglón, no solo la suma.'],
+      ['Te interesa el aceite de krill', 'traen de ' + b(miles(kr[0].ed) + ' a ' + miles(kr[kr.length - 1].ed) + ' mg') + ' de EPA + DHA por porción. Los de pescado suelen traer más.'],
+      ['Quieres gastar menos', 'ordena por «Menor costo por 1 g de EPA+DHA», no por el precio del frasco.'],
+    ]];
+  }
+  return null;
+}
+
+function objetivoSection(clave, verif, faq) {
+  const o = objetivos(clave, verif); if (!o) return '';
+  return '<section class="cmx-histxt cmx-nutri-obj" aria-labelledby="cmx-obj-h">' +
+    '<h2 id="cmx-obj-h">¿Qué ' + o[0] + ' te conviene según lo que buscas?</h2>' +
+    '<p>Siempre que se puede, comparamos con la <strong>tabla nutrimental de la etiqueta</strong> y no con lo que promete el anuncio. Creemos que es el dato más confiable para comparar, y así puedes elegir según tu objetivo:</p>' +
+    '<ul class="cmx-nutri-list">' + o[1].map(([a, t]) => '<li><strong>' + a + ':</strong> ' + t + '</li>').join('') + '</ul>' +
+    (faq ? '<p><strong>' + escHtml(faq.pregunta) + '</strong> ' + escHtml(faq.respuesta) + '</p>' : '') +
+    '<p class="cmx-nutri-nota">Cuentas hechas con las etiquetas que leímos. Sirven para comparar productos, no son consejo médico.</p></section>';
+}
+
+/** Portada /suplementos/: cuántas etiquetas leímos por categoría y qué comparar en cada una. */
+function hubSection(L) {
+  const med = (c, f) => miles(mediana(L[c].map(x => f(x.nutri.valores || {})).filter(Boolean)));
+  const b12 = L.complejo_b.map(x => num(x.nutri.valores?.vitamina_b12_mcg)).filter(Boolean).sort((a, b) => a - b);
+  const total = Object.values(L).reduce((s, a) => s + a.length, 0);
+  const fila = (url, n, c, que, hall) => '<tr><th scope="row"><a href="/suplementos/' + url + '/">' + n + '</a></th><td>' + (c ? miles(L[c].length) : 'Aún no') + '</td><td>' + que + '</td><td>' + hall + '</td></tr>';
+  return '<section class="hub-sec hub-nutri" aria-labelledby="hub-nutri-h"><div class="hub-head"><h2 class="bar" id="hub-nutri-h">Comparamos con la etiqueta, no con el anuncio</h2></div>' +
+    '<p>Hemos leído la tabla nutrimental de <strong>' + miles(total) + ' suplementos</strong> a la venta en Mercado Libre, foto por foto. Creemos que es el dato más confiable para comparar: dice cuánto trae cada porción, y no solo lo que promete el frente del envase. Con eso puedes elegir según tu objetivo: más proteína, menos azúcar, menos cápsulas al día o gastar menos por porción.</p>' +
+    '<div class="hub-nutri-t"><table><thead><tr><th scope="col">Suplemento</th><th scope="col">Etiquetas leídas</th><th scope="col">Qué conviene comparar</th><th scope="col">Lo que encontramos</th></tr></thead><tbody>' +
+    fila('proteina', 'Proteína', 'proteina', 'Proteína, azúcar y calorías por porción', 'Lo más común ronda los ' + med('proteina', v => Math.round(num(v.proteinas_g)) || null) + ' g de proteína por porción') +
+    fila('creatina', 'Creatina', 'creatina', 'Gramos de creatina por porción', L.creatina.filter(x => num(x.nutri.valores?.creatina_g) === 5).length + ' dan 5 g por porción') +
+    fila('magnesio', 'Magnesio', 'magnesio', 'Magnesio elemental y forma', 'Solo ' + L.magnesio.filter(x => num(x.nutri.valores?.magnesio_elemental_mg)).length + ' dicen cuánto magnesio elemental traen') +
+    fila('omega3', 'Omega 3', 'omega3', 'EPA + DHA, no el total de aceite', 'La mitad trae ' + med('omega3', edTotal) + ' mg de EPA + DHA o menos por porción') +
+    fila('complejo-b', 'Complejo B', 'complejo_b', 'Las 8 vitaminas y la B12', 'La B12 va de ' + miles(b12[0]) + ' a ' + miles(b12[b12.length - 1]) + ' µg por porción') +
+    fila('vitamina-d', 'Vitamina D', null, 'UI por porción y si trae K2', 'Por ahora con datos del vendedor') +
+    '</tbody></table></div><p class="cmx-nutri-nota">Cuando un producto no enseña su tabla, lo decimos («Datos del vendedor») y va al final de la lista. Leemos lo que declara la etiqueta; no hacemos análisis de laboratorio ni damos consejo médico.</p></section>';
+}
+
 /** El texto exacto de la pregunta de FAQ (para ponerla y para quitarla cuando el candado se apaga). */
 function faqPregunta(clave, titulo) { return clave === 'proteina' ? '¿Cuántos gramos de proteína trae una porción de proteína en polvo?' : '¿Qué ' + titulo.toLowerCase() + ' tiene más EPA y DHA por porción?'; }
 
@@ -178,7 +272,7 @@ for (const [clave, c] of cats) {
   // 2) Bloque SEO estático (Fase 4): vacío si no se publica
   const reSeo = /<!-- cmx-nutri:start[\s\S]*?cmx-nutri:end -->/;
   if (reSeo.test(html)) {
-    const cuerpo = (publicar && verif.length) ? '\n      ' + seoSection(clave, c.titulo, verif, c.nutriPorcion) + '\n      ' : '\n      ';
+    const cuerpo = (publicar && verif.length) ? '\n      ' + objetivoSection(clave, verif, faqDatos(clave, c.titulo, verif)) + '\n      ' + seoSection(clave, c.titulo, verif, c.nutriPorcion) + '\n      ' : '\n      ';
     const nuevo = '<!-- cmx-nutri:start (lo escribe scripts/sync-nutrimental-paginas.mjs; no editar a mano) -->' +
       cuerpo + '<!-- cmx-nutri:end -->';
     html = html.replace(reSeo, () => nuevo);
@@ -199,6 +293,19 @@ for (const [clave, c] of cats) {
   huboCambio = true;
   if (aplicar) { writeFileSync(abs, html); console.log('✓ ' + clave + ': ' + estado + ' · ' + saltados + ' sin verificar fuera'); }
   else console.log('• ' + clave + ': ' + estado + ' (dry-run)');
+}
+
+// Portada de suplementos: siempre con las cinco categorías, aunque se haya pedido una sola.
+{
+  const abs = join(RAIZ, 'suplementos/index.html'), re = /<!-- cmx-nutri-hub:start[\s\S]*?cmx-nutri-hub:end -->/;
+  const html = readFileSync(abs, 'utf8'), L = {};
+  for (const k of ['proteina', 'creatina', 'magnesio', 'omega3', 'complejo_b']) {
+    L[k] = CATEGORIAS[k]?.nutriPublicar ? (BASE[k] || []).filter(b => b.nutri?.verificado && b.activo !== false && !b._eliminado && ((b.linkML && !b.pausaML) || b.linkAmz)) : [];
+  }
+  if (re.test(html) && Object.values(L).every(a => a.length)) {
+    const nuevo = html.replace(re, () => '<!-- cmx-nutri-hub:start (lo escribe scripts/sync-nutrimental-paginas.mjs; no editar a mano) -->\n' + hubSection(L) + '\n<!-- cmx-nutri-hub:end -->');
+    if (nuevo !== html) { huboCambio = true; if (aplicar) writeFileSync(abs, nuevo); console.log((aplicar ? '✓' : '•') + ' portada de suplementos'); }
+  }
 }
 
 if (!aplicar && huboCambio) console.log('\nDry-run. Vuelve a correr con --aplicar para escribir.');
