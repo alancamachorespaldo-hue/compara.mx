@@ -282,6 +282,34 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   crear, así que el Centro deja «Dar de alta». **No vale para iPhone ni Android**: ahí la familia
   sí es ficha editorial (chip, USB, zoom, los saltos de precio) y crearla de oficio la dejaría
   medio vacía.
+- **XIAOMI, TIENDA OFICIAL (29-dic-2026).** Va en `ofertas[]` como HONOR y usa su mismo lugar en la tarjeta
+  (`MARCA_IC` de `cmx-list.js`). `precios-xiaomi.mjs` lee precio y existencias de go.buy.mi.com (el `in_stock` del
+  feed es 1 en todo, también en lo agotado) y corre en `precios-honor.yml`. Elige el color más barato con
+  existencias y cambia el enlace a ese color. Se agrega a un producto ya publicado con
+  `--vincular=<categoria>:<id>=<gid>`, solo si es el mismo modelo, RAM y capacidad; una «Versión Global» no lo es.
+  Los enlaces de Awin viven en `scripts/xiaomi-enlaces.json`. Evento `affiliate_click_xiaomi`, que sí suma a
+  «clics a tienda». Prohíben los anuncios de pago (buscadores, Facebook Ads y Google Ads).
+- `alta-xiaomi.mjs [--aplicar]` — da de alta en `/celulares/android/` los celulares que Xiaomi vende HOY y que no
+  tienen su botón (29-dic-2026). Las características salen de `scripts/xiaomi-fichas.json`, leídas a mano de la ficha
+  oficial de mi.com/mx; un modelo que no esté ahí se reporta y no entra. Una versión que ya estaba recibe la oferta, y si
+  se había retirado porque murió su enlace de Mercado Libre, vuelve solo con Xiaomi. Se puede repetir sin duplicar.
+  Precio y existencias diarias: `precios-xiaomi.mjs`, en la misma corrida que HONOR (`precios-honor.yml`).
+- `alta-xiaomi-tablets.mjs [--aplicar]` — lo mismo en `/tecnologia/tablets/` (29-dic-2026): una tarjeta por modelo y RAM con sus
+  capacidades. Lee `tablets` de `xiaomi-fichas.json`; `ligar` dice qué versión ya estaba publicada. En `xiaomi-enlaces.json`
+  las tablets llevan `tablet: true`, y `grupo` separa un paquete (tablet con teclado) de la tablet sola.
+- `alta-xiaomi-planas.mjs --tipo=relojes|audifonos|televisiones|freidoras|streaming [--solo=modelo,…] [--aplicar]` — lo mismo en esas
+  páginas (29-dic-2026): una tarjeta por modelo, con el color más barato. Lee la clave del tipo en `xiaomi-fichas.json`; ahí `ligar`
+  es `{ id nuestro: gid del mismo color }`. En `xiaomi-enlaces.json` llevan `reloj`, `audifono`, `tele`, `freidora` o `stream` y no tienen `ram` ni
+  `gb`. La batería es la máxima que anuncia la marca; en audífonos, la total con el estuche.
+  Las fichas de las televisiones agotadas ya están escritas: cuando vuelvan a tener existencias, basta con repetir la corrida.
+  Dos freidoras (Dual Zone 10L y Smart 6.5L) no tienen ficha a propósito: mi.com dice 220-240 V y en México son 127 V.
+- **MANDA LA TIENDA MÁS BARATA, Y CADA TIENDA TIENE SU HISTORIAL (29-dic-2026, decisión de Alan).** En `cmx-list.js`
+  `price()` es el más bajo entre Mercado Libre y HONOR o Xiaomi (precio grande, primer botón, orden, filtro y
+  comparativa); `priceML()` es solo el de Mercado Libre, y con él van el veredicto y los avisos. A igual precio gana
+  Mercado Libre, y una oferta sin leer hace más de 3 días no se pone primero. `historico-tiendas.mjs` guarda el
+  precio diario de HONOR y Xiaomi en `scripts/historico-tiendas.json` (corre en `precios-honor.yml`) y
+  `generar-historico.js` lo publica como `otras.<tienda>`: nunca se mezcla con la serie de Mercado Libre. La ventana
+  dibuja la segunda línea con 7 días registrados.
 - `_honor-especs.js` — **la regla única para leer las características de un producto de HONOR
   desde su NOMBRE**, que es casi lo único que da el feed de Awin (`specifications` es marketing).
   Hasta dic-2026 solo se leían RAM, capacidad y color, así que las 11 tablets y las 5 laptops de
@@ -564,7 +592,13 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   `link_otro` por parecido que sea el nombre, porque «DM200» y «DM250» casi se llaman igual. `revivir-enlaces.mjs`
   usa lo mismo. Las características salen de la descripción del anuncio (`/items/{itemId}/description` responde 200) y
   se revisaron a mano: lo que no dice queda «Sin dato», nunca «No». No lleva `descubrir`: el alta es por enlaces de
-  Alan. Las de outlet llevan `outlet`, `anio` y «· Outlet» en el nombre. Fotos en `-F.webp`, una por moto.
+  Alan. Las de outlet llevan `outlet`, `anio` y «· Outlet» en el nombre.
+- **Fotos que se amplían (`cfg.fotos`, 29-dic-2026, pedido de Alan).** Si la página da `fotos(p)` → lista de direcciones, la tarjeta
+  enseña hasta tres miniaturas y tocar una foto abre el visor (`ampliar()` de `cmx-list.js`) con el botón de la tienda y su precio,
+  en vez de llevar a la tienda. Hoy solo Motos: la página guarda `fotos` (números de foto; la primera es la de `imagen`) y la base
+  `_mlFotos`. Salen de la galería del anuncio, elegidas a mano: de lado, de frente, tablero y detalles; nunca garantías, mapas ni
+  promociones. La galería NO está en la API ni en el enlace de afiliado: se lee abriendo cada anuncio en el Chrome de Alan, despacio
+  (tras unas 110 seguidas Mercado Libre pide verificación; ahí se para). Evento `foto_ampliar`.
 - **El botón de avisos dice «Recibir aviso si baja» (28-dic-2026)**, con el icono `baja`, y encendido «Aviso
   activado». Antes «Avísame si baja» se leía como que la persona tenía que avisarnos.
 - `sync-guias-retirados.js [--aplicar] [--guia=<trozo de la ruta>]` — **un producto que se muere no
@@ -840,7 +874,7 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   bicis» — adivinar el género por la terminación falla en cuatro de 29) y `_faq-ld.js` (meter o
   quitar una pregunta del `FAQPage`; solo toca páginas que YA tienen uno, y descarta el cambio
   si el JSON no parsea: un JSON-LD roto se lleva por delante el Article y el BreadcrumbList).
-- `generar-tiendas.mjs [--dry-run]` — escribe `/tiendas/`, `/tiendas/{mercado-libre,temu,honor,amazon}/`,
+- `generar-tiendas.mjs [--dry-run]` — escribe `/tiendas/`, `/tiendas/{mercado-libre,temu,honor,xiaomi,amazon}/`,
   `/precios/` (portada del historial) y dos bloques del inicio entre marcadores: `cmx-tiendas` (la franja de
   tiendas) y `cmx-ejemplo` (la curva real). **No se editan a mano**: se cambia el script. Las cuentas salen de
   las páginas de hoy; corre en `precios-por-link.yml` antes de `sync-site.js`. Sin enlaces de afiliado, y
@@ -1151,7 +1185,7 @@ en un panel, el panel es el Centro.
 | Gestión Productos (gestor) | https://claude.ai/artifact/BTt8aRBCUZQNWvGAS81rTt | `scripts/admin-artifact.html` (desde `admin-template.html` con `generar-admin.js`) | **retirado como panel.** Se sigue generando y no se ha borrado, pero no se le manda a Alan |
 
 Republicar el Centro: `node scripts/generar-centro.js` y publicar `scripts/centro-control.html`
-con `files: {"datos.json": "scripts/centro-datos.json", "imagenes.json": "scripts/centro-imagenes.json",
+con `files: {"datos.json": "scripts/centro-datos.json", "imagenes.json": "scripts/centro-imagenes/indice.json",
 "analitica.json": "scripts/analitica.json", "bandeja-ids.json": "scripts/centro-bandeja-ids.json"}`
 sobre esa URL, **más un archivo por categoría de la
 bandeja**: cada `scripts/centro-bandeja/<clave>.json` va como `bandeja-<clave>.json` (31 hoy; el
@@ -1169,7 +1203,9 @@ republicar** (lo exige la herramienta y evita pisar lo que Alan haya guardado de
 **El Centro va aligerado (29-dic-2026).** `datos.json` no lleva los campos vacíos: `_vacios` dice cuáles eran y
 `reponerVacios()` los devuelve al cargar; quien lea `centro-datos.json` desde un script no debe comparar con `=== null`.
 En `imagenes.json` una foto repetida va una vez y las demás dicen `=<clave>`; las URL de origen viven aparte, en
-`centro-imagenes-fuentes.json` (sin commit). Ese día salieron de la bandeja 9,046 fichas que el generador de afiliados ya
+`centro-imagenes-fuentes.json` (sin commit). **Las fotos se publican en partes**: `scripts/centro-imagenes/indice.json` como
+`imagenes.json` y cada `N.json` como `imagenes-N.json` (unos 3 MB; un solo archivo de 12 MB no subía con la red lenta). Si un
+publish «could not be attached», mandar los archivos por tandas, el índice al final. Ese día salieron de la bandeja 9,046 fichas que el generador de afiliados ya
 había rechazado (`_afiliadoEstado: 'no_apto'` sin enlace): quedan como lápida, así que no se vuelven a buscar.
 
 **`bandeja-ids.json`, y por qué es obligatorio (21-dic-2026).** Lo que capturas en la bandeja

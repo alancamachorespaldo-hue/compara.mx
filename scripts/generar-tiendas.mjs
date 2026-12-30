@@ -4,7 +4,7 @@
  *
  * Escribe enteras, y no se editan a mano:
  *   /tiendas/                 qué tiendas compara el sitio y qué se puede hacer con cada una
- *   /tiendas/mercado-libre/   /tiendas/temu/   /tiendas/honor/   /tiendas/amazon/
+ *   /tiendas/mercado-libre/   /tiendas/temu/   /tiendas/honor/   /tiendas/xiaomi/   /tiendas/amazon/
  *   /precios/                 portada de las páginas de historial de cada producto
  * y, entre marcadores, dos bloques del inicio: `cmx-tiendas` (la franja de tiendas del hero)
  * y `cmx-ejemplo` (la curva real de la sección de herramientas).
@@ -21,7 +21,7 @@
  *   · Amazon: sin precios, sin historial y sin avisos (su política). Solo se enlazan sus guías.
  *   · Temu: logo sin alterar, sin insinuar respaldo, y se dice que no hay avisos por correo.
  *   · eSIM: sin precios junto a las marcas (términos de Simbye).
- *   · HONOR: solo cuenta lo comprobado como disponible (`estado: 'disponible'`).
+ *   · HONOR y Xiaomi: solo cuenta lo comprobado como disponible (`estado: 'disponible'`).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,28 +68,32 @@ for (const [clave, c] of Object.entries(CATEGORIAS)) {
   if (!r || !r.ok) { console.warn(`  · ${clave}: no se pudo leer su lista (${r && r.motivo})`); continue; }
   const file = DESTINO[clave] || c.file;
   const html = leer(c.file), pausas = pausasDe(html, c.file);
-  const ml = [], honor = [];
+  const ml = [], honor = [], xiaomi = [];
   for (const p of r.datos) {
     for (const v of (p.variantes && p.variantes.length ? p.variantes.map((x) => ({ ...p, ...x, nombre: x.nombre || p.nombre, idPagina: p.id || p.modeloBase })) : [p])) {
       const q = trasPausa(v, pausas[v.id]);
       if (!q) continue;
       const precio = typeof q.precioML === 'number' ? q.precioML : typeof q.precio === 'number' ? q.precio : null;
       if (q.linkML && precio) ml.push(precio);
-      const o = (q.ofertas || []).find((x) => x.tienda === 'honor' && x.estado === 'disponible' && x.link && typeof x.precio === 'number');
-      if (o) honor.push({ id: q.idPagina ?? q.id, nombre: q.nombre, img: q.imagen || q.img || (p.variantes && p.imagen), precio: o.precio, ml: q.linkML ? precio : null });
+      for (const [t, lista] of [['honor', honor], ['xiaomi', xiaomi]]) {
+        const o = (q.ofertas || []).find((x) => x.tienda === t && x.estado === 'disponible' && x.link && typeof x.precio === 'number');
+        if (o) lista.push({ fecha: o.fecha, id: q.idPagina ?? q.id, nombre: q.nombre, img: q.imagen || q.img || (p.variantes && p.imagen), precio: o.precio, ml: q.linkML ? precio : null });
+      }
     }
   }
   const temu = temuDe(leer(file));
   const [, plural] = nombresDe(clave, c.titulo);
-  cats.push({ clave, titulo: c.titulo, plural, url: '/' + file.replace('index.html', ''), ml, honor, temu });
+  cats.push({ clave, titulo: c.titulo, plural, url: '/' + file.replace('index.html', ''), ml, honor, xiaomi, temu });
 }
 const conTemu = cats.filter((c) => c.temu.length).sort((a, b) => b.temu.length - a.temu.length);
 const conHonor = cats.filter((c) => c.honor.length);
-const nML = suma(cats, (c) => c.ml.length), nTemu = suma(cats, (c) => c.temu.length), nHonor = suma(cats, (c) => c.honor.length);
+const conXiaomi = cats.filter((c) => c.xiaomi.length).sort((a, b) => b.xiaomi.length - a.xiaomi.length);
+const nML = suma(cats, (c) => c.ml.length), nTemu = suma(cats, (c) => c.temu.length), nHonor = suma(cats, (c) => c.honor.length), nXiaomi = suma(cats, (c) => c.xiaomi.length);
 if (nML < 500 || cats.length < 20) { console.error(`Solo salen ${nML} productos en ${cats.length} categorías: algo se leyó mal, no se escribe nada.`); process.exit(1); }
 
 const hist = json('scripts/historico-precios.json');
 const HOY = hist.fechas[hist.fechas.length - 1];
+const fechaXiaomi = conXiaomi.flatMap((c) => c.xiaomi.map((p) => p.fecha)).filter(Boolean).sort().pop() || HOY;
 const fechaTemu = conTemu.flatMap((c) => c.temu.map((p) => p.of.fecha)).sort().pop() || HOY;
 
 const esim = json('assets/data/esim/destinos.json');
@@ -168,6 +172,7 @@ const LOGO = {
   ml: '<img src="/logomercado-ic.png" alt="" width="44" height="30" loading="lazy">',
   temu: '<img src="/assets/img/tiendas/temu.png" alt="" width="40" height="40" loading="lazy">',
   honor: '<img src="/assets/img/tiendas/honor.svg" alt="" width="84" height="16" loading="lazy">',
+  xiaomi: '<img src="/assets/img/tiendas/xiaomi.jpg" alt="" width="71" height="40" loading="lazy">',
   amazon: '<img src="/logoamazon.png" alt="" width="76" height="24" loading="lazy">',
   esim: svg('<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/>', 34),
 };
@@ -175,6 +180,7 @@ const T = [
   { id: 'ml', nombre: 'Mercado Libre', url: '/tiendas/mercado-libre/', corto: `${num(nML)} productos`, desc: `${num(nML)} productos en ${cats.filter((c) => c.ml.length).length} categorías, con historial de precios y avisos cuando bajan.` },
   { id: 'temu', nombre: 'Temu', url: '/tiendas/temu/', corto: `${num(nTemu)} productos`, desc: `${num(nTemu)} productos en ${conTemu.length} categorías, en la misma lista que los de Mercado Libre.` },
   { id: 'honor', nombre: 'HONOR', url: '/tiendas/honor/', corto: 'Tienda oficial', desc: `La tienda oficial de HONOR en México: ${num(nHonor)} ${nHonor === 1 ? 'equipo disponible' : 'equipos disponibles'} hoy.` },
+  { id: 'xiaomi', nombre: 'Xiaomi', url: '/tiendas/xiaomi/', corto: 'Tienda oficial', desc: `La tienda oficial de Xiaomi en México: celulares, tablets, relojes, audífonos y más, en ${num(conXiaomi.length)} categorías.` },
   { id: 'esim', nombre: 'eSIM de viaje', url: '/esim/', corto: `${num(nDestinos)} destinos`, desc: `Planes de datos de ${nomEsim} para ${num(nDestinos)} destinos.` },
   { id: 'amazon', nombre: 'Amazon', url: '/tiendas/amazon/', corto: 'Guías de compra', desc: 'Guías de compra para elegir modelo, con enlace a la ficha de cada producto.' },
 ];
@@ -288,20 +294,20 @@ const temuVsMl = (nivel) => `<section class="ti-sec" aria-labelledby="ti-vs"><${
 ${tabla(['Categoría', 'Precio típico en Temu', 'Precio típico en Mercado Libre', 'Productos (Temu / ML)'], comparables.map((c) => [enlaceCat(c), pesos(mediana(c.temu.map((p) => p.of.precio))), pesos(mediana(c.ml)), `${num(c.temu.length)} / ${num(c.ml.length)}`]), `Productos que seguimos. Temu al ${diaMes(fechaTemu)}; Mercado Libre al ${diaMes(HOY)}.`)}</section>`;
 
 escribir('tiendas/index.html', pagina({
-  url: '/tiendas/', titulo: 'Compara tiendas en México: Mercado Libre, Temu, HONOR y eSIM',
-  desc: `Compara precios de Mercado Libre, Temu y HONOR en México, planes eSIM de viaje y guías de Amazon. Mira qué ofrece cada tienda y qué cuesta cada categoría.`,
-  h1: 'Tiendas que comparamos en México', lead: `Reunimos productos de Mercado Libre, Temu y la tienda oficial de HONOR, planes de cuatro tiendas de eSIM y guías de compra de Amazon. Elige una tienda o compáralas entre sí.`,
+  url: '/tiendas/', titulo: 'Compara tiendas en México: Mercado Libre, Temu, HONOR y Xiaomi',
+  desc: `Compara precios de Mercado Libre, Temu, HONOR y Xiaomi en México, planes eSIM de viaje y guías de Amazon. Mira qué ofrece cada tienda.`,
+  h1: 'Tiendas que comparamos en México', lead: `Reunimos productos de Mercado Libre, Temu y las tiendas oficiales de HONOR y Xiaomi, planes de cuatro tiendas de eSIM y guías de compra de Amazon. Elige una tienda o compáralas entre sí.`,
   migas: [MIGA], lista: T.map((t) => [t.nombre, t.url]), noTiendas: true,
   cuerpo: `<section class="ti-sec" aria-labelledby="ti-lista"><h2 id="ti-lista">Elige una tienda</h2><div class="ti-grid">${T.map(tarjetaTienda).join('')}</div></section>
 <section class="ti-sec" aria-labelledby="ti-que"><h2 id="ti-que">Qué puedes consultar de cada tienda</h2>
 ${tabla(['Tienda', 'Comparar productos', 'Historial de precios', 'Aviso si baja'], [
-    ['Mercado Libre', si, si, si], ['Temu', si, si, no], ['HONOR', si, no, no], ['Tiendas de eSIM', 'Sí, por país, GB y días', no, no], ['Amazon', 'En guías de compra', no, no],
+    ['Mercado Libre', si, si, si], ['Temu', si, si, no], ['HONOR', si, si, no], ['Xiaomi', si, si, no], ['Tiendas de eSIM', 'Sí, por país, GB y días', no, no], ['Amazon', 'En guías de compra', no, no],
   ], 'Las funciones cambian porque cada tienda tiene reglas distintas para mostrar sus precios.')}</section>
 ${temuVsMl('h2')}
 <section class="ti-sec" aria-labelledby="ti-esim"><h2 id="ti-esim">Tiendas de eSIM para viajar</h2><p>Comparamos ${num(nPlanes)} planes de datos para ${num(nDestinos)} destinos. Puedes filtrar por país, GB y días, y ver el precio original con su conversión a pesos.</p>
 <ul class="ti-esim">${ESIM.map((t) => `<li><img src="${t.logo}" alt="" width="44" height="44" loading="lazy"><b>${t.nombre}</b><span>${num(t.planes)} planes</span></li>`).join('')}</ul><p><a class="ti-btn" href="/esim/">Comparar planes eSIM</a></p></section>`,
   faq: [
-    ['¿Qué tiendas compara comparalo.mx?', `Mercado Libre, Temu y la tienda oficial de HONOR en México, además de ${nomEsim} para eSIM de viaje. De Amazon publicamos guías de compra.`],
+    ['¿Qué tiendas compara comparalo.mx?', `Mercado Libre, Temu y las tiendas oficiales de HONOR y Xiaomi en México, además de ${nomEsim} para eSIM de viaje. De Amazon publicamos guías de compra.`],
     ['¿Es más barato Temu o Mercado Libre?', comparables.length ? `Depende de la categoría. Por ejemplo, en ${comparables[0].plural} el precio típico es de ${pesos(mediana(comparables[0].temu.map((p) => p.of.precio)))} en Temu y de ${pesos(mediana(comparables[0].ml))} en Mercado Libre, pero no son los mismos productos ni las mismas marcas.` : 'Depende de la categoría: no son los mismos productos ni las mismas marcas.'],
     ['¿Pago más si compro desde comparalo.mx?', 'No. La compra se hace en la tienda y su precio es el mismo. La tienda puede pagarnos una comisión.'],
     ['¿Los precios son en tiempo real?', 'No. Los revisamos con frecuencia, pero pueden cambiar entre una revisión y otra. Confirma siempre el precio final en la tienda.'],
@@ -358,6 +364,33 @@ escribir('tiendas/honor/index.html', pagina({
     ['¿Los precios son de la tienda oficial de HONOR?', 'Sí. Los que dicen «HONOR» llevan a la tienda oficial de HONOR en México. Los demás son publicaciones de Mercado Libre.'],
     ['¿Conviene comprar HONOR en su tienda o en Mercado Libre?', 'Cuando el mismo equipo está en las dos, su tarjeta enseña ambos precios. Compara también la garantía, el envío y las promociones de cada una.'],
     ['¿Por qué no aparece un modelo?', 'Puede estar agotado en la tienda oficial. Vuelve a aparecer cuando comprobamos que tiene existencias.'],
+  ],
+}));
+
+/* ── /tiendas/xiaomi/ ──────────────────────────────────── */
+/* Una tarjeta por modelo: en celulares y tablets las capacidades son variantes y se queda la más barata. */
+const TOPE_XI = 8;
+const porModelo = (a) => [...a.reduce((m, p) => { const v = m.get(p.id); if (!v || p.precio < v.precio) m.set(p.id, { ...p, n: (v ? v.n : 0) + 1 }); else v.n++; return m; }, new Map()).values()].sort((x, y) => x.precio - y.precio);
+const xi = conXiaomi.map((c) => ({ ...c, modelos: porModelo(c.xiaomi) }));
+const enDos = conXiaomi.flatMap((c) => c.xiaomi.filter((p) => p.ml));
+const xiGana = enDos.filter((p) => p.precio < p.ml).length;
+const cartaXi = (c, p) => `<a href="${c.url}#prod=${encodeURIComponent(p.id)}">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nombre)}" width="180" height="180" loading="lazy" referrerpolicy="no-referrer">` : ''}<h3>${esc(cortar(p.nombre, 62))}</h3><b>${p.n > 1 ? 'Desde ' : ''}${pesos(p.precio)}</b><span>En la tienda Xiaomi${p.ml ? ` · ${pesos(p.ml)} en Mercado Libre` : ''}</span></a>`;
+escribir('tiendas/xiaomi/index.html', pagina({
+  url: '/tiendas/xiaomi/', titulo: 'Xiaomi México: precios de la tienda oficial | comparalo.mx',
+  desc: 'Compara celulares, tablets, relojes, audífonos y más de Xiaomi en México: precio de la tienda oficial junto al de Mercado Libre.',
+  h1: 'Xiaomi en México: precios de la tienda oficial', lead: 'Revisamos el precio y las existencias en la tienda oficial de Xiaomi y los ponemos junto a los de Mercado Libre, para que veas dónde te conviene comprar.',
+  logo: LOGO.xiaomi, migas: [MIGA, ['Xiaomi', '/tiendas/xiaomi/']], noTiendas: 'xiaomi',
+  lista: xi.length ? xi.map((c) => [`${mayus(c.plural)} de Xiaomi`, c.url]) : null,
+  cuerpo: `<section class="ti-sec" aria-labelledby="ti-xcats"><h2 id="ti-xcats">Qué hay disponible en la tienda de Xiaomi</h2>${xi.length ? `<p>Solo contamos lo que comprobamos con existencias en la tienda oficial.</p>
+${tabla(['Categoría', 'Modelos', 'Desde'], xi.map((c) => [`<a href="#xi-${c.clave}">${mayus(c.plural)}</a>`, num(c.modelos.length), pesos(c.modelos[0].precio)]), `Precios al ${enLetra(fechaXiaomi)}.`)}` : '<p>Hoy no encontramos productos con existencias en la tienda oficial.</p>'}</section>
+${enDos.length ? `<section class="ti-sec" aria-labelledby="ti-xvs"><h2 id="ti-xvs">¿Conviene la tienda de Xiaomi o Mercado Libre?</h2><p>Hoy ${enDos.length === 1 ? 'hay 1 versión' : `hay ${num(enDos.length)} versiones`} que podemos comparar en las dos tiendas: ${xiGana === 0 ? 'ninguna cuesta' : xiGana === 1 ? '<strong>1</strong> cuesta' : `<strong>${num(xiGana)}</strong> cuestan`} menos en Xiaomi. En cada tarjeta ponemos primero la tienda más barata. Antes de pagar, compara también garantía, envío y promociones.</p></section>` : ''}
+${xi.map((c) => `<section class="ti-sec" id="xi-${c.clave}" aria-labelledby="h-xi-${c.clave}"><h2 id="h-xi-${c.clave}">${mayus(c.plural)} de Xiaomi</h2><div class="ti-prods">${c.modelos.slice(0, TOPE_XI).map((p) => cartaXi(c, p)).join('')}</div><p><a href="${c.url}#q=Xiaomi">Comparar ${c.plural} de Xiaomi${c.modelos.length > TOPE_XI ? ` (${num(c.modelos.length - TOPE_XI)} modelos más en su tienda)` : ''}</a></p></section>`).join('\n')}`,
+  faq: [
+    ['¿Los precios son de la tienda oficial de Xiaomi?', 'Sí. Los que dicen «Xiaomi» llevan a la tienda oficial de Xiaomi en México. Los demás son publicaciones de Mercado Libre.'],
+    ['¿Cada cuánto revisan los precios de Xiaomi?', 'Una vez al día, junto con las existencias. Confirma el precio final en la tienda antes de pagar.'],
+    ['¿Hay historial de precios de Xiaomi?', 'Sí, desde el 29 de diciembre de 2026. Se guarda aparte del de Mercado Libre. Los avisos de bajada solo funcionan con productos de Mercado Libre.'],
+    ['¿Por qué no aparece un modelo?', 'Puede estar agotado en la tienda oficial. Vuelve a aparecer cuando comprobamos que tiene existencias.'],
+    ['¿comparalo.mx es parte de Xiaomi?', 'No. Somos un sitio independiente que participa en su programa de afiliados. La compra, el envío y la garantía son con la tienda.'],
   ],
 }));
 
@@ -420,4 +453,4 @@ for (const [b, cont] of Object.entries(bloques)) {
 }
 if (home !== antes) { cambios++; console.log('  ' + (DRY ? 'cambiaría' : 'actualizado') + ' index.html'); if (!DRY) fs.writeFileSync(f0, home); }
 
-console.log(`Tiendas: ML ${nML} · Temu ${nTemu} · HONOR ${nHonor} · eSIM ${nPlanes} planes · historiales ${nHist} (${enMinimo} en su mínimo) · ${cambios} archivo(s) con cambios.`);
+console.log(`Tiendas: ML ${nML} · Temu ${nTemu} · HONOR ${nHonor} · Xiaomi ${nXiaomi} · eSIM ${nPlanes} planes · historiales ${nHist} (${enMinimo} en su mínimo) · ${cambios} archivo(s) con cambios.`);

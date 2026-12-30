@@ -46,7 +46,11 @@
   var ML_IC = '<img class="cl-ml-ic" src="/logomercado-ic.png" alt="">';
     var TEMU_COD = 'alw469626';
     var TEMU_IC = '<img class="cl-temu-logo" src="/assets/img/tiendas/temu.png" alt="" width="25" height="22">';
-  var HONOR_IC = '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">';
+  /* Tiendas de la propia marca. Comparten lugar en la tarjeta: un producto nunca está en las dos. */
+  var MARCA_IC = {
+    honor: '<img class="cl-honor-ic" src="/assets/img/tiendas/honor.svg" alt="HONOR">',
+    xiaomi: '<img class="cl-honor-ic cl-xiaomi-ic" src="/assets/img/tiendas/xiaomi.jpg" alt="Xiaomi">'
+  };
   /* GUÍAS DE AMAZON DENTRO DEL LISTADO (24-dic-2026). Una ficha por guía, entre los productos, que
      lleva a la guía y no a Amazon: ahí están los botones de cada producto y su aviso. No es un
      producto, así que no cuenta en «N modelos», no se compara y no lleva precio. Sale solo con la
@@ -72,14 +76,14 @@
     var favKey = 'comparalo:fav:' + (cfg.favKey || cfg.section);
     var favs = (function () { try { return new Set(JSON.parse(localStorage.getItem(favKey) || '[]')); } catch (e) { return new Set(); } })();
     var byId = {};
-    /* La oferta de HONOR vendible de un objeto (variante o producto): con enlace, precio y no
+    /* La oferta de HONOR o de Xiaomi vendible de un objeto (variante o producto): con enlace, precio y no
        pausada/agotada. Única fuente de verdad para "¿tiene tienda HONOR usable?" y para su precio. */
     var MALOS_OF = { pausada: 1, agotado: 1, omitida: 1, no_existe: 1 };
     var hvend = function (src) {
       if (!src || !Array.isArray(src.ofertas)) return null;
       for (var i = 0; i < src.ofertas.length; i++) {
         var o = src.ofertas[i];
-        if (o && o.tienda === 'honor' && o.link && typeof o.precio === 'number' && !MALOS_OF[o.estado]) return o;
+        if (o && MARCA_IC[o.tienda] && o.link && typeof o.precio === 'number' && !MALOS_OF[o.estado]) return o;
       }
       return null;
     };
@@ -103,7 +107,7 @@
     /* El precio para orden, filtros y rango. Toma el de ML (cfg.price); si no hay —una variante o
        un producto solo-HONOR—, cae al precio de la oferta de HONOR vendible. Sin `v` y con variantes,
        la más barata entre ellas. No usa V() a propósito: esto corre antes de definir V (rango, L57). */
-    var price = function (p, v) {
+    var priceML = function (p, v) {
       var n = cfg.price(p, v);
       if (typeof n === 'number') return n;
       if (v !== undefined) { var o = hvend(v); return o ? o.precio : n; }
@@ -113,6 +117,18 @@
       if (best == null) { var ot = tvend(p); if (ot) best = ot.precio; }
       return best == null ? n : best;
     };
+    /* MANDA LA TIENDA MÁS BARATA (29-dic-2026, decisión de Alan). `price` es el precio más bajo entre
+       Mercado Libre y la tienda de la marca: con él van el precio grande, el orden, el rango y la
+       comparativa. `priceML` es solo el de Mercado Libre, y es el que se compara con su historial y
+       el que siguen los avisos. A igual precio gana ML. Una oferta sin leer hace más de 3 días sigue
+       a la vista, pero no se pone primero: su precio ya podría ser otro. */
+    var fresca = function (o) { var t = Date.parse(String(o && o.fecha || '').slice(0, 10) + 'T00:00:00Z'); return t > 0 && Date.now() - t < 4 * 864e5; };
+    var price = function (p, v) {
+      var n = priceML(p, v), l = v !== undefined ? [v && Array.isArray(v.ofertas) ? v : p] : cfg.variants ? cfg.variants.list(p).concat(p) : [p];
+      l.forEach(function (x) { var o = hvend(x); if (o && fresca(o) && !(typeof n === 'number' && n <= o.precio)) n = o.precio; });
+      return n;
+    };
+    var MARCA_N = { honor: 'HONOR', xiaomi: 'Xiaomi' };
     if (cfg.historico && window.cmxHist) window.cmxHist.init(cfg.historico);
     items.forEach(function (p) { byId[String(p.id)] = p; });
     var prices = items.map(function (p) { return price(p); }).filter(function (v) { return typeof v === 'number'; });
@@ -339,7 +355,7 @@
          escribe cuando las opciones NO cuestan lo mismo —si todas valen igual, repetir la cifra
          en cada chip es ruido— y cuando lo sabemos; una opción sin precio se queda sin cifra, no
          se hereda la de al lado. */
-      var vprecio = function (o) { var n = cfg.price ? cfg.price(p, o.v) : null; return typeof n === 'number' && n > 0 ? n : null; };
+      var vprecio = function (o) { var n = cfg.price ? price(p, o.v) : null; return typeof n === 'number' && n > 0 ? n : null; };
       var vprecios = vopt.map(vprecio);
       var hayDistintos = vprecios.filter(function (n) { return n != null; }).filter(function (n, i, a) { return a.indexOf(n) === i; }).length > 1;
       /* Muchas opciones (ropa: hasta trece tallas): una lista desplegable en vez de una torre de botones. */
@@ -366,13 +382,15 @@
     /* Conserva la etiqueta y los data-* del enlace o botón de siempre (de ahí cuelgan los clics y los
        eventos) y solo cambia lo de dentro. Sin historial suficiente no hay curva: lo dice. */
     function histGrafica(p, vv, r) {
-      var base = ppagBtn(p, vv), h = histBtn(p, vv), src = base || h;
+      /* Con dos tiendas se abre la ventana, que es donde se dibujan las dos líneas. */
+      var ho = honorOf(p, vv), ml = cfg.link(p, vv), dos = !!(ho && ml), oculta = r === 'temu' || r === 'marca';
+      var h = histBtn(p, vv), base = dos && h ? '' : ppagBtn(p, vv), src = base || h;
       if (!src) return '';
       var c = function (n) { return money(n).replace(' MXN', ''); }, tag = base ? 'a' : 'button';
       var abre = src.slice(0, src.indexOf('>') + 1).replace(base ? 'cl-ppag-b' : 'cl-hist-b', 'cl-n-hist');
-      return abre + '<span class="cl-n-hh"><b>Historial de precios</b>' + svg(IC.arrow, 15, 2.4) + '</span>'
-        + (r ? '<span class="cl-n-g is-' + (r.k || 'igual') + '" data-curva="' + esc(idPrecio(p, vv)) + '" data-hoy="' + (r === 'temu' ? tvend(p).precio : price(p, vv)) + '"' + (r === 'temu' ? ' hidden' : '') + '></span>' : '')
-        + '<span class="cl-n-mm"' + (r && r !== 'temu' ? ' hidden>Entre ' + c(r.min) + ' y ' + c(r.max) + ' en 30 días' : '>Aún juntamos sus precios') + '</span></' + tag + '>';
+      return abre + '<span class="cl-n-hh"><b>' + (dos ? 'Historial en Mercado Libre' : 'Historial de precios') + '</b>' + svg(IC.arrow, 15, 2.4) + '</span>'
+        + (r ? '<span class="cl-n-g is-' + (r.k || 'igual') + '" data-curva="' + esc(idPrecio(p, vv)) + '" data-hoy="' + (r === 'temu' ? tvend(p).precio : priceML(p, vv)) + '"' + (dos && gana(p, vv) ? ' data-otra="' + ho.tienda + '" data-otra-hoy="' + ho.precio + '"' : '') + (oculta ? ' hidden' : '') + '></span>' : '')
+        + '<span class="cl-n-mm"' + (r && !oculta ? ' hidden>Entre ' + c(r.min) + ' y ' + c(r.max) + ' en 30 días' : '>Aún juntamos sus precios') + '</span></' + tag + '>';
     }
     /* La curva sale del mismo archivo que abre la ventana del historial. Se baja una vez, ya pintado
        el listado. Un día sin registro corta la línea: no se rellena. */
@@ -381,6 +399,12 @@
       window.cmxHist.cargar().then(function (j) {
         [].forEach.call(document.querySelectorAll('[data-curva]:empty'), function (el) {
           var d = j && window.cmxHist.de(el.getAttribute('data-curva'));
+          /* Si va primero la otra tienda y ya tiene 7 días de precios, la curva es la suya. */
+          var ot = el.getAttribute('data-otra'), od = ot && d && d.otras && d.otras[ot];
+          if (window.cmxHist.graficable(od)) {
+            d = od; el.className = 'cl-n-g is-igual'; el.setAttribute('data-hoy', el.getAttribute('data-otra-hoy'));
+            el.parentNode.querySelector('.cl-n-hh b').textContent = 'Historial en ' + MARCA_N[ot];
+          }
           var mm = el.parentNode.querySelector('.cl-n-mm'), ok = window.cmxHist.graficable(d);
           el.hidden = !ok; if (mm) mm.hidden = ok;
           if (!ok) return;
@@ -431,7 +455,20 @@
     }
     /* Foto de la tarjeta. Con `cfg.foto2(p)` → { img, t, alt } son dos: el producto y, por ejemplo, su
        tabla nutrimental. Se cambia deslizando o con las pestañas; la segunda abre el recuadro de datos. */
+    /* Con `cfg.fotos(p)` → ['url', …] (la primera es la de la tarjeta) la foto se amplía al tocarla en vez
+       de abrir la tienda, y debajo van las otras en chico (29-dic-2026, motos). Ver `ampliar`. */
+    function chica(u) { return u.replace(/-F\.(webp|jpg)$/, '-I.$1'); }
+    function galeriaDe(p, name, fs) {
+      var min = fs.slice(1, 4), mas = fs.length - 4;
+      return '<div class="cl-gal"><button type="button" class="cl-card-img cl-gal-prin" data-ampliar="0" aria-label="Ampliar foto: ' + name + '"><img src="' + esc(fs[0]) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer">'
+        + '<span class="cl-gal-lupa" aria-hidden="true">' + svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.9-4.9M11 8v6M8 11h6"/>', 17, 2.2) + '</span></button>'
+        + (min.length ? '<div class="cl-gal-min">' + min.map(function (u, i) {
+          return '<button type="button" data-ampliar="' + (i + 1) + '" aria-label="Ampliar foto ' + (i + 2) + ' de ' + fs.length + '"><img src="' + esc(chica(u)) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' + (i === 2 && mas > 0 ? '<b>+' + mas + '</b>' : '') + '</button>';
+        }).join('') + '</div>' : '') + '</div>';
+    }
     function fotosDe(p, name) {
+      var gs = cfg.fotos ? cfg.fotos(p) : null;
+      if (gs && gs.length) return galeriaDe(p, name, gs);
       var f = cfg.foto2 ? cfg.foto2(p) : null, im = '<img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer">';
       if (!f || !f.img) return '<div class="cl-card-img">' + im + '</div>';
       return '<div class="cl-fotos"><div class="cl-fotos-tira"><div class="cl-card-img" data-foto-ir>' + im + '</div>'
@@ -444,28 +481,38 @@
       var n = t.scrollLeft > t.clientWidth / 2 ? 1 : 0;
       [].forEach.call(t.parentNode.querySelectorAll('[data-foto]'), function (b, i) { b.classList.toggle('is-on', i === n); b.setAttribute('aria-pressed', String(i === n)); });
     }, true);
+    /* La oferta de la marca, solo cuando es la más barata de las dos tiendas. */
+    function gana(p, vv) {
+      var o = honorOf(p, vv), n = cfg.price(p, vv);
+      return o && cfg.link(p, vv) && fresca(o) && !(typeof n === 'number' && n <= o.precio) ? o : null;
+    }
+    function btnMarca(p, o, txt, cls) {
+      return '<a class="cl-btn-honor cl-v-honor' + (cls || '') + '" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '" data-t="' + o.tienda + '"><b>' + txt + '</b>' + MARCA_IC[o.tienda] + '<span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>';
+    }
     function cardVeredicto(p, on, fav, vv, v) {
-      var ml = cfg.link(p, vv), ho = honorOf(p, vv), solo = !ml && ho,
+      var ml = cfg.link(p, vv), ho = honorOf(p, vv), g = gana(p, vv), solo = !ml && ho,
         soloAmz = !ml && !ho;   // solo en Amazon: sin precio (no se puede escribir) ni aviso de bajada
-      var name = esc(cfg.name(p)), r = solo || soloAmz ? null : veredicto(p, v, vv), c = function (n) { return money(n).replace(' MXN', ''); };
+      var name = esc(cfg.name(p)), r = solo || soloAmz ? null : veredicto(p, v, vv), vml = cfg.price(p, vv), c = function (n) { return money(n).replace(' MXN', ''); };
       var res = (cfg.resumen ? cfg.resumen(p, vv) : []).filter(Boolean).map(esc).join(' · ');
       /* Sin veredicto (menos de 7 días de precios, o se vende solo en HONOR) quedaba un hueco en su
          lugar: ahí van las características, que sustituyen al renglón de resumen. */
-      var sp = r ? '' : specsDe(p, vv);
+      var sp = r || g ? '' : specsDe(p, vv);
       if (sp) res = '';
       var bdg = cfg.badge ? cfg.badge(p) : null;   // etiqueta nutrimental (suplementos)
-      return '<article class="cl-card cl-card--v cl-card--n' + (ml ? '' : ' cl-card--solo') + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
+      return '<article class="cl-card cl-card--v cl-card--n' + (ml ? '' : ' cl-card--solo') + (g ? ' cl-card--gana' : '') + (on ? ' is-sel' : '') + '" data-id="' + esc(p.id) + '">'
         + accionesArriba(p, on, fav, name, !soloAmz) + fotosDe(p, name)
         + '<h3 class="cl-card-name">' + name + '</h3>'
         /* `badgeAbre`: la etiqueta es también el botón que abre los datos (la página quita el de abajo). */
         + (bdg && cfg.badgeAbre ? '<button type="button" class="cl-nutri-badge cl-nutri-ver" data-nutri-open>' + svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 18, 2.2) + '<span>' + esc(bdg) + '</span></button>'
           : bdg ? '<div class="cl-nutri-badge">' + svg(IC.check, 14, 2.4) + '<span>' + esc(bdg) + '</span></div>' : cfg.sinBadge ? '<div class="cl-nutri-badge is-vend"><span>' + esc(cfg.sinBadge) + '</span></div>' : '')
         + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(vmap && vv ? vv : p) + chipsDe(p, vv) + (sp ? '<ul class="cl-specs cl-v-specs">' + sp + '</ul>' : '')
-        + '<div class="cl-v-box"><p class="cl-v-precio">' + (solo ? c(ho.precio) + (ho.precioAntes > ho.precio ? ' <s>' + c(ho.precioAntes) + '</s>' : '') : soloAmz ? 'Precio en Amazon' : typeof v === 'number' ? c(v) : 'Consulta el precio') + '</p>'
-        + (r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>' : '')
-        + (ml ? histGrafica(p, vv, r) : '')
-        + (ml ? '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' : '') + '</div>'
-        + (ho ? '<a class="cl-btn-honor cl-v-honor" href="' + esc(ho.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (ho.precio || 0) + '"><b>' + (solo ? 'Ver en' : c(ho.precio) + ' en') + '</b>' + HONOR_IC + '<span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' : '')
+        + '<div class="cl-v-box"><p class="cl-v-precio">' + (g ? c(g.precio) : solo ? c(ho.precio) + (ho.precioAntes > ho.precio ? ' <s>' + c(ho.precioAntes) + '</s>' : '') : soloAmz ? 'Precio en Amazon' : typeof v === 'number' ? c(v) : 'Consulta el precio') + '</p>'
+        + (g ? '<p class="cl-v-ver is-bien"><b>' + (typeof vml === 'number' ? 'Más barato en ' + MARCA_N[g.tienda] + '</b><span>' + c(vml - g.precio) + ' menos que en Mercado Libre' : 'Precio en ' + MARCA_N[g.tienda] + '</b><span>Su tienda oficial') + '</span></p>'
+          : r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>' : '')
+        + (ml ? histGrafica(p, vv, r) : solo ? histGrafica(p, vv, 'marca') : '')
+        + (g ? btnMarca(p, g, 'Ver en', ' cl-v-prin') : ml ? '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' : '') + '</div>'
+        + (g ? '<a class="cl-btn-ml cl-v-sec" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (vml || 0) + '"><b>' + (typeof vml === 'number' ? c(vml) + ' en' : 'Ver en') + '</b>' + ML_IC + '<span class="lg">Mercado Libre</span><span class="sm">ML</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>'
+          : ho ? btnMarca(p, ho, solo ? 'Ver en' : c(ho.precio) + ' en') : '')
         + amzTira(p, vv)
         + (cfg.extra ? (cfg.extra(p) || '') : '')
         + '</article>';
@@ -488,7 +535,7 @@
         + (cfg.extra ? (cfg.extra(p) || '') : '') + '</article>';
     }
     function card(p) {
-      var on = st.picked.indexOf(String(p.id)) >= 0, fav = favs.has(String(p.id)), vv = V(p), d = vv !== undefined ? dropOf(p, vv) : getDrop(p), v = price(p, vv);
+      var on = st.picked.indexOf(String(p.id)) >= 0, fav = favs.has(String(p.id)), vv = V(p), d = vv !== undefined ? dropOf(p, vv) : getDrop(p), v = priceML(p, vv);
       if (cfg.tarjeta === 'veredicto' && (cfg.link(p, vv) || honorOf(p, vv) || (!soloTemu(p) && amzTira(p, vv)))) return cardVeredicto(p, on, fav, vv, v);
       if (cfg.tarjeta === 'veredicto' && soloTemu(p)) return cardTemu(p, on);
       var specs = specsDe(p, vv);
@@ -622,9 +669,9 @@
     function honorBox(p, vv) {
       var o = honorOf(p, vv); if (!o) return '';
       var antes = (typeof o.precioAntes === 'number' && o.precioAntes > o.precio) ? '<s>' + money(o.precioAntes) + '</s>' : '';
-      return '<div class="cl-price cl-price--honor"><div class="cl-price-store">' + HONOR_IC + '</div>'
+      return '<div class="cl-price cl-price--honor"><div class="cl-price-store">' + MARCA_IC[o.tienda] + '</div>'
         + '<div class="cl-price-row"><strong>' + money(o.precio) + '</strong>' + antes + '</div>'
-        + '<a class="cl-btn-honor" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '"><span>Ver en</span> ' + HONOR_IC + ' <span aria-hidden="true">&#8599;</span></a></div>';
+        + '<a class="cl-btn-honor" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '" data-t="' + o.tienda + '"><span>Ver en</span> ' + MARCA_IC[o.tienda] + ' <span aria-hidden="true">&#8599;</span></a></div>';
     }
     /* Tercera tienda con precio: TEMU. Lleva la clase de HONOR para heredar la caja neutra (las
        reglas de la caja amarilla de ML se aplican a `.cl-price:not(.cl-price--honor)`).
@@ -708,12 +755,13 @@
       window.cmxHist.abrir(btn.getAttribute('data-hist'), {
         nombre: p ? cfg.name(p) : '', img: p ? cfg.img(p) : '',
         chip: vmap && vv !== undefined ? vmap.chip(vv) : '',
-        precio: p ? price(p, vv) : null, section: cfg.section, origen: 'tarjeta',
+        precio: p ? priceML(p, vv) : null, section: cfg.section, origen: 'tarjeta',
+        otra: p && cfg.link(p, vv) ? honorOf(p, vv) : null,
         /* Para las alertas por correo: la MISMA pareja (categoría, id) con la que
            esta página escribe los guardados, que no siempre es la del histórico
            (ahí el id puede ser el de una variante). */
         favKey: cfg.favKey || cfg.section, favId: p ? idPrecio(p, vv) : pid, favPid: pid,
-        link: p ? (cfg.link(p, vv) || (tvend(p) || {}).link || '') : '', nombreFull: p ? full(p) : '',
+        link: p ? (cfg.link(p, vv) || (honorOf(p, vv) || tvend(p) || {}).link || '') : '', nombreFull: p ? full(p) : '',
       });
     }
     /* UN SOLO BOTÓN PROTAGONISTA (22-dic-2026). Los clics a tienda por página vista
@@ -733,9 +781,10 @@
     /* ¿Este producto se vende también en HONOR? La oferta vive en el producto (páginas planas) o
        en alguna de sus variantes (páginas de familias), así que hay que mirar en los dos sitios. */
     function conHonor(p) {
-      if (hvend(p)) return true;
+      var es = function (x) { var o = hvend(x); return !!o && o.tienda === 'honor'; };
+      if (es(p)) return true;
       var l = vmap ? (vmap.list(p) || []) : [];
-      for (var i = 0; i < l.length; i++) if (hvend(l[i])) return true;
+      for (var i = 0; i < l.length; i++) if (es(l[i])) return true;
       return false;
     }
 
@@ -771,7 +820,9 @@
   }
 
   function escalon(p) {
-      var r = veredicto(p, price(p));
+      var pm = priceML(p), r = veredicto(p, pm), pb = price(p), m = min30Datos()[idPrecio(p)];
+      /* Más barato en la tienda de la marca: cuenta como rebaja si baja de lo que cuesta hoy en ML y de lo habitual. */
+      if (typeof pb === 'number' && typeof pm === 'number' && pb < pm && pb <= Math.min(pm, m && m[4] || pm) * (1 - V_MARGEN)) return 0;
       if (!r) return 2;
       return r.k === 'alto' ? 3 : r.k === 'igual' ? 2 : r.ahorra ? 0 : 1;
     }
@@ -890,8 +941,12 @@
       /* Con una ficha solo-Temu en la comparación, la fila de precio y los avisos dejan de decir
          «Mercado Libre» a secas: cada precio dice de qué tienda es. */
       var hayTemu = ps.some(soloTemu);
+      /* De qué tienda es el precio que se compara: la más barata del producto. */
+      var marcaDe = function (p) { return cfg.link(p, V(p)) ? gana(p, V(p)) : honorOf(p, V(p)); };
+      var varias = hayTemu || ps.some(marcaDe);
       var tiendaDe = function (p) { return soloTemu(p) ? 'Temu' : 'Mercado Libre'; };
-      var rows = [{ id: 'precio', label: hayTemu ? 'Precio' : 'Precio en Mercado Libre', icon: 'tag', get: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? money(v) + (hayTemu ? ' en ' + tiendaDe(p) : '') : null; }, score: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? -v : null; }, why: 'menor precio', pick: 'Buscas el precio más bajo' }].concat(cfg.compare.rows, cfg.compare.extra ? cfg.compare.extra(ps) : []);
+      var precioDe = function (p) { var o = marcaDe(p); return o ? MARCA_N[o.tienda] : tiendaDe(p); };
+      var rows = [{ id: 'precio', label: varias ? 'Precio más bajo' : 'Precio en Mercado Libre', icon: 'tag', get: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? money(v) + (varias ? ' en ' + precioDe(p) : '') : null; }, score: function (p) { var v = price(p, V(p)); return typeof v === 'number' ? -v : null; }, why: 'menor precio', pick: 'Buscas el precio más bajo' }].concat(cfg.compare.rows, cfg.compare.extra ? cfg.compare.extra(ps) : []);
       var wins = ps.map(function () { return []; });
       var body = rows.map(function (r) {
         /* `grupo`: renglón de título. `html(p)`: celda ya armada (la foto de la etiqueta). */
@@ -911,7 +966,7 @@
           /* `aplica(p)` (opcional): un mouse no tiene tamaño de teclado; eso no es un dato que falte. */
           if ((v == null || v === '') && r.aplica && !r.aplica(ps[i])) return '<td class="cl-nd">No aplica</td>';
           if ((v == null || v === '') && r.falta) return '<td class="cl-nd">Sin dato<small>' + esc(r.falta(ps[i])) + '</small></td>';
-          if (v == null || v === '') return '<td class="cl-nd">Sin dato<small>Verifícalo en la publicación de ' + tiendaDe(ps[i]) + '</small></td>';
+          if (v == null || v === '') return '<td class="cl-nd">Sin dato<small>Verifícalo en la publicación de ' + precioDe(ps[i]) + '</small></td>';
           var win = best != null && sc[i] === best;
           if (win) wins[i].push(r);
           var n = lv(i);
@@ -920,7 +975,7 @@
         }).join('');
         return '<tr><td><span class="cl-row-lbl">' + svg(IC[r.icon] || IC.tag, 18) + esc(r.label) + '</span>' + (r.nota ? '<small class="cl-fuente">' + esc(r.nota) + '</small>' : '') + '</td>' + cells + '</tr>';
       }).join('');
-      var head = ps.map(function (p) { return '<th><div class="cl-th"><img src="' + esc(cfg.img(p)) + '" alt="' + esc(cfg.name(p)) + '" referrerpolicy="no-referrer"><b>' + esc(full(p)) + '</b>' + (soloTemu(p) ? temuBtn(p) : buy(p, price(p, V(p)), V(p))) + '</div></th>'; }).join('');
+      var head = ps.map(function (p) { return '<th><div class="cl-th"><img src="' + esc(cfg.img(p)) + '" alt="' + esc(cfg.name(p)) + '" referrerpolicy="no-referrer"><b>' + esc(full(p)) + '</b>' + (soloTemu(p) ? temuBtn(p) : marcaDe(p) ? btnMarca(p, marcaDe(p), 'Ver en') : buy(p, priceML(p, V(p)), V(p))) + '</div></th>'; }).join('');
 
       // Veredicto: solo hay ganador si un producto gana en más criterios que los demás (y al menos en 2)
       /* Un criterio vale 1 punto, salvo que la categoría diga otra cosa con `vale` (número o función del producto) */
@@ -959,10 +1014,10 @@
         + '<div class="cl-cmp-art">' + ps.map(function (p) { return '<img src="' + esc(cfg.img(p)) + '" alt="" referrerpolicy="no-referrer">'; }).join('<em>VS</em>') + '</div></div></div>'
         + '<div class="cl-cmp-body">'
         + '<div class="cl-panel"><h3>Resumen de la comparación</h3><div class="cl-note"><h4>' + logo + '¿Cuál conviene más?</h4>' + resumen + '</div>'
-        + ticks(['Comparamos ' + nRows + ' características', hayTemu ? 'Precios de Mercado Libre y de Temu (el de Temu, del día que se indica)' : 'Precios de Mercado Libre México', cfg.compare.origen || 'Datos tomados de la ficha de cada producto', 'Conclusión basada solo en los datos disponibles']) + '</div>'
+        + ticks(['Comparamos ' + nRows + ' características', hayTemu ? 'Precios de Mercado Libre y de Temu (el de Temu, del día que se indica)' : varias ? 'Precios de Mercado Libre y de la tienda oficial de la marca' : 'Precios de Mercado Libre México', cfg.compare.origen || 'Datos tomados de la ficha de cada producto', 'Conclusión basada solo en los datos disponibles']) + '</div>'
         + '<div class="cl-cmp-mid">' + (cfg.compare.semaforo ? '<p class="cl-sem"><span class="cl-lv cl-lv-a"><i aria-hidden="true">▲</i>Primer lugar</span>' + (ps.length > 2 ? '<span class="cl-lv cl-lv-b"><i aria-hidden="true">●</i>En medio</span>' : '') + '<span class="cl-lv cl-lv-c"><i aria-hidden="true">▼</i>Último lugar</span><span>' + esc(cfg.compare.semaforo) + '</span></p>' : '') + '<div class="cl-table-wrap"><table class="cl-table"><thead><tr><th>Característica</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>'
         + '<div id="cl-cmp-hist"></div>'
-        + '<p class="cl-cmp-foot">Los precios pueden cambiar; confirma el precio final y la disponibilidad en Mercado Libre. Donde dice «Sin dato», abre la publicación (botón «Ver en Mercado Libre») y revisa la ficha técnica y las preguntas de los compradores: ahí suele aparecer. Si compras desde estos enlaces podemos recibir una comisión, sin costo adicional para ti. La comisión no influye en el veredicto.</p></div>'
+        + '<p class="cl-cmp-foot">Los precios pueden cambiar; confirma el precio final y la disponibilidad en la tienda. Donde dice «Sin dato», abre la publicación (botón «Ver en Mercado Libre») y revisa la ficha técnica y las preguntas de los compradores: ahí suele aparecer. Si compras desde estos enlaces podemos recibir una comisión, sin costo adicional para ti. La comisión no influye en el veredicto.</p></div>'
         + '<div class="cl-panel cl-verdict"><h3>' + logo + 'Veredicto de Compáralo</h3>' + veredicto + '</div>'
         + '</div>';
       $('cl-cmp-view').classList.add('is-on');
@@ -977,7 +1032,7 @@
           var vv = V(p);
           return {
             id: cfg.histId ? cfg.histId(p, vv) : p.id, nombre: short(p),
-            link: cfg.link(p, vv) || (tvend(p) || {}).link || '', nombreFull: full(p), precio: price(p, vv),
+            link: cfg.link(p, vv) || (honorOf(p, vv) || tvend(p) || {}).link || '', nombreFull: full(p), precio: priceML(p, vv),
           };
         });
         window.cmxHist.cargar().then(function () {
@@ -1009,6 +1064,67 @@
     }
 
     /* ── Eventos ── */
+    /* Fotos en grande: se pasan con el dedo, las flechas o las miniaturas, y abajo queda siempre el botón de
+       la tienda con el precio de la tarjeta. Es un <dialog>: Esc, el foco y el fondo los resuelve el navegador. */
+    var gv = null, gvN = 0, gvDe = null;
+    function gvIr(n, suave) {
+      var t = gv.querySelector('.cl-gv-tira'), total = t.children.length;
+      gvN = Math.max(0, Math.min(total - 1, n));
+      t.scrollTo({ left: gvN * t.clientWidth, behavior: suave && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+      gvMarca();
+    }
+    function gvMarca() {
+      var t = gv.querySelector('.cl-gv-tira'), total = t.children.length;
+      gv.querySelector('.cl-gv-n').textContent = total > 1 ? (gvN + 1) + ' de ' + total : '';
+      [].forEach.call(gv.querySelectorAll('[data-gv]'), function (b, i) { b.classList.toggle('is-on', i === gvN); b.setAttribute('aria-pressed', String(i === gvN)); });
+      gv.querySelector('.cl-gv-a').disabled = gvN === 0; gv.querySelector('.cl-gv-s').disabled = gvN === total - 1;
+    }
+    function ampliar(p, n) {
+      var fs = cfg.fotos(p), vv = V(p), name = esc(cfg.name(p)), ml = cfg.link(p, vv), v = priceML(p, vv), g = gana(p, vv), ho = honorOf(p, vv);
+      var c = function (x) { return money(x).replace(' MXN', ''); };
+      if (!gv) {
+        gv = document.createElement('dialog'); gv.className = 'cl-gv';
+        document.body.appendChild(gv);
+        gv.addEventListener('close', function () { document.documentElement.style.overflow = ''; if (gvDe && gvDe.isConnected) gvDe.focus({ preventScroll: true }); });
+        gv.addEventListener('click', function (e) {
+          var b = e.target.closest('button');
+          if (e.target === gv || (b && b.classList.contains('cl-gv-x'))) { gv.close(); return; }
+          if (!b) return;
+          if (b.hasAttribute('data-gv')) gvIr(+b.getAttribute('data-gv'), true);
+          else gvIr(gvN + (b.classList.contains('cl-gv-s') ? 1 : -1), true);
+        });
+        gv.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); gvIr(gvN + (e.key === 'ArrowRight' ? 1 : -1), true); }
+        });
+        window.addEventListener('resize', function () { if (gv.open) gvIr(gvN); });
+      }
+      var fl = function (d) { return svg('<path d="' + d + '"/>', 24, 2.4); };
+      gv.setAttribute('aria-label', 'Fotos de ' + cfg.name(p));
+      gv.innerHTML = '<div class="cl-gv-box"><div class="cl-gv-top"><p class="cl-gv-t">' + name + '</p><span class="cl-gv-n" aria-live="polite"></span><button type="button" class="cl-gv-x" aria-label="Cerrar">' + fl('M6 6l12 12M18 6L6 18') + '</button></div>'
+        + '<div class="cl-gv-esc"><div class="cl-gv-tira">' + fs.map(function (u, i) { return '<div style="background-image:url(' + esc(chica(u)) + ')"><img src="' + esc(u) + '" alt="' + name + ', foto ' + (i + 1) + ' de ' + fs.length + '"' + (Math.abs(i - n) > 1 ? ' loading="lazy"' : '') + ' referrerpolicy="no-referrer"></div>'; }).join('') + '</div>'
+        + '<button type="button" class="cl-gv-f cl-gv-a" aria-label="Foto anterior">' + fl('M15 5l-7 7 7 7') + '</button><button type="button" class="cl-gv-f cl-gv-s" aria-label="Foto siguiente">' + fl('M9 5l7 7-7 7') + '</button></div>'
+        + (fs.length > 1 ? '<div class="cl-gv-min">' + fs.map(function (u, i) { return '<button type="button" data-gv="' + i + '" aria-label="Ver foto ' + (i + 1) + '"><img src="' + esc(chica(u)) + '" alt="" referrerpolicy="no-referrer"></button>'; }).join('') + '</div>' : '')
+        + '<div class="cl-gv-pie">' + (g || !ml ? (ho ? btnMarca(p, g || ho, 'Ver ' + c((g || ho).precio) + ' en') : '')
+          : '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver ' + (typeof v === 'number' ? c(v) + ' ' : '') + 'en Mercado Libre</span><span aria-hidden="true">&#8599;</span></a>') + '</div></div>';
+      gv.classList.toggle('is-una', fs.length < 2);
+      gv.querySelector('.cl-gv-tira').addEventListener('scroll', function () {
+        var k = Math.round(this.scrollLeft / (this.clientWidth || 1)); if (k !== gvN) { gvN = k; gvMarca(); }
+      }, { passive: true });
+      document.documentElement.style.overflow = 'hidden';
+      gv.showModal(); gvIr(n);
+      ga('foto_ampliar', { product_name: cfg.name(p), foto: n + 1, page_section: cfg.section });
+    }
+    /* Con mala señal una foto se corta y no por eso falta: se esconde sin dejar el icono roto y se pide otra vez
+       (a los 1.5, 4 y 9 s). La miniatura prueba al final con la foto completa y, si tampoco, se quita. */
+    document.addEventListener('error', function (e) {
+      var im = e.target; if (im.tagName !== 'IMG' || !im.closest('.cl-gal, .cl-gv')) return;
+      var n = +(im.dataset.va || 0), b = im.closest('.cl-gal-min button');
+      im.style.visibility = 'hidden';
+      if (n > 2) { if (b) b.hidden = true; return; }
+      im.dataset.va = n + 1;
+      setTimeout(function () { if (im.isConnected) im.src = n === 2 ? im.src.replace(/-I\.(webp|jpg)$/, '-F.$1') : im.src; }, [1500, 4000, 9000][n]);
+    }, true);
+    document.addEventListener('load', function (e) { var im = e.target; if (im.tagName === 'IMG' && im.dataset.va) im.style.visibility = ''; }, true);
     /* Visor de la etiqueta nutrimental DENTRO del sitio (no abre pestaña): overlay con la foto
        grande y botón de cerrar. Reutiliza un solo nodo; se cierra con la ✕, el fondo o Esc. */
     function nutLightbox(url, name) {
@@ -1073,7 +1189,7 @@
         ga('temu_codigo_copiar', { platform: 'temu', page_section: cfg.section }); return;
       }
       if ((el = t.closest('.cl-btn-temu[data-n]'))) { ga('affiliate_click_temu', { platform: 'temu', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
-      if ((el = t.closest('.cl-btn-honor[data-n]'))) { ga('affiliate_click_honor', { platform: 'honor', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
+      if ((el = t.closest('.cl-btn-honor[data-n]'))) { var tm = el.getAttribute('data-t') || 'honor'; ga('affiliate_click_' + tm, { platform: tm, product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
       /* `affiliate_click_amazon` es uno de los cuatro eventos que `analitica.mjs` suma como
          «clics a tienda», así que este botón cuenta igual que el de ML. Va con `price: 0`
          porque no hay precio que mandar: no lo publicamos. */
@@ -1098,7 +1214,7 @@
         };
         var vf = p ? V(p) : undefined, yaVar = avisoVar(id);
         var ficha = function () {
-          var pr = p ? price(p, vf) : null;
+          var pr = p ? priceML(p, vf) : null;
           return {
             categoria: cfg.favKey || cfg.section, id: favs.has(id) ? yaVar || id : p ? idPrecio(p, vf) : id, nombre: p ? full(p) : '',
             url: location.pathname, precio: typeof pr === 'number' ? pr : null,
@@ -1120,6 +1236,7 @@
         });
         return;
       }
+      if ((el = t.closest('[data-ampliar]'))) { gvDe = el; var pa = byId[String(el.closest('.cl-card').getAttribute('data-id'))]; if (pa) ampliar(pa, +el.getAttribute('data-ampliar')); return; }
       if ((el = t.closest('[data-foto]'))) {
         var tira = el.closest('.cl-fotos').querySelector('.cl-fotos-tira'), cual = +el.getAttribute('data-foto');
         tira.scrollLeft = cual ? tira.scrollWidth : 0;
@@ -1185,7 +1302,7 @@
         var all = JSON.parse(localStorage.getItem('comparalo:favmeta') || '{}') || {}, cat = { t: cfg.title, u: location.pathname, s: cfg.section, items: {} };
         items.forEach(function (p) {
           if (!favs.has(String(p.id))) return;
-          var pr = price(p);
+          var pr = priceML(p);
           cat.items[String(p.id)] = { n: cfg.name(p), i: cfg.img(p), p: typeof pr === 'number' ? pr : null, l: cfg.link(p) || '' };
         });
         var mk = cfg.favKey || cfg.section; if (Object.keys(cat.items).length) all[mk] = cat; else delete all[mk];

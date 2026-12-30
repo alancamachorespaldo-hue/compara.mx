@@ -1117,19 +1117,29 @@ function chipWeb(p){
    publica al lado como imagenes.json, en data: URI, que sí pasa. El archivo pesa
    unos MB, así que se pide solo cuando una vista lo necesita, no al arrancar. */
 var IMGS=null;
-function imgSrc(p){return (IMGS&&p&&IMGS[p.cat+':'+p.id])||''}
+/* Una foto repetida viaja una sola vez; las demás dicen «=clave de la primera». */
+function imgDe(k){ var v=(IMGS&&IMGS[k])||''; return v.charAt(0)==='='?(IMGS[v.slice(1)]||''):v }
+function imgSrc(p){return p?imgDe(p.cat+':'+p.id):''}
 function pedirImgs(){
   if(IMGS!==null)return; IMGS={};
-  fetch('imagenes.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})
-    .then(function(j){
-      if(!j)return; delete j.__fuentes;
-      /* Una foto repetida viaja una sola vez; las demás dicen «=clave de la primera». */
-      Object.keys(j).forEach(function(k){ if(j[k]&&j[k].charAt(0)==='=')j[k]=j[j[k].slice(1)]||''; });
-      IMGS=j;
-      if(VIEW==='productos'){pintarProductos(); if(pSel)detalle(pSel);}
-      if(VIEW==='captura')pintarCaptura();
-      if(VIEW==='honor')pintarHonor();
-    });
+  var baja=function(f){return fetch(f).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+  var pon=function(j){
+    if(j){delete j.__fuentes; Object.assign(IMGS,j)}
+  };
+  var repinta=function(){
+    if(VIEW==='productos'){pintarProductos(); if(pSel)detalle(pSel);}
+    if(VIEW==='captura')pintarCaptura();
+    if(VIEW==='honor')pintarHonor();
+  };
+  /* imagenes.json es el índice ({_partes:N}) y las fotos van en imagenes-1.json … N. Si trae las
+     fotos dentro (como antes del 29-dic-2026), se usa tal cual. Se repinta UNA vez al final: hacerlo
+     con cada parte borraría lo que se esté escribiendo en la ficha abierta. */
+  baja('imagenes.json').then(function(j){
+    var n=j&&j._partes;
+    if(!n){pon(j);repinta();return}
+    var fs=[]; for(var i=1;i<=n;i++)fs.push(baja('imagenes-'+i+'.json').then(pon));
+    Promise.all(fs).then(repinta);
+  });
 }
 var ESTADO={ok:['ok','Sin problema'],'sin-id':['warn','Sin ID'],'pausado-ml':['warn','Pausado en ML'],'pausado-amz':['warn','Pausado en Amazon'],pausado:['bad','Pausado'],'sin-tienda':['bad','Sin tienda'],inactivo:['mute','Inactivo']};
 /* El único «Copiar comando» de la barra. Copia el comando de LO QUE ESTÁS VIENDO y lo dice en su
@@ -1702,7 +1712,7 @@ function nutFichaHTML(p){
    de la galería (http2.mlstatic.com) y la CSP del artifact no la pinta en línea; si no hay
    miniatura horneada (clave etq:<cat>:<id>) se ofrece abrirla en grande. La portada sí es data: URI. */
 function nutImgsHTML(p){
-  var port=imgSrc(p), etq=nutEtqSrc(p), etqData=(IMGS&&IMGS['etq:'+p.cat+':'+p.id])||'';
+  var port=imgSrc(p), etq=nutEtqSrc(p), etqData=imgDe('etq:'+p.cat+':'+p.id);
   if(!nutEsCat(p.cat)||!etq)return port?'<img src="'+esc(port)+'" alt="" style="max-height:120px;align-self:flex-start;border-radius:10px;border:1px solid var(--line)">':'';
   var imgPort=port?'<img src="'+esc(port)+'" alt="" style="max-height:140px;border-radius:10px;border:1px solid var(--line)">':'<span class="sm">sin imagen</span>';
   var cajaEtq=etqData
@@ -2436,7 +2446,7 @@ function banChip(p){
   if(banFaltan(p).length)return '<span class="chip warn">○ Nuevo · falta validar</span>';
   return '<span class="chip">○ Nuevo sin publicar</span>';
 }
-function banImg(p){return (IMGS&&IMGS['bandeja:'+p.id])||''}
+function banImg(p){return imgDe('bandeja:'+p.id)}
 /* «Todas las categorías» en la bandeja: un resumen, no 12,000 filas. Es la otra mitad de bajar
    por categoría —no hay fichas en memoria hasta que eliges una— y además es como se trabaja de
    verdad: pegar enlaces es de 30 en 30 y siempre dentro de una categoría. Las cifras salen del
@@ -5439,7 +5449,7 @@ function capEnganches(){
    dejó en imagenes.json con la clave `captura:<ASIN>`. Mientras no exista, se
    intenta la URL (fuera del artifact sí carga) y, si falla, queda el hueco con
    enlace para abrirla. */
-function capImg(p){return (IMGS&&p.asin&&IMGS['captura:'+p.asin])||p.imagen||''}
+function capImg(p){return (p.asin&&imgDe('captura:'+p.asin))||p.imagen||''}
 function capThumb(p,px){
   var s=capImg(p), n=px||38;
   if(!s)return '<div class="thumb ph" style="width:'+n+'px;height:'+n+'px">▫</div>';
@@ -7580,6 +7590,7 @@ function anPrep(){
   ((h.eventosTienda&&h.eventosTienda.honor)||['affiliate_click_honor']).forEach(function(e){T[e]='honor'});
   /* Temu (25-dic-2026) */
   ((h.eventosTienda&&h.eventosTienda.temu)||['affiliate_click_temu']).forEach(function(e){T[e]='temu'});
+  ((h.eventosTienda&&h.eventosTienda.xiaomi)||['affiliate_click_xiaomi']).forEach(function(e){T[e]='xiaomi'});
   /* los avisos de precio NO son clics a tienda: van a su propio contador, porque
      son la única conversión que ocurre dentro del sitio y se puede atribuir a una
      página. `alerta_alta` es el clic en «Avísame si baja»; `alerta_confirmada`, el
@@ -7678,7 +7689,7 @@ function anFiltra(rows,esEv,excepto,rango,filtros){
   }
   return out;
 }
-function anVacio(){return {sesiones:0,usuarios:0,vistas:0,inter:0,nuevos:0,clics:0,ml:0,amz:0,honor:0,temu:0,altas:0,altasOk:0,pushOk:0,pushToque:0,esimBanner:0,eventos:0,evUsuarios:0}}
+function anVacio(){return {sesiones:0,usuarios:0,vistas:0,inter:0,nuevos:0,clics:0,ml:0,amz:0,honor:0,temu:0,xiaomi:0,altas:0,altasOk:0,pushOk:0,pushToque:0,esimBanner:0,eventos:0,evUsuarios:0}}
 function anSumaSes(o,r){o.sesiones+=r[7];o.usuarios+=r[8];o.vistas+=r[9];o.inter+=r[10];o.nuevos+=r[11]}
 function anSumaEv(o,r){o.eventos+=r[8];o.evUsuarios+=r[9];var t=AP.evT[r[6]];if(t){o.clics+=r[8];o[t]+=r[8]}var a=AP.evA[r[6]];if(a)o[a]+=r[8]}
 function anSuma(ses,ev){var o=anVacio();ses.forEach(function(r){anSumaSes(o,r)});ev.forEach(function(r){anSumaEv(o,r)});return o}
@@ -7839,7 +7850,7 @@ function anKpis(R){
     k('sesiones','Sesiones',anNum(a.sesiones),a.sesiones,b&&b.sesiones,origen)+
     k('vistas','Páginas vistas',anNum(a.vistas),a.vistas,b&&b.vistas,a.sesiones?(a.vistas/a.sesiones).toFixed(1)+' por sesión':'')+
     k('inter','Sesiones con interacción',inter==null?'—':Math.round(inter*100)+'%',inter,interB,'más de 10 s o 2 páginas')+
-    k('clics','Clics a tienda',anNum(a.clics),a.clics,b&&b.clics,'ML '+anNum(a.ml)+' · Amazon '+anNum(a.amz)+' · HONOR '+anNum(a.honor)+' · Temu '+anNum(a.temu))+
+    k('clics','Clics a tienda',anNum(a.clics),a.clics,b&&b.clics,'ML '+anNum(a.ml)+' · Amazon '+anNum(a.amz)+' · HONOR '+anNum(a.honor)+' · Temu '+anNum(a.temu)+' · Xiaomi '+anNum(a.xiaomi))+
     k('esimBanner','Banner eSIM (inicio)',anNum(a.esimBanner),a.esimBanner,b&&b.esimBanner,'clics que llevan a /esim/')+
     k('pushOk','Notificaciones aceptadas',anNum(a.pushOk),a.pushOk,b&&b.pushOk,'aceptaron y quedó registrado')+
     k('pushToque','Toques en notificaciones',anNum(a.pushToque),a.pushToque,b&&b.pushToque,'visitas que llegaron tocando una')+
@@ -8053,7 +8064,7 @@ function anMetaCalc(o){
   var t=anTotales(R,F);
   r.actual=t[o.metrica]||0; r.tipo=t.tipo; r.trans=anDiasEntre(P.desde,fin); r.cerrada=P.hasta<hoy;
   r.incompleta=P.desde<AP.desde;
-  var esEv=['clics','ml','amz','honor','temu','eventos'].indexOf(o.metrica)>=0;
+  var esEv=['clics','ml','amz','honor','temu','xiaomi','eventos'].indexOf(o.metrica)>=0;
   /* día por día, escalado para que el acumulado cierre justo en la cifra del periodo */
   var dias={}; for(var f=P.desde;f<=fin;f=anMas(f,1))dias[f]=0;
   if(esEv)anFiltra(AP.ev,true,null,R,F).forEach(function(x){var q=anVacio();anSumaEv(q,x);dias[AP.d.fecha[x[0]]]+=q[o.metrica]||0});
@@ -8127,7 +8138,7 @@ function anMetaForm(){
   return '<div class="an-form">'+
     '<label class="f">Qué medir'+sel('met',
       '<optgroup label="Tráfico">'+op('usuarios','Usuarios',D.met)+op('nuevos','Usuarios nuevos',D.met)+op('sesiones','Sesiones',D.met)+op('vistas','Páginas vistas',D.met)+'</optgroup>'+
-      '<optgroup label="Enlaces de afiliado">'+op('clics','Clics en enlaces de afiliado (ML + Amazon + HONOR + Temu)',D.met)+op('ml','Clics a Mercado Libre',D.met)+op('amz','Clics a Amazon',D.met)+op('honor','Clics a HONOR',D.met)+op('temu','Clics a Temu',D.met)+'</optgroup>'+
+      '<optgroup label="Enlaces de afiliado">'+op('clics','Clics en enlaces de afiliado (ML + Amazon + HONOR + Temu + Xiaomi)',D.met)+op('ml','Clics a Mercado Libre',D.met)+op('amz','Clics a Amazon',D.met)+op('honor','Clics a HONOR',D.met)+op('temu','Clics a Temu',D.met)+op('xiaomi','Clics a Xiaomi',D.met)+'</optgroup>'+
       '<optgroup label="Eventos">'+op('eventos','Un evento en particular…',D.met)+'</optgroup>')+'</label>'+
     (D.met==='eventos'?'<label class="f">Evento'+sel('ev',evs.map(function(e){return op(e,e,D.ev)}).join(''))+'</label>':'')+
     '<label class="f">Filtrar por'+sel('dim',op('','Todo el sitio (México)',D.dim)+(activos?op('_arriba','Los filtros de arriba',D.dim):'')+
@@ -8287,13 +8298,13 @@ function anPop(dim,ancla){
 var AR=null;          // recorridos preparados
 var AN_EV_NOM={alerta_alta:'Pidió un aviso de precio',alerta_confirmada:'Confirmó el aviso por correo',
   page_view:'Vio la página',session_start:'Empezó la visita',first_visit:'Primera vez en el sitio',
-  affiliate_click_ml:'Clic a Mercado Libre',click_ml:'Clic a Mercado Libre',affiliate_click_amazon:'Clic a Amazon',affiliate_click_amz:'Clic a Amazon',affiliate_click_honor:'Clic a HONOR',affiliate_click_temu:'Clic a Temu',
+  affiliate_click_ml:'Clic a Mercado Libre',click_ml:'Clic a Mercado Libre',affiliate_click_amazon:'Clic a Amazon',affiliate_click_amz:'Clic a Amazon',affiliate_click_honor:'Clic a HONOR',affiliate_click_temu:'Clic a Temu',affiliate_click_xiaomi:'Clic a Xiaomi',
   leads_form_submit:'Dejó sus datos',scroll:'Bajó la página',scroll_profundidad:'Bajó la página',
   select_product:'Eligió un producto',click_seleccionar_comparar:'Marcó para comparar',click_comparar_categoria:'Comparar desde la categoría',click_comparar_recomendacion:'Comparar con un recomendado',
   compare_start:'Abrió la comparativa',compare_2_products:'Comparó 2 productos',compare_3_products:'Comparó 3 productos',comparison_section_view:'Vio la comparativa',
   filtro_aplicar:'Filtró',filtro_precio:'Filtró por precio',filtro_bajada_precio:'Filtró bajadas de precio',filtros_limpiar:'Limpió los filtros',filtro_guardados:'Filtró sus guardados',
   guardados_abrir:'Abrió sus guardados',favorito_guardar:'Guardó un favorito',favorito_quitar:'Quitó un favorito',save_product:'Guardó un producto',
-  historico_abrir:'Abrió el histórico de precios',historico_cerrar:'Cerró el histórico',historico_sin_datos:'Histórico sin datos',historico_comparativa_view:'Comparó históricos',
+  foto_ampliar:'Vio las fotos en grande',historico_abrir:'Abrió el histórico de precios',historico_cerrar:'Cerró el histórico',historico_sin_datos:'Histórico sin datos',historico_comparativa_view:'Comparó históricos',
   guide_open:'Abrió una guía',guide_compare_open:'Comparativa de la guía',guide_index_open:'Abrió el índice',guide_offers_open:'Ofertas de la guía',
   guide_section_click:'Fue a una sección',guide_product_click:'Clic en un producto de la guía',guia_filtro:'Filtró en la guía',guia_configurador:'Usó el configurador',
   guia_seleccion:'Eligió en la guía',guia_comparar:'Comparó en la guía',search_open:'Abrió el buscador',category_click:'Fue a una categoría',
@@ -8307,7 +8318,7 @@ function arPrep(){
   var r=AN&&AN.ga4&&AN.ga4.recorridos; if(!r||!r.filas||!r.filas.length)return null;
   var DEV={desktop:'Computadora',mobile:'Celular',tablet:'Tableta'};
   var T={}, et=(AN.ga4.hechos&&AN.ga4.hechos.eventosTienda)||{};
-  (et.ml||[]).forEach(function(e){T[e]='ml'}); (et.amazon||[]).forEach(function(e){T[e]='amz'}); (et.honor||['affiliate_click_honor']).forEach(function(e){T[e]='honor'}); (et.temu||['affiliate_click_temu']).forEach(function(e){T[e]='temu'});
+  (et.ml||[]).forEach(function(e){T[e]='ml'}); (et.amazon||[]).forEach(function(e){T[e]='amz'}); (et.honor||['affiliate_click_honor']).forEach(function(e){T[e]='honor'}); (et.temu||['affiliate_click_temu']).forEach(function(e){T[e]='temu'}); (et.xiaomi||['affiliate_click_xiaomi']).forEach(function(e){T[e]='xiaomi'});
   var porFecha={};
   r.filas.forEach(function(x){(porFecha[x[0]]=porFecha[x[0]]||[]).push(x)});
   return {
@@ -8550,7 +8561,7 @@ function anEnlazaDash(v){
 function anAvisoLocal(){
   var x=AN.ga4&&AN.ga4.hechos&&AN.ga4.hechos.excluidoLocal, h='';
   if(x&&x.eventos){
-    var CL={affiliate_click_ml:1,click_ml:1,affiliate_click_amazon:1,affiliate_click_amz:1,affiliate_click_honor:1,affiliate_click_temu:1};
+    var CL={affiliate_click_ml:1,click_ml:1,affiliate_click_amazon:1,affiliate_click_amz:1,affiliate_click_honor:1,affiliate_click_temu:1,affiliate_click_xiaomi:1};
     var pe=Object.keys(x.porEvento||{}).sort(function(a,b){return x.porEvento[b]-x.porEvento[a]});
     var clics=pe.filter(function(e){return CL[e]}).reduce(function(s,e){return s+x.porEvento[e]},0);
     var pf=Object.keys(x.porFecha||{}).sort(function(a,b){return x.porFecha[b]-x.porFecha[a]}).slice(0,6);
@@ -9073,7 +9084,7 @@ function honorCopiar(){
 }
 var HBADGE={seguro:['#0a7','Seguro'],candidato:['#c80','Candidato'],sin_match:['#777','Ficha nueva']};
 function honorEstado(p){return (p._cruce&&p._cruce.estado)||'sin_match'}
-function honorImg(p){return (IMGS&&p&&IMGS['honor:'+p.id])||''}
+function honorImg(p){return p?imgDe('honor:'+p.id):''}
 function pintarHonor(){
   var c=el('v-honor'); if(!c)return;
   pedirImgs(); // las fotos del feed (clave honor:<id>) llegan en imagenes.json; repinta al cargar

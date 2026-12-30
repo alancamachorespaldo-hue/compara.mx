@@ -937,6 +937,13 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-card.cl-card--v .cl-btn-ml > .cl-v-ir { display: inline; flex: 0 0 auto; }
 .cl-card--v .cl-v-honor { height: 42px; margin-top: 8px; gap: 7px; font-weight: 800; }
 .cl-card--v .cl-v-honor b { font-weight: 800; white-space: nowrap; }
+/* El logo oficial de Xiaomi trae margen blanco arriba y abajo: la caja lo recorta. */
+.cl-card .cl-xiaomi-ic { width: 82px; max-width: 82px; height: 20px; object-fit: cover; }
+@media (max-width: 480px) {
+  .cl-card .cl-xiaomi-ic, .cl-card .cl-btn-honor .cl-xiaomi-ic { width: 54px; height: 13px; }
+  .cl-card--v .cl-v-honor[data-t="xiaomi"] { gap: 4px; padding: 0 4px; font-size: 12px; }
+}
+@media (max-width: 359px) { .cl-card .cl-xiaomi-ic, .cl-card .cl-btn-honor .cl-xiaomi-ic { width: 44px; height: 11px; } }
 .cl-v-precio s { font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--cl-text2); }
 .cl-card--v .cl-vars { margin: 2px 0 4px; }
 .cl-v-hist { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--cl-green-action); text-decoration: none; cursor: pointer; }
@@ -1130,3 +1137,80 @@ body.cmx-hm-open { overflow: hidden; }
 .cl-sem { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; padding: 12px 14px; font-size: 13px; color: var(--cl-text2); }
 .cl-sem .cl-lv { padding: 3px 8px; font-size: 12px; }
 @media (max-width: 600px) { .cl-lv { padding: 4px 6px; gap: 4px; } }
+
+/* ── Dos tiendas (29-dic-2026): va primero la más barata ─────────────────
+   Tocar la tarjeta abre esa tienda; la otra queda en su propio botón. */
+.cl-card--n.cl-card--gana .cl-v-prin { position: static; z-index: auto; height: 46px; margin-top: 10px; border: 2px solid var(--cl-text); }
+.cl-card--n.cl-card--gana .cl-v-prin::after { content: ''; position: absolute; inset: 0; }
+.cl-card--n .cl-btn-ml.cl-v-sec { position: relative; z-index: 1; height: 42px; margin-top: 8px; gap: 6px; background: #fff; border: 1.5px solid #D4D7DD; color: var(--cl-text); font-size: 13.5px; }
+.cl-card--n .cl-btn-ml.cl-v-sec:hover { background: #F4F5F7; }
+.cl-card--n .cl-btn-ml.cl-v-sec::after { content: none; }
+.cl-v-sec b { font-weight: 800; white-space: nowrap; }
+.cl-hd { width: 100%; margin: 0 0 10px; border-collapse: collapse; font-size: 14px; }
+.cl-hd :is(th, td) { padding: 7px 8px; border-bottom: 1px solid var(--cl-border); text-align: right; font-weight: 500; white-space: nowrap; }
+.cl-hd th:first-child { text-align: left; }
+.cl-hd thead th { font-size: 12px; color: var(--cl-text2); }
+.cl-hd tbody th { font-weight: 700; }
+.cl-hd i { display: inline-block; width: 14px; height: 4px; margin-right: 7px; border-radius: 2px; vertical-align: middle; }
+.cl-hd-h { margin: 12px 0 6px; font-size: 13px; }
+.cl-hd-b { display: grid; flex: 1 1 auto; min-width: 0; gap: 8px; }
+.cl-hd-b .cl-h-btn-ml { margin-top: 0; }
+.cl-hm-side .cl-hd-b { margin-top: 12px; }
+.cl-hm .cl-xiaomi-ic { width: 72px; height: 18px; object-fit: cover; }
+@media (max-width: 480px) {
+  .cl-hd { font-size: 12.5px; }
+  .cl-hd :is(th, td) { padding: 6px 3px; }
+}
+.cl-hm-side .cl-hd-b img, .cl-hm-side .cl-btn-honor img { margin: 0; max-width: none; }
+.cl-hm-side .cl-hd-b .cl-ml-ic { width: auto; height: 20px; }
+.cl-hm-side .cl-btn-honor .cl-honor-ic:not(.cl-xiaomi-ic) { width: auto; height: 13px; }
+.cl-th .cl-btn-honor { height: 36px; margin: 0; padding: 0 12px; gap: 6px; font-size: 13px; }
+.cl-th .cl-btn-honor img { width: auto; height: 13px; margin: 0; }
+.cl-th .cl-btn-honor .cl-xiaomi-ic { width: 60px; height: 15px; object-fit: cover; }
+@media (max-width: 359px) { .cl-card--n .cl-btn-ml.cl-v-sec { gap: 3px; padding: 0 4px; font-size: 12px; } }
+
+/* ── Fotos que se amplían (cfg.fotos, motos): la fila de miniaturas y el visor ── */
+.cl-gal { position: relative; z-index: 1; min-width: 0; margin-bottom: 8px; }
+.cl-gal-prin { position: relative; width: 100%; border: 0; background: none; font: inherit; cursor: zoom-in; }
+.cl-gal-lupa { position: absolute; right: 2px; bottom: 6px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--cl-green); box-shadow: 0 1px 4px rgba(15,23,42,.2); }
+.cl-gal-min { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cl-gal-min button { position: relative; height: 54px; padding: 3px; border: 1px solid var(--cl-border); border-radius: 10px; background: #fff; cursor: zoom-in; overflow: hidden; }
+.cl-gal-min button:hover { border-color: var(--cl-green); }
+.cl-gal-min button[hidden] { display: none; }
+.cl-gal-min img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cl-gal-min b { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(2,16,11,.55); color: #fff; font-size: 15px; font-weight: 800; }
+.cl-gal button:focus-visible, .cl-gv button:focus-visible { outline: 3px solid var(--cl-green-action, #00843D); outline-offset: 2px; }
+.cl-gv { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 20px; border: 0; background: transparent; }
+.cl-gv:not([open]) { display: none; }
+.cl-gv[open] { display: grid; place-items: center; }
+.cl-gv::backdrop { background: rgba(2,16,11,.86); }
+.cl-gv-box { display: flex; flex-direction: column; width: min(100%, 1040px); height: min(100%, 900px); min-height: 0; border-radius: 18px; background: #fff; color: var(--cl-text); overflow: hidden; }
+.cl-gv-top { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--cl-border); }
+.cl-gv-t { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
+.cl-gv-n { flex: 0 0 auto; font-size: 13.5px; color: var(--cl-text2); white-space: nowrap; }
+.cl-gv-x { flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F1F4F6; color: var(--cl-text); cursor: pointer; }
+.cl-gv-esc { position: relative; flex: 1 1 0; min-height: 0; }
+.cl-gv-tira { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.cl-gv-tira::-webkit-scrollbar { display: none; }
+.cl-gv-tira > div { flex: 0 0 100%; min-width: 0; height: 100%; padding: 10px; scroll-snap-align: start; background: center/contain no-repeat content-box; }
+/* El fondo es la miniatura: se ve mientras llega la foto grande. */
+.cl-gv-tira img { display: block; width: 100%; height: 100%; object-fit: contain; color: transparent; }
+.cl-gv-f { position: absolute; top: 50%; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -24px; border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: var(--cl-green); box-shadow: 0 2px 10px rgba(15,23,42,.24); cursor: pointer; }
+.cl-gv-a { left: 12px; } .cl-gv-s { right: 12px; }
+.cl-gv-f:disabled { opacity: 0; pointer-events: none; }
+.cl-gv-min { display: flex; justify-content: safe center; gap: 8px; padding: 8px 14px 0; overflow-x: auto; scrollbar-width: none; }
+.cl-gv-min::-webkit-scrollbar { display: none; }
+.cl-gv-min button { flex: 0 0 auto; width: 64px; height: 56px; padding: 3px; border: 2px solid var(--cl-border); border-radius: 10px; background: #fff; cursor: pointer; }
+.cl-gv-min button.is-on { border-color: var(--cl-green-action, #00843D); }
+.cl-gv-min img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cl-gv-pie { padding: 12px 18px max(14px, env(safe-area-inset-bottom)); }
+.cl-gv-pie a { width: 100%; max-width: 460px; height: 50px; margin: 0 auto; font-size: 16.5px; text-decoration: none; }
+@media (max-width: 700px) {
+  .cl-gv { padding: 0; }
+  .cl-gv-box { height: 100%; border-radius: 0; }
+  .cl-gv-t { font-size: 15.5px; }
+  .cl-gv-f { width: 44px; height: 44px; }
+  .cl-gv-a { left: 6px; } .cl-gv-s { right: 6px; }
+  .cl-gal-min { gap: 4px; }
+  .cl-gal-min button { height: 48px; }
+}

@@ -98,7 +98,7 @@ for (const [clave, cat] of Object.entries(CATEGORIAS)) {
       p: precio,
       l: String(p.linkML || ''),
       // Solo lo vende HONOR: su enlace va aparte, porque `l` es siempre el de Mercado Libre.
-      ...(honor ? { h: honor.link } : {}),
+      ...(honor ? { h: honor.link, ...(honor.tienda !== 'honor' ? { ht: honor.tienda } : {}) } : {}),
     };
   }
 

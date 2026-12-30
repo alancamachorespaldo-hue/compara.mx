@@ -5,6 +5,7 @@
 // En el hub cada contador es: <span data-cmx-count="/electrodomesticos/freidoras/">61</span>
 // Se cuentan los productos del arreglo (productos | micros | PRODUCTOS) a los que les queda
 // alguna tienda tras aplicar las pausas. Si la página de destino no se puede leer, el número NO se toca y se avisa.
+import { ofertaHonor } from './_pausas-pagina.js';
 import { readFileSync, writeFileSync } from 'fs';
 import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -36,7 +37,7 @@ function contar(ruta) {
     const items = name === 'familias' ? arr.flatMap((f) => f.variantes || []) : arr;
     return items.filter((p) => {
       const z = pausas[p.id] || {};
-      return (!z.ml && p.linkML) || (!z.amz && p.linkAmz);
+      return (!z.ml && p.linkML) || (!z.amz && p.linkAmz) || !!ofertaHonor(p);
     }).length;
   }
   /* Un HUB ANIDADO no tiene arreglo propio: /mascotas/ enseña una tarjeta de /mascotas/perros/,

@@ -1,4 +1,4 @@
-name: Precios de HONOR
+name: Precios de HONOR y Xiaomi
 
 # Precio y disponibilidad de las ofertas de HONOR, una vez al día. Es la ÚNICA lectura de HONOR:
 # hasta el 26-dic-2026 iba como paso de la corrida grande de precios (precios-por-link.yml), que
@@ -14,7 +14,8 @@ name: Precios de HONOR
 #      (cuántas se revisaron, bajaron, subieron, quedaron igual, agotadas, y los descuentos que
 #      valen una publicación), junto con la de Temu.
 #   3. sync-pausas + contadores + validaciones, y commit.
-# Lo que NO hace (lo hace la corrida grande): histórico, descuentos del día, /ofertas/, redes.
+# También guarda el historial de esas dos tiendas (historico-tiendas.mjs) y lo publica.
+# Lo que NO hace (lo hace la corrida grande): histórico de Mercado Libre, descuentos del día, /ofertas/, redes.
 #
 # Horario: 9:17 de Ciudad Juárez (UTC-7). GitHub entrega los cron de este repo con retraso (horas,
 # a veces); para precios eso solo corre la lectura, no la rompe. Se puede lanzar a mano en
@@ -81,6 +82,20 @@ jobs:
           APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
           MAX_SALTO: ${{ inputs.max_salto || '25' }}
         run: node scripts/precios-honor.mjs --max-salto="$MAX_SALTO" $APLICAR
+
+      # Xiaomi lee aparte (go.buy.mi.com). Si falla no escribe nada, y no tumba lo de HONOR.
+      - name: Precio y existencias de las ofertas de Xiaomi
+        continue-on-error: true
+        env:
+          APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
+          MAX_SALTO: ${{ inputs.max_salto || '25' }}
+        run: node scripts/precios-xiaomi.mjs --max-salto="$MAX_SALTO" $APLICAR
+
+      # El precio de hoy de cada tienda, para la gráfica con una línea por tienda. Un día sin guardar no se recupera.
+      - name: Guardar el historial de HONOR y Xiaomi
+        run: |
+          node scripts/historico-tiendas.mjs ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
+          node scripts/generar-historico.js
 
       - name: Sumar la corrida al resumen del día (HONOR + Temu)
         if: always()

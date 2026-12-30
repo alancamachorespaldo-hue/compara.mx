@@ -1,0 +1,93 @@
+{
+ "_nota": "Características de cada modelo, leídas a mano de su ficha oficial (mi.com/mx/product/<slug>/specs/) el 29-dic-2026. Las usa alta-xiaomi.mjs. `familia` = el modelo ya está en /celulares/android/ y solo se le agregan versiones. nfc null = la ficha no lo menciona o advierte que depende del mercado.",
+ "modelos": {
+  "poco-x8-pro-max": { "familia": "xiaomi-poco-x8-pro-max" },
+  "poco-x8-pro": { "familia": "xiaomi-poco-x8-pro" },
+  "xiaomi-17": { "familia": "xiaomi-17" },
+  "xiaomi-17t": { "familia": "xiaomi-17t" },
+  "poco-m8s-5g": { "familia": "xiaomi-poco-m8s-5g" },
+  "redmi-a7-pro": { "familia": "xiaomi-a7-pro" },
+  "poco-c71": { "familia": "poco-poco-c71" },
+  "poco-f9-pro": { "familia": "poco-poco-f9-pro" },
+  "redmi-note-15-pro-plus-5g": { "familia": "xiaomi-redmi-note-15-pro-plus" },
+  "redmi-note-17-pro-5g": { "familia": "xiaomi-redmi-note-17-pro-5g" },
+  "poco-f7-ultra": { "modelo": "POCO F7 Ultra", "chip": "Snapdragon 8 Elite", "pantalla": 6.67, "hz": 120, "cam": 50, "camFrontal": 32, "mah": 5300, "nfc": true },
+  "poco-f8-pro": { "modelo": "POCO F8 Pro", "chip": "Snapdragon 8 Elite", "pantalla": 6.59, "hz": 120, "cam": 50, "camFrontal": 20, "mah": 6210, "nfc": true },
+  "poco-f8-ultra": { "modelo": "POCO F8 Ultra", "chip": "Snapdragon 8 Elite Gen 5", "pantalla": 6.9, "hz": 120, "cam": 50, "camFrontal": 32, "mah": 6500, "nfc": true },
+  "poco-m8-pro-5g": { "modelo": "POCO M8 Pro 5G", "chip": "Snapdragon 7s Gen 4", "pantalla": 6.83, "hz": 120, "cam": 50, "camFrontal": 32, "mah": 6500, "nfc": true },
+  "xiaomi-17-ultra": { "modelo": "17 Ultra", "chip": "Snapdragon 8 Elite Gen 5", "pantalla": 6.9, "hz": 120, "cam": 50, "camFrontal": 50, "mah": 6000, "nfc": true },
+  "poco-c81-pro": { "modelo": "POCO C81 Pro", "chip": "UNISOC T7250", "pantalla": 6.9, "hz": 120, "cam": 13, "camFrontal": 8, "mah": 6000, "nfc": null },
+  "poco-x8": { "modelo": "POCO X8", "chip": "Snapdragon 6s Gen 4", "pantalla": 6.83, "hz": 120, "cam": 50, "camFrontal": 16, "mah": 8340, "nfc": true },
+  "poco-x8s": { "modelo": "POCO X8s", "chip": "Snapdragon 7 Gen 4", "pantalla": 6.35, "hz": 120, "cam": 50, "camFrontal": 20, "mah": 6330, "nfc": null },
+  "redmi-note-17": { "modelo": "Redmi Note 17", "chip": "Snapdragon 6s 4G Gen 2", "pantalla": 6.99, "hz": 120, "cam": 50, "camFrontal": 16, "mah": 7700, "nfc": false },
+  "redmi-note-17-pro-max-5g": { "modelo": "Redmi Note 17 Pro Max 5G", "chip": "Snapdragon 6 Gen 5", "pantalla": 6.83, "hz": 120, "cam": 50, "camFrontal": 32, "mah": 9210, "nfc": null },
+  "xiaomi-18-pro": { "modelo": "18 Pro", "chip": "Snapdragon 8 Elite Gen 6", "pantalla": 6.4, "hz": 120, "cam": 200, "camFrontal": 50, "mah": 6000, "nfc": false },
+  "xiaomi-18-pro-max": { "modelo": "18 Pro Max", "chip": "Snapdragon 8 Elite Extreme Gen 6", "pantalla": 6.9, "hz": 120, "cam": 200, "camFrontal": 50, "mah": 7050, "nfc": false }
+ },
+ "tablets": {
+  "redmi-pad-2-4g": {"nombre": "Xiaomi REDMI Pad 2 4G", "especs": {"so": "Android", "pantalla": "11 \"", "resolucionPantalla": "2560 px x 1600 px", "procesador": "MediaTek Helio G100-Ultra", "bateria": "9000 mAh", "camaraTrasera": "8 MP", "camaraFrontal": "5 MP"}},
+  "redmi-pad-2-9-7-inch": {"nombre": "Xiaomi REDMI Pad 2 de 9.7\"", "especs": {"so": "Android", "pantalla": "9.7 \"", "resolucionPantalla": "2048 px x 1280 px", "procesador": "Snapdragon 6s 4G Gen 2", "bateria": "7600 mAh", "camaraTrasera": "8 MP", "camaraFrontal": "5 MP", "desbloqueoFacial": "Sí"}},
+  "xiaomi-pad-6": {"nombre": "Xiaomi Pad 6", "especs": {"so": "Android", "pantalla": "11 \"", "resolucionPantalla": "2880 px x 1800 px", "procesador": "Snapdragon 870", "bateria": "8840 mAh", "camaraTrasera": "13 MP", "camaraFrontal": "8 MP"}},
+  "poco-pad-c1": {"nombre": "Xiaomi POCO Pad C1", "especs": {"so": "Android", "pantalla": "9.7 \"", "resolucionPantalla": "2048 px x 1280 px", "procesador": "Snapdragon 6s 4G Gen 2", "bateria": "7600 mAh", "camaraTrasera": "8 MP", "camaraFrontal": "5 MP", "desbloqueoFacial": "Sí"}},
+  "redmi-pad-2": {"nombre": "Xiaomi REDMI Pad 2", "especs": {"so": "Android", "pantalla": "11 \"", "resolucionPantalla": "2560 px x 1600 px", "procesador": "MediaTek Helio G100-Ultra", "bateria": "9000 mAh", "camaraTrasera": "8 MP", "camaraFrontal": "5 MP"}},
+  "redmi-pad-2-pro": {"nombre": "Xiaomi REDMI Pad 2 Pro", "especs": {"so": "Android", "pantalla": "12.1 \"", "resolucionPantalla": "2560 px x 1600 px", "procesador": "Snapdragon 7s Gen 4", "bateria": "12000 mAh", "camaraTrasera": "8 MP", "camaraFrontal": "8 MP"}},
+  "xiaomi-pad-7": {"nombre": "Xiaomi Pad 7", "especs": {"so": "Android", "pantalla": "11.2 \"", "resolucionPantalla": "3200 px x 2136 px", "procesador": "Snapdragon 7+ Gen 3", "bateria": "8850 mAh", "camaraTrasera": "13 MP", "camaraFrontal": "8 MP"}},
+  "xiaomi-pad-8": {"nombre": "Xiaomi Pad 8", "especs": {"so": "Android", "pantalla": "11.2 \"", "resolucionPantalla": "3200 px x 2136 px", "procesador": "Snapdragon 8s Gen 4", "bateria": "9200 mAh", "camaraTrasera": "13 MP", "camaraFrontal": "8 MP", "desbloqueoFacial": "Sí"}, "ligar": {"8+256": {"tablet-xiaomi-pad-8-8gb-256gb-color-verde-1": "4223725817", "xiaomi-pad-8-11-2-8gb-256gb-ia-wifi-gray-1": "4223725819"}}}
+ },
+ "relojes": {
+  "xiaomi-watch-s5-41mm": {"nombre": "Xiaomi Watch S5 de 41 mm", "especs": {"compatibilidad": "Android e iOS", "pantalla": "1.32 \"", "bateria": "14 días", "gps": "Sí", "nfc": "Sí"}},
+  "xiaomi-watch-s5-46mm": {"nombre": "Xiaomi Watch S5 de 46 mm", "especs": {"compatibilidad": "Android e iOS", "pantalla": "1.48 \"", "bateria": "21 días", "gps": "Sí", "nfc": "Sí"}},
+  "xiaomi-watch-s4-41mm": {"nombre": "Xiaomi Watch S4 de 41 mm", "especs": {"compatibilidad": "Android e iOS", "pantalla": "1.32 \"", "bateria": "8 días", "gps": "Sí", "nfc": "Sí"}},
+  "xiaomi-watch-s3": {"nombre": "Xiaomi Watch S3", "especs": {"compatibilidad": "Android e iOS", "pantalla": "1.43 \"", "bateria": "15 días", "gps": "Sí", "nfc": "Sí"}},
+  "xiaomi-smart-band-11": {"nombre": "Xiaomi Smart Band 11", "especs": {"compatibilidad": "Android e iOS", "pantalla": "1.72 \"", "bateria": "21 días"}},
+  "xiaomi-smart-band-10": {"nombre": "Xiaomi Smart Band 10", "especs": {"compatibilidad": "Android e iOS", "pantalla": "1.72 \"", "bateria": "21 días"}},
+  "xiaomi-smart-band-10-pro": {"nombre": "Xiaomi Smart Band 10 Pro", "especs": {"compatibilidad": "Android e iOS", "pantalla": "1.74 \"", "bateria": "21 días", "gps": "Sí"}},
+  "xiaomi-smart-band-10-pro-ceramic": {"nombre": "Xiaomi Smart Band 10 Pro, edición cerámica", "especs": {"compatibilidad": "Android e iOS", "pantalla": "1.74 \"", "bateria": "21 días", "gps": "Sí"}},
+  "xiaomi-watch-s4": {"ligar": {"220": "4223715529"}},
+  "xiaomi-watch-5": {"ligar": {"47": "4223725333"}},
+  "redmi-watch-6": {"ligar": {"78": "4223727185"}},
+  "redmi-watch-6-lite": {"ligar": {"5": "4223730835", "36": "4223730834"}},
+  "redmi-watch-6-active": {"ligar": {"128": "4223730836"}},
+  "redmi-watch-5-lite": {"ligar": {"70": "4223710847", "77": "4223709742"}},
+  "xiaomi-smart-band-11-active": {"ligar": {"200": "4223730831"}}
+ },
+ "audifonos": {
+  "xiaomi-clip": {"nombre": "Xiaomi Clip, audífonos de oído abierto", "especs": {"inalambrico": "Sí", "microfono": "Sí", "manosLibres": "Sí", "bateria": "38 h"}},
+  "xiaomi-openwear-stereo-pro": {"nombre": "Xiaomi OpenWear Stereo Pro, audífonos de oído abierto", "especs": {"inalambrico": "Sí", "manosLibres": "Sí", "bateria": "45 h"}},
+  "xiaomi-buds-6": {"nombre": "Xiaomi Buds 6", "especs": {"formato": "In-ear", "inalambrico": "Sí", "microfono": "Sí", "manosLibres": "Sí", "bateria": "35 h", "cancelacionRuido": "Sí"}},
+  "xiaomi-buds-5-pro": {"nombre": "Xiaomi Buds 5 Pro", "especs": {"formato": "In-ear", "inalambrico": "Sí", "microfono": "Sí", "manosLibres": "Sí", "bateria": "40 h", "cancelacionRuido": "Sí", "cargaInalambrica": "Sí"}},
+  "xiaomi-buds-5-pro-wifi": {"nombre": "Xiaomi Buds 5 Pro (Wi-Fi)", "especs": {"formato": "In-ear", "inalambrico": "Sí", "microfono": "Sí", "manosLibres": "Sí", "bateria": "40 h", "cancelacionRuido": "Sí", "cargaInalambrica": "Sí"}},
+  "xiaomi-buds-5": {"nombre": "Xiaomi Buds 5", "especs": {"formato": "In-ear", "inalambrico": "Sí", "microfono": "Sí", "manosLibres": "Sí", "bateria": "39 h", "cancelacionRuido": "Sí"}},
+  "redmi-buds-8-pro": {"nombre": "Xiaomi Redmi Buds 8 Pro", "especs": {"formato": "In-ear", "inalambrico": "Sí", "microfono": "Sí", "manosLibres": "Sí", "bateria": "33 h", "cancelacionRuido": "Sí"}},
+  "redmi-buds-8": {"nombre": "Xiaomi Redmi Buds 8", "especs": {"formato": "In-ear", "inalambrico": "Sí", "microfono": "Sí", "manosLibres": "Sí", "bateria": "44 h", "cancelacionRuido": "Sí"}},
+  "redmi-buds-8-active": {"nombre": "Xiaomi Redmi Buds 8 Active", "especs": {"formato": "In-ear", "inalambrico": "Sí", "microfono": "Sí", "manosLibres": "Sí", "bateria": "37 h"}},
+  "redmi-buds-6": {"nombre": "Xiaomi Redmi Buds 6", "especs": {"formato": "In-ear", "inalambrico": "Sí", "microfono": "Sí", "manosLibres": "Sí", "bateria": "42 h", "cancelacionRuido": "Sí"}},
+  "redmi-buds-6-active": {"nombre": "Xiaomi Redmi Buds 6 Active", "especs": {"formato": "In-ear", "inalambrico": "Sí", "microfono": "Sí", "manosLibres": "Sí", "bateria": "30 h"}},
+  "redmi-buds-8-lite": {"ligar": {"aud_mlm62995693": "4223723072"}},
+  "redmi-buds-6-play": {"ligar": {"aud_mlm47259580": "4223709436", "aud_mlm41149389": "4223709435", "aud_mlm39962085": "4223709434"}}
+ },
+ "televisiones": {
+  "xiaomi-tv-a-32-2026": {"nombre": "Xiaomi TV A 32 2026", "especs": {"pulgadas": 32, "resolucion": "HD", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "hz": 60}},
+  "xiaomi-tv-a-43-fhd-2026": {"nombre": "Xiaomi TV A 43 FHD 2026", "especs": {"pulgadas": 43, "resolucion": "Full HD", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "hz": 60}},
+  "xiaomi-tv-a-55-2026": {"nombre": "Xiaomi TV A 55 2026", "especs": {"pulgadas": 55, "resolucion": "4K", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "wifi": true, "hz": 60, "hdmi": 3, "usb": 1, "bluetooth": true}},
+  "xiaomi-tv-a-65-2026": {"nombre": "Xiaomi TV A 65 2026", "especs": {"pulgadas": 65, "resolucion": "4K", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "wifi": true, "hz": 60, "hdmi": 3, "usb": 1, "bluetooth": true}},
+  "xiaomi-tv-a-pro-43-2026": {"nombre": "Xiaomi TV A Pro 43 2026", "especs": {"pulgadas": 43, "resolucion": "4K", "panel": "QLED", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "hz": 60}},
+  "xiaomi-tv-a-pro-55-2026": {"nombre": "Xiaomi TV A Pro 55 2026", "especs": {"pulgadas": 55, "resolucion": "4K", "panel": "QLED", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "wifi": true, "hz": 60, "hdmi": 3, "usb": 1, "bluetooth": true}},
+  "xiaomi-tv-a-pro-65-2026": {"nombre": "Xiaomi TV A Pro 65 2026", "especs": {"pulgadas": 65, "resolucion": "4K", "panel": "QLED", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "wifi": true, "hz": 60, "hdmi": 3, "usb": 1, "bluetooth": true}},
+  "xiaomi-tv-a-pro-75-2026": {"nombre": "Xiaomi TV A Pro 75 2026", "especs": {"pulgadas": 75, "resolucion": "4K", "panel": "QLED", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "wifi": true, "hz": 60, "hdmi": 3, "usb": 1, "bluetooth": true}},
+  "xiaomi-tv-max-85-2025": {"nombre": "Xiaomi TV Max 85 2025", "especs": {"pulgadas": 85, "resolucion": "4K", "panel": "QLED", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "hz": 144}},
+  "xiaomi-tv-max-100-2025": {"nombre": "Xiaomi TV Max 100 2025", "especs": {"pulgadas": 100, "resolucion": "4K", "panel": "QLED", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "hz": 144}},
+  "xiaomi-tv-s-pro-mini-led-55-2026": {"nombre": "Xiaomi TV S Pro Mini LED 55 2026", "especs": {"pulgadas": 55, "resolucion": "4K", "panel": "Mini-LED", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "wifi": true, "hz": 144, "hdmi": 3, "usb": 2, "bluetooth": true}},
+  "xiaomi-tv-s-pro-mini-led-65-2026": {"nombre": "Xiaomi TV S Pro Mini LED 65 2026", "especs": {"pulgadas": 65, "resolucion": "4K", "panel": "Mini-LED", "so": "Google TV", "smart": true, "hdr": true, "bocinas": 2, "wifi": true, "hz": 144, "hdmi": 3, "usb": 2, "bluetooth": true}},
+  "xiaomi-tv-s-pro-mini-led-75-2026": {"ligar": {"211": "4223725802"}}
+ },
+ "freidoras": {
+  "xiaomi-air-fryer-6-5-l": {"nombre": "Freidora de aire Xiaomi Air Fryer 6.5 L", "especs": {"tipo": "freidora-aire", "capacidad": "6.5 L", "potencia": "1200 W", "tempMax": "210 °C", "canastos": "1", "antiadherente": "Sí", "programas": "7", "funciones": ["freir", "asar", "hornear", "deshidratar"]}},
+  "xiaomi-air-fryer-essential-6l": {"ligar": {"ml_MLM51532624": "4223717678"}}
+ },
+ "streaming": {
+  "xiaomi-tv-box-s-3rd-gen": {"ligar": {"streaming-16": "4223722200"}},
+  "xiaomi-tv-stick-hd-2nd-gen": {"ligar": {"streaming-4": "4223730550"}},
+  "xiaomi-tv-stick-4k-2nd-gen": {"nombre": "Xiaomi TV Stick 4K (2nd Gen)", "especs": {"formato": "Stick", "resolucion": "4K", "almacenamiento": "8 GB", "asistente": "Google"}}
+ }
+}
