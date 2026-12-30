@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * alta-xiaomi-relojes.mjs — da de alta en /tecnologia/smartwatches/ los relojes y pulseras que la
- * tienda de Xiaomi vende HOY y que no tienen su botón. Gemelo de alta-xiaomi-tablets.mjs.
+ * alta-xiaomi-planas.mjs — da de alta los relojes y pulseras (/tecnologia/smartwatches/) o los
+ * audífonos (/tecnologia/audifonos/) que la tienda de Xiaomi vende HOY y que no tienen su botón.
  *
- *   node scripts/alta-xiaomi-relojes.mjs [--aplicar]
+ *   node scripts/alta-xiaomi-planas.mjs --tipo=relojes|audifonos [--aplicar]
  *
  * Una tarjeta por modelo, con el color más barato que haya. Las características salen de `relojes`
- * en xiaomi-fichas.json (la ficha oficial, leída a mano; lo que no dice no se escribe), y `ligar`
- * dice qué tarjetas nuestras ya son ese modelo y con qué color: a esas solo se les agrega el botón.
- * Se puede repetir sin duplicar.
+ * o `audifonos` en xiaomi-fichas.json (la ficha oficial, leída a mano; lo que no dice no se escribe),
+ * y `ligar` dice qué tarjetas nuestras ya son ese modelo y con qué color: a esas solo se les agrega
+ * el botón. Se puede repetir sin duplicar.
  */
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
@@ -18,10 +18,13 @@ import { nuevaOferta, ponerOferta, validarOferta } from './tiendas.js';
 import { leerModelo, mejorColor, varianteDe, enlaceDe } from './resolver-xiaomi.mjs';
 
 const APLICAR = process.argv.includes('--aplicar');
-const CAT = 'tecnologia_smartwatches', { file, varName } = CATEGORIAS[CAT], PAG = resolve(file);
+const TIPOS = { relojes: { cat: 'tecnologia_smartwatches', marca: 'reloj' }, audifonos: { cat: 'tecnologia_audifonos', marca: 'audifono' } };
+const TIPO = (process.argv.find((a) => a.startsWith('--tipo=')) || '').slice(7);
+if (!TIPOS[TIPO]) { console.error('✗ Falta --tipo=relojes o --tipo=audifonos.'); process.exit(1); }
+const { cat: CAT, marca: MARCA } = TIPOS[TIPO], { file, varName } = CATEGORIAS[CAT], PAG = resolve(file);
 const BASE = 'scripts/merged-admin.json', HOY = new Date().toISOString().slice(0, 10);
 const leer = (f) => JSON.parse(readFileSync(f, 'utf8'));
-const base = leer(BASE), arr = base[CAT], FICHAS = leer('scripts/xiaomi-fichas.json').relojes;
+const base = leer(BASE), arr = base[CAT], FICHAS = leer('scripts/xiaomi-fichas.json')[TIPO];
 const VAR = leer('scripts/xiaomi-enlaces.json').variantes;
 const parar = (t) => { console.error('✗ ' + t + ' No se escribe nada.'); process.exit(1); };
 const llave = (v) => v.slug + (v.grupo ? '-' + v.grupo : '');
@@ -30,10 +33,12 @@ const tiene = (p) => (p.ofertas || []).some((o) => o.tienda === 'xiaomi');
 const con = new Set();
 for (const p of arr) for (const o of p.ofertas || []) { const v = o.tienda === 'xiaomi' && varianteDe(o.idExterno); if (v) con.add(llave(v)); }
 const modelos = new Map();
-for (const [gid, v] of Object.entries(VAR)) if (v.reloj && !modelos.has(llave(v))) modelos.set(llave(v), gid);
+for (const [gid, v] of Object.entries(VAR)) if (v[MARCA] && !modelos.has(llave(v))) modelos.set(llave(v), gid);
 
 const leidos = new Map(), slugs = [...new Set([...modelos.values()].map((g) => VAR[g].slug))];
-await Promise.all(slugs.map(async (s) => { try { leidos.set(s, await leerModelo(s)); } catch (e) { leidos.set(s, e); } }));
+// De 4 en 4: con todos a la vez la tienda deja varios sin contestar.
+const cola = [...slugs];
+await Promise.all([1, 2, 3, 4].map(async () => { for (let s; (s = cola.shift());) try { leidos.set(s, await leerModelo(s)); } catch (e) { leidos.set(s, e); } }));
 
 const out = { ligados: [], nuevos: [], agotados: [], sinLeer: [], sinFicha: [] };
 const productos = [], ofertasPag = [];
