@@ -586,7 +586,13 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   `link_otro` por parecido que sea el nombre, porque «DM200» y «DM250» casi se llaman igual. `revivir-enlaces.mjs`
   usa lo mismo. Las características salen de la descripción del anuncio (`/items/{itemId}/description` responde 200) y
   se revisaron a mano: lo que no dice queda «Sin dato», nunca «No». No lleva `descubrir`: el alta es por enlaces de
-  Alan. Las de outlet llevan `outlet`, `anio` y «· Outlet» en el nombre. Fotos en `-F.webp`, una por moto.
+  Alan. Las de outlet llevan `outlet`, `anio` y «· Outlet» en el nombre.
+- **Fotos que se amplían (`cfg.fotos`, 29-dic-2026, pedido de Alan).** Si la página da `fotos(p)` → lista de direcciones, la tarjeta
+  enseña hasta tres miniaturas y tocar una foto abre el visor (`ampliar()` de `cmx-list.js`) con el botón de la tienda y su precio,
+  en vez de llevar a la tienda. Hoy solo Motos: la página guarda `fotos` (números de foto; la primera es la de `imagen`) y la base
+  `_mlFotos`. Salen de la galería del anuncio, elegidas a mano: de lado, de frente, tablero y detalles; nunca garantías, mapas ni
+  promociones. La galería NO está en la API ni en el enlace de afiliado: se lee abriendo cada anuncio en el Chrome de Alan, despacio
+  (tras unas 110 seguidas Mercado Libre pide verificación; ahí se para). Evento `foto_ampliar`.
 - **El botón de avisos dice «Recibir aviso si baja» (28-dic-2026)**, con el icono `baja`, y encendido «Aviso
   activado». Antes «Avísame si baja» se leía como que la persona tenía que avisarnos.
 - `sync-guias-retirados.js [--aplicar] [--guia=<trozo de la ruta>]` — **un producto que se muere no

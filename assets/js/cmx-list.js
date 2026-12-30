@@ -455,7 +455,20 @@
     }
     /* Foto de la tarjeta. Con `cfg.foto2(p)` → { img, t, alt } son dos: el producto y, por ejemplo, su
        tabla nutrimental. Se cambia deslizando o con las pestañas; la segunda abre el recuadro de datos. */
+    /* Con `cfg.fotos(p)` → ['url', …] (la primera es la de la tarjeta) la foto se amplía al tocarla en vez
+       de abrir la tienda, y debajo van las otras en chico (29-dic-2026, motos). Ver `ampliar`. */
+    function chica(u) { return u.replace(/-F\.(webp|jpg)$/, '-I.$1'); }
+    function galeriaDe(p, name, fs) {
+      var min = fs.slice(1, 4), mas = fs.length - 4;
+      return '<div class="cl-gal"><button type="button" class="cl-card-img cl-gal-prin" data-ampliar="0" aria-label="Ampliar foto: ' + name + '"><img src="' + esc(fs[0]) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer">'
+        + '<span class="cl-gal-lupa" aria-hidden="true">' + svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.9-4.9M11 8v6M8 11h6"/>', 17, 2.2) + '</span></button>'
+        + (min.length ? '<div class="cl-gal-min">' + min.map(function (u, i) {
+          return '<button type="button" data-ampliar="' + (i + 1) + '" aria-label="Ampliar foto ' + (i + 2) + ' de ' + fs.length + '"><img src="' + esc(chica(u)) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' + (i === 2 && mas > 0 ? '<b>+' + mas + '</b>' : '') + '</button>';
+        }).join('') + '</div>' : '') + '</div>';
+    }
     function fotosDe(p, name) {
+      var gs = cfg.fotos ? cfg.fotos(p) : null;
+      if (gs && gs.length) return galeriaDe(p, name, gs);
       var f = cfg.foto2 ? cfg.foto2(p) : null, im = '<img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer">';
       if (!f || !f.img) return '<div class="cl-card-img">' + im + '</div>';
       return '<div class="cl-fotos"><div class="cl-fotos-tira"><div class="cl-card-img" data-foto-ir>' + im + '</div>'
@@ -1051,6 +1064,67 @@
     }
 
     /* ── Eventos ── */
+    /* Fotos en grande: se pasan con el dedo, las flechas o las miniaturas, y abajo queda siempre el botón de
+       la tienda con el precio de la tarjeta. Es un <dialog>: Esc, el foco y el fondo los resuelve el navegador. */
+    var gv = null, gvN = 0, gvDe = null;
+    function gvIr(n, suave) {
+      var t = gv.querySelector('.cl-gv-tira'), total = t.children.length;
+      gvN = Math.max(0, Math.min(total - 1, n));
+      t.scrollTo({ left: gvN * t.clientWidth, behavior: suave && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+      gvMarca();
+    }
+    function gvMarca() {
+      var t = gv.querySelector('.cl-gv-tira'), total = t.children.length;
+      gv.querySelector('.cl-gv-n').textContent = total > 1 ? (gvN + 1) + ' de ' + total : '';
+      [].forEach.call(gv.querySelectorAll('[data-gv]'), function (b, i) { b.classList.toggle('is-on', i === gvN); b.setAttribute('aria-pressed', String(i === gvN)); });
+      gv.querySelector('.cl-gv-a').disabled = gvN === 0; gv.querySelector('.cl-gv-s').disabled = gvN === total - 1;
+    }
+    function ampliar(p, n) {
+      var fs = cfg.fotos(p), vv = V(p), name = esc(cfg.name(p)), ml = cfg.link(p, vv), v = priceML(p, vv), g = gana(p, vv), ho = honorOf(p, vv);
+      var c = function (x) { return money(x).replace(' MXN', ''); };
+      if (!gv) {
+        gv = document.createElement('dialog'); gv.className = 'cl-gv';
+        document.body.appendChild(gv);
+        gv.addEventListener('close', function () { document.documentElement.style.overflow = ''; if (gvDe && gvDe.isConnected) gvDe.focus({ preventScroll: true }); });
+        gv.addEventListener('click', function (e) {
+          var b = e.target.closest('button');
+          if (e.target === gv || (b && b.classList.contains('cl-gv-x'))) { gv.close(); return; }
+          if (!b) return;
+          if (b.hasAttribute('data-gv')) gvIr(+b.getAttribute('data-gv'), true);
+          else gvIr(gvN + (b.classList.contains('cl-gv-s') ? 1 : -1), true);
+        });
+        gv.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); gvIr(gvN + (e.key === 'ArrowRight' ? 1 : -1), true); }
+        });
+        window.addEventListener('resize', function () { if (gv.open) gvIr(gvN); });
+      }
+      var fl = function (d) { return svg('<path d="' + d + '"/>', 24, 2.4); };
+      gv.setAttribute('aria-label', 'Fotos de ' + cfg.name(p));
+      gv.innerHTML = '<div class="cl-gv-box"><div class="cl-gv-top"><p class="cl-gv-t">' + name + '</p><span class="cl-gv-n" aria-live="polite"></span><button type="button" class="cl-gv-x" aria-label="Cerrar">' + fl('M6 6l12 12M18 6L6 18') + '</button></div>'
+        + '<div class="cl-gv-esc"><div class="cl-gv-tira">' + fs.map(function (u, i) { return '<div style="background-image:url(' + esc(chica(u)) + ')"><img src="' + esc(u) + '" alt="' + name + ', foto ' + (i + 1) + ' de ' + fs.length + '"' + (Math.abs(i - n) > 1 ? ' loading="lazy"' : '') + ' referrerpolicy="no-referrer"></div>'; }).join('') + '</div>'
+        + '<button type="button" class="cl-gv-f cl-gv-a" aria-label="Foto anterior">' + fl('M15 5l-7 7 7 7') + '</button><button type="button" class="cl-gv-f cl-gv-s" aria-label="Foto siguiente">' + fl('M9 5l7 7-7 7') + '</button></div>'
+        + (fs.length > 1 ? '<div class="cl-gv-min">' + fs.map(function (u, i) { return '<button type="button" data-gv="' + i + '" aria-label="Ver foto ' + (i + 1) + '"><img src="' + esc(chica(u)) + '" alt="" referrerpolicy="no-referrer"></button>'; }).join('') + '</div>' : '')
+        + '<div class="cl-gv-pie">' + (g || !ml ? (ho ? btnMarca(p, g || ho, 'Ver ' + c((g || ho).precio) + ' en') : '')
+          : '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver ' + (typeof v === 'number' ? c(v) + ' ' : '') + 'en Mercado Libre</span><span aria-hidden="true">&#8599;</span></a>') + '</div></div>';
+      gv.classList.toggle('is-una', fs.length < 2);
+      gv.querySelector('.cl-gv-tira').addEventListener('scroll', function () {
+        var k = Math.round(this.scrollLeft / (this.clientWidth || 1)); if (k !== gvN) { gvN = k; gvMarca(); }
+      }, { passive: true });
+      document.documentElement.style.overflow = 'hidden';
+      gv.showModal(); gvIr(n);
+      ga('foto_ampliar', { product_name: cfg.name(p), foto: n + 1, page_section: cfg.section });
+    }
+    /* Con mala señal una foto se corta y no por eso falta: se esconde sin dejar el icono roto y se pide otra vez
+       (a los 1.5, 4 y 9 s). La miniatura prueba al final con la foto completa y, si tampoco, se quita. */
+    document.addEventListener('error', function (e) {
+      var im = e.target; if (im.tagName !== 'IMG' || !im.closest('.cl-gal, .cl-gv')) return;
+      var n = +(im.dataset.va || 0), b = im.closest('.cl-gal-min button');
+      im.style.visibility = 'hidden';
+      if (n > 2) { if (b) b.hidden = true; return; }
+      im.dataset.va = n + 1;
+      setTimeout(function () { if (im.isConnected) im.src = n === 2 ? im.src.replace(/-I\.(webp|jpg)$/, '-F.$1') : im.src; }, [1500, 4000, 9000][n]);
+    }, true);
+    document.addEventListener('load', function (e) { var im = e.target; if (im.tagName === 'IMG' && im.dataset.va) im.style.visibility = ''; }, true);
     /* Visor de la etiqueta nutrimental DENTRO del sitio (no abre pestaña): overlay con la foto
        grande y botón de cerrar. Reutiliza un solo nodo; se cierra con la ✕, el fondo o Esc. */
     function nutLightbox(url, name) {
@@ -1162,6 +1236,7 @@
         });
         return;
       }
+      if ((el = t.closest('[data-ampliar]'))) { gvDe = el; var pa = byId[String(el.closest('.cl-card').getAttribute('data-id'))]; if (pa) ampliar(pa, +el.getAttribute('data-ampliar')); return; }
       if ((el = t.closest('[data-foto]'))) {
         var tira = el.closest('.cl-fotos').querySelector('.cl-fotos-tira'), cual = +el.getAttribute('data-foto');
         tira.scrollLeft = cual ? tira.scrollWidth : 0;
