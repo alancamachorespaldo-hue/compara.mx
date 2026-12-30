@@ -442,6 +442,51 @@ async function hechosGA4(tk, prop, hoy) {
   };
 }
 
+/* CAMPAÑAS (30-dic-2026). Un enlace con UTM —el de una historia de Instagram, el
+ * de un correo de aviso— llega a GA4 con su campaña, su fuente, su medio y su
+ * contenido, pero `hechos` no puede llevarlos: va en el tope de dimensiones. Así
+ * que viajan aparte, por día, con las sesiones y los clics a tienda de cada una.
+ * Solo lo que trae campaña de verdad: «(not set)», «(direct)», «(organic)» y
+ * «(referral)» son lo que GA4 escribe cuando NO hay utm_campaign. */
+const SIN_CAMPANA = ['(not set)', '(direct)', '(organic)', '(referral)', ''];
+/* y cualquier nombre entre paréntesis lo puso GA4, no un enlace nuestro: «(ai-assistant)» es ChatGPT */
+const sinCampana = (n) => SIN_CAMPANA.includes(n) || /^\(.*\)$/.test(n);
+async function campanasGA4(tk, prop, hoy) {
+  const v = ventanas(hoy, DIAS_HECHOS);
+  const rango = [{ startDate: v.desde, endDate: v.hasta }];
+  const DIMS = ['date', 'sessionCampaignName', 'sessionSource', 'sessionMedium', 'sessionManualAdContent'];
+  const conCampana = { notExpression: { filter: { fieldName: 'sessionCampaignName', inListFilter: { values: SIN_CAMPANA.filter(Boolean) } } } };
+  const ses = await reporte(tk, prop, {
+    dateRanges: rango,
+    dimensions: DIMS.map((name) => ({ name })),
+    metrics: ['sessions', 'activeUsers', 'engagedSessions'].map((name) => ({ name })),
+    dimensionFilter: conCampana,
+    limit: 50000, paginar: true, etiqueta: 'campanas:sesiones'
+  });
+  const tienda = EV_ML.concat(EV_AMZ, EV_HONOR, EV_TEMU, EV_XIAOMI, EV_LW);
+  const evs = await reporte(tk, prop, {
+    dateRanges: rango,
+    dimensions: DIMS.concat(['eventName']).map((name) => ({ name })),
+    metrics: [{ name: 'eventCount' }],
+    dimensionFilter: { andGroup: { expressions: [conCampana, { filter: { fieldName: 'eventName', inListFilter: { values: tienda } } }] } },
+    limit: 50000, paginar: true, etiqueta: 'campanas:clics'
+  });
+  const limpio = (x) => (x === '(not set)' ? '' : x || '');
+  const por = new Map();
+  const fila = (d) => {
+    const k = d.slice(0, 5).join('\u0001');
+    if (!por.has(k)) por.set(k, [fechaGA4(d[0]), d[1], limpio(d[2]), limpio(d[3]), limpio(d[4]), 0, 0, 0, 0]);
+    return por.get(k);
+  };
+  ses.forEach((f) => { if (sinCampana(f.dims[1])) return; const r = fila(f.dims); r[5] += f.mets[0]; r[6] += f.mets[1]; r[7] += f.mets[2]; });
+  evs.forEach((f) => { if (sinCampana(f.dims[1])) return; fila(f.dims)[8] += f.mets[0]; });
+  return {
+    desde: v.desde, hasta: v.hasta,
+    columnas: ['fecha', 'campana', 'fuente', 'medio', 'contenido', 'sesiones', 'usuarios', 'conInteraccion', 'clics'],
+    filas: Array.from(por.values()).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : b[5] - a[5]))
+  };
+}
+
 /** totales de un rango: usuarios, sesiones, vistas y los eventos que importan */
 async function totalesGA4(tk, prop, desde, hasta) {
   const base = await reporte(tk, prop, {
@@ -623,6 +668,8 @@ async function traerGA4(tk, hoy) {
   out.hechos = await hechosGA4(tk, prop.id, hoy);
   out.exactos = await exactosGA4(tk, prop.id, hoy, out.hechos.desde);
   out.recorridos = await recorridosGA4(tk, prop.id, hoy);
+  /* las campañas son un extra: si esa consulta falla, el resto de la analítica sale igual */
+  try { out.campanas = await campanasGA4(tk, prop.id, hoy); } catch (e) { out.campanasError = String(e && e.message || e).slice(0, 300); }
 
   // el desglose completo ya viajó en `eventos`; no hace falta duplicarlo
   for (const k of Object.keys(out.periodos)) {

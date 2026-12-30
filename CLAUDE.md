@@ -808,6 +808,11 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   Metas, En Google y Explorador (`AN_TABS`, `AF.tab`); solo se pinta la que se mira. El Resumen abre con cuatro cifras con su
   curva y «Lo que hay que saber» (`anHallazgos`), que compara sesiones y clics, nunca usuarios sumados. Un panel nuevo se
   agrega a su pestaña en `anPintarDash`. El Verificador enseña la última corrida de precios por enlace, no el reporte dormido.
+  **Enlace de campaña (30-dic-2026).** Para lo que Alan publica a mano (una historia, un mensaje, la bio), la tarjeta «Enlace de campaña» de
+  Redes arma el enlace con UTM y lo guarda en la colección `campanas`. `utm_medium` es siempre `social` (o `email`/`offline`): con
+  `utm_medium=historia` GA4 lo manda a «Unassigned». El formato va en `utm_content` y el nombre en `utm_campaign`; solo páginas de comparalo.mx.
+  `campanasGA4()` de `analitica.mjs` trae a `ga4.campanas` las sesiones y los clics a tienda por campaña (90 días, sin las automáticas de GA4
+  entre paréntesis), y se ven en Analítica → De dónde llegan → Campañas y en la lista de la propia tarjeta.
   **Cifras de GA4, no sumas (28-nov-2026):** «Usuarios» es `activeUsers` (lo que enseña GA4), y como
   los usuarios no se pueden sumar fila por fila (salía ~15-20% arriba), `ga4.exactos` trae la cifra
   exacta de cada periodo con nombre —7/28 días y sus anteriores, 90 días, cada semana lunes-domingo y

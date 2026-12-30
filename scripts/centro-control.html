@@ -291,6 +291,8 @@ button.an-hero:hover{border-color:var(--ac)}
 .an-hall .up .p{background:var(--ok)} .an-hall .down .p{background:var(--bad)}
 .an-hall .t{overflow-wrap:anywhere}
 .an-hall .btn{white-space:nowrap}
+.rc-out{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rc-out code{flex:1 1 320px;min-width:0;word-break:break-all;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);font-size:13px}
 .an-row.est{cursor:default}
 .an-row.est:hover{background:none}
 @media(max-width:820px){.an-hall li{grid-template-columns:10px minmax(0,1fr)}.an-hall .btn{grid-column:2;justify-self:start}.an-hero .val{font-size:28px}}
@@ -5974,6 +5976,11 @@ function iniciarPlan(){
       if(VIEW==='redes')rRefrescar(); else rBadge();
       if(VIEW==='plan')pRefrescar();
     },function(){});
+    // Enlaces de campaña armados en Redes (lo publicado a mano, con su etiqueta UTM)
+    db.collection('campanas').onSnapshot(function(s2){
+      RCAMP=s2.docs.map(function(d2){var o=pCopia(d2.data());o.id=d2.id;return o});
+      if(VIEW==='redes')rcPinta();
+    },function(){});
     // Decisiones de HONOR: con qué ficha de ML se vincula cada producto del feed, cuál se crea
     // nuevo y cuál se publica. Vive en el artifact, nunca en el repo, hasta que se copia y aplica
     // con aplicar-honor.mjs.
@@ -7246,12 +7253,139 @@ function rConexionHTML(){
   '</div></div>';
 }
 
+/* ── Enlace de campaña (30-dic-2026) ──────────────────────────────────────────
+   Para lo que se publica A MANO —una historia de Instagram a los contactos, un
+   mensaje de WhatsApp, la bio— y que por eso no pasa por el workflow: el enlace
+   lleva su etiqueta UTM y GA4 sabe de dónde vino esa visita.
+   · utm_source es la red y utm_medium es SIEMPRE «social» (o «email» / «offline»):
+     así GA4 lo deja en el canal «Organic Social». Con utm_medium=historia la
+     visita caería en «Unassigned», que es justo no saber de dónde vino.
+   · El formato (historia, reel, bio) va en utm_content y el nombre en utm_campaign.
+   · Solo páginas de comparalo.mx, nunca un enlace de tienda: pegarle parámetros
+     a un meli.la lo rompe. La misma regla de las publicaciones. */
+var RCAMP=[], rcBorra='', rcSt=null;
+var RC_REDES=[['instagram','Instagram','social'],['facebook','Facebook','social'],['whatsapp','WhatsApp','social'],
+  ['tiktok','TikTok','social'],['youtube','YouTube','social'],['x','X (Twitter)','social'],
+  ['correo','Correo','email'],['qr','Código QR o impreso','offline']];
+var RC_FMT=[['historia','Historia'],['post','Publicación'],['reel','Reel o video'],['bio','Enlace de la bio'],
+  ['mensaje','Mensaje directo'],['grupo','Grupo o canal'],['estado','Estado de WhatsApp'],['','Sin formato']];
+function rcS(){ if(!rcSt)rcSt=store('rCamp')||{pag:'/',otra:'',red:'instagram',fmt:'historia',nombre:''}; return rcSt }
+function rcSlug(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)}
+function rcPaginas(){
+  var out=[['/','Inicio'],['/ofertas/','Ofertas (todas las categorías)'],['/precios/','Historial de precios'],['/esim/','eSIM de viaje']], ya={};
+  out.forEach(function(x){ya[x[0]]=1});
+  (D&&D.categorias||[]).forEach(function(c){ if(c.url&&!ya[c.url]){ya[c.url]=1; out.push([c.url,c.titulo||c.clave])} });
+  return out;
+}
+function rcCampana(s){return rcSlug(s.nombre)||((s.fmt||'campana')+'-'+hoyISO().slice(0,7))}
+/* devuelve {link} o {error} */
+function rcLink(s){
+  var ruta=s.pag==='otra'?String(s.otra||'').trim():s.pag, u;
+  if(!ruta)return {error:'Escribe la página de comparalo.mx a la que quieres mandar a la gente.'};
+  try{ u=new URL(ruta,R_SITIO+'/') }catch(e){ return {error:'Esa dirección no se puede leer.'} }
+  if(!/^(www\.)?comparalo\.mx$/i.test(u.hostname))
+    return {error:'Solo páginas de comparalo.mx. A un enlace de tienda no se le pegan etiquetas: se rompe y el clic se pierde.'};
+  u.protocol='https:'; u.hostname='comparalo.mx';
+  var red=RC_REDES.filter(function(x){return x[0]===s.red})[0]||RC_REDES[0];
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){u.searchParams.delete(k)});
+  u.searchParams.set('utm_source',red[0]); u.searchParams.set('utm_medium',red[2]);
+  u.searchParams.set('utm_campaign',rcCampana(s));
+  if(s.fmt)u.searchParams.set('utm_content',s.fmt);
+  return {link:u.toString(),fuente:red[0],medio:red[2],campana:rcCampana(s),contenido:s.fmt||''};
+}
+/* lo que GA4 ya contó de una campaña guardada (toda la ventana que trae analitica.json) */
+function rcVisto(c){
+  var t=AN&&AN.ga4&&AN.ga4.campanas; if(!t||!t.filas)return null;
+  var r={ses:0,clics:0};
+  t.filas.forEach(function(f){
+    if(f[1]===c.campana&&f[2]===c.fuente&&(f[4]||'')===(c.contenido||'')){r.ses+=f[5];r.clics+=f[8]}
+  });
+  return r;
+}
+function rcSalidaHTML(){
+  var s=rcS(), r=rcLink(s);
+  if(r.error)return '<div class="alert warn"><div><b>Falta algo</b><p>'+esc(r.error)+'</p></div></div>';
+  return '<div class="rc-out"><code>'+esc(r.link)+'</code>'+
+      '<button type="button" class="btn pri copy" data-rcact="copiar" data-copy="'+esc(r.link)+'">Copiar y guardar</button></div>'+
+    '<p class="sm" style="margin:0">GA4 lo va a registrar así: fuente <b>'+esc(r.fuente)+'</b> · medio <b>'+esc(r.medio)+'</b> · campaña <b>'+esc(r.campana)+'</b>'+
+      (r.contenido?' · contenido <b>'+esc(r.contenido)+'</b>':'')+'. '+
+      'Se ve en <a href="#analitica">Analítica → De dónde llegan → Campañas</a> y, en Google Analytics, en Informes → Adquisición → Adquisición de tráfico con la dimensión «Campaña de la sesión». En «Tiempo real» aparece a los pocos segundos; en los informes, al día siguiente.</p>'+
+    (s.red==='instagram'&&s.fmt==='historia'?'<p class="sm" style="margin:0">En la historia se pega con el sticker <b>«Enlace»</b>: el texto escrito encima de una historia no se puede tocar.</p>':'')+
+    (s.red==='instagram'&&s.fmt==='post'?'<p class="sm" style="margin:0">Ojo: el pie de una publicación de Instagram no hace clic en nada. Este enlace sirve en la bio, en una historia o en un mensaje.</p>':'');
+}
+function rcHTML(){
+  var s=rcS();
+  var op=function(l,v){return l.map(function(x){return '<option value="'+esc(x[0])+'"'+(v===x[0]?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')};
+  var lista=RCAMP.slice().sort(function(a,b){return String(b.creado||'').localeCompare(String(a.creado||''))});
+  var hayAn=!!(AN&&AN.ga4&&AN.ga4.campanas);
+  return '<div class="card"><div class="hd"><h3>Enlace de campaña</h3><span class="note">para lo que publicas a mano: historias, mensajes, la bio</span></div>'+
+    '<div class="bd stack">'+
+      '<div class="r-form">'+
+        '<label class="f">A qué página<select class="inp" data-rc="pag">'+op(rcPaginas(),s.pag)+
+          '<option value="otra"'+(s.pag==='otra'?' selected':'')+'>Otra página (pegar dirección)…</option></select></label>'+
+        '<label class="f">Dónde lo vas a poner<select class="inp" data-rc="red">'+op(RC_REDES,s.red)+'</select></label>'+
+        '<label class="f">En qué formato<select class="inp" data-rc="fmt">'+op(RC_FMT,s.fmt)+'</select></label>'+
+        '<label class="f">Nombre de la campaña<input class="inp" type="text" data-rc="nombre" maxlength="60" placeholder="contactos diciembre" value="'+esc(s.nombre||'')+'"></label>'+
+      '</div>'+
+      (s.pag==='otra'?'<label class="f">Dirección de comparalo.mx<input class="inp" type="text" data-rc="otra" placeholder="/guias/celulares/mejores-celulares-mexico/" value="'+esc(s.otra||'')+'"></label>':'')+
+      '<div class="stack" id="rcSal" style="gap:8px">'+rcSalidaHTML()+'</div>'+
+      (lista.length?'<table class="tbl"><thead><tr><th>Campaña</th><th>Dónde</th><th>Creado</th><th>Visitas</th><th>Clics a tienda</th><th></th></tr></thead><tbody>'+
+        lista.map(function(c){
+          var v=rcVisto(c);
+          return '<tr><td><b>'+esc(c.campana)+'</b><div class="sm" style="word-break:break-all">'+esc(c.link)+'</div></td>'+
+            '<td class="sm">'+esc(c.fuente)+(c.contenido?' · '+esc(c.contenido):'')+'</td>'+
+            '<td class="sm">'+esc(fechaCorta(String(c.creado||'').slice(0,10)))+'</td>'+
+            '<td>'+(v?anNum(v.ses):'—')+'</td><td>'+(v?anNum(v.clics):'—')+'</td>'+
+            '<td style="white-space:nowrap"><button type="button" class="btn sm copy" data-copy="'+esc(c.link)+'">Copiar</button> '+
+              '<button type="button" class="btn sm" data-rcdel="'+esc(c.id)+'">'+(rcBorra===c.id?'¿Seguro?':'Quitar')+'</button></td></tr>';
+        }).join('')+'</tbody></table>'+
+        '<p class="sm" style="margin:0">'+(hayAn?'Visitas y clics son los de México en los últimos 90 días, según la última corrida de analítica. Quitar una fila solo la saca de esta lista: el enlace sigue funcionando.':
+          'Las visitas de cada campaña aparecen aquí cuando la analítica trae el bloque de campañas (siguiente corrida de «📈 Analítica»).')+'</p>':'')+
+    '</div></div>';
+}
+function rcGuardar(){
+  var s=rcS(), r=rcLink(s); if(r.error)return;
+  if(RCAMP.filter(function(c){return c.link===r.link}).length){toast('Copiado');return}
+  var d={id:'cp-'+Date.now().toString(36),nombre:s.nombre||'',campana:r.campana,fuente:r.fuente,medio:r.medio,contenido:r.contenido,link:r.link,creado:new Date().toISOString()};
+  if(PDB){
+    var cuerpo=pCopia(d); delete cuerpo.id;
+    PDB.collection('campanas').doc(d.id).set(cuerpo).then(function(){toast('Copiado y guardado')},function(){toast('Copiado; no se pudo guardar en la lista')});
+  } else { RCAMP.push(d); store('rCampLista',RCAMP); toast('Copiado y guardado'); rcPinta() }
+}
+function rcPinta(){
+  var c=el('rCamp'); if(!c)return;
+  var ae=document.activeElement;
+  if(ae&&c.contains(ae)&&ae.tagName==='INPUT'){var o=el('rcSal'); if(o)o.innerHTML=rcSalidaHTML(); return}
+  c.innerHTML=rcHTML();
+}
+function rcEnganches(){
+  var c=el('rCamp'); if(!c)return;
+  if(!PDB){var l=store('rCampLista'); if(l&&l.length)RCAMP=l}
+  var toma=function(e){
+    var k=e.target.getAttribute&&e.target.getAttribute('data-rc'); if(!k)return false;
+    rcS()[k]=e.target.value; store('rCamp',rcS()); return true;
+  };
+  c.addEventListener('input',function(e){ if(toma(e)&&e.target.tagName==='INPUT'){var o=el('rcSal'); if(o)o.innerHTML=rcSalidaHTML()} });
+  c.addEventListener('change',function(e){ if(toma(e)&&e.target.tagName==='SELECT'){e.target.blur(); rcPinta()} });
+  c.addEventListener('click',function(e){
+    if(e.target.closest('[data-rcact="copiar"]')){rcGuardar();return}
+    var b=e.target.closest('[data-rcdel]'); if(!b)return;
+    var id=b.getAttribute('data-rcdel');
+    /* dos pasos y sin confirm(): en el iframe del artifact confirm() no abre nada */
+    if(rcBorra!==id){rcBorra=id;rcPinta();return}
+    rcBorra='';
+    if(PDB)PDB.collection('campanas').doc(id).delete().then(function(){toast('Quitada')},function(){toast('No se pudo quitar')});
+    else { RCAMP=RCAMP.filter(function(x){return x.id!==id}); store('rCampLista',RCAMP); rcPinta() }
+  });
+}
+
 function pintarRedes(){
   var v=el('v-redes'); if(!v)return;
   pedirImgs();   // las miniaturas del buscador de productos (la CSP bloquea las externas)
   if(!v.dataset.listo){
     v.dataset.listo='1';
     v.innerHTML='<div class="sec"><div class="kpis" id="rKpis"></div></div>'+
+      '<div class="sec" id="rCamp"></div>'+
       '<div class="sec" id="rEditor"></div>'+
       '<div class="sec" id="rCola"></div>'+
       '<div class="sec" id="rConex"></div>'+
@@ -7260,7 +7394,7 @@ function pintarRedes(){
         ['pendientes|Pendientes','listas|Listas','publicadas|Publicadas','todo|Todas'].map(function(x){var p=x.split('|');
           return '<button class="btn sm" type="button" data-rf="'+p[0]+'">'+p[1]+'</button>'}).join('')+'</div></div>'+
         '<div class="stack" id="rLista"></div></div>';
-    rEnganches();
+    rEnganches(); rcEnganches();
   }
   rRefrescar();
 }
@@ -7270,6 +7404,7 @@ function rRefrescar(){
   var ae=document.activeElement;
   var tecleando=ae&&ed.contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.type!=='checkbox';
   if(!tecleando)ed.innerHTML=rEditorHTML();
+  rcPinta();
   el('rCola').innerHTML=rColaHTML();
   el('rConex').innerHTML=rConexionHTML();
   var c=el('rCopiar'); if(c)c.setAttribute('data-copy',rJSON());
@@ -8608,6 +8743,31 @@ function anHallazgos(R){
   return '<div class="card"><div class="hd"><h3>Lo que hay que saber</h3><span class="note">'+esc(anDia(R.desde))+' – '+esc(anDia(R.hasta))+' · '+esc(anResumenFiltros(AF.f))+'</span></div>'+
     '<div class="bd"><ul class="an-hall">'+out.join('')+'</ul></div></div>';
 }
+/* Campañas con UTM (30-dic-2026): lo que llega con utm_campaign, sea de un enlace
+   armado en Redes, de un post de la cola o de un correo de aviso. Viene aparte de
+   `hechos` (no caben más dimensiones), así que respeta el periodo pero NO los demás filtros. */
+function anCampanas(R){
+  var t=AN&&AN.ga4&&AN.ga4.campanas;
+  var cab='<div class="card"><div class="hd"><h3>Campañas</h3><span class="note">lo que llegó con etiqueta UTM · '+esc(anDia(R.desde))+' – '+esc(anDia(R.hasta))+'</span>'+
+    '<a class="btn sm" href="#redes" style="margin-left:auto">Crear un enlace de campaña</a></div><div class="bd">';
+  if(!t||!t.filas)return cab+'<p class="sm" style="margin:0">Este <code>analitica.json</code> todavía no trae las campañas. Llegan con la siguiente corrida del workflow «📈 Analítica».</p></div></div>';
+  var por={}, orden=[];
+  t.filas.forEach(function(f){
+    if(f[0]<R.desde||f[0]>R.hasta)return;
+    var k=f[1]+'\u0001'+f[2]+'\u0001'+f[3]+'\u0001'+f[4];
+    if(!por[k]){por[k]={campana:f[1],fuente:f[2],medio:f[3],contenido:f[4],ses:0,inter:0,clics:0,ult:f[0]};orden.push(por[k])}
+    var o=por[k]; o.ses+=f[5]; o.inter+=f[7]; o.clics+=f[8]; if(f[0]>o.ult)o.ult=f[0];
+  });
+  if(!orden.length)return cab+'<p class="sm" style="margin:0">En este periodo no llegó ninguna visita con etiqueta de campaña.</p></div></div>';
+  orden.sort(function(a,b){return b.ses-a.ses||b.clics-a.clics});
+  return cab+'<table class="tbl"><thead><tr><th>Campaña</th><th>Fuente / medio</th><th>Contenido</th><th>Sesiones</th><th>Con interacción</th><th>Clics a tienda</th><th>Última visita</th></tr></thead><tbody>'+
+    orden.slice(0,40).map(function(o){
+      return '<tr><td><b>'+esc(o.campana)+'</b></td><td class="sm">'+esc((o.fuente||'—')+' / '+(o.medio||'—'))+'</td><td class="sm">'+esc(o.contenido||'—')+'</td>'+
+        '<td>'+anNum(o.ses)+'</td><td>'+anNum(o.inter)+'</td><td>'+anNum(o.clics)+'</td><td class="sm">'+esc(anDia(o.ult))+'</td></tr>';
+    }).join('')+'</tbody></table>'+
+    '<div class="an-nota">Solo México. Esta tabla respeta el periodo, pero no los demás filtros de arriba. Las sesiones se suman por día, así que quien volvió otro día cuenta dos veces.'+
+      (orden.length>40?' Se enseñan las 40 con más sesiones de '+orden.length+'.':'')+'</div></div></div>';
+}
 function anDiaADia(R,D,titulo){
   var desg=[['','Sin desglose'],['origen','Origen'],['canal','Canal'],['categoria','Categoría'],['tipo','Tipo de página'],['dispositivo','Dispositivo']];
   return '<div class="card"><div class="hd"><h3>'+esc(titulo||'Día a día')+'</h3><span class="note">'+esc(D.med||AN_MEDS[AF.med])+(D.dim?' por '+esc(AN_DIMS[D.dim].t.toLowerCase()):'')+'</span>'+
@@ -8632,6 +8792,7 @@ function anPintarDash(){
     h+='<div class="sec">'+anKpis(R,['usuarios','nuevos','sesiones','inter'])+'</div>'+
       '<div class="sec"><div class="sech"><h2>¿Quién llega?</h2><span class="note">clic en una barra para filtrar todo · cada panel ignora su propio filtro para que veas las demás opciones</span></div>'+
         '<div class="an-grid">'+anPanel('origen','Por origen',12,'ChatGPT, Google, Bing…')+anPanel('canal','Por canal',10)+anPanel('dispositivo','Dispositivo',5)+'</div></div>'+
+      '<div class="sec">'+anCampanas(R)+'</div>'+
       '<div class="sec"><div class="an-grid an-g2">'+anMapa()+anPanel('ciudad','Ciudades',14)+'</div></div>'+
       '<div class="sec"><div class="an-grid">'+anPanel('estado','Estados',12)+anPanel('fuente','Fuente tal como la da GA4',12,'sin agrupar')+'</div></div>';
   } else if(tab==='ven'){
