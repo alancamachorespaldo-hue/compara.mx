@@ -59,7 +59,7 @@ function boton(tag, clave) {
 
 let paginas = 0; const fuera = new Set();
 for (const g of guias()) {
-  if (!g.anotada) continue;
+  if (!g.anotada && !/data-cmx-25g=|data-cpp-de=/.test(readFileSync(g.abs, 'utf8'))) continue;
   const html = readFileSync(g.abs, 'utf8');
   // 1. fichas de arrays: se descomenta todo y se vuelve a decidir
   let s = html.replace(/\/\*cg-fuera([\s\S]*?)cg-fuera\*\//g, '$1');
@@ -106,6 +106,16 @@ for (const g of guias()) {
     const v = lista.split('|').map(x => x.split('=')).map(([clave, por]) => ({ p: deClave(base, clave).p, por: +por }))
       .filter(x => enVenta(x.p) && x.por > 0).map(x => Math.round(x.p.precioML / x.por)).sort((a, b) => a - b);
     return abre + (!v.length ? '—' : v[0] === v.at(-1) ? fmt(v[0]) : fmt(v[0]) + '–' + fmt(v.at(-1)));
+  });
+  // 6. costo por 25 g de proteína (gramos de la etiqueta leída; si no hay, los del vendedor) y por toma
+  const prot = x => { const n = v => parseFloat(String(v ?? '').replace(/,/g, '')) || 0; const t = x.nutri?.verificado && n(x.nutri.valores?.proteinas_g) && n(x.nutri.unidades);
+    return t ? [n(x.nutri.valores.proteinas_g), n(x.nutri.unidades)] : [n(x.especs?.proteinaPorPorcion), n(x.especs?.porciones)]; };
+  s = s.replace(/(<[a-z]+\b[^>]*data-cmx-25g="([^"]+)"[^>]*>)[^<]*/g, (todo, abre, id) => {
+    const p = base.porCat.get('proteina')?.get(id); if (!enVenta(p)) return abre + '—';
+    const [g, u] = prot(p); return g && u ? abre + '$' + (p.precioML / u * 25 / g).toFixed(2) : todo;
+  });
+  s = s.replace(/(<[a-z]+\b[^>]*data-cpp-de="([^"]+)" data-cpp-por="([\d.]+)"[^>]*>)[^<]*/g, (_, abre, id, por) => {
+    const p = base.porCat.get('creatina')?.get(id); return abre + (enVenta(p) ? '$' + (p.precioML / por).toFixed(2) : '—');
   });
   s = preciosLd(s, ld);
   if (s === html) continue;

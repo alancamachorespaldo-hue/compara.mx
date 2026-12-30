@@ -156,6 +156,10 @@
       <nav aria-label="Contenido de la guía" data-cg-toc-clone></nav>
     </details>
 
+<!-- nutri-guia:start (lo escribe scripts/sync-nutrimental-paginas.mjs; no editar a mano) -->
+<section class="cmx-histxt cmx-nutri-guia" aria-labelledby="nutri-guia-h"><h2 id="nutri-guia-h">Más allá del nombre: qué dice la etiqueta</h2><p>Leímos la tabla nutrimental de <strong>114 proteínas</strong> a la venta en Mercado Libre. Preferimos comparar con ella porque creemos que es el dato más confiable: dice cuánto trae cada porción. Úsala según tu objetivo:</p><ul class="cmx-nutri-list"><li><strong>Buscas un polvo más concentrado:</strong> divide la proteína entre los gramos de la porción. Solo <strong>44</strong> llegan a 80 g de proteína por cada 100 g de polvo.</li><li><strong>Quieres más proteína por porción:</strong> <strong>49 de 109</strong> etiquetas con porciones de hasta 60 g dan 25 g o más.</li><li><strong>Cuidas el azúcar:</strong> de las 87 que lo declaran, <strong>76</strong> traen 1 g o menos por porción.</li></ul><p class="cmx-nutri-nota">Compara <a href="/suplementos/proteina/">las proteínas</a> con su etiqueta a la vista. Si un producto no enseña su tabla, lo decimos: «Datos del vendedor». No hacemos análisis de laboratorio ni damos consejo médico.</p></section>
+<!-- nutri-guia:end -->
+
     <section class="cg-sec" id="sec-caso" data-cg-sec>
       <h2 class="cg-h2">Según tu caso</h2>
       <div class="cg-tblw" role="region" aria-label="Proteína recomendada según el caso" tabindex="0">
@@ -188,7 +192,7 @@
           </tbody>
         </table>
       </div>
-      <p class="cg-note">Son valores habituales. Cambian según la marca: confirma en la etiqueta.</p>
+      <p class="cg-note">Son valores habituales del ingrediente. En el bote, el sabor y los extras bajan la cifra: la hidrolizada de Holix de esta lista trae 74 % según su etiqueta. Divide los gramos de proteína entre el peso de la porción.</p>
     </section>
 
     <section class="cg-sec" id="sec-comparativa" data-cg-sec data-ga-section="comparison">
@@ -212,7 +216,7 @@
             <td><a href="#sec-43-supplements" data-cg-prod="124" data-ga-section="tabla">43 Supplements 1 kg</a></td>
             <td><span class="tbl-price" data-cmx-precio="124">$218</span></td>
             <td><strong><span data-cmx-25g="124">$7.33</span></strong></td>
-            <td>Whey concentrada</td><td>24 g</td><td>31</td><td>Puede tener</td>
+            <td>Whey concentrada</td><td>24 g (dato del vendedor)</td><td>31</td><td>Puede tener</td>
             <td><input type="checkbox" data-cg-sel="124" data-ga-section="tabla" aria-label="Comparar 43 Supplements 1 kg"></td>
           </tr>
           <tr data-cg-card="131">
@@ -225,8 +229,8 @@
           <tr data-cg-card="121">
             <td><a href="#sec-holix-isolean" data-cg-prod="121" data-ga-section="tabla">Holix Isolean 2 kg</a></td>
             <td><span class="tbl-price" data-cmx-precio="121">$996</span></td>
-            <td><strong><span data-cmx-25g="121">$14.34</span></strong></td>
-            <td>Whey hidrolizada</td><td>31 g</td><td>56</td><td>Sin lactosa, según la ficha</td>
+            <td><strong><span data-cmx-25g="121">$17.09</span></strong></td>
+            <td>Whey hidrolizada</td><td>26 g</td><td>56</td><td>Sin lactosa, según la ficha</td>
             <td><input type="checkbox" data-cg-sel="121" data-ga-section="tabla" aria-label="Comparar Holix Isolean 2 kg"></td>
           </tr>
           <tr data-cg-card="24">
@@ -239,7 +243,7 @@
           <tr data-cg-card="112">
             <td><a href="#sec-birdman-falcon" data-cg-prod="112" data-ga-section="tabla">Birdman Falcon 1.8 kg</a></td>
             <td><span class="tbl-price" data-cmx-precio="112">$1,261</span></td>
-            <td><strong><span data-cmx-25g="112">$23.60</span></strong></td>
+            <td><strong><span data-cmx-25g="112">$24.48</span></strong></td>
             <td>Vegana de varias plantas</td><td>23 g</td><td>56</td><td>No</td>
             <td><input type="checkbox" data-cg-sel="112" data-ga-section="tabla" aria-label="Comparar Birdman Falcon 1.8 kg"></td>
           </tr>
@@ -322,7 +326,7 @@
     <section class="cg-sec cg-model" id="sec-birdman-falcon" data-cg-sec>
       <div>
         <h2 class="cg-h2">Birdman Falcon: vegana con sabor</h2>
-        <p>Mezcla proteína de <strong>chícharo, arroz y semillas</strong>, que se complementan entre sí. Viene en sabores como chocolate, vainilla, fresa y chai, y su ficha dice que es orgánica y sin gluten.</p>
+        <p>Mezcla proteína de <strong>chícharo y arroz</strong>, que se complementan entre sí. Viene en sabores como chocolate, vainilla, fresa y chai, y su ficha dice que es orgánica y sin gluten.</p>
         <div class="cg-pros">
           <h3>Te conviene si:</h3>
           <ul><li>quieres tomarla solo con agua</li><li>buscas una vegana de marca mexicana</li><li>no toleras los lácteos</li></ul>
@@ -511,7 +515,7 @@ const familiasTipos = [
     marca: 'holix lab',
     destaca: 'Hidrolizada a buen precio',
     img: 'https://http2.mlstatic.com/D_NQ_NP_2X_603130-MLA111613168664_062026-F.webp',
-    especs: { tipoProteina: 'Whey hidrolizada', proteinaPorPorcion: '31 g', porciones: 56, concentracion: '89 %', contenidoGramos: '2,000 g' },
+    especs: { tipoProteina: 'Whey hidrolizada', proteinaPorPorcion: '26 g', porciones: 56, concentracion: '74 %', contenidoGramos: '2,000 g' },
     variantes: [ { precio: 996, linkML: 'https://meli.la/1BeZGhK' } ]
   },
   {

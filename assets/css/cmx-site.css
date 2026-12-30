@@ -602,3 +602,22 @@ a[data-cmx-fuera]:not(.pcard){padding:8px 12px;border-radius:9px;display:inline-
 a.pcard[data-cmx-fuera] img{filter:grayscale(1);opacity:.6}
 /* El texto de este botón salía verde sobre verde: el color de los enlaces del artículo le ganaba. */
 .cta-block-actions a.btn-primary{color:#fff!important}
+
+/* Guías de suplementos: qué dicen las etiquetas (lo escribe sync-nutrimental-paginas.mjs) */
+.cmx-nutri-guia { max-width: none; width: auto; margin: 26px 0; box-sizing: border-box; }
+.cmx-nutri-guia h2 { border: 0; padding: 0; }
+.cmx-nutri-guia ul { margin: 10px 0; padding-left: 20px; list-style: disc; }
+.cmx-nutri-guia li { font-size: 14.5px; line-height: 1.6; margin: 5px 0; color: var(--tx2, #475569); }
+.cmx-nutri-guia a { color: #006847; font-weight: 700; }
+.cmx-nutri-guia .cmx-nutri-nota { font-size: 13px; font-style: italic; margin-top: 10px; }
+.cmx-nutri-guia .hub-nutri-t { overflow-x: auto; background: #fff; border: 1px solid #E2E8E4; border-radius: 12px; margin-top: 12px; }
+.cmx-nutri-guia table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; margin: 0; }
+.cmx-nutri-guia th, .cmx-nutri-guia td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #EDF1EE; }
+.cmx-nutri-guia thead th { background: #F2F7F4; color: #0F172A; }
+@media (max-width: 640px) {
+  .cmx-nutri-guia thead { display: none; }
+  .cmx-nutri-guia tr { display: block; padding: 10px 12px; border-bottom: 1px solid #EDF1EE; }
+  .cmx-nutri-guia tbody th, .cmx-nutri-guia tbody td { display: block; padding: 2px 0; border: 0; }
+  .cmx-nutri-guia td:nth-child(2)::before { content: "Etiquetas leídas: "; }
+  .cmx-nutri-guia td:nth-child(3)::before { content: "Compara: "; }
+}

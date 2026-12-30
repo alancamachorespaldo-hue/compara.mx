@@ -308,5 +308,68 @@ for (const [clave, c] of cats) {
   }
 }
 
+// Guías de suplementos: el mismo criterio (la etiqueta) con cuentas de las que leímos. Cada guía trae su propio
+// título y su propia selección, para no repetir el mismo texto en todas. Marcador <!-- nutri-guia -->.
+{
+  const L = {}, tabla = s => (s.match(/<div class="hub-nutri-t">[\s\S]*?<\/div>/) || [''])[0];
+  for (const k of ['proteina', 'creatina', 'magnesio', 'omega3', 'complejo_b']) {
+    L[k] = CATEGORIAS[k]?.nutriPublicar ? (BASE[k] || []).filter(b => b.nutri?.verificado && b.activo !== false && !b._eliminado && ((b.linkML && !b.pausaML) || b.linkAmz)) : [];
+  }
+  const URL_CAT = { proteina: ['/suplementos/proteina/', 'las proteínas'], creatina: ['/suplementos/creatina/', 'las creatinas'], magnesio: ['/suplementos/magnesio/', 'los magnesios'], omega3: ['/suplementos/omega3/', 'los omega 3'], complejo_b: ['/suplementos/complejo-b/', 'los complejos B'] };
+  const b = t => '<strong>' + t + '</strong>';
+  const vegana = () => {
+    const V = L.proteina.filter(p => /vegan|vegetal|ch[ií]charo|soya/i.test(p.nombre + (p.especs?.tipoProteina || '') + (p.nutri.ingredientes || []).slice(0, 1).join())).map(p => ({ v: p.nutri.valores || {}, p: num(p.nutri.porcion) })).filter(x => num(x.v.proteinas_g) && x.p);
+    const g = V.map(x => num(x.v.proteinas_g)).sort((x, y) => x - y), c = V.map(x => Math.round(num(x.v.proteinas_g) / x.p * 100)).sort((x, y) => x - y);
+    const az = V.filter(x => cero(x.v.azucares_g) != null), cr = V.filter(x => num(x.v.creatina_g) || num(x.v.creatina_mg));
+    return [['Quieres más proteína por porción', 'leímos ' + b(V.length + ' etiquetas') + ' de proteína vegetal y van de ' + g[0] + ' a ' + g[g.length - 1] + ' g por porción.'],
+      ['Buscas un polvo más concentrado', 'la proteína es del ' + b(c[0] + ' al ' + c[c.length - 1] + ' %') + ' del peso de la porción. El resto es sabor, fibra, grasa u otros ingredientes.'],
+      ['Cuidas el azúcar', 'de las ' + az.length + ' que lo declaran, ' + b(az.filter(x => cero(x.v.azucares_g) <= 1).length) + ' traen 1 g o menos por porción.'],
+      ['Quieres que traiga creatina', b(cr.length) + ' declaran cuánta: revisa los gramos, no solo la palabra en el frente.']];
+  };
+  const conCreatina = () => {
+    const C = L.proteina.map(p => num(p.nutri.valores?.creatina_g) || (num(p.nutri.valores?.creatina_mg) || 0) / 1000).filter(Boolean).sort((x, y) => x - y);
+    const sin = L.proteina.filter(p => /creatina/i.test(p.nombre) && !p.nutri.kit && !num(p.nutri.valores?.creatina_g) && !num(p.nutri.valores?.creatina_mg)).length;
+    return [['Buscas una proteína que ya traiga creatina', 'de ' + L.proteina.length + ' etiquetas de proteína que leímos, solo ' + b(C.length) + ' dicen cuánta creatina traen por porción.'],
+      ['Quieres entre 3 y 5 g por toma', b(C.filter(x => x >= 3).length + ' de esas ' + C.length) + ' llegan a 3 g o más. Las otras traen menos: van desde ' + C[0] + ' g.'],
+      ['El anuncio dice «con creatina»', 'confírmalo en la tabla. ' + (sin ? b(sin) + (sin === 1 ? ' producto lo dice' : ' productos lo dicen') + ' en el nombre y su tabla no la declara.' : 'Si la tabla no da gramos, no sabes cuánta compras.')],
+      ['Es un paquete', 'la creatina suele venir en un bote aparte. Compara cada producto con su propia etiqueta.']];
+  };
+  const G = [
+    ['suplementos/creatina/creatina-mexico-cual-comprar', 'Qué dicen las etiquetas de las creatinas', [['creatina', [0, 1, 2, 3]]]],
+    ['suplementos/creatina/creatina-monohidratada-guia-completa', 'Cuánta creatina traen de verdad, según su etiqueta', [['creatina', [0, 1, 2]]]],
+    ['suplementos/creatina/creatina-vs-proteina', 'Qué revisar en la etiqueta de cada una', [['creatina', [0, 1]], ['proteina', [0, 2]]]],
+    ['suplementos/magnesio/tipos-de-magnesio-cual-comprar', 'Cuánto magnesio traen de verdad, según su etiqueta', [['magnesio', [0, 1, 2, 3]]]],
+    ['suplementos/magnesio/magnesio-para-dormir-mexico', 'Antes de elegir, mira cuánto magnesio dice la etiqueta', [['magnesio', [0, 1, 3]]]],
+    ['suplementos/complejo-b/complejo-b-cual-comprar', 'Qué cambia entre un complejo B y otro, según su etiqueta', [['complejo_b', [0, 1, 2, 3]]]],
+    ['suplementos/omega3/omega3-cual-comprar', 'Cuánto EPA y DHA traen de verdad, según su etiqueta', [['omega3', [0, 1, 2, 3, 4]]]],
+    ['suplementos/proteina/mejor-proteina-vegana', 'Qué dicen las etiquetas de las proteínas vegetales', vegana, 'proteina'],
+    ['suplementos/proteina/proteina-concentrada-vs-aislada-vs-vegana', 'Más allá del nombre: qué dice la etiqueta', [['proteina', [1, 0, 2]]]],
+    ['suplementos/proteina/proteina-para-mujeres-mexico', 'Compara la etiqueta, no el color del envase', [['proteina', [0, 2, 4]]]],
+    ['suplementos/proteina/proteina-por-precio-mexico-2026', 'Qué te dan por ese precio, según la etiqueta', [['proteina', [0, 1, 4]]]],
+    ['suplementos/proteina/proteina-whey-cual-comprar', 'Qué dicen las etiquetas, según tu objetivo', [['proteina', [0, 1, 2, 3]]]],
+    ['guias/suplementos/proteina-menos-700', 'Barata sí, pero con la etiqueta a la vista', [['proteina', [0, 1, 2]]]],
+    ['suplementos/proteina-con-creatina', 'Cuánta creatina traen, según su etiqueta', conCreatina, 'proteina'],
+    ['suplementos/suplementos-mas-comprados', 'Qué comparar en la etiqueta de cada suplemento', null],
+    ['suplementos/suplementos-por-edad', 'Antes que la edad, compara lo que dice la etiqueta', null],
+    ['suplementos/como-comprar-suplementos-originales', 'Original y además completo: revisa la etiqueta', null],
+    ['suplementos/amazon-vs-mercado-libre-suplementos-mexico', 'La tienda cambia, la etiqueta no', null],
+  ];
+  for (const [ruta, h2, sel, cat] of G) {
+    const abs = join(RAIZ, ruta, 'index.html'), re = /<!-- nutri-guia:start[\s\S]*?nutri-guia:end -->/, html = readFileSync(abs, 'utf8'), nl = html.includes('\r\n') ? '\r\n' : '\n';
+    if (!re.test(html)) continue;
+    const cats = typeof sel === 'function' ? [cat] : sel ? sel.map(x => x[0]) : Object.keys(L);
+    if (cats.some(k => !L[k].length)) continue;
+    const n = cats.reduce((s, k) => s + L[k].length, 0);
+    const pares = typeof sel === 'function' ? sel() : sel ? sel.flatMap(([k, ix]) => { const o = objetivos(k, L[k])[1]; return ix.map(i => o[i]); }) : null;
+    const cuerpo = pares ? '<ul class="cmx-nutri-list">' + pares.map(([a, t]) => '<li><strong>' + a + ':</strong> ' + t.replace(/^(ordena|filtra) /, 'en el comparador, $1 ') + '</li>').join('') + '</ul>' : tabla(hubSection(L));
+    const ligas = cats.map(k => '<a href="' + URL_CAT[k][0] + '">' + URL_CAT[k][1] + '</a>');
+    const bloque = '<section class="cmx-histxt cmx-nutri-guia" aria-labelledby="nutri-guia-h"><h2 id="nutri-guia-h">' + h2 + '</h2>' +
+      '<p>Leímos la tabla nutrimental de <strong>' + miles(n) + (pares ? (cats.length > 1 ? ' creatinas y proteínas' : ' ' + URL_CAT[cats[0]][1].replace(/^l[ao]s /, '')) : ' suplementos') + '</strong> a la venta en Mercado Libre. Preferimos comparar con ella porque creemos que es el dato más confiable: dice cuánto trae cada porción. Úsala según tu objetivo:</p>' + cuerpo +
+      '<p class="cmx-nutri-nota">' + (pares ? 'Compara ' + ligas.join(' y ') + ' con su etiqueta a la vista. ' : '') + 'Si un producto no enseña su tabla, lo decimos: «Datos del vendedor». No hacemos análisis de laboratorio ni damos consejo médico.</p></section>';
+    const nuevo = html.replace(re, () => '<!-- nutri-guia:start (lo escribe scripts/sync-nutrimental-paginas.mjs; no editar a mano) -->' + nl + bloque + nl + '<!-- nutri-guia:end -->');
+    if (nuevo !== html) { huboCambio = true; if (aplicar) writeFileSync(abs, nuevo); console.log((aplicar ? '✓' : '•') + ' guía ' + ruta); }
+  }
+}
+
 if (!aplicar && huboCambio) console.log('\nDry-run. Vuelve a correr con --aplicar para escribir.');
 process.exit(fallo ? 1 : 0);
