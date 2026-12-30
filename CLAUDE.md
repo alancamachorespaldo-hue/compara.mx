@@ -804,6 +804,10 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   «Copiar para Excel», y **metas** (colección `kpis` del almacenamiento del artifact: cifra por
   semana o mes CONCRETOS —`desde`/`hasta`, p. ej. «100 clics en enlaces de afiliado la semana del 23
   al 29 de nov», «10 usuarios de Bing»—, con curva acumulada contra el ritmo y proyección al cierre).
+  **Analítica va en pestañas (30-dic-2026):** Resumen, De dónde llegan, Qué ven, Clics a tienda, Visitas una por una,
+  Metas, En Google y Explorador (`AN_TABS`, `AF.tab`); solo se pinta la que se mira. El Resumen abre con cuatro cifras con su
+  curva y «Lo que hay que saber» (`anHallazgos`), que compara sesiones y clics, nunca usuarios sumados. Un panel nuevo se
+  agrega a su pestaña en `anPintarDash`. El Verificador enseña la última corrida de precios por enlace, no el reporte dormido.
   **Cifras de GA4, no sumas (28-nov-2026):** «Usuarios» es `activeUsers` (lo que enseña GA4), y como
   los usuarios no se pueden sumar fila por fila (salía ~15-20% arriba), `ga4.exactos` trae la cifra
   exacta de cada periodo con nombre —7/28 días y sus anteriores, 90 días, cada semana lunes-domingo y
