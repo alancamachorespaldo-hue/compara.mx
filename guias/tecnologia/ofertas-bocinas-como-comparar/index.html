@@ -187,7 +187,7 @@ footer a{color:var(--ac);text-decoration:none}
 <h2>Bocinas que puedes registrar como referencia</h2>
 <p class="products-strip-label">Precios actuales en Mercado Libre — úsalos como referencia antes de comprar</p>
 <div class="products-strip">
-  <a class="pcard" data-cmx-prod="tecnologia_bocinas:boc_mlm19795010" href="https://meli.la/1sdiFGr" target="_blank" rel="nofollow sponsored noopener" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-1sdiFGr','page_section':'articulo'});}">
+  <a class="pcard" data-cmx-prod="tecnologia_bocinas:boc_mlm19795010" href="https://meli.la/1sdiFGr" target="_blank" rel="nofollow sponsored noopener" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'Amazon Dot Echo Dot 5th Gen con asistente virtual Alexa color negro 127/220V','event_label':'ml-1sdiFGr','page_section':'articulo'});}">
     <img class="pcard-img" src="https://http2.mlstatic.com/D_NQ_NP_970763-MLA117210488950_102026-F.jpg" alt="Amazon Echo Dot 5th Gen" loading="lazy">
     <div class="pcard-body">
       <div class="pcard-brand">Amazon</div>
@@ -196,7 +196,7 @@ footer a{color:var(--ac);text-decoration:none}
       <span class="pcard-btn">Clic para ir <img src="/logomercado.png" style="height:12px;vertical-align:middle;margin-left:3px" alt="ML"></span>
     </div>
   </a>
-  <a class="pcard" data-cmx-prod="tecnologia_bocinas:boc_mlm23995388" href="https://meli.la/2118w2Q" target="_blank" rel="nofollow sponsored noopener" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-2118w2Q','page_section':'articulo'});}">
+  <a class="pcard" data-cmx-prod="tecnologia_bocinas:boc_mlm23995388" href="https://meli.la/2118w2Q" target="_blank" rel="nofollow sponsored noopener" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'Amazon Echo Pop C2H4R9 con asistente virtual Alexa Control de Voz Charcoal','event_label':'ml-2118w2Q','page_section':'articulo'});}">
     <img class="pcard-img" src="https://http2.mlstatic.com/D_NQ_NP_746643-MLA98130317911_112025-F.jpg" alt="Amazon Echo Pop" loading="lazy">
     <div class="pcard-body">
       <div class="pcard-brand">Amazon</div>
@@ -205,7 +205,7 @@ footer a{color:var(--ac);text-decoration:none}
       <span class="pcard-btn">Clic para ir <img src="/logomercado.png" style="height:12px;vertical-align:middle;margin-left:3px" alt="ML"></span>
     </div>
   </a>
-  <a class="pcard" data-cmx-fuera data-cmx-prod="tecnologia_bocinas:boc_mlm18439250" href="/tecnologia/bocinas/" target="_blank" rel="nofollow sponsored noopener" data-cmx-onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-2PR1pCF','page_section':'articulo'});}" aria-label="Ya no se vende: ver otras opciones">
+  <a class="pcard" data-cmx-fuera data-cmx-prod="tecnologia_bocinas:boc_mlm18439250" href="/tecnologia/bocinas/" target="_blank" rel="nofollow sponsored noopener" data-cmx-onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'Google Nest Hub 2nd Gen con asistente virtual Google Assistant, pantalla integra','event_label':'ml-2PR1pCF','page_section':'articulo'});}" aria-label="Ya no se vende: ver otras opciones">
     <img class="pcard-img" src="https://http2.mlstatic.com/D_NQ_NP_734251-MLA99501542982_112025-F.jpg" alt="Google Nest Hub 2nd Gen" loading="lazy">
     <div class="pcard-body">
       <div class="pcard-brand">Google</div>
@@ -330,7 +330,7 @@ footer a{color:var(--ac);text-decoration:none}
 /* affiliate click tracking */
 document.addEventListener('click',function(e){
   var btn=e.target.closest('.pcard');
-  if(!btn)return;
+  if(!btn||btn.hasAttribute('onclick')||btn.hasAttribute('data-cmx-onclick'))return; /* el enlace ya manda su propio clic */
   if(typeof gtag!=='function')return;
   var href=btn.getAttribute('href')||'';
   var evt=/amazon\.com\.mx|amzn\.to/.test(href)?'affiliate_click_amazon':'affiliate_click_ml';
@@ -339,7 +339,7 @@ document.addEventListener('click',function(e){
   var cards=Array.from(document.querySelectorAll('.pcard'));
   var pos=cards.indexOf(btn)+1;
   var sec=location.pathname.replace(/^\//,'').replace(/\/(?:index\.html)?$/,'').replace(/\//g,'_')||'home';
-  gtag('event',evt,{event_category:'afiliado',event_label:label,page_section:sec,item_position:pos});
+  gtag('event',evt,{event_category:'afiliado',product_name:label,event_label:label,page_section:sec,item_position:pos});
 });
 </script>
 <script>try{sessionStorage.setItem('cmx_onboarding_v1','1');}catch(e){}</script>

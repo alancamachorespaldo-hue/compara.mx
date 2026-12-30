@@ -337,7 +337,7 @@ footer strong{color:var(--tx2)}
       </div>
       <div class="card-price"><span data-cmx-pl="magnesio:103">$429</span> <span style="font-size:12px;color:var(--tx3);font-weight:400">MXN (ML)</span></div>
       <div class="card-btns">
-        <a class="btn-ml" data-cmx-prod="magnesio:103" href="https://meli.la/2nYJPCG" target="_blank" rel="nofollow sponsored" aria-label="KAL Glicinato de Magnesio 350 mg en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-2nYJPCG','page_section':'articulo'});}">Ir a Mercado Libre →</a>
+        <a class="btn-ml" data-cmx-prod="magnesio:103" href="https://meli.la/2nYJPCG" target="_blank" rel="nofollow sponsored" aria-label="KAL Glicinato de Magnesio 350 mg en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'KAL Glicinato de Magnesio con BioPerine 350 mg – 160 Cápsulas Vegetarianas','event_label':'ml-2nYJPCG','page_section':'articulo'});}">Ir a Mercado Libre →</a>
       </div>
     </div>
 
@@ -349,7 +349,7 @@ footer strong{color:var(--tx2)}
       </div>
       <div class="card-price"><span data-cmx-pl="magnesio:102">$289</span> <span style="font-size:12px;color:var(--tx3);font-weight:400">MXN (ML)</span></div>
       <div class="card-btns">
-        <a class="btn-ml" data-cmx-prod="magnesio:102" href="https://meli.la/1qZHmhy" target="_blank" rel="nofollow sponsored" aria-label="B Life Glicinato de Magnesio – 120 Cápsulas en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'magnesio:102','page_section':'articulo'});}">Ir a Mercado Libre →</a>
+        <a class="btn-ml" data-cmx-prod="magnesio:102" href="https://meli.la/1qZHmhy" target="_blank" rel="nofollow sponsored" aria-label="B Life Glicinato de Magnesio – 120 Cápsulas en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'B Life Glicinato de Magnesio 336 mg – 120 Cápsulas','event_label':'magnesio:102','page_section':'articulo'});}">Ir a Mercado Libre →</a>
       </div>
     </div>
 
@@ -361,7 +361,7 @@ footer strong{color:var(--tx2)}
       </div>
       <div class="card-price"><span data-cmx-pl="magnesio:17">$192</span> <span style="font-size:12px;color:var(--tx3);font-weight:400">MXN (ML)</span></div>
       <div class="card-btns">
-        <a class="btn-ml" data-cmx-prod="magnesio:17" href="https://meli.la/2owKy5t" target="_blank" rel="nofollow sponsored" aria-label="Wellthy Bisglicinato de Magnesio – 300 Cápsulas en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'magnesio:17','page_section':'articulo'});}">Ir a Mercado Libre →</a>
+        <a class="btn-ml" data-cmx-prod="magnesio:17" href="https://meli.la/2owKy5t" target="_blank" rel="nofollow sponsored" aria-label="Wellthy Bisglicinato de Magnesio – 300 Cápsulas en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'Wellthy Bisglicinato de Magnesio – 300 Cápsulas','event_label':'magnesio:17','page_section':'articulo'});}">Ir a Mercado Libre →</a>
       </div>
     </div>
 
@@ -373,7 +373,7 @@ footer strong{color:var(--tx2)}
       </div>
       <div class="card-price"><span data-cmx-pl="magnesio:5">$149</span> <span style="font-size:12px;color:var(--tx3);font-weight:400">MXN (ML)</span></div>
       <div class="card-btns">
-        <a class="btn-ml" data-cmx-prod="magnesio:5" href="https://meli.la/2rRKtWY" target="_blank" rel="nofollow sponsored" aria-label="NATSA Citrato de Magnesio – 100 Cápsulas en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'magnesio:5','page_section':'articulo'});}">Ir a Mercado Libre →</a>
+        <a class="btn-ml" data-cmx-prod="magnesio:5" href="https://meli.la/2rRKtWY" target="_blank" rel="nofollow sponsored" aria-label="NATSA Citrato de Magnesio – 100 Cápsulas en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'NATSA Citrato de Magnesio 150 mg – 100 Cápsulas','event_label':'magnesio:5','page_section':'articulo'});}">Ir a Mercado Libre →</a>
       </div>
     </div>
 
@@ -459,7 +459,7 @@ footer strong{color:var(--tx2)}
 <script>
 document.addEventListener('click',function(e){
   var btn=e.target.closest('.btn-amz,.btn-ml');
-  if(!btn)return;
+  if(!btn||btn.hasAttribute('onclick')||btn.hasAttribute('data-cmx-onclick'))return; /* el enlace ya manda su propio clic */
   if(typeof gtag!=='function')return;
   var evt=btn.classList.contains('btn-ml')?'affiliate_click_ml':'affiliate_click_amazon';
   var label=btn.dataset.gaLabel||btn.getAttribute('aria-label')||'';
