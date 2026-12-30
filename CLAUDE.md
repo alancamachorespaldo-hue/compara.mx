@@ -297,11 +297,12 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
 - `alta-xiaomi-tablets.mjs [--aplicar]` — lo mismo en `/tecnologia/tablets/` (29-dic-2026): una tarjeta por modelo y RAM con sus
   capacidades. Lee `tablets` de `xiaomi-fichas.json`; `ligar` dice qué versión ya estaba publicada. En `xiaomi-enlaces.json`
   las tablets llevan `tablet: true`, y `grupo` separa un paquete (tablet con teclado) de la tablet sola.
-- `alta-xiaomi-planas.mjs --tipo=relojes|audifonos|televisiones [--aplicar]` — lo mismo en smartwatches, audífonos y televisiones
-  (29-dic-2026): una tarjeta por modelo, con el color más barato. Lee la clave del tipo en `xiaomi-fichas.json`; ahí `ligar`
-  es `{ id nuestro: gid del mismo color }`. En `xiaomi-enlaces.json` llevan `reloj`, `audifono` o `tele` y no tienen `ram` ni
+- `alta-xiaomi-planas.mjs --tipo=relojes|audifonos|televisiones|freidoras|streaming [--solo=modelo,…] [--aplicar]` — lo mismo en esas
+  páginas (29-dic-2026): una tarjeta por modelo, con el color más barato. Lee la clave del tipo en `xiaomi-fichas.json`; ahí `ligar`
+  es `{ id nuestro: gid del mismo color }`. En `xiaomi-enlaces.json` llevan `reloj`, `audifono`, `tele`, `freidora` o `stream` y no tienen `ram` ni
   `gb`. La batería es la máxima que anuncia la marca; en audífonos, la total con el estuche.
   Las fichas de las televisiones agotadas ya están escritas: cuando vuelvan a tener existencias, basta con repetir la corrida.
+  Dos freidoras (Dual Zone 10L y Smart 6.5L) no tienen ficha a propósito: mi.com dice 220-240 V y en México son 127 V.
 - **MANDA LA TIENDA MÁS BARATA, Y CADA TIENDA TIENE SU HISTORIAL (29-dic-2026, decisión de Alan).** En `cmx-list.js`
   `price()` es el más bajo entre Mercado Libre y HONOR o Xiaomi (precio grande, primer botón, orden, filtro y
   comparativa); `priceML()` es solo el de Mercado Libre, y con él van el veredicto y los avisos. A igual precio gana

@@ -2698,7 +2698,35 @@ const productos = [
     videoResena: null,
     precioML: 800,
     vendidos: 100
-  }
+  },
+  {
+    id: "xiaomi-air-fryer-6-5-l",
+    nombre: "Freidora de aire Xiaomi Air Fryer 6.5 L",
+    marca: "Xiaomi",
+    modelo: null,
+    tipo: "freidora-aire",
+    precio: null,
+    capacidad: 6.5,
+    tempMax: 210,
+    potencia: 1200,
+    peso: null,
+    canastos: 1,
+    panel: null,
+    ventana: null,
+    antiadherente: true,
+    funciones: ["freir", "asar", "hornear", "deshidratar"],
+    programas: 7,
+    estrellas: null,
+    resenas: null,
+    badges: null,
+    linkAmz: null,
+    linkML: null,
+    img: "https://i02.appmifile.com/764_item_mx/07/01/2026/70e39c72b8938bc1ebbe0b267f834010.png?thumb=1&w=500&h=500&f=webp&q=85",
+    videoResena: null,
+    precioML: null,
+    vendidos: null,
+    ofertas: [{ tienda: "xiaomi", precio: 2119, precioAntes: null, link: "https://www.awin1.com/pclick.php?p=45455524066&a=3148038&m=105617", idExterno: "4223723583", estado: "disponible", fecha: "2026-12-30" }],
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&(x.tienda==='honor'||x.tienda==='xiaomi')&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 

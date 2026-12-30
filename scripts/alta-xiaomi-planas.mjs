@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * alta-xiaomi-planas.mjs — da de alta los relojes y pulseras (/tecnologia/smartwatches/), los audífonos
- * (/tecnologia/audifonos/) o las televisiones (/entretenimiento/televisiones/) que la tienda de Xiaomi vende HOY y que no tienen su botón.
+ * alta-xiaomi-planas.mjs — da de alta los relojes y pulseras (/tecnologia/smartwatches/), los audífonos,
+ * las televisiones, las freidoras o los equipos de streaming que la tienda de Xiaomi vende HOY y que no tienen su botón.
  *
- *   node scripts/alta-xiaomi-planas.mjs --tipo=relojes|audifonos|televisiones [--solo=modelo,modelo] [--aplicar]
+ *   node scripts/alta-xiaomi-planas.mjs --tipo=relojes|audifonos|televisiones|freidoras|streaming [--solo=modelo,modelo] [--aplicar]
  *
  * Una tarjeta por modelo, con el color más barato que haya. Las características salen de `relojes`
- * `audifonos` o `televisiones` en xiaomi-fichas.json (la ficha oficial, leída a mano; lo que no dice no se escribe),
+ * `audifonos`… (la clave del tipo) en xiaomi-fichas.json (la ficha oficial, leída a mano; lo que no dice no se escribe),
  * y `ligar` dice qué tarjetas nuestras ya son ese modelo y con qué color: a esas solo se les agrega
  * el botón. Se puede repetir sin duplicar.
  */
@@ -19,7 +19,7 @@ import { leerModelo, mejorColor, varianteDe, enlaceDe } from './resolver-xiaomi.
 
 const APLICAR = process.argv.includes('--aplicar');
 const TIPOS = { relojes: { cat: 'tecnologia_smartwatches', marca: 'reloj' }, audifonos: { cat: 'tecnologia_audifonos', marca: 'audifono' },
-  televisiones: { cat: 'televisiones', marca: 'tele' } };
+  televisiones: { cat: 'televisiones', marca: 'tele' }, freidoras: { cat: 'freidoras', marca: 'freidora' }, streaming: { cat: 'streaming', marca: 'stream' } };
 const TIPO = (process.argv.find((a) => a.startsWith('--tipo=')) || '').slice(7);
 if (!TIPOS[TIPO]) { console.error('✗ Falta --tipo=' + Object.keys(TIPOS).join('|') + '.'); process.exit(1); }
 const { cat: CAT, marca: MARCA } = TIPOS[TIPO], { file, varName } = CATEGORIAS[CAT], PAG = resolve(file);
@@ -78,8 +78,10 @@ for (const [k, gid] of modelos) {
 }
 for (const [k, l] of Object.entries(out)) if (l.length) console.log(`${k}: ${l.length}\n   ${l.join('\n   ')}`);
 
+// Freidoras y streaming guardan `especs` en la base y campos sueltos en la página; solo entran los que la página ya usa.
+const enPagina = productos.map((p) => ({ ...p.especs, img: p.imagen, ...p }));
 const antes = readFileSync(PAG, 'utf8');
-const r1 = productos.length ? agregarProductos(PAG, varName, 'plano', productos, { incluir: ['ofertas'], dryRun: !APLICAR }) : { ok: true, agregados: 0 };
+const r1 = productos.length ? agregarProductos(PAG, varName, 'plano', enPagina, { incluir: ['ofertas'], dryRun: !APLICAR }) : { ok: true, agregados: 0 };
 const bien = r1.ok && r1.agregados === productos.length;
 const r2 = bien && ofertasPag.length ? anotarOfertas(PAG, varName, ofertasPag, { dryRun: !APLICAR }) : { ok: true, fallos: [] };
 if (!bien || !r2.ok || (r2.fallos || []).length) {
