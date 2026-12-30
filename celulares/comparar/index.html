@@ -311,14 +311,14 @@ render();
 /* affiliate click tracking */
 document.addEventListener('click',function(e){
   var btn=e.target.closest('.btn-amz,.btn-ml');
-  if(!btn)return;
+  if(!btn||btn.hasAttribute('onclick')||btn.hasAttribute('data-cmx-onclick'))return; /* el enlace ya manda su propio clic */
   if(typeof gtag!=='function')return;
   var evt=btn.classList.contains('btn-ml')?'affiliate_click_ml':'affiliate_click_amazon';
   var label=btn.dataset.gaLabel||btn.getAttribute('aria-label')||'';
   var cards=Array.from(document.querySelectorAll('.card,.prod-card'));
   var pos=btn.dataset.gaPos?parseInt(btn.dataset.gaPos,10):cards.indexOf(btn.closest('.card,.prod-card'))+1;
   var sec=location.pathname.replace(/^\//,'').replace(/\/(?:index\.html)?$/,'').replace(/\//g,'_')||'home';
-  gtag('event',evt,{event_category:'afiliado',event_label:label,value:parseFloat(btn.dataset.gaVal)||0,page_section:sec,item_position:pos,category:'celulares_comparar'});
+  gtag('event',evt,{event_category:'afiliado',product_name:label,event_label:label,value:parseFloat(btn.dataset.gaVal)||0,page_section:sec,item_position:pos,category:'celulares_comparar'});
 });
 </script>
 <script src="/js/onboarding.js" defer></script>

@@ -635,7 +635,7 @@ function buildGrid(range){
         <div class="ph-btns">
           <a class="btn-ph-ml" href="${p.linkML}" target="_blank" rel="sponsored nofollow noopener"
             aria-label="Ver ${p.nombre} en Mercado Libre"
-            onclick="gtag('event','affiliate_click_ml',{event_category:'afiliado',event_label:'${p.nombre}',value:${p.precio},page_section:'guia_presupuesto_buen_fin',item_position:${idx+1}})">
+            onclick="gtag('event','affiliate_click_ml',{event_category:'afiliado',product_name:'${p.nombre}',event_label:'${p.nombre}',value:${p.precio},page_section:'guia_presupuesto_buen_fin',item_position:${idx+1}})">
             Clic para ir <img src="/logomercado.png" style="height:15px;vertical-align:middle;margin-left:3px" alt="ML">
           </a>
         </div>
@@ -684,6 +684,7 @@ fetch('/celulares/catalog-mini.json').then(function(r){return r.ok?r.json():null
     a.href = p.linkML || '#';
     a.rel = 'sponsored nofollow noopener';
     a.target = '_blank';
+    a.addEventListener('click', function(){ if (p.linkML && typeof gtag === 'function') gtag('event','affiliate_click_ml',{event_category:'afiliado',product_name:p.nombre,event_label:p.nombre,value:p.precio,page_section:'aside'}); });
     a.innerHTML = '<img class="aside-prod-img" src="'+p.img+'" alt="'+p.nombre+'" loading="lazy" referrerpolicy="no-referrer">'
       +'<div class="aside-prod-body">'
       +'<span class="aside-prod-name">'+p.nombre+'</span>'

@@ -573,7 +573,7 @@ footer strong{color:var(--tx2)}
         </div>
         <div class="pcard-precio"><span data-cmx-pl="creatina:13">$289</span> <span>MXN</span></div>
         <div class="pcard-btns">
-          <a class="btn-ml" data-cmx-prod="creatina:13" href="https://meli.la/2BMhKZ3" target="_blank" rel="nofollow sponsored" data-ga-label="ml-2BMhKZ3">Ir a Mercado Libre →</a>
+          <a class="btn-ml" data-cmx-prod="creatina:13" href="https://meli.la/2BMhKZ3" target="_blank" rel="nofollow sponsored" data-ga-label="Oby Vitaminas Creatina Monohidratada Micronizada 100% Pura 500 g">Ir a Mercado Libre →</a>
           <a class="btn-verde" href="https://comparalo.mx/suplementos/creatina/">Comparar precios →</a>
         </div>
       </div>
@@ -594,7 +594,7 @@ footer strong{color:var(--tx2)}
         </div>
         <div class="pcard-precio"><span data-cmx-pl="creatina:20">$520</span> <span>MXN</span></div>
         <div class="pcard-btns">
-          <a class="btn-ml" data-cmx-prod="creatina:20" href="https://meli.la/2nPS19Z" target="_blank" rel="nofollow sponsored" data-ga-label="ml-2nPS19Z">Ir a Mercado Libre →</a>
+          <a class="btn-ml" data-cmx-prod="creatina:20" href="https://meli.la/2nPS19Z" target="_blank" rel="nofollow sponsored" data-ga-label="GAT Creatina Monohidratada 1 kg 200 Porciones Sin Sabor">Ir a Mercado Libre →</a>
           <a class="btn-verde" href="https://comparalo.mx/suplementos/creatina/">Comparar precios →</a>
         </div>
       </div>
@@ -615,7 +615,7 @@ footer strong{color:var(--tx2)}
         </div>
         <div class="pcard-precio"><span data-cmx-pl="creatina:40">$298</span> <span>MXN</span></div>
         <div class="pcard-btns">
-          <a class="btn-ml" data-cmx-prod="creatina:40" href="https://meli.la/2mabnsV" target="_blank" rel="nofollow sponsored" data-ga-label="ml-2mabnsV">Ir a Mercado Libre →</a>
+          <a class="btn-ml" data-cmx-prod="creatina:40" href="https://meli.la/2mabnsV" target="_blank" rel="nofollow sponsored" data-ga-label="Meta Nutrition Creatina Sello Creapure 300g">Ir a Mercado Libre →</a>
           <a class="btn-verde" href="https://comparalo.mx/suplementos/creatina/">Comparar precios →</a>
         </div>
       </div>
@@ -654,7 +654,7 @@ footer strong{color:var(--tx2)}
         </div>
         <div class="pcard-precio"><span data-cmx-pl="creatina:7">$239</span> <span>MXN</span></div>
         <div class="pcard-btns">
-          <a class="btn-ml" data-cmx-prod="creatina:7" href="https://meli.la/147daDa" target="_blank" rel="nofollow sponsored" data-ga-label="ml-147daDa">Ir a Mercado Libre →</a>
+          <a class="btn-ml" data-cmx-prod="creatina:7" href="https://meli.la/147daDa" target="_blank" rel="nofollow sponsored" data-ga-label="Hero Sport Creatina Monohidratada 650 g 130 Servicios">Ir a Mercado Libre →</a>
           <a class="btn-verde" href="https://comparalo.mx/suplementos/creatina/">Comparar precios →</a>
         </div>
       </div>
@@ -857,7 +857,7 @@ document.addEventListener('click',function(e){
   var cards=Array.from(document.querySelectorAll('.card,.prod-card'));
   var pos=cards.indexOf(btn.closest('.card,.prod-card'))+1;
   var sec=location.pathname.replace(/^\//,'').replace(/\/(?:index\.html)?$/,'').replace(/\//g,'_')||'home';
-  gtag('event',evt,{event_category:'afiliado',event_label:label,value:parseFloat(btn.dataset.gaVal)||0,page_section:sec,item_position:pos});
+  gtag('event',evt,{event_category:'afiliado',product_name:label,event_label:label,value:parseFloat(btn.dataset.gaVal)||0,page_section:sec,item_position:pos});
 });
 </script>
 <script>try{sessionStorage.setItem('cmx_onboarding_v1','1');}catch(e){}</script>
@@ -879,7 +879,7 @@ var wrap=document.createElement('div');
 wrap.className='aside-prod-card';
 wrap.style.cursor='pointer';
 wrap.setAttribute('data-cid',c.id);
-var gaEvt=c.ga?'if(window.gtag)gtag(\'event\',\''+(esAmz?'click_amazon':'click_ml')+'\',{event_category:\'aside_card\',event_label:\''+c.ga+'\'});':'';
+var gaEvt=c.ga?'if(window.gtag)gtag(\'event\',\''+(esAmz?'affiliate_click_amazon':'affiliate_click_ml')+'\',{event_category:\'aside_card\',product_name:\''+c.n.replace(/["\'&]/g,' ')+'\',event_label:\''+c.ga+'\'});':'';
 wrap.innerHTML='<div style="position:relative;flex-shrink:0">'
 +'<img class="aside-prod-img" src="'+c.img+'" alt="'+c.n+'" loading="lazy">'
 +discBadge
@@ -1055,7 +1055,7 @@ if(window.buildMobCards)window.buildMobCards();
         +(pct?'<span class="mob-card-disc">−'+pct+'%</span>':'')+'</span>'
         +'<span class="mob-card-chip">'+(c.chip||'')+'</span>'
         +'<a class="mob-card-cta"'+(esAmz?' style="background:#ff9900;color:#fff"':'')+' href="'+c.url+'" target="_blank" rel="sponsored noopener" onclick="event.stopPropagation()'
-        +(c.ga?';if(window.gtag)gtag(\'event\',\''+(esAmz?'click_amazon':'click_ml')+'\',{event_category:\'mob_sheet\',event_label:\''+c.ga+'\'})':'')+'">'
+        +(c.ga?';if(window.gtag)gtag(\'event\',\''+(esAmz?'affiliate_click_amazon':'affiliate_click_ml')+'\',{event_category:\'mob_sheet\',product_name:\''+c.n.replace(/["\'&]/g,' ')+'\',event_label:\''+c.ga+'\'})':'')+'">'
         +'Clic para ir '+(esAmz?AMZ_LOGO:ML_LOGO)+' →</a></div>'
         +'<div class="mob-card-dot"></div>';
       el.addEventListener('click',function(e){

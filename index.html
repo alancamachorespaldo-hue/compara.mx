@@ -854,7 +854,7 @@ var t=a.getAttribute('data-tienda');gtag('event',t?'home_tienda':'home_herramien
     var esAmz=d.plataforma==='amazon',precio=d.precioOferta||d.precioML,href=esAmz?d.linkAmz:d.linkML;
     var selBtn='<span class="deal-sel" role="checkbox" aria-checked="false" aria-label="Seleccionar para comparar" onclick="dealToggleSel(\''+safeLbl+'\',\''+safeId+'\',this,event)">○</span>';
     return'<a class="deal-card" id="dc-'+safeId+'" href="'+href+'" target="_blank" rel="sponsored nofollow noopener" role="listitem"'
-      +' onclick="typeof gtag===\'function\'&&gtag(\'event\',\'affiliate_click_'+(esAmz?'amazon':'ml')+'\',{event_category:\'afiliado\',event_label:\''+lbl+'\',value:'+precio+',page_section:\'home_descuentos\'})">'
+      +' onclick="typeof gtag===\'function\'&&gtag(\'event\',\'affiliate_click_'+(esAmz?'amazon':'ml')+'\',{event_category:\'afiliado\',product_name:\''+lbl+'\',event_label:\''+lbl+'\',value:'+precio+',page_section:\'home_descuentos\'})">'
       +selBtn
       +'<div class="deal-card-img">'+imgH+'</div>'
       +'<div class="deal-card-body">'
@@ -943,7 +943,7 @@ var t=a.getAttribute('data-tienda');gtag('event',t?'home_tienda':'home_herramien
       var lbl=(d.nombre||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');
       var precio=d.precioOferta||d.precioML,baja=d.ahorro||(d.precioAntes-precio);
       return '<a class="hm-deal" role="listitem" href="'+d.linkML+'" target="_blank" rel="sponsored nofollow noopener"'
-        +' onclick="typeof gtag===\'function\'&&gtag(\'event\',\'affiliate_click_ml\',{event_category:\'afiliado\',event_label:\''+lbl+'\',value:'+precio+',page_section:\'home_descuentos\'})">'
+        +' onclick="typeof gtag===\'function\'&&gtag(\'event\',\'affiliate_click_ml\',{event_category:\'afiliado\',product_name:\''+lbl+'\',event_label:\''+lbl+'\',value:'+precio+',page_section:\'home_descuentos\'})">'
         +'<span class="hm-deal-img"><img src="'+d.imagen+'" alt="'+nm+'" loading="lazy" referrerpolicy="no-referrer"></span>'
         +'<span class="hm-deal-bad"><span class="hm-pct">&#8722;'+d.pct+'%</span><span class="hm-drop">&#8595; Bajó '+fmt(baja)+'</span></span>'
         +'<span class="hm-deal-name">'+nm+'</span>'

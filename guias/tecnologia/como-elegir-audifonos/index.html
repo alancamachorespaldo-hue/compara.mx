@@ -207,7 +207,7 @@ footer a{color:var(--ac);text-decoration:none}
 <h2>Audífonos disponibles en comparalo.mx</h2>
 <p class="products-strip-label">Precios en Mercado Libre</p>
 <div class="products-strip">
-  <a class="pcard" data-cmx-prod="tecnologia_audifonos:aud_mlm23138487" href="https://meli.la/2tcr4rW" target="_blank" rel="nofollow sponsored noopener" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-2tcr4rW','page_section':'articulo'});}">
+  <a class="pcard" data-cmx-prod="tecnologia_audifonos:aud_mlm23138487" href="https://meli.la/2tcr4rW" target="_blank" rel="nofollow sponsored noopener" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'Audífonos Inalámbricos Sony Wh-ch520 Negro','event_label':'ml-2tcr4rW','page_section':'articulo'});}">
     <img class="pcard-img" src="https://http2.mlstatic.com/D_NQ_NP_963414-MLA99445666920_112025-F.jpg" alt="Sony WH-CH520" loading="lazy">
     <div class="pcard-body">
       <div class="pcard-brand">Sony</div>
@@ -216,7 +216,7 @@ footer a{color:var(--ac);text-decoration:none}
       <span class="pcard-btn">Clic para ir <img src="/logomercado.png" style="height:12px;vertical-align:middle;margin-left:3px" alt="ML"></span>
     </div>
   </a>
-  <a class="pcard" data-cmx-prod="tecnologia_audifonos:aud_mlm47259580" href="https://meli.la/2QFWmqp" target="_blank" rel="nofollow sponsored noopener" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-2QFWmqp','page_section':'articulo'});}">
+  <a class="pcard" data-cmx-prod="tecnologia_audifonos:aud_mlm47259580" href="https://meli.la/2QFWmqp" target="_blank" rel="nofollow sponsored noopener" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'Audífonos Inalambricos XIAOMI Redmi Buds 6 Play Bluetooth 10M Rosa M2420E1','event_label':'ml-2QFWmqp','page_section':'articulo'});}">
     <img class="pcard-img" src="https://http2.mlstatic.com/D_NQ_NP_714087-MLA96151231035_102025-F.jpg" alt="Xiaomi Redmi Buds 6 Play" loading="lazy">
     <div class="pcard-body">
       <div class="pcard-brand">Xiaomi</div>
@@ -225,7 +225,7 @@ footer a{color:var(--ac);text-decoration:none}
       <span class="pcard-btn">Clic para ir <img src="/logomercado.png" style="height:12px;vertical-align:middle;margin-left:3px" alt="ML"></span>
     </div>
   </a>
-  <a class="pcard" data-cmx-prod="tecnologia_audifonos:aud_mlm27648241" href="https://meli.la/1bQGgdQ" target="_blank" rel="nofollow sponsored noopener" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-1bQGgdQ','page_section':'articulo'});}">
+  <a class="pcard" data-cmx-prod="tecnologia_audifonos:aud_mlm27648241" href="https://meli.la/1bQGgdQ" target="_blank" rel="nofollow sponsored noopener" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'Audifonos HUAWEI Freebuds SE 2 Blanco','event_label':'ml-1bQGgdQ','page_section':'articulo'});}">
     <img class="pcard-img" src="https://http2.mlstatic.com/D_NQ_NP_659945-MLA114453334781_072026-F.jpg" alt="Huawei FreeBuds SE 2" loading="lazy">
     <div class="pcard-body">
       <div class="pcard-brand">Huawei</div>
@@ -315,7 +315,7 @@ footer a{color:var(--ac);text-decoration:none}
 /* affiliate click tracking */
 document.addEventListener('click',function(e){
   var btn=e.target.closest('.pcard');
-  if(!btn)return;
+  if(!btn||btn.hasAttribute('onclick')||btn.hasAttribute('data-cmx-onclick'))return; /* el enlace ya manda su propio clic */
   if(typeof gtag!=='function')return;
   var href=btn.getAttribute('href')||'';
   var evt=/amazon\.com\.mx|amzn\.to/.test(href)?'affiliate_click_amazon':'affiliate_click_ml';
@@ -324,7 +324,7 @@ document.addEventListener('click',function(e){
   var cards=Array.from(document.querySelectorAll('.pcard'));
   var pos=cards.indexOf(btn)+1;
   var sec=location.pathname.replace(/^\//,'').replace(/\/(?:index\.html)?$/,'').replace(/\//g,'_')||'home';
-  gtag('event',evt,{event_category:'afiliado',event_label:label,page_section:sec,item_position:pos});
+  gtag('event',evt,{event_category:'afiliado',product_name:label,event_label:label,page_section:sec,item_position:pos});
 });
 </script>
 <script>try{sessionStorage.setItem('cmx_onboarding_v1','1');}catch(e){}</script>

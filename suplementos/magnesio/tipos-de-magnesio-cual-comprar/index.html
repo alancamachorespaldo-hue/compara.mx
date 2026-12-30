@@ -958,7 +958,7 @@ document.addEventListener('click',function(e){
   var cards=Array.from(document.querySelectorAll('.card,.prod-card'));
   var pos=cards.indexOf(btn.closest('.card,.prod-card'))+1;
   var sec=location.pathname.replace(/^\//,'').replace(/\/(?:index\.html)?$/,'').replace(/\//g,'_')||'home';
-  gtag('event',evt,{event_category:'afiliado',event_label:label,value:parseFloat(btn.dataset.gaVal)||0,page_section:sec,item_position:pos});
+  gtag('event',evt,{event_category:'afiliado',product_name:label,event_label:label,value:parseFloat(btn.dataset.gaVal)||0,page_section:sec,item_position:pos});
 });
 </script>
 <script>try{sessionStorage.setItem('cmx_onboarding_v1','1');}catch(e){}</script>

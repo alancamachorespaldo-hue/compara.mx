@@ -1184,6 +1184,8 @@
       if ((el = t.closest('[data-guia-amz]'))) { ga('click_guia_amazon', { page_section: cfg.section, guia: el.getAttribute('data-guia-amz') }); return; }
       if (t.closest('[data-cmp-guia]')) { ga('comparativa_volver_guia', { page_section: cfg.section }); return; }
       if ((el = t.closest('.cl-btn-ml[data-n]'))) { ga('affiliate_click_ml', { platform: 'mercado_libre', product_name: el.getAttribute('data-n'), price: parseFloat(el.getAttribute('data-v')) || 0, page_section: cfg.section }); return; }
+      /* La tabla «los más baratos» del pie: enlaces sueltos que hasta el 29-dic-2026 no contaban. */
+      if ((el = t.closest('th[scope="row"] > a[href^="https://meli.la/"]'))) { ga('affiliate_click_ml', { platform: 'mercado_libre', product_name: el.textContent.trim().slice(0, 100), page_section: cfg.section, origen: 'tabla_baratos' }); return; }
       if ((el = t.closest('.cl-temu-copy'))) {
         var cod = el.getAttribute('data-cod'), ok = function () { el.textContent = '¡Copiado!'; setTimeout(function () { el.textContent = 'Copiar'; }, 1800); };
         try { navigator.clipboard.writeText(cod).then(ok, ok); } catch (x) { ok(); }

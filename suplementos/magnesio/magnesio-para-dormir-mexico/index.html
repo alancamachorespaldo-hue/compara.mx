@@ -304,7 +304,7 @@ footer strong{color:var(--tx2)}
       </div>
       <div class="card-price"><span data-cmx-pl="magnesio:103">$429</span> <span style="font-size:12px;color:var(--tx3);font-weight:400">MXN (ML)</span></div>
       <div class="card-btns">
-        <a class="btn-ml" data-cmx-prod="magnesio:103" href="https://meli.la/2nYJPCG" target="_blank" rel="nofollow sponsored" aria-label="KAL Glicinato de Magnesio 350 mg en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-2nYJPCG','page_section':'articulo'});}">Ir a Mercado Libre →</a>
+        <a class="btn-ml" data-cmx-prod="magnesio:103" href="https://meli.la/2nYJPCG" target="_blank" rel="nofollow sponsored" aria-label="KAL Glicinato de Magnesio 350 mg en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'KAL Glicinato de Magnesio con BioPerine 350 mg – 160 Cápsulas Vegetarianas','event_label':'ml-2nYJPCG','page_section':'articulo'});}">Ir a Mercado Libre →</a>
       </div>
     </div>
 
@@ -319,7 +319,7 @@ footer strong{color:var(--tx2)}
       </div>
       <div class="card-price"><span data-cmx-pl="magnesio:104">Ya no se vende</span> <span style="font-size:12px;color:var(--tx3);font-weight:400">MXN (ML)</span></div>
       <div class="card-btns">
-        <a class="btn-ml" data-cmx-fuera data-cmx-prod="magnesio:104" href="/suplementos/magnesio/" target="_blank" rel="nofollow sponsored" aria-label="Solaray Glicinato de Magnesio 350 mg en Mercado Libre" data-cmx-onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-2ZRsRtk','page_section':'articulo'});}">Ir a Mercado Libre →</a>
+        <a class="btn-ml" data-cmx-fuera data-cmx-prod="magnesio:104" href="/suplementos/magnesio/" target="_blank" rel="nofollow sponsored" aria-label="Solaray Glicinato de Magnesio 350 mg en Mercado Libre" data-cmx-onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'Solaray Glicinato de Magnesio 350 mg – 120 Cápsulas Veganas','event_label':'ml-2ZRsRtk','page_section':'articulo'});}">Ir a Mercado Libre →</a>
       </div>
     </div>
 
@@ -431,7 +431,7 @@ footer strong{color:var(--tx2)}
 <script>
 document.addEventListener('click',function(e){
   var btn=e.target.closest('.btn-amz,.btn-ml');
-  if(!btn)return;
+  if(!btn||btn.hasAttribute('onclick')||btn.hasAttribute('data-cmx-onclick'))return; /* el enlace ya manda su propio clic */
   if(typeof gtag!=='function')return;
   var evt=btn.classList.contains('btn-ml')?'affiliate_click_ml':'affiliate_click_amazon';
   var label=btn.dataset.gaLabel||btn.getAttribute('aria-label')||'';

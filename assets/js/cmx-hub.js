@@ -46,7 +46,7 @@
       var track = box.querySelector('.hub-deals-track'), prev = box.querySelector('.hub-arrow-prev'), next = box.querySelector('.hub-arrow-next'), dots = box.querySelector('.hub-dots');
       track.addEventListener('click', function (e) {
         var a = e.target.closest('.hub-deal');
-        if (a) ga('affiliate_click_ml', { event_category: 'afiliado', event_label: a.getAttribute('data-ga-label') || '', value: parseFloat(a.getAttribute('data-ga-val')) || 0, page_section: section });
+        if (a) ga('affiliate_click_ml', { event_category: 'afiliado', event_label: a.getAttribute('data-ga-label') || '', product_name: a.getAttribute('data-ga-label') || '', platform: 'mercado_libre', value: parseFloat(a.getAttribute('data-ga-val')) || 0, page_section: section });
       });
       function pages() { return Math.max(1, Math.round(track.scrollWidth / Math.max(1, track.clientWidth))); }
       function update() {

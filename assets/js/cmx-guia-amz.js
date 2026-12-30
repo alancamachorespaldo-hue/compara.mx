@@ -221,7 +221,7 @@
     var t = e.target, el;
     if ((el = t.closest('[data-cg-sel]'))) { toggle(el.getAttribute('data-cg-sel'), el.getAttribute('data-ga-section') || 'articulo'); return; }
     if ((el = t.closest('a[data-amz]'))) {
-      ev('affiliate_click_amazon', { event_category: 'afiliado', event_label: el.getAttribute('data-amz'), location: el.getAttribute('data-loc') || 'guia' });
+      ev('affiliate_click_amazon', { event_category: 'afiliado', event_label: el.getAttribute('data-amz'), product_name: el.getAttribute('data-amz'), platform: 'amazon', location: el.getAttribute('data-loc') || 'guia' });
       return;
     }
     if ((el = t.closest('[data-cg-go]'))) { var sec = el.getAttribute('data-ga-section') || 'articulo'; close(); go(sec); return; }

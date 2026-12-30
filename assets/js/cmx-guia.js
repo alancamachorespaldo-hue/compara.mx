@@ -614,7 +614,7 @@
         if (ovId) p.item_id = ovId;
         if (ovNom) p.item_name = ovNom;
         var vivo = PRECIOS[el.getAttribute('href')];
-        p.event_category = 'afiliado'; p.event_label = p.item_name; p.value = (vivo != null ? vivo : price(it)) || 0;
+        p.event_category = 'afiliado'; p.event_label = p.item_name; p.product_name = p.item_name; p.platform = 'mercado_libre'; p.value = (vivo != null ? vivo : price(it)) || 0;
         if (p.page_section === 'ofertas') p.is_offer = !!it.pct;
         ev('affiliate_click_ml', p);
       }

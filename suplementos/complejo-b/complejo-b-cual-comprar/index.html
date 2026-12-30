@@ -316,7 +316,7 @@ footer strong{color:var(--tx2)}
       </div>
       <div class="card-price"><b data-cmx-pl="complejo_b:104">$593</b> <span style="font-size:12px;color:var(--tx3);font-weight:400">MXN (ML)</span></div>
       <div class="card-btns">
-        <a class="btn-ml" data-cmx-prod="complejo_b:104" href="https://meli.la/2kTcPd3" target="_blank" rel="nofollow sponsored" aria-label="Kirkland Super B-Complex 500 tabletas en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-2kTcPd3','page_section':'articulo'});}">Ir a Mercado Libre →</a>
+        <a class="btn-ml" data-cmx-prod="complejo_b:104" href="https://meli.la/2kTcPd3" target="_blank" rel="nofollow sponsored" aria-label="Kirkland Super B-Complex 500 tabletas en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'Kirkland Signature Super B-Complex y Electrolitos – 500 Tabletas','event_label':'ml-2kTcPd3','page_section':'articulo'});}">Ir a Mercado Libre →</a>
       </div>
     </div>
 
@@ -342,7 +342,7 @@ footer strong{color:var(--tx2)}
       </div>
       <div class="card-price"><b data-cmx-pl="complejo_b:111">$189</b> <span style="font-size:12px;color:var(--tx3);font-weight:400">MXN (ML)</span></div>
       <div class="card-btns">
-        <a class="btn-ml" data-cmx-prod="complejo_b:111" href="https://meli.la/1xFXTJQ" target="_blank" rel="nofollow sponsored" aria-label="Oby B-Complex 60 cápsulas en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-1xFXTJQ','page_section':'articulo'});}">Ir a Mercado Libre →</a>
+        <a class="btn-ml" data-cmx-prod="complejo_b:111" href="https://meli.la/1xFXTJQ" target="_blank" rel="nofollow sponsored" aria-label="Oby B-Complex 60 cápsulas en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'Oby B-Complex 8 en 1 Sin Rellenos – 60 Cápsulas','event_label':'ml-1xFXTJQ','page_section':'articulo'});}">Ir a Mercado Libre →</a>
       </div>
     </div>
 
@@ -356,7 +356,7 @@ footer strong{color:var(--tx2)}
       </div>
       <div class="card-price"><b data-cmx-pl="complejo_b:113">$145</b> <span style="font-size:12px;color:var(--tx3);font-weight:400">MXN (ML)</span></div>
       <div class="card-btns">
-        <a class="btn-ml" data-cmx-prod="complejo_b:113" href="https://meli.la/1RAxmEq" target="_blank" rel="nofollow sponsored" aria-label="Gwynne Vitamina B 12-in-1 en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','event_label':'ml-1RAxmEq','page_section':'articulo'});}">Ir a Mercado Libre →</a>
+        <a class="btn-ml" data-cmx-prod="complejo_b:113" href="https://meli.la/1RAxmEq" target="_blank" rel="nofollow sponsored" aria-label="Gwynne Vitamina B 12-in-1 en Mercado Libre" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click_ml',{'event_category':'afiliado','product_name':'Gwynne Vitamina B 12-in-1 con Vitamina C, Magnesio e Inositol – 90 Cápsulas','event_label':'ml-1RAxmEq','page_section':'articulo'});}">Ir a Mercado Libre →</a>
       </div>
     </div>
 
@@ -455,7 +455,7 @@ footer strong{color:var(--tx2)}
 <script>
 document.addEventListener('click',function(e){
   var btn=e.target.closest('.btn-amz,.btn-ml');
-  if(!btn)return;
+  if(!btn||btn.hasAttribute('onclick')||btn.hasAttribute('data-cmx-onclick'))return; /* el enlace ya manda su propio clic */
   if(typeof gtag!=='function')return;
   var evt=btn.classList.contains('btn-ml')?'affiliate_click_ml':'affiliate_click_amazon';
   var label=btn.dataset.gaLabel||btn.getAttribute('aria-label')||'';
