@@ -52,7 +52,7 @@ async function leerUnaVez(slug, timeoutMs) {
 export function mejorColor(gid, leido) {
   const v = VARIANTES[gid];
   const op = Object.keys(VARIANTES)
-    .filter((g) => VARIANTES[g].slug === v.slug && VARIANTES[g].ram === v.ram && VARIANTES[g].gb === v.gb)
+    .filter((g) => VARIANTES[g].slug === v.slug && VARIANTES[g].ram === v.ram && VARIANTES[g].gb === v.gb && VARIANTES[g].grupo === v.grupo)
     .map((g) => ({ gid: g, ...leido.get(g) }))
     .filter((o) => o.disponible && o.precio)
     .sort((a, b) => a.precio - b.precio || (b.gid === gid) - (a.gid === gid));

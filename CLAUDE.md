@@ -294,6 +294,9 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   oficial de mi.com/mx; un modelo que no esté ahí se reporta y no entra. Una versión que ya estaba recibe la oferta, y si
   se había retirado porque murió su enlace de Mercado Libre, vuelve solo con Xiaomi. Se puede repetir sin duplicar.
   Precio y existencias diarias: `precios-xiaomi.mjs`, en la misma corrida que HONOR (`precios-honor.yml`).
+- `alta-xiaomi-tablets.mjs [--aplicar]` — lo mismo en `/tecnologia/tablets/` (29-dic-2026): una tarjeta por modelo y RAM con sus
+  capacidades. Lee `tablets` de `xiaomi-fichas.json`; `ligar` dice qué versión ya estaba publicada. En `xiaomi-enlaces.json`
+  las tablets llevan `tablet: true`, y `grupo` separa un paquete (tablet con teclado) de la tablet sola.
 - **MANDA LA TIENDA MÁS BARATA, Y CADA TIENDA TIENE SU HISTORIAL (29-dic-2026, decisión de Alan).** En `cmx-list.js`
   `price()` es el más bajo entre Mercado Libre y HONOR o Xiaomi (precio grande, primer botón, orden, filtro y
   comparativa); `priceML()` es solo el de Mercado Libre, y con él van el veredicto y los avisos. A igual precio gana
