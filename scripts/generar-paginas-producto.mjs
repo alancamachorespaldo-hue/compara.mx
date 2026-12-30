@@ -1135,6 +1135,8 @@ ${JSON.stringify(ld)}
      llegar. En el <head> y antes del primer pintado, o el hueco aparece tarde
      y el salto vuelve por otra puerta. -->
 <script>document.documentElement.className+=' cmx-js'+('PushManager' in window&&window.Notification&&Notification.permission!=='denied'?' cmx-push':'')</script>
+<link rel="apple-touch-icon" href="/assets/img/app/apple-touch-icon.png">
+<meta name="theme-color" content="#006847">
 </head>
 <body class="pp" data-pp-cat="${esc(p.favKey)}" data-pp-id="${esc(p.id)}">
 
@@ -1310,6 +1312,7 @@ ${JSON.stringify(ld)}
 
 <script src="/assets/js/cmx-alertas.js" defer></script>
 <script src="/assets/js/cmx-precio.js" defer></script>
+<script src="/assets/js/cmx-app.js" defer></script>
 <script src="/js/onboarding.js" defer></script>
 </body>
 </html>

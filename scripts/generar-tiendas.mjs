@@ -232,6 +232,9 @@ ${GA}
 <script type="application/ld+json">
 ${JSON.stringify(ld).replace(/</g, '\\u003c')}
 </script>
+<link rel="manifest" href="/manifest.webmanifest" data-app>
+<link rel="apple-touch-icon" href="/assets/img/app/apple-touch-icon.png">
+<meta name="theme-color" content="#006847">
 </head>
 <body class="ti-body">
 <!-- cmx-header:start -->
@@ -258,6 +261,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 gtag('event','tiendas_clic',{page_section:location.pathname,destino:a.getAttribute('href')});});
 </script>
 <script src="/assets/js/share.js" defer></script>
+<script src="/assets/js/cmx-app.js" defer></script>
 <script src="/js/onboarding.js" defer></script>
 <script src="/js/site-nav.js" defer></script>
 </body>

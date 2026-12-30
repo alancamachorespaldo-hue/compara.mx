@@ -197,8 +197,10 @@
   }
 
   /* Las páginas donde la notificación está activa declaran el manifest (sin él, el iPhone no
-     puede agregar el sitio a la pantalla de inicio). Es la única marca: guías y ofertas no la llevan. */
-  function pushAqui() { return !!PUSH_KEY && !!document.querySelector('link[rel="manifest"]'); }
+     puede agregar el sitio a la pantalla de inicio). Es la única marca: guías y ofertas no la llevan.
+     Desde el 30-dic-2026 TODAS las páginas enlazan el manifest para poder instalarse como app; las que
+     lo recibieron solo por eso lo llevan con data-app (lo pone sync-site.js) y aquí no cuentan. */
+  function pushAqui() { return !!PUSH_KEY && !!document.querySelector('link[rel="manifest"]:not([data-app])'); }
   function iosSinInicio() { return !!PUSH_KEY && esIOS && !pushPuede() && !navigator.standalone; }
 
   /* Pone la opción de notificación arriba del correo, dentro de un formulario ya armado.

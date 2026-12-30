@@ -69,6 +69,11 @@
       '#sitenav-close{all:unset;cursor:pointer;color:#64748b;font-size:20px;line-height:1;padding:4px 8px;border-radius:8px}',
       '#sitenav-close:hover{background:#f1f5f9}',
       '#sitenav-list{overflow-y:auto;padding:10px 10px 16px}',
+      '#sitenav-app{display:flex;align-items:center;gap:10px;margin:0 10px 12px;padding:10px 12px;border:1px solid #d9e6df;border-radius:12px;background:#f3f8f5;color:#0f172a;text-decoration:none;flex:none}',
+      '#sitenav-app img{border-radius:7px;flex:none}#sitenav-app span{display:flex;flex-direction:column;line-height:1.25;min-width:0;flex:1}',
+      '#sitenav-app b{font-size:14.5px;font-weight:700}#sitenav-app i{font-style:normal;font-size:12.5px;color:#5a6a7e}',
+      '#sitenav-app em{font-style:normal;font-weight:700;font-size:13.5px;background:#006847;color:#fff;padding:7px 13px;border-radius:999px;flex:none}',
+      '#sitenav-app[hidden]{display:none}',
       '#sitenav-list .ttl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;padding:8px 8px 6px}',
       '.sitenav-cat{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:12px;text-decoration:none;color:#0F172A}',
       '.sitenav-cat:hover,.sitenav-cat:focus-visible{background:#f3f6f4;outline:none}',
@@ -112,6 +117,7 @@
       '    <button id="sitenav-close" aria-label="Cerrar">✕</button>' +
       '  </div>' +
       '  <div id="sitenav-list"></div>' +
+      '  <a id="sitenav-app" href="/app/" data-cmx-app-install="menu"><img src="/assets/img/app/icon-192.png" alt="" width="28" height="28"><span><b>Instalar la app</b><i>Gratis · siempre con los precios de hoy</i></span><em>Instalar</em></a>' +
       '</div>';
     document.body.appendChild(ov);
     ov.addEventListener('click', function (e) { if (e.target === ov) closePanel(); });

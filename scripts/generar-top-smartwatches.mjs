@@ -252,6 +252,8 @@ ${gaLocal}
 <link rel="stylesheet" href="/assets/css/cmx-list.css">
 <link rel="stylesheet" href="/assets/css/cmx-top.css">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/img/app/apple-touch-icon.png">
+<meta name="theme-color" content="#006847">
 </head>
 <body class="tc" data-guide-id="mejores-smartwatches-mexico" data-category="tecnologia_smartwatches">
 ${zona('cmx-header')}
@@ -320,6 +322,7 @@ ${zona('cmx-footer')}
 <script src="/assets/js/cmx-alertas.js" defer></script>
 <script src="/assets/js/cmx-top.js" defer></script>
 <script src="/assets/js/share.js" defer></script>
+<script src="/assets/js/cmx-app.js" defer></script>
 <script src="/js/onboarding.js" defer></script>
 <script src="/js/site-nav.js" defer></script>
 </body>

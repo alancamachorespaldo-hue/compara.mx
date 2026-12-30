@@ -463,6 +463,23 @@ for (const { file, html } of guias) {
   }
 }
 
+/* APP INSTALABLE (30-dic-2026). Si el manifest no se puede leer o uno de sus iconos no está, el
+   navegador deja de ofrecer «Instalar» en TODO el sitio y nadie se entera: no hay error a la vista.
+   Las líneas de cada página (manifest, icono de iPhone, cmx-app.js) no se exigen aquí a propósito:
+   las repone sync-site.js en la siguiente corrida, y un fallo por eso tumbaría una corrida de precios. */
+{
+  const mf = 'manifest.webmanifest';
+  try {
+    const m = JSON.parse(readFileSync(join(ROOT, mf), 'utf8'));
+    if (m.display !== 'standalone') err(mf, 'display debe ser "standalone" para que se abra como app');
+    if (!m.start_url || !m.name || !m.short_name) err(mf, 'faltan name, short_name o start_url');
+    const ic = m.icons || [];
+    for (const t of ['192x192', '512x512']) if (!ic.some((i) => i.sizes === t)) err(mf, `falta el icono de ${t} (Chrome no ofrece instalar sin él)`);
+    for (const i of ic) if (!existsSync(join(ROOT, i.src))) err(mf, `el icono ${i.src} no existe`);
+  } catch (e) { err(mf, 'no se puede leer como JSON: ' + e.message); }
+  for (const f of ['assets/js/cmx-app.js', 'assets/img/app/apple-touch-icon.png', 'app/index.html', 'sw.js']) if (!existsSync(join(ROOT, f))) err(f, 'falta: es parte de la app instalable');
+}
+
 if (errors.length) {
   console.error(`✗ ${errors.length} problema(s) en ${pages} páginas:\n  ` + errors.join('\n  '));
   process.exit(1);
