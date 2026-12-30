@@ -69,6 +69,7 @@ como páginas ni enlazarlos.
 | Complejo B | `/suplementos/complejo-b/` | `PRODUCTOS` |
 | Vitamina D | `/suplementos/vitamina-d/` | `PRODUCTOS` |
 | Motos | `/motos/` | `productos` (sin ficha de catálogo: ver la nota de motos) |
+| Lentes de sol | `/lentes-de-sol/` | `productos` (alta con `alta-lentesworld.mjs`) |
 | Celulares | `/celulares/`, `/celulares/iphone/`, `/celulares/android/` | — |
 | Ofertas (todas las categorías) | `/ofertas/` | — (la arma `generar-ofertas.js`) |
 
@@ -307,6 +308,8 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   `alta-lentesworld.mjs --categoria=…` publica lo que dice `lentesworld-fichas.json`: se liga SOLO por el mismo código de barras, porque el mismo
   armazón cambia de precio según la mica. `precios-lentesworld.mjs` lee el feed 116777 de Awin y corre en `precios-honor.yml`; su `in_stock` es 1 en
   todo, así que agotado = la fila desaparece dos corridas seguidas. Su sitio bloquea a los programas: no saltárselo, y nunca abrir el enlace de Awin.
+  **Lentes de sol (`/lentes-de-sol/`, clave `lentes_sol`):** cada par va en una tarjeta con las dos tiendas solo si el código de barras es el mismo
+  (bloque `ml` de la ficha, con el enlace ya comprobado). Forma, color y micas se revisaron en la foto; «Polarizados» queda vacío si las tiendas no coinciden.
   Nada de afirmaciones médicas ni de «sin receta». Evento `affiliate_click_lentesworld`, que sí suma a «clics a tienda».
 - **MANDA LA TIENDA MÁS BARATA, Y CADA TIENDA TIENE SU HISTORIAL (29-dic-2026, decisión de Alan).** En `cmx-list.js`
   `price()` es el más bajo entre Mercado Libre y HONOR o Xiaomi (precio grande, primer botón, orden, filtro y

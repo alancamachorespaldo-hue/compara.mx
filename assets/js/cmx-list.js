@@ -512,7 +512,7 @@
           : r ? '<p class="cl-v-ver is-' + r.k + '"><b>' + r.t + '</b><span>' + r.s + '</span></p>' : '')
         + (ml ? histGrafica(p, vv, r) : solo ? histGrafica(p, vv, 'marca') : '')
         + (g ? btnMarca(p, g, 'Ver en', ' cl-v-prin') : ml ? '<a class="cl-btn-ml" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (v || 0) + '">' + ML_IC + '<span>Ver en Mercado Libre</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' : '') + '</div>'
-        + (g ? '<a class="cl-btn-ml cl-v-sec" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (vml || 0) + '"><b>' + (typeof vml === 'number' ? c(vml) + ' en' : 'Ver en') + '</b>' + ML_IC + '<span class="lg">Mercado Libre</span><span class="sm">ML</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>'
+        + (g ? '<a class="cl-btn-ml cl-v-sec" href="' + esc(ml) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (vml || 0) + '"><b>' + (typeof vml === 'number' ? c(vml) + ' en' : 'Ver en') + '</b>' + '<span class="cl-v-ml">' + ML_IC + 'Mercado Libre<span class="cl-v-ir" aria-hidden="true">&#8599;</span></span></a>'
           : ho ? btnMarca(p, ho, solo ? 'Ver en' : c(ho.precio) + ' en') : '')
         + amzTira(p, vv)
         + (cfg.extra ? (cfg.extra(p) || '') : '')

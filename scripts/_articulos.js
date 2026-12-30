@@ -30,7 +30,7 @@ const ARTICULO = {
   pokemon_tarjetas: 'los',
   pokemon_peluches: 'los',
   pokemon_tazos: 'los',
-  motos: 'las',
+  motos: 'las', lentes_sol: 'los',
 };
 
 /**
@@ -40,7 +40,7 @@ const ARTICULO = {
  */
 /* «un suplementos para perro» y «una transportadoras y mochilas para perro» es lo que sale de
    singularizar un titulo que ya es plural, asi que estas dos preguntan en plural. */
-const PLURALIA = new Set(['tecnologia_lentes', 'tecnologia_audifonos',
+const PLURALIA = new Set(['tecnologia_lentes', 'lentes_sol', 'tecnologia_audifonos',
   'mascotas_perros_suplementos', 'mascotas_perros_transportadoras',
   'mascotas_perros_juguetes', 'mascotas_perros_croquetas']);
 

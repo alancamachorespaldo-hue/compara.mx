@@ -7,7 +7,7 @@
  *
  * Se liga SOLO por el mismo código de barras (o mismo modelo, color y talla): el mismo armazón cambia de
  * precio según la mica. Las características salen de la ficha de la tienda, leída a mano; en un producto ya
- * publicado solo llenan lo vacío. El precio del archivo es el del día del alta: el diario lo pone
+ * publicado solo llenan lo vacío. Un `nuevo` con `ml` (mismo código de barras, enlace ya comprobado) entra con las dos tiendas. El precio del archivo es el del día del alta: el diario lo pone
  * precios-lentesworld.mjs. Se puede repetir sin duplicar.
  */
 import { readFileSync, writeFileSync } from 'fs';
@@ -22,7 +22,7 @@ const BASE = 'scripts/merged-admin.json', HOY = new Date().toISOString().slice(0
 const parar = (t) => { console.error('✗ ' + t + ' No se escribe nada.'); process.exit(1); };
 const fichas = JSON.parse(readFileSync('scripts/lentesworld-fichas.json', 'utf8'))[CAT];
 if (!fichas) parar('Falta --categoria=<clave que esté en lentesworld-fichas.json>.');
-const base = JSON.parse(readFileSync(BASE, 'utf8')), arr = base[CAT], { file, varName } = CATEGORIAS[CAT], PAG = resolve(file);
+const base = JSON.parse(readFileSync(BASE, 'utf8')), arr = (base[CAT] ||= []), { file, varName } = CATEGORIAS[CAT], PAG = resolve(file);
 
 const oferta = (x) => {
   const of = nuevaOferta('lentesworld', { precio: x.precio, link: `https://www.awin1.com/pclick.php?p=${x.awin}&a=${T.publisherId}&m=${T.advertiserId}`, idExterno: x.sku, estado: 'disponible', fecha: HOY });
@@ -45,12 +45,13 @@ for (const [id, x] of Object.entries(fichas.ligar || {})) {
 for (const x of fichas.nuevos || []) {
   if (conSku.has(x.sku)) continue;
   if (arr.some((p) => String(p.id) === x.id)) parar(`${x.id} ya existe en la base.`);
-  nuevos.push({ id: x.id, nombre: x.nombre, marca: x.marca, mlId: null, linkML: null, precioML: null, linkAmz: null, precioAmz: null, imagen: x.imagen,
-    especs: x.especs, gtin: [x.gtin], activo: true, estadoML: 'lentesworld', ofertas: [oferta(x)], _altaFecha: HOY, _fichaLentesworld: x.ficha });
+  if (x.ml && arr.some((p) => p.linkML === x.ml.linkML || p.mlId === x.ml.mlId)) parar(`${x.id}: ese enlace o ese catálogo ya son de otro producto.`);
+  nuevos.push({ id: x.id, nombre: x.nombre, marca: x.marca, mlId: x.ml?.mlId || null, linkML: x.ml?.linkML || null, precioML: x.ml?.precioML ?? null, linkAmz: null, precioAmz: null, imagen: x.imagen,
+    especs: x.especs, gtin: [x.gtin], activo: true, estadoML: x.ml ? 'ok' : 'lentesworld', ofertas: [oferta(x)], _altaFecha: HOY, _fichaLentesworld: x.ficha });
   console.log(`· nuevo: ${x.nombre} · $${x.precio}`);
 }
 const antes = readFileSync(PAG, 'utf8');
-const r1 = nuevos.length ? agregarProductos(PAG, varName, 'plano', nuevos, { incluir: ['ofertas'], dryRun: !APLICAR }) : { ok: true, agregados: 0 };
+const r1 = nuevos.length ? agregarProductos(PAG, varName, 'plano', nuevos, { incluir: ['ofertas'], esquemaVacio: ['id', 'nombre', 'marca', 'mlId', 'linkML', 'precioML', 'imagen', 'especs'], dryRun: !APLICAR }) : { ok: true, agregados: 0 };
 const bien = r1.ok && r1.agregados === nuevos.length;
 const r2 = bien && pag.length ? anotarOfertas(PAG, varName, pag, { dryRun: !APLICAR }) : { ok: true, fallos: [] };
 if (!bien || !r2.ok || (r2.fallos || []).length) {

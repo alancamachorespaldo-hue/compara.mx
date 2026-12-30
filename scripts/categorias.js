@@ -84,6 +84,8 @@ export const CATEGORIAS = {
   /* MOTOS (dic-2026): publicaciones SIN ficha de catálogo. Cada producto se identifica por `itemId`
      (el número de su publicación) y no por `mlId`; precios-por-link.mjs y revivir-enlaces.mjs lo
      entienden. No lleva `descubrir`: no hay catálogo donde buscar, el alta es por enlaces. */
+  // Lentes de sol (29-dic-2026): se dan de alta con alta-lentesworld.mjs, no desde la bandeja.
+  lentes_sol: { titulo: 'Lentes de sol', file: 'lentes-de-sol/index.html', varName: 'productos' },
   motos: { titulo: 'Motos', file: 'motos/index.html', varName: 'productos' },
   // ── Cómputo ────────────────────────────────────────────────────────────────
   laptops: {

@@ -1148,8 +1148,13 @@ body.cmx-hm-open { overflow: hidden; }
    Tocar la tarjeta abre esa tienda; la otra queda en su propio botón. */
 .cl-card--n.cl-card--gana .cl-v-prin { position: static; z-index: auto; height: 46px; margin-top: 10px; border: 2px solid var(--cl-text); }
 .cl-card--n.cl-card--gana .cl-v-prin::after { content: ''; position: absolute; inset: 0; }
-.cl-card--n .cl-btn-ml.cl-v-sec { position: relative; z-index: 1; height: 42px; margin-top: 8px; gap: 6px; background: #fff; border: 1.5px solid #D4D7DD; color: var(--cl-text); font-size: 13.5px; }
-.cl-card--n .cl-btn-ml.cl-v-sec:hover { background: #F4F5F7; }
+.cl-card--n .cl-btn-ml.cl-v-sec { position: relative; z-index: 1; height: 42px; margin-top: 8px; gap: 6px; background: var(--cl-ml); border: 0; color: var(--cl-text); font-size: 13.5px; }
+/* Todo botón que lleva a Mercado Libre va en amarillo y con su nombre completo (29-dic-2026, pedido de Alan). */
+.cl-v-ml { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+@container clcard (max-width: 235px) {
+  .cl-card.cl-card--n .cl-btn-ml.cl-v-sec { flex-direction: column; gap: 1px; height: auto; min-height: 48px; padding: 6px 4px; line-height: 1.15; }
+}
+.cl-card--n .cl-btn-ml.cl-v-sec:hover { filter: brightness(.96); }
 .cl-card--n .cl-btn-ml.cl-v-sec::after { content: none; }
 .cl-v-sec b { font-weight: 800; white-space: nowrap; }
 .cl-hd { width: 100%; margin: 0 0 10px; border-collapse: collapse; font-size: 14px; }
