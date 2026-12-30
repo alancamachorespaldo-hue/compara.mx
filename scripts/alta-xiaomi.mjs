@@ -38,7 +38,7 @@ const llave = (v) => `${v.slug}|${v.ram}|${v.gb}`, con = new Set();
 for (const p of arr) for (const o of p.ofertas || []) { const v = o.tienda === 'xiaomi' && varianteDe(o.idExterno); if (v) con.add(llave(v)); }
 
 const faltan = new Map();   // una por versión; el color lo decide mejorColor
-for (const [gid, v] of Object.entries(VAR)) if (!v.tablet && !con.has(llave(v)) && !faltan.has(llave(v))) faltan.set(llave(v), gid);
+for (const [gid, v] of Object.entries(VAR)) if (!v.tablet && !v.reloj && !con.has(llave(v)) && !faltan.has(llave(v))) faltan.set(llave(v), gid);
 
 /* Las lecturas valen 30 minutos y se guardan fuera del repo: con la red lenta, repetir la corrida
    solo vuelve a pedir lo que falló. */
