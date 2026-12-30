@@ -93,10 +93,10 @@ function seoSection(clave, titulo, verif, medida) {
   let art = 'los'; try { art = articuloPlural(clave, noun) || 'los'; } catch (e) { /* default */ }
   const eds = verif.map(v => edDe(v.nutri.valores)).filter(x => x != null).sort((a, b) => a - b);
   const rango = eds.length ? ' El EPA+DHA por porción va de <strong>' + miles(eds[0]) + ' mg</strong> a <strong>' + miles(eds[eds.length - 1]) + ' mg</strong>.' : '';
-  const intro = 'De ' + art + ' ' + noun + ' que comparamos, <strong>' + verif.length + '</strong> enseñan su tabla nutrimental en las fotos de Mercado Libre, y de ahí la leímos.' + rango + ' Estos son sus valores por porción:';
+  const intro = 'De ' + art + ' ' + noun + ' que comparamos, <strong>' + verif.length + '</strong> enseñan su tabla nutrimental en las fotos de Mercado Libre, y de ahí la leímos, una por una.' + rango + ' Estos son sus valores por porción:';
   const items = verif.map(v => lineaSeo(v, medida)).join('');
   return '<section class="cmx-histxt cmx-nutri-seo" aria-labelledby="cmx-nutri-h">' +
-    '<h2 id="cmx-nutri-h">Datos nutrimentales de ' + art + ' ' + noun + ' (leídos de la etiqueta)</h2>' +
+    '<h2 id="cmx-nutri-h">Tabla nutrimental de ' + art + ' ' + noun + ', revisada en 2026</h2>' +
     '<p>' + intro + '</p><ul class="cmx-nutri-list">' + items + '</ul>' +
     '<p class="cmx-nutri-nota">Valores por porción leídos de la foto de la etiqueta en Mercado Libre. No sustituyen la información del empaque ni son consejo médico.</p>' +
     '</section>';
