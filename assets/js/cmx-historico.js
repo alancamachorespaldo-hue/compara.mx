@@ -77,6 +77,11 @@
       + '<b>Ver en</b> ' + MARCA[t].ic + ' <span aria-hidden="true">&#8599;</span></a>';
   }
   function botonTienda(d, link, nombre, precio, origen) {
+    /* Un producto sin serie todavía no dice de qué tienda es, y salía «Ver en Mercado Libre» sobre un
+       enlace de Xiaomi: manda el enlace (105617 y 50221 son los anunciantes de Awin). */
+    var m = /awin1\.com\/.*[?&]m=(105617|50221)\b/.exec(link || '');
+    if (m) return botonMarca(m[1] === '105617' ? 'xiaomi' : 'honor', link, nombre, precio, origen);
+    if (!d && /^https:\/\/temu\.to\//.test(link || '')) d = { tienda: 'temu' };
     if (d && MARCA[d.tienda]) return botonMarca(d.tienda, link, nombre, precio, origen);
     if (!(d && d.tienda === 'temu')) return botonML(link, nombre, precio, origen);
     if (!link) return '';
