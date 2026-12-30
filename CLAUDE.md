@@ -752,6 +752,13 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
   mandan el evento GA4 `click_ofertas_cta` con `page_section` y `origen`
   (`listado_top` | `listado_banda`). Una categoría nueva entra sola: se registra en `categorias.js`
   y se corre esto una vez.
+- `sync-amazon-cta.js [--check] [--dry-run]` — **el acceso a las guías de Amazon desde donde ya hay gente**
+  (30-dic-2026). Las guías recibían 16 vistas en 28 días y, desde que los enlaces de Amazon viven solo en ellas,
+  nadie llega a Amazon sin pasar antes por una. Escribe la banda `cl-amzcta` (entre marcadores, no editar a mano)
+  en los listados y guías de `GRUPOS` de `_amazon-cta.js`; el chip de la primera pantalla lo escribe
+  `sync-ofertas-cta.js`, así que **se corren los dos, en ese orden**. Son enlaces INTERNOS: sin precios ni enlaces
+  de Amazon. Las guías se descubren solas; una guía sin ningún producto vivo deja de ofrecerse. Para una categoría
+  nueva, agregar su grupo y sus páginas a `GRUPOS`. Evento `click_guia_amazon_cta` (`page_section`, `origen`, `destino`).
 - `sync-site.js [--only=header,footer,related,head] [--check]` — escribe entre marcadores el encabezado
   (`cmx-header`, con el botón de favoritos si la página lo tiene), el breadcrumb (`cmx-bc`, solo en páginas que ya
   lo tenían en el menú; sale del JSON-LD), "Sigue explorando" (`cmx-related`) y el pie con aviso de afiliados

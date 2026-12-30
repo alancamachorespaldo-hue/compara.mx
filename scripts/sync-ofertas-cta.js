@@ -23,6 +23,7 @@ import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { entradas, tituloDe } from './categorias.js';
 import { nombresDe } from './_nombres.js';
+import { guiasPorPagina, chipAmazon } from './_amazon-cta.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -37,10 +38,12 @@ const svg = (d, n, sw) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" f
 const ga = (seccion, origen) => `if(typeof gtag==='function')gtag('event','click_ofertas_cta',{page_section:'${seccion}',origen:'${origen}'})`;
 
 /** Chip junto al contador (primera pantalla). */
-function chipHtml(seccion) {
+function chipHtml(seccion, amazon) {
+  // Segundo chip: la guía de Amazon de esta categoría, si hay una con productos vivos.
+  const amz = amazon ? `\n      ${amazon}` : '';
   return `    <div class="cl-mainhd">
       <p class="cl-count" id="cl-count" aria-live="polite"></p>
-      <a class="cl-oflink" href="/ofertas/" onclick="${ga(seccion, 'listado_top')}">${svg(IC_TAG, 15, 2.2)} Ofertas de hoy en todo el sitio <span aria-hidden="true">&#8594;</span></a>
+      <a class="cl-oflink" href="/ofertas/" onclick="${ga(seccion, 'listado_top')}">${svg(IC_TAG, 15, 2.2)} Ofertas de hoy en todo el sitio <span aria-hidden="true">&#8594;</span></a>${amz}
     </div>`;
 }
 
@@ -70,6 +73,7 @@ for (const [, c] of entradas()) {
   paginas.set(c.file, p);
 }
 
+const AMAZON = guiasPorPagina();
 let cambiadas = 0, saltadas = 0;
 const pendientes = [];
 
@@ -91,9 +95,9 @@ for (const { file, datos } of paginas.values()) {
 
   // 1. Chip junto al contador
   if (/<div class="cl-mainhd">[\s\S]*?<\/div>/.test(html)) {
-    html = html.replace(/[ \t]*<div class="cl-mainhd">[\s\S]*?<\/div>/, conEol(chipHtml(seccion)));
+    html = html.replace(/[ \t]*<div class="cl-mainhd">[\s\S]*?<\/div>/, conEol(chipHtml(seccion, chipAmazon(file.replace(/\/index\.html$/, '').replace(/[^a-z0-9]+/gi, '_'), AMAZON.get(file)))));
   } else if (/<p class="cl-count" id="cl-count"[^>]*><\/p>/.test(html)) {
-    html = html.replace(/[ \t]*<p class="cl-count" id="cl-count"[^>]*><\/p>/, conEol(chipHtml(seccion)));
+    html = html.replace(/[ \t]*<p class="cl-count" id="cl-count"[^>]*><\/p>/, conEol(chipHtml(seccion, chipAmazon(file.replace(/\/index\.html$/, '').replace(/[^a-z0-9]+/gi, '_'), AMAZON.get(file)))));
   }
 
   // 2. Banda
