@@ -8543,7 +8543,7 @@ function anPop(dim,ancla){
    medianoche sale partida en dos. La tarjeta lo dice cuando pasa (varios
    «session_start» en la misma visita) en vez de presentarlo como un hecho. */
 var AR=null;          // recorridos preparados
-var AN_EV_NOM={alerta_alta:'Pidió un aviso de precio',alerta_confirmada:'Confirmó el aviso por correo',
+var AN_EV_NOM={avisame_si_baja:'Tocó «Recibir aviso si baja»',avisame_correo:'Eligió el aviso por correo',avisame_quitar:'Quitó un aviso',alerta_ver:'Vio la opción de aviso',alerta_quitar:'Quitó un aviso',push_activar:'Intentó activar el aviso al celular',push_activado:'Activó el aviso al celular',push_toque:'Llegó tocando una notificación',aviso_abrir_producto:'Abrió el producto desde el correo de aviso',aviso_confirmado:'Confirmó el aviso',redes_abrir_producto:'Llegó a un producto desde redes',ordenar_listado:'Ordenó el listado',buscar_listado:'Buscó en el listado',alerta_alta:'Pidió un aviso de precio',alerta_confirmada:'Confirmó el aviso por correo',
   page_view:'Vio la página',session_start:'Empezó la visita',first_visit:'Primera vez en el sitio',
   affiliate_click_ml:'Clic a Mercado Libre',click_ml:'Clic a Mercado Libre',affiliate_click_amazon:'Clic a Amazon',affiliate_click_amz:'Clic a Amazon',affiliate_click_honor:'Clic a HONOR',affiliate_click_temu:'Clic a Temu',affiliate_click_xiaomi:'Clic a Xiaomi',affiliate_click_lentesworld:'Clic a LentesWorld',
   leads_form_submit:'Dejó sus datos',scroll:'Bajó la página',scroll_profundidad:'Bajó la página',
@@ -9100,7 +9100,7 @@ function hvPrepBQ(){
   var arr=J.visitantes.map(function(v,i){
     var base=String(v[0]).replace(/ \d+$/,'');
     return {bq:true,ix:i,alias:v[0],inicial:base.charAt(0).toUpperCase(),ciudad:v[1],estado:v[2],disp:v[3],vida:v[4],seg:v[5],nuevo:!!v[6],
-      fuente:null,ses:[],dias:{},clics:0,cats:{},pags:{},clicPags:{},clicProds:{}};
+      fuente:null,ses:[],dias:{},clics:0,cats:{},pags:{},clicPags:{},clicProds:{},avisos:[],quito:{},altas:0,conf:false};
   });
   var ses=J.sesiones.map(function(s){
     var g=arr[s[0]];
@@ -9117,6 +9117,13 @@ function hvPrepBQ(){
     v.pasos.push(x);
     var evn=d.evento[f[3]], pg=d.pagina[f[4]];
     if(evn==='page_view'&&pg){var c=anCatNombre(anCat(pg));g.cats[c]=(g.cats[c]||0)+f[6];g.pags[pg]=(g.pags[pg]||0)+f[6];if(v.pags.indexOf(pg)<0)v.pags.push(pg)}
+    /* avisos de precio: el botón de la tarjeta manda el producto; el alta guardada, la confirmación
+       y el aviso al celular llegan como eventos aparte de la misma visita */
+    if(evn==='avisame_si_baja')g.avisos.push({prod:f[5]>=0?d.producto[f[5]]:'(producto sin nombre)',pag:pg||'',abs:abs,fi:f[1],min:f[2],ses:v,g:g});
+    if(evn==='alerta_alta'){v.alta=true;g.altas+=f[6]}
+    if(evn==='push_activado')v.push=true;
+    if(evn==='alerta_confirmada'||evn==='aviso_confirmado')g.conf=true;
+    if(evn==='avisame_quitar'&&f[5]>=0)g.quito[d.producto[f[5]]]=true;
     if(evT[f[3]]){v.clics+=f[6];g.clics+=f[6];if(pg)g.clicPags[pg]=(g.clicPags[pg]||0)+f[6];
       if(f[5]>=0){var pr=d.producto[f[5]];g.clicProds[pr]=(g.clicProds[pr]||0)+f[6]}}
   });
@@ -9129,7 +9136,40 @@ function hvPrepBQ(){
     g.recurrente=g.nVis>1||(g.vida||0)>1;
     g.primera=g.ses[0].abs; g.ultima=g.ses[g.ses.length-1].absFin;
   });
-  return {arr:arr,R:R,bq:true,generado:J.generado,dev:d.dispositivo.map(function(x){return DEV[x]||x}),origen:d.fuente.map(anOrigen),evT:evT,prod:d.producto};
+  /* un aviso por visitante y producto: si lo tocó varias veces, cuenta la última */
+  var avisos=[];
+  arr.forEach(function(g){
+    var por={};g.avisos.forEach(function(a){var p=por[a.prod];if(!p||a.abs>p.abs){a.veces=(p?p.veces:0)+1;por[a.prod]=a}else p.veces++});
+    g.avisos=Object.keys(por).map(function(k){return por[k]}).sort(function(a,b){return b.abs-a.abs});
+    avisos=avisos.concat(g.avisos);
+  });
+  avisos.sort(function(a,b){return b.abs-a.abs});
+  return {avisos:avisos,arr:arr,R:R,bq:true,generado:J.generado,dev:d.dispositivo.map(function(x){return DEV[x]||x}),origen:d.fuente.map(anOrigen),evT:evT,prod:d.producto};
+}
+function hvAvisoEstado(a){
+  var g=a.g, c=[];
+  if(g.quito[a.prod])c.push('<span class="chip mute">Lo quitó después</span>');
+  if(a.ses.push)c.push('<span class="chip ok">Aviso al celular activado</span>');
+  if(a.ses.alta)c.push('<span class="chip ok">Dejó su correo</span>');
+  if(g.conf)c.push('<span class="chip ac">Confirmó por correo</span>');
+  if(!c.length)c.push('<span class="chip warn">Tocó el botón y no terminó</span>');
+  return c.join(' ');
+}
+function hvAvisosHTML(){
+  var A=HV.avisos||[];
+  var pers={};A.forEach(function(a){pers[a.g.alias]=1});
+  var prods={};A.forEach(function(a){prods[a.prod]=(prods[a.prod]||0)+1});
+  if(!A.length)return '<div class="card" style="margin-bottom:12px"><div class="hd"><h3>Avisos de precio pedidos</h3></div><div class="bd"><p class="sm" style="margin:0">Nadie tocó «Recibir aviso si baja» del '+anDia(HV.R.desde)+' al '+anDia(HV.R.hasta)+'.</p></div></div>';
+  return '<details class="card hv-avisos" open style="margin-bottom:12px"><summary class="hd" style="padding-bottom:12px;cursor:pointer"><h3>Avisos de precio pedidos</h3>'+
+    '<span class="note">'+fmt(A.length)+' producto'+(A.length>1?'s':'')+' · '+fmt(Object.keys(pers).length)+' visitante'+(Object.keys(pers).length>1?'s':'')+' · del '+anDia(HV.R.desde)+' al '+anDia(HV.R.hasta)+'</span></summary>'+
+    '<div class="tbl-wrap" style="border:0;border-top:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:none;max-height:340px;overflow:auto"><table><thead><tr>'+
+    '<th>Producto</th><th>Visitante</th><th>Cuándo</th><th>En qué página</th><th>Qué pasó</th></tr></thead><tbody>'+
+    A.map(function(a){
+      return '<tr><td><span class="nm">'+esc(a.prod)+'</span>'+(prods[a.prod]>1?'<span class="sm">lo pidieron '+prods[a.prod]+' visitantes</span>':'')+'</td>'+
+        '<td><button class="btn sm" type="button" data-hvgo="'+a.g.ix+'">'+esc(a.g.alias)+'</button><span class="sm" style="display:block;margin-top:3px">'+esc(HV.dev[a.g.disp])+' · '+esc(HV.origen[a.ses.fuente])+'</span></td>'+
+        '<td style="white-space:nowrap">'+esc(hvFechaLbl(a.fi))+' · '+arHora(a.min)+'</td><td class="sm">'+esc(a.pag||'—')+'</td><td>'+hvAvisoEstado(a)+'</td></tr>';
+    }).join('')+'</tbody></table></div>'+
+    '<p class="sm" style="margin:0;padding:10px 16px 14px">El producto sale del botón de la tarjeta. Los avisos pedidos desde la ventana del historial o desde una guía no mandan el nombre del producto, así que aquí no aparecen. El correo de la persona nunca viaja a Google Analytics: para ver correos, <a href="#avisos">Avisos de precio</a>.</p></details>';
 }
 function hvSeg(s){s=s||0;if(s<60)return s+' s';var m=Math.floor(s/60);return m<60?(m+' min'+(s%60?' '+(s%60)+' s':'')):(Math.floor(m/60)+' h '+(m%60)+' min')}
 function hvPrep(){
@@ -9176,6 +9216,7 @@ function hvFiltrar(){
     if(HVf.rec==='new'&&g.recurrente)return false;
     if(HVf.cat&&!g.cats[HVf.cat])return false;
     if(HVf.act==='clk'&&!(g.clics>0))return false;
+    if(HVf.act==='avi'&&!(g.avisos&&g.avisos.length))return false;
     if(di>=0||hi>=0){if(!g.ses.some(function(s){return (di<0||s.fi>=di)&&(hi<0||s.fi<=hi)}))return false;}
     return true;
   });
@@ -9193,6 +9234,7 @@ function pintarVisitantes(){
   host.innerHTML=
     (HV.bq?'<div class="hv-nota ok"><b>Visitantes reales, desde BigQuery.</b> Cada alias es un navegador: el mismo «'+esc(HV.arr[0].alias)+'» cada vez que vuelve, del '+anDia(R.desde)+' al '+anDia(R.hasta)+' (el envío de GA4 es diario, así que lo de hoy llega mañana). Solo México. Es anónimo: no hay nombre ni correo, y quien borra sus cookies o cambia de dispositivo aparece como visitante nuevo. Actualizado el '+esc(fecha(HV.generado))+'.</div>':
     '<div class="hv-nota"><b>Datos reales, identidad aproximada.</b> Cada visitante se arma con los recorridos de GA4 agrupados por <b>origen + ciudad + dispositivo</b> ('+R.desde+' a '+R.hasta+'). La Data API no da identificador de usuario, así que dos personas con ese mismo perfil se ven como una y la recurrencia entre días es aproximada. El alias persistente de verdad (<code>user_pseudo_id</code>) llegará de BigQuery, ya activado. Nada aquí es inventado.</div>')+
+    (HV.bq?'<div id="hvAvisos">'+hvAvisosHTML()+'</div>':'')+
     '<div class="hv-wrap">'+
       '<div>'+
         '<div class="hv-filtros">'+
@@ -9200,7 +9242,7 @@ function pintarVisitantes(){
           '<select id="hvCiudad"><option value="">Todas las ciudades</option>'+ciudades.map(function(c){return opt(HVf.ciudad,c,c)}).join('')+'</select>'+
           '<select id="hvRec">'+opt(HVf.rec,'','Nuevos y recurrentes')+opt(HVf.rec,'rec','Solo recurrentes')+opt(HVf.rec,'new','Solo nuevos')+'</select>'+
           '<select id="hvCat"><option value="">Cualquier categoría</option>'+cats.map(function(c){return opt(HVf.cat,c,c)}).join('')+'</select>'+
-          '<select id="hvAct">'+opt(HVf.act,'','Toda actividad')+opt(HVf.act,'clk','Con clic a tienda')+'</select>'+
+          '<select id="hvAct">'+opt(HVf.act,'','Toda actividad')+opt(HVf.act,'clk','Con clic a tienda')+(HV.bq?opt(HVf.act,'avi','Pidió un aviso de precio'):'')+'</select>'+
           '<input id="hvDesde" type="date" min="'+R.desde+'" max="'+R.hasta+'" value="'+esc(HVf.desde)+'" title="Desde">'+
           '<input id="hvHasta" type="date" min="'+R.desde+'" max="'+R.hasta+'" value="'+esc(HVf.hasta)+'" title="Hasta">'+
         '</div>'+
@@ -9218,15 +9260,25 @@ function pintarVisitantes(){
   bind('hvDesde','change',function(e){HVf.desde=e.target.value;hvLista()});
   bind('hvHasta','change',function(e){HVf.hasta=e.target.value;hvLista()});
   el('hvLista').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;HVsel=+b.getAttribute('data-i');hvLista();hvDetalle(HVsel)});
+  var av=el('hvAvisos');
+  if(av)av.addEventListener('click',function(e){
+    var b=e.target.closest('[data-hvgo]');if(!b)return;
+    var g=HV.arr[+b.getAttribute('data-hvgo')];if(!g)return;
+    /* deja la lista con ese visitante y abre su perfil */
+    HVsel=g.ix;HVf.q=g.alias;HVf.ciudad='';HVf.rec='';HVf.cat='';HVf.act='';HVf.desde='';HVf.hasta='';
+    ['hvCiudad','hvRec','hvCat','hvAct','hvDesde','hvHasta'].forEach(function(i){var n=el(i);if(n)n.value=''});
+    el('hvQ').value=g.alias;hvLista();hvDetalle(HVsel);
+    var dn=el('hvDet');if(dn&&dn.scrollIntoView)dn.scrollIntoView({block:'start'});
+  });
   hvLista();
   if(HVsel!=null)hvDetalle(HVsel);
 }
 
 function hvLista(){
   var R=HV.R, arr=hvFiltrar().slice().sort(function(a,b){return b.ultima-a.ultima});
-  var rec=0,clk=0;arr.forEach(function(g){if(g.recurrente)rec++;if(g.clics>0)clk++});
+  var rec=0,clk=0,avi=0;arr.forEach(function(g){if(g.recurrente)rec++;if(g.clics>0)clk++;if(g.avisos&&g.avisos.length)avi++});
   var kp=function(n,t){return '<div class="hv-kpi"><b>'+fmt(n)+'</b><span>'+t+'</span></div>'};
-  el('hvKpis').innerHTML=kp(arr.length,'Visitantes')+kp(rec,'Recurrentes')+kp(arr.length-rec,'Nuevos')+kp(clk,'Con clic a tienda');
+  el('hvKpis').innerHTML=kp(arr.length,'Visitantes')+kp(rec,'Recurrentes')+kp(arr.length-rec,'Nuevos')+kp(clk,'Con clic a tienda')+(HV.bq?kp(avi,'Pidieron aviso'):'');
   if(!arr.length){el('hvLista').innerHTML='<div class="empty">Ningún visitante con esos filtros.</div>';return}
   el('hvLista').innerHTML=arr.map(function(g){
     var topc=Object.keys(g.cats).sort(function(a,b){return g.cats[b]-g.cats[a]}).slice(0,3).map(function(c){return '<span class="chip mute">'+esc(c)+'</span>'}).join('');
@@ -9235,6 +9287,7 @@ function hvLista(){
       '<span class="hv-nm" style="flex:1;min-width:0">'+esc(g.alias)+
         ' <span class="chip '+(g.recurrente?'ac':'mute')+'" style="font-weight:700">'+(g.recurrente?'Recurrente':'Nuevo')+'</span>'+
         (g.clics>0?' <span class="chip amz">'+fmt(g.clics)+' clic'+(g.clics>1?'s':'')+'</span>':'')+
+        (g.avisos&&g.avisos.length?' <span class="chip ok">'+g.avisos.length+' aviso'+(g.avisos.length>1?'s':'')+'</span>':'')+
         '<span class="hv-sub">'+esc(HV.dev[g.disp])+' · '+esc(HV.origen[g.fuente])+' · '+g.nVis+' visita'+(g.nVis>1?'s':'')+' · '+g.nDias+' día'+(g.nDias>1?'s':'')+'</span>'+
         (topc?'<span class="hv-chips">'+topc+'</span>':'')+
       '</span></button>';
@@ -9274,6 +9327,7 @@ function hvDetalle(ix){
       st(g.nVis,'Visitas (sesiones)')+st(g.nDias,'Días distintos')+st(fmt(g.clics),'Clics a tienda')+
       (g.bq?st(hvSeg(g.seg),'Tiempo activo')+(g.vida?st(fmt(g.vida),'Visitas de por vida'):''):'')+
       st(esc(hvFechaLbl(p.fi))+' '+arHora(p.ini),'Primera visita')+st(esc(hvFechaLbl(u.fi))+' '+arHora(u.fin%1440),'Última visita')+'</div>'+
+    (g.avisos&&g.avisos.length?'<div class="hv-sec">Avisos de precio que pidió</div><div class="stack" style="gap:6px">'+g.avisos.map(function(a){return '<div><b>'+esc(a.prod)+'</b> <span class="sm">· '+esc(hvFechaLbl(a.fi))+' '+arHora(a.min)+'</span><br>'+hvAvisoEstado(a)+'</div>'}).join('')+'</div>':'')+
     (topcats.length?'<div class="hv-sec">Intereses · categorías</div><div class="hv-ints">'+topcats.map(function(c){return '<span class="hv-int"><b>'+fmt(g.cats[c])+'</b> '+esc(c)+'</span>'}).join('')+'</div>':'')+
     (toppags.length?'<div class="hv-sec">Páginas más vistas</div><div class="hv-ints">'+toppags.map(function(pg){return '<span class="hv-int"><b>'+fmt(g.pags[pg])+'</b> '+esc(pg)+'</span>'}).join('')+'</div>':'')+
     (clicPags.length?'<div class="hv-sec">Clics a tienda</div><div class="hv-ints">'+clicPags.map(function(pg){return '<span class="hv-int" style="background:var(--amz-soft);color:var(--amz)">🛒 <b>'+fmt(g.clicPags[pg])+'</b> '+esc(pg)+'</span>'}).join('')+'</div>'+(g.bq?(Object.keys(g.clicProds).length?'<div class="hv-sec">Productos a los que dio clic</div><div class="hv-ints">'+Object.keys(g.clicProds).sort(function(a,b){return g.clicProds[b]-g.clicProds[a]}).map(function(pr){return '<span class="hv-int"><b>'+fmt(g.clicProds[pr])+'</b> '+esc(pr)+'</span>'}).join('')+'</div>':''):'<div class="sm" style="margin-top:5px">El producto exacto del clic no viaja en estos datos (solo la página); llegará con los parámetros de evento de BigQuery.</div>'):'')+
