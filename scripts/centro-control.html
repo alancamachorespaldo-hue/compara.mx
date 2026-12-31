@@ -9121,7 +9121,12 @@ function hvPrepBQ(){
        y el aviso al celular llegan como eventos aparte de la misma visita */
     if(evn==='avisame_si_baja')g.avisos.push({prod:f[5]>=0?d.producto[f[5]]:'(producto sin nombre)',pag:pg||'',abs:abs,fi:f[1],min:f[2],ses:v,g:g});
     if(evn==='alerta_alta'){v.alta=true;g.altas+=f[6]}
-    if(evn==='push_activado')v.push=true;
+    if(evn==='push_activar'||evn==='push_activado')v.pushPidio=true;
+    /* entrar por un aviso: la notificación del celular (push_toque) o el enlace del correo (aviso_abrir_producto) */
+    if(evn==='push_toque'||evn==='aviso_abrir_producto'){
+      if(!v.abrio)v.abrio={fi:f[1],min:f[2],pag:pg||'',push:evn==='push_toque'};
+      else if(evn==='push_toque')v.abrio.push=true;
+    }
     if(evn==='alerta_confirmada'||evn==='aviso_confirmado')g.conf=true;
     if(evn==='avisame_quitar'&&f[5]>=0)g.quito[d.producto[f[5]]]=true;
     if(evT[f[3]]){v.clics+=f[6];g.clics+=f[6];if(pg)g.clicPags[pg]=(g.clicPags[pg]||0)+f[6];
@@ -9136,6 +9141,17 @@ function hvPrepBQ(){
     g.recurrente=g.nVis>1||(g.vida||0)>1;
     g.primera=g.ses[0].abs; g.ultima=g.ses[g.ses.length-1].absFin;
   });
+  var entradas=[];
+  arr.forEach(function(g){
+    g.entradas=[];
+    g.ses.forEach(function(v){
+      if(!v.abrio)return;
+      var prods=[];v.pasos.forEach(function(x){if(x[9]>=0){var n=d.producto[x[9]];if(prods.indexOf(n)<0)prods.push(n)}});
+      var e={g:g,v:v,fi:v.abrio.fi,min:v.abrio.min,pag:v.abrio.pag,push:v.abrio.push,correo:d.fuente[v.fuente]==='correo',prods:prods,clics:v.clics,abs:v.abs};
+      g.entradas.push(e);entradas.push(e);
+    });
+  });
+  entradas.sort(function(a,b){return b.abs-a.abs});
   /* un aviso por visitante y producto: si lo tocó varias veces, cuenta la última */
   var avisos=[];
   arr.forEach(function(g){
@@ -9144,32 +9160,111 @@ function hvPrepBQ(){
     avisos=avisos.concat(g.avisos);
   });
   avisos.sort(function(a,b){return b.abs-a.abs});
-  return {avisos:avisos,arr:arr,R:R,bq:true,generado:J.generado,dev:d.dispositivo.map(function(x){return DEV[x]||x}),origen:d.fuente.map(anOrigen),evT:evT,prod:d.producto};
+  return {entradas:entradas,avisos:avisos,arr:arr,R:R,bq:true,generado:J.generado,dev:d.dispositivo.map(function(x){return DEV[x]||x}),origen:d.fuente.map(anOrigen),evT:evT,prod:d.producto};
+}
+/* Cruce con la base de alertas (D.alertas.tabla, correos enmascarados). GA4 nunca trae el correo, así que
+   el enlace entre un visitante y una suscripción se hace con lo que sí comparten: el producto que pidió y,
+   si la suscripción es nueva, la hora (alta y suscripción caen en el mismo minuto). */
+function hvNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function hvMinLocal(iso){
+  if(!iso)return null;
+  var s=new Date(iso).toLocaleString('sv-SE',{timeZone:'America/Mexico_City'}),m=s.match(/(\d+)-(\d+)-(\d+) (\d+):(\d+)/);
+  return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5])/60000:null;
+}
+function hvTxt(iso){
+  var m=hvMinLocal(iso);if(m==null)return '—';
+  var d=new Date(m*60000),MM=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  return d.getUTCDate()+' '+MM[d.getUTCMonth()]+' · '+('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2);
+}
+function hvLigar(a){
+  var T=(D&&D.alertas&&D.alertas.tabla)||null;if(!T)return null;
+  var f=HV.R.fechas[a.fi].split('-'),t=Date.UTC(+f[0],+f[1]-1,+f[2],0,a.min)/60000;
+  var k=hvNorm(a.prod),k40=k.slice(0,40),c=[];
+  T.forEach(function(p){
+    var it=(p.items||[]).filter(function(x){var n=hvNorm(x.nombre);return n===k||(k.length>=10&&(n.indexOf(k)===0||k.indexOf(n)===0))||(k40.length>=20&&n.indexOf(k40)===0)})[0];
+    if(it){var m=hvMinLocal(p.creado);c.push({p:p,it:it,d:m==null?1e9:Math.abs(m-t)})}
+  });
+  if(!c.length)return {n:0};
+  var cerca=c.filter(function(x){return x.d<=5});
+  var uno=cerca.length===1?cerca[0]:(c.length===1?c[0]:null);
+  if(uno)return {n:c.length,uno:uno};
+  var est={};c.forEach(function(x){est[x.p.estado]=1});
+  return {n:c.length,cands:c,estado:Object.keys(est).length===1?c[0].p.estado:null};
+}
+/* Qué pasó con un aviso: devuelve {tipo, chips, notas}. tipo = activa | pendiente | baja | celular | sinbase | nada */
+function hvAviso(a){
+  if(a._r)return a._r;
+  var g=a.g,v=a.ses,chips=[],notas=[],tipo='nada';
+  var gen=D&&D.alertas&&D.alertas.generado?hvTxt(D.alertas.generado):'';
+  if(g.quito[a.prod])chips.push('<span class="chip mute">Lo quitó después</span>');
+  if(v.alta){
+    var L=hvLigar(a),P=L&&L.uno?L.uno.p:null,est=P?P.estado:(L&&L.estado)||null;
+    if(!L){tipo='activa';chips.push('<span class="chip ok">Dejó su correo</span>');notas.push('No cargaron los datos de alertas, así que no sé si confirmó.')}
+    else if(est==='pendiente'){
+      tipo='pendiente';chips.push('<span class="chip bad">Sin confirmar</span>');
+      notas.push('Dejó su correo y todavía no abre el correo de confirmación'+(P?' (lo pidió el '+hvTxt(P.creado)+')':'')+'. Mientras no lo haga, no se le manda ningún aviso de precio.');
+    }else if(est==='activo'){
+      tipo='activa';chips.push('<span class="chip ok">Suscripción activa</span>');
+      if(P){
+        notas.push(P.m+(P.confirmado?' · confirmó el '+hvTxt(P.confirmado):''));
+        notas.push(P.envios?('Avisos de bajada enviados a su correo: '+P.envios+', el último el '+hvTxt(P.ultimoEnvio)+'.'):'Todavía no se le ha enviado ningún aviso de bajada.');
+        notas.push(L.uno.it.bajo?'En la última revisión'+(gen?' ('+gen+')':'')+' este producto aparece con bajada de precio.':'En la última revisión este producto no aparece con bajada.');
+      }else notas.push('Ese correo ya estaba suscrito (puede ser una de '+L.n+' suscripciones activas que siguen este producto, no se distingue cuál), así que los avisos le llegan.');
+    }else if(est==='baja'){tipo='baja';chips.push('<span class="chip mute">Se dio de baja</span>')}
+    else if(g.quito[a.prod]){tipo='baja';notas.push('Quitó este aviso después, así que ya no se le avisa de este producto.')}
+    else{
+      tipo='sinbase';chips.push('<span class="chip warn">Dejó su correo, no aparece en la base</span>');
+      notas.push('Ese producto ya no lo sigue nadie: lo quitó o el alta no se guardó.');
+    }
+  }
+  if(v.pushPidio){
+    if(tipo==='nada')tipo='celular';
+    var tq=g.entradas.filter(function(e){return e.push});
+    chips.push('<span class="chip ac">Aviso al celular</span>');
+    notas.push(tq.length?'Le llegó la notificación y la abrió el '+hvFechaLbl(tq[0].fi)+' · '+arHora(tq[0].min)+'.':'Pidió el aviso al celular; todavía no abre ninguna notificación.');
+  }
+  if(!chips.length){chips.push('<span class="chip warn">No terminó</span>');notas.push('Tocó el botón y no dejó su correo ni activó el aviso al celular, así que no hay a quién avisarle.')}
+  return a._r={tipo:tipo,chips:chips,notas:notas};
 }
 function hvAvisoEstado(a){
-  var g=a.g, c=[];
-  if(g.quito[a.prod])c.push('<span class="chip mute">Lo quitó después</span>');
-  if(a.ses.push)c.push('<span class="chip ok">Aviso al celular activado</span>');
-  if(a.ses.alta)c.push('<span class="chip ok">Dejó su correo</span>');
-  if(g.conf)c.push('<span class="chip ac">Confirmó por correo</span>');
-  if(!c.length)c.push('<span class="chip warn">Tocó el botón y no terminó</span>');
-  return c.join(' ');
+  var r=hvAviso(a);
+  return r.chips.join(' ')+r.notas.map(function(n){return '<span class="sm" style="display:block;margin-top:3px">'+esc(n)+'</span>'}).join('');
 }
+function hvEntradaCanal(e){return e.push?'Notificación del celular':(e.correo?'Correo de aviso':'Enlace de un aviso')}
 function hvAvisosHTML(){
-  var A=HV.avisos||[];
+  var A=HV.avisos||[],E=HV.entradas||[];
   var pers={};A.forEach(function(a){pers[a.g.alias]=1});
   var prods={};A.forEach(function(a){prods[a.prod]=(prods[a.prod]||0)+1});
-  if(!A.length)return '<div class="card" style="margin-bottom:12px"><div class="hd"><h3>Avisos de precio pedidos</h3></div><div class="bd"><p class="sm" style="margin:0">Nadie tocó «Recibir aviso si baja» del '+anDia(HV.R.desde)+' al '+anDia(HV.R.hasta)+'.</p></div></div>';
+  var cu={activa:0,pendiente:0,celular:0,nada:0,otros:0};
+  A.forEach(function(a){var t=hvAviso(a).tipo;if(cu[t]!=null)cu[t]++;else cu.otros++});
+  var cab='<div class="hd"><h3>Avisos de precio pedidos</h3></div>';
+  if(!A.length&&!E.length)return '<div class="card" style="margin-bottom:12px">'+cab+'<div class="bd"><p class="sm" style="margin:0">Nadie tocó «Recibir aviso si baja» del '+anDia(HV.R.desde)+' al '+anDia(HV.R.hasta)+'.</p></div></div>';
+  var resumen='<div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px">'+
+    '<span class="chip ok">'+cu.activa+' con suscripción activa</span>'+
+    (cu.pendiente?'<span class="chip bad">'+cu.pendiente+' sin confirmar el correo</span>':'')+
+    (cu.celular?'<span class="chip ac">'+cu.celular+' por celular</span>':'')+
+    (cu.nada?'<span class="chip warn">'+cu.nada+' no terminaron</span>':'')+
+    '<span class="chip mute">'+E.length+' visita'+(E.length===1?'':'s')+' entraron desde un aviso</span></div>';
+  var tabla=A.length?'<div class="tbl-wrap" style="border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;max-height:380px;overflow:auto"><table><thead><tr>'+
+    '<th>Producto</th><th>Visitante</th><th>Cuándo</th><th>Qué pasó</th></tr></thead><tbody>'+
+    A.map(function(a){
+      return '<tr><td><span class="nm">'+esc(a.prod)+'</span><span class="sm" style="display:block">'+esc(a.pag||'')+(prods[a.prod]>1?' · lo pidieron '+prods[a.prod]+' visitantes':'')+'</span></td>'+
+        '<td><button class="btn sm" type="button" data-hvgo="'+a.g.ix+'">'+esc(a.g.alias)+'</button><span class="sm" style="display:block;margin-top:3px">'+esc(HV.dev[a.g.disp])+' · '+esc(HV.origen[a.ses.fuente])+'</span></td>'+
+        '<td style="white-space:nowrap">'+esc(hvFechaLbl(a.fi))+' · '+arHora(a.min)+'</td><td style="min-width:300px">'+hvAvisoEstado(a)+'</td></tr>';
+    }).join('')+'</tbody></table></div>':'';
+  var abrio='<div class="hv-sec" style="padding:14px 16px 6px;margin:0">Quién abrió un aviso</div>'+
+    (E.length?'<div class="tbl-wrap" style="border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;max-height:260px;overflow:auto"><table><thead><tr>'+
+      '<th>Visitante</th><th>Cuándo</th><th>Cómo entró</th><th>Qué hizo</th></tr></thead><tbody>'+
+      E.map(function(e){
+        return '<tr><td><button class="btn sm" type="button" data-hvgo="'+e.g.ix+'">'+esc(e.g.alias)+'</button><span class="sm" style="display:block;margin-top:3px">'+esc(HV.dev[e.g.disp])+'</span></td>'+
+          '<td style="white-space:nowrap">'+esc(hvFechaLbl(e.fi))+' · '+arHora(e.min)+'</td><td>'+esc(hvEntradaCanal(e))+'<span class="sm" style="display:block">'+esc(e.pag||'')+'</span></td>'+
+          '<td>'+(e.clics?'<span class="chip amz">'+e.clics+' clic'+(e.clics>1?'s':'')+' a tienda</span> ':'<span class="chip mute">Solo miró</span> ')+
+          (e.prods.length?'<span class="sm" style="display:block;margin-top:3px">'+e.prods.map(esc).join(' · ')+'</span>':'')+'</td></tr>';
+      }).join('')+'</tbody></table></div>':'<p class="sm" style="margin:0;padding:0 16px 10px">Nadie ha entrado todavía por un correo o una notificación de aviso.</p>');
   return '<details class="card hv-avisos" open style="margin-bottom:12px"><summary class="hd" style="padding-bottom:12px;cursor:pointer"><h3>Avisos de precio pedidos</h3>'+
     '<span class="note">'+fmt(A.length)+' producto'+(A.length>1?'s':'')+' · '+fmt(Object.keys(pers).length)+' visitante'+(Object.keys(pers).length>1?'s':'')+' · del '+anDia(HV.R.desde)+' al '+anDia(HV.R.hasta)+'</span></summary>'+
-    '<div class="tbl-wrap" style="border:0;border-top:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:none;max-height:340px;overflow:auto"><table><thead><tr>'+
-    '<th>Producto</th><th>Visitante</th><th>Cuándo</th><th>En qué página</th><th>Qué pasó</th></tr></thead><tbody>'+
-    A.map(function(a){
-      return '<tr><td><span class="nm">'+esc(a.prod)+'</span>'+(prods[a.prod]>1?'<span class="sm">lo pidieron '+prods[a.prod]+' visitantes</span>':'')+'</td>'+
-        '<td><button class="btn sm" type="button" data-hvgo="'+a.g.ix+'">'+esc(a.g.alias)+'</button><span class="sm" style="display:block;margin-top:3px">'+esc(HV.dev[a.g.disp])+' · '+esc(HV.origen[a.ses.fuente])+'</span></td>'+
-        '<td style="white-space:nowrap">'+esc(hvFechaLbl(a.fi))+' · '+arHora(a.min)+'</td><td class="sm">'+esc(a.pag||'—')+'</td><td>'+hvAvisoEstado(a)+'</td></tr>';
-    }).join('')+'</tbody></table></div>'+
-    '<p class="sm" style="margin:0;padding:10px 16px 14px">El producto sale del botón de la tarjeta. Los avisos pedidos desde la ventana del historial o desde una guía no mandan el nombre del producto, así que aquí no aparecen. El correo de la persona nunca viaja a Google Analytics: para ver correos, <a href="#avisos">Avisos de precio</a>.</p></details>';
+    resumen+tabla+abrio+
+    '<p class="sm" style="margin:0;padding:10px 16px 14px">El producto sale del botón de la tarjeta; los avisos pedidos desde la ventana del historial o una guía no lo mandan y no aparecen aquí. «Suscripción activa» y «sin confirmar» salen de la base de alertas, cruzada por producto y hora: Google Analytics nunca trae el correo. Qué producto iba en cada correo enviado no se guarda, solo cuántos y cuándo. Los correos completos: <a href="#avisos">Avisos de precio</a>.</p></details>';
 }
 function hvSeg(s){s=s||0;if(s<60)return s+' s';var m=Math.floor(s/60);return m<60?(m+' min'+(s%60?' '+(s%60)+' s':'')):(Math.floor(m/60)+' h '+(m%60)+' min')}
 function hvPrep(){
@@ -9288,6 +9383,7 @@ function hvLista(){
         ' <span class="chip '+(g.recurrente?'ac':'mute')+'" style="font-weight:700">'+(g.recurrente?'Recurrente':'Nuevo')+'</span>'+
         (g.clics>0?' <span class="chip amz">'+fmt(g.clics)+' clic'+(g.clics>1?'s':'')+'</span>':'')+
         (g.avisos&&g.avisos.length?' <span class="chip ok">'+g.avisos.length+' aviso'+(g.avisos.length>1?'s':'')+'</span>':'')+
+        (g.entradas&&g.entradas.length?' <span class="chip ac">abrió un aviso</span>':'')+
         '<span class="hv-sub">'+esc(HV.dev[g.disp])+' · '+esc(HV.origen[g.fuente])+' · '+g.nVis+' visita'+(g.nVis>1?'s':'')+' · '+g.nDias+' día'+(g.nDias>1?'s':'')+'</span>'+
         (topc?'<span class="hv-chips">'+topc+'</span>':'')+
       '</span></button>';
@@ -9328,6 +9424,7 @@ function hvDetalle(ix){
       (g.bq?st(hvSeg(g.seg),'Tiempo activo')+(g.vida?st(fmt(g.vida),'Visitas de por vida'):''):'')+
       st(esc(hvFechaLbl(p.fi))+' '+arHora(p.ini),'Primera visita')+st(esc(hvFechaLbl(u.fi))+' '+arHora(u.fin%1440),'Última visita')+'</div>'+
     (g.avisos&&g.avisos.length?'<div class="hv-sec">Avisos de precio que pidió</div><div class="stack" style="gap:6px">'+g.avisos.map(function(a){return '<div><b>'+esc(a.prod)+'</b> <span class="sm">· '+esc(hvFechaLbl(a.fi))+' '+arHora(a.min)+'</span><br>'+hvAvisoEstado(a)+'</div>'}).join('')+'</div>':'')+
+    (g.entradas&&g.entradas.length?'<div class="hv-sec">Avisos que abrió</div><div class="stack" style="gap:6px">'+g.entradas.map(function(e){return '<div><b>'+esc(hvEntradaCanal(e))+'</b> <span class="sm">· '+esc(hvFechaLbl(e.fi))+' '+arHora(e.min)+' · '+esc(e.pag||'')+'</span><br>'+(e.clics?'<span class="chip amz">'+e.clics+' clic'+(e.clics>1?'s':'')+' a tienda</span> ':'<span class="chip mute">Solo miró</span> ')+(e.prods.length?'<span class="sm">'+e.prods.map(esc).join(' · ')+'</span>':'')+'</div>'}).join('')+'</div>':'')+
     (topcats.length?'<div class="hv-sec">Intereses · categorías</div><div class="hv-ints">'+topcats.map(function(c){return '<span class="hv-int"><b>'+fmt(g.cats[c])+'</b> '+esc(c)+'</span>'}).join('')+'</div>':'')+
     (toppags.length?'<div class="hv-sec">Páginas más vistas</div><div class="hv-ints">'+toppags.map(function(pg){return '<span class="hv-int"><b>'+fmt(g.pags[pg])+'</b> '+esc(pg)+'</span>'}).join('')+'</div>':'')+
     (clicPags.length?'<div class="hv-sec">Clics a tienda</div><div class="hv-ints">'+clicPags.map(function(pg){return '<span class="hv-int" style="background:var(--amz-soft);color:var(--amz)">🛒 <b>'+fmt(g.clicPags[pg])+'</b> '+esc(pg)+'</span>'}).join('')+'</div>'+(g.bq?(Object.keys(g.clicProds).length?'<div class="hv-sec">Productos a los que dio clic</div><div class="hv-ints">'+Object.keys(g.clicProds).sort(function(a,b){return g.clicProds[b]-g.clicProds[a]}).map(function(pr){return '<span class="hv-int"><b>'+fmt(g.clicProds[pr])+'</b> '+esc(pr)+'</span>'}).join('')+'</div>':''):'<div class="sm" style="margin-top:5px">El producto exacto del clic no viaja en estos datos (solo la página); llegará con los parámetros de evento de BigQuery.</div>'):'')+
