@@ -48,12 +48,16 @@ import { entradas } from './categorias.js';
 /* La tarjeta plana estándar, para la PRIMERA alta de ML en una página que solo tenía Temu. */
 const ESQUEMA_PLANO = ['id', 'nombre', 'marca', 'linkML', 'linkAmz', 'precioML', 'precioAmz', 'imagen', 'especs'];
 import { agregarProductos, agregarVariantes, agregarFamilias, leerArray } from './_html-precios.js';
-import { resolverFamilia, altaVariante, altaVarianteAndroid, crearFamiliaAndroid, identidadFamiliaAndroid, altaFamiliaProducto } from './_familias-alta.js';
+import { resolverFamilia, altaVariante, altaVarianteAndroid, crearFamiliaAndroid, identidadFamiliaAndroid, altaFamiliaProducto, gbDeTexto, slugFamilia } from './_familias-alta.js';
 import { resolverAfiliado } from './resolver-afiliado.js';
+import { mismaPublicacion } from './precios-por-link.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const ADMIN_PATH = resolve(ROOT, 'scripts/merged-admin.json');
-const BANDEJA_PATH = resolve(ROOT, 'scripts/bandeja-nuevos.json');
+/* --up: productos SIN ficha de catálogo (publicaciones /up/MLMU…). Mismo camino y mismos candados,
+   pero la bandeja es la de productos-up.mjs y cada uno se identifica por su publicación (itemId/upId). */
+const ES_UP = process.argv.includes('--up');
+const BANDEJA_PATH = resolve(ROOT, ES_UP ? 'scripts/productos-up.json' : 'scripts/bandeja-nuevos.json');
 const TAG_AMZ = 'tag=guiasdecomp01-20';
 
 const APLICAR = process.argv.includes('--aplicar');
@@ -171,6 +175,15 @@ function derivar(o) {
   return out;
 }
 
+/* UP: lo que cambia en la base respecto a un producto de catálogo. */
+const camposUp = b => (ES_UP ? {
+  mlId: null, mlIdFuente: null, itemId: b.itemId, upId: b.id.startsWith('MLMU') ? b.id : null,
+  vendedor: b.vendedor ?? null, _altaDesde: 'publicacion-up', _mlFotos: b.imagenes ?? [],
+} : {});
+/* UP en páginas de familias: los huecos (modelo + capacidad) ya tomados. Un segundo vendedor del
+   mismo teléfono no cabe en la tarjeta del modelo, así que entra con tarjeta propia. */
+const huecos = new Set(familiasPagina.flatMap(f => (f.variantes ?? []).map(v => `${f.modeloBase}|${claveHueco(v)}`)));
+
 const hechos = [], fallos = [], avisos = [];
 /* mlId → lo que se apuntó para publicar, por si la página lo rechaza y hay que deshacerlo. */
 const altas = new Map();
@@ -195,11 +208,12 @@ for (const item of cambios.publicar ?? []) {
   };
   const enB = porId.get(item.id);
   if (!enB) { nota('no está en la bandeja de esta categoría'); continue; }
-  if (prods.some(p => p.mlId === item.id)) { nota('ese ID de catálogo ya está publicado en la base'); continue; }
+  if (prods.some(p => (ES_UP ? p.itemId === enB.itemId || p.upId === item.id : p.mlId === item.id))) { nota(`${ES_UP ? 'esa publicación' : 'ese ID de catálogo'} ya está en la base`); continue; }
 
   const linkML = (item.linkML ?? enB.linkML ?? '').trim();
   if (!linkML) { nota('sin enlace de afiliado de Mercado Libre'); continue; }
   const linkAmz = (item.linkAmz ?? enB.linkAmz ?? '').trim() || null;
+  if (ES_UP && prods.some(p => p.linkML === linkML)) { nota('ese enlace ya es de otro producto'); continue; }
   if (linkAmz && !linkAmz.includes(TAG_AMZ)) { nota(`el enlace de Amazon no lleva ${TAG_AMZ}`); continue; }
 
   const especs = { ...(enB.especs ?? {}), ...(item.especs ?? {}) };
@@ -215,21 +229,27 @@ for (const item of cambios.publicar ?? []) {
 
   const r = await resolverAfiliado(linkML).catch(e => ({ ok: false, motivo: 'red: ' + e.message }));
   if (!r.ok) { nota(`el enlace no se pudo leer (${r.motivo})`); continue; }
-  if (r.mlId && r.mlId !== item.id) { nota(`el enlace abre ${r.mlId}, no ${item.id}`); continue; }
-  if (!r.mlId) { nota('el enlace no deja ver a qué producto de catálogo lleva'); continue; }
+  if (ES_UP) {
+    if (mismaPublicacion({ itemId: enB.itemId, upId: item.id }, r) !== true) { nota(`el enlace abre otra publicación (${r.itemId ?? r.mlId ?? '¿?'})`); continue; }
+  } else {
+    if (r.mlId && r.mlId !== item.id) { nota(`el enlace abre ${r.mlId}, no ${item.id}`); continue; }
+    if (!r.mlId) { nota('el enlace no deja ver a qué producto de catálogo lleva'); continue; }
+  }
   if (r.pausada) { baja('la publicación está pausada en ML · fuera de la bandeja', 'pausada'); continue; }
   if (!(r.precio > 0)) { baja('sin precio: hoy no lo vende nadie · fuera de la bandeja', 'sin_precio'); continue; }
 
   const ahora = new Date().toISOString();
   const estadoPrevio = enB.estado;
   let nuevo, nombre, id;
+  // Mismo modelo con otro vendedor: las dos tarjetas se quedan y el nombre dice de quién es cada una.
+  const nombreAlta = (item.nombre ?? enB.nombre) + (ES_UP && enB.repetido && enB.vendedor ? ` · ${enB.vendedor}` : '');
 
   if (ES_TARJETA) {
     /* Tablets: una tarjeta ES un catálogo. No se busca familia —no hay a cuál equivocarse— y no
        hace falta `almacenamiento`: la familia, su única variante y el producto salen del mismo
        catálogo. Lo único que se busca es un `modeloBase` libre. */
     const alta = altaFamiliaProducto({
-      nombre: item.nombre ?? enB.nombre,
+      nombre: nombreAlta,
       marca: item.marca ?? enB.marca ?? null,
       especs,
       precio: r.precio,
@@ -249,6 +269,7 @@ for (const item of cambios.publicar ?? []) {
         _altaDesde: 'catalogo-ml',
         _altaFecha: ahora,
         _updatedAt: ahora,
+        ...camposUp(enB),
       },
     });
     if (!alta.ok) { nota(alta.motivo); continue; }
@@ -300,6 +321,22 @@ for (const item of cambios.publicar ?? []) {
       esNueva = true;
     }
 
+    if (ES_UP) {
+      const gb = gbDeTexto(especs.almacenamiento);
+      const cap = ES_ANDROID ? `${gb}|${gbDeTexto(especs.ram)}` : gb;
+      if (huecos.has(`${destino.modeloBase}|${cap}`)) {
+        // Una tarjeta por vendedor: sus otras capacidades entran en la misma.
+        const vend = enB.vendedor || enB.itemId;
+        const raiz = `${destino.modeloBase}-${slugFamilia(vend)}`;
+        let mb = raiz;
+        for (let n = 2; huecos.has(`${mb}|${cap}`); n++) mb = `${raiz}-${n}`;
+        const yaEsta = familiasPagina.find(f => f.modeloBase === mb);
+        destino = yaEsta ?? { ...destino, modeloBase: mb, nombre: `${destino.nombre} · ${vend}`, img: item.imagen ?? enB.imagen ?? destino.img, ...(destino.colores ? { colores: [] } : {}), saltos: [], variantes: [] };
+        esNueva = !yaEsta;
+      }
+      huecos.add(`${destino.modeloBase}|${cap}`);
+    }
+
     const alta = altaFamilia({
       familia: destino,
       mlId: item.id,
@@ -324,6 +361,7 @@ for (const item of cambios.publicar ?? []) {
       _altaDesde: 'catalogo-ml',
       _altaFecha: ahora,
       _updatedAt: ahora,
+      ...camposUp(enB),
     };
     prods.push(nuevo);
     if (esNueva) {
@@ -338,7 +376,7 @@ for (const item of cambios.publicar ?? []) {
     for (const a of alta.avisos) avisos.push({ id: item.id, aviso: a });
   } else {
     id = siguienteId();
-    nombre = item.nombre ?? enB.nombre;
+    nombre = nombreAlta;
     nuevo = {
       id,
       nombre,
@@ -373,6 +411,7 @@ for (const item of cambios.publicar ?? []) {
       _altaDesde: 'catalogo-ml',
       _altaFecha: ahora,
       _updatedAt: ahora,
+      ...camposUp(enB),
     };
     prods.push(nuevo);
 
@@ -565,7 +604,7 @@ if (ES_FAMILIAS && paraPagina.length) {
 
 /* Familias nuevas: se le pregunta EN SECO a `agregarFamilias` si caben (que el modeloBase no choque
    con uno de la página, que el array no se rompa). Lo que rechace se deshace también en la base. */
-if ((ES_ANDROID || ES_TARJETA) && nuevosFamilia.length) {
+if ((ES_ANDROID || ES_TARJETA || ES_UP) && nuevosFamilia.length) {
   const prueba = agregarFamilias(PAGINA, cat.varName, armarFamiliasNuevas(), { dryRun: true });
   if (!prueba.ok) {
     console.error(`\n⛔ ${cat.file} no se puede tocar (familias nuevas): ${prueba.motivo}`);
@@ -600,6 +639,9 @@ const guardarBandeja = () => {
   if (bandeja.categorias?.[cat.datos]) bandeja.categorias[cat.datos].actualizado = new Date().toISOString();
   writeFileSync(BANDEJA_PATH, JSON.stringify(bandeja, null, 1));
 };
+
+/* Hasta aquí el MLMU hizo de llave de la variante; en la página `mlId` es solo de catálogo. */
+if (ES_UP) for (const x of [...paraPagina, ...nuevosFamilia]) if (x.variante) x.variante.mlId = null;
 
 if (paraPagina.length) {
   const res = ES_FAMILIAS
@@ -639,7 +681,7 @@ if (paraPagina.length) {
   }
 }
 
-if ((ES_ANDROID || ES_TARJETA) && nuevosFamilia.length) {
+if ((ES_ANDROID || ES_TARJETA || ES_UP) && nuevosFamilia.length) {
   /* Lee la página tal como la dejó `agregarVariantes` (si corrió) y mete las familias nuevas, cada
      una junto a las de su marca, ya con su(s) variante(s) dentro. */
   const res = agregarFamilias(PAGINA, cat.varName, armarFamiliasNuevas());
@@ -654,5 +696,5 @@ if ((ES_ANDROID || ES_TARJETA) && nuevosFamilia.length) {
 
 writeFileSync(ADMIN_PATH, JSON.stringify(base, null, 2), 'utf8');
 guardarBandeja();
-console.log('✓ scripts/merged-admin.json y scripts/bandeja-nuevos.json actualizados');
+console.log(`✓ scripts/merged-admin.json y ${ES_UP ? 'scripts/productos-up.json' : 'scripts/bandeja-nuevos.json'} actualizados`);
 console.log('  Siguiente: node scripts/sync-pausas.js · node scripts/sync-hub-counts.js · node scripts/generar-centro.js · node scripts/check-site.js');

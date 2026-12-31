@@ -140,6 +140,14 @@ categoría viaja dentro del JSON pegado.
   que un producto de la bandeja llega al sitio sin tocar la máquina. Lo pegado viaja por variable
   de entorno, no interpolado en el shell.
 
+## Productos UP: publicaciones sin ficha de catálogo
+
+Para cualquier categoría (31-dic-2026), con la skill `comparalo-obtener-productos-up-ml`. Se leen en el Chrome de Alan
+(`scripts/up/navegador.js`), `productos-up.mjs` los filtra y `aplicar-nuevos.mjs --up` los publica desde
+`scripts/productos-up.json`, no desde la bandeja. Llevan `itemId`/`upId` y `mlId: null`, como las motos, y la corrida de
+precios los reconoce por ahí. **El mismo modelo con dos vendedores son dos tarjetas a propósito** (decisión de Alan: que la
+gente compare); el nombre lleva «· vendedor». No fusionarlas.
+
 ## Al terminar un alta
 
 1. Leer el resumen del workflow: lo rechazado sigue en la bandeja; lo pausado o sin precio salió solo.

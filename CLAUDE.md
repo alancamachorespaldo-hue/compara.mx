@@ -128,6 +128,7 @@ Los archivos están en `.claude/docs/`. Ahí están los candados y los errores q
 | Corregir, rescatar o pegarle enlace a un producto ya publicado («Editado aquí» del Centro); le pegaste enlace y no se ve | `editar-productos.md` |
 | Dar de alta, publicar o eliminar productos nuevos (bandeja); características que faltan, como `porciones` | `bandeja-altas.md` |
 | Buscar productos nuevos en Mercado Libre o declarar una categoría en el descubrimiento | `descubrir-catalogo.md` |
+| Productos de Mercado Libre sin catálogo (`/up/MLMU…`) | skill `comparalo-obtener-productos-up-ml` |
 | Alta o fusión de iPhone, Android o tablets | `familias-celulares.md` |
 | HONOR, Xiaomi o LentesWorld, sus altas y sus precios diarios; qué tienda manda en la tarjeta | `tiendas-honor-xiaomi-lentes.md` |
 | Temu | skill `comparalo-precios-temu` |
