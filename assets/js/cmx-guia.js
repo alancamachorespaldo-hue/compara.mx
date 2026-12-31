@@ -78,12 +78,17 @@
   if (HIST) window.cmxHist.init(C.historico);
   var IC_CHART = '<line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="12" width="3.5" height="7"/><rect x="10.2" y="7" width="3.5" height="12"/><rect x="15.4" y="14" width="3.5" height="5"/>';
   var IC_ARROW = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/>';
+  /* Mismo bloque que la tarjeta de las categorías (cl-n-hist de cmx-list.js): título, la curva de
+     30 días con su máximo, su mínimo y las fechas, y el aviso de «Aún juntamos sus precios» mientras
+     el producto no tenga 7 días registrados. La curva la dibuja cmxHist.curvas() al terminar paint(). */
   function histBtn(it, section) {
     if (!HIST || !it || !it.dbId) return '';
-    return '<button type="button" class="cl-hist-b" data-cg-hist="' + esc(it.dbId) + '" data-cg-histfor="' + esc(it.id)
+    var pr = price(it);
+    return '<button type="button" class="cl-n-hist" data-cg-hist="' + esc(it.dbId) + '" data-cg-histfor="' + esc(it.id)
       + '" data-ga-section="' + esc(section || 'articulo') + '">'
-      + svg(IC_CHART, 16, 1.8) + '<span class="lg">Histórico de precio · 30 días</span><span class="sm">Histórico · 30 días</span>'
-      + svg(IC_ARROW, 15, 2.4) + '</button>';
+      + '<span class="cl-n-hh"><b>Historial de precios</b>' + svg(IC_ARROW, 15, 2.4) + '</span>'
+      + '<span class="cl-n-g is-igual" data-curva="' + esc(it.dbId) + '" data-hoy="' + (typeof pr === 'number' ? pr : '') + '" hidden></span>'
+      + '<span class="cl-n-mm">Aún juntamos sus precios</span></button>';
   }
   function abrirHist(el) {
     var it = REG[el.getAttribute('data-cg-histfor')] || {};
@@ -354,7 +359,8 @@
   }
 
   /* ── Pintado ── */
-  function paint() {
+  function paint() { paint0(); if (HIST) window.cmxHist.curvas(document); }
+  function paint0() {
     pintaEleccion();
     var n = sel.length, own = F.map(function (f) { return REG[f.modeloBase]; });
     /* Las rejillas y el carrusel son para comprar hoy, así que lo retirado no sale ahí;

@@ -396,63 +396,8 @@
     /* La curva sale del mismo archivo que abre la ventana del historial. Se baja una vez, ya pintado
        el listado. Un día sin registro corta la línea: no se rellena. */
     function pintaCurvas() {
-      if (cfg.tarjeta !== 'veredicto' || !window.cmxHist || !document.querySelector('[data-curva]:empty')) return;
-      window.cmxHist.cargar().then(function (j) {
-        [].forEach.call(document.querySelectorAll('[data-curva]:empty'), function (el) {
-          var d = j && window.cmxHist.de(el.getAttribute('data-curva'));
-          /* Si va primero la otra tienda y ya tiene 7 días de precios, la curva es la suya. */
-          var ot = el.getAttribute('data-otra'), od = ot && d && d.otras && d.otras[ot];
-          if (window.cmxHist.graficable(od)) {
-            d = od; el.className = 'cl-n-g is-igual'; el.setAttribute('data-hoy', el.getAttribute('data-otra-hoy'));
-            el.parentNode.querySelector('.cl-n-hh b').textContent = 'Historial en ' + MARCA_N[ot];
-          }
-          var mm = el.parentNode.querySelector('.cl-n-mm'), ok = window.cmxHist.graficable(d);
-          el.hidden = !ok; if (mm) mm.hidden = ok;
-          if (!ok) return;
-          var n = j.fechas.length, ini = d.p[0][0], hueco = {}, k = -1, v = null, dias = [];
-          (d.huecos || []).forEach(function (i) { hueco[i] = 1; });
-          for (var i = ini; i < n; i++) {
-            while (d.p[k + 1] && d.p[k + 1][0] <= i) v = d.p[++k][1];
-            dias.push(hueco[i] ? null : v);
-          }
-          var vals = dias.filter(function (x) { return x != null; }), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-          var W = 240, H = 94, BASE = 76, paso = (W - 12) / Math.max(1, dias.length - 1);
-          var X = function (i) { return +(2 + i * paso).toFixed(1); }, Y = function (x) { return hi === lo ? 44 : +(22 + (hi - x) / (hi - lo) * 32).toFixed(1); };
-          /* Cada cifra va donde ocurrió: el máximo sobre su pico y el mínimo bajo su punto más bajo.
-             En las esquinas, «Máx.» caía junto al punto de hoy y se leía como el precio actual. */
-          var hoy = +el.getAttribute('data-hoy'), c = function (x) { return money(x).replace(' MXN', ''); };
-          var cifra = function (x, cls, txt) {
-            var b = dias.lastIndexOf(x), a = b;
-            while (dias[a - 1] === x) a--;
-            var q = (X(hoy === x ? b : (a + b) / 2) / W * 100).toFixed(1);
-            return '<em class="' + cls + '" style="left:' + q + '%;transform:translateX(-' + q + '%)">' + (hoy === x ? 'Hoy, ' + txt + ' ' : txt.slice(0, 1).toUpperCase() + txt.slice(1, 3) + '. ') + c(x) + '</em>';
-          };
-          var cifras = hi === lo ? '<em class="es-min" style="left:50%;transform:translateX(-50%)">Sin cambios: ' + c(lo) + '</em>'
-            : cifra(hi, 'es-max', 'máximo') + cifra(lo, 'es-min', 'mínimo');
-          /* Fechas de 10 en 10 días hacia atrás (de 5 en 5 no caben en celular). Se cuentan en el
-             calendario y no por posición: hay días sin registro, y si esa fecha falta se coloca entre
-             las dos vecinas. */
-          var fechas = '', guias = '', dia = function (t) { return Date.parse(String(t).slice(0, 10) + 'T00:00:00Z') / 864e5; };
-          for (var t = dia(j.fechas[n - 1]), a = n - 1; a >= ini; t -= 10) {
-            while (a >= ini && dia(j.fechas[a]) > t) a--;
-            if (a < ini) break;
-            var t0 = dia(j.fechas[a]), pos = a - ini + (t > t0 ? (t - t0) / (dia(j.fechas[a + 1]) - t0) : 0);
-            var f = new Date(t * 864e5), w = (X(pos) / W * 100).toFixed(1);
-            guias += 'M' + X(pos) + ' ' + BASE + 'v4';
-            fechas += '<time style="left:' + w + '%;transform:translateX(-' + w + '%)">' + f.getUTCDate() + '<span> ' + MES_T[f.getUTCMonth()] + '</span></time>';
-          }
-          var linea = '', area = '', desde = null, ult = 0;
-          dias.forEach(function (x, i) {
-            if (x == null) { if (desde != null) { area += 'V' + BASE + 'H' + X(desde) + 'Z'; desde = null; } return; }
-            var t = desde == null ? 'M' + X(i) + ' ' + Y(x) : 'H' + X(i) + 'V' + Y(x);
-            if (desde == null) desde = i;
-            linea += t; area += t; ult = i;
-          });
-          if (desde != null) area += 'V' + BASE + 'H' + X(desde) + 'Z';
-          el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><path d="' + guias + 'M0 ' + BASE + 'H' + W + '" fill="none" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="' + area + '" fill="currentColor" opacity=".13"/><path d="' + linea + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
-            + '<i style="left:' + (X(ult) / W * 100).toFixed(1) + '%;top:' + (Y(dias[ult]) / H * 100).toFixed(1) + '%"></i>' + cifras + fechas;
-        });
-      });
+      if (cfg.tarjeta !== 'veredicto' || !window.cmxHist) return;
+      window.cmxHist.curvas(document, { marca: MARCA_N });
     }
     /* Foto de la tarjeta. Con `cfg.foto2(p)` → { img, t, alt } son dos: el producto y, por ejemplo, su
        tabla nutrimental. Se cambia deslizando o con las pestañas; la segunda abre el recuadro de datos. */
