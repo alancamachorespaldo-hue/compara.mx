@@ -3,16 +3,30 @@
   "aplicado": true,
   "paginas": [
     {
-      "archivo": "electrodomesticos/freidoras/index.html",
-      "clave": "freidoras",
-      "n": 63,
+      "archivo": "lentes-de-sol/index.html",
+      "clave": "lentes_sol",
+      "n": 48,
       "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "laptops/index.html",
+      "clave": "laptops",
+      "n": 113,
+      "conContraste": true,
       "faq": true
     },
     {
       "archivo": "electrodomesticos/microondas/index.html",
       "clave": "microondas",
-      "n": 137,
+      "n": 136,
+      "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "electrodomesticos/cafeteras/index.html",
+      "clave": "cafeteras",
+      "n": 156,
       "conContraste": true,
       "faq": true
     },
@@ -26,7 +40,7 @@
     {
       "archivo": "electrodomesticos/refrigeradores/index.html",
       "clave": "refrigeradores",
-      "n": 157,
+      "n": 158,
       "conContraste": true,
       "faq": true
     },
@@ -38,51 +52,72 @@
       "faq": true
     },
     {
-      "archivo": "suplementos/proteina/index.html",
-      "clave": "proteina",
-      "n": 227,
+      "archivo": "electrodomesticos/ollas/index.html",
+      "clave": "ollas",
+      "n": 89,
+      "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/omega3/index.html",
+      "clave": "omega3",
+      "n": 49,
+      "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "suplementos/magnesio/index.html",
+      "clave": "magnesio",
+      "n": 125,
       "conContraste": true,
       "faq": true
     },
     {
-      "archivo": "videojuegos/consolas/index.html",
-      "clave": "videojuegos_consolas",
-      "n": 53,
-      "conContraste": true,
+      "archivo": "suplementos/creatina/index.html",
+      "clave": "creatina",
+      "n": 83,
+      "conContraste": false,
       "faq": true
     },
     {
       "archivo": "videojuegos/controles/index.html",
       "clave": "videojuegos_controles",
-      "n": 100,
+      "n": 99,
+      "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "videojuegos/teclados-mouse/index.html",
+      "clave": "videojuegos_teclados_mouse",
+      "n": 75,
       "conContraste": false,
       "faq": true
     },
     {
       "archivo": "videojuegos/juegos/index.html",
       "clave": "videojuegos_juegos",
-      "n": 210,
+      "n": 208,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "tecnologia/audifonos/index.html",
       "clave": "tecnologia_audifonos",
-      "n": 174,
-      "conContraste": true,
+      "n": 173,
+      "conContraste": false,
       "faq": true
     },
     {
       "archivo": "tecnologia/smartwatches/index.html",
       "clave": "tecnologia_smartwatches",
-      "n": 145,
+      "n": 144,
       "conContraste": true,
       "faq": true
     },
     {
       "archivo": "tecnologia/tablets/index.html",
       "clave": "tecnologia_tablets",
-      "n": 42,
+      "n": 44,
       "conContraste": false,
       "faq": false
     },
@@ -105,19 +140,40 @@
       "clave": "bicis",
       "n": 27,
       "conContraste": true,
-      "faq": false
+      "faq": true
+    },
+    {
+      "archivo": "bicicletas/bici-electricas/index.html",
+      "clave": "bicis",
+      "n": 27,
+      "conContraste": true,
+      "faq": true
     },
     {
       "archivo": "bicis/index.html",
       "clave": "bicisMontana",
       "n": 42,
       "conContraste": false,
-      "faq": false
+      "faq": true
+    },
+    {
+      "archivo": "bicicletas/bici-montana/index.html",
+      "clave": "bicisMontana",
+      "n": 42,
+      "conContraste": false,
+      "faq": true
     },
     {
       "archivo": "mascotas/perros/croquetas/index.html",
       "clave": "mascotas_perros_croquetas",
-      "n": 418,
+      "n": 417,
+      "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "mascotas/perros/suplementos/index.html",
+      "clave": "mascotas_perros_suplementos",
+      "n": 97,
       "conContraste": false,
       "faq": true
     },
@@ -129,9 +185,37 @@
       "faq": true
     },
     {
+      "archivo": "mascotas/perros/juguetes/index.html",
+      "clave": "mascotas_perros_juguetes",
+      "n": 59,
+      "conContraste": false,
+      "faq": true
+    },
+    {
       "archivo": "mascotas/perros/ropa/index.html",
       "clave": "mascotas_perros_ropa",
-      "n": 650,
+      "n": 687,
+      "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "pokemon/tarjetas-tcg/index.html",
+      "clave": "pokemon_tarjetas",
+      "n": 175,
+      "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "pokemon/peluches/index.html",
+      "clave": "pokemon_peluches",
+      "n": 66,
+      "conContraste": false,
+      "faq": true
+    },
+    {
+      "archivo": "hogar/salas/index.html",
+      "clave": "hogar_salas",
+      "n": 311,
       "conContraste": false,
       "faq": true
     },
@@ -139,6 +223,13 @@
       "archivo": "celulares/android/index.html",
       "clave": "celulares_android",
       "n": 147,
+      "conContraste": true,
+      "faq": true
+    },
+    {
+      "archivo": "celulares/iphone/index.html",
+      "clave": "celulares_iphone",
+      "n": 16,
       "conContraste": true,
       "faq": true
     }

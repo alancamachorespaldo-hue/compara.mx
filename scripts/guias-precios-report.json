@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-31T03:25:36.538Z",
+  "fecha": "2026-12-31T15:58:25.096Z",
   "maxSalto": 0.25,
   "revisar": [
     {
@@ -19,6 +19,30 @@
       "modeloBase": "324",
       "motivo": "dbId no existe en la base: el producto se borró",
       "dbId": "324"
+    },
+    {
+      "guia": "guias/celulares/precios-iphone-mexico/index.html",
+      "modeloBase": "iphone-16-pro",
+      "motivo": "salto grande ya escrito (precio leído del enlace): revisa si algún texto dejó de ser cierto",
+      "precioGuia": 22070,
+      "precioBase": 29999,
+      "variacion": "36%"
+    },
+    {
+      "guia": "guias/celulares/precios-iphone-mexico/index.html",
+      "modeloBase": "apple-iphone-16-pro-512gb",
+      "motivo": "salto grande ya escrito (precio leído del enlace): revisa si algún texto dejó de ser cierto",
+      "precioGuia": 22070,
+      "precioBase": 29999,
+      "variacion": "36%"
+    },
+    {
+      "guia": "guias/suplementos/proteina-menos-700/index.html",
+      "modeloBase": "9",
+      "motivo": "salto grande ya escrito (precio leído del enlace): revisa si algún texto dejó de ser cierto",
+      "precioGuia": 473,
+      "precioBase": 600,
+      "variacion": "27%"
     },
     {
       "guia": "guias/tecnologia/regalos-tecnologia-reyes-presupuesto/index.html",

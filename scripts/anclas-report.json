@@ -1,15 +1,40 @@
 {
   "fecha": "2026-12-31",
-  "generado": "2026-12-31T03:25:22.907Z",
+  "generado": "2026-12-31T15:58:15.701Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 1855,
-    "soltadas": 0,
+    "bajadasVigentes": 2203,
+    "soltadas": 2,
     "sinSerie": 0,
-    "pocosDatos": 484
+    "pocosDatos": 622
   },
-  "soltadas": []
+  "soltadas": [
+    {
+      "categoria": "televisiones",
+      "id": 128,
+      "nombre": "Hisense Smart TV Pantalla 55 Pulgadas QLED 55QD6QV Vidaa",
+      "mlId": "MLM49755980",
+      "anclaSoltada": 10725,
+      "precioHoy": 6799,
+      "mediana30": 6779,
+      "pctQueAnunciaba": 37,
+      "vecesSobreLaMediana": 1.58,
+      "dias": 30
+    },
+    {
+      "categoria": "hogar_salas",
+      "id": 126,
+      "nombre": "Sala Modular Elton Sofantástico Esquinera Color Azul",
+      "mlId": "MLM46804089",
+      "anclaSoltada": 24690,
+      "precioHoy": 17990,
+      "mediana30": 16160,
+      "pctQueAnunciaba": 27,
+      "vecesSobreLaMediana": 1.53,
+      "dias": 11
+    }
+  ]
 }
