@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T22:08:33.645Z",
+ "actualizado": "2026-12-31T02:42:27.096Z",
  "hoy": {
   "fecha": "2026-12-30",
   "honor": {
@@ -17,11 +17,43 @@
    "leidas_por_ficha": 37
   },
   "temu": {
-   "corridas": 0,
-   "ultima": null
+   "corridas": 1,
+   "ultima": "2026-12-31T02:42:26.483Z",
+   "revisados": 235,
+   "bajaron": 19,
+   "subieron": 43,
+   "igual": 167,
+   "no_reconocidos": 1,
+   "retirados": 0,
+   "vuelven": 1,
+   "fuera_por_salto": 0,
+   "error": 5
   }
  },
- "descuentos_hoy": [],
+ "descuentos_hoy": [
+  {
+   "tienda": "temu",
+   "categoria": "ollas",
+   "goodsId": "601102696880233",
+   "nombre": "Olla eléctrica multifuncional para cocinar y cocer al vapor",
+   "antes": 537.55,
+   "ahora": 406.29,
+   "pct": 24,
+   "link": "https://temu.to/k/gbs50sypbzu",
+   "generado": "2026-12-31T02:42:26.483Z"
+  },
+  {
+   "tienda": "temu",
+   "categoria": "videojuegos_controles",
+   "goodsId": "605798222675279",
+   "nombre": "Mando Inalámbrico para Juegos, Gatillo de Efecto Hall y Botones Programables, Gamepad Compatible con Xbox One, Xbox Seri",
+   "antes": 651.39,
+   "ahora": 514.5,
+   "pct": 21,
+   "link": "https://temu.to/k/gqkxjvrfl2l",
+   "generado": "2026-12-31T02:42:26.483Z"
+  }
+ ],
  "corridas": [
   {
    "tienda": "temu",
@@ -283,6 +315,43 @@
     "leidas_por_ficha": 37
    },
    "descuentos": []
+  },
+  {
+   "tienda": "temu",
+   "generado": "2026-12-31T02:42:26.483Z",
+   "fecha": "2026-12-30",
+   "aplicado": true,
+   "resumen": {
+    "revisados": 235,
+    "bajaron": 19,
+    "subieron": 43,
+    "igual": 167,
+    "no_reconocidos": 1,
+    "retirados": 0,
+    "vuelven": 1,
+    "fuera_por_salto": 0,
+    "error": 5
+   },
+   "descuentos": [
+    {
+     "categoria": "ollas",
+     "goodsId": "601102696880233",
+     "nombre": "Olla eléctrica multifuncional para cocinar y cocer al vapor",
+     "antes": 537.55,
+     "ahora": 406.29,
+     "pct": 24,
+     "link": "https://temu.to/k/gbs50sypbzu"
+    },
+    {
+     "categoria": "videojuegos_controles",
+     "goodsId": "605798222675279",
+     "nombre": "Mando Inalámbrico para Juegos, Gatillo de Efecto Hall y Botones Programables, Gamepad Compatible con Xbox One, Xbox Seri",
+     "antes": 651.39,
+     "ahora": 514.5,
+     "pct": 21,
+     "link": "https://temu.to/k/gqkxjvrfl2l"
+    }
+   ]
   }
  ]
 }
