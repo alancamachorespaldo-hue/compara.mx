@@ -215,6 +215,9 @@ function main() {
       const items = (x.activos || []).map((a) => ({
         cat: a.c, id: a.id, nombre: a.n || '', url: a.u || '',
         precio: a.pr == null ? null : Number(a.pr), bajo: tieneBaja(a.c, a.id, a.u),
+        // último aviso de ESTE producto a ESTA persona (la función lo manda desde dic-2026; sin él, null)
+        avisado: a.av === undefined ? undefined : (a.av || null),
+        avisadoPrecio: a.ap === undefined ? undefined : (a.ap == null ? null : Number(a.ap)),
       }));
       return {
         m: x.m, estado: x.estado, origen: x.origen || null,

@@ -1,30 +1,30 @@
 {
  "tienda": "temu",
- "fecha": "2026-12-29",
- "generado": "2026-12-29T18:46:58.828Z",
+ "fecha": "2026-12-30",
+ "generado": "2026-12-31T02:42:26.483Z",
  "tope": 0.5,
  "categorias": {
   "cafeteras": {
    "cambios": [
     {
+     "goodsId": "604931343923696",
+     "antes": 1496.73,
+     "ahora": 1712.62
+    },
+    {
      "goodsId": "601099659129094",
-     "antes": 252.45,
-     "ahora": 326.7
+     "antes": 326.7,
+     "ahora": 289.57
     },
     {
-     "goodsId": "601105000522885",
-     "antes": 521.09,
-     "ahora": 515.05
-    },
-    {
-     "goodsId": "601099529113974",
-     "antes": 743.52,
-     "ahora": 838.56
+     "goodsId": "601105507197224",
+     "antes": 431.33,
+     "ahora": 479.43
     },
     {
      "goodsId": "601101785000416",
-     "antes": 762.34,
-     "ahora": 838.27
+     "antes": 838.27,
+     "ahora": 838.91
     }
    ],
    "saltos": [],
@@ -38,33 +38,23 @@
    "cambios": [
     {
      "goodsId": "601099575054522",
-     "antes": 1439.48,
-     "ahora": 1623.47
+     "antes": 1623.47,
+     "ahora": 1625.01
     },
     {
-     "goodsId": "601100669583309",
-     "antes": 880.72,
-     "ahora": 701.59
+     "goodsId": "601099602292956",
+     "antes": 1248.52,
+     "ahora": 1249.78
+    },
+    {
+     "goodsId": "607995954052104",
+     "antes": 606.2,
+     "ahora": 606.17
     },
     {
      "goodsId": "606462482985387",
-     "antes": 1147.7,
-     "ahora": 1269.67
-    }
-   ],
-   "saltos": [],
-   "fallos": [],
-   "retirados": [],
-   "vuelven": [],
-   "sinLectura": 0,
-   "igual": 6
-  },
-  "hogar_salas": {
-   "cambios": [
-    {
-     "goodsId": "604765937318754",
-     "antes": 7398.61,
-     "ahora": 7575.63
+     "antes": 1269.67,
+     "ahora": 1380.88
     }
    ],
    "saltos": [],
@@ -74,67 +64,64 @@
    "sinLectura": 0,
    "igual": 5
   },
+  "hogar_salas": {
+   "cambios": [
+    {
+     "goodsId": "605098579209325",
+     "antes": 5489.13,
+     "ahora": 5801.32
+    },
+    {
+     "goodsId": "605127570259789",
+     "antes": 6244.16,
+     "ahora": 6241.66
+    },
+    {
+     "goodsId": "604765937318754",
+     "antes": 7575.63,
+     "ahora": 7398.61
+    }
+   ],
+   "saltos": [],
+   "fallos": [],
+   "retirados": [],
+   "vuelven": [
+    "605127570259789"
+   ],
+   "sinLectura": 0,
+   "igual": 5
+  },
   "mascotas_perros_juguetes": {
    "cambios": [
     {
      "goodsId": "601099608946794",
-     "antes": 72.18,
-     "ahora": 65.34
-    },
-    {
-     "goodsId": "605673584712687",
-     "antes": 155.09,
-     "ahora": 106.59
-    },
-    {
-     "goodsId": "601099519059262",
-     "antes": 74.61,
-     "ahora": 84.15
+     "antes": 65.34,
+     "ahora": 72.18
     },
     {
      "goodsId": "601104191946491",
-     "antes": 148.03,
-     "ahora": 207.41
+     "antes": 207.41,
+     "ahora": 201.97
     },
     {
      "goodsId": "601105353547555",
-     "antes": 144.15,
-     "ahora": 160.58
-    },
-    {
-     "goodsId": "601103440723207",
-     "antes": 310.87,
-     "ahora": 310.86
+     "antes": 160.58,
+     "ahora": 175.72
     },
     {
      "goodsId": "606156986661123",
-     "antes": 81.18,
-     "ahora": 77.68
-    },
-    {
-     "goodsId": "601101690615901",
-     "antes": 78.99,
-     "ahora": 79
-    },
-    {
-     "goodsId": "601105819273430",
-     "antes": 190.4,
-     "ahora": 152.54
+     "antes": 77.68,
+     "ahora": 77.22
     },
     {
      "goodsId": "601105512270589",
-     "antes": 203.18,
-     "ahora": 196.73
-    },
-    {
-     "goodsId": "601101356928886",
-     "antes": 83.71,
-     "ahora": 92.72
+     "antes": 196.73,
+     "ahora": 199.36
     },
     {
      "goodsId": "601100460463110",
-     "antes": 113.65,
-     "ahora": 120.82
+     "antes": 120.82,
+     "ahora": 113.65
     }
    ],
    "saltos": [],
@@ -142,54 +129,34 @@
    "retirados": [],
    "vuelven": [],
    "sinLectura": 0,
-   "igual": 7
+   "igual": 13
   },
   "mascotas_perros_ropa": {
    "cambios": [
     {
      "goodsId": "601099677542960",
-     "antes": 96.77,
-     "ahora": 99.19
-    },
-    {
-     "goodsId": "601099534782214",
-     "antes": 87.8,
-     "ahora": 94.97
+     "antes": 99.19,
+     "ahora": 69.61
     },
     {
      "goodsId": "601100244262641",
-     "antes": 140.98,
-     "ahora": 159
+     "antes": 159,
+     "ahora": 170.34
     },
     {
      "goodsId": "605838018216050",
-     "antes": 130.07,
-     "ahora": 146.7
+     "antes": 146.7,
+     "ahora": 146.73
     },
     {
-     "goodsId": "607015158026447",
-     "antes": 84.95,
-     "ahora": 85.06
-    },
-    {
-     "goodsId": "607455056657851",
-     "antes": 88.24,
-     "ahora": 99.52
-    },
-    {
-     "goodsId": "606778867715802",
-     "antes": 85.4,
-     "ahora": 90.52
+     "goodsId": "606497765477513",
+     "antes": 155,
+     "ahora": 174.81
     },
     {
      "goodsId": "607193835387437",
-     "antes": 71.15,
-     "ahora": 87.62
-    },
-    {
-     "goodsId": "606836715583493",
-     "antes": 147.68,
-     "ahora": 153.13
+     "antes": 87.62,
+     "ahora": 86.47
     }
    ],
    "saltos": [],
@@ -199,49 +166,14 @@
    "retirados": [],
    "vuelven": [],
    "sinLectura": 0,
-   "igual": 5
+   "igual": 9
   },
   "mascotas_perros_transportadoras": {
    "cambios": [
     {
-     "goodsId": "601099536190429",
-     "antes": 106.72,
-     "ahora": 111.56
-    },
-    {
-     "goodsId": "601100472691428",
-     "antes": 487.72,
-     "ahora": 535.93
-    },
-    {
-     "goodsId": "601102453325375",
-     "antes": 294.99,
-     "ahora": 222.74
-    },
-    {
-     "goodsId": "606129287483155",
-     "antes": 179.57,
-     "ahora": 192.01
-    },
-    {
-     "goodsId": "607853683246066",
-     "antes": 114.18,
-     "ahora": 118.56
-    },
-    {
-     "goodsId": "601102086438805",
-     "antes": 566.22,
-     "ahora": 644.46
-    },
-    {
-     "goodsId": "601099662933833",
-     "antes": 1172.4,
-     "ahora": 1289.64
-    },
-    {
-     "goodsId": "601100097332098",
-     "antes": 444.76,
-     "ahora": 399.46
+     "goodsId": "601105480555010",
+     "antes": 1379.94,
+     "ahora": 1556.32
     }
    ],
    "saltos": [],
@@ -249,34 +181,34 @@
    "retirados": [],
    "vuelven": [],
    "sinLectura": 0,
-   "igual": 11
+   "igual": 18
   },
   "ollas": {
    "cambios": [
     {
      "goodsId": "605926551571036",
-     "antes": 686.54,
-     "ahora": 605.91
+     "antes": 605.91,
+     "ahora": 627.98
     },
     {
      "goodsId": "601102696880233",
-     "antes": 537.1,
-     "ahora": 537.55
+     "antes": 537.55,
+     "ahora": 406.29
+    },
+    {
+     "goodsId": "606018759140833",
+     "antes": 590.89,
+     "ahora": 592.02
     },
     {
      "goodsId": "601103068588940",
-     "antes": 614.41,
-     "ahora": 623.71
+     "antes": 623.71,
+     "ahora": 605.9
     },
     {
-     "goodsId": "606051625740176",
-     "antes": 573.72,
-     "ahora": 574.73
-    },
-    {
-     "goodsId": "604977514817452",
-     "antes": 375.29,
-     "ahora": 429.29
+     "goodsId": "608145606814030",
+     "antes": 189.45,
+     "ahora": 182.65
     }
    ],
    "saltos": [],
@@ -290,83 +222,28 @@
    "cambios": [
     {
      "goodsId": "601099581924745",
-     "antes": 113.79,
-     "ahora": 116.86
+     "antes": 116.86,
+     "ahora": 117.85
     },
     {
      "goodsId": "601099558548820",
-     "antes": 76.86,
-     "ahora": 86.67
+     "antes": 86.67,
+     "ahora": 107.54
     },
     {
-     "goodsId": "601099790445820",
-     "antes": 72.62,
-     "ahora": 81.91
-    },
-    {
-     "goodsId": "601100120816126",
-     "antes": 85.94,
-     "ahora": 97.87
-    },
-    {
-     "goodsId": "605645013128815",
-     "antes": 87.63,
-     "ahora": 98.83
-    },
-    {
-     "goodsId": "606823394427093",
-     "antes": 99.22,
-     "ahora": 111.91
+     "goodsId": "606216847744384",
+     "antes": 76.97,
+     "ahora": 81.18
     },
     {
      "goodsId": "607046900518787",
-     "antes": 79.2,
-     "ahora": 70.22
+     "antes": 70.22,
+     "ahora": 79.2
     },
     {
-     "goodsId": "608665767618536",
-     "antes": 67.14,
-     "ahora": 67.8
-    }
-   ],
-   "saltos": [],
-   "fallos": [],
-   "retirados": [],
-   "vuelven": [],
-   "sinLectura": 0,
-   "igual": 14
-  },
-  "tecnologia_bocinas": {
-   "cambios": [
-    {
-     "goodsId": "605063145724227",
-     "antes": 119.25,
-     "ahora": 106.32
-    },
-    {
-     "goodsId": "605746834077695",
-     "antes": 412.5,
-     "ahora": 412.59
-    },
-    {
-     "goodsId": "605359448119721",
-     "antes": 37.43,
-     "ahora": 37.41
-    },
-    {
-     "goodsId": "606159217993557",
-     "antes": 338.89,
-     "ahora": 338.9
-    },
-    {
-     "goodsId": "604893494541021",
-     "antes": 228.38,
-     "ahora": 266.17
-    },
-    {
-     "goodsId": "604403331375487",
-     "antes": 165.99,
-     "ahora": 162.2
+     "goodsId": "607007037848542",
+     "antes": 98.41,
+     "ahora": 101
     }
    ],
    "saltos": [],
@@ -376,47 +253,77 @@
    "sinLectura": 0,
    "igual": 17
   },
+  "tecnologia_bocinas": {
+   "cambios": [
+    {
+     "goodsId": "601099685696550",
+     "antes": 202.65,
+     "ahora": 206.34
+    },
+    {
+     "goodsId": "605063145724227",
+     "antes": 106.32,
+     "ahora": 118.67
+    },
+    {
+     "goodsId": "605359448119721",
+     "antes": 37.41,
+     "ahora": 37.42
+    },
+    {
+     "goodsId": "604403331375487",
+     "antes": 162.2,
+     "ahora": 188.85
+    },
+    {
+     "goodsId": "601102910704229",
+     "antes": 311.26,
+     "ahora": 320.89
+    }
+   ],
+   "saltos": [],
+   "fallos": [],
+   "retirados": [],
+   "vuelven": [],
+   "sinLectura": 0,
+   "igual": 18
+  },
   "tecnologia_lentes": {
    "cambios": [
     {
      "goodsId": "601099526929396",
-     "antes": 102.95,
-     "ahora": 99.04
+     "antes": 99.04,
+     "ahora": 102.95
     },
     {
-     "goodsId": "606274108364386",
-     "antes": 790.9,
-     "ahora": 776.03
+     "goodsId": "601104266631029",
+     "antes": 965.23,
+     "ahora": 1069.79
     },
     {
-     "goodsId": "601105372997662",
-     "antes": 312.8,
-     "ahora": 352.77
+     "goodsId": "601104627062485",
+     "antes": 372,
+     "ahora": 368.39
     },
     {
-     "goodsId": "601103705325986",
-     "antes": 386.85,
-     "ahora": 405.51
+     "goodsId": "606055383845179",
+     "antes": 983.03,
+     "ahora": 970.61
     },
     {
      "goodsId": "601105776166852",
-     "antes": 230.5,
-     "ahora": 262.63
+     "antes": 262.63,
+     "ahora": 259
     },
     {
      "goodsId": "606781954741698",
-     "antes": 566.66,
-     "ahora": 522.57
+     "antes": 522.57,
+     "ahora": 566.66
     },
     {
      "goodsId": "607057570851821",
-     "antes": 673.52,
-     "ahora": 724.5
-    },
-    {
-     "goodsId": "605749971367415",
-     "antes": 687.12,
-     "ahora": 773.06
+     "antes": 724.5,
+     "ahora": 776.03
     }
    ],
    "saltos": [],
@@ -424,99 +331,24 @@
    "retirados": [],
    "vuelven": [],
    "sinLectura": 0,
-   "igual": 11
+   "igual": 12
   },
   "tecnologia_smartwatches": {
    "cambios": [
     {
-     "goodsId": "601099533488842",
-     "antes": 855.4,
-     "ahora": 553.99
-    },
-    {
-     "goodsId": "605573810639006",
-     "antes": 281.96,
-     "ahora": 282.9
-    },
-    {
-     "goodsId": "605718765791134",
-     "antes": 801.93,
-     "ahora": 781.64
-    },
-    {
-     "goodsId": "606377103732200",
-     "antes": 263.5,
-     "ahora": 264.11
-    },
-    {
-     "goodsId": "605571998655596",
-     "antes": 222.6,
-     "ahora": 225.85
-    },
-    {
-     "goodsId": "605645482853968",
-     "antes": 860.05,
-     "ahora": 855.64
-    },
-    {
-     "goodsId": "605508446595504",
-     "antes": 700.55,
-     "ahora": 684.21
-    },
-    {
-     "goodsId": "607296746805888",
-     "antes": 601.73,
-     "ahora": 601.89
+     "goodsId": "607683226765724",
+     "antes": 243.3,
+     "ahora": 248.99
     },
     {
      "goodsId": "601103945020997",
-     "antes": 981.83,
-     "ahora": 978.75
+     "antes": 978.75,
+     "ahora": 967.99
     },
     {
      "goodsId": "605967555119290",
-     "antes": 342.54,
-     "ahora": 346.58
-    },
-    {
-     "goodsId": "605949486048162",
-     "antes": 286.54,
-     "ahora": 288.58
-    }
-   ],
-   "saltos": [],
-   "fallos": [],
-   "retirados": [],
-   "vuelven": [],
-   "sinLectura": 0,
-   "igual": 11
-  },
-  "videojuegos_controles": {
-   "cambios": [
-    {
-     "goodsId": "601099552884747",
-     "antes": 709.72,
-     "ahora": 710.33
-    },
-    {
-     "goodsId": "601100877604003",
-     "antes": 487.38,
-     "ahora": 482.1
-    },
-    {
-     "goodsId": "601102496000028",
-     "antes": 1571.88,
-     "ahora": 1573.37
-    },
-    {
-     "goodsId": "601103236850056",
-     "antes": 891.34,
-     "ahora": 506.38
-    },
-    {
-     "goodsId": "607343119009157",
-     "antes": 547.18,
-     "ahora": 542.77
+     "antes": 346.58,
+     "ahora": 359.89
     }
    ],
    "saltos": [],
@@ -526,47 +358,47 @@
    "sinLectura": 0,
    "igual": 19
   },
-  "videojuegos_teclados_mouse": {
+  "videojuegos_controles": {
    "cambios": [
     {
-     "goodsId": "601099723236975",
-     "antes": 297.04,
-     "ahora": 297.24
+     "goodsId": "601099552884747",
+     "antes": 710.33,
+     "ahora": 711.53
     },
     {
-     "goodsId": "606181431065428",
-     "antes": 490.18,
-     "ahora": 490.65
+     "goodsId": "601100113326797",
+     "antes": 464.79,
+     "ahora": 467.02
     },
     {
-     "goodsId": "606512797845799",
-     "antes": 312.08,
-     "ahora": 302.54
+     "goodsId": "601100877604003",
+     "antes": 482.1,
+     "ahora": 494.86
     },
     {
-     "goodsId": "605801779443316",
-     "antes": 668.21,
-     "ahora": 538.37
+     "goodsId": "601104848735993",
+     "antes": 227.09,
+     "ahora": 241.52
     },
     {
-     "goodsId": "607411838488842",
-     "antes": 580.76,
-     "ahora": 581.75
+     "goodsId": "605798222675279",
+     "antes": 651.39,
+     "ahora": 514.5
     },
     {
-     "goodsId": "601099663757676",
-     "antes": 842.23,
-     "ahora": 667.51
+     "goodsId": "601102496000028",
+     "antes": 1573.37,
+     "ahora": 1675.93
     },
     {
-     "goodsId": "601103609120465",
-     "antes": 1252.14,
-     "ahora": 1206.45
+     "goodsId": "607343119009157",
+     "antes": 542.77,
+     "ahora": 544.77
     },
     {
-     "goodsId": "601101463318303",
-     "antes": 307.07,
-     "ahora": 297.63
+     "goodsId": "606874967620188",
+     "antes": 447.52,
+     "ahora": 449.97
     }
    ],
    "saltos": [],
@@ -574,91 +406,87 @@
    "retirados": [],
    "vuelven": [],
    "sinLectura": 0,
-   "igual": 15
+   "igual": 16
+  },
+  "videojuegos_teclados_mouse": {
+   "cambios": [
+    {
+     "goodsId": "606512797845799",
+     "antes": 302.54,
+     "ahora": 321.76
+    },
+    {
+     "goodsId": "605801779443316",
+     "antes": 538.37,
+     "ahora": 524.73
+    },
+    {
+     "goodsId": "607411838488842",
+     "antes": 581.75,
+     "ahora": 582.75
+    },
+    {
+     "goodsId": "601099663757676",
+     "antes": 667.51,
+     "ahora": 842.23
+    },
+    {
+     "goodsId": "601100812356930",
+     "antes": 1177.49,
+     "ahora": 1018.89
+    },
+    {
+     "goodsId": "601099779142820",
+     "antes": 398.04,
+     "ahora": 435.93
+    }
+   ],
+   "saltos": [],
+   "fallos": [],
+   "retirados": [],
+   "vuelven": [],
+   "sinLectura": 0,
+   "igual": 17
   }
  },
  "totales": {
-  "igual": 139,
-  "cambio": 88,
-  "subio": 57,
-  "bajo": 31,
-  "error": 7,
-  "fallo": 1
+  "cambio": 62,
+  "subio": 43,
+  "igual": 167,
+  "bajo": 19,
+  "vuelve": 1,
+  "fallo": 1,
+  "error": 5
  },
  "resumen": {
   "revisados": 235,
-  "bajaron": 31,
-  "subieron": 57,
-  "igual": 139,
+  "bajaron": 19,
+  "subieron": 43,
+  "igual": 167,
   "no_reconocidos": 1,
   "retirados": 0,
-  "vuelven": 0,
+  "vuelven": 1,
   "fuera_por_salto": 0,
-  "error": 7
+  "error": 5
  },
  "descuentos": [
   {
-   "categoria": "videojuegos_controles",
-   "goodsId": "601103236850056",
-   "nombre": "Controlador de Juegos inalámbrico Compatible con Xbox One, Xbox Series X/S, Xbox One X/S y PC Steam. Incluye Adaptador d",
-   "antes": 891.34,
-   "ahora": 506.38,
-   "pct": 43,
-   "link": "https://temu.to/k/g4ubhfwz254"
-  },
-  {
-   "categoria": "tecnologia_smartwatches",
-   "goodsId": "601099533488842",
-   "nombre": "KE3 Reloj Deportivo Inteligente para Hombres con Linterna, Iluminación LED, Responder/Hacer Llamadas, IPX8 Reloj de Acti",
-   "antes": 855.4,
-   "ahora": 553.99,
-   "pct": 35,
-   "link": "https://temu.to/k/gywu6jmlqqj"
-  },
-  {
-   "categoria": "mascotas_perros_juguetes",
-   "goodsId": "605673584712687",
-   "nombre": "Juguete de peluche interactivo para gatos y perros para aliviar el aburrimiento, material de doble capa resistente al de",
-   "antes": 155.09,
-   "ahora": 106.59,
-   "pct": 31,
-   "link": "https://temu.to/k/ggzqno0tec7"
-  },
-  {
-   "categoria": "mascotas_perros_transportadoras",
-   "goodsId": "601102453325375",
-   "nombre": "Mochila SIDIJIA para paseos de mascotas estilo sentado, para bici y moto, para gatos y perros",
-   "antes": 294.99,
-   "ahora": 222.74,
+   "categoria": "ollas",
+   "goodsId": "601102696880233",
+   "nombre": "Olla eléctrica multifuncional para cocinar y cocer al vapor",
+   "antes": 537.55,
+   "ahora": 406.29,
    "pct": 24,
-   "link": "https://temu.to/k/g5gfnlghsdi"
+   "link": "https://temu.to/k/gbs50sypbzu"
   },
   {
-   "categoria": "videojuegos_teclados_mouse",
-   "goodsId": "601099663757676",
-   "nombre": "AULA F87 Pro Teclado Mecánico 2.4G/USB/Inalámbrico Tri Modo Inalámbrico 87 Teclas RGB PBT Gasket 5 Capas Silenciamiento ",
-   "antes": 842.23,
-   "ahora": 667.51,
+   "categoria": "videojuegos_controles",
+   "goodsId": "605798222675279",
+   "nombre": "Mando Inalámbrico para Juegos, Gatillo de Efecto Hall y Botones Programables, Gamepad Compatible con Xbox One, Xbox Seri",
+   "antes": 651.39,
+   "ahora": 514.5,
    "pct": 21,
-   "link": "https://temu.to/k/gjysl02ktfk"
-  },
-  {
-   "categoria": "freidoras",
-   "goodsId": "601100669583309",
-   "nombre": "Freidora de Aire de Gran Capacidad Compatible para la Familia - 4.5L con Circulación de Aire Caliente y Pantalla Táctil ",
-   "antes": 880.72,
-   "ahora": 701.59,
-   "pct": 20,
-   "link": "https://temu.to/k/glaz7o53q4y"
-  },
-  {
-   "categoria": "videojuegos_teclados_mouse",
-   "goodsId": "605801779443316",
-   "nombre": "Logitech G502 Hero Mouse de Juego con Cable",
-   "antes": 668.21,
-   "ahora": 538.37,
-   "pct": 19,
-   "link": "https://temu.to/k/gq0l2eq9142"
+   "link": "https://temu.to/k/gqkxjvrfl2l"
   }
  ]
 }
