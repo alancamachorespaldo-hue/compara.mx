@@ -785,7 +785,12 @@ async function panel() {
       creado: p.creado, confirmado: p.confirmado, ultimoEnvio: p.ultimoEnvio,
       envios: p.envios, nProductos: p.nProductos, nNotificados: p.nNotificados,
       activos: p.productos.filter((x) => x.estado === 'activo')
-        .map((x) => ({ c: x.categoria, id: x.id, u: x.url, n: x.nombre, pr: x.precio })),
+        .map((x) => ({
+          c: x.categoria, id: x.id, u: x.url, n: x.nombre, pr: x.precio,
+          // Cuándo y a qué precio se le AVISÓ de este producto por última vez (null = nunca).
+          // Lo escribe enviar() solo en los productos que viajaron en el correo.
+          ap: x.avisadoPrecio, av: x.ultimoAviso,
+        })),
     })),
   };
 }

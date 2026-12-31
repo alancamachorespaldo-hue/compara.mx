@@ -9208,6 +9208,10 @@ function hvAviso(a){
       if(P){
         notas.push(P.m+(P.confirmado?' · confirmó el '+hvTxt(P.confirmado):''));
         notas.push(P.envios?('Avisos de bajada enviados a su correo: '+P.envios+', el último el '+hvTxt(P.ultimoEnvio)+'.'):'Todavía no se le ha enviado ningún aviso de bajada.');
+        var itv=L.uno.it;
+        if(itv.avisado!==undefined){
+          notas.push(itv.avisado?('Último aviso de ESTE producto: '+hvTxt(itv.avisado)+(itv.avisadoPrecio?' (a $'+fmt(itv.avisadoPrecio)+')':'')+'.'):'A este producto todavía no se le ha mandado ningún aviso.');
+        }
         notas.push(L.uno.it.bajo?'En la última revisión'+(gen?' ('+gen+')':'')+' este producto aparece con bajada de precio.':'En la última revisión este producto no aparece con bajada.');
       }else notas.push('Ese correo ya estaba suscrito (puede ser una de '+L.n+' suscripciones activas que siguen este producto, no se distingue cuál), así que los avisos le llegan.');
     }else if(est==='baja'){tipo='baja';chips.push('<span class="chip mute">Se dio de baja</span>')}
