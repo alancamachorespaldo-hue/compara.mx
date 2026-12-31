@@ -2678,7 +2678,7 @@ const productos = [
     videoResena: null,
     precioML: null,
     vendidos: null,
-    ofertas: [{"tienda":"xiaomi","precio":2119,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=45455524066&a=3148038&m=105617","idExterno":"4223723583","estado":"disponible","fecha":"2026-12-30","_fallos":0}]
+    ofertas: [{"tienda":"xiaomi","precio":2119,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=45455524066&a=3148038&m=105617","idExterno":"4223723583","estado":"disponible","fecha":"2026-12-31","_fallos":0}]
   }
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&(x.tienda==='honor'||x.tienda==='xiaomi'||x.tienda==='lentesworld')&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
