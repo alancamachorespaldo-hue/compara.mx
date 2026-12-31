@@ -7,9 +7,9 @@ description: Actualiza cada día los precios de los productos de Temu de compara
 
 Temu no tiene API y su panel de afiliado firma cada petición con un token antibots, así que esto
 **no puede correr en GitHub Actions**: se hace aquí, en el navegador de la app, con la sesión de
-Alan. Unos 15 minutos para ~210 productos, casi todos de espera.
+Alan. Unos 20 minutos para ~235 productos, casi todos de espera.
 
-Lee el `CLAUDE.md` del repo antes: sus reglas de git (nada de `git stash`, archivos por nombre,
+El `CLAUDE.md` ya viene cargado, no lo vuelvas a leer: sus reglas de git (nada de `git stash`, archivos por nombre,
 `check-site.js` antes de push) son obligatorias aquí. Responde a Alan siempre en español.
 
 ## Reglas de Temu que no se rompen
@@ -25,77 +25,50 @@ Lee el `CLAUDE.md` del repo antes: sus reglas de git (nada de `git stash`, archi
 
 ## Pasos
 
-1. **Repo al día.** `git status` (si hay cambios que no son tuyos, pregunta) y `git pull --rebase`.
-   Lo ideal es correrla **después** de la corrida de precios de Mercado Libre del día: el
-   histórico se publica en la ventana de fechas de esa corrida, y si hoy aún no corrió, el punto
-   de Temu de hoy no se ve hasta la siguiente.
+Son seis llamadas (31-dic-2026). **Los precios, los IDs y los ayudantes no pasan por el chat**: el
+panel los recuerda y solo entrega lo que cambió. No leas `panel-helpers.js`, las capturas ni los
+reportes, ni sondees la lectura a cada rato: es lo que gastaba tokens. Ideal en una sesión nueva.
 
-2. **Abrir el panel.** Con el navegador de la app (`mcp__Claude_Browser__*`; lee antes la skill
-   `built-in-browser` si no la has leído en la sesión):
-   `preview_start` / `navigate` a `https://www.temu.com/afc_share_goods.html`. Si no está la
-   página del panel con su buscador (pide iniciar sesión), dile a Alan que inicie sesión en el
-   panel y espera. Si el panel está oculto, muéstralo con `mcp__ccd_view__show_pane` (pane
-   "preview") para que Alan vea lo que pasa.
+1. **Preparar** (en segundo plano; la red puede tardar):
+   `node scripts/temu/corrida.mjs preparar --dir=<scratchpad>`
+   Trabaja en una copia aparte, así que no importa qué haya en la carpeta principal. Si dice «HOY
+   YA SE CORRIÓ», díselo a Alan y pregunta antes de repetir. Termina con una línea para el panel.
+   Lo ideal es correrlo después de la corrida de precios de Mercado Libre del día.
 
-3. **Pegar los ayudantes.** Lee `scripts/temu/panel-helpers.js` y pásalo entero a
-   `javascript_tool` en esa pestaña. Debe responder `listos`. Hay que volver a pegarlo si la
-   pestaña navega o recarga. Prueba con un producto conocido antes de lanzar todo:
-   `await __conv('https://www.temu.com/goods.html?goods_id=<un goodsId>')` debe traer
-   `valid:true`, el mismo `gid` y su `temu.to`.
+2. **Abrir el panel**: `preview_start` con `https://www.temu.com/afc_share_goods.html` y espera unos
+   20 s a que cargue. Si pide iniciar sesión, se lo pides a Alan y esperas.
 
-4. **Lanzar la lectura.** `node scripts/precios-temu.mjs --ids` imprime la lista de goodsId
-   (todos, incluidos los retirados, para saber si volvieron). Pásala a
-   `__leerPrecios([...])` en el panel. Corre en segundo plano en la página: una llamada de
-   `javascript_tool` se corta a los 45 s, así que espera con llamadas cortas tipo
-   `for(let i=0;i<40&&!__lectFin;i++) await __sl(1000); ({fin:__lectFin, n:__lect.length})`
-   y no la relances mientras corre. Avísale a Alan que tarda ~15-20 min. No hace falta tener el
-   panel a la vista: las esperas van en un Worker, que el navegador no frena. Lo que falla se
-   relee solo hasta dos veces (`__vuelta`). Un `code` 9000103 es error de Temu y no toca el
-   producto; 9000104 («no es elegible») cuenta como no reconocido.
+3. **Lanzar la lectura**: pega en `javascript_tool` la línea del paso 1. Debe responder «N productos
+   en cola». Avisa a Alan que tarda ~18 min y que no cierre ni recargue esa pestaña. Luego
+   `sleep 1140` en segundo plano y termina el turno: nada de sondear.
+   · «sin instalar» o «BASE DISTINTA» (otra computadora, datos del navegador borrados): pega
+     `panel-helpers.js` cambiando su última línea `})();` por `})(); await __temuInstalar(<contenido de
+     scripts/temu/_lectura.json>)` y repite la línea. Es la única vez que se pega entero. Lo mismo
+     si cambias `panel-helpers.js`: `window.__panelTemu=false`, pegarlo y `await __temuInstalar()`.
 
-5. **Sacar la lectura.** Cuando `__lectFin` sea `true`, saca `__lectCompacta()` (la forma
-   compacta, ~25 KB; en dos mitades con `slice` si hiciera falta) y escríbela en un archivo del scratchpad, p. ej.
-   `<scratchpad>/temu-lectura.json`. No la pongas dentro del repo.
+4. **Recoger**: `await __temuDif()` da `{dif, hash, enlaces}`, unos 700 caracteres.
+   Si dice «aún no», espera otra vez. **Los lunes**, además, `__temuResenas()` a un archivo: la
+   calificación, las reseñas y las ventas se actualizan una vez por semana porque pesan 10 veces más.
 
-6. **Simulacro y aplicar.**
-   `node scripts/precios-temu.mjs <scratchpad>/temu-lectura.json` (simulacro) y mira el resumen:
-   - si salen **muchos «no reconocidos»** de golpe o el freno («Solo N de M lecturas…»), lo más
-     probable es que se cerró la sesión del panel: no apliques, vuelve al paso 2;
-   - los **saltos** (>50 %) no se escriben: enséñaselos a Alan y solo con su sí repite con
-     `--forzar`.
-   Luego `node scripts/precios-temu.mjs <lectura> --aplicar`. Escribe las capturas
-   `scripts/temu/<cat>.json`, el histórico `scripts/temu/historico.json`, el reporte
-   `scripts/temu/precios-report.json` (con `resumen` y `descuentos`), suma la corrida a
-   `scripts/reportes/precios-tiendas.json` (el resumen del día junto con HONOR) y corre
-   `sync-temu.mjs` en las páginas tocadas.
-   Qué decide solo: precio nuevo con `fecha` de hoy (la tarjeta dice «Precio del 26 dic»); un
-   producto que Temu no reconoce dos lecturas seguidas queda `retirado` y sale de su página;
-   si vuelve, entra solo.
+5. **Publicar** (en segundo plano), desde la copia:
+   `node <scratchpad>/temu-wt/scripts/temu/corrida.mjs publicar "<dif>" <hash> --enlaces=<enlaces>`
+   (y `--resenas=<archivo>` los lunes). Comprueba el hash, aplica, publica el histórico, valida, hace
+   commit, sube, espera el despliegue, borra la copia y escribe un resumen de ~15 líneas. Si algo no
+   cuadra se detiene sin subir nada y dice por qué. No hace falta abrir el sitio cada día: hazlo si
+   cambió el código de las tarjetas.
+   · `--ocultar=id,id` y `--forzar=id,id` (saltos de más del 50 %) solo con el sí de Alan.
+   · Si avisa que Temu cambió un enlace, pide `__temuEnlaces()` y actualiza `linkTemu` de ese producto.
 
-7. **Publicar el histórico y validar.**
-   `node scripts/generar-historico.js` (mete las series de Temu en
-   `assets/data/historico/<cat>.json` con `tienda:'temu'`), `node scripts/sync-hub-counts.js`,
-   `node scripts/check-site.js`.
+6. **Contarle a Alan**, corto y con el resumen del paso 5: bajan, suben, igual; las ofertas que son «su
+   mínimo» (las demás no valen la pena); saltos por aprobar; y lo que lleve días «sin leer»: al tercer
+   día propón ocultarlo. Nada más.
 
-8. **Revisar en el navegador.** Levanta el sitio (`.claude/launch.json`, http://localhost:8765)
-   y abre una categoría con Temu (p. ej. `/tecnologia/bocinas/`): las tarjetas de Temu dicen el
-   precio de hoy y su botón «Histórico» abre la ventana con el botón naranja «Ver en Temu». La
-   gráfica aparece a partir de 7 días de lecturas; antes dice «empezamos a registrar…».
+Qué decide solo el script: precio nuevo con fecha de hoy; un producto que Temu da por «no elegible»
+(`!n`) dos lecturas seguidas sale de su página; el error del sistema de Temu (`!e`) no toca el
+producto; lo que vuelve a responder entra solo.
 
-9. **Commit y push.** `git status` y `git diff --stat`: solo deben aparecer las páginas con
-   Temu, `scripts/temu/*.json`, `scripts/reportes/precios-tiendas.json` y
-   `assets/data/historico/*.json`. Agrega por nombre, un commit
-   `data(temu): precios del <fecha>` con el resumen (cuántos cambiaron, retirados, saltos),
-   `git pull --rebase`, `node scripts/check-site.js` y `git push`. Si el push se queda colgado
-   pidiendo credenciales, usa
-   `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push`.
-   Comprueba en `https://comparalo.mx/<categoría>/` (con `curl`, no con el navegador) que el
-   precio nuevo ya está, 1-2 min después.
-
-10. **Contarle a Alan**, corto: cuántos productos se leyeron, cuántos bajaron, subieron y
-    quedaron igual (el `resumen` del reporte), retirados o que volvieron, saltos pendientes de su
-    visto bueno, los `descuentos` que valga la pena promocionar (bajaron 15 % o más y al menos
-    40 pesos), y que ya está publicado.
+La página del panel no puede hablar con un programa de la computadora: su política de seguridad (CSP)
+lo bloquea y no se le da la vuelta. Por eso el resultado sale por el chat, pero solo la diferencia.
 
 ## Dónde vive cada cosa
 
@@ -103,6 +76,8 @@ Lee el `CLAUDE.md` del repo antes: sus reglas de git (nada de `git stash`, archi
 |---|---|
 | Productos de Temu por categoría (captura) | `scripts/temu/<categoria>.json` |
 | Ayudantes del panel (se pegan en el navegador) | `scripts/temu/panel-helpers.js` |
+| La corrida entera (preparar y publicar) | `scripts/temu/corrida.mjs` |
+| Último precio LEÍDO de cada producto, base de la diferencia | `scripts/temu/_lectura.json` |
 | Lectura diaria → capturas + histórico | `scripts/precios-temu.mjs` |
 | Capturas → tarjetas en la página | `scripts/sync-temu.mjs` (bloque `/*TEMU:start…*/`) |
 | Histórico de Temu (formato de `historico-precios.json`) | `scripts/temu/historico.json` |

@@ -14,6 +14,12 @@
                            lo que falló (window.__vuelta: 1, 2, 3). Resultado en window.__lect y
                            window.__lectFin = true al terminar.
    · __lectCompacta()      la lectura como JSON compacto, para guardarla en un archivo.
+   · __temuInstalar(base)  guarda en el IndexedDB del panel (base «cmxTemu») este código y la lista
+                           [[goodsId, precio], …] de scripts/temu/_lectura.json. Una sola vez.
+   · __temuHoy(h, +, -)    lanza la lectura del día; h es el hash de la base del repo.
+   · __temuDif()           al terminar: SOLO lo que cambió («3:1712.62 30:!3»), más el hash de la
+                           lista completa. Es lo único que pasa por el chat (31-dic-2026): ayer
+                           fueron 643 caracteres en vez de 26,500. Lo recibe corrida.mjs.
 
    Reglas de la política de Temu que esto respeta: no abre NINGÚN temu.to ni ninguna ficha de
    producto (eso es tráfico inválido y dispara su captcha); solo usa el propio panel, espaciado.
@@ -26,7 +32,7 @@
    · 9000104 «no es elegible» → es del producto: va sin `err`, y precios-temu.mjs lo cuenta como
      no reconocido (dos lecturas seguidas y sale de la página).
    · cualquier otro (9000103 «System error») → es de Temu: va con `err` y no se toca nada. */
-(function () {
+(function cmxTemu() {
   if (window.__panelTemu) return 'ya estaban';
   window.__panelTemu = true;
   window.__resp = window.__resp || []; window.__links = window.__links || [];
@@ -139,5 +145,44 @@
   };
   /* La lectura en forma compacta, para sacarla del navegador (precios-temu.mjs acepta las dos). */
   window.__lectCompacta = () => JSON.stringify((window.__lect || []).map(x => [x.goodsId, x.ok ? 1 : 0, x.precio, x.calificacion, x.resenas, x.ventas, x.link, x.err]));
+
+  /* ── La memoria del panel (31-dic-2026) ──
+     La CSP de Temu no deja que esta página hable con un programa de la computadora, y no se le
+     da la vuelta. Lo que sí puede es recordar: el código, los productos y los precios de la última
+     lectura viven en su IndexedDB (su localStorage descarta lo ajeno). Las dos copias (esta y scripts/temu/_lectura.json) se
+     comprueban con el mismo hash, así que un precio mal copiado o una base vieja no pasan. */
+  const db = (modo, f) => new Promise((r, x) => {
+    const q = indexedDB.open('cmxTemu', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('k'); q.onerror = () => x(q.error);
+    q.onsuccess = () => { const t = q.result.transaction('k', modo), g = f(t.objectStore('k')); t.oncomplete = () => { q.result.close(); r(g.result); }; t.onerror = () => x(t.error); };
+  });
+  const hash = s => { let a = 5381; for (let i = 0; i < s.length; i++) a = ((a * 33) ^ s.charCodeAt(i)) >>> 0; return a; };
+  const firma = L => hash(L.map(x => x[0] + '=' + x[1]).join());
+  const lee = async () => (await db('readonly', s => s.get('bases'))) || [];
+  const guardaBase = async b => { const v = [b, ...(await lee()).filter(x => firma(x) !== firma(b))].slice(0, 3); await db('readwrite', s => s.put(v, 'bases')); };
+  window.__temuInstalar = async (base) => { const c = '(' + cmxTemu.toString() + ')()'; await db('readwrite', s => s.put(c, 'codigo')); if (base) await guardaBase(base); return firma((await lee())[0] || []); };
+  window.__temuHoy = async (h, mas = [], menos = []) => {
+    const B = await lee(), b = B.find(x => firma(x) === h);
+    if (!b) return 'BASE DISTINTA: usa __temuInstalar con scripts/temu/_lectura.json (hay ' + B.map(firma).join(' ') + ')';
+    const q = new Set(menos.map(String));
+    window.__base = b.filter(x => !q.has(x[0])).concat(mas.map(id => [String(id), 0]));
+    return window.__leerPrecios(window.__base.map(x => x[0]));
+  };
+  window.__temuDif = async () => {
+    if (!window.__lectFin) return 'aún no: ' + (window.__lect || []).length + ' de ' + (window.__base || []).length + ', vuelta ' + window.__vuelta;
+    const B = window.__base, N = [], d = [];
+    window.__lect.forEach((x, i) => {
+      const [id, antes] = B[i], ahora = x.ok ? x.precio : antes; N.push([id, ahora]);
+      if (!x.ok) d.push(i + ':!' + (x.code === 9000104 || (!x.err && x.valid === false) ? 'n' : 'e'));
+      else if (ahora !== antes) d.push(i + ':' + ahora);
+    });
+    await guardaBase(N);
+    return { dif: d.join(' '), hash: firma(N), leidos: window.__lect.filter(x => x.ok).length, de: B.length,
+      /* un temu.to nuevo del mismo producto: se compara contra el de la lectura anterior */
+      enlaces: hash(window.__lect.filter(x => x.ok).map(x => x.goodsId + x.link).join()) };
+  };
+  /* Una vez por semana: calificación, reseñas y ventas (cambian casi todas y pesan más). */
+  window.__temuResenas = () => window.__lect.map((x, i) => x.ok ? i + ':' + x.calificacion + ',' + x.resenas + ',' + x.ventas : '').filter(Boolean).join(' ');
+  window.__temuEnlaces = () => window.__lect.map((x, i) => x.ok ? i + ':' + (x.link || '').split('/').pop() : '').filter(Boolean).join(' ');
   return 'listos';
 })();
