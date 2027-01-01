@@ -2508,7 +2508,7 @@ const productos = [
     badges: null,
     linkML: "https://meli.la/2Xc5NZS",
     linkAmz: null,
-    img: "https://http2.mlstatic.com/D_NQ_NP_618427-MLA116956203917_082026-F.jpg", ofertas: [{"tienda":"xiaomi","precio":20649,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=44292146344&a=3148038&m=105617","idExterno":"4223725802","estado":"disponible","fecha":"2026-12-31","_fallos":0}] },
+    img: "https://http2.mlstatic.com/D_NQ_NP_618427-MLA116956203917_082026-F.jpg", ofertas: [{"tienda":"xiaomi","precio":20649,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=44292146344&a=3148038&m=105617","idExterno":"4223725802","estado":"disponible","fecha":"2027-01-01","_fallos":0}] },
   {
     id: 212,
     mlId: null,
@@ -5056,7 +5056,7 @@ const productos = [
     linkML: null,
     linkAmz: null,
     img: "https://i02.appmifile.com/634_item_mx/16/10/2026/a6f007ce55e33edbd3c0cc0474518303.png?thumb=1&w=500&h=500&f=webp&q=85",
-    ofertas: [{"tienda":"xiaomi","precio":13769,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=42814663817&a=3148038&m=105617","idExterno":"4223721632","estado":"disponible","fecha":"2026-12-31","_fallos":0}],
+    ofertas: [{"tienda":"xiaomi","precio":13769,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=42814663817&a=3148038&m=105617","idExterno":"4223721632","estado":"disponible","fecha":"2027-01-01","_fallos":0}],
   },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&(x.tienda==='honor'||x.tienda==='xiaomi'||x.tienda==='lentesworld')&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
