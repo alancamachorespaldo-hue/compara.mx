@@ -1,5 +1,5 @@
 {
-  "fecha": "2027-01-01T07:32:10.447Z",
+  "fecha": "2027-01-01T20:12:28.318Z",
   "maxSalto": 0.25,
   "revisar": [
     {
@@ -16,9 +16,25 @@
     },
     {
       "guia": "guias/bicis/mejores-bicicletas-de-ruta/index.html",
+      "modeloBase": "304",
+      "motivo": "salto grande ya escrito (precio leído del enlace): revisa si algún texto dejó de ser cierto",
+      "precioGuia": 15189,
+      "precioBase": 21699,
+      "variacion": "43%"
+    },
+    {
+      "guia": "guias/bicis/mejores-bicicletas-de-ruta/index.html",
       "modeloBase": "324",
       "motivo": "dbId no existe en la base: el producto se borró",
       "dbId": "324"
+    },
+    {
+      "guia": "guias/cafeteras/espresso-menos-2000/index.html",
+      "modeloBase": "cafetera-mlm69055537-27",
+      "motivo": "salto grande ya escrito (precio leído del enlace): revisa si algún texto dejó de ser cierto",
+      "precioGuia": 1699,
+      "precioBase": 2399,
+      "variacion": "41%"
     },
     {
       "guia": "guias/tecnologia/regalos-tecnologia-reyes-presupuesto/index.html",
@@ -31,6 +47,14 @@
       "modeloBase": "18",
       "motivo": "dbId no existe en la base: el producto se borró",
       "dbId": "18"
+    },
+    {
+      "guia": "guias/televisiones/smart-tv-menos-5000/index.html",
+      "modeloBase": "13",
+      "motivo": "salto grande ya escrito (precio leído del enlace): revisa si algún texto dejó de ser cierto",
+      "precioGuia": 3799,
+      "precioBase": 4999,
+      "variacion": "32%"
     }
   ]
 }
