@@ -1178,7 +1178,7 @@ function filtrados(o){
     // La lista de trabajo del enlazado: lo que ya vendemos en ML y todavía no tiene Amazon.
     if(ti==='noamz'&&(!p.linkML||p.linkAmz))return false;
     if(q){
-      var h=(p.nombre+' '+p.id+' '+(p.marca||'')+' '+(p.mlId||'')).toLowerCase();
+      var h=(p.nombre+' '+p.id+' '+(p.marca||'')+' '+(p.mlId||'')+' '+(p.upId||'')+' '+(p.pubId||'')).toLowerCase();
       if(h.indexOf(q)<0)return false;
     }
     return true;
@@ -1303,7 +1303,7 @@ function pintarProductos(){
     return '<tr data-k="'+esc(k)+'"'+(pSel&&pSel.cat===p.cat&&pSel.id===p.id?' class="sel"':'')+'><td><div class="cel">'+
       (imgSrc(p)?'<img class="thumb" src="'+esc(imgSrc(p))+'" alt="" loading="lazy">':'<span class="thumb ph">▢</span>')+
       '<span><span class="nm">'+esc(p.nombre)+'</span><span class="sm">'+esc(p.id)+
-      (p.mlId?' · '+esc(p.mlId):' · <b>sin ID</b>')+'</span></span></div></td>'+
+      (p.mlId?' · '+esc(p.mlId):pUP(p)?' · '+esc(p.upId||p.pubId)+' · <a href="'+esc(pUP(p))+'" target="_blank" rel="noopener">Enlace UP ↗</a>':' · <b>sin ID</b>')+'</span></span></div></td>'+
       '<td class="sm">'+esc(p.catTitulo)+'</td>'+
       '<td class="num">'+money(p.precioML)+'</td><td class="num">'+money(p.precioAmz)+'</td>'+
       '<td>'+chipWeb(p)+(p.bajada?' <span class="chip ok" title="Bajó de precio">↓</span>':'')+
@@ -1426,7 +1426,7 @@ function amzFilaHTML(p,i){
       '<span class="row" style="gap:6px;margin-top:5px">'+
         (p.mlId
           ?'<a class="btn sm" href="https://www.mercadolibre.com.mx/p/'+esc(p.mlId)+'" target="_blank" rel="noopener" title="La ficha de catálogo, no el enlace de afiliado: mirarla no cuenta como clic nuestro">Ficha ML ↗</a>'
-          :'<a class="btn sm" href="'+esc(pMLBusca(p))+'" target="_blank" rel="noopener" title="Este producto no tiene ID de catálogo: se busca por nombre">Buscar en ML ↗</a>')+
+          :pUP(p)?pUPBoton(p):'<a class="btn sm" href="'+esc(pMLBusca(p))+'" target="_blank" rel="noopener" title="Este producto no tiene ID de catálogo: se busca por nombre">Buscar en ML ↗</a>')+
         (p.mlId?'<span class="sm"><code>'+esc(p.mlId)+'</code></span>':'')+
       '</span></span></div></td>'+
     '<td><div class="row" style="gap:6px;flex-wrap:nowrap">'+
@@ -2064,6 +2064,17 @@ function llenarSelects(){
     .map(function(c){return '<option value="'+esc(c.clave)+'">'+esc(c.titulo)+' ('+c.sinMlId+')</option>'}).join('');
 }
 var pTab='resumen';
+/* Productos SIN ficha de catálogo: el enlace directo a su publicación (1-ene-2027, Alan). No es el de
+   afiliado, así que entrar a consultar no cuenta como clic nuestro. Sin número UP (algunas motos) se usa
+   el de la publicación. '' si el producto tiene ficha o no trae ninguno de los dos. */
+function pUP(p){
+  if(p.mlId) return '';
+  if(p.upId) return 'https://www.mercadolibre.com.mx/up/'+encodeURIComponent(p.upId);
+  return p.pubId?'https://articulo.mercadolibre.com.mx/'+encodeURIComponent(String(p.pubId).replace(/^MLM-?/,'MLM-')):'';
+}
+function pUPBoton(p){
+  return '<a class="btn sm" href="'+esc(pUP(p))+'" target="_blank" rel="noopener" title="La publicación en Mercado Libre, no el enlace de afiliado: entrar no cuenta como clic nuestro">Enlace UP ↗</a>';
+}
 function pMLBusca(p){return 'https://listado.mercadolibre.com.mx/'+encodeURIComponent(p.nombre).replace(/%20/g,'-')}
 
 /* ───────── El enlace de Amazon de un producto que YA está publicado (22-dic-2026) ─────────
@@ -2158,13 +2169,14 @@ function pResumenHTML(p){
   '<div class="why"><b>Los tres identificadores</b>'+
     '<dl class="kv" style="margin-top:6px">'+
       '<dt>id interno</dt><dd><code>'+esc(p.id)+'</code><div class="sm">La clave con la que este producto vive en <code>merged-admin.json</code> y en el array JS de su página. Solo tiene que ser único dentro de su categoría: unos son <code>1</code>, <code>2</code>, <code>3</code> y otros, como éste, traen el prefijo <code>exp_</code> porque se dieron de alta desde una exportación de Mercado Libre. No significa nada para ML.</div></dd>'+
-      '<dt>ID de catálogo</dt><dd>'+(p.mlId?'<code>'+esc(p.mlId)+'</code>':'<span class="chip warn">falta</span>')+
+      '<dt>ID de catálogo</dt><dd>'+(p.mlId?'<code>'+esc(p.mlId)+'</code>':pUP(p)?'<span class="chip">no tiene: es publicación UP</span>':'<span class="chip warn">falta</span>')+
         '<div class="sm">El <code>MLM…</code> de la ficha <code>/p/MLM…</code>. Con él se comprueba que el enlace abre este producto y se traen sus características; el precio sale del enlace de afiliado. Aquí se sacó '+esc(p.mlIdFuente==='link'?'del propio link de afiliado':(p.mlIdFuente||'a mano'))+'.</div></dd>'+
+      (pUP(p)?'<dt>Publicación UP</dt><dd><code>'+esc(p.upId||p.pubId)+'</code><div class="sm">Este producto no está en el catálogo de Mercado Libre: se identifica por su publicación. Con «Enlace UP» la abres directo.</div></dd>':'')+
       (p.mlItemId?'<dt>ID de publicación</dt><dd><code>'+esc(p.mlItemId)+'</code><div class="sm">La publicación concreta de un vendedor dentro de esa ficha. La API devuelve 403 para estos IDs, así que no sirve para precios: es solo referencia.</div></dd>':'')+
     '</dl></div>'+
   '<div class="row">'+
     (p.linkML?'<a class="btn sm" href="'+esc(p.linkML)+'" target="_blank" rel="noopener">Abrir link de afiliado ↗</a>':'')+
-    (p.mlId?'<a class="btn sm" href="https://www.mercadolibre.com.mx/p/'+esc(p.mlId)+'" target="_blank" rel="noopener">Ficha de catálogo ↗</a>':
+    (p.mlId?'<a class="btn sm" href="https://www.mercadolibre.com.mx/p/'+esc(p.mlId)+'" target="_blank" rel="noopener">Ficha de catálogo ↗</a>':pUP(p)?pUPBoton(p):
       '<a class="btn sm" href="'+esc(pMLBusca(p))+'" target="_blank" rel="noopener">Buscar en ML ↗</a>')+
     (p.linkAmz?'<a class="btn sm" href="'+esc(p.linkAmz)+'" target="_blank" rel="noopener">Abrir en Amazon ↗</a>':'')+
   '</div>'+
@@ -3669,7 +3681,7 @@ function pWebHTML(p){
     (p.linkRevisar?'<dt>Marca del revisor</dt><dd><code>'+esc(p.linkRevisar)+'</code></dd>':'')+
   '</dl>'+
   '<div class="row">'+
-    (p.mlId?'<a class="btn sm" href="https://www.mercadolibre.com.mx/p/'+esc(p.mlId)+'" target="_blank" rel="noopener">Ver la ficha en ML ↗</a>':'')+
+    (p.mlId?'<a class="btn sm" href="https://www.mercadolibre.com.mx/p/'+esc(p.mlId)+'" target="_blank" rel="noopener">Ver la ficha en ML ↗</a>':pUP(p)?pUPBoton(p):'')+
     (p.linkML?'<a class="btn sm" href="'+esc(p.linkML)+'" target="_blank" rel="noopener">Probar el link ↗</a>':'')+
     (p.cat&&D.categorias.filter(function(c){return c.clave===p.cat})[0]&&D.categorias.filter(function(c){return c.clave===p.cat})[0].url?
       '<a class="btn sm" href="https://comparalo.mx'+esc(D.categorias.filter(function(c){return c.clave===p.cat})[0].url)+'" target="_blank" rel="noopener">Ver la página ↗</a>':'')+

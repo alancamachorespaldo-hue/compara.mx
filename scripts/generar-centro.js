@@ -208,6 +208,9 @@ for (const [clave, lista] of Object.entries(base)) {
     nombre: p.nombre || '(sin nombre)',
     marca: p.marca || null,
     mlId: p.mlId || null,
+    // Sin ficha de catálogo (UP y motos): la publicación concreta, para abrirla desde el Centro.
+    upId: (!p.mlId && p.upId) || null,
+    pubId: (!p.mlId && p.itemId) || null,
     mlIdFuente: p.mlIdFuente || null,
     linkML: p.linkML || null,
     linkAmz: p.linkAmz || null,

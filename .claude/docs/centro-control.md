@@ -31,6 +31,11 @@ republicar** (lo exige la herramienta y evita pisar lo que Alan haya guardado de
 
 **La cara del Centro (30-dic-2026).** Barra lateral verde con el logo EN LÍNEA (SVG: la CSP del artifact bloquea imágenes de fuera), fuente Asap, iconos del menú en `ICO_NAV` (un módulo nuevo agrega ahí el suyo) y, en el Dashboard, «Lanzar en GitHub» con los workflows de todos los días. Un botón que copia lleva la clase `.copy` y recibe su icono solo.
 
+**«Enlace UP» (1-ene-2027, Alan).** Un producto sin ficha de catálogo lleva en el Centro el botón «Enlace UP ↗» a su
+publicación (`/up/MLMU…`; las motos sin número UP, a `articulo.mercadolibre.com.mx/MLM-…`), donde los demás tienen
+«Ficha de catálogo». Sale de `upId` y `pubId` (el `itemId` de la base), que `generar-centro.js` solo manda si no hay
+`mlId`. No es el enlace de afiliado: entrar a consultar no cuenta como clic nuestro.
+
 **El Centro va aligerado (29-dic-2026).** `datos.json` no lleva los campos vacíos: `_vacios` dice cuáles eran y
 `reponerVacios()` los devuelve al cargar; quien lea `centro-datos.json` desde un script no debe comparar con `=== null`.
 En `imagenes.json` una foto repetida va una vez y las demás dicen `=<clave>`; las URL de origen viven aparte, en
