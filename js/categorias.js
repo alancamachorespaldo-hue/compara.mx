@@ -18,6 +18,7 @@ window.CMX_CATS = [
   { name: 'Smartwatches',         sub: 'Compatibles con iOS y Android',                     icon: '⌚', url: '/tecnologia/smartwatches/',      tags: ['smartwatch','reloj inteligente','apple watch','galaxy watch','garmin','fitbit','wearable'] },
   { name: 'Tablets',              sub: 'iPad, Galaxy Tab, Lenovo y más',                    icon: '📱', url: '/tecnologia/tablets/',           tags: ['tablet','tableta','ipad','galaxy tab','lenovo tab','huawei matepad','xiaomi pad','android','honor pad'] },
   { name: 'Lentes inteligentes', sub: 'Ray-Ban Meta, Oakley Meta y más',                   icon: '🕶️', url: '/tecnologia/lentes-inteligentes/', tags: ['lentes','gafas','smart glasses','ray-ban','rayban','meta','oakley','anteojos','camara'] },
+  { name: 'Cámaras de seguridad', sub: 'Interior, exterior, solares y kits',                icon: '📹', url: '/tecnologia/camaras-de-seguridad/', tags: ['camara','camaras','seguridad','vigilancia','cctv','kit de camaras','dvr','nvr','timbre con camara','videoportero','tapo','ezviz','imou','ring','eufy','dahua'] },
   { name: 'Entretenimiento',      sub: 'Streaming y Smart TV',                              icon: '📺', url: '/entretenimiento/',              tags: ['streaming','chromecast','roku','fire tv','apple tv','google tv','smart tv','television'] },
   { name: 'Dispositivos Streaming', sub: 'Roku, Fire TV, Chromecast, Google TV, Xiaomi',   icon: '📺', url: '/entretenimiento/streaming/',    tags: ['streaming','chromecast','roku','fire tv','amazon fire','xiaomi stick','onn','google tv','apple tv'] },
   { name: 'Hogar',                sub: 'Salas, sofás y sillas',                             icon: '🛋️', url: '/hogar/',                        tags: ['hogar','casa','muebles','mueble','decoracion'] },
@@ -87,7 +88,7 @@ window.CMX_FOTO = {
   '/videojuegos/': 'videojuegos', '/videojuegos/consolas/': 'videojuegos_consolas', '/videojuegos/controles/': 'videojuegos_controles',
   '/videojuegos/teclados-mouse/': 'videojuegos_teclados_mouse', '/videojuegos/juegos/': 'videojuegos_juegos',
   '/tecnologia/': 'tecnologia', '/tecnologia/bocinas/': 'tecnologia_bocinas', '/tecnologia/audifonos/': 'tecnologia_audifonos',
-  '/tecnologia/smartwatches/': 'tecnologia_smartwatches', '/tecnologia/tablets/': 'tecnologia_tablets', '/tecnologia/lentes-inteligentes/': 'tecnologia_lentes',
+  '/tecnologia/smartwatches/': 'tecnologia_smartwatches', '/tecnologia/tablets/': 'tecnologia_tablets', '/tecnologia/lentes-inteligentes/': 'tecnologia_lentes', '/tecnologia/camaras-de-seguridad/': 'tecnologia_camaras',
   '/entretenimiento/': 'entretenimiento', '/entretenimiento/streaming/': 'streaming', '/entretenimiento/televisiones/': 'televisiones',
   '/bicicletas/bici-electricas/': 'bicis', '/bicicletas/bici-montana/': 'bicisMontana', '/bicicletas/bici-ruta/': 'bicisGravelRuta',
   '/motos/': 'motos', '/lego/': 'lego', '/lentes-de-sol/': 'lentes_sol',
@@ -100,7 +101,7 @@ window.CMX_FOTO = {
 /* El orden en que se enseñan sin escribir nada. Lo que no esté aquí sale al final, en «Más». */
 window.CMX_GRUPOS = [
   { t: 'Celulares', u: '/celulares/', de: ['/celulares/android/', '/celulares/iphone/'] },
-  { t: 'Tecnología', u: '/tecnologia/', de: ['/laptops/', '/tecnologia/tablets/', '/tecnologia/audifonos/', '/tecnologia/smartwatches/', '/tecnologia/bocinas/', '/tecnologia/lentes-inteligentes/'] },
+  { t: 'Tecnología', u: '/tecnologia/', de: ['/laptops/', '/tecnologia/tablets/', '/tecnologia/audifonos/', '/tecnologia/smartwatches/', '/tecnologia/bocinas/', '/tecnologia/lentes-inteligentes/', '/tecnologia/camaras-de-seguridad/'] },
   { t: 'Electrodomésticos', u: '/electrodomesticos/', de: ['/electrodomesticos/cafeteras/', '/electrodomesticos/freidoras/', '/electrodomesticos/microondas/', '/electrodomesticos/refrigeradores/', '/electrodomesticos/lavadoras/', '/electrodomesticos/estufas/', '/electrodomesticos/ollas/'] },
   { t: 'Entretenimiento', u: '/entretenimiento/', de: ['/entretenimiento/televisiones/', '/entretenimiento/streaming/'] },
   { t: 'Videojuegos', u: '/videojuegos/', de: ['/videojuegos/consolas/', '/videojuegos/juegos/', '/videojuegos/controles/', '/videojuegos/teclados-mouse/'] },

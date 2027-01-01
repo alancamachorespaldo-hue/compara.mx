@@ -52,7 +52,7 @@ const GRUPOS = [
   { id: 'suplementos', titulo: 'Suplementos', icono: '💪', cats: ['proteina', 'creatina', 'omega3', 'magnesio', 'complejo_b', 'vitamina_d'] },
   { id: 'bicis', titulo: 'Bicicletas', icono: '🚲', cats: ['bicis', 'bicisMontana', 'bicisGravelRuta'] },
   { id: 'electro', titulo: 'Electrodomésticos', icono: '🏠', cats: ['freidoras', 'microondas', 'cafeteras', 'refrigeradores', 'lavadoras', 'ollas'] },
-  { id: 'tecnologia', titulo: 'Tecnología', icono: '⌚', cats: ['tecnologia_smartwatches', 'tecnologia_audifonos', 'tecnologia_bocinas', 'streaming'] },
+  { id: 'tecnologia', titulo: 'Tecnología', icono: '⌚', cats: ['tecnologia_smartwatches', 'tecnologia_audifonos', 'tecnologia_bocinas', 'tecnologia_camaras', 'streaming'] },
   { id: 'hogar', titulo: 'Hogar', icono: '🛋️', cats: ['hogar_salas', 'hogar_sillas'] },
   { id: 'otras', titulo: 'Más categorías', icono: '🏷️', cats: [] },
 ];

@@ -46,7 +46,7 @@ const ICONOS = {
   proteina: '💪', omega3: '🐟', magnesio: '🌙', creatina: '⚡', complejo_b: '🧬', vitamina_d: '☀️',
   videojuegos_consolas: '🕹️', videojuegos_controles: '🎮', videojuegos_teclados_mouse: '⌨️', videojuegos_juegos: '👾',
   tecnologia_bocinas: '🔊', tecnologia_audifonos: '🎧', tecnologia_smartwatches: '⌚',
-  tecnologia_tablets: '📱', tecnologia_lentes: '🕶️',
+  tecnologia_tablets: '📱', tecnologia_lentes: '🕶️', tecnologia_camaras: '📹',
   streaming: '📺', televisiones: '📺',
   bicis: '🚲', bicisMontana: '🚵', bicisGravelRuta: '🚴',
   mascotas_perros_croquetas: '🐶', mascotas_perros_suplementos: '🦴', mascotas_perros_transportadoras: '🧳',

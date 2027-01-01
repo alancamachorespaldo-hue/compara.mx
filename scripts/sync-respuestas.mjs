@@ -79,6 +79,7 @@ const CLAVE = {
   // bocinas sin característica: la potencia del mismo Echo Dot viene con 15, 20 o 3 W según la ficha
   tecnologia_audifonos:    { spec: 'cancelacionRuido', nombre: 'la cancelación de ruido', bool: 'la trae' },
   tecnologia_smartwatches: { spec: 'gps', nombre: 'el GPS', bool: 'lo trae' },
+  tecnologia_camaras:      { spec: 'mp', nombre: 'la resolución', unidad: ' MP', rango: [1, 12] },
   streaming:               { spec: 'resolucion', nombre: 'la resolución' },
   televisiones:            { spec: 'pulgadas', nombre: 'el tamaño de pantalla', unidad: '"', rango: [19, 110], planas: true },
   bicis:                   { spec: 'motor', nombre: 'la potencia del motor', unidad: ' W', rango: [100, 3000] },

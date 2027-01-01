@@ -30,6 +30,7 @@ export const NOMBRES = {
   tecnologia_audifonos: ['audífono', 'audífonos'],
   tecnologia_smartwatches: ['smartwatch', 'smartwatches'],
   tecnologia_lentes: ['lentes inteligentes', 'lentes inteligentes'],
+  tecnologia_camaras: ['cámara de seguridad', 'cámaras de seguridad'],
   hogar_salas: ['sala o sofá', 'salas y sofás'],
   hogar_sillas: ['silla', 'sillas'],
   streaming: ['dispositivo de streaming', 'dispositivos de streaming'],

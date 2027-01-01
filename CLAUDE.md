@@ -91,6 +91,7 @@ como páginas ni enlazarlos.
 | Lentes de sol | `/lentes-de-sol/` | `productos` (alta con `alta-lentesworld.mjs`) |
 | Sillas (todas menos comedor) | `/hogar/sillas/` | `productos` (clave `hogar_sillas`, con ficha de catálogo; las de comedor irán aparte) |
 | LEGO | `/lego/` | `productos` (con ficha de catálogo; aún sin bloque `descubrir`) |
+| Cámaras de seguridad | `/tecnologia/camaras-de-seguridad/` | `productos` (clave `tecnologia_camaras`, con ficha de catálogo) |
 | Celulares | `/celulares/`, `/celulares/iphone/`, `/celulares/android/` | — |
 | Ofertas (todas las categorías) | `/ofertas/` | — (la arma `generar-ofertas.js`) |
 
