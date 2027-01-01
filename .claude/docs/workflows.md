@@ -3,8 +3,7 @@
 > **Léelo cuando** vas a lanzar, crear o tocar un workflow, o una corrida falló.
 
 - `precios-por-link.yml` ("Precios por enlace de afiliado") — **el workflow de precios mientras
-  la API esté cerrada**: **solo manual desde el 25-dic-2026** (Alan lo lanza dos veces al día;
-  ya no tiene cron) con selector de categoría, de aplicar y de
+  la API esté cerrada**: **a las 7:00, 13:00 y 20:00 CDMX desde el 1-ene-2027** (sin cron: ver «Las tres corridas»), también manual, con selector de categoría, de aplicar y de
   tope de salto. Corre `precios-por-link.mjs --aplicar` y después el pipeline de siempre
   (`generar-admin.js`, histórico, `generar-catalog-mini.js`, descuentos, `generar-bajadas.js`,
   `sync-pausas.js`, `sync-hub-counts.js`, `sync-guias-precios.js`, `generar-ofertas.js`,
@@ -36,7 +35,8 @@
 
 | Archivo | Cuándo corre | Detalle en |
 |---|---|---|
-| `precios-por-link.yml` | manual; Alan lo lanza dos veces al día | `precios-y-enlaces.md` |
+| `precios-por-link.yml` | 7:00, 13:00 y 20:00 CDMX desde la computadora de Alan, y manual | `precios-y-enlaces.md` |
+| `precios-respaldo.yml` | por si la computadora está apagada: lanza la corrida que falte | esta página |
 | `bitacora.yml` | solo, al terminar cada corrida de precios o de productos, y al subir los de Temu | esta página |
 | `revision-precios.yml` | al marcar Alan «Enviar» en la lista «Revisar N precios», o al cerrarla; a mano solo rearma la lista | `precios-y-enlaces.md` |
 | `precios-honor.yml` (HONOR, Xiaomi y LentesWorld) | diario, 16:17 UTC, y manual | `tiendas-honor-xiaomi-lentes.md` |
@@ -53,6 +53,14 @@
 | `sync-productos.yml` | al cambiar `productos.json` o `merged-admin.json` | `paginas-y-datos.md` |
 | `check-site.yml` | en cada push y PR | `CLAUDE.md` |
 | `revisar-disponibilidad.yml` | dormido | `precios-y-enlaces.md` |
+
+## Las tres corridas de precios (1-ene-2027, decisión de Alan)
+
+A las 7:00, 13:00 y 20:00 CDMX, porque los precios cambian varias veces al día. Las lanza la tarea de Windows «Comparalo - corridas de
+precios», que cada media hora corre `scripts/precios-a-su-hora.mjs`: si la última hora fija ya pasó y nadie la ha lanzado, la lanza.
+Las horas se cambian en `HORAS` de ese script y en ningún otro lado. Necesita la computadora encendida y la sesión iniciada (el acceso de
+`gh` vive ahí); si no, `precios-respaldo.yml` la lanza tarde. Su cuaderno es `scripts/.precios-hora.log`.
+Con tres al día, lo que se confirma «en 2 o 3 corridas» (enlaces muertos, subidas repetidas) se resuelve el mismo día.
 
 ## La bitácora de corridas (1-ene-2027, pedida por Alan)
 

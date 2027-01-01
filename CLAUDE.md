@@ -103,8 +103,8 @@ Errores de URL ya vistos: `/celularesalta-gama`, `/electrodomesticosfreidoras` (
 - `scripts/merged-admin.json` es la **fuente de verdad** de los productos, pero el precio y el botón que ve el
   visitante salen del **array JS de su página**. Un cambio va en los dos sitios: usar los scripts, no editar uno a mano.
 - **Los precios no salen de la API de Mercado Libre** (cerrada con 403 desde el 23-nov-2026): `precios-por-link.mjs`
-  los lee abriendo cada enlace de afiliado, que Alan pega a mano. Su workflow **no tiene horario**: Alan lo lanza
-  dos veces al día.
+  los lee abriendo cada enlace de afiliado, que Alan pega a mano. Corre a las **7:00, 13:00 y 20:00 CDMX**: lo
+  lanza una tarea de Windows (`precios-a-su-hora.mjs`), no un cron de GitHub, que llega horas tarde.
 - **Si un enlace muere**, el producto se conserva y se retira el enlace; si el producto ya no existe, se borra de la
   base **y** de la página, con copia en `scripts/papelera-productos.json`. Lo decide la corrida, no se hace a mano.
   Antes de pedirle a Alan un enlace nuevo, correr `revivir-enlaces.mjs`: muchos vuelven solos.

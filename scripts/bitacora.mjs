@@ -16,7 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { limpio } from './revision-precios.mjs';
+import { limpio, fichaDe, pendientes } from './revision-precios.mjs';
 import { TIENDAS } from './tiendas.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -40,13 +40,13 @@ export const COMMITS = {
 /** clave → { nombre, precio } de lo que el visitante puede comprar hoy, por tienda. */
 function aLaVenta(db) {
   const t = {};
-  const pon = (tienda, clave, nombre, precio) => ((t[tienda] ??= new Map()).set(clave, { nombre, precio }));
+  const pon = (tienda, clave, nombre, precio, ficha) => ((t[tienda] ??= new Map()).set(clave, { nombre, precio, ficha }));
   for (const [cat, lista] of Object.entries(db)) {
     if (!Array.isArray(lista)) continue;
     for (const p of lista) {
       if (p.activo === false || p._eliminado) continue;
       const clave = cat + ':' + p.id;
-      if (p.linkML && !p.pausaML) pon('mercadolibre', clave, p.nombre, p.precioML);
+      if (p.linkML && !p.pausaML) pon('mercadolibre', clave, p.nombre, p.precioML, fichaDe({ mlId: p.mlId }, p));
       for (const o of p.ofertas || []) if (o.estado === 'disponible') pon(o.tienda, clave + ':' + o.idExterno, p.nombre, o.precio);
     }
   }
@@ -64,7 +64,7 @@ export function comparar(antes, despues) {
       if (!u) { x[existia.has(k.split(':').slice(0, 2).join(':')) ? 'regresaron' : 'nuevos']++; continue; }
       if (!(u.precio > 0 && v.precio > 0) || u.precio === v.precio) continue;
       if (v.precio > u.precio) x.subieron++;
-      else { x.bajaron++; x.bajadas.push({ nombre: v.nombre, antes: u.precio, hoy: v.precio, pct: Math.round(100 * (u.precio - v.precio) / u.precio) }); }
+      else { x.bajaron++; x.bajadas.push({ nombre: v.nombre, ficha: v.ficha, antes: u.precio, hoy: v.precio, pct: Math.round(100 * (u.precio - v.precio) / u.precio) }); }
     }
     for (const k of A.keys()) if (!D.has(k)) x.ocultos++;
     r[tienda] = x;
@@ -74,8 +74,10 @@ export function comparar(antes, despues) {
 
 const fechaHora = iso => new Intl.DateTimeFormat('es-MX', { timeZone: ZONA, day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso));
 
+const enlace = (nombre, ficha) => (ficha ? `[${limpio(nombre)}](${ficha})` : limpio(nombre));
+
 /** El comentario. `cambios` = null si la corrida no publicó nada. */
-export function armar({ nombre, conclusion, inicio, fin, url, cambios, reporte }) {
+export function armar({ nombre, conclusion, inicio, fin, url, cambios, reporte, casos = [], lista }) {
   const min = Math.max(1, Math.round((new Date(fin) - new Date(inicio)) / 6e4));
   const pie = `${fechaHora(fin)} · ${plural(min, 'minuto', 'minutos')} · [ver la corrida](${url})`;
   if (conclusion !== 'success') {
@@ -86,18 +88,32 @@ export function armar({ nombre, conclusion, inicio, fin, url, cambios, reporte }
   }
   const filas = Object.entries(cambios || {}).filter(([, x]) => x.subieron + x.bajaron + x.ocultos + x.regresaron + x.nuevos);
   const l = [`### ✅ ${nombre}`, ''];
+  const suma = k => filas.reduce((n, [, x]) => n + x[k], 0);
+  if (filas.length) l.push(`**${plural(suma('subieron') + suma('bajaron'), 'precio actualizado', 'precios actualizados')}**: ${num(suma('bajaron'))} bajaron y ${num(suma('subieron'))} subieron.`, '');
+  if (reporte) {
+    const t = reporte.totales;
+    l.push(`**${plural(t.pausados_ahora, 'producto se pausó', 'productos se pausaron')}**`
+      + [[t.borrados, 'se quitó porque ya no existe', 'se quitaron porque ya no existen'], [t.links_retirados, 'perdió su enlace', 'perdieron su enlace'], [t.reactivados_ahora, 'volvió a la venta', 'volvieron a la venta']]
+        .filter(([n]) => n).map(([n, a, b]) => '; ' + plural(n, a, b)).join('') + '.', '');
+  }
   if (!filas.length) l.push('Terminó bien y no hubo cambios de precio ni de productos.', '');
   else {
     l.push('| Tienda | Subieron | Bajaron | Nuevos | Regresaron | Se ocultaron |', '|---|---|---|---|---|---|',
       ...filas.map(([t, x]) => `| ${TIENDAS[t]?.nombre || t} | ${num(x.subieron)} | ${num(x.bajaron)} | ${num(x.nuevos)} | ${num(x.regresaron)} | ${num(x.ocultos)} |`), '');
-    const top = filas.flatMap(([, x]) => x.bajadas).sort((p, q) => q.pct - p.pct).slice(0, 5);
-    if (top.length) l.push('**Las bajadas más grandes**', '', ...top.map(b => `- ${limpio(b.nombre)}: de ${pesos(b.antes)} a **${pesos(b.hoy)}** (−${b.pct}%)`), '');
+    const top = filas.flatMap(([, x]) => x.bajadas).sort((p, q) => q.pct - p.pct).slice(0, 10);
+    if (top.length) l.push('**Las ' + top.length + ' que más bajaron**', '', ...top.map((b, i) => `${i + 1}. ${enlace(b.nombre, b.ficha)}: de ${pesos(b.antes)} a **${pesos(b.hoy)}** (−${b.pct}%)`), '');
   }
   if (reporte) {
     const t = reporte.totales;
     l.push(`Se revisaron ${plural(t.revisados, 'enlace', 'enlaces')}; ${num(t.sin_cambio)} siguen igual.`
       + (t.error ? ` ${plural(t.error, 'no se pudo leer', 'no se pudieron leer')} por fallas de red.` : '')
       + (t.salto ? ` ${plural(t.salto, 'precio se frenó', 'precios se frenaron')} por cambiar más de ${Math.round(reporte.maxSalto * 100)}%.` : ''), '');
+    if (casos.length) {
+      l.push(`**Para revisar: ${plural(casos.length, 'cambió', 'cambiaron')} más de 60% y no se ${casos.length === 1 ? 'escribió' : 'escribieron'}**`, '',
+        '| Producto | En el sitio | En Mercado Libre | Cambio |', '|---|---|---|---|',
+        ...casos.map(f => `| ${enlace(f.nombre, f.ficha)} | ${pesos(f.precioEnSitio)} | ${pesos(f.precioEnLink)} | ${f.variacion > 0 ? '+' : ''}${f.variacion}% |`), '',
+        lista ? `Decide aquí: [aprobar, rechazar o pausar](${lista})` : 'Decide en la lista «Revisar precios».', '');
+    } else l.push('Ningún precio por revisar.', '');
     if (reporte.frenado) l.push('⛔ **Se activó el freno de emergencia y no se escribió ningún precio.**', '');
   }
   l.push(pie, '');
@@ -148,7 +164,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const base = ref => JSON.parse(git('show', ref + ':scripts/merged-admin.json'));
     const cambios = commits.length ? comparar(base(commits.at(-1)[0] + '^'), base(commits[0][0])) : null;
     const reporte = commits.length && nombre === 'Precios por enlace de afiliado' ? JSON.parse(git('show', commits[0][0] + ':scripts/precios-link-report.json')) : null;
-    texto = armar({ nombre, conclusion, inicio, fin, url, cambios, reporte });
+    const casos = reporte ? pendientes(reporte, base(commits[0][0])) : [];
+    let lista = null;
+    if (casos.length) {
+      try { lista = JSON.parse(gh('issue', 'list', '--label', 'revision-precios', '--state', 'open', '--json', 'url', '--limit', '1'))[0]?.url; }
+      catch { /* sin la dirección el aviso sale igual */ }
+    }
+    texto = armar({ nombre, conclusion, inicio, fin, url, cambios, reporte, casos, lista });
   }
   console.log(texto);
   if (process.argv.includes('--aplicar')) publicar(texto);

@@ -19,7 +19,7 @@
   | Precio | la página del enlace de afiliado → `precios-por-link.mjs` |
 
   **Alta de un producto:** por la bandeja del Centro (ver `bandeja-altas.md`). Entra apagado; publicarlo es decisión de Alan. También se puede de una, por comando: `especs-por-id.mjs --nuevo=cat:MLM…:enlace --aplicar`.
-  **Mantenimiento:** `precios-por-link.mjs` por categoría o `--todas`, en `precios-por-link.yml`, que Alan lanza a mano dos veces al día (sin cron desde el 25-dic-2026).
+  **Mantenimiento:** `precios-por-link.mjs` por categoría o `--todas`, en `precios-por-link.yml`, que corre a las 7:00, 13:00 y 20:00 CDMX (ver «Las tres corridas» en `workflows.md`).
 
   **Qué pasa con lo caído** (lo decide `precios-por-link.mjs`, no hay que acordarse de nada):
   · **Pausada en ML** → se pausa y empiezan **5 días de gracia** (`--dias-gracia`), con los días

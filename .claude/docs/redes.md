@@ -165,9 +165,8 @@ solo**: su CSP no sale fuera y un token suyo sería un token regalado, así que 
 el JSON en el workflow se queda, como en la bandeja y en las ediciones.
 
 **DOS TANDAS AL DÍA, CADA UNA CON SU RESUMEN (25-dic-2026, decisión de Alan; sustituye a los
-resúmenes de las 19:00 y 20:00).** `precios-por-link.yml` **ya no tiene horario: Alan lo lanza
-a mano dos veces al día, a la hora que elija**, porque GitHub entregaba sus crons a cualquier
-hora y no había rutina. Cada corrida completa arma **su tanda**: **5 publicaciones sueltas**
+resúmenes de las 19:00 y 20:00).** `precios-por-link.yml` corre a las 7:00, 13:00 y 20:00 CDMX desde el
+1-ene-2027; la tercera no arma tanda. Cada corrida completa arma **su tanda**: **5 publicaciones sueltas**
 (una por categoría, media hora entre una y otra; la de la mañana no antes de las 9:00 y la de la
 tarde media hora después de lo último ya programado ese día, o desde la siguiente media hora si
 es más tarde) **+ 1 resumen** con **otros 5** en una sola
