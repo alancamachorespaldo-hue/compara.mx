@@ -8,6 +8,7 @@
  * `aw_deep_link` con resolverHonor() —que lee el JSON-LD de honor.com por SKU— y:
  *   · agotado (OutOfStock)  → marca la oferta `agotado`; la tarjeta la esconde, como una pausa.
  *   · con stock + precio    → actualiza precio (y `precioAntes` si bajó); estado `ok`/`sin_cambio`.
+ *   · honor.com ya no publica oferta de ese SKU → se esconde como agotado (ver CANDADOS).
  *   · error de red / no llega a honor.com → NO cambia nada (igual que en ML).
  * Escribe la oferta en la BASE y en la tarjeta de la página (anotarOfertas), como aplicar-honor.
  *
@@ -15,6 +16,13 @@
  *   · tope de salto 25% (`--max-salto`): un precio que se aleja más va al reporte y no se escribe.
  *   · agotado se confirma en DOS corridas (`--umbral`, `_fallos` en la oferta), para no esconder
  *     un producto por un tropiezo de lectura; con stock, se reactiva solo.
+ *   · sin oferta (31-dic-2026) se confirma en dos DÍAS distintos (`_sinOferta` guarda el primero) y
+ *     entonces se esconde. Antes contaba como error de red: 14 productos que HONOR ya no ofrecía
+ *     siguieron dos semanas a la vista con el precio del feed.
+ *   · una SUBIDA mayor al tope se acepta si otro día se lee el mismo precio (`_salto` guarda la
+ *     primera lectura): casi siempre es una rebaja que terminó, y sin esto el precio viejo se quedaba
+ *     para siempre. Una BAJADA mayor al tope sigue sin escribirse: se revisa a mano.
+ *   · `--confirmar` acepta ambas cosas en esta corrida, sin esperar al segundo día.
  *   · freno de emergencia: si casi ninguna lectura sale bien, no escribe nada y falla (si honor.com
  *     cambia su página, se vería todo roto a la vez).
  *
@@ -35,7 +43,7 @@
  * Uso:
  *   node scripts/precios-honor.mjs            # simulacro
  *   node scripts/precios-honor.mjs --aplicar  # escribe base + páginas
- *   [--categoria=a,b] [--concurrencia=4] [--max-salto=25] [--umbral=2] [--forzar] [--via-awin]
+ *   [--categoria=a,b] [--concurrencia=4] [--max-salto=25] [--umbral=2] [--forzar] [--confirmar] [--via-awin]
  *
  * Después de --aplicar: sync-pausas.js (y lo demás del pipeline de precios).
  */
@@ -51,6 +59,7 @@ const has = (f) => args.includes(f);
 const val = (n, d) => { const a = args.find((x) => x.startsWith('--' + n + '=')); return a ? a.split('=')[1] : d; };
 const APLICAR = has('--aplicar');
 const FORZAR = has('--forzar');
+const CONFIRMAR = has('--confirmar');
 const CATS = (val('categoria', '') || '').split(',').filter(Boolean);
 const CONC = Math.max(1, Math.min(8, Number(val('concurrencia', 4))));
 const MAX_SALTO = Number(val('max-salto', 25)) / 100;
@@ -109,10 +118,11 @@ const filas = await pool(objetivos, CONC, async (t) => {
 for (const f of filas) f.precioPrevio = f.t.of.precio ?? null;
 
 // Clasificar sin escribir todavía (para que el freno vea los totales).
-const cuenta = { ok: 0, sin_cambio: 0, agotado: 0, salto: 0, error: 0, sin_sku: 0, reactivada: 0, bajo: 0, subio: 0 };
+const cuenta = { ok: 0, sin_cambio: 0, agotado: 0, salto: 0, sin_oferta: 0, error: 0, sin_sku: 0, reactivada: 0, bajo: 0, subio: 0 };
 for (const fila of filas) {
   const { t, r } = fila;
   const of = t.of, prev = of.precio ?? null;
+  if (!r.ok && r.sinOferta) { fila.estado = 'sin_oferta'; fila.detalle = r.motivo; cuenta.sin_oferta++; continue; }
   if (!r.ok) {
     // Sin SKU es un aviso del enlace, no un error de red; lo demás es error (no toca nada).
     fila.estado = /SKU|skucode|varias ofertas/i.test(r.motivo || '') ? 'sin_sku' : 'error';
@@ -123,7 +133,9 @@ for (const fila of filas) {
   if (typeof r.precio !== 'number') { fila.estado = 'error'; fila.detalle = 'sin precio'; cuenta.error++; continue; }
   if (prev != null && prev > 0) {
     const salto = Math.abs(r.precio - prev) / prev;
-    if (salto > MAX_SALTO && !FORZAR) { fila.estado = 'salto'; fila.detalle = `${prev}→${r.precio}`; cuenta.salto++; continue; }
+    const repetido = of._salto && of._salto.precio === r.precio && of._salto.fecha < HOY;
+    const subidaConfirmada = r.precio > prev && (CONFIRMAR || repetido);
+    if (salto > MAX_SALTO && !FORZAR && !subidaConfirmada) { fila.estado = 'salto'; fila.detalle = `${prev}→${r.precio}`; cuenta.salto++; continue; }
   }
   fila.estado = (prev === r.precio) ? 'sin_cambio' : 'ok';
   fila.nuevoPrecio = r.precio;
@@ -134,8 +146,11 @@ for (const fila of filas) {
 // Freno: si casi ninguna lectura útil salió bien, no se escribe nada.
 const utiles = filas.filter((f) => f.estado !== 'error');
 const buenas = filas.filter((f) => ['ok', 'sin_cambio', 'agotado'].includes(f.estado));
-if (!FORZAR && objetivos.length >= 5 && buenas.length / objetivos.length < 0.5) {
-  console.error(`\n🚨 FRENO: solo ${buenas.length}/${objetivos.length} lecturas salieron bien. No se escribe nada (¿cambió honor.com?). Usa --forzar para saltarlo.`);
+// Las que ya estaban escondidas por no tener oferta y siguen igual no cuentan: no dicen nada nuevo. Una
+// «sin oferta» nueva NO es una lectura buena: si honor.com cambia su página, todas saldrían así a la vez.
+const esperadas = objetivos.length - filas.filter((f) => f.estado === 'sin_oferta' && f.t.of._sinOferta && f.t.of.estado === 'agotado').length;
+if (!FORZAR && esperadas >= 5 && buenas.length / esperadas < 0.5) {
+  console.error(`\n🚨 FRENO: solo ${buenas.length}/${esperadas} lecturas salieron bien. No se escribe nada (¿cambió honor.com?). Usa --forzar para saltarlo.`);
   escribirReporte(false);
   process.exit(1);
 }
@@ -146,9 +161,20 @@ for (const fila of filas) {
   const { t } = fila, of = t.of, p = t.p;
   if (fila.estado === 'error') continue; // nunca toca nada
   if (fila.estado === 'sin_sku') continue; // aviso, sin cambio
-  if (fila.estado === 'salto') continue;   // al reporte, sin escribir
+  if (fila.estado === 'salto') {           // al reporte; solo se apunta para compararlo otro día
+    delete of._sinOferta;
+    if (!of._salto || of._salto.precio !== fila.r.precio) of._salto = { precio: fila.r.precio, fecha: HOY };
+    continue;
+  }
+  delete of._salto;
+  if (fila.estado !== 'sin_oferta') delete of._sinOferta;
 
-  if (fila.estado === 'agotado') {
+  if (fila.estado === 'sin_oferta') {
+    if (!of._sinOferta) of._sinOferta = HOY;
+    if (!CONFIRMAR && of._sinOferta >= HOY) { fila.marcado = 'observación (falta otro día)'; continue; }
+    if (of.estado === 'agotado') continue;
+    fila.marcado = 'agotado'; of.estado = 'agotado';
+  } else if (fila.estado === 'agotado') {
     of._fallos = (of._fallos || 0) + 1;
     if (of._fallos >= UMBRAL) { if (of.estado !== 'agotado') fila.marcado = 'agotado'; of.estado = 'agotado'; }
     else fila.marcado = `observación (${of._fallos}/${UMBRAL})`;
@@ -185,7 +211,7 @@ function escribirReporte(aplicado) {
       revisadas: objetivos.length,
       bajaron: cuenta.bajo, subieron: cuenta.subio, igual: cuenta.sin_cambio,
       agotadas: cuenta.agotado, reactivadas: cuenta.reactivada,
-      fuera_por_salto: cuenta.salto, sin_sku: cuenta.sin_sku, error: cuenta.error,
+      fuera_por_salto: cuenta.salto, sin_oferta: cuenta.sin_oferta, sin_sku: cuenta.sin_sku, error: cuenta.error,
       leidas_por_ficha: filas.filter((f) => f.via === 'ficha').length,
     },
     descuentos,
@@ -199,7 +225,7 @@ function escribirReporte(aplicado) {
 }
 
 console.log(`  con stock: ${cuenta.ok + cuenta.sin_cambio} (bajaron ${cuenta.bajo} · subieron ${cuenta.subio} · igual ${cuenta.sin_cambio}) · agotadas ${cuenta.agotado} · reactivadas ${cuenta.reactivada}`);
-console.log(`  fuera por salto: ${cuenta.salto} · sin SKU: ${cuenta.sin_sku} · error (sin tocar): ${cuenta.error}`);
+console.log(`  fuera por salto: ${cuenta.salto} · sin oferta en HONOR: ${cuenta.sin_oferta} · sin SKU: ${cuenta.sin_sku} · error (sin tocar): ${cuenta.error}`);
 
 if (!APLICAR) {
   escribirReporte(false);

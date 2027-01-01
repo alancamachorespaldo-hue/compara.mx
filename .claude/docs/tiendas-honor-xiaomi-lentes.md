@@ -114,6 +114,14 @@
   de **campos planos** (laptops: `procesador`, `os`, y la pantalla como número) no las toca: ahí
   lo dice y el paso es `sync-especs-plana.mjs --categoria=laptops --aplicar`, su dueño.
 
+## Precios diarios de HONOR
+
+- **SIN OFERTA NO ES UN ERROR DE RED (31-dic-2026).** Si la ficha de honor.com abre y ya no publica oferta de nuestro SKU,
+  `precios-honor.mjs` lo esconde (`agotado`) cuando se confirma en un segundo día; si la oferta vuelve, regresa solo. Antes se tomaba
+  como falla de red y 14 productos siguieron dos semanas a la vista con el precio del feed.
+- Una **subida** mayor al 25 % se acepta si otro día se lee el mismo precio (casi siempre terminó una rebaja); una **bajada**
+  mayor al 25 % no se escribe y se revisa a mano. `--confirmar` acepta las subidas y las faltas de oferta sin esperar al segundo día.
+
 ## Altas de HONOR
 
 **EL ALTA DE HONOR SÍ CREA FAMILIAS DE ANDROID, CON LA FICHA OFICIAL (22-dic-2026).**

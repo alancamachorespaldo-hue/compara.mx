@@ -112,7 +112,7 @@ if (MD && process.env.GITHUB_STEP_SUMMARY) {
     const h = hoy[t];
     if (!h.corridas) { l.push(`**${nombre}:** sin corridas hoy.`, ''); continue; }
     l.push(`**${nombre}** (${h.corridas} corrida(s) hoy): revisados ${h.revisadas ?? h.revisados ?? '?'} · bajaron ${h.bajaron ?? '?'} · subieron ${h.subieron ?? '?'} · igual ${h.igual ?? '?'}` +
-      (t === 'honor' ? ` · agotadas ${h.agotadas || 0} · reactivadas ${h.reactivadas || 0}` : ` · no reconocidos ${h.no_reconocidos || 0} · retirados ${h.retirados || 0}`) +
+      (t === 'honor' ? ` · agotadas ${h.agotadas || 0} · reactivadas ${h.reactivadas || 0} · sin oferta ${h.sin_oferta || 0}` : ` · no reconocidos ${h.no_reconocidos || 0} · retirados ${h.retirados || 0}`) +
       ` · fuera por salto ${h.fuera_por_salto || 0} · error ${h.error || 0}`, '');
   }
   if (descuentosHoy.length) {
