@@ -358,12 +358,20 @@ async function main() {
   // 2. Abrir cada enlace
   const t0 = Date.now();
   let hechos = 0;
+  // --lecturas=archivo.json: guarda lo que dio cada enlace y, si el archivo ya existe, no los vuelve a abrir.
+  // Es para aplicar la misma lectura sobre una base más nueva cuando alguien publicó a media corrida.
+  const LECTURAS = process.argv.find(a => a.startsWith('--lecturas='))?.slice(11);
+  let leidas = {};
+  if (LECTURAS) try { leidas = JSON.parse(readFileSync(LECTURAS, 'utf8')); } catch { /* primera vez */ }
   const brutos = await pool(tareas, CONCURRENCIA, async t => {
+    if (leidas[t.p.linkML]) return leidas[t.p.linkML];
     const r = await abrir(t.p.linkML);
+    if (r.ok) leidas[t.p.linkML] = { ...r };
     await sleep(150);
     if (++hechos % 50 === 0) console.log('   … ' + hechos + '/' + tareas.length);
     return r;
   });
+  if (LECTURAS) writeFileSync(LECTURAS, JSON.stringify(leidas));
 
   // La página de un enlace caído enseña la tarjeta por defecto del perfil de afiliado: se
   // reconoce porque varios productos sin relación entre sí resuelven al MISMO catálogo.

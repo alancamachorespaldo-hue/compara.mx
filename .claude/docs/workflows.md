@@ -63,6 +63,10 @@ Para cambiar las horas: `HORAS` de ese script y los disparadores de la primera t
 `gh` vive ahí); si no, `precios-respaldo.yml` la lanza tarde. Su cuaderno es `scripts/.precios-hora.log`.
 Con tres al día, lo que se confirma «en 2 o 3 corridas» (enlaces muertos, subidas repetidas) se resuelve el mismo día.
 
+**Publicar mientras corre ya no la tumba (1-ene-2027).** La primera de las 13:00 se perdió porque otra sesión subió una categoría a media
+corrida y chocaron los archivos generados. Ahora `precios-por-link.yml` guarda lo que leyó (`--lecturas`), parte de lo recién publicado y
+aplica ahí las mismas lecturas, sin volver a abrir los enlaces; lo intenta dos veces.
+
 ## La bitácora de corridas (1-ene-2027, pedida por Alan)
 
 Un issue por mes, «Bitácora de corridas · mes», asignado a Alan: cada corrida deja un comentario y GitHub le avisa, también si falló.

@@ -77,7 +77,7 @@ jobs:
         # Eso es lo que queremos — antes que publicar 1,200 precios raros, que se caiga la corrida.
         run: |
           if [ "$CATEGORIA" = "all" ]; then AMBITO="--todas"; else AMBITO="--categoria=$CATEGORIA"; fi
-          node scripts/precios-por-link.mjs $AMBITO --max-salto="$MAX_SALTO" $APLICAR
+          node scripts/precios-por-link.mjs $AMBITO --max-salto="$MAX_SALTO" --lecturas="$RUNNER_TEMP/lecturas.json" $APLICAR
 
       # Lo que se quedó sin enlace no lo mira el paso de arriba, así que un producto que se vuelve a
       # vender seguía oculto para siempre. Este reabre los enlaces retirados y devuelve solo lo que
@@ -368,12 +368,17 @@ jobs:
         run: node scripts/resumen-saltos.mjs
 
       - name: Commit y push si hay cambios
+        env:
+          CATEGORIA: ${{ inputs.categoria || 'all' }}
+          APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
+          MAX_SALTO: ${{ inputs.max_salto || '60' }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Punto de partida para IndexNow: lo que había antes de este commit. Si no hay nada
           # que confirmar se queda igual a HEAD, el diff sale vacío y no se avisa de nada.
           echo "INDEXNOW_DESDE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          preparar() {
           # -u y no -A: nunca confirma archivos sueltos sin versionar, y antes de llegar aquí ya
           # corrieron check-site.js y validar-datos.js.
           git add -u
@@ -392,25 +397,49 @@ jobs:
           git add scripts/enlaces-revividos-report.json 2>/dev/null || true
           # las tarjetas que acaba de dibujar la corrida (archivos nuevos: `git add -u` no los ve)
           git add assets/img/redes/auto 2>/dev/null || true
+          }
+          # Alguien publicó a media corrida y los archivos generados chocan (1-ene-2027: la de las 13:00 se perdió
+          # entera por una categoría nueva). Se parte de lo recién publicado y se aplican ahí las MISMAS lecturas,
+          # sin volver a abrir los enlaces. Los correos no se repiten: ya salieron en esta corrida.
+          rehacer() {
+            cp scripts/alertas-report.json "$RUNNER_TEMP/alertas-report.json" 2>/dev/null || true
+            git reset -q --hard origin/main
+            if [ "$CATEGORIA" = "all" ]; then AMBITO="--todas"; else AMBITO="--categoria=$CATEGORIA"; fi
+            node scripts/precios-por-link.mjs $AMBITO --max-salto="$MAX_SALTO" --lecturas="$RUNNER_TEMP/lecturas.json" $APLICAR || return 1
+            node scripts/rehacer-sitio.mjs || return 1
+            if [ "$CATEGORIA" = "all" ]; then node scripts/generar-redes-ofertas.mjs --aplicar || true; fi
+            node scripts/generar-redes-imagen.mjs --aplicar || true
+            cp "$RUNNER_TEMP/alertas-report.json" scripts/alertas-report.json 2>/dev/null || true
+            node scripts/generar-centro.js || return 1
+            node scripts/validar-datos.js || return 1
+            preparar
+            if git diff --staged --quiet; then return 0; fi
+            git commit -q -m "chore(precios): precios por enlace de afiliado $(date +'%Y-%m-%d')"
+          }
+          preparar
           if git diff --staged --quiet; then
             echo "Sin cambios."
             exit 0
           fi
           git commit -m "chore(precios): precios por enlace de afiliado $(date +'%Y-%m-%d')"
           # Nada de stash: el árbol ya está limpio porque todo lo generado quedó en el commit.
-          # Si el rebase choca, se aborta y el workflow falla a la vista.
-          for intento in 1 2 3; do
+          # Si el rebase choca se rehace sobre lo publicado, dos veces como mucho; si no, falla a la vista.
+          rehechas=0
+          for intento in 1 2 3 4 5; do
             git fetch origin main
             if ! git rebase origin/main; then
               git rebase --abort
-              echo "::error::El rebase chocó con otro commit del remoto. No se publica nada; revísalo a mano."
-              exit 1
+              rehechas=$((rehechas + 1))
+              if [ "$rehechas" -gt 2 ] || ! rehacer; then
+                echo "::error::El rebase chocó con otro commit del remoto y no se pudo rehacer. No se publica nada; revísalo a mano."
+                exit 1
+              fi
             fi
             node scripts/validar-datos.js || exit 1
             if git push origin HEAD:main; then exit 0; fi
-            echo "Push rechazado (intento $intento de 3); vuelvo a traer el remoto."
+            echo "Push rechazado (intento $intento de 5); vuelvo a traer el remoto."
           done
-          echo "::error::No se pudo publicar después de 3 intentos."
+          echo "::error::No se pudo publicar después de 5 intentos."
           exit 1
 
       # Lo que frenó el tope: una lista con casillas asignada a Alan. GitHub le manda el correo
