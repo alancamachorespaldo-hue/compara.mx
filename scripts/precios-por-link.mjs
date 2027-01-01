@@ -91,6 +91,13 @@ const UMBRAL = Number(arg('umbral', 2));
 const SALTO_CORRIDAS = Math.max(2, Number(arg('salto-corridas', 3)) || 3);
 const SALTO_TOLERANCIA = 0.10; // cuánto puede variar entre corridas y seguir siendo «el mismo precio»
 /**
+ * --aprobados=categoria:id=precio,… — precios que Alan ya vio y aprobó en la lista de GitHub
+ * (revision-precios.mjs): pasan el tope solo si el enlace sigue dando ese precio.
+ * Lo que rechazó queda en la base como `_saltoRechazado` y no se vuelve a preguntar ni a confirmar solo.
+ */
+const APROBADOS = new Map((process.argv.find(a => a.startsWith('--aprobados='))?.slice(12) || '').split(',').filter(Boolean).map(x => x.split('=')).map(([k, v]) => [k, Number(v)]));
+const mismoPrecio = (a, b) => b > 0 && Math.abs(a - b) / b <= SALTO_TOLERANCIA;
+/**
  * Días de gracia de una publicación pausada en Mercado Libre antes de borrarla. Una pausa suele
  * ser falta de stock de unos días; si a los 5 sigue pausada, no va a volver y no tiene sentido
  * arrastrarla. Mientras está en gracia sale en el reporte con los días que le quedan.
@@ -296,6 +303,7 @@ export function mismaPublicacion(p, r) {
  */
 export function rachaSalto(p, precio, esElNuestro) {
   if (!esElNuestro || !(p.precioML > 0) || !(precio > p.precioML)) return 0;
+  if (mismoPrecio(precio, p._saltoRechazado)) return 0;
   const igual = p._saltoPrecio > 0 && Math.abs(precio - p._saltoPrecio) / p._saltoPrecio <= SALTO_TOLERANCIA;
   return igual ? (p._saltoVeces || 0) + 1 : 1;
 }
@@ -456,6 +464,13 @@ async function main() {
 
     if (base && Math.abs(r.precio - base) / base > MAX_SALTO) {
       fila.variacion = Math.round(100 * (r.precio - base) / base);
+      if (mismoPrecio(r.precio, APROBADOS.get(t.cat + ':' + p.id))) {
+        fila.estado = 'ok';
+        fila.saltoAprobado = true;
+        fila.detalle = fmt(base) + ' → ' + fmt(r.precio) + ', aprobado por Alan';
+        return fila;
+      }
+      if (mismoPrecio(r.precio, p._saltoRechazado)) fila.saltoRechazado = true;
       fila.saltoVeces = rachaSalto(p, r.precio, esElNuestro);
       if (fila.saltoVeces >= SALTO_CORRIDAS) {
         fila.estado = 'ok';
@@ -587,6 +602,7 @@ async function main() {
       if (f.estado === 'error') { f.accion = 'ninguna (error de red)'; continue; }
       // «Seguidas» es seguidas: cualquier otra lectura reinicia la cuenta. Un error de red no la toca.
       if (!f.saltoVeces || f.estado !== 'salto') { delete p._saltoPrecio; delete p._saltoVeces; }
+      if (f.estado === 'ok' || f.estado === 'sin_cambio') delete p._saltoRechazado;
 
       // YA NO EXISTE: confirmado por un 404 del catálogo. Fuera de una, sin periodo de gracia:
       // un catálogo borrado en Mercado Libre no vuelve.

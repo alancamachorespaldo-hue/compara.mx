@@ -37,6 +37,7 @@
 | Archivo | Cuándo corre | Detalle en |
 |---|---|---|
 | `precios-por-link.yml` | manual; Alan lo lanza dos veces al día | `precios-y-enlaces.md` |
+| `revision-precios.yml` | al cerrar Alan la lista «Revisar N precios»; a mano solo rearma la lista | `precios-y-enlaces.md` |
 | `precios-honor.yml` (HONOR, Xiaomi y LentesWorld) | diario, 16:17 UTC, y manual | `tiendas-honor-xiaomi-lentes.md` |
 | `publicar-honor.yml` | manual, con el JSON del Centro | `tiendas-honor-xiaomi-lentes.md` |
 | `descubrir-catalogo.yml` | manual | `descubrir-catalogo.md` |

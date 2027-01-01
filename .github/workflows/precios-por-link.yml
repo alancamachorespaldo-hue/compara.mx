@@ -50,6 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      issues: write
 
     steps:
       - uses: actions/checkout@v4
@@ -411,6 +412,15 @@ jobs:
           done
           echo "::error::No se pudo publicar después de 3 intentos."
           exit 1
+
+      # Lo que frenó el tope: una lista con casillas asignada a Alan. GitHub le manda el correo
+      # solo si hay casos nuevos. Va después del push para que la lista hable de lo ya publicado.
+      - name: Pedirle a Alan que revise los precios frenados
+        if: success() && (github.event_name == 'schedule' || inputs.aplicar)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/revision-precios.mjs publicar --aplicar
 
       # Va DESPUÉS del push a propósito: IndexNow le dice al buscador "ven a ver esto ahora",
       # y si todavía no está publicado se encontraría la página vieja y no volvería en días.

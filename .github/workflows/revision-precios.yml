@@ -1,0 +1,100 @@
+name: Revisión de precios
+
+# Alan marca las casillas de la lista «Revisar N precios» y la CIERRA: aquí se aplica lo marcado.
+# Se usa el cierre y no cada casilla para no lanzar una corrida por toque.
+# A mano («Run workflow») solo vuelve a armar la lista con el último reporte de precios.
+#
+# El repo es público y cualquiera puede abrir issues, así que se exige que la lista la haya creado
+# el robot, que tenga la etiqueta y que quien la cierra sea el dueño del repo.
+
+on:
+  issues:
+    types: [closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  lista:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Armar la lista
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/revision-precios.mjs publicar --aplicar
+
+  aplicar:
+    if: >-
+      github.event_name == 'issues' &&
+      github.event.sender.login == github.repository_owner &&
+      github.event.issue.user.login == 'github-actions[bot]' &&
+      contains(github.event.issue.labels.*.name, 'revision-precios')
+    runs-on: ubuntu-latest
+    # La misma fila que los demás workflows de datos: todos escriben scripts/merged-admin.json.
+    concurrency:
+      group: datos-comparalo
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMERO: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm install
+
+      - name: Aplicar lo que marcó Alan
+        id: resolver
+        run: |
+          gh issue view "$NUMERO" --json body --jq .body > "$RUNNER_TEMP/cuerpo.md"
+          node scripts/revision-precios.mjs resolver --cuerpo="$RUNNER_TEMP/cuerpo.md" --salida="$RUNNER_TEMP/resultado.md" --aplicar
+
+      # Los mismos pasos de la corrida de precios, sin correos ni redes. Incluye check-site y validar-datos.
+      - name: Llevarlo a las páginas
+        if: steps.resolver.outputs.hubo == 'si'
+        run: node scripts/rehacer-sitio.mjs
+
+      - name: Commit y push
+        if: steps.resolver.outputs.hubo == 'si'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -u
+          # Por nombre, las carpetas donde los generadores crean archivos nuevos (`-u` no los ve).
+          git add tiendas precios assets/data/precios assets/data/avisos 2>/dev/null || true
+          if git diff --staged --quiet; then echo "Sin cambios."; exit 0; fi
+          git commit -m "fix(precios): decisiones de Alan en la lista $NUMERO"
+          for intento in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::El rebase chocó con otro commit del remoto. No se publica nada."
+              exit 1
+            fi
+            node scripts/validar-datos.js || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          echo "::error::No se pudo publicar después de 3 intentos."
+          exit 1
+
+      - name: Decirle a Alan cómo quedó
+        if: success()
+        run: gh issue comment "$NUMERO" --body-file "$RUNNER_TEMP/resultado.md"
+
+      - name: Avisar si algo falló
+        if: failure() || cancelled()
+        run: |
+          gh issue reopen "$NUMERO"
+          gh issue comment "$NUMERO" --body "⚠ Algo falló y **no se publicó ningún cambio**. Tus casillas siguen marcadas: vuelve a cerrar la lista para reintentar. Si falla otra vez, dile a Claude Code que revise la corrida «Revisión de precios»."

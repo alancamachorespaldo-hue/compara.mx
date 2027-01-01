@@ -2,7 +2,7 @@
 /**
  * resumen-saltos.mjs — la lista de precios que el tope frenó en la última corrida, con su enlace.
  * Alan lanza la corrida desde el celular: la lee en el resumen de GitHub y abre cada caso.
- * No escribe precios. Bajadas primero: son las únicas que nunca se aplican solas.
+ * No escribe precios; para decidir está la lista de revision-precios.mjs. Bajadas primero: son las únicas que nunca se aplican solas.
  *
  *   node scripts/resumen-saltos.mjs     (en GitHub, al resumen de la corrida; en la PC, a la pantalla)
  */
@@ -19,7 +19,7 @@ const tabla = filas => ['| Producto | En el sitio | En Mercado Libre | Cambio | 
   ...filas.map(p => {
     const nombre = /^https:\/\//.test(p.linkML || '') ? `[${limpio(p.nombre)}](${p.linkML})` : limpio(p.nombre);
     const otra = p.mlId && p.mlIdEnLink && p.mlId !== p.mlIdEnLink ? ' ⚠ abre otra ficha' : '';
-    const racha = p.saltoVeces ? ` (corrida ${p.saltoVeces} de 3)` : '';
+    const racha = p.saltoRechazado ? ' (ya lo rechazaste)' : p.saltoVeces ? ` (corrida ${p.saltoVeces} de 3)` : '';
     return `| ${nombre}${otra} | ${pesos(p.precioEnSitio)} | ${pesos(p.precioEnLink)} | ${p.variacion > 0 ? '+' : ''}${p.variacion}%${racha} | ${p.categoria}:${p.id} |`;
   })];
 
