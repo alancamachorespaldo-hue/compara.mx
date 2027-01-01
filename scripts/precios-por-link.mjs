@@ -31,6 +31,8 @@
  * CANDADOS (ninguno es opcional):
  *   · Tope de salto (--max-salto, 25%): un precio que se aleja más de eso del guardado NO se
  *     escribe; va al reporte para mirarlo a mano. Mismo criterio que sync-guias-precios.js.
+ *     EXCEPCIÓN: una SUBIDA que se repite --salto-corridas (3) corridas seguidas, con el enlace
+ *     abriendo exactamente el mismo producto, sí se escribe (ver rachaSalto). Una bajada, nunca.
  *   · Freno de emergencia: si no sale bien ninguno, o si más de la mitad de la corrida falla o
  *     se ve caída, NO se escribe nada en la base. Si ML cambia la estructura de esa página todo
  *     se vería "roto" a la vez: eso tiene que parar en seco, nunca escribir precios raros ni
@@ -81,6 +83,13 @@ const SOLO = SOLO_ARG ? new Set(SOLO_ARG.split(',').map(x => x.trim()).filter(Bo
 const CONCURRENCIA = Math.max(1, Math.min(8, Number(arg('concurrencia', 4))));
 const MAX_SALTO = Math.max(1, Number(arg('max-salto', 25))) / 100;
 const UMBRAL = Number(arg('umbral', 2));
+/**
+ * Corridas seguidas que tiene que repetirse una SUBIDA mayor al tope para darla por buena
+ * (1-ene-2027, Alan). Sin esto el tope frenaba el mismo precio en todas las corridas: 78 productos
+ * llevaban de 3 a 9 corridas anunciándose hasta a la mitad de lo que costaban.
+ */
+const SALTO_CORRIDAS = Math.max(2, Number(arg('salto-corridas', 3)) || 3);
+const SALTO_TOLERANCIA = 0.10; // cuánto puede variar entre corridas y seguir siendo «el mismo precio»
 /**
  * Días de gracia de una publicación pausada en Mercado Libre antes de borrarla. Una pausa suele
  * ser falta de stock de unos días; si a los 5 sigue pausada, no va a volver y no tiene sentido
@@ -279,6 +288,18 @@ export function mismaPublicacion(p, r) {
   return !!((p.itemId && r.itemId === p.itemId) || (p.upId && r.upId === p.upId));
 }
 
+/**
+ * Cuántas corridas seguidas lleva este producto leyendo la misma subida por encima del tope,
+ * contando esta. 0 = no cuenta: es una bajada (una bajada falsa saldría como oferta y mandaría
+ * correos, así que siempre espera a Alan) o no es seguro que el enlace abra el mismo producto.
+ * La racha vive en la base (`_saltoPrecio`, `_saltoVeces`): solo avanza cuando se aplica.
+ */
+export function rachaSalto(p, precio, esElNuestro) {
+  if (!esElNuestro || !(p.precioML > 0) || !(precio > p.precioML)) return 0;
+  const igual = p._saltoPrecio > 0 && Math.abs(precio - p._saltoPrecio) / p._saltoPrecio <= SALTO_TOLERANCIA;
+  return igual ? (p._saltoVeces || 0) + 1 : 1;
+}
+
 // ── Principal ────────────────────────────────────────────────────────────────
 async function main() {
   const registradas = clavesDeDatos();
@@ -434,10 +455,19 @@ async function main() {
     if (!(r.precio > 0)) { fila.estado = 'sin_precio'; fila.detalle = 'la tarjeta no trae precio'; return fila; }
 
     if (base && Math.abs(r.precio - base) / base > MAX_SALTO) {
-      fila.estado = 'salto';
       fila.variacion = Math.round(100 * (r.precio - base) / base);
+      fila.saltoVeces = rachaSalto(p, r.precio, esElNuestro);
+      if (fila.saltoVeces >= SALTO_CORRIDAS) {
+        fila.estado = 'ok';
+        fila.saltoConfirmado = true;
+        fila.detalle = fmt(base) + ' → ' + fmt(r.precio) + ' (+' + fila.variacion + '%), confirmado en ' +
+          fila.saltoVeces + ' corridas seguidas';
+        return fila;
+      }
+      fila.estado = 'salto';
       fila.detalle = fmt(base) + ' → ' + fmt(r.precio) + ' (' + (fila.variacion > 0 ? '+' : '') + fila.variacion +
-        '%), más del ' + Math.round(MAX_SALTO * 100) + '% permitido: no se escribe';
+        '%), más del ' + Math.round(MAX_SALTO * 100) + '% permitido: no se escribe' +
+        (fila.saltoVeces ? ' (corrida ' + fila.saltoVeces + ' de ' + SALTO_CORRIDAS + ')' : '');
       return fila;
     }
     fila.estado = base === r.precio ? 'sin_cambio' : 'ok';
@@ -555,6 +585,8 @@ async function main() {
       const r = brutos[i];
 
       if (f.estado === 'error') { f.accion = 'ninguna (error de red)'; continue; }
+      // «Seguidas» es seguidas: cualquier otra lectura reinicia la cuenta. Un error de red no la toca.
+      if (!f.saltoVeces || f.estado !== 'salto') { delete p._saltoPrecio; delete p._saltoVeces; }
 
       // YA NO EXISTE: confirmado por un 404 del catálogo. Fuera de una, sin periodo de gracia:
       // un catálogo borrado en Mercado Libre no vuelve.
@@ -664,8 +696,11 @@ async function main() {
       if (!p.mlId && r.mlId) { p.mlId = r.mlId; p.mlIdFuente = 'link'; f.mlIdNuevo = r.mlId; }
 
       if (f.estado === 'salto' || f.estado === 'sin_precio') {
+        if (f.saltoVeces) { p._saltoPrecio = r.precio; p._saltoVeces = f.saltoVeces; }
         f.accion = f.estado === 'salto'
-          ? 'precio NO escrito (tope de salto) — revísalo a mano'
+          ? (f.saltoVeces
+            ? 'precio NO escrito (tope de salto) — se acepta solo si se repite (' + f.saltoVeces + '/' + SALTO_CORRIDAS + ')'
+            : 'precio NO escrito (tope de salto) — revísalo a mano')
           : 'sin precio en la tarjeta';
         continue;
       }
@@ -680,7 +715,8 @@ async function main() {
       p._precioLinkFecha = HOY;
       actualizarRachaML(p, { estado: 'actualizado', precioAntes: antes ?? r.precio }, HOY);
       if (f.estado === 'ok') {
-        f.accion = antes ? 'precio actualizado' : 'precio escrito por primera vez';
+        f.accion = f.saltoConfirmado ? 'precio actualizado (subida confirmada en ' + f.saltoVeces + ' corridas)'
+          : antes ? 'precio actualizado' : 'precio escrito por primera vez';
       } else {
         f.accion = 'sin cambio';
       }
@@ -840,6 +876,7 @@ async function main() {
   };
   muestra('💸 Bajaron de precio', filas.filter(f => f.estado === 'ok' && f.variacion < 0));
   muestra('📈 Subieron de precio', filas.filter(f => f.estado === 'ok' && f.variacion > 0));
+  muestra('✔ Subidas grandes confirmadas (ya se escriben)', filas.filter(f => f.saltoConfirmado));
   muestra('⚠ Fuera por el tope de salto (revísalos a mano)', filas.filter(f => f.estado === 'salto'));
   muestra('🔗 El enlace ya no abre su producto', filas.filter(f => LINK_MUERTO.has(f.estado)));
   muestra('🗑 Ya no existen en Mercado Libre (se borran)',

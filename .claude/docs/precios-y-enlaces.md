@@ -67,7 +67,7 @@
   fija `actualizarRachaML()` de `_ofertas.js`, la misma de siempre, para que una oferta se
   comporte igual venga de donde venga. Estados: `ok`, `sin_cambio`, `pausada`, `no_existe`,
   `tarjeta_defecto`, `link_roto`, `link_otro`, `salto`, `sin_precio`, `error`. Candados:
-  **tope de salto** (25%; lo que se pasa va al reporte y no se escribe); **freno de emergencia**
+  **tope de salto** (25%; lo que se pasa va al reporte y no se escribe, salvo una subida repetida 3 corridas); **freno de emergencia**
   (si no sale bien casi ninguno no se escribe nada y la corrida falla: si ML cambia esa página
   todo se vería roto a la vez, y un `link_roto` retira enlaces); un `error` de red o un 5xx nunca
   pausa, borra ni retira nada; `link_roto`/`link_otro`/`tarjeta_defecto` se confirman en DOS
@@ -160,7 +160,14 @@
 ## Un precio cambió más de 25% y no se escribió: qué hacer
 
 Queda como `salto` en `scripts/precios-link-report.json`. Primero abrir el enlace y comprobar que sea el mismo
-producto: casi siempre un salto así es un enlace que abre otra cosa.
+producto: una bajada así suele ser un enlace que abre otra cosa o un vendedor dudoso; una subida casi siempre es real.
+
+**Las subidas repetidas entran solas (1-ene-2027, decisión de Alan).** Si el enlace abre exactamente el mismo producto
+(mismo `mlId`, o `itemId`/`upId` en los UP) y la misma subida, con 10% de margen, sale en 3 corridas seguidas con
+`--aplicar`, la tercera la escribe. Antes el tope frenaba el mismo precio para siempre: ese día había 78 productos con 3
+a 9 corridas anunciándose hasta a la mitad de lo que costaban. La cuenta vive en la base (`_saltoPrecio`,
+`_saltoVeces`); un error de red no la toca y cualquier otra lectura la reinicia. **Las bajadas nunca entran solas**:
+saldrían como oferta y mandarían correos. Tampoco las que abren otra ficha. Se ajusta con `--salto-corridas=N`.
 
 - **Si el precio es real:** solo ese producto, `node scripts/precios-por-link.mjs --solo=<categoria>:<id> --max-salto=<N> --aplicar`;
   o capturarlo en el Centro y aplicarlo con `forzar` (ver `editar-productos.md`).
