@@ -2001,7 +2001,7 @@ export const CATEGORIAS = {
       firma: ['coleccion', 'piezas', 'estilo'],
     },
   },
-  /* SILLAS (1-ene-2027): de oficina y gamer; alta manual por ficha de catálogo + enlace de Alan. Las de comedor van
+  /* SILLAS (1-ene-2027): gamer, oficina, Acapulco, visita, plegables y camping; alta manual por ficha de catálogo + enlace de Alan. Las de comedor van
      aparte. Dominio de ML: MLM-OFFICE_CHAIRS; rankings MLM447782 (gamer) y MLM437196 (oficina). Sin `descubrir` todavía. */
   hogar_sillas: { titulo: 'Sillas', file: 'hogar/sillas/index.html', varName: 'productos' },
   hogar_salas: {
