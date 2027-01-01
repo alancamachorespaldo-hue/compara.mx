@@ -89,6 +89,7 @@ como páginas ni enlazarlos.
 | Vitamina D | `/suplementos/vitamina-d/` | `PRODUCTOS` |
 | Motos | `/motos/` | `productos` (sin ficha de catálogo: ver `listados-y-tarjetas.md`) |
 | Lentes de sol | `/lentes-de-sol/` | `productos` (alta con `alta-lentesworld.mjs`) |
+| LEGO | `/lego/` | `productos` (con ficha de catálogo; aún sin bloque `descubrir`) |
 | Celulares | `/celulares/`, `/celulares/iphone/`, `/celulares/android/` | — |
 | Ofertas (todas las categorías) | `/ofertas/` | — (la arma `generar-ofertas.js`) |
 

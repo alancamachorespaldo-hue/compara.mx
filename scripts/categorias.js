@@ -87,6 +87,9 @@ export const CATEGORIAS = {
   // Lentes de sol (29-dic-2026): se dan de alta con alta-lentesworld.mjs, no desde la bandeja.
   lentes_sol: { titulo: 'Lentes de sol', file: 'lentes-de-sol/index.html', varName: 'productos' },
   motos: { titulo: 'Motos', file: 'motos/index.html', varName: 'productos' },
+  /* LEGO (1-ene-2027): alta manual por ficha de catálogo + enlace de Alan. Todavía sin bloque `descubrir`:
+     falta medir en la API su dominio y sus atributos antes de declararlo. */
+  lego: { titulo: 'LEGO', file: 'lego/index.html', varName: 'productos' },
   // ── Cómputo ────────────────────────────────────────────────────────────────
   laptops: {
     titulo: 'Laptops', file: 'laptops/index.html', varName: 'productos',
