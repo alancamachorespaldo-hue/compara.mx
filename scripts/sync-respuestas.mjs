@@ -65,6 +65,7 @@ const CLAVE = {
   lavadoras:               { spec: 'capacidadKg', nombre: 'la capacidad', unidad: ' kg', rango: [3, 30], planas: true },
   // ollas sin característica: unas se miden en litros, otras en tazas y varias fichas traen cuartos de galón
   motos:                   { spec: 'cilindrada', nombre: 'la cilindrada', unidad: ' cc', rango: [50, 700] },
+  hogar_sillas:            { spec: 'pesoMaxKg', nombre: 'el peso que aguanta', unidad: ' kg', rango: [60, 250] },
   lego:                    { spec: 'piezas', nombre: 'el número de piezas', unidad: ' piezas', rango: [10, 12000] },
   proteina:                { spec: 'contenidoGramos', nombre: 'el tamaño del bote', unidad: ' g', rango: [100, 6000] },
   creatina:                { spec: 'contenidoGramos', nombre: 'el tamaño del bote', unidad: ' g', rango: [30, 3000] },
