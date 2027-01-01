@@ -143,7 +143,7 @@ if (orden === 'preparar') {
     const p = lote.productos.find(x => x.id === id && x.estado === 'con_enlace');
     if (!p) { console.log(`  ⚠ ${id}: no está en espera`); continue; }
     const a = { _DOMAIN: p.dominio }; p._mlAtributos = {};
-    for (const s of attrs) { const k = s.indexOf(':'); const par = pares[Number(s.slice(0, k))]; if (par) { a[par[1]] = s.slice(k + 1); p._mlAtributos[par[0]] = s.slice(k + 1); } }
+    for (const s of attrs) { const k = s.indexOf(':'); const par = pares[Number(s.slice(0, k))]; if (par) { a[par[1]] = s.slice(k + 1).replace(/^(\d{1,3}),(\d{3})(?=\s*(W|mL|mAh)$)/, '$1$2'); /* «1,500 W»: la coma de millares hacía perder la potencia */ p._mlAtributos[par[0]] = s.slice(k + 1); } }
     p.especs = mapearEspecs(a, cfg);
     // Las dos claves con las que las páginas de celulares buscan a qué modelo pertenece.
     if (cat.tipo === 'familias') { if (a.MODEL) p.especs.modeloML = a.MODEL; if (a.LINE) p.especs.lineaML = a.LINE; }
