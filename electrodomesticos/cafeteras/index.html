@@ -4768,6 +4768,42 @@ const productos = [
     especs: { capacidad: "6 L", tecnologia: "Automática", programable: "No", tazas: "40", filtro: "Permanente", tipo: "Percoladora" },
     _mlCheckedAt: null,
   },
+  {
+    id: 134,
+    nombre: "Cafetera de sifón eléctrica Taurus S-Brewer 2000 900 ml",
+    marca: "Taurus",
+    linkML: "https://meli.la/1mgtPpi",
+    linkAmz: null,
+    mlId: null,
+    precioML: 1172,
+    vendidos: 50,
+    precioAmz: null,
+    activo: null,
+    estadoML: null,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_902531-MLA109762532843_032026-F.jpg",
+    estrellas: 4.3,
+    resenas: null,
+    especs: { tipo: "Sifón", capacidad: "900 mL", potencia: "900 W", tecnologia: "Semi automática", bebidas: "Americano", programable: "No", tazas: "8", filtro: "Permanente" },
+    _mlCheckedAt: null,
+  },
+  {
+    id: 135,
+    nombre: "Cafetera de sifón manual de vidrio 600 ml",
+    marca: null,
+    linkML: "https://meli.la/2bw1tPz",
+    linkAmz: null,
+    mlId: null,
+    precioML: 796,
+    vendidos: 50,
+    precioAmz: null,
+    activo: null,
+    estadoML: null,
+    imagen: "https://http2.mlstatic.com/D_NQ_NP_969383-CBT93310769312_092025-F.jpg",
+    estrellas: 4.6,
+    resenas: null,
+    especs: { tipo: "Sifón", capacidad: "600 mL", tecnologia: "Manual", tazas: "5" },
+    _mlCheckedAt: null,
+  },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&(x.tienda==='honor'||x.tienda==='xiaomi'||x.tienda==='lentesworld')&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
 
@@ -4811,7 +4847,7 @@ productos.push(
   var precio = function (p) { return p.linkML ? num(p.precioML) : null; };
   var MARCAS = { 'delonghi de mexico': "De'Longhi", 'cozéchic': 'Cozechic', 'sangkee': 'SANGKEE', 'koblenz eléctrica': 'Koblenz' };
   var marca = function (p) { var m = (p.marca || '').trim(); if (/^marca-\d+$/i.test(m)) return null; return MARCAS[m.toLowerCase()] || m || null; };
-  var TIPOS = { 'Espresso': 'Espresso', 'Goteo': 'Goteo', 'Cápsulas': 'Cápsulas', 'Percoladora': 'Percoladora', 'Molinillo': 'Molinillo (accesorio)' };
+  var TIPOS = { 'Espresso': 'Espresso', 'Goteo': 'Goteo', 'Cápsulas': 'Cápsulas', 'Percoladora': 'Percoladora', 'Sifón': 'Sifón', 'Molinillo': 'Molinillo (accesorio)' };
   /* El nombre manda cuando la ficha no trae el tipo o lo contradice: hay urnas y percoladoras
      dadas de alta como espresso o goteo. Lo que el nombre no aclara se queda sin dato. */
   var tipo = function (p) {
