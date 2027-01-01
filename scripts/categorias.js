@@ -1073,9 +1073,8 @@ export const CATEGORIAS = {
         'tablet android', 'tablet con teclado', 'tablet 11 pulgadas', 'xiaomi pad',
         'tablet para niños', 'tablet con lapiz',
       ],
-      // El ranking de /highlights necesita el id de categoría de Tablets; aún sin confirmar,
-      // así que de momento el descubrimiento va por términos (fuente=busqueda). Al confirmarlo,
-      // agregar aquí categoriasML: ['MLM…'].
+      // Computación > Tablets y Accesorios > Tablets (confirmada el 31-dic-2026 en /categories).
+      categoriasML: ['MLM82070'],
       dominios: ['MLM-TABLETS'],
       mapa: {
         OS_NAME: 'so',
