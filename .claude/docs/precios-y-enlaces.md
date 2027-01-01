@@ -57,7 +57,7 @@
 
 ## La corrida de precios
 
-- `precios-por-link.mjs [--todas|--categoria=a,b] [--aplicar] [--concurrencia=4] [--max-salto=25]
+- `precios-por-link.mjs [--todas|--categoria=a,b] [--aplicar] [--concurrencia=4] [--max-salto=60]
   [--umbral=2] [--dias-gracia=5] [--forzar]` — **la corrida de datos**. Abre la página de cada
   enlace de afiliado con `resolverAfiliado()` y de ahí saca el precio y la salud del enlace; al
   que queda en duda le pregunta al catálogo por `/products/{id}` (que sí responde) para separar
@@ -67,7 +67,7 @@
   fija `actualizarRachaML()` de `_ofertas.js`, la misma de siempre, para que una oferta se
   comporte igual venga de donde venga. Estados: `ok`, `sin_cambio`, `pausada`, `no_existe`,
   `tarjeta_defecto`, `link_roto`, `link_otro`, `salto`, `sin_precio`, `error`. Candados:
-  **tope de salto** (25%; lo que se pasa va al reporte y no se escribe, salvo una subida repetida 3 corridas); **freno de emergencia**
+  **tope de salto** (60%; lo que se pasa va al reporte y no se escribe, salvo una subida repetida 3 corridas); **freno de emergencia**
   (si no sale bien casi ninguno no se escribe nada y la corrida falla: si ML cambia esa página
   todo se vería roto a la vez, y un `link_roto` retira enlaces); un `error` de red o un 5xx nunca
   pausa, borra ni retira nada; `link_roto`/`link_otro`/`tarjeta_defecto` se confirman en DOS
@@ -157,7 +157,14 @@
   página es la tarjeta destacada con el producto y su precio, y de ahí lo saca `resolverAfiliado()`.
   El `mlId` se pega a mano en el Centro o sale del propio enlace.
 
-## Un precio cambió más de 25% y no se escribió: qué hacer
+## Un precio cambió más de 60% y no se escribió: qué hacer
+
+**El tope es 60% desde el 1-ene-2027 (decisión de Alan); antes era 25%.** Se lanzaba unas veces con 25 y otras con 60, así
+que los cambios de 25 a 60% se quedaban esperando y salían todos juntos en la siguiente corrida de 60: el 29-dic fueron 152. No
+se quitó del todo porque una oferta falsa se anunciaría y mandaría correos: ese día unos AirPods 5 de $2,859 aparecieron a $492.
+
+La lista de frenados, con enlace y clave `categoria:id`, sale en el resumen de la corrida de GitHub (`resumen-saltos.mjs`): Alan la
+lee en el celular. No hacer nada es seguro: el sitio conserva el precio anterior.
 
 Queda como `salto` en `scripts/precios-link-report.json`. Primero abrir el enlace y comprobar que sea el mismo
 producto: una bajada así suele ser un enlace que abre otra cosa o un vendedor dudoso; una subida casi siempre es real.

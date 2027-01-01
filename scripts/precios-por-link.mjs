@@ -29,7 +29,7 @@
  *          sin_precio · error
  *
  * CANDADOS (ninguno es opcional):
- *   · Tope de salto (--max-salto, 25%): un precio que se aleja más de eso del guardado NO se
+ *   · Tope de salto (--max-salto, 60%): un precio que se aleja más de eso del guardado NO se
  *     escribe; va al reporte para mirarlo a mano. Mismo criterio que sync-guias-precios.js.
  *     EXCEPCIÓN: una SUBIDA que se repite --salto-corridas (3) corridas seguidas, con el enlace
  *     abriendo exactamente el mismo producto, sí se escribe (ver rachaSalto). Una bajada, nunca.
@@ -81,7 +81,7 @@ const CATS_ARG = (arg('categoria', '') || '').split(',').filter(Boolean);
 const SOLO_ARG = process.argv.find(a => a.startsWith('--solo='))?.slice(7);
 const SOLO = SOLO_ARG ? new Set(SOLO_ARG.split(',').map(x => x.trim()).filter(Boolean)) : null;
 const CONCURRENCIA = Math.max(1, Math.min(8, Number(arg('concurrencia', 4))));
-const MAX_SALTO = Math.max(1, Number(arg('max-salto', 25))) / 100;
+const MAX_SALTO = Math.max(1, Number(arg('max-salto', 60))) / 100;
 const UMBRAL = Number(arg('umbral', 2));
 /**
  * Corridas seguidas que tiene que repetirse una SUBIDA mayor al tope para darla por buena

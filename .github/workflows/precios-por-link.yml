@@ -36,8 +36,8 @@ on:
       max_salto:
         description: 'Tope de variación permitida, en % (lo que se pase se reporta y no se escribe)'
         type: choice
-        default: '25'
-        options: ['15', '25', '40', '60']
+        default: '60'
+        options: ['60', '25']
 
 # Un solo workflow de datos a la vez: todos escriben scripts/merged-admin.json. Sin esto, dos
 # corridas traslapadas publican la base con marcas de conflicto (16-nov-2026). Nada de git stash.
@@ -71,7 +71,7 @@ jobs:
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
           CATEGORIA: ${{ inputs.categoria || 'all' }}
           APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
-          MAX_SALTO: ${{ inputs.max_salto || '25' }}
+          MAX_SALTO: ${{ inputs.max_salto || '60' }}
         # El script trae su propio freno: si no sale bien casi ninguno, no escribe nada y falla.
         # Eso es lo que queremos — antes que publicar 1,200 precios raros, que se caiga la corrida.
         run: |
@@ -347,7 +347,6 @@ jobs:
             if (r.frenado) l.push('> ⛔ **Freno de emergencia: no se escribió nada en la base.** Casi nada se resolvió bien; revisa scripts/precios-link-report.json.', '');
             if (r.api && r.api.viva) l.push('> ✅ **La API de Mercado Libre volvió a responder 200.** Se puede retomar ml-update.js y volver a programar update-prices.yml.', '');
             else l.push('> La API de Mercado Libre sigue cerrada (/products/{id}/items → ' + ((r.api && r.api.status) || 'sin respuesta') + ').', '');
-            if (t.salto) l.push('Los ' + t.salto + ' que se pasaron del tope están en el reporte y en el Centro de Control, para revisarlos a mano.');
             try {
               const v = JSON.parse(fs.readFileSync('./scripts/enlaces-revividos-report.json', 'utf8'));
               if (v.generado.slice(0, 10) === new Date().toISOString().slice(0, 10)) {
@@ -360,6 +359,12 @@ jobs:
             } catch (e) { l.push('', 'No se pudo leer el reporte de enlaces revividos: ' + e.message); }
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, l.join('\n') + '\n');
           "
+
+      # Con su enlace, para que Alan los abra desde el celular.
+      - name: Lista de precios frenados por el tope
+        if: always()
+        continue-on-error: true
+        run: node scripts/resumen-saltos.mjs
 
       - name: Commit y push si hay cambios
         run: |
