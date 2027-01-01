@@ -3,7 +3,7 @@
  * precios-a-su-hora.mjs — lanza la corrida de precios por enlace a las 7:00, 13:00 y 20:00 de CDMX (1-ene-2027, Alan).
  *
  * Los precios cambian varias veces al día y GitHub entrega sus crons con horas de retraso, así que la despierta
- * la tarea de Windows «Comparalo - corridas de precios» (cada media hora), igual que a la pasada de redes. Si la
+ * la tarea de Windows «Comparalo - corridas de precios» (y su «repaso», cada media hora), igual que a la pasada de redes. Si la
  * computadora está apagada, precios-respaldo.yml corre esto mismo desde GitHub: llega tarde, pero llega.
  * La regla es una sola para los dos: si la última hora fija ya pasó y nadie ha lanzado esa corrida, se lanza.
  * Una lanzada a mano desde media hora antes cuenta como esa; una que falló también, porque insistir alarga los

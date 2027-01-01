@@ -56,9 +56,10 @@
 
 ## Las tres corridas de precios (1-ene-2027, decisión de Alan)
 
-A las 7:00, 13:00 y 20:00 CDMX, porque los precios cambian varias veces al día. Las lanza la tarea de Windows «Comparalo - corridas de
-precios», que cada media hora corre `scripts/precios-a-su-hora.mjs`: si la última hora fija ya pasó y nadie la ha lanzado, la lanza.
-Las horas se cambian en `HORAS` de ese script y en ningún otro lado. Necesita la computadora encendida y la sesión iniciada (el acceso de
+A las 7:00, 13:00 y 20:00 CDMX, porque los precios cambian varias veces al día. Las lanzan dos tareas de Windows,
+«Comparalo - corridas de precios» (a esas horas, en UTC para que el horario de verano de Juárez no las mueva) y «… (repaso)» (cada
+media hora, por si se perdió una). Las dos corren `scripts/precios-a-su-hora.mjs`: si la última hora fija ya pasó y nadie la ha lanzado, la lanza.
+Para cambiar las horas: `HORAS` de ese script y los disparadores de la primera tarea. Necesita la computadora encendida y la sesión iniciada (el acceso de
 `gh` vive ahí); si no, `precios-respaldo.yml` la lanza tarde. Su cuaderno es `scripts/.precios-hora.log`.
 Con tres al día, lo que se confirma «en 2 o 3 corridas» (enlaces muertos, subidas repetidas) se resuelve el mismo día.
 
