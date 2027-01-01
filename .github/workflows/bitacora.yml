@@ -1,0 +1,52 @@
+name: Bitácora de corridas
+
+# Al terminar cada corrida de datos deja su resultado en el issue «Bitácora de corridas» del mes: a Alan le
+# llega la notificación de GitHub, también cuando falla. Va aparte para no poder tumbar ninguna corrida.
+# Una corrida nueva se agrega aquí por su `name:` y en COMMITS de scripts/bitacora.mjs.
+# «Revisión de precios» no está: contesta en su propia lista y serían dos avisos por lo mismo.
+
+on:
+  workflow_run:
+    workflows:
+      - Precios por enlace de afiliado
+      - Precios de HONOR, Xiaomi y LentesWorld
+      - Publicar productos nuevos
+      - Aplicar cambios de producto (Centro)
+      - Publicar ofertas de HONOR
+    types: [completed]
+  # Temu se corre en la computadora: su aviso sale cuando se suben sus precios.
+  push:
+    branches: [main]
+    paths: ['scripts/temu/precios-report.json']
+
+permissions:
+  contents: read
+  issues: write
+
+# En fila y sin cancelar, para que dos a la vez no creen dos bitácoras.
+concurrency:
+  group: bitacora
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 200
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Escribir el resultado en la bitácora
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOMBRE: ${{ github.event.workflow_run.name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          INICIO: ${{ github.event.workflow_run.run_started_at }}
+          FIN: ${{ github.event.workflow_run.updated_at }}
+          URL: ${{ github.event.workflow_run.html_url }}
+          TEMU: ${{ github.event_name == 'push' && '--temu' || '' }}
+        run: node scripts/bitacora.mjs $TEMU --aplicar

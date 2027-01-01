@@ -37,6 +37,7 @@
 | Archivo | Cuándo corre | Detalle en |
 |---|---|---|
 | `precios-por-link.yml` | manual; Alan lo lanza dos veces al día | `precios-y-enlaces.md` |
+| `bitacora.yml` | solo, al terminar cada corrida de precios o de productos, y al subir los de Temu | esta página |
 | `revision-precios.yml` | al marcar Alan «Enviar» en la lista «Revisar N precios», o al cerrarla; a mano solo rearma la lista | `precios-y-enlaces.md` |
 | `precios-honor.yml` (HONOR, Xiaomi y LentesWorld) | diario, 16:17 UTC, y manual | `tiendas-honor-xiaomi-lentes.md` |
 | `publicar-honor.yml` | manual, con el JSON del Centro | `tiendas-honor-xiaomi-lentes.md` |
@@ -52,3 +53,10 @@
 | `sync-productos.yml` | al cambiar `productos.json` o `merged-admin.json` | `paginas-y-datos.md` |
 | `check-site.yml` | en cada push y PR | `CLAUDE.md` |
 | `revisar-disponibilidad.yml` | dormido | `precios-y-enlaces.md` |
+
+## La bitácora de corridas (1-ene-2027, pedida por Alan)
+
+Un issue por mes, «Bitácora de corridas · mes», asignado a Alan: cada corrida deja un comentario y GitHub le avisa, también si falló.
+Lo escribe `scripts/bitacora.mjs` comparando la base antes y después del commit de esa corrida. Un workflow nuevo se agrega en
+`bitacora.yml` (por su `name:`) y en `COMMITS`. No van ahí las redes, la analítica ni los chequeos: serían decenas de avisos al día.
+Sin enlaces de afiliado, porque llega por correo; por lo mismo la lista de revisión enlaza la ficha de Mercado Libre y no el `meli.la`.

@@ -27,12 +27,20 @@ const MINIMO = 60;          // % de cambio desde el que se le pregunta: el mismo
 export const TOLERANCIA = 0.10; // cuánto puede moverse el precio y seguir siendo el que vio Alan
 const pesos = n => '$' + Math.round(n).toLocaleString('es-MX');
 // Los nombres los escriben los vendedores: sin esto un «@alguien» mandaría un correo a un extraño.
-const limpio = s => String(s || '').replace(/https?:\/\/|www\./gi, ' ').replace(/[|<>\[\]()`*_@#\\\r\n]/g, ' ').replace(/\s+/g, ' ').slice(0, 70).trim();
+export const limpio = s => String(s || '').replace(/https?:\/\/|www\./gi, ' ').replace(/[|<>\[\]()`*_@#\\\r\n]/g, ' ').replace(/\s+/g, ' ').slice(0, 70).trim();
 export const igual = (a, b) => a > 0 && b > 0 && Math.abs(a - b) / b <= TOLERANCIA;
 const buscar = (db, clave) => {
   const i = clave.indexOf(':');
   return (db[clave.slice(0, i)] || []).find(p => String(p.id) === clave.slice(i + 1));
 };
+
+/** La ficha en Mercado Libre, SIN enlace de afiliado: la lista llega por correo y un `meli.la` ahí se juega la cuenta. */
+export function fichaDe(f, p) {
+  const ml = f.mlIdEnLink || f.mlId;
+  if (ml) return 'https://www.mercadolibre.com.mx/p/' + ml;
+  if (p.upId) return 'https://www.mercadolibre.com.mx/up/' + p.upId;
+  return p.itemId ? 'https://articulo.mercadolibre.com.mx/' + String(p.itemId).replace(/^MLM-?/, 'MLM-') : null;
+}
 
 /** Los frenados que siguen sin resolver: ni pausados, ni rechazados, ni con otro precio ya escrito. */
 export function pendientes(reporte, db) {
@@ -41,7 +49,7 @@ export function pendientes(reporte, db) {
     const p = buscar(db, f.categoria + ':' + f.id);
     return p && !p.pausaML && p.activo !== false && !p._eliminado && p.linkML === f.linkML
       && p.precioML === f.precioEnSitio && !igual(f.precioEnLink, p._saltoRechazado);
-  }).sort((a, b) => a.variacion - b.variacion);
+  }).sort((a, b) => a.variacion - b.variacion).map(f => ({ ...f, ficha: fichaDe(f, buscar(db, f.categoria + ':' + f.id)) }));
 }
 
 const ACCIONES = { aprobar: 'a', rechazar: 'r', pausar: 'p' };
@@ -103,7 +111,7 @@ export function armarCuerpo(casos, previo = new Map()) {
     const antes = previo.get(clave);
     const caja = a => (antes && antes.precio === f.precioEnLink && antes.marcadas.has(a) ? '[x]' : '[ ]');
     const fin = a => ` <!-- ${a} ${clave} ${f.precioEnLink} -->`;
-    const nombre = /^https:\/\/[\w./-]+$/.test(f.linkML || '') ? `[${limpio(f.nombre)}](${f.linkML})` : limpio(f.nombre);
+    const nombre = /^https:\/\/[\w./-]+$/.test(f.ficha || '') ? `[${limpio(f.nombre)}](${f.ficha})` : limpio(f.nombre);
     const baja = f.variacion < 0;
     l.push('---', `### ${conserva ? numero(f, i) : i + 1}. ${nombre}`, '',
       `${baja ? '🔻 Baja' : '🔺 Sube'} **${Math.abs(f.variacion)}%**: de ${pesos(f.precioEnSitio)} a **${pesos(f.precioEnLink)}**`, '');
