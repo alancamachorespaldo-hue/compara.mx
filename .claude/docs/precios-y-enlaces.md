@@ -169,13 +169,17 @@ lee en el celular. No hacer nada es seguro: el sitio conserva el precio anterior
 ### La lista de revisión en GitHub (1-ene-2027)
 
 Si hay casos, la corrida crea un issue «Revisar N precios» con casillas y se lo asigna a Alan: GitHub le manda el correo, así que su
-dirección no está en el repo. Marca aprobar, rechazar o pausar y **cierra el issue**; eso lanza `revision-precios.yml`.
-- **Aprobar** reabre el enlace y escribe solo si el precio sigue a ±10% del que vio. Una bajada aprobada de más de 60% entra sin
+dirección no está en el repo. Marca aprobar, rechazar o pausar y al final **«Enviar mis respuestas»** (cerrar el issue también sirve); eso lanza
+`revision-precios.yml`. La casilla se agregó porque Alan marcó todo en el celular, no vio el botón de cerrar y nada se aplicó.
+- **Aprobar** reabre el enlace y escribe si el precio sigue a ±10% del que vio, o si quedó entre el del sitio y ese. Una bajada aprobada de más de 60% entra sin
   anunciarse como oferta y con el histórico desde hoy: casi siempre el precio anterior era de un vendedor caro.
+- **Otro precio:** lo escribe en un comentario, `2 = 3500` (número de la lista = precio), y manda sobre la casilla. Se pone el suyo si
+  el enlace abre ese producto a la venta, aunque aquí se lea otro; la corrida siguiente puede volver a cambiarlo. Muy lejos de los
+  dos precios conocidos no entra (dedazo). Solo cuentan los comentarios del dueño.
 - **Rechazar** guarda `_saltoRechazado`: no se vuelve a preguntar ni se confirma solo mientras siga ese precio.
 - **Pausar** es una pausa a mano. Sin marcar: se vuelve a preguntar en la siguiente corrida.
 - Solo una lista con casos nuevos manda correo; si son los mismos, se pone al día la que está abierta y conserva las casillas.
-- Exige que la haya creado el robot y que la cierre el dueño: el repo es público. Si algo falla, la reabre y lo dice ahí.
+- Exige que la haya creado el robot y que la envíe el dueño: el repo es público. Si algo falla, la reabre y lo dice ahí.
 - `rehacer-sitio.mjs` toma los pasos de `precios-por-link.yml`, sin correos ni redes: un paso nuevo se agrega solo allá.
 
 Queda como `salto` en `scripts/precios-link-report.json`. Primero abrir el enlace y comprobar que sea el mismo

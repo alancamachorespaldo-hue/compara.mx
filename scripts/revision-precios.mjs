@@ -3,12 +3,12 @@
  * revision-precios.mjs — Alan decide desde el celular los precios que frenó el tope (1-ene-2027).
  *
  * La corrida crea un issue con una lista de casillas y se lo asigna: GitHub le manda el correo, así
- * que ninguna dirección queda en el repo. Alan marca aprobar, rechazar o pausar y CIERRA el issue:
- * el cierre lanza .github/workflows/revision-precios.yml, que corre `resolver`.
- * Es al cerrar y no en cada casilla, porque cada casilla sería una corrida más en la fila de datos.
+ * que ninguna dirección queda en el repo. Alan marca aprobar, rechazar o pausar y al final la casilla
+ * «Enviar» (o cierra el issue): eso lanza .github/workflows/revision-precios.yml, que corre `resolver`.
+ * Si el precio que ve es otro, lo escribe en un comentario: «2 = 3500» (número de la lista = precio).
  *
  *   node scripts/revision-precios.mjs publicar [--aplicar]
- *   node scripts/revision-precios.mjs resolver --cuerpo=archivo.md [--salida=resultado.md] [--aplicar]
+ *   node scripts/revision-precios.mjs resolver --cuerpo=archivo.md [--comentarios=archivo.txt] [--salida=resultado.md] [--aplicar]
  *
  * Sin --aplicar no escribe ni en la base ni en GitHub. Después de `resolver --aplicar` hay que correr
  * rehacer-sitio.mjs. `publicar` usa `gh` (GH_TOKEN en GitHub).
@@ -47,26 +47,57 @@ export function pendientes(reporte, db) {
 const ACCIONES = { aprobar: 'a', rechazar: 'r', pausar: 'p' };
 const MARCA = /^\s*[-*] \[([ xX])\].*<!-- (a|r|p) ([\w]+:[\w.-]+) (\d+(?:\.\d+)?) -->\s*$/;
 
-/** Casillas del issue → Map clave → { precio, marcadas:Set }. Lo que no tenga su marca se ignora. */
+/** Casillas del issue → Map clave → { precio, n, marcadas:Set }. Lo que no tenga su marca se ignora. */
 export function leerCuerpo(texto) {
   const m = new Map();
+  let n = 0;
   for (const linea of String(texto || '').split(/\r?\n/)) {
+    const titulo = /^### (\d+)\. /.exec(linea);
+    if (titulo) n = Number(titulo[1]);
     const x = MARCA.exec(linea);
     if (!x) continue;
     const [, caja, accion, clave, precio] = x;
-    const e = m.get(clave) || { precio: Number(precio), marcadas: new Set() };
+    const e = m.get(clave) || { precio: Number(precio), n, marcadas: new Set() };
     if (caja !== ' ') e.marcadas.add(accion);
     m.set(clave, e);
   }
   return m;
 }
 
+/**
+ * Precios escritos en los comentarios: «2 = 3500», «2: $3,500», «#2 3500 pesos»; si la lista tiene un solo
+ * producto basta el precio. Vale el último de cada uno. Un renglón con números que no se entiende se devuelve
+ * en `raros`, para decírselo en vez de ignorarlo.
+ */
+export function leerEscritos(texto, cuerpo) {
+  const casos = [...leerCuerpo(cuerpo)];
+  const precios = new Map(), raros = [];
+  const num = '(\\d{1,3}(?:,\\d{3})+(?:\\.\\d{1,2})?|\\d+(?:\\.\\d{1,2})?)';
+  const fin = '\\s*(?:pesos|mxn)?\\.?\\s*$';
+  const conNumero = new RegExp('^\\s*#?(\\d{1,2})(?:\\s*[:=)-]\\s*|\\.\\s+|\\s+)\\$?\\s*' + num + fin, 'i');
+  const solo = new RegExp('^\\s*\\$?\\s*' + num + fin, 'i');
+  for (const linea of String(texto || '').split(/\r?\n/)) {
+    const x = conNumero.exec(linea), y = !x && casos.length === 1 ? solo.exec(linea) : null;
+    const caso = x ? casos.find(([, e]) => e.n === Number(x[1])) : y ? casos[0] : null;
+    const precio = Number((x ? x[2] : y ? y[1] : '').replace(/,/g, ''));
+    if (caso && precio > 0) precios.set(caso[0], precio);
+    else if (/\d/.test(linea)) raros.push(limpio(linea));
+  }
+  return { precios, raros };
+}
+
+const ENVIAR = '- [ ] 📨 **Enviar mis respuestas**';
+
 export function armarCuerpo(casos, previo = new Map()) {
   const l = ['Estos precios cambiaron más de ' + MINIMO + '% y **no se escribieron**: el sitio conserva el anterior.', '',
     '1. Toca el nombre y revisa que sea el mismo producto, nuevo y de un vendedor confiable.',
     '2. Marca **una** casilla en cada uno.',
-    '3. Cuando termines, toca **Close issue** (Cerrar) al final de la página. Ahí se aplica todo.', '',
+    '3. ¿Ves **otro precio**? Escríbelo en un comentario, hasta abajo: el número del producto, un igual y el precio. Por ejemplo `2 = 3500`. Ese precio manda sobre la casilla.',
+    '4. Al final marca **Enviar mis respuestas**. Hasta ese momento no se aplica nada.', '',
     'Lo que dejes sin marcar no cambia y te lo vuelvo a preguntar en la siguiente corrida.', ''];
+  // Al poner al día una lista abierta cada producto conserva su número: puede haber comentarios que lo citan.
+  const numero = (f, i) => previo.get(f.categoria + ':' + f.id)?.n || i + 1;
+  const conserva = casos.every(f => previo.get(f.categoria + ':' + f.id)?.n);
   casos.forEach((f, i) => {
     const clave = f.categoria + ':' + f.id;
     const antes = previo.get(clave);
@@ -74,7 +105,7 @@ export function armarCuerpo(casos, previo = new Map()) {
     const fin = a => ` <!-- ${a} ${clave} ${f.precioEnLink} -->`;
     const nombre = /^https:\/\/[\w./-]+$/.test(f.linkML || '') ? `[${limpio(f.nombre)}](${f.linkML})` : limpio(f.nombre);
     const baja = f.variacion < 0;
-    l.push('---', `### ${i + 1}. ${nombre}`, '',
+    l.push('---', `### ${conserva ? numero(f, i) : i + 1}. ${nombre}`, '',
       `${baja ? '🔻 Baja' : '🔺 Sube'} **${Math.abs(f.variacion)}%**: de ${pesos(f.precioEnSitio)} a **${pesos(f.precioEnLink)}**`, '');
     if (f.mlId && f.mlIdEnLink && f.mlId !== f.mlIdEnLink) l.push('⚠ El enlace abre otra ficha: **' + limpio(f.tituloEnLink) + '**', '');
     if (f.saltoVeces) l.push(`Lleva ${f.saltoVeces} de 3 corridas con este precio; a la tercera se escribe solo.`, '');
@@ -82,16 +113,23 @@ export function armarCuerpo(casos, previo = new Map()) {
       `- ${caja('r')} ❌ **Rechazar**: dejar ${pesos(f.precioEnSitio)} y no volver a preguntar por este precio${fin('r')}`,
       `- ${caja('p')} ⏸ **Pausar**: quitar el producto del sitio${fin('p')}`, '');
   });
+  l.push('---', ENVIAR, '');
   return l.join('\n') + '\n';
 }
 
 /** Qué hacer con lo marcado. Dos casillas en el mismo producto no se adivinan: se deja como está. */
-export function decisiones(cuerpo, db) {
+export function decisiones(cuerpo, db, escritos = new Map()) {
   const d = { aprobar: [], rechazar: [], pausar: [], dudosas: [], sinMarcar: [] };
   for (const [clave, e] of leerCuerpo(cuerpo)) {
     const p = buscar(db, clave);
     const x = { clave, precio: e.precio, p, nombre: limpio(p?.nombre || clave) };
     if (!p || p.activo === false || p._eliminado) d.dudosas.push({ ...x, motivo: 'ya no está en el sitio' });
+    else if (escritos.has(clave)) {
+      // Un dedazo (350 por 3500) se publicaría como ofertón: lo que se sale mucho de los dos precios no entra.
+      const v = escritos.get(clave), ref = [e.precio, p.precioML].filter(n => n > 0);
+      if (v < Math.min(...ref) * 0.4 || v > Math.max(...ref) * 2.5) d.dudosas.push({ ...x, motivo: `escribiste ${pesos(v)} y se aleja demasiado de los otros precios; si es correcto, dile a Claude Code` });
+      else d.aprobar.push({ ...x, precio: v, escrito: true });
+    }
     else if (!e.marcadas.size) d.sinMarcar.push(x);
     else if (e.marcadas.size > 1) d.dudosas.push({ ...x, motivo: 'marcaste más de una casilla' });
     else d[Object.keys(ACCIONES).find(k => ACCIONES[k] === [...e.marcadas][0])].push(x);
@@ -106,7 +144,9 @@ const escribirJson = (f, obj) => {
 };
 
 function resolver(arg, APLICAR) {
-  const d = decisiones(readFileSync(arg('cuerpo'), 'utf8'), leer('merged-admin.json'));
+  const cuerpo = readFileSync(arg('cuerpo'), 'utf8');
+  const { precios, raros } = leerEscritos(arg('comentarios') ? readFileSync(arg('comentarios'), 'utf8') : '', cuerpo);
+  const d = decisiones(cuerpo, leer('merged-admin.json'), precios);
   const l = [];
   const linea = (icono, x, texto) => l.push(`- ${icono} ${x.nombre}: ${texto}`);
   const hoy = new Date().toISOString().slice(0, 10);
@@ -117,7 +157,7 @@ function resolver(arg, APLICAR) {
     let faltan = d.aprobar, filas;
     for (let intento = 1; faltan.length && intento <= 3; intento++) {
       const corrida = spawnSync(process.execPath, [ruta('precios-por-link.mjs'), '--todas', '--solo=' + faltan.map(x => x.clave).join(','),
-        '--aprobados=' + faltan.map(x => x.clave + '=' + x.precio).join(','), '--forzar', ...(APLICAR ? ['--aplicar'] : [])], { cwd: ROOT, stdio: 'inherit' });
+        ...[['--aprobados=', false], ['--escritos=', true]].map(([op, e]) => op + faltan.filter(x => !!x.escrito === e).map(x => x.clave + '=' + x.precio).join(',')), '--forzar', ...(APLICAR ? ['--aplicar'] : [])], { cwd: ROOT, stdio: 'inherit' });
       // Si se cayó, que falle todo: el workflow reabre la lista y avisa, en vez de decir «Listo».
       if (corrida.status !== 0) throw new Error('precios-por-link.mjs terminó mal (' + corrida.status + ')');
       filas = new Map(leer('precios-link-report.json').productos.map(f => [f.categoria + ':' + f.id, f]));
@@ -134,7 +174,7 @@ function resolver(arg, APLICAR) {
         linea('⚠', x, `**no se cambió**: ${motivo}. Si sigue igual, te lo vuelvo a preguntar en la siguiente corrida`);
         continue;
       }
-      linea('✅', x, `quedó en ${pesos(f.precioEnLink)}` + (igual(f.precioEnLink, x.precio) ? '' : `; ya no estaba en ${pesos(x.precio)}`));
+      linea('✅', x, `quedó en ${pesos(f.precioEnLink)}` + (x.escrito && f.precioLeido ? `, como escribiste. Ojo: a mí el enlace me da ${pesos(f.precioLeido)}, así que la próxima corrida puede cambiarlo` : igual(f.precioEnLink, x.precio) ? '' : `; ya no estaba en ${pesos(x.precio)}`));
       // Una bajada así casi siempre es que antes vendía alguien caro. Se pone el precio sin presumirla
       // como oferta: fuera el ancla y el histórico empieza hoy (historico-precios.js lo vuelve a crear).
       if (f.precioEnLink < x.p.precioML * (1 - MINIMO / 100)) {
@@ -159,6 +199,7 @@ function resolver(arg, APLICAR) {
   }
   if (APLICAR && (d.rechazar.length || d.pausar.length)) escribirJson('merged-admin.json', db);
   for (const x of d.dudosas) linea('⚠', x, x.motivo + '; no se tocó');
+  for (const t of raros) l.push(`- ⚠ No entendí «${t}» en tu comentario. Escríbelo así: \`2 = 3500\``);
   for (const x of d.sinMarcar) linea('▫', x, 'sin marcar; te lo vuelvo a preguntar en la siguiente corrida');
 
   const hubo = d.aprobar.length + d.rechazar.length + d.pausar.length;

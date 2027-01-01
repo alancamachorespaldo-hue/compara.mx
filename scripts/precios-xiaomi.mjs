@@ -3,14 +3,14 @@
  * precios-xiaomi.mjs — precio y existencias de las ofertas de Xiaomi, gemelo de precios-honor.mjs.
  * Corre en precios-honor.yml (una vez al día), después de HONOR.
  *
- *   node scripts/precios-xiaomi.mjs [--aplicar] [--max-salto=25] [--umbral=2]
+ *   node scripts/precios-xiaomi.mjs [--aplicar] [--max-salto=60] [--umbral=2]
  *   node scripts/precios-xiaomi.mjs --vincular=<categoria>:<id>=<gid>,… [--aplicar]
  *
  * `--vincular` agrega la oferta a un producto que ya está publicado. Quien vincula responde de que
  * sea el mismo modelo; la RAM y la capacidad las comprueba el script y rechaza lo que no coincide.
  *
  * Candados: un error de lectura no toca nada; lo agotado se confirma en dos corridas (al vincular,
- * de inmediato: aún no se anunciaba) y vuelve solo; tope de salto del 25%; y si falla más de la
+ * de inmediato: aún no se anunciaba) y vuelve solo; tope de salto del 60%; y si falla más de la
  * mitad de las lecturas no se escribe nada. El precio es el del color más barato con existencias, y
  * el enlace abre ese mismo color. Después de --aplicar: sync-pausas.js.
  */
@@ -24,7 +24,7 @@ import { leerModelo, mejorColor, varianteDe, enlaceDe } from './resolver-xiaomi.
 const args = process.argv.slice(2);
 const val = (n, d) => { const a = args.find((x) => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : d; };
 const APLICAR = args.includes('--aplicar');
-const MAX_SALTO = Number(val('max-salto', 25)) / 100;
+const MAX_SALTO = Number(val('max-salto', 60)) / 100;
 const UMBRAL = Math.max(1, Number(val('umbral', 2)));
 const HOY = new Date().toISOString().slice(0, 10);
 const BASE = 'scripts/merged-admin.json';

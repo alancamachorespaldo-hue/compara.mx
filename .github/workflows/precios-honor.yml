@@ -33,8 +33,8 @@ on:
       max_salto:
         description: 'Tope de variación permitida, en %'
         type: choice
-        default: '25'
-        options: ['15', '25', '40', '60']
+        default: '60'
+        options: ['60', '25']
 
 # Grupo PROPIO y no `datos-comparalo`: en un grupo de concurrencia GitHub cancela la corrida que
 # está ESPERANDO cuando llega otra, y un cron de esta podría cancelar una corrida grande que Alan
@@ -80,7 +80,7 @@ jobs:
       - name: Precio y disponibilidad de las ofertas de HONOR
         env:
           APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
-          MAX_SALTO: ${{ inputs.max_salto || '25' }}
+          MAX_SALTO: ${{ inputs.max_salto || '60' }}
         run: node scripts/precios-honor.mjs --max-salto="$MAX_SALTO" $APLICAR
 
       # Xiaomi lee aparte (go.buy.mi.com). Si falla no escribe nada, y no tumba lo de HONOR.
@@ -88,7 +88,7 @@ jobs:
         continue-on-error: true
         env:
           APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
-          MAX_SALTO: ${{ inputs.max_salto || '25' }}
+          MAX_SALTO: ${{ inputs.max_salto || '60' }}
         run: node scripts/precios-xiaomi.mjs --max-salto="$MAX_SALTO" $APLICAR
 
       # LentesWorld sale del feed de Awin. Si falla o viene incompleto no escribe nada.
@@ -97,7 +97,7 @@ jobs:
         env:
           AWIN_FEED_API_KEY: ${{ secrets.AWIN_FEED_API_KEY }}
           APLICAR:   ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
-          MAX_SALTO: ${{ inputs.max_salto || '25' }}
+          MAX_SALTO: ${{ inputs.max_salto || '60' }}
         run: node scripts/precios-lentesworld.mjs --max-salto="$MAX_SALTO" $APLICAR
 
       # El precio de hoy de cada tienda, para la gráfica con una línea por tienda. Un día sin guardar no se recupera.

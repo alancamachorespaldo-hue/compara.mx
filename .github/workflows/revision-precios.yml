@@ -1,7 +1,7 @@
 name: Revisión de precios
 
-# Alan marca las casillas de la lista «Revisar N precios» y la CIERRA: aquí se aplica lo marcado.
-# Se usa el cierre y no cada casilla para no lanzar una corrida por toque.
+# Alan marca las casillas de la lista «Revisar N precios» y al final «Enviar» (o la cierra): aquí se aplica.
+# Cada casilla que toca dispara el evento `edited`; sin «Enviar» marcada el trabajo se salta y no ocupa la fila.
 # A mano («Run workflow») solo vuelve a armar la lista con el último reporte de precios.
 #
 # El repo es público y cualquiera puede abrir issues, así que se exige que la lista la haya creado
@@ -9,7 +9,7 @@ name: Revisión de precios
 
 on:
   issues:
-    types: [closed]
+    types: [closed, edited]
   workflow_dispatch:
 
 permissions:
@@ -35,7 +35,10 @@ jobs:
       github.event_name == 'issues' &&
       github.event.sender.login == github.repository_owner &&
       github.event.issue.user.login == 'github-actions[bot]' &&
-      contains(github.event.issue.labels.*.name, 'revision-precios')
+      contains(github.event.issue.labels.*.name, 'revision-precios') &&
+      !contains(github.event.issue.labels.*.name, 'aplicada') &&
+      (github.event.action == 'closed' ||
+       (github.event.issue.state == 'open' && contains(github.event.issue.body, '- [x] 📨')))
     runs-on: ubuntu-latest
     # La misma fila que los demás workflows de datos: todos escriben scripts/merged-admin.json.
     concurrency:
@@ -58,8 +61,15 @@ jobs:
       - name: Aplicar lo que marcó Alan
         id: resolver
         run: |
+          # Marcó «Enviar» y además la cerró: la segunda corrida no repite lo que ya se aplicó.
+          if gh issue view "$NUMERO" --json labels --jq '.labels[].name' | grep -qx aplicada; then
+            echo "Ya estaba aplicada."; exit 0
+          fi
           gh issue view "$NUMERO" --json body --jq .body > "$RUNNER_TEMP/cuerpo.md"
-          node scripts/revision-precios.mjs resolver --cuerpo="$RUNNER_TEMP/cuerpo.md" --salida="$RUNNER_TEMP/resultado.md" --aplicar
+          # Solo los comentarios del dueño: el repo es público y cualquiera puede comentar.
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$NUMERO/comments" \
+            --jq ".[] | select(.user.login == \"$GITHUB_REPOSITORY_OWNER\") | .body" > "$RUNNER_TEMP/comentarios.txt"
+          node scripts/revision-precios.mjs resolver --cuerpo="$RUNNER_TEMP/cuerpo.md" --comentarios="$RUNNER_TEMP/comentarios.txt" --salida="$RUNNER_TEMP/resultado.md" --aplicar
 
       # Los mismos pasos de la corrida de precios, sin correos ni redes. Incluye check-site y validar-datos.
       - name: Llevarlo a las páginas
@@ -90,11 +100,18 @@ jobs:
           exit 1
 
       - name: Decirle a Alan cómo quedó
-        if: success()
-        run: gh issue comment "$NUMERO" --body-file "$RUNNER_TEMP/resultado.md"
+        if: success() && steps.resolver.outputs.hubo != ''
+        run: |
+          gh issue comment "$NUMERO" --body-file "$RUNNER_TEMP/resultado.md"
+          gh label create aplicada --color c5def5 --description "Lista de precios ya aplicada" --force
+          gh issue edit "$NUMERO" --add-label aplicada
+          gh issue close "$NUMERO" || true
 
       - name: Avisar si algo falló
         if: failure() || cancelled()
         run: |
-          gh issue reopen "$NUMERO"
-          gh issue comment "$NUMERO" --body "⚠ Algo falló y **no se publicó ningún cambio**. Tus casillas siguen marcadas: vuelve a cerrar la lista para reintentar. Si falla otra vez, dile a Claude Code que revise la corrida «Revisión de precios»."
+          gh issue reopen "$NUMERO" || true
+          # Se desmarca «Enviar» para que al volver a marcarla se reintente.
+          gh issue view "$NUMERO" --json body --jq .body | sed 's/^- \[[xX]\] 📨/- [ ] 📨/' > "$RUNNER_TEMP/desmarcada.md"
+          gh issue edit "$NUMERO" --body-file "$RUNNER_TEMP/desmarcada.md"
+          gh issue comment "$NUMERO" --body "⚠ Algo falló y **no se publicó ningún cambio**. Tus casillas siguen marcadas: vuelve a marcar «Enviar» para reintentar. Si falla otra vez, dile a Claude Code que revise la corrida «Revisión de precios»."

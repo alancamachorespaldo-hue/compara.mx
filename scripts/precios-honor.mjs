@@ -13,7 +13,7 @@
  * Escribe la oferta en la BASE y en la tarjeta de la página (anotarOfertas), como aplicar-honor.
  *
  * CANDADOS, los mismos de la casa, por tienda:
- *   · tope de salto 25% (`--max-salto`): un precio que se aleja más va al reporte y no se escribe.
+ *   · tope de salto 60% (1-ene-2027, decisión de Alan; antes 25) (`--max-salto`): un precio que se aleja más va al reporte y no se escribe.
  *   · agotado se confirma en DOS corridas (`--umbral`, `_fallos` en la oferta), para no esconder
  *     un producto por un tropiezo de lectura; con stock, se reactiva solo.
  *   · sin oferta (31-dic-2026) se confirma en dos DÍAS distintos (`_sinOferta` guarda el primero) y
@@ -43,7 +43,7 @@
  * Uso:
  *   node scripts/precios-honor.mjs            # simulacro
  *   node scripts/precios-honor.mjs --aplicar  # escribe base + páginas
- *   [--categoria=a,b] [--concurrencia=4] [--max-salto=25] [--umbral=2] [--forzar] [--confirmar] [--via-awin]
+ *   [--categoria=a,b] [--concurrencia=4] [--max-salto=60] [--umbral=2] [--forzar] [--confirmar] [--via-awin]
  *
  * Después de --aplicar: sync-pausas.js (y lo demás del pipeline de precios).
  */
@@ -62,7 +62,7 @@ const FORZAR = has('--forzar');
 const CONFIRMAR = has('--confirmar');
 const CATS = (val('categoria', '') || '').split(',').filter(Boolean);
 const CONC = Math.max(1, Math.min(8, Number(val('concurrencia', 4))));
-const MAX_SALTO = Number(val('max-salto', 25)) / 100;
+const MAX_SALTO = Number(val('max-salto', 60)) / 100;
 const UMBRAL = Math.max(1, Number(val('umbral', 2)));
 const VIA_AWIN = has('--via-awin');
 const HOY = new Date().toISOString().slice(0, 10);

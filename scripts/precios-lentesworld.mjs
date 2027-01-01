@@ -3,7 +3,7 @@
  * precios-lentesworld.mjs — precio y existencias de las ofertas de LentesWorld, gemelo de
  * precios-xiaomi.mjs. Corre una vez al día en precios-honor.yml.
  *
- *   node scripts/precios-lentesworld.mjs [--aplicar] [--max-salto=25] [--umbral=2] [--feed=archivo.csv[.gz]]
+ *   node scripts/precios-lentesworld.mjs [--aplicar] [--max-salto=60] [--umbral=2] [--feed=archivo.csv[.gz]]
  *
  * Todo sale del feed de Awin 116777 (~95,000 filas; se lee en flujo y se guarda solo lo nuestro).
  * Su `in_stock` es 1 en todas las filas, así que no dice nada: lo que sí dice algo es que la fila
@@ -25,7 +25,7 @@ import { TIENDAS } from './tiendas.js';
 const args = process.argv.slice(2);
 const val = (n, d) => { const a = args.find((x) => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : d; };
 const APLICAR = args.includes('--aplicar');
-const MAX_SALTO = Number(val('max-salto', 25)) / 100, UMBRAL = Math.max(1, Number(val('umbral', 2))), MIN_FILAS = 50000;
+const MAX_SALTO = Number(val('max-salto', 60)) / 100, UMBRAL = Math.max(1, Number(val('umbral', 2))), MIN_FILAS = 50000;
 const HOY = new Date().toISOString().slice(0, 10), BASE = 'scripts/merged-admin.json', T = TIENDAS.lentesworld;
 const base = JSON.parse(readFileSync(BASE, 'utf8'));
 

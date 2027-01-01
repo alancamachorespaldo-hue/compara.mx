@@ -119,8 +119,10 @@
 - **SIN OFERTA NO ES UN ERROR DE RED (31-dic-2026).** Si la ficha de honor.com abre y ya no publica oferta de nuestro SKU,
   `precios-honor.mjs` lo esconde (`agotado`) cuando se confirma en un segundo día; si la oferta vuelve, regresa solo. Antes se tomaba
   como falla de red y 14 productos siguieron dos semanas a la vista con el precio del feed.
-- Una **subida** mayor al 25 % se acepta si otro día se lee el mismo precio (casi siempre terminó una rebaja); una **bajada**
-  mayor al 25 % no se escribe y se revisa a mano. `--confirmar` acepta las subidas y las faltas de oferta sin esperar al segundo día.
+- **El tope de salto es 60 % en HONOR, Xiaomi y LentesWorld** desde el 1-ene-2027 (decisión de Alan; antes 25), igual que en Mercado
+  Libre. Lo que lo pasa queda en el reporte de cada tienda; no sale en la lista de revisión de GitHub.
+- En HONOR, una **subida** mayor al tope se acepta si otro día se lee el mismo precio (casi siempre terminó una rebaja); una **bajada**
+  mayor al tope no se escribe y se revisa a mano. `--confirmar` acepta las subidas y las faltas de oferta sin esperar al segundo día.
 
 ## Altas de HONOR
 

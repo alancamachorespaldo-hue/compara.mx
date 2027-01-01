@@ -92,10 +92,14 @@ const SALTO_CORRIDAS = Math.max(2, Number(arg('salto-corridas', 3)) || 3);
 const SALTO_TOLERANCIA = 0.10; // cuánto puede variar entre corridas y seguir siendo «el mismo precio»
 /**
  * --aprobados=categoria:id=precio,… — precios que Alan ya vio y aprobó en la lista de GitHub
- * (revision-precios.mjs): pasan el tope solo si el enlace sigue dando ese precio.
+ * (revision-precios.mjs): pasan el tope si el enlace sigue dando ese precio o uno entre el del sitio y ese.
+ * --escritos=categoria:id=precio,… — el precio que Alan vio al abrir el enlace y escribió en la lista.
+ * Si no es el que se lee aquí, vale el suyo, pero solo si el enlace abre ese producto a la venta.
  * Lo que rechazó queda en la base como `_saltoRechazado` y no se vuelve a preguntar ni a confirmar solo.
  */
-const APROBADOS = new Map((process.argv.find(a => a.startsWith('--aprobados='))?.slice(12) || '').split(',').filter(Boolean).map(x => x.split('=')).map(([k, v]) => [k, Number(v)]));
+const preciosDe = op => new Map((process.argv.find(a => a.startsWith(op))?.slice(op.length) || '').split(',').filter(Boolean).map(x => x.split('=')).map(([k, v]) => [k, Number(v)]));
+const ESCRITOS = preciosDe('--escritos=');
+const APROBADOS = new Map([...preciosDe('--aprobados='), ...ESCRITOS]);
 const mismoPrecio = (a, b) => b > 0 && Math.abs(a - b) / b <= SALTO_TOLERANCIA;
 /**
  * Días de gracia de una publicación pausada en Mercado Libre antes de borrarla. Una pausa suele
@@ -460,11 +464,18 @@ async function main() {
       fila.detalle = 'el enlace abre "' + String(r.titulo || '').slice(0, 60) + '"';
       return fila;
     }
+    const escrito = ESCRITOS.get(t.cat + ':' + p.id);
+    if (escrito > 0 && !mismoPrecio(r.precio, escrito)) {
+      fila.precioLeido = r.precio ?? null;
+      r.precio = fila.precioEnLink = escrito;
+    }
     if (!(r.precio > 0)) { fila.estado = 'sin_precio'; fila.detalle = 'la tarjeta no trae precio'; return fila; }
 
     if (base && Math.abs(r.precio - base) / base > MAX_SALTO) {
       fila.variacion = Math.round(100 * (r.precio - base) / base);
-      if (mismoPrecio(r.precio, APROBADOS.get(t.cat + ':' + p.id))) {
+      // Aprobado también si quedó a medio camino: un cambio menor que el que Alan ya dio por bueno.
+      const visto = APROBADOS.get(t.cat + ':' + p.id);
+      if (mismoPrecio(r.precio, visto) || (visto > 0 && (r.precio - base) * (r.precio - visto) < 0)) {
         fila.estado = 'ok';
         fila.saltoAprobado = true;
         fila.detalle = fmt(base) + ' → ' + fmt(r.precio) + ', aprobado por Alan';
