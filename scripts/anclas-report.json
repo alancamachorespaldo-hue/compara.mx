@@ -1,40 +1,100 @@
 {
-  "fecha": "2026-12-31",
-  "generado": "2026-12-31T15:58:15.701Z",
+  "fecha": "2027-01-01",
+  "generado": "2027-01-01T05:20:29.626Z",
   "aplicado": true,
   "factor": 1.5,
   "margen": 0.25,
   "minimo": 10,
   "totales": {
-    "bajadasVigentes": 2203,
-    "soltadas": 2,
+    "bajadasVigentes": 1784,
+    "soltadas": 7,
     "sinSerie": 0,
-    "pocosDatos": 622
+    "pocosDatos": 251
   },
   "soltadas": [
     {
-      "categoria": "televisiones",
-      "id": 128,
-      "nombre": "Hisense Smart TV Pantalla 55 Pulgadas QLED 55QD6QV Vidaa",
-      "mlId": "MLM49755980",
-      "anclaSoltada": 10725,
-      "precioHoy": 6799,
-      "mediana30": 6779,
-      "pctQueAnunciaba": 37,
-      "vecesSobreLaMediana": 1.58,
-      "dias": 30
+      "categoria": "tecnologia_audifonos",
+      "id": 168,
+      "nombre": "Audífonos Sony Wh-1000xm6 Inalámbricos Con Cancelación de Ruido, Color Azul",
+      "mlId": "MLM51436829",
+      "anclaSoltada": 13112,
+      "precioHoy": 5799,
+      "mediana30": 5799,
+      "pctQueAnunciaba": 56,
+      "vecesSobreLaMediana": 2.26,
+      "dias": 10
     },
     {
-      "categoria": "hogar_salas",
-      "id": 126,
-      "nombre": "Sala Modular Elton Sofantástico Esquinera Color Azul",
-      "mlId": "MLM46804089",
-      "anclaSoltada": 24690,
-      "precioHoy": 17990,
-      "mediana30": 16160,
-      "pctQueAnunciaba": 27,
+      "categoria": "mascotas_perros_croquetas",
+      "id": 377,
+      "nombre": "Croquetas Para Perro Hill's Science Diet Small & Mini Adulto De Raza Pequeña sabor Cordero 2Kg",
+      "mlId": "MLM18720720",
+      "anclaSoltada": 1074,
+      "precioHoy": 578,
+      "mediana30": 576,
+      "pctQueAnunciaba": 46,
+      "vecesSobreLaMediana": 1.86,
+      "dias": 10
+    },
+    {
+      "categoria": "mascotas_perros_croquetas",
+      "id": 201,
+      "nombre": "Alimento Seco Perro Adulto Pollo Arroz Integral 13.6kg",
+      "mlId": "MLM40030545",
+      "anclaSoltada": 3629,
+      "precioHoy": 1999,
+      "mediana30": 1999,
+      "pctQueAnunciaba": 45,
+      "vecesSobreLaMediana": 1.82,
+      "dias": 10
+    },
+    {
+      "categoria": "creatina",
+      "id": 78,
+      "nombre": "Creatina X-gear Sin Sabor Sin Sabor",
+      "mlId": "MLM35930368",
+      "anclaSoltada": 460,
+      "precioHoy": 280,
+      "mediana30": 280,
+      "pctQueAnunciaba": 39,
+      "vecesSobreLaMediana": 1.64,
+      "dias": 10
+    },
+    {
+      "categoria": "videojuegos_consolas",
+      "id": 16,
+      "nombre": "Consola Nintendo Switch 2 TLO Zelda Edición 40 Aniversario",
+      "mlId": "MLM79887706",
+      "anclaSoltada": 24999,
+      "precioHoy": 15989,
+      "mediana30": 16499,
+      "pctQueAnunciaba": 36,
+      "vecesSobreLaMediana": 1.52,
+      "dias": 19
+    },
+    {
+      "categoria": "mascotas_perros_croquetas",
+      "id": 250,
+      "nombre": "Hill's Sd Perfect Weight, Comida Para Perro Adulto, 1.8 Kg",
+      "mlId": "MLM17935367",
+      "anclaSoltada": 759,
+      "precioHoy": 494,
+      "mediana30": 494,
+      "pctQueAnunciaba": 35,
+      "vecesSobreLaMediana": 1.54,
+      "dias": 10
+    },
+    {
+      "categoria": "mascotas_perros_croquetas",
+      "id": 288,
+      "nombre": "Croquetas Para Perro Cachorro Hill's Science Diet Small Bites, Sabor Pollo, 5.7 Kg",
+      "mlId": "MLM32442124",
+      "anclaSoltada": 1759,
+      "precioHoy": 1149,
+      "mediana30": 1149,
+      "pctQueAnunciaba": 35,
       "vecesSobreLaMediana": 1.53,
-      "dias": 11
+      "dias": 10
     }
   ]
 }
