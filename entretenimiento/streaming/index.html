@@ -419,7 +419,7 @@ const productos = [
     resolucion: "HD",
     formato: "Stick",
     almacenamiento: "8 GB",
-    asistente: "Google", ofertas: [{"tienda":"xiaomi","precio":1299,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=45781742059&a=3148038&m=105617","idExterno":"4223730550","estado":"disponible","fecha":"2027-01-01","_fallos":0}] },
+    asistente: "Google", ofertas: [{"tienda":"xiaomi","precio":1299,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=45781742059&a=3148038&m=105617","idExterno":"4223730550","estado":"disponible","fecha":"2027-01-02","_fallos":0}] },
   {
     id: 5,
     nombre: "Xiaomi TV Box S 3ª Generación 4K",
@@ -550,7 +550,7 @@ const productos = [
     resolucion: "4K",
     formato: "TV Box",
     almacenamiento: "32 GB",
-    asistente: "Google", ofertas: [{"tienda":"xiaomi","precio":2199,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=43096874943&a=3148038&m=105617","idExterno":"4223722200","estado":"disponible","fecha":"2027-01-01","_fallos":0}] },
+    asistente: "Google", ofertas: [{"tienda":"xiaomi","precio":2199,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=43096874943&a=3148038&m=105617","idExterno":"4223722200","estado":"disponible","fecha":"2027-01-02","_fallos":0}] },
   {
     id: 17,
     nombre: "Google TV Streamer 4K 2024 32GB",
@@ -1133,7 +1133,7 @@ const productos = [
     formato: "Stick",
     almacenamiento: "8 GB",
     asistente: "Google",
-    ofertas: [{"tienda":"xiaomi","precio":1909,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=43073972804&a=3148038&m=105617","idExterno":"4223721982","estado":"disponible","fecha":"2027-01-01","_fallos":0}],
+    ofertas: [{"tienda":"xiaomi","precio":1909,"precioAntes":null,"link":"https://www.awin1.com/pclick.php?p=43073972804&a=3148038&m=105617","idExterno":"4223721982","estado":"disponible","fecha":"2027-01-02","_fallos":0}],
   },
 ];
 /*PAUSAS*/try{var _PZ=JSON.parse(document.getElementById('pausas').textContent||'{}');var _hon=function(o){return o&&o.ofertas&&o.ofertas.some(function(x){return x&&(x.tienda==='honor'||x.tienda==='xiaomi'||x.tienda==='lentesworld')&&x.link&&typeof x.precio==='number'&&x.estado!=='pausada'&&x.estado!=='agotado'&&x.estado!=='omitida'&&x.estado!=='no_existe';});};for(var _i=productos.length-1;_i>=0;_i--){var _p=productos[_i];var _z=_PZ[_p.id];if(!_z)continue;if(_z.ml){_p.linkML=null;_p.precioML=null;_p.pausaML=true;}if(_z.amz){_p.linkAmz='';_p.precioAmz=null;_p.pausaAmz=true;}if(!_p.linkML&&!_p.linkAmz&&!_hon(_p))productos.splice(_i,1);}}catch(e){}
