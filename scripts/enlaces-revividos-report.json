@@ -1,15 +1,55 @@
 {
-  "generado": "2027-01-01T05:20:27.903Z",
+  "generado": "2027-01-02T02:19:08.233Z",
   "categorias": "todas",
   "totales": {
     "revisados": 253,
-    "revividos": 0,
-    "decidir": 13,
-    "siguen_muertos": 230,
+    "revividos": 3,
+    "decidir": 11,
+    "siguen_muertos": 229,
     "pausados": 8,
     "sin_abrir": 2
   },
-  "revividos": [],
+  "revividos": [
+    {
+      "categoria": "complejo_b",
+      "titulo": "Complejo B",
+      "id": "164",
+      "nombre": "Suplemento Alimenticio Complejo B 500mg 45 Cápsulas",
+      "mlId": "MLM51971413",
+      "link": "https://meli.la/1HGfYJw",
+      "precioAntes": 265,
+      "precioHoy": 265,
+      "tituloEnLink": "Suplemento Alimenticio Complejo B 500mg 45 Cápsulas",
+      "retirado": "2026-12-29",
+      "estado": "revive"
+    },
+    {
+      "categoria": "televisiones",
+      "titulo": "Televisiones",
+      "id": "256",
+      "nombre": "Pantalla Sony 55 Pulgadas Oled 4k Uhd Smart Google Tv",
+      "mlId": "MLM68338832",
+      "link": "https://meli.la/1iDxdE3",
+      "precioAntes": 30799,
+      "precioHoy": 30799,
+      "tituloEnLink": "Pantalla Sony 55 Pulgadas Oled 4k Uhd Smart Google Tv",
+      "retirado": "2026-12-29",
+      "estado": "revive"
+    },
+    {
+      "categoria": "televisiones",
+      "titulo": "Televisiones",
+      "id": "277",
+      "nombre": "Pantalla LG 65 Pulgadas Oled 4k Ai Uhd Smart Webos Tv",
+      "mlId": "MLM67943031",
+      "link": "https://meli.la/25n3RVx",
+      "precioAntes": 35999,
+      "precioHoy": 35999,
+      "tituloEnLink": "Pantalla LG 65 Pulgadas Oled 4k Ai Uhd Smart Webos Tv",
+      "retirado": "2026-12-29",
+      "estado": "revive"
+    }
+  ],
   "decidir": [
     {
       "categoria": "freidoras",
@@ -19,11 +59,11 @@
       "mlId": "MLM62877849",
       "link": "https://meli.la/2mRTEAg",
       "precioAntes": 2999,
-      "precioHoy": 6294,
+      "precioHoy": 1949,
       "tituloEnLink": "Freidora Aire Holstein Housewares 9L Digital Doble Cesta Negro 1500W",
       "retirado": "2026-12-29",
       "estado": "decidir",
-      "motivo": "el precio cambió 110%"
+      "motivo": "el precio cambió 35%"
     },
     {
       "categoria": "microondas",
@@ -33,11 +73,11 @@
       "mlId": "MLM38521184",
       "link": "https://meli.la/2xbrCEh",
       "precioAntes": 4799,
-      "precioHoy": 3384,
+      "precioHoy": 3501,
       "tituloEnLink": "Horno De Microondas Samsung, 1.4 Pies, Inox, Ceramic Inside",
       "retirado": "2026-12-29",
       "estado": "decidir",
-      "motivo": "el precio cambió 29%"
+      "motivo": "el precio cambió 27%"
     },
     {
       "categoria": "refrigeradores",
@@ -66,20 +106,6 @@
       "retirado": "2026-12-24",
       "estado": "decidir",
       "motivo": "el nombre del anuncio no coincide (27%)"
-    },
-    {
-      "categoria": "ollas",
-      "titulo": "Ollas",
-      "id": "45",
-      "nombre": "Slow Cooker Elite Gourmet Mst-900rxt# Electric 8.5qt Metalli",
-      "mlId": "MLM2058641801",
-      "link": "https://meli.la/14FWkqf",
-      "precioAntes": 923,
-      "precioHoy": 1266,
-      "tituloEnLink": "Olla De Cocción Lenta Ovalada Eléctrica Elite Gourmet Mst-27",
-      "retirado": "2026-11-25",
-      "estado": "decidir",
-      "motivo": "el nombre del anuncio no coincide (33%)"
     },
     {
       "categoria": "proteina",
@@ -178,20 +204,6 @@
       "retirado": "2026-12-29",
       "estado": "decidir",
       "motivo": "no hay precio anterior con el cual comparar"
-    },
-    {
-      "categoria": "celulares_iphone",
-      "titulo": "iPhone",
-      "id": "apple-iphone-17-pro-512gb-esim",
-      "nombre": "iPhone 17 Pro 512GB",
-      "mlId": "MLM1054106841",
-      "link": "https://meli.la/1Qg1fbJ",
-      "precioAntes": 33499,
-      "precioHoy": 33499,
-      "tituloEnLink": "Apple iPhone 17 Pro (512 GB) - Color plata - Sólo eSIM - Distribuidor Autorizado",
-      "retirado": "2026-12-24",
-      "estado": "decidir",
-      "motivo": "el nombre del anuncio no coincide (50%)"
     }
   ]
 }
