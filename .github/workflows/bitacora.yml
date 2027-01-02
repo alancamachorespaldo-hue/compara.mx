@@ -47,6 +47,5 @@ jobs:
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           INICIO: ${{ github.event.workflow_run.run_started_at }}
           FIN: ${{ github.event.workflow_run.updated_at }}
-          URL: ${{ github.event.workflow_run.html_url }}
           TEMU: ${{ github.event_name == 'push' && '--temu' || '' }}
         run: node scripts/bitacora.mjs $TEMU --aplicar

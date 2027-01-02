@@ -109,7 +109,7 @@ export function armarCuerpo(casos, previo = new Map()) {
   casos.forEach((f, i) => {
     const clave = f.categoria + ':' + f.id;
     const antes = previo.get(clave);
-    const caja = a => (antes && antes.precio === f.precioEnLink && antes.marcadas.has(a) ? '[x]' : '[ ]');
+    const caja = a => (antes && igual(f.precioEnLink, antes.precio) && antes.marcadas.has(a) ? '[x]' : '[ ]');
     const fin = a => ` <!-- ${a} ${clave} ${f.precioEnLink} -->`;
     const nombre = /^https:\/\/[\w./-]+$/.test(f.ficha || '') ? `[${limpio(f.nombre)}](${f.ficha})` : limpio(f.nombre);
     const baja = f.variacion < 0;
@@ -123,6 +123,14 @@ export function armarCuerpo(casos, previo = new Map()) {
   });
   l.push('---', ENVIAR, '');
   return l.join('\n') + '\n';
+}
+
+/** Lo que va en el correo: el informe solo, sin un enlace (pedido por Alan). */
+export function armarInforme(casos) {
+  return [`${casos.length === 1 ? 'Este precio cambió' : 'Estos ' + casos.length + ' precios cambiaron'} más de ${MINIMO}% y **no se ${casos.length === 1 ? 'escribió' : 'escribieron'}**: el sitio conserva el anterior.`, '',
+    'Abre esta lista en la app de GitHub para ver cada producto y aprobar, rechazar o pausar. Las casillas aparecen en un minuto.', '',
+    '| Producto | En el sitio | En Mercado Libre | Cambio |', '|---|---|---|---|',
+    ...casos.map(f => `| ${limpio(f.nombre)} | ${pesos(f.precioEnSitio)} | ${pesos(f.precioEnLink)} | ${f.variacion > 0 ? '+' : ''}${f.variacion}% |`), ''].join('\n');
 }
 
 /** Qué hacer con lo marcado. Dos casillas en el mismo producto no se adivinan: se deja como está. */
@@ -217,7 +225,7 @@ function resolver(arg, APLICAR) {
   if (process.env.GITHUB_OUTPUT) writeFileSync(process.env.GITHUB_OUTPUT, `hubo=${hubo ? 'si' : 'no'}\n`, { flag: 'a' });
 }
 
-function publicar(APLICAR) {
+async function publicar(APLICAR) {
   const r = leer('precios-link-report.json');
   const casos = pendientes(r, leer('merged-admin.json'));
   const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8' }).trim();
@@ -227,7 +235,7 @@ function publicar(APLICAR) {
   const cuerpo = armarCuerpo(casos, previo);
   const nuevos = casos.filter(f => !igual(f.precioEnLink, previo.get(f.categoria + ':' + f.id)?.precio));
   console.log(`Por revisar: ${casos.length} · nuevos: ${nuevos.length} · lista abierta: ${viejo ? viejo.number : 'ninguna'}`);
-  if (!APLICAR) { console.log('\n' + cuerpo); return; }
+  if (!APLICAR) { console.log('\n' + armarInforme(casos) + '\n' + cuerpo); return; }
 
   const tmp = mkdtempSync(join(tmpdir(), 'rev-'));
   const archivo = join(tmp, 'cuerpo.md');
@@ -238,8 +246,18 @@ function publicar(APLICAR) {
     else if (casos.length) {
       gh('label', 'create', ETIQUETA, '--color', '006847', '--description', 'Precios que Alan aprueba, rechaza o pausa', '--force');
       const dueno = process.env.GITHUB_REPOSITORY_OWNER;
-      console.log(gh('issue', 'create', '--title', `Revisar ${casos.length} ${casos.length === 1 ? 'precio' : 'precios'} de la corrida del ${r.fecha}`,
-        '--body-file', archivo, '--label', ETIQUETA, ...(dueno ? ['--assignee', dueno] : [])));
+      // GitHub manda por correo el texto con el que NACE la lista, y no avisa de las ediciones: nace como informe
+      // sin enlaces y un minuto después, ya enviado el correo, se le ponen los enlaces y las casillas.
+      const informe = join(tmp, 'informe.md');
+      writeFileSync(informe, armarInforme(casos));
+      const url = gh('issue', 'create', '--title', `Revisar ${casos.length} ${casos.length === 1 ? 'precio' : 'precios'} de la corrida del ${r.fecha}`,
+        '--body-file', informe, '--label', ETIQUETA, ...(dueno ? ['--assignee', dueno] : []));
+      console.log(url);
+      for (let i = 1; ; i++) {
+        await new Promise(r => setTimeout(r, i === 1 ? 60000 : 10000));
+        try { gh('issue', 'edit', url.split('/').pop(), '--body-file', archivo); break; }
+        catch (e) { if (i >= 5) throw e; }
+      }
     }
     // Las cierra el robot, y un cierre suyo no aplica nada (el workflow exige que cierre el dueño).
     if (!casos.length || nuevos.length) for (const a of abiertos) gh('issue', 'close', String(a.number), '--reason', 'not planned');
@@ -249,7 +267,7 @@ function publicar(APLICAR) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = n => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
   const APLICAR = process.argv.includes('--aplicar');
-  if (process.argv[2] === 'publicar') publicar(APLICAR);
+  if (process.argv[2] === 'publicar') await publicar(APLICAR);
   else if (process.argv[2] === 'resolver' && arg('cuerpo')) resolver(arg, APLICAR);
   else { console.error('Uso: revision-precios.mjs publicar | resolver --cuerpo=archivo [--aplicar]'); process.exit(1); }
 }

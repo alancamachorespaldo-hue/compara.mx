@@ -72,4 +72,5 @@ aplica ahí las mismas lecturas, sin volver a abrir los enlaces; lo intenta dos 
 Un issue por mes, «Bitácora de corridas · mes», asignado a Alan: cada corrida deja un comentario y GitHub le avisa, también si falló.
 Lo escribe `scripts/bitacora.mjs` comparando la base antes y después del commit de esa corrida. Un workflow nuevo se agrega en
 `bitacora.yml` (por su `name:`) y en `COMMITS`. No van ahí las redes, la analítica ni los chequeos: serían decenas de avisos al día.
-Sin enlaces de afiliado, porque llega por correo; por lo mismo la lista de revisión enlaza la ficha de Mercado Libre y no el `meli.la`.
+Sin ningún enlace, porque llega por correo y Alan lo pidió así. La lista de revisión nace como informe sin enlaces (eso manda GitHub por
+correo) y al minuto se edita para ponerle casillas y la ficha de cada producto por su ID, nunca el `meli.la`.
