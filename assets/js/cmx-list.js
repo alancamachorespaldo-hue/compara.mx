@@ -473,11 +473,13 @@
         + accionesArriba(p, on, false, name, false) + '<div class="cl-card-img"><img src="' + esc(cfg.img(p)) + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer"></div>'
         + '<h3 class="cl-card-name">' + name + '</h3>' + (res ? '<p class="cl-v-res">' + res + '</p>' : '') + social(p)
         + '<div class="cl-v-box"><p class="cl-v-precio">' + money(o.precio).replace(' MXN', '') + '</p>'
-        + '<p class="cl-v-ver is-temu"><b>En Temu</b><span>' + (m ? 'Precio del ' + (+m[3]) + ' ' + MES_T[(+m[2]) - 1] + ' · ' : '') + 'Enlace de afiliado</span></p>'
-        + '<a class="cl-btn-temu" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '">' + TEMU_IC + '<span>Ver en Temu</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>'
-        + '<p class="cl-temu-cod">¿Primera compra en la app? Código <b>' + TEMU_COD + '</b>: 30% de descuento '
-        + '<button type="button" class="cl-temu-copy" data-cod="' + TEMU_COD + '">Copiar</button></p></div>'
+        + '<p class="cl-v-ver is-temu"><b>En Temu</b><span>' + (m ? 'Precio del ' + (+m[3]) + ' ' + MES_T[(+m[2]) - 1] : 'Precio de Temu') + '</span></p>'
         + histGrafica(p, undefined, 'temu')
+        /* El botón cierra la tarjeta, a la altura del de Mercado Libre. La divulgación va justo encima:
+           Temu la exige pegada al enlace (Anexo B). */
+        + '<p class="cl-temu-cod">Enlace de afiliado. ¿Primera compra en la app? Código <b>' + TEMU_COD + '</b>: 30% de descuento '
+        + '<button type="button" class="cl-temu-copy" data-cod="' + TEMU_COD + '">Copiar</button></p>'
+        + '<a class="cl-btn-temu" href="' + esc(o.link) + '" target="_blank" rel="sponsored nofollow noopener" data-n="' + esc(full(p)) + '" data-v="' + (o.precio || 0) + '">' + TEMU_IC + '<span>Ver en Temu</span><span class="cl-v-ir" aria-hidden="true">&#8599;</span></a>' + '</div>'
         + (cfg.extra ? (cfg.extra(p) || '') : '') + '</article>';
     }
     function card(p) {
