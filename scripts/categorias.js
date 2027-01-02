@@ -2004,6 +2004,9 @@ export const CATEGORIAS = {
   /* SILLAS (1-ene-2027): gamer, oficina, Acapulco, visita, plegables y camping; alta manual por ficha de catálogo + enlace de Alan. Las de comedor van
      aparte. Dominio de ML: MLM-OFFICE_CHAIRS; rankings MLM447782 (gamer) y MLM437196 (oficina). Sin `descubrir` todavía. */
   hogar_sillas: { titulo: 'Sillas', file: 'hogar/sillas/index.html', varName: 'productos' },
+  /* COMEDORES (1-ene-2027): juegos de mesa con sillas; alta manual por ficha de catálogo + enlace de Alan. Dominio de ML:
+     MLM-DINING_KITS; ranking MLM31550. Sin `descubrir` todavía. */
+  hogar_comedores: { titulo: 'Comedores', file: 'hogar/comedores/index.html', varName: 'productos' },
   /* CÁMARAS DE SEGURIDAD (1-ene-2027): casa y oficina; alta manual por ficha de catálogo + enlace de Alan. Rankings de ML:
      MLM437575 (cámaras), MLM417835 (kits) y MLM189223 (timbres, casi todos sin cámara). Sin `descubrir` todavía. */
   tecnologia_camaras: { titulo: 'Cámaras de seguridad', file: 'tecnologia/camaras-de-seguridad/index.html', varName: 'productos' },

@@ -89,7 +89,8 @@ como páginas ni enlazarlos.
 | Vitamina D | `/suplementos/vitamina-d/` | `PRODUCTOS` |
 | Motos | `/motos/` | `productos` (sin ficha de catálogo: ver `listados-y-tarjetas.md`) |
 | Lentes de sol | `/lentes-de-sol/` | `productos` (alta con `alta-lentesworld.mjs`) |
-| Sillas (todas menos comedor) | `/hogar/sillas/` | `productos` (clave `hogar_sillas`, con ficha de catálogo; las de comedor irán aparte) |
+| Sillas (todas menos comedor) | `/hogar/sillas/` | `productos` (clave `hogar_sillas`, con ficha de catálogo; las de comedor van aparte) |
+| Comedores (mesa con sillas) | `/hogar/comedores/` | `productos` (clave `hogar_comedores`, con ficha de catálogo; aún sin `descubrir`) |
 | LEGO | `/lego/` | `productos` (con ficha de catálogo; aún sin bloque `descubrir`) |
 | Cámaras de seguridad | `/tecnologia/camaras-de-seguridad/` | `productos` (clave `tecnologia_camaras`, con ficha de catálogo) |
 | Celulares | `/celulares/`, `/celulares/iphone/`, `/celulares/android/` | — |

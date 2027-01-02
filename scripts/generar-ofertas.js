@@ -53,7 +53,7 @@ const GRUPOS = [
   { id: 'bicis', titulo: 'Bicicletas', icono: '🚲', cats: ['bicis', 'bicisMontana', 'bicisGravelRuta'] },
   { id: 'electro', titulo: 'Electrodomésticos', icono: '🏠', cats: ['freidoras', 'microondas', 'cafeteras', 'refrigeradores', 'lavadoras', 'ollas'] },
   { id: 'tecnologia', titulo: 'Tecnología', icono: '⌚', cats: ['tecnologia_smartwatches', 'tecnologia_audifonos', 'tecnologia_bocinas', 'tecnologia_camaras', 'streaming'] },
-  { id: 'hogar', titulo: 'Hogar', icono: '🛋️', cats: ['hogar_salas', 'hogar_sillas'] },
+  { id: 'hogar', titulo: 'Hogar', icono: '🛋️', cats: ['hogar_salas', 'hogar_sillas', 'hogar_comedores'] },
   { id: 'otras', titulo: 'Más categorías', icono: '🏷️', cats: [] },
 ];
 

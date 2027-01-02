@@ -33,6 +33,7 @@ export const NOMBRES = {
   tecnologia_camaras: ['cámara de seguridad', 'cámaras de seguridad'],
   hogar_salas: ['sala o sofá', 'salas y sofás'],
   hogar_sillas: ['silla', 'sillas'],
+  hogar_comedores: ['comedor', 'comedores'],
   streaming: ['dispositivo de streaming', 'dispositivos de streaming'],
   televisiones: ['televisión', 'televisiones'],
   bicis: ['bici eléctrica', 'bicis eléctricas'],
